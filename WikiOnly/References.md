@@ -83,6 +83,9 @@ As stated in [the home page](Home), if you need to cite GAMA in a paper, we kind
 ## Research papers using GAMA as support
 
 ### 2024
+
+* [Wilches-Mogollon, M. A., Sarmiento, O. L., Medaglia, A. L., Montes, F., Guzman, L. A., Sánchez-Silva, M., ... & Castañeda, N. R. (2024). Impact assessment of an active transport intervention via systems analytics. Transportation Research Part D: Transport and Environment, 128, 104112.](https://doi.org/10.1016/j.trd.2024.104112)
+* [Conrad, C., & Adam, C. (2024). Identifying and modelling cognitive biases in mobility choices. arXiv preprint arXiv:2402.09921.](https://arxiv.org/pdf/2402.09921.pdf)
 * [Zare, P., Leao, S., Gudes, O., & Pettit, C. (2024). A simple agent-based model for planning for bicycling: Simulation of bicyclists' movements in urban environments. Computers, Environment and Urban Systems, 108, 102059.](https://doi.org/10.1016/j.compenvurbsys.2023.102059)
 
 ### 2023 
