@@ -241,7 +241,7 @@ species dummy control: rules {
 }
 ```
 
-### `rule` statement
+### `do_rule` statement
 
 #### facets
 
@@ -250,7 +250,7 @@ species dummy control: rules {
 
 #### Definition
 
-As `reflex`, a `rule` is a sequence of statements that can be executed, at each time step, by the agent. They are executed if and only if their condition expression (`when` facet) is fulfilled. Among all the rules that fulfill their condition, the tasks are executed in the decreasing order of their priority (`priority` facet).
+Like `reflex`, `do_rule` is a sequence of statements that can be executed, at each time step, by the agent. They are executed if and only if their condition (`when` facet) is fulfilled. Among all the rules that fulfill their condition, the tasks are executed in the decreasing order of their priority (`priority` facet).
 
 For example, consider the following example:
 
@@ -264,11 +264,11 @@ species simple_rules_statements control: rules {
 	write "Priority of rule a = " + priority_of_a + ", priority of rule b = " + priority_of_b;
     }
 
-    rule a when: priority_of_a < 50 priority: priority_of_a {
+    do_rule a when: priority_of_a < 50 priority: priority_of_a {
 	write "  Rule a fired with priority: " + priority_of_a;
     }
 	
-    rule b when: priority_of_b > 25 priority: priority_of_b {
+    do_rule b when: priority_of_b > 25 priority: priority_of_b {
 	write "  Rule b fired with priority: " + priority_of_b;
     }
 }
