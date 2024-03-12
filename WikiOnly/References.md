@@ -84,6 +84,7 @@ As stated in [the home page](Home), if you need to cite GAMA in a paper, we kind
 
 ### 2024
 
+* [Naroa Coretti Sanchez, Kent Larson. Multifunctional lightweight autonomous vehicles: an agent-based study, 04 March 2024, PREPRINT (Version 1) available at Research Square](https://doi.org/10.21203/rs.3.rs-4004493/v1)
 * [Dang, H. T., Gaudou, B., & Verstaevel, N. (2024). HyPedSim: A Multi-level Crowd Simulation Framework–Methodology, Calibration, and Validation.](https://www.preprints.org/manuscript/202402.0116/v1)
 * [Wilches-Mogollon, M. A., Sarmiento, O. L., Medaglia, A. L., Montes, F., Guzman, L. A., Sánchez-Silva, M., ... & Castañeda, N. R. (2024). Impact assessment of an active transport intervention via systems analytics. Transportation Research Part D: Transport and Environment, 128, 104112.](https://doi.org/10.1016/j.trd.2024.104112)
 * [Conrad, C., & Adam, C. (2024). Identifying and modelling cognitive biases in mobility choices. arXiv preprint arXiv:2402.09921.](https://arxiv.org/pdf/2402.09921.pdf)
