@@ -463,18 +463,18 @@ The `content` field will be formatted as follows:
 
 ## Python wrapper
 
-A python package is available to interact with Gama server as a client, you can find it [here](https://github.com/gama-platform/Gama-client-python). It will take care of formatting the queries to the server and receiving the answers. You simply have to install the package into your python environment with the command `pip install gama-client` and then import `gama_client` into your python files. For more information follow the `README.md` available on the package's github.
+A python package is available to interact with Gama server as a client, you can find it [here](https://github.com/gama-platform/gama.clients/tree/main/python). It will take care of formatting the queries to the server and receiving the answers. You simply have to install the package into your python environment with the command `pip install gama-client` and then import `gama_client` into your python files. For more information follow the `README.md` available on the package's github.
 
 ## Javascript Client
-There is also a javascript client being developed in this repository [gama.client](https://github.com/gama-platform/gama.client)
+There is also a javascript client being developed in this repository [gama.clients](https://github.com/gama-platform/gama.clients)
 
 ### Hello World Visualization in MapBox
-- Clone the repository [gama.client](https://github.com/gama-platform/gama.client)
-- In `js/gama_client.js` edit the following variable `ABSOLUTE_PATH_TO_GAMA` to your local path (e.g `var ABSOLUTE_PATH_TO_GAMA = '/Users/arno/';`) 
+- Clone the repository [gama.clients](https://github.com/gama-platform/gama.clients)
+- In `javascript/js_static/js/gama_client.js` edit the following variable `ABSOLUTE_PATH_TO_GAMA` to your local path (e.g `var ABSOLUTE_PATH_TO_GAMA = '/Users/arno/';`) 
 - open `index.html`in a browser
 
 ### Hello World Message example 
-- In `js/simple_syntax.js` edit the following variable `modelPath` to your model's path 
+- In `javascript/js_static/js/simple_syntax.js` edit the following variable `modelPath` to your model's path 
 - open `syntax.html`in a browser
 
 ## Troubleshooting
