@@ -104,7 +104,7 @@ reflex display_social_links{
 							create socialLinkRepresentation number: 1{
 								origin <- tempMiner;
 								destination <- tempDestination.agent;
-								if(get_liking(tempDestination)>0){
+								if(tempDestination.liking>0){
 									my_color <- #green;
 								} else {
 									my_color <- #red;
