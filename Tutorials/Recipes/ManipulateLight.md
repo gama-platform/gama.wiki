@@ -84,10 +84,10 @@ Here is an example of our GAML scene using only diffusion light, with a spot lig
 
 Positional lights, as they have a position, can also have an attenuation according to the distance between the light source and the object. The value of positional lights are computed with the following formula:
 ```
-diffuse_light = diffuse_light * ( 1 / (1 + constante_attenuation + linear_attenuation * d + quadratic_attenuation * d))
+diffuse_light = diffuse_light * ( 1 / (1 + constant_attenuation + linear_attenuation * d + quadratic_attenuation * d))
 ```
 
-By changing those 3 values (constante_attenuation, linear_attenuation and quadratic_attenuation), you can control the way light is diffused over your world (if your world is "foggy" for instance, you may turn your linear and quadratic attenuation on). Note that by default, all those attenuations are equal to 0.
+By changing those 3 values (constant_attenuation, linear_attenuation and quadratic_attenuation), you can control the way light is diffused over your world (if your world is "foggy" for instance, you may turn your linear and quadratic attenuation on). Note that by default, all those attenuations are equal to 0.
 
 Here is an example of our GAML scene using only diffusion light, with a point light with linear attenuation (color red, the light source is displayed as a red sphere): 
 
@@ -104,7 +104,7 @@ Here is an example of our GAML scene using only diffusion light, with a directio
 
 ### Specular light
 
-This is a more advanced concept, giving an aspect a little bit "shinny" to the objects stricken by the specular light. It is used to simulate the interaction between the light and a special material (ex: wood, steel, rubber...).
+This is a more advanced concept, giving an aspect a little bit "shiny" to the objects stricken by the specular light. It is used to simulate the interaction between the light and a special material (ex: wood, steel, rubber...).
 This specular light is not implemented yet in GAMA, only the two others are.
 
 ## Default light
@@ -117,6 +117,7 @@ Those values have been chosen in order to have the same visual effect in both Op
 * diffuse light value: rgb(127,127,127,255)
 * type of light: direction
 * direction of the light: (0.5,0.5,-1);
+* attenuations are all equal to 0
 
 Here is an example of our GAML scene using the default light: 
 
@@ -182,9 +183,9 @@ Example of implementation of a basic point light:
 light "my_point_light" type: #point location: {10,20,10} intensity: #red;
 ```
 
-You can add, if you want, a custom attenuation of the light, through the facets `linear_attenuation` or `quadratic_attenuation`.
+You can add, if you want, a custom attenuation to the light, through the facets, `constant_attenuation`, `linear_attenuation` or `quadratic_attenuation`.
 
-Example of implementation of a point light with attenuation : 
+Example of implementation of a point light with linear attenuation : 
 
 ```
 light "my_point_light"  type: #point location: {10,20,10} intensity: #red linear_attenuation: 0.1;
