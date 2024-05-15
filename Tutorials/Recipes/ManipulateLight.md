@@ -84,7 +84,7 @@ Here is an example of our GAML scene using only diffusion light, with a spot lig
 
 Positional lights, as they have a position, can also have an attenuation according to the distance between the light source and the object. The value of positional lights are computed with the following formula:
 ```
-diffuse_light = diffuse_light * ( 1 / (1 + constant_attenuation + linear_attenuation * d + quadratic_attenuation * d))
+diffuse_light = diffuse_light * ( 1 / (1 + constant_attenuation + linear_attenuation * d + quadratic_attenuation * d²))
 ```
 
 By changing those 3 values (constant_attenuation, linear_attenuation and quadratic_attenuation), you can control the way light is diffused over your world (if your world is "foggy" for instance, you may turn your linear and quadratic attenuation on). Note that by default, all those attenuations are equal to 0.
