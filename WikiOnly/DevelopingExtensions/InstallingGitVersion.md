@@ -1,17 +1,17 @@
 # Installing the GIT version
 
 **Important note:** the current Git version contains 1 main branch:
-  * `GAMA_1.9.3`: that contains the code of the GAMA alpha(GAMA 1.9.3) (it works with **JDK 17 LTS** and **Eclipse 2023-09**).
+  * `2024-06`: that contains the code of the GAMA alpha (GAMA 2024-06) (it works with **JDK 17 LTS** and **Eclipse 2023-12**).
 
-**Changes made to other branches won't be added to the next gama release**
+**Changes made to other branches won't be added to the next GAMA release.**
 
 The following tutorial describes the installation for this version.
 
-## Install Eclipse **2023-09**
+## Install Eclipse **2023-12**
 
-Download the ["Installer of 2023-09"](https://www.eclipse.org/downloads/packages/release/2023-09/r/eclipse-ide-java-and-dsl-developers) and choose to install the **Eclipse IDE for Java and DSL Developers** version. This is the latest version under which GAMA is certified to work. 
+Download the ["Installer of 2023-12"](https://www.eclipse.org/downloads/packages/release/2023-12/r/eclipse-ide-java-and-dsl-developers) and choose to install the **Eclipse IDE for Java and DSL Developers** version. This is the latest version under which GAMA is certified to work. 
 
-Note: Regarding Java, Eclipse embeds the [Adoptium (ex _Adopt-OpenJDK_) 17 LTS (HotSpot)](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot), which is the recommanded version for GAMA, you may be able to use another one, but we won't fix any related issue. 
+Note: Regarding Java, Eclipse embeds the [Adoptium (ex _Adopt-OpenJDK_) 17 LTS (HotSpot)](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot), which is the recommended version for GAMA, you may be able to use another one, but we won't fix any related issue. 
 
 
 ## Install GAMA source code
@@ -29,7 +29,7 @@ The source is to be downloaded from GitHub in two steps: by creating a local clo
     * Other fields will be automatically filled in.
 ![Source GIT repository](resources/images/developpingExtension/GIT_source_git_repository.png)    
   * In **Branch Selection** windows, 
-    * check the `GAMA_1.9.3` branch
+    * check the `2024-06` branch
     * Next
 
 ![gama_import](https://user-images.githubusercontent.com/55246822/167071984-130df447-fa3b-490e-acdb-32831cf1f970.PNG)  
@@ -79,9 +79,9 @@ _**Note:** contrarily to previous Eclipse versions, import project from the Git 
 
 
 ### If you have errors...
-If errors continue to show on in the different projects, be sure to correctly set the JDK used in the Eclipse preferences. GAMA (version 1.9.2) is targeting JDK 17, and Eclipse could produce errors if it did not find in your environment. So, either you set the compatibility to 17 by default (in Preferences > Java > Compiler > Compiler Compliance Level) or you change the error produced by Eclipse to a warning only (in Preferences > Java > Compiler > Building > "No strictly compatible JRE for execution environment available).
+If errors continue to show in the different projects, be sure to correctly set the JDK used in the Eclipse preferences. GAMA (version 2024-06) is targeting JDK 17, and Eclipse could produce errors if it did not find in your environment. So, either you set the compatibility to 17 by default (in Preferences > Java > Compiler > Compiler Compliance Level) or you change the error produced by Eclipse to a warning only (in Preferences > Java > Compiler > Building > "No strictly compatible JRE for execution environment available).
 
-On Windows : if the project still don't compile, try to add the vm argument in eclipse.ini files (inside the directory where your eclipse is installed)
+On Windows : if the project still do not compile, try to add the vm argument in eclipse.ini files (inside the directory where your eclipse is installed)
 before the -startup line
 Example : 
 ```
