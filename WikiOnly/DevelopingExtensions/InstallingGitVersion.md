@@ -9,7 +9,7 @@ The following tutorial describes the installation for this version.
 
 ## Install Eclipse **2023-12**
 
-Download the ["Installer of 2023-12"](https://www.eclipse.org/downloads/packages/release/2023-12/r/eclipse-ide-java-and-dsl-developers) and choose to install the **Eclipse IDE for Java and DSL Developers** version. This is the latest version under which GAMA is certified to work. 
+Download the ["Eclipse IDE for Java and DSL Developers 2023-12"](https://www.eclipse.org/downloads/packages/release/2023-12/r/eclipse-ide-java-and-dsl-developers). You can also use the Eclipse launcher and choose to install the **Eclipse IDE for Java and DSL Developers** version. This is the latest version under which GAMA is certified to work. 
 
 Note: Regarding Java, Eclipse embeds the [Adoptium (ex _Adopt-OpenJDK_) 17 LTS (HotSpot)](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot), which is the recommended version for GAMA, you may be able to use another one, but we won't fix any related issue. 
 
