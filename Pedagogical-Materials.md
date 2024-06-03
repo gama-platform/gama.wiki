@@ -6,7 +6,7 @@ This page references a some pedagogical materials, like lessons, exercises, chea
 A set of exercises for your first step to algorithms using the graphical tool Scratch: [PDF](resources/other/PedagogicalMaterial/InitiationtoAlgorithmicswithScratch.pdf).
 
 ## Memo GAML
-A summary of the organization of a GAML model, its main parts, and the main keywords, statements: [PDF](resources/other/PedagogicalMaterial/1.9.0/MementoAlgoGAMLv1.9.0.pdf).
+A summary of the organization of a GAML model, its main parts, and the main keywords, statements: [PDF](resources/other/PedagogicalMaterial/1.9.3/MementoAlgoGAMLv1.9.3.pdf).
 
 ## Class materials
 This is a set of slides used to introduce GAMA in a practical way to master students in Computer Science. (Only PDF files are provided as the sources can be very heavy. Do not hesitate to ask them if needed).
