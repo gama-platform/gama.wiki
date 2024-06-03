@@ -62,6 +62,8 @@ Exploration is the simplest and the most intuitive way to get a better understan
 * `sampling`: the methods used to automatically draw points from the parameter space. Optional, when omitted default sampling is `factorial`
 * `with`: the explicit list of points (map) to explore. Optional, when omitted no default value, when used the two previous facet are bypassed.
 * `from`: the explicit list of points to explore, encoded in a csv file where the line corresponds to one point in the parameter space, each column a parameter value. Optional, when omitted no default value, when used the two previous facet are bypassed.
+* [Upcoming feature - available in Git version] `outputs`: the list of global model variable names that will automatically be recorded for each simulation run
+* [Upcoming feature - available in Git version] `results`: the (relative) path to the file where global model variables specified in facet `outputs` will be saved 
 
 #### Examples:
 
@@ -74,6 +76,7 @@ method exploration with: [
 		["parameter1"::1.0, "parameter2":: 0.05],
 	];
 ```
+In the previous example, the explicit map defines 3 points to explore, each being made of parameter 1 and 2 values. There is no specific constraints about the content of each point (list in the map): it is possible to define first point with "parameter1" and "parameter2", while the second point is defined using "parameter3" and "parameter10".  
 
 An alternative is to put the list of points in a csv file, where each lines will stands for a point in the parameter space, each column defining a parameter.
 
@@ -96,7 +99,7 @@ In the next sub-sections we detail the various sampling methods modelers can use
 
 ### Exhaustive exploration of the parameter space: `factorial` sampling
 
-This is the default batch exploration sampling algorithm. It explores all the combination of parameter values in a sequential way.
+This is the default batch exploration sampling algorithm which is used when none of the facets `sampling`, `with` or `from` is used. It explores all the combination of parameter values in a sequential way.
 
 Example:
 
@@ -115,6 +118,24 @@ The order of the simulations depends on the order of the parameters. In our exam
 * evaporation\_rate = 0.1, diffusion\_rate = 1.0, (2 times)
 * evaporation\_rate = 0.2, diffusion\_rate = 0.1, (2 times)
 * ...
+
+When the `factorial` sampling is explicitly mentioned, Gama built a new combination of parameter values to explore taking into account facets `factorial` or `sample`. Priority is given to the facet `factorial` defining how many values will be picked for each parameter: when no `step` facet is attached to parameters, Gama choose value to explore according to the value passed as `factorial`
+
+```
+experiment exploration_with_explicit_factorial  type: batch repeat: 3 until: (food_gathered = food_placed ) or ( time > 400 ) {
+	method exploration sampling:"factorial" factorial:4;
+}
+```
+
+In the example above, each parameter will have 4 values, taken uniformly from `min` and `max` or within the `among`. 
+When the `sample` facet is used, Gama scattered the parameters to obtain a given number of point.
+
+```
+experiment exploration_with_sampled_factorial  type: batch repeat: 3 until: (food_gathered = food_placed ) or ( time > 400 ) {
+	method exploration sampling:"factorial" sample:100;
+}
+```
+In the example above, Parameters are spliced into _n_ values in order to get closer as possible to 100 points. For two parameters, it means 10 values for each, to obtain 100 possible combination of parameter values.
 
 ### random exploration of the parameter space: `uniform` sampling
 
@@ -156,7 +177,7 @@ experiment exploration type: batch until:( time > 5000 ) repeat:40 {
 
 Analysis methods provide statistical insights into the understanding of simulation model behavior. Contrary to mere exploration procedure, analysis methods refer in Gama to as statistical analysis of outputs based on input parameters; that is, sensitivity analysis. Gama embeds two types of such analysis : one to gauge the [impact of stochasticity](#stochastic-analysis-stochanalyse) and three other options to evaluate the contribution of parameters, i.e. [Sobol](#sobol-analysis-sobol), [Morris](#morris-analysis-morris) and [Beta_d](#beta-analysis-betad). 
 
-The first method relies on statistical tests to evaluate how much simulations output generated with the exact same input parameter values are correlated. Consequently modelers can decide, based on a correlation threshold of their choice, how many simulation replications they need to build coherent aggregated outputs (i.e. one that do not rely to much on stochastic discretion of results). More explanation is provided in the corresponding section. The other set of methods focuses on contribution of parameters over outputs variability. 
+The first method relies on statistical tests to evaluate how much simulations output generated with the exact same input parameter values are correlated. Consequently modelers can decide, based on a correlation threshold of their choice, how many simulation replications they need in order to build coherent aggregated outputs (i.e. one that do not rely on stochastically determined results). More explanation is provided in the corresponding section. The other set of methods focuses on contribution of parameters over outputs variability, usually called local sensitivity analysis. 
 
 Gama provides three different measurements of inputs contribution to outputs variability : the Sobol, Morris and Beta indexes. Each cover different aspect of output variability and provide various insight on parameters contribution. For instance Sobol depicts weights, whereas Morris proposes valence (i.e. positive or negative impacts) on parameters contributions. Beta index gains insight based on the general distribution of results, while the two other look at variance of results. More information to be found on corresponding sub-sections.
 
@@ -164,18 +185,19 @@ There is generic parameters of such methods, in particular the targeted `outputs
 
 #### Common facets of all analysis methods:
 * `outputs`: the list of output variables to analyse through the chosen method. Mandatory.
-* `report`: the path to the file where the results of the chosen method will be written. Mandatory.
+* `report`: the path to the file where the results of the chosen method will be written. If extension of the file is ".txt" it will output a human readable file, while for any other file extension, is will output a csv file that can easily be input in R or python script for visualisation. Mandatory.
 * `results`: the path to the file where the variable designated in `outputs` and the corresponding parameter values (point) will be written. Optional, when omitted no raw result report will be written.
 
 ### Stochastic Analysis: `stochanalyse`
 
-This method embedded three different index to measure the impact of stochastic processes. For each of them, given thresholds make it possible to outline the number of replicates required to satisfy statistical criteria such as p-value or student test. The three indicators are:
+This method embedded three different index to measure the impact of stochastic processes. For two of them, given thresholds make it possible to outline the number of replicates required to satisfy a given level of error or co-variance. The two corresponding indicators are:
 
-* student t test (see [Lee et al., 2015](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwii2v6Q4939AhVNTKQEHRt2AugQFnoECAcQAQ&url=https%3A%2F%2Fwww.jasss.org%2F18%2F4%2F4.html&usg=AOvVaw0XACedj9zAa5PFAL7ePiyG))
 * standard error (see [Bobachev and Morris, 2010](https://ieeexplore.ieee.org/abstract/document/5601895/))
 * coefficient of variation (see this [blog post](https://eracons.com/resources/mcs-post-processing) for neat concise explanation)
 
-Each measure is made _n_ times, one for each simulation point, with _n_ the value of facet `sample`, and _m_ replicates for each point, with _m_ the value of facet experiment `repeat`. It means that, we provide _n_ statistical tests, for which we have _m_ instance. The tests are conducted with 2 replicates, then 3, 4, etc. up to _m_; repeated _n_ times. Tests gives you correlation, error and variation indexes, for 2 to _m_ replicates, with various build-in thresholds to decide if test is successful on not. Those tests are repeated _n_ times to ensure that the test is not only processed on a particular configuration of the simulation, for example a point in the parameter space that emphasis or decrease stochastic processes. 
+Each measure is made _n_ times, one for each simulation point, with _n_ the value of facet `sample`, and _m_ replicates for each point, with _m_ the value of facet experiment `repeat`. It means that, we provide _n_ statistical tests, for which we have _m_ instances. The tests are conducted with 2 replicates, then 3, 4, etc. up to _m_; repeated _n_ times. Tests gives you correlation and error indexes, for 2 to _m_ replicates, with various build-in thresholds to decide if test is successful on not. Tests are repeated _n_ times to ensure that they are not processed on a particular configuration of the simulation, that is a point in the parameter space that do not over or under estimate the contribution of stochastic processes. 
+
+The third test is a power test based on [Seri and Secchi, 2017](https://doi.org/10.1007/978-3-319-66948-9_11). The statistical constraints are alpha=0.01 (aka p-value) and beta=0.05 (aka power test). According to the aforementioned publication, the results of such test is given according to a range of acceptable effect size (EF), which is a threshold of significant variation of the simulation output values. 
 
 #### Useful facets:
 * `sample`: the number of point of the parameter space to build. Optional, when omitted default value is 1.
@@ -197,7 +219,7 @@ In this example, 40 x 3 simulations will be run; stochastic indexes will be comp
 
 This is an implementation of the Sobol sensitivity analysis exploration. It is based on the implementation of the algorithm provided by http://moeaframework.org under the GPL GNU licence.
 
-Rational behind the Sobol sensitivity analysis can be found in Saltelli article (https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first, second and total ordered sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method). 
+Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first, second and total ordered sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method). 
 
 
 #### Useful facet:
@@ -213,7 +235,7 @@ experiment Sobol type: batch keep_seed:true until:( time > 5000 ) {
 
 ### Morris Analysis: `morris`
 
-The corresponding method is an implementation of the Morris sensitivity analysis exploration. It is a Java re-implementation of the R package [sensitivity](https://cran.r-project.org/web/packages/sensitivity/index.html) and proposes two main feature : the sampling method and a sensitivity analysis, both attached to the statement `morris` (both as the name of an analysis method and a keyword to define a sampling method).
+The corresponding method is an implementation of the Morris sensitivity analysis exploration. It is a Java re-implementation of the R package [sensitivity](https://cran.r-project.org/web/packages/sensitivity/index.html) and proposes two main feature: the sampling method and a sensitivity analysis, both attached to the statement `morris` (both as the name of an analysis method and a keyword to define a sampling method).
 
 Rational behind the Morris sensitivity analysis can be found in the [Morris's seminal article](https://www.tandfonline.com/doi/abs/10.1080/00401706.1991.10484804); more resources (including open access ones) can be found [here](https://www.sciencedirect.com/topics/engineering/morris-method). Compared to Sobol analysis, Morris does not include interaction effect between parameters but provide a positive/negative valence to the impact of parameters in addition to the magnitude of the contribution. In short, Morris analysis the contribution of parameter one factor at a time (OFAT), making it possible to elicit most impactful parameters, also giving insight on the direction of contribution of parameters, that is increasing the value of one parameter with a negative Morris index, will impact negatively the value of the outputs of interest.  
 
@@ -231,7 +253,7 @@ experiment Morris type: batch keep_seed:true until:( time > 5000 ) {
 
 ### Beta Analysis: `betad`
 
-This method corresponds to the proposed sensitivity analysis by [Baucells and Borgonovo](https://doi.org/10.1287/mnsc.2013.1719). Contrary to both Sobol and Morris SA methods, `betad` is not based on results variance but rely on the global distribution of results; which means that it includes full interactions between parameters in the assessment of one factor impact on the whole distribution of outputs. To put it simply, beta distribution evaluates how much variation on a parameter input will increase the maximum absolute differences 
+This method corresponds to the proposed sensitivity analysis by [Baucells and Borgonovo](https://doi.org/10.1287/mnsc.2013.1719). Contrary to both Sobol and Morris SA methods, `betad` is not based on results variance but rely on the global distribution of results; which means that it includes full interactions between parameters in the assessment of one factor impact on the whole distribution of outputs. To put it simply, beta distribution evaluates how much variation on a parameter input will increase the maximum absolute differences of the distribution of results.
 
 Most important contribution of this method is to provide a third evaluation which may push or hinder results from Morris and Sobol. Used together, the three method provides solid understanding of input contribution over outputs of interests.
 
