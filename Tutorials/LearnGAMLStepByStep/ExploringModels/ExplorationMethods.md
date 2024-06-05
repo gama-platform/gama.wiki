@@ -197,7 +197,9 @@ This method embedded three different index to measure the impact of stochastic p
 
 Each measure is made _n_ times, one for each simulation point, with _n_ the value of facet `sample`, and _m_ replicates for each point, with _m_ the value of facet experiment `repeat`. It means that, we provide _n_ statistical tests, for which we have _m_ instances. The tests are conducted with 2 replicates, then 3, 4, etc. up to _m_; repeated _n_ times. Tests gives you correlation and error indexes, for 2 to _m_ replicates, with various build-in thresholds to decide if test is successful on not. Tests are repeated _n_ times to ensure that they are not processed on a particular configuration of the simulation, that is a point in the parameter space that do not over or under estimate the contribution of stochastic processes. 
 
-The third test is a power test based on [Seri and Secchi, 2017](https://doi.org/10.1007/978-3-319-66948-9_11). The statistical constraints are alpha=0.01 (aka p-value) and beta=0.05 (aka power test). According to the aforementioned publication, the results of such test is given according to a range of acceptable effect size (EF), which is a threshold of significant variation of the simulation output values. 
+* power test (see [Seri and Secchi, 2017](https://doi.org/10.1007/978-3-319-66948-9_11)). 
+
+This procedure estimates the number of replicates based on identification of false-positive (Type I error) and false-negative (Type II error) in a Neyman-Pearson test. The statistical constraints are alpha=0.01 (aka p-value) and beta=0.05 (aka power test). According to the aforementioned publication, the results of such test is given according to a range of acceptable effect size (EF), which is a threshold of significant variation of the simulation output values. 
 
 #### Useful facets:
 * `sample`: the number of point of the parameter space to build. Optional, when omitted default value is 1.
