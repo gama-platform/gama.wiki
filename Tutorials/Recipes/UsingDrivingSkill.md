@@ -12,13 +12,6 @@ The use of the driving skill requires to use 3 skills:
 * **road skill**: dedicated to the definition of roads. It provides the road agents with variables and actions allowing to registers agents on the road.
 * **intersection skill**: dedicated to the definition of nodes. It provides the node agents with variables allowing to take into account the intersection of roads and the traffic signals.
 
-## Table of contents 
-
-* [Driving Skill](#driving-skill)
-  * [Structure of the network: road and road node skills](#structure-of-the-network-road-and-road-node-skills)
-  * [Driving skill](#driving-skill)
-  * [Application example](#application-example)
-
 
 ## Structure of the network: road and road_node skills
 
