@@ -124,8 +124,30 @@ The value of `parameters` should be formatted as follows:
 You can also add an ending condition to your simulation with the parameter `until`, the condition must be expressed in gaml.
 
 #### Answer from gama-server
-The `content` field of the response json sent by gama-server after processing this command will directly contain the `experiment_id` value stored as a string.
+If the loading process went well (the `type` field in the answer has a value of `CommandExecutedSuccessfully`), the `content` field of the response json sent by gama-server after processing this command will directly contain the `experiment_id` value stored as a string.
 The experiment id should be used in all the other commands to refer to that specific experiment in order to control it.
+
+In case the model could be compiled, you will receive an answer of type `UnableToExecuteRequest` and the `content` field will contain a json object describing the problems encountered. The field would be looking like this:
+```yaml
+{
+   "exception":"GamaCompilationFailedException",
+   "message":"The model couldn't be compiled because of compilation errors",
+   "errors":[ ... ] // contains a list of all the errors, warnings and info
+}
+```
+The list of `errors` is a list of json objects that look like this:
+```yaml
+{
+         "type":"Info", // The type can be "Info", "Warning" or "Error"
+         "message":"This definition of color supersedes the one in generic_species",// Here would be a string describing the issue
+         "code":"gaml.redefinition.info", // Here is a more detailed code associated with the problem
+         "data":[
+            "name"
+         ],// data would contain a list of strings also linked to the problem, unless you are developping the gama platform it probably won't make sense for you
+         "source":"D:\\gama.clients\\python\\examples\\predatorPrey.gaml" // source is the path to the file where the problem appears. It could be different than the loaded model because of imports
+},
+...
+```
 
 ### The `play` command
 
@@ -408,7 +430,7 @@ There is no `exp_id` field in those messages, because it is already included in 
 
 ### Errors and exceptions
 
-In addition to the error messages you can receive when directly requesting to execute a command (`MalformedRequest`, `UnableToExecuteRequest`) described in the [command answers](#command-answers) section, or the network errors that can be raised for external problems, it is possible that gama-server encounters an exception while running. In that case gama-server will send a json message formatted as described in the [Gama-server messages](#gama-server-messages) section, the two different types would either be `GamaServerError`, `RuntimeError` or `SimulationError` and the `content` field would be filled as follows:
+In addition to the error messages you can receive when directly requesting to execute a command (`MalformedRequest`, `UnableToExecuteRequest`) described in the [command answers](#command-answers) section, or the network errors that can be raised for external problems, it is possible that gama-server encounters an exception while running. In that case gama-server will send a json message formatted as described in the [Gama-server messages](#gama-server-messages) section, the three different types would either be `GamaServerError`, `RuntimeError` or `SimulationError` and the `content` field would be filled as follows:
 ```yaml
 {
   "exception": "The java class of the exception",
