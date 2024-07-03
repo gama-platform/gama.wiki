@@ -15,8 +15,8 @@ Here are detailed steps to create and configure a new GAMA plug-in.
   2. In the `New plug-in Project`/`Plug-in project` window:
      1. Choose as `name` the name of your plugin
      2. Check `Use default location`
-     3. Check `Create a Java Project
-     4. The project should be targeted to run with Eclipse
+     3. Check `Create a Java Project`
+     4. The project should be `targeted to run with` `Eclipse`
      5. `working set` is unchecked
      6. Click on `Next`
 
@@ -24,17 +24,17 @@ Here are detailed steps to create and configure a new GAMA plug-in.
 
   3. In the `New plug-in Project`/`Content` window:
      1. `ID`: could contain the name of your institution and/or your project, e.g. `irit.maelia.gaml.additions`
-     2. `Version`: 1.0.0.qualifier (this latter mention is important if you plan on distributing the plugin on GAMA update site)
-     3. `Name`: «This is my First Plugin.»
-     4. Uncheck `Generate an activator, a Java class that controls the plug-in's life cycle` ,
+     2. `Version`: `1.0.0.qualifier` (this latter mention is important if you plan on distributing the plugin on GAMA update site)
+     3. `Name`: `This is my First Plugin.`
+     4. Uncheck `Generate an activator`, a Java class that controls the plug-in's life cycle.
      5. Uncheck `This plug-in will make contributions to the UI`
-     6. Check `No` when it asks `Would you like to create a rich client application ?`
+     6. Check `No` when it asks if you would like to `create a rich client application?`
      7. Click on `Next`
 
      ![Annotation 2023-04-13 125516_NewPluginProject_1](https://user-images.githubusercontent.com/4437331/231737985-01040188-8ff9-4a85-b347-f6ae78d8a14a.png)
      
   4. In the `New plug-in Project`/`Templates` window:
-     1. Uncheck `Create a plug-in using one of the templates`
+     1. Uncheck `Create a plug-in using a template`
      2. Click on `Finish`
 
      ![Annotation 2023-04-13 125838_NewPluginProject_2](https://user-images.githubusercontent.com/4437331/231738745-6adda952-2b04-4488-b521-d4731e64c2c6.png)
@@ -42,7 +42,7 @@ Here are detailed steps to create and configure a new GAMA plug-in.
      3. Your plug-in has been created.
 
   5. Edit the file `Manifest.MF`:
-     1. From the Project Explorer pane, expand your plugin folder.
+     1. From the **Project Explorer** pane, expand your plugin folder.
      2. Click on the `META-INF` folder.
      3. Click on the `MANIFEST.MF` file.
 
@@ -68,7 +68,7 @@ Here are detailed steps to create and configure a new GAMA plug-in.
          2. Add in the `Classpath` all the additional libraries (`.jar` files) used in the project.
          
       8. Click on the `Extensions` tab to open the Extensions pane:       
-         * Click the Add button and add `gaml.extension`
+         * Click the `Add...` button and add `gaml.extension`
 
       ![Annotation 2023-04-13 183311_extensions](https://user-images.githubusercontent.com/4437331/231825988-e1227adf-b81f-43b2-bc9f-0b76da0ba0d4.png)
        
@@ -104,7 +104,7 @@ Here are detailed steps to create and configure a new GAMA plug-in.
       
    ![Annotation 2023-04-14 045929_refresh](https://user-images.githubusercontent.com/4437331/231931242-72263058-c751-4c46-b523-6e0d12b48fea.png)
  
-   10. Now, there should be a gaml directory. This gaml directory will later contain the package containing GamlAdditions.java, and other related files created after creating classes. If there is no package in the folder, try creating a class, then try to refresh or close the project and reopen it, or clean the projects by going into Project tabs, and clicking on clean.
+   10. Now, there should be a `gaml` directory. This gaml directory will later contain the package containing `GamlAdditions.java`, and other related files generated after creating classes. If there is no package in the folder, try creating a class, then try to `refresh` or `close` the project and reopen it, or `clean` the projects by going into `Project` tabs, and clicking on `clean`.
 
 The plug-in is ready to accept any addition to the GAML language, e.g. skills, actions, operators. To proceed to creating a skill click on this [link](DevelopingSkills).
 
