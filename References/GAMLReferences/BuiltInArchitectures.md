@@ -129,7 +129,6 @@ this architecture enables to define a behaviour using BDI. It is an implementati
 * **`thinking`** (list): the list of the last thoughts of the agent   
 * **`uncertainty_base`** (list): the uncertainty base of the agent   
 * **`use_emotions_architecture`** (boolean): indicates if emotions are automaticaly computed   
-* **`use_norms`** (boolean): indicates if the normative engine is used   
 * **`use_persistence`** (boolean): indicates if the persistence coefficient is computed with personality (false) or with the value given by the modeler   
 * **`use_personality`** (boolean): indicates if the personnality is used   
 * **`use_social_architecture`** (boolean): indicates if social relations are automaticaly computed 
@@ -301,11 +300,11 @@ add the social link to the social link base.
 	 
 #### **`add_subintention`**
 
-adds the predicates is in the desire base.
+adds the predicates in the desire base.
 
 * returns: bool 			
 * **`predicate`** (mental_state): the intention that receives the sub_intention 			
-* **`subintentions`** (predicate): the predicate to add as a subintention to the intention 			
+* **`subintention`** (predicate): the predicate to add as a subintention to the intention 			
 * **`add_as_desire`** (boolean): add the subintention as a desire as well (by default, false)  
 	 
 #### **`add_uncertainty`**
@@ -453,10 +452,10 @@ return the belief about the mental state in the belief base (if several, returns
 	 
 #### **`get_belief_with_name`**
 
-get the predicates is in the belief base (if several, returns the first one).
+get the predicate in the belief base (if several, returns the first one).
 
 * returns: mental_state 			
-* **`name`** (string): name of the predicate to check  
+* **`belief_name`** (string): name of the predicate to check  
 	 
 #### **`get_beliefs`**
 
@@ -474,10 +473,10 @@ get the list of bliefs in the belief base containing the mental state
 	 
 #### **`get_beliefs_with_name`**
 
-get the list of predicates is in the belief base with the given name.
+get the list of predicates in the belief base with the given name.
 
 * returns: list<mental_state> 			
-* **`name`** (string): name of the predicates to check  
+* **`belief_name`** (string): name of the predicates to check  
 	 
 #### **`get_current_intention`**
 
@@ -510,7 +509,7 @@ get the mental state is in the desire base (if several, returns the first one).
 get the predicates is in the belief base (if several, returns the first one).
 
 * returns: mental_state 			
-* **`name`** (string): name of the predicate to check  
+* **`desire_name`** (string): name of the predicate to check  
 	 
 #### **`get_desires`**
 
@@ -531,7 +530,7 @@ get the list of mental states is in the desire base
 get the list of predicates is in the belief base with the given name.
 
 * returns: list<mental_state> 			
-* **`name`** (string): name of the predicates to check  
+* **`desire_name`** (string): name of the predicates to check  
 	 
 #### **`get_emotion`**
 
@@ -545,7 +544,7 @@ get the emotion in the emotion base (if several, returns the first one).
 get the emotion is in the emotion base (if several, returns the first one).
 
 * returns: emotion 			
-* **`name`** (string): name of the emotion to check  
+* **`emotion_name`** (string): name of the emotion to check  
 	 
 #### **`get_ideal`**
 
@@ -580,7 +579,7 @@ get the mental state is in the intention base (if several, returns the first one
 get the predicates is in the belief base (if several, returns the first one).
 
 * returns: mental_state 			
-* **`name`** (string): name of the predicate to check  
+* **`intention_name`** (string): name of the predicate to check  
 	 
 #### **`get_intentions`**
 
@@ -601,7 +600,7 @@ get the list of mental state is in the intention base
 get the list of predicates is in the belief base with the given name.
 
 * returns: list<mental_state> 			
-* **`name`** (string): name of the predicates to check  
+* **`intention_name`** (string): name of the predicates to check  
 	 
 #### **`get_obligation`**
 
@@ -615,7 +614,7 @@ get the predicates in the obligation base (if several, returns the first one).
 get the first plan with the given name
 
 * returns: BDIPlan 			
-* **`name`** (string): the name of the planto get  
+* **`plan_name`** (string): the name of the plan to get  
 	 
 #### **`get_plans`**
 
@@ -670,7 +669,7 @@ check if the mental state is in the belief base.
 check if the predicate is in the belief base.
 
 * returns: bool 			
-* **`name`** (string): name of the predicate to check  
+* **`belief_name`** (string): name of the predicate to check  
 	 
 #### **`has_desire`**
 
@@ -691,7 +690,7 @@ check if the mental state is in the desire base.
 check if the prediate is in the desire base.
 
 * returns: bool 			
-* **`name`** (string): name of the predicate to check  
+* **`desire_name`** (string): name of the predicate to check  
 	 
 #### **`has_emotion`**
 
@@ -705,7 +704,7 @@ check if the emotion is in the belief base.
 check if the emotion is in the emotion base.
 
 * returns: bool 			
-* **`name`** (string): name of the emotion to check  
+* **`emotion_name`** (string): name of the emotion to check  
 	 
 #### **`has_ideal`**
 
@@ -726,7 +725,7 @@ check if the mental state is in the ideal base.
 check if the predicate is in the ideal base.
 
 * returns: bool 			
-* **`name`** (string): name of the predicate to check  
+* **`ideal_name`** (string): name of the predicate to check  
 	 
 #### **`has_obligation`**
 
@@ -768,7 +767,7 @@ check if the mental state is in the uncertainty base.
 check if the predicate is in the uncertainty base.
 
 * returns: bool 			
-* **`name`** (string): name of the uncertainty to check  
+* **`uncertainty_name`** (string): name of the uncertainty to check  
 	 
 #### **`is_current_intention`**
 
@@ -789,7 +788,7 @@ check if the mental state is the current intention (last entry of intention base
 tell if the current plan has the same name as tested
 
 * returns: bool 			
-* **`name`** (string): the name of the plan to test  
+* **`plan_name`** (string): the name of the plan to test  
 	 
 #### **`remove_all_beliefs`**
 

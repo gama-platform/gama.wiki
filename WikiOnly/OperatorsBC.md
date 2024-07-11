@@ -99,7 +99,7 @@ Note that due to the fact that actions are written by modelers, the general func
 ----
 
 ### BDI
-[add_values](OperatorsAA#add_values), [and](OperatorsAA#and), [eval_when](OperatorsDH#eval_when), [get_about](OperatorsDH#get_about), [get_agent](OperatorsDH#get_agent), [get_agent_cause](OperatorsDH#get_agent_cause), [get_belief_op](OperatorsDH#get_belief_op), [get_belief_with_name_op](OperatorsDH#get_belief_with_name_op), [get_beliefs_op](OperatorsDH#get_beliefs_op), [get_beliefs_with_name_op](OperatorsDH#get_beliefs_with_name_op), [get_current_intention_op](OperatorsDH#get_current_intention_op), [get_decay](OperatorsDH#get_decay), [get_desire_op](OperatorsDH#get_desire_op), [get_desire_with_name_op](OperatorsDH#get_desire_with_name_op), [get_desires_op](OperatorsDH#get_desires_op), [get_desires_with_name_op](OperatorsDH#get_desires_with_name_op), [get_dominance](OperatorsDH#get_dominance), [get_familiarity](OperatorsDH#get_familiarity), [get_ideal_op](OperatorsDH#get_ideal_op), [get_ideal_with_name_op](OperatorsDH#get_ideal_with_name_op), [get_ideals_op](OperatorsDH#get_ideals_op), [get_ideals_with_name_op](OperatorsDH#get_ideals_with_name_op), [get_intensity](OperatorsDH#get_intensity), [get_intention_op](OperatorsDH#get_intention_op), [get_intention_with_name_op](OperatorsDH#get_intention_with_name_op), [get_intentions_op](OperatorsDH#get_intentions_op), [get_intentions_with_name_op](OperatorsDH#get_intentions_with_name_op), [get_lifetime](OperatorsDH#get_lifetime), [get_liking](OperatorsDH#get_liking), [get_modality](OperatorsDH#get_modality), [get_obligation_op](OperatorsDH#get_obligation_op), [get_obligation_with_name_op](OperatorsDH#get_obligation_with_name_op), [get_obligations_op](OperatorsDH#get_obligations_op), [get_obligations_with_name_op](OperatorsDH#get_obligations_with_name_op), [get_plan_name](OperatorsDH#get_plan_name), [get_predicate](OperatorsDH#get_predicate), [get_solidarity](OperatorsDH#get_solidarity), [get_strength](OperatorsDH#get_strength), [get_super_intention](OperatorsDH#get_super_intention), [get_trust](OperatorsDH#get_trust), [get_truth](OperatorsDH#get_truth), [get_uncertainties_op](OperatorsDH#get_uncertainties_op), [get_uncertainties_with_name_op](OperatorsDH#get_uncertainties_with_name_op), [get_uncertainty_op](OperatorsDH#get_uncertainty_op), [get_uncertainty_with_name_op](OperatorsDH#get_uncertainty_with_name_op), [get_values](OperatorsDH#get_values), [has_belief_op](OperatorsDH#has_belief_op), [has_belief_with_name_op](OperatorsDH#has_belief_with_name_op), [has_desire_op](OperatorsDH#has_desire_op), [has_desire_with_name_op](OperatorsDH#has_desire_with_name_op), [has_ideal_op](OperatorsDH#has_ideal_op), [has_ideal_with_name_op](OperatorsDH#has_ideal_with_name_op), [has_intention_op](OperatorsDH#has_intention_op), [has_intention_with_name_op](OperatorsDH#has_intention_with_name_op), [has_obligation_op](OperatorsDH#has_obligation_op), [has_obligation_with_name_op](OperatorsDH#has_obligation_with_name_op), [has_uncertainty_op](OperatorsDH#has_uncertainty_op), [has_uncertainty_with_name_op](OperatorsDH#has_uncertainty_with_name_op), [new_emotion](OperatorsNR#new_emotion), [new_mental_state](OperatorsNR#new_mental_state), [new_predicate](OperatorsNR#new_predicate), [new_social_link](OperatorsNR#new_social_link), [not](OperatorsNR#not), [or](OperatorsNR#or), [set_about](OperatorsSZ#set_about), [set_agent](OperatorsSZ#set_agent), [set_agent_cause](OperatorsSZ#set_agent_cause), [set_decay](OperatorsSZ#set_decay), [set_dominance](OperatorsSZ#set_dominance), [set_familiarity](OperatorsSZ#set_familiarity), [set_intensity](OperatorsSZ#set_intensity), [set_lifetime](OperatorsSZ#set_lifetime), [set_liking](OperatorsSZ#set_liking), [set_modality](OperatorsSZ#set_modality), [set_predicate](OperatorsSZ#set_predicate), [set_solidarity](OperatorsSZ#set_solidarity), [set_strength](OperatorsSZ#set_strength), [set_trust](OperatorsSZ#set_trust), [set_truth](OperatorsSZ#set_truth), [with_values](OperatorsSZ#with_values), 
+[add_values](OperatorsAA#add_values), [and](OperatorsAA#and), [eval_when](OperatorsDH#eval_when), [get_agent](OperatorsDH#get_agent), [get_belief_op](OperatorsDH#get_belief_op), [get_belief_with_name_op](OperatorsDH#get_belief_with_name_op), [get_beliefs_op](OperatorsDH#get_beliefs_op), [get_beliefs_with_name_op](OperatorsDH#get_beliefs_with_name_op), [get_current_intention_op](OperatorsDH#get_current_intention_op), [get_desire_op](OperatorsDH#get_desire_op), [get_desire_with_name_op](OperatorsDH#get_desire_with_name_op), [get_desires_op](OperatorsDH#get_desires_op), [get_desires_with_name_op](OperatorsDH#get_desires_with_name_op), [get_ideal_op](OperatorsDH#get_ideal_op), [get_ideal_with_name_op](OperatorsDH#get_ideal_with_name_op), [get_ideals_op](OperatorsDH#get_ideals_op), [get_ideals_with_name_op](OperatorsDH#get_ideals_with_name_op), [get_intention_op](OperatorsDH#get_intention_op), [get_intention_with_name_op](OperatorsDH#get_intention_with_name_op), [get_intentions_op](OperatorsDH#get_intentions_op), [get_intentions_with_name_op](OperatorsDH#get_intentions_with_name_op), [get_obligation_op](OperatorsDH#get_obligation_op), [get_obligation_with_name_op](OperatorsDH#get_obligation_with_name_op), [get_obligations_op](OperatorsDH#get_obligations_op), [get_obligations_with_name_op](OperatorsDH#get_obligations_with_name_op), [get_plan_name](OperatorsDH#get_plan_name), [get_uncertainties_op](OperatorsDH#get_uncertainties_op), [get_uncertainties_with_name_op](OperatorsDH#get_uncertainties_with_name_op), [get_uncertainty_op](OperatorsDH#get_uncertainty_op), [get_uncertainty_with_name_op](OperatorsDH#get_uncertainty_with_name_op), [has_belief_op](OperatorsDH#has_belief_op), [has_belief_with_name_op](OperatorsDH#has_belief_with_name_op), [has_desire_op](OperatorsDH#has_desire_op), [has_desire_with_name_op](OperatorsDH#has_desire_with_name_op), [has_ideal_op](OperatorsDH#has_ideal_op), [has_ideal_with_name_op](OperatorsDH#has_ideal_with_name_op), [has_intention_op](OperatorsDH#has_intention_op), [has_intention_with_name_op](OperatorsDH#has_intention_with_name_op), [has_obligation_op](OperatorsDH#has_obligation_op), [has_obligation_with_name_op](OperatorsDH#has_obligation_with_name_op), [has_uncertainty_op](OperatorsDH#has_uncertainty_op), [has_uncertainty_with_name_op](OperatorsDH#has_uncertainty_with_name_op), [new_emotion](OperatorsNR#new_emotion), [new_mental_state](OperatorsNR#new_mental_state), [new_predicate](OperatorsNR#new_predicate), [new_social_link](OperatorsNR#new_social_link), [not](OperatorsNR#not), [or](OperatorsNR#or), [set_lifetime](OperatorsSZ#set_lifetime), [set_modality](OperatorsSZ#set_modality), [set_predicate](OperatorsSZ#set_predicate), [set_strength](OperatorsSZ#set_strength), [with_about](OperatorsSZ#with_about), [with_agent](OperatorsSZ#with_agent), [with_agent_cause](OperatorsSZ#with_agent_cause), [with_decay](OperatorsSZ#with_decay), [with_dominance](OperatorsSZ#with_dominance), [with_familiarity](OperatorsSZ#with_familiarity), [with_intensity](OperatorsSZ#with_intensity), [with_liking](OperatorsSZ#with_liking), [with_solidarity](OperatorsSZ#with_solidarity), [with_trust](OperatorsSZ#with_trust), [with_truth](OperatorsSZ#with_truth), [with_values](OperatorsSZ#with_values), 
 
 ----
 
@@ -149,7 +149,7 @@ Note that due to the fact that actions are written by modelers, the general func
 ----
 
 ### Files-related operators
-[agent_file](OperatorsAA#agent_file), [copy_file](OperatorsBC#copy_file), [crs](OperatorsBC#crs), [csv_file](OperatorsBC#csv_file), [delete_file](OperatorsDH#delete_file), [dxf_file](OperatorsDH#dxf_file), [evaluate_sub_model](OperatorsDH#evaluate_sub_model), [file_exists](OperatorsDH#file_exists), [folder](OperatorsDH#folder), [folder_exists](OperatorsDH#folder_exists), [gaml_file](OperatorsDH#gaml_file), [geojson_file](OperatorsDH#geojson_file), [get](OperatorsDH#get), [gif_file](OperatorsDH#gif_file), [gml_file](OperatorsDH#gml_file), [graph6_file](OperatorsDH#graph6_file), [graphdimacs_file](OperatorsDH#graphdimacs_file), [graphdot_file](OperatorsDH#graphdot_file), [graphgexf_file](OperatorsDH#graphgexf_file), [graphgml_file](OperatorsDH#graphgml_file), [graphml_file](OperatorsDH#graphml_file), [graphtsplib_file](OperatorsDH#graphtsplib_file), [grid_file](OperatorsDH#grid_file), [image_file](OperatorsIM#image_file), [is_agent](OperatorsIM#is_agent), [is_csv](OperatorsIM#is_csv), [is_dxf](OperatorsIM#is_dxf), [is_gaml](OperatorsIM#is_gaml), [is_geojson](OperatorsIM#is_geojson), [is_gif](OperatorsIM#is_gif), [is_gml](OperatorsIM#is_gml), [is_graph6](OperatorsIM#is_graph6), [is_graphdimacs](OperatorsIM#is_graphdimacs), [is_graphdot](OperatorsIM#is_graphdot), [is_graphgexf](OperatorsIM#is_graphgexf), [is_graphgml](OperatorsIM#is_graphgml), [is_graphml](OperatorsIM#is_graphml), [is_graphtsplib](OperatorsIM#is_graphtsplib), [is_grid](OperatorsIM#is_grid), [is_image](OperatorsIM#is_image), [is_json](OperatorsIM#is_json), [is_obj](OperatorsIM#is_obj), [is_osm](OperatorsIM#is_osm), [is_pgm](OperatorsIM#is_pgm), [is_property](OperatorsIM#is_property), [is_shape](OperatorsIM#is_shape), [is_simulation](OperatorsIM#is_simulation), [is_svg](OperatorsIM#is_svg), [is_text](OperatorsIM#is_text), [is_threeds](OperatorsIM#is_threeds), [is_xml](OperatorsIM#is_xml), [json_file](OperatorsIM#json_file), [new_folder](OperatorsNR#new_folder), [obj_file](OperatorsNR#obj_file), [osm_file](OperatorsNR#osm_file), [pgm_file](OperatorsNR#pgm_file), [property_file](OperatorsNR#property_file), [read](OperatorsNR#read), [rename_file](OperatorsNR#rename_file), [shape_file](OperatorsSZ#shape_file), [simulation_file](OperatorsSZ#simulation_file), [step_sub_model](OperatorsSZ#step_sub_model), [svg_file](OperatorsSZ#svg_file), [text_file](OperatorsSZ#text_file), [threeds_file](OperatorsSZ#threeds_file), [unzip](OperatorsSZ#unzip), [writable](OperatorsSZ#writable), [xml_file](OperatorsSZ#xml_file), [zip](OperatorsSZ#zip), 
+[agent_file](OperatorsAA#agent_file), [copy_file](OperatorsBC#copy_file), [crs](OperatorsBC#crs), [csv_file](OperatorsBC#csv_file), [delete_file](OperatorsDH#delete_file), [dxf_file](OperatorsDH#dxf_file), [evaluate_sub_model](OperatorsDH#evaluate_sub_model), [file_exists](OperatorsDH#file_exists), [flush_all_files](OperatorsDH#flush_all_files), [folder](OperatorsDH#folder), [folder_exists](OperatorsDH#folder_exists), [gaml_file](OperatorsDH#gaml_file), [geojson_file](OperatorsDH#geojson_file), [get](OperatorsDH#get), [gif_file](OperatorsDH#gif_file), [gml_file](OperatorsDH#gml_file), [graph6_file](OperatorsDH#graph6_file), [graphdimacs_file](OperatorsDH#graphdimacs_file), [graphdot_file](OperatorsDH#graphdot_file), [graphgexf_file](OperatorsDH#graphgexf_file), [graphgml_file](OperatorsDH#graphgml_file), [graphml_file](OperatorsDH#graphml_file), [graphtsplib_file](OperatorsDH#graphtsplib_file), [grid_file](OperatorsDH#grid_file), [image_file](OperatorsIM#image_file), [is_agent](OperatorsIM#is_agent), [is_csv](OperatorsIM#is_csv), [is_dxf](OperatorsIM#is_dxf), [is_gaml](OperatorsIM#is_gaml), [is_geojson](OperatorsIM#is_geojson), [is_gif](OperatorsIM#is_gif), [is_gml](OperatorsIM#is_gml), [is_graph6](OperatorsIM#is_graph6), [is_graphdimacs](OperatorsIM#is_graphdimacs), [is_graphdot](OperatorsIM#is_graphdot), [is_graphgexf](OperatorsIM#is_graphgexf), [is_graphgml](OperatorsIM#is_graphgml), [is_graphml](OperatorsIM#is_graphml), [is_graphtsplib](OperatorsIM#is_graphtsplib), [is_grid](OperatorsIM#is_grid), [is_image](OperatorsIM#is_image), [is_json](OperatorsIM#is_json), [is_obj](OperatorsIM#is_obj), [is_osm](OperatorsIM#is_osm), [is_pgm](OperatorsIM#is_pgm), [is_property](OperatorsIM#is_property), [is_shape](OperatorsIM#is_shape), [is_simulation](OperatorsIM#is_simulation), [is_svg](OperatorsIM#is_svg), [is_text](OperatorsIM#is_text), [is_threeds](OperatorsIM#is_threeds), [is_xml](OperatorsIM#is_xml), [json_file](OperatorsIM#json_file), [new_folder](OperatorsNR#new_folder), [obj_file](OperatorsNR#obj_file), [osm_file](OperatorsNR#osm_file), [pgm_file](OperatorsNR#pgm_file), [property_file](OperatorsNR#property_file), [read](OperatorsNR#read), [rename_file](OperatorsNR#rename_file), [shape_file](OperatorsSZ#shape_file), [simulation_file](OperatorsSZ#simulation_file), [step_sub_model](OperatorsSZ#step_sub_model), [svg_file](OperatorsSZ#svg_file), [text_file](OperatorsSZ#text_file), [threeds_file](OperatorsSZ#threeds_file), [unzip](OperatorsSZ#unzip), [writable](OperatorsSZ#writable), [xml_file](OperatorsSZ#xml_file), [zip](OperatorsSZ#zip), 
 
 ----
 
@@ -402,12 +402,13 @@ float var1 <- beta_index(graphEpidemio); // var1 equals the beta index of the gr
 
 
 ### `between`
+   Same signification as [copy_between](OperatorsBC#copy_between)
 
 #### Possible uses: 
   * `date` **`between`** `date` --->  `bool`
   * **`between`** (`date` , `date`) --->  `bool`
-  * **`between`** (`float`, `float`, `float`) --->  `bool`
   * **`between`** (`date`, `date`, `date`) --->  `bool`
+  * **`between`** (`float`, `float`, `float`) --->  `bool`
   * **`between`** (`int`, `int`, `int`) --->  `bool`
   * **`between`** (`any expression`, `date`, `date`) --->  `bool` 
 
@@ -509,7 +510,7 @@ int var0 <- binomial(15,0.6); // var0 equals a random positive integer
       
 
 
-**See also:** [gamma_rnd](OperatorsDH#gamma_rnd), [gauss_rnd](OperatorsDH#gauss_rnd), [lognormal_rnd](OperatorsIM#lognormal_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), 
+**See also:** [gamma_rnd](OperatorsDH#gamma_rnd), [gauss_rnd](OperatorsDH#gauss_rnd), [lognormal_rnd](OperatorsIM#lognormal_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [gauss](OperatorsDH#gauss), 
     	
 ----
 
@@ -592,14 +593,14 @@ Blend two colors with an optional ratio (c1 `*` r + c2 `*` (1 - r)) between 0 an
   * If the ratio is omitted, an even blend is done 
   
 ``` 
-rgb var0 <- blend(#red, #blue); // var0 equals to a color very close to the purple
+rgb var1 <- blend(#red, #blue); // var1 equals to a color very close to the purple
 ``` 
 
 
 
 #### Examples: 
 ``` 
-rgb var1 <- blend(#red, #blue, 0.3); // var1 equals to a color between the purple and the blue
+rgb var0 <- blend(#red, #blue, 0.3); // var0 equals to a color between the purple and the blue
 ```
       
 
@@ -640,8 +641,8 @@ image var0 <- blend(img1, img2, 0.3); // var0 equals to a composed image with th
   * **`blurred`** (`image` , `int`) --->  `image` 
 
 #### Result: 
-Application of a blurrying filter to the image passed in parameter. This operation can be applied multiple times. The original image is left untouched
 Application of a blurrying filter to the image passed in parameter. This operation is applied multiple times if the last argument is > 0. The original image is left untouched
+Application of a blurrying filter to the image passed in parameter. This operation can be applied multiple times. The original image is left untouched
     	
 ----
 
@@ -681,9 +682,9 @@ the center of the box is by default the location of the current agent in which h
 
 #### Examples: 
 ``` 
-geometry var0 <- box({10, 5 , 5}); // var0 equals a geometry as a rectangle with width = 10, height = 5 depth= 5. 
-float var1 <-  (box({10, 10 , 5}) at_location point(50,50,0)).location.y; // var1 equals 50.0 
-geometry var2 <- box(10, 5 , 5); // var2 equals a geometry as a rectangle with width = 10, height = 5 depth= 5.
+geometry var0 <- box(10, 5 , 5); // var0 equals a geometry as a rectangle with width = 10, height = 5 depth= 5. 
+geometry var1 <- box({10, 5 , 5}); // var1 equals a geometry as a rectangle with width = 10, height = 5 depth= 5. 
+float var2 <-  (box({10, 10 , 5}) at_location point(50,50,0)).location.y; // var2 equals 50.0
 ```
       
 
@@ -1006,19 +1007,19 @@ the center of the circle is by default the location of the current agent in whic
   * When circle is used with 2 operands, the second one is the center of the created circle. 
   
 ``` 
-geometry var0 <- circle(10,{80,30}); // var0 equals a geometry as a circle of radius 10, the center will be in the location {80,30}.
+geometry var1 <- circle(10,{80,30}); // var1 equals a geometry as a circle of radius 10, the center will be in the location {80,30}.
 ``` 
 
 
 
 #### Examples: 
 ``` 
-geometry var1 <- circle(10); // var1 equals a geometry as a circle of radius 10.
+geometry var0 <- circle(10); // var0 equals a geometry as a circle of radius 10.
 ```
       
 
 
-**See also:** [around](OperatorsAA#around), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), 
+**See also:** [around](OperatorsAA#around), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [pyramid](OperatorsNR#pyramid), [squircle](OperatorsSZ#squircle), [cube](OperatorsBC#cube), [box](OperatorsBC#box), [plan](OperatorsNR#plan), [polyhedron](OperatorsNR#polyhedron), [ellipse](OperatorsDH#ellipse), [geometry_collection](OperatorsDH#geometry_collection), [cross](OperatorsBC#cross), [elliptical_arc](OperatorsDH#elliptical_arc), [hexagon](OperatorsDH#hexagon), [arc](OperatorsAA#arc), [curve](OperatorsBC#curve), 
     	
 ----
 
@@ -1103,7 +1104,7 @@ list<point> var0 <- geom1 closest_points_with(geom2); // var0 equals [pt1, pt2] 
       
 
 
-**See also:** [any_location_in](OperatorsAA#any_location_in), [any_point_in](OperatorsAA#any_point_in), [farthest_point_to](OperatorsDH#farthest_point_to), [points_at](OperatorsNR#points_at), 
+**See also:** [any_location_in](OperatorsAA#any_location_in), [any_point_in](OperatorsAA#any_point_in), [farthest_point_to](OperatorsDH#farthest_point_to), [points_at](OperatorsNR#points_at), [centroid](OperatorsBC#centroid), [points_along](OperatorsNR#points_along), [points_on](OperatorsNR#points_on), 
     	
 ----
 
@@ -1119,23 +1120,23 @@ list<point> var0 <- geom1 closest_points_with(geom2); // var0 equals [pt1, pt2] 
   * **`closest_to`** (`container<unknown,geometry>`, `geometry`, `int`) --->  `list<geometry>` 
 
 #### Result: 
-An agent or a geometry among the left-operand list of agents, species or meta-population (addition of species), the closest to the operand (casted as a geometry).
-The N agents or geometries among the left-operand list of agents, species or meta-population (addition of species), that are the closest to the operand (casted as a geometry).  
+The N agents or geometries among the left-operand list of agents, species or meta-population (addition of species), that are the closest to the operand (casted as a geometry).
+An agent or a geometry among the left-operand list of agents, species or meta-population (addition of species), the closest to the operand (casted as a geometry).  
 
 #### Comment: 
 the distance is computed in the topology of the calling agent (the agent in which this operator is used), with the distance algorithm specific to the topology.the distance is computed in the topology of the calling agent (the agent in which this operator is used), with the distance algorithm specific to the topology.
 
 #### Examples: 
 ``` 
-geometry var0 <- [ag1, ag2, ag3] closest_to(self); // var0 equals return the closest agent among ag1, ag2 and ag3 to the agent applying the operator. 
-(species1 + species2) closest_to self 
-list<geometry> var2 <- [ag1, ag2, ag3] closest_to(self, 2); // var2 equals return the 2 closest agents among ag1, ag2 and ag3 to the agent applying the operator. 
-(species1 + species2) closest_to (self, 5)
+list<geometry> var0 <- [ag1, ag2, ag3] closest_to(self, 2); // var0 equals return the 2 closest agents among ag1, ag2 and ag3 to the agent applying the operator. 
+(species1 + species2) closest_to (self, 5) 
+geometry var2 <- [ag1, ag2, ag3] closest_to(self); // var2 equals return the closest agent among ag1, ag2 and ag3 to the agent applying the operator. 
+(species1 + species2) closest_to self
 ```
       
 
 
-**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [inside](OperatorsIM#inside), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), 
+**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [inside](OperatorsIM#inside), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [partially_overlapping](OperatorsNR#partially_overlapping), [covering](OperatorsBC#covering), [agents_crossing](OperatorsAA#agents_crossing), [farthest_to](OperatorsDH#farthest_to), [at_distance](OperatorsAA#at_distance), [agents_at_distance](OperatorsAA#agents_at_distance), [crossing](OperatorsBC#crossing), [touching](OperatorsSZ#touching), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), [agents_touching](OperatorsAA#agents_touching), [agents_covering](OperatorsAA#agents_covering), [agent_farthest_to](OperatorsAA#agent_farthest_to), 
     	
 ----
 
@@ -1215,7 +1216,7 @@ list<list<unknown>> var0 <- columns_list(matrix([["el11","el12","el13"],["el21",
       
 
 
-**See also:** [rows_list](OperatorsNR#rows_list), 
+**See also:** [rows_list](OperatorsNR#rows_list), [row_at](OperatorsNR#row_at), 
     	
 ----
 
@@ -1281,7 +1282,7 @@ geometry var1 <- cone({0, 45}); // var1 equals a geometry as a cone with min ang
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [sphere](OperatorsSZ#sphere), [pyramid](OperatorsNR#pyramid), [squircle](OperatorsSZ#squircle), [cube](OperatorsBC#cube), [box](OperatorsBC#box), [plan](OperatorsNR#plan), [polyhedron](OperatorsNR#polyhedron), [ellipse](OperatorsDH#ellipse), [geometry_collection](OperatorsDH#geometry_collection), [teapot](OperatorsSZ#teapot), [cross](OperatorsBC#cross), [elliptical_arc](OperatorsDH#elliptical_arc), [hexagon](OperatorsDH#hexagon), [cylinder](OperatorsBC#cylinder), [arc](OperatorsAA#arc), [curve](OperatorsBC#curve), [cone3D](OperatorsBC#cone3d), 
     	
 ----
 
@@ -1327,20 +1328,20 @@ geometry var0 <- cone3D(10.0,5.0); // var0 equals a geometry as a cone with a ba
   * **`connected_components_of`** (`graph` , `bool`) --->  `list<list>` 
 
 #### Result: 
-returns the connected components of a graph, i.e. the list of all edges (if the boolean is true) or vertices (if the boolean is false) that are in the connected components. 
-returns the connected components of a graph, i.e. the list of all vertices that are in the maximally connected component together with the specified vertex.
+returns the connected components of a graph, i.e. the list of all vertices that are in the maximally connected component together with the specified vertex. 
+returns the connected components of a graph, i.e. the list of all edges (if the boolean is true) or vertices (if the boolean is false) that are in the connected components.
 
 #### Examples: 
 ``` 
-graph my_graph2 <- graph([]); 
-list<list> var1 <- connected_components_of (my_graph2, true); // var1 equals the list of all the components as list 
 graph my_graph <- graph([]); 
-list<list> var3 <- connected_components_of (my_graph); // var3 equals the list of all the components as list
+list<list> var1 <- connected_components_of (my_graph); // var1 equals the list of all the components as list 
+graph my_graph2 <- graph([]); 
+list<list> var3 <- connected_components_of (my_graph2, true); // var3 equals the list of all the components as list
 ```
       
 
 
-**See also:** [alpha_index](OperatorsAA#alpha_index), [connectivity_index](OperatorsBC#connectivity_index), [nb_cycles](OperatorsNR#nb_cycles), 
+**See also:** [alpha_index](OperatorsAA#alpha_index), [connectivity_index](OperatorsBC#connectivity_index), [nb_cycles](OperatorsNR#nb_cycles), [main_connected_component](OperatorsIM#main_connected_component), 
     	
 ----
 
@@ -1364,7 +1365,7 @@ float var1 <- connectivity_index(graphEpidemio); // var1 equals the connectivity
       
 
 
-**See also:** [alpha_index](OperatorsAA#alpha_index), [beta_index](OperatorsBC#beta_index), [gamma_index](OperatorsDH#gamma_index), [nb_cycles](OperatorsNR#nb_cycles), 
+**See also:** [alpha_index](OperatorsAA#alpha_index), [beta_index](OperatorsBC#beta_index), [gamma_index](OperatorsDH#gamma_index), [nb_cycles](OperatorsNR#nb_cycles), [connected_components_of](OperatorsBC#connected_components_of), 
     	
 ----
 
@@ -1389,10 +1390,10 @@ casts the operand in a container object.
 ### `contains`
 
 #### Possible uses: 
-  * `container<KeyType,ValueType>` **`contains`** `unknown` --->  `bool`
-  * **`contains`** (`container<KeyType,ValueType>` , `unknown`) --->  `bool`
   * `string` **`contains`** `string` --->  `bool`
-  * **`contains`** (`string` , `string`) --->  `bool` 
+  * **`contains`** (`string` , `string`) --->  `bool`
+  * `container<KeyType,ValueType>` **`contains`** `unknown` --->  `bool`
+  * **`contains`** (`container<KeyType,ValueType>` , `unknown`) --->  `bool` 
 
 #### Result: 
 true, if the container contains the right operand, false otherwise. 'contains' can also be written 'contains_value'. On graphs, it is equivalent to calling 'contains_edge'  
@@ -1401,29 +1402,29 @@ true, if the container contains the right operand, false otherwise. 'contains' c
 the contains operator behavior depends on the nature of the operand
 
 #### Special cases:     
+  * if both operands are strings, returns true if the right-hand operand contains the right-hand pattern;    
   * if it is a map, contains, which can also be written 'contains_value', returns true if the operand is a value of the map    
   * if it is a pair, contains_key returns true if the operand is equal to the value of the pair    
   * if it is a file, contains returns true it the operand is contained in the file content    
   * if it is a population, contains returns true if the operand is an agent of the population, false otherwise    
   * if it is a graph, contains can be written 'contains_edge' and  returns true if the operand is an edge of the graph, false otherwise (use 'contains_node' for testing the presence of a node)    
-  * if both operands are strings, returns true if the right-hand operand contains the right-hand pattern;    
   * if it is a list or a matrix, contains returns true if the list or matrix contains the right operand 
   
 ``` 
-bool var0 <- [1, 2, 3] contains 2; // var0 equals true 
-bool var1 <- [{1,2}, {3,4}, {5,6}] contains {3,4}; // var1 equals true
+bool var1 <- [1, 2, 3] contains 2; // var1 equals true 
+bool var2 <- [{1,2}, {3,4}, {5,6}] contains {3,4}; // var2 equals true
 ``` 
 
 
 
 #### Examples: 
 ``` 
-bool var2 <- 'abcded' contains 'bc'; // var2 equals true
+bool var0 <- 'abcded' contains 'bc'; // var0 equals true
 ```
       
 
 
-**See also:** [contains_all](OperatorsBC#contains_all), [contains_any](OperatorsBC#contains_any), [contains_key](OperatorsBC#contains_key), 
+**See also:** [contains_all](OperatorsBC#contains_all), [contains_any](OperatorsBC#contains_any), [contains_key](OperatorsBC#contains_key), [one_of](OperatorsNR#one_of), [in](OperatorsIM#in), 
     	
 ----
 
@@ -1434,10 +1435,10 @@ bool var2 <- 'abcded' contains 'bc'; // var2 equals true
 ### `contains_all`
 
 #### Possible uses: 
-  * `container` **`contains_all`** `container` --->  `bool`
-  * **`contains_all`** (`container` , `container`) --->  `bool`
   * `string` **`contains_all`** `list` --->  `bool`
-  * **`contains_all`** (`string` , `list`) --->  `bool` 
+  * **`contains_all`** (`string` , `list`) --->  `bool`
+  * `container` **`contains_all`** `container` --->  `bool`
+  * **`contains_all`** (`container` , `container`) --->  `bool` 
 
 #### Result: 
 true if the left operand contains all the elements of the right operand, false otherwise  
@@ -1450,22 +1451,22 @@ the definition of contains depends on the container
   * if the left-operand is a string, test whether the string contains all the element of the list; 
   
 ``` 
-bool var4 <- "abcabcabc" contains_all ["ca","xy"]; // var4 equals false
+bool var0 <- "abcabcabc" contains_all ["ca","xy"]; // var0 equals false
 ``` 
 
 
 
 #### Examples: 
 ``` 
-bool var0 <- [1,2,3,4,5,6] contains_all [2,4]; // var0 equals true  
-bool var1 <- [1,2,3,4,5,6] contains_all [2,8]; // var1 equals false 
-bool var2 <- [1::2, 3::4, 5::6] contains_all [1,3]; // var2 equals false  
-bool var3 <- [1::2, 3::4, 5::6] contains_all [2,4]; // var3 equals true
+bool var1 <- [1,2,3,4,5,6] contains_all [2,4]; // var1 equals true  
+bool var2 <- [1,2,3,4,5,6] contains_all [2,8]; // var2 equals false 
+bool var3 <- [1::2, 3::4, 5::6] contains_all [1,3]; // var3 equals false  
+bool var4 <- [1::2, 3::4, 5::6] contains_all [2,4]; // var4 equals true
 ```
       
 
 
-**See also:** [contains](OperatorsBC#contains), [contains_any](OperatorsBC#contains_any), 
+**See also:** [contains](OperatorsBC#contains), [contains_any](OperatorsBC#contains_any), [contains_key](OperatorsBC#contains_key), [at](OperatorsAA#at), 
     	
 ----
 
@@ -1501,7 +1502,7 @@ bool var4 <- [1::2, 3::4, 5::6] contains_any [2,4]; // var4 equals true
       
 
 
-**See also:** [contains](OperatorsBC#contains), [contains_all](OperatorsBC#contains_all), 
+**See also:** [contains](OperatorsBC#contains), [contains_all](OperatorsBC#contains_all), [contains_key](OperatorsBC#contains_key), [at](OperatorsAA#at), 
     	
 ----
 
@@ -1512,10 +1513,10 @@ bool var4 <- [1::2, 3::4, 5::6] contains_any [2,4]; // var4 equals true
 ### `contains_edge`
 
 #### Possible uses: 
-  * `graph` **`contains_edge`** `pair` --->  `bool`
-  * **`contains_edge`** (`graph` , `pair`) --->  `bool`
   * `graph` **`contains_edge`** `unknown` --->  `bool`
-  * **`contains_edge`** (`graph` , `unknown`) --->  `bool` 
+  * **`contains_edge`** (`graph` , `unknown`) --->  `bool`
+  * `graph` **`contains_edge`** `pair` --->  `bool`
+  * **`contains_edge`** (`graph` , `pair`) --->  `bool` 
 
 #### Result: 
 returns true if the graph(left-hand operand) contains the given edge (righ-hand operand), false otherwise
@@ -1525,7 +1526,7 @@ returns true if the graph(left-hand operand) contains the given edge (righ-hand 
   * if the right-hand operand is a pair, returns true if it exists an edge between the two elements of the pair in the graph 
   
 ``` 
-bool var0 <- graphEpidemio contains_edge (node(0)::node(3)); // var0 equals true
+bool var2 <- graphEpidemio contains_edge (node(0)::node(3)); // var2 equals true
 ``` 
 
 
@@ -1533,7 +1534,7 @@ bool var0 <- graphEpidemio contains_edge (node(0)::node(3)); // var0 equals true
 #### Examples: 
 ``` 
 graph graphFromMap <-  as_edge_graph([{1,5}::{12,45},{12,45}::{34,56}]); 
-bool var2 <- graphFromMap contains_edge link({1,5},{12,45}); // var2 equals true
+bool var1 <- graphFromMap contains_edge link({1,5},{12,45}); // var1 equals true
 ```
       
 
@@ -1679,8 +1680,8 @@ returns a copy of the operand.
 ### `copy_between`
 
 #### Possible uses: 
-  * **`copy_between`** (`string`, `int`, `int`) --->  `string`
-  * **`copy_between`** (`list`, `int`, `int`) --->  `list` 
+  * **`copy_between`** (`list`, `int`, `int`) --->  `list`
+  * **`copy_between`** (`string`, `int`, `int`) --->  `string` 
 
 #### Result: 
 Returns a copy of the first operand between the indexes determined by the second (inclusive) and third operands (exclusive)
@@ -1692,8 +1693,8 @@ Returns a copy of the first operand between the indexes determined by the second
 
 #### Examples: 
 ``` 
-string var0 <- copy_between("abcabcabc", 2,6); // var0 equals "cabc" 
-list var1 <-  copy_between ([4, 1, 6, 9 ,7], 1, 3); // var1 equals [1, 6]
+list var0 <-  copy_between ([4, 1, 6, 9 ,7], 1, 3); // var0 equals [1, 6] 
+string var1 <- copy_between("abcabcabc", 2,6); // var1 equals "cabc"
 ```
   
     	
@@ -1716,8 +1717,8 @@ copy a file or a folder
 
 #### Examples: 
 ``` 
-bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder",true); 
-bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder");
+bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder"); 
+bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder",true);
 ```
   
     	
@@ -1812,8 +1813,8 @@ float var1 <- correlation([13,2,1,4,1,2], [1,2,1,3,1,2]) with_precision(2); // v
 ### `cos`
 
 #### Possible uses: 
-  * **`cos`** (`int`) --->  `float`
-  * **`cos`** (`float`) --->  `float` 
+  * **`cos`** (`float`) --->  `float`
+  * **`cos`** (`int`) --->  `float` 
 
 #### Result: 
 Returns the value (in [-1,1]) of the cosinus of the operand (in decimal degrees).  The argument is casted to an int before being evaluated.
@@ -1823,17 +1824,17 @@ Returns the value (in [-1,1]) of the cosinus of the operand (in decimal degrees)
 
 #### Examples: 
 ``` 
-float var0 <- cos (0); // var0 equals 1.0 
-float var1 <- cos(360); // var1 equals 1.0 
-float var2 <- cos(-720); // var2 equals 1.0 
-float var3 <- cos (0.0); // var3 equals 1.0 
-float var4 <- cos(360.0); // var4 equals 1.0 
-float var5 <- cos(-720.0); // var5 equals 1.0
+float var0 <- cos (0.0); // var0 equals 1.0 
+float var1 <- cos(360.0); // var1 equals 1.0 
+float var2 <- cos(-720.0); // var2 equals 1.0 
+float var3 <- cos (0); // var3 equals 1.0 
+float var4 <- cos(360); // var4 equals 1.0 
+float var5 <- cos(-720); // var5 equals 1.0
 ```
       
 
 
-**See also:** [sin](OperatorsSZ#sin), [tan](OperatorsSZ#tan), 
+**See also:** [sin](OperatorsSZ#sin), [tan](OperatorsSZ#tan), [acos](OperatorsAA#acos), 
     	
 ----
 
@@ -1860,7 +1861,7 @@ float var1 <- cos_rad(#pi); // var1 equals -1.0
       
 
 
-**See also:** [sin](OperatorsSZ#sin), [tan](OperatorsSZ#tan), 
+**See also:** [sin](OperatorsSZ#sin), [tan](OperatorsSZ#tan), [tan_rad](OperatorsSZ#tan_rad), [sin_rad](OperatorsSZ#sin_rad), 
     	
 ----
 
@@ -1896,7 +1897,7 @@ int var6 <- [1::2, 3::4, 5::6] count (each > 4); // var6 equals 1
       
 
 
-**See also:** [group_by](OperatorsDH#group_by), 
+**See also:** [group_by](OperatorsDH#group_by), [none_matches](OperatorsNR#none_matches), [one_matches](OperatorsNR#one_matches), [all_match](OperatorsAA#all_match), 
     	
 ----
 
@@ -2061,7 +2062,7 @@ bool var2 <- polyline([{0,0},{25,25}]) crosses polygon([{10,10},{10,20},{20,20},
       
 
 
-**See also:** [disjoint_from](OperatorsDH#disjoint_from), [intersects](OperatorsIM#intersects), [overlaps](OperatorsNR#overlaps), [partially_overlaps](OperatorsNR#partially_overlaps), [touches](OperatorsSZ#touches), 
+**See also:** [disjoint_from](OperatorsDH#disjoint_from), [intersects](OperatorsIM#intersects), [overlaps](OperatorsNR#overlaps), [partially_overlaps](OperatorsNR#partially_overlaps), [touches](OperatorsSZ#touches), [covers](OperatorsBC#covers), 
     	
 ----
 
@@ -2123,24 +2124,24 @@ string var0 <- crs(my_shapefile); // var0 equals the crs of the shapefile
   * **`CRS_transform`** (`geometry`, `string`, `string`) --->  `geometry`
 
 #### Special cases:     
-  * returns the geometry corresponding to the transformation of the given geometry by the current CRS (Coordinate Reference System), the one corresponding to the world's agent one 
-  
-``` 
-geometry var0 <- CRS_transform(shape); // var0 equals a geometry corresponding to the agent geometry transformed into the current CRS
-``` 
-
-    
   * returns the geometry corresponding to the transformation of the given geometry from the first CRS to the second CRS (Coordinate Reference System) 
   
 ``` 
-geometry var1 <- {8.35,47.22} CRS_transform("EPSG:4326","EPSG:4326"); // var1 equals {929517.7481238344,5978057.894895313,0.0}
+geometry var0 <- {8.35,47.22} CRS_transform("EPSG:4326","EPSG:4326"); // var0 equals {929517.7481238344,5978057.894895313,0.0}
 ``` 
 
     
   * returns the geometry corresponding to the transformation of the given geometry by the left operand CRS (Coordinate Reference System) 
   
 ``` 
-geometry var2 <- shape CRS_transform("EPSG:4326"); // var2 equals a geometry corresponding to the agent geometry transformed into the EPSG:4326 CRS
+geometry var1 <- shape CRS_transform("EPSG:4326"); // var1 equals a geometry corresponding to the agent geometry transformed into the EPSG:4326 CRS
+``` 
+
+    
+  * returns the geometry corresponding to the transformation of the given geometry by the current CRS (Coordinate Reference System), the one corresponding to the world's agent one 
+  
+``` 
+geometry var2 <- CRS_transform(shape); // var2 equals a geometry corresponding to the agent geometry transformed into the current CRS
 ``` 
 
 
@@ -2273,7 +2274,7 @@ geometry var0 <- cube(10); // var0 equals a geometry as a square of side size 10
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [triangle](OperatorsSZ#triangle), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [triangle](OperatorsSZ#triangle), [box](OperatorsBC#box), 
     	
 ----
 
@@ -2284,12 +2285,12 @@ geometry var0 <- cube(10); // var0 equals a geometry as a square of side size 10
 ### `curve`
 
 #### Possible uses: 
-  * **`curve`** (`point`, `point`, `point`) --->  `geometry`
   * **`curve`** (`point`, `point`, `float`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `bool`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `point`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `float`, `float`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`, `int`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`, `point`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `float`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `float`, `bool`) --->  `geometry`
   * **`curve`** (`point`, `point`, `float`, `int`, `float`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`, `point`, `int`) --->  `geometry`
   * **`curve`** (`point`, `point`, `float`, `bool`, `int`) --->  `geometry`
@@ -2301,52 +2302,52 @@ The operator computes a Bezier curve geometry between the given operators, with 
 
 #### Special cases:     
   * if one  of the operand is nil, returns nil    
-  * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given rotation angle (90 = along the z axis). 
-  
-``` 
-geometry var0 <- curve({0,0},{10,10}, 0.5, 100, 90); // var0 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
-``` 
-
-    
   * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float proportion, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points - the boolean is used to specified if it is the right side and the last value to indicate where is the inflection point (between 0.0 and 1.0 - default 0.5). 
   
 ``` 
-geometry var1 <- curve({0,0},{10,10}, 0.5, false, 100, 0.8); // var1 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+geometry var0 <- curve({0,0},{10,10}, 0.5, false, 100, 0.8); // var0 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
 ``` 
 
     
-  * When used with 4 points and an integer number of  points, it computes a cubic Bezier curve geometry built from the four given points composed of a given number of points. If the number of points is  lower than 2, it returns nil. 
+  * When used with 2 points and a float coefficient, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. 
   
 ``` 
-geometry var2 <- curve({0,0}, {0,10}, {10,10}); // var2 equals a cubic Bezier curve geometry composed of 10 points from p0 to p3.
+geometry var1 <- curve({0,0},{10,10}, 0.5); // var1 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1.
 ``` 
 
     
-  * When used with 2 points, a float coefficient and a boolean, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. The last boolean is used to specified if it is the right side. 
+  * When used with 3 points, it computes a quadratic Bezier curve geometry built from the three given points and composed of 10 points. 
   
 ``` 
-geometry var3 <- curve({0,0},{10,10}, 0.5, false); // var3 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1 at the left side.
-``` 
-
-    
-  * When used with 3 points and an integer, it  computes a quadratic Bezier curve geometry built from the three given points. If the last operand (number of points) is inferior to 2, returns nil 
-  
-``` 
-geometry var4 <- curve({0,0}, {0,10}, {10,10}, 20); // var4 equals a quadratic Bezier curve geometry composed of 20 points from p0 to p2.
-``` 
-
-    
-  * When used with 2 points, a float coefficient, a boolean, and an integer number of points, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points - the boolean is used to specified if it is the right side. 
-  
-``` 
-geometry var5 <- curve({0,0},{10,10}, 0.5, false, 100); // var5 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+geometry var2 <- curve({0,0}, {0,10}, {10,10}); // var2 equals a quadratic Bezier curve geometry composed of 10 points from p0 to p2.
 ``` 
 
     
   * When used with 2 points, a float coefficient, a boolean, an integer number of points, a float proportion, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given inflection point (between 0.0 and 1.0 - default 0.5), and the given rotation angle (90 = along the z axis). 
   
 ``` 
-geometry var6 <- curve({0,0},{10,10}, 0.5, 100, 0.8, 90); // var6 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+geometry var3 <- curve({0,0},{10,10}, 0.5, 100, 0.8, 90); // var3 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+``` 
+
+    
+  * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given rotation angle (90 = along the z axis). 
+  
+``` 
+geometry var4 <- curve({0,0},{10,10}, 0.5, 100, 90); // var4 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+``` 
+
+    
+  * When used with 2 points, a float coefficient, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius considering the given rotation angle (90 = along the z axis). 
+  
+``` 
+geometry var5 <- curve({0,0},{10,10}, 0.5, 90); // var5 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+``` 
+
+    
+  * When used with 3 points and an integer, it  computes a quadratic Bezier curve geometry built from the three given points. If the last operand (number of points) is inferior to 2, returns nil 
+  
+``` 
+geometry var6 <- curve({0,0}, {0,10}, {10,10}, 20); // var6 equals a quadratic Bezier curve geometry composed of 20 points from p0 to p2.
 ``` 
 
     
@@ -2357,24 +2358,24 @@ geometry var7 <- curve({0,0}, {0,10}, {10,10}); // var7 equals a cubic Bezier cu
 ``` 
 
     
-  * When used with 3 points, it computes a quadratic Bezier curve geometry built from the three given points and composed of 10 points. 
+  * When used with 4 points and an integer number of  points, it computes a cubic Bezier curve geometry built from the four given points composed of a given number of points. If the number of points is  lower than 2, it returns nil. 
   
 ``` 
-geometry var8 <- curve({0,0}, {0,10}, {10,10}); // var8 equals a quadratic Bezier curve geometry composed of 10 points from p0 to p2.
+geometry var8 <- curve({0,0}, {0,10}, {10,10}); // var8 equals a cubic Bezier curve geometry composed of 10 points from p0 to p3.
 ``` 
 
     
-  * When used with 2 points and a float coefficient, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. 
+  * When used with 2 points, a float coefficient and a boolean, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. The last boolean is used to specified if it is the right side. 
   
 ``` 
-geometry var9 <- curve({0,0},{10,10}, 0.5); // var9 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1.
+geometry var9 <- curve({0,0},{10,10}, 0.5, false); // var9 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1 at the left side.
 ``` 
 
     
-  * When used with 2 points, a float coefficient, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius considering the given rotation angle (90 = along the z axis). 
+  * When used with 2 points, a float coefficient, a boolean, and an integer number of points, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points - the boolean is used to specified if it is the right side. 
   
 ``` 
-geometry var10 <- curve({0,0},{10,10}, 0.5, 90); // var10 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+geometry var10 <- curve({0,0},{10,10}, 0.5, false, 100); // var10 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
 ``` 
 
     

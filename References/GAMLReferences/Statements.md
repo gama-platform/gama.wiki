@@ -7,7 +7,7 @@
 ----
 
 ## Table of Contents
-[=](#=), [abort](#reflex), [action](#action), [add](#add), [agents](#agents), [annealing](#annealing), [ask](#ask), [aspect](#aspect), [assert](#assert), [benchmark](#benchmark), [betad](#betad), [break](#break), [browse](#inspect), [camera](#camera), [capture](#capture), [catch](#catch), [category](#category), [chart](#chart), [conscious_contagion](#conscious_contagion), [continue](#continue), [coping](#coping), [create](#create), [data](#data), [datalist](#datalist), [default](#default), [diffuse](#diffuse), [diffusion](#diffuse), [display](#display), [display_grid](#display_grid), [do](#do), [do_rule](#do_rule), [draw](#draw), [else](#else), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [enter](#enter), [equation](#equation), [error](#error), [event](#event), [exit](#exit), [experiment](#experiment), [exploration](#exploration), [focus](#focus), [focus_on](#focus_on), [genetic](#genetic), [global](#species), [graphics](#graphics), [grid](#species), [highlight](#highlight), [hill_climbing](#hill_climbing), [if](#if), [image_layer](#image_layer), [init](#reflex), [inspect](#inspect), [invoke](#do), [law](#law), [layout](#layout), [let](#let), [light](#light), [loop](#loop), [match](#match), [match_between](#match), [match_one](#match), [match_regex](#match), [mesh](#mesh), [migrate](#migrate), [monitor](#monitor), [morris](#morris), [norm](#norm), [output](#output), [output_file](#output_file), [overlay](#overlay), [parameter](#parameter), [perceive](#perceive), [permanent](#permanent), [plan](#plan), [pso](#pso), [put](#put), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [release](#release), [remove](#remove), [restore](#restore), [return](#return), [rotation](#rotation), [rule](#rule), [run](#run), [sanction](#sanction), [save](#save), [set](#set), [setup](#setup), [sobol](#sobol), [socialize](#socialize), [solve](#solve), [species](#species), [species_layer](#species_layer), [start_simulation](#start_simulation), [state](#state), [status](#status), [stochanalyse](#stochanalyse), [switch](#switch), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [user_command](#user_command), [user_init](#user_init), [user_input](#user_input), [user_panel](#user_panel), [using](#using), [Variable_container](#variable_container), [Variable_number](#variable_number), [Variable_regular](#variable_regular), [warn](#warn), [write](#write), 
+[=](#=), [abort](#reflex), [action](#action), [add](#add), [agents](#agents), [annealing](#annealing), [ask](#ask), [aspect](#aspect), [assert](#assert), [benchmark](#benchmark), [betad](#betad), [break](#break), [browse](#inspect), [camera](#camera), [capture](#capture), [catch](#catch), [category](#category), [chart](#chart), [conscious_contagion](#conscious_contagion), [continue](#continue), [coping](#coping), [create](#create), [data](#data), [datalist](#datalist), [default](#default), [diffuse](#diffuse), [display](#display), [display_grid](#display_grid), [do](#do), [do_rule](#do_rule), [draw](#draw), [else](#else), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [enter](#enter), [equation](#equation), [error](#error), [event](#event), [exit](#exit), [experiment](#experiment), [exploration](#exploration), [focus](#focus), [focus_on](#focus_on), [genetic](#genetic), [global](#species), [graphics](#graphics), [grid](#species), [highlight](#highlight), [hill_climbing](#hill_climbing), [if](#if), [image_layer](#image_layer), [init](#reflex), [inspect](#inspect), [invoke](#do), [law](#law), [layout](#layout), [let](#let), [light](#light), [loop](#loop), [match](#match), [match_between](#match), [match_one](#match), [match_regex](#match), [mesh](#mesh), [migrate](#migrate), [monitor](#monitor), [morris](#morris), [norm](#norm), [output](#output), [overlay](#overlay), [parameter](#parameter), [perceive](#perceive), [permanent](#permanent), [plan](#plan), [pso](#pso), [put](#put), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [release](#release), [remove](#remove), [restore](#restore), [return](#return), [rotation](#rotation), [rule](#rule), [run](#run), [sanction](#sanction), [save](#save), [set](#set), [setup](#setup), [sobol](#sobol), [socialize](#socialize), [solve](#solve), [species](#species), [species_layer](#species_layer), [start_simulation](#start_simulation), [state](#state), [status](#status), [stochanalyse](#stochanalyse), [switch](#switch), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [user_command](#user_command), [user_init](#user_init), [user_input](#user_input), [user_panel](#user_panel), [using](#using), [Variable_container](#variable_container), [Variable_number](#variable_number), [Variable_regular](#variable_regular), [warn](#warn), [write](#write), 
 
 
 ## Statements by kinds
@@ -21,13 +21,13 @@
 * **Layer**
   * [agents](#agents), [camera](#camera), [chart](#chart), [display_grid](#display_grid), [event](#event), [graphics](#graphics), [image_layer](#image_layer), [light](#light), [mesh](#mesh), [overlay](#overlay), [rotation](#rotation), [species_layer](#species_layer), 
 * **Output**
-  * [browse](#inspect), [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), [output](#output), [output_file](#output_file), [permanent](#permanent), 
+  * [browse](#inspect), [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), [output](#output), [permanent](#permanent), 
 * **Parameter**
   * [parameter](#parameter), 
 * **Sequence of statements or action**
   * [action](#action), [ask](#ask), [benchmark](#benchmark), [capture](#capture), [catch](#catch), [create](#create), [default](#default), [else](#else), [enter](#enter), [equation](#equation), [exit](#exit), [if](#if), [loop](#loop), [match](#match), [match_between](#match), [match_one](#match), [match_regex](#match), [migrate](#migrate), [release](#release), [run](#run), [setup](#setup), [start_simulation](#start_simulation), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [user_command](#user_command), [using](#using), 
 * **Single statement**
-  * [=](#=), [add](#add), [assert](#assert), [break](#break), [category](#category), [conscious_contagion](#conscious_contagion), [continue](#continue), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [diffusion](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [invoke](#do), [law](#law), [let](#let), [put](#put), [remove](#remove), [restore](#restore), [return](#return), [rule](#rule), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [status](#status), [text](#text), [unconscious_contagion](#unconscious_contagion), [user_input](#user_input), [warn](#warn), [write](#write), 
+  * [=](#=), [add](#add), [assert](#assert), [break](#break), [category](#category), [conscious_contagion](#conscious_contagion), [continue](#continue), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [invoke](#do), [law](#law), [let](#let), [put](#put), [remove](#remove), [restore](#restore), [return](#return), [rule](#rule), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [status](#status), [text](#text), [unconscious_contagion](#unconscious_contagion), [user_input](#user_input), [warn](#warn), [write](#write), 
 * **Species**
   * [global](#species), [grid](#species), [species](#species), 
 * **Variable (container)**
@@ -73,11 +73,11 @@
 * **if**
   * [else](#else), 
 * **output**
-  * [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), [output_file](#output_file), 
+  * [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), 
 * **parallel_bdi**
   * [coping](#coping), [rule](#rule), 
 * **permanent**
-  * [display](#display), [inspect](#inspect), [monitor](#monitor), [output_file](#output_file), 
+  * [display](#display), [inspect](#inspect), [monitor](#monitor), 
 * **probabilistic_tasks**
   * [task](#task), 
 * **rules**
@@ -897,8 +897,8 @@ display chart_display {
 * **`emotion_detected`** (emotion): the emotion that will start the contagion
 * `name` (an identifier), (omissible) : the identifier of the unconscious contagion
 * `charisma` (float): The charisma value of the perceived agent (between 0 and 1)
-* `decay` (float): The decay value of the emotion added to the agent
-* `intensity` (float): The intensity value of the emotion added to the agent
+* `decay` (float): The decay value of the emotion added to the agent (between 0 and 1)
+* `intensity` (float): The intensity value of the emotion added to the agent (between 0 and 1)
 * `receptivity` (float): The receptivity value of the current agent (between 0 and 1)
 * `threshold` (float): The threshold value to make the contagion
 * `when` (boolean): A boolean value to get the emotion only with a certain condition 
@@ -1280,6 +1280,7 @@ diffuse var: phero on: cells proportion: 1/9 radius: 1;
 * `fullscreen` (any type in [boolean, int]): Indicates, when using a boolean value, whether or not the display should cover the whole screen (default is false). If an integer is passed, specifies also the screen to use: 0 for the primary monitor, 1 for the secondary one, and so on and so forth. If the monitor is not available, the first one is used
 * `keystone` (container): Set the position of the 4 corners of your screen ([topLeft,topRight,botLeft,botRight]), in (x,y) coordinate ( the (0,0) position is the top left corner, while the (1,1) position is the bottom right corner). The default value is : [{0,0},{1,0},{0,1},{1,1}]
 * `light` (boolean): Allows to enable/disable the light at once. Default is true
+* `locked` (boolean): Allows to lock/unlock a 2D display when it opens. For 3D displays please use the `camera` statement
 * `orthographic_projection` (boolean): Allows to enable/disable the orthographic projection. Default can be configured in Preferences
 * `parent` (an identifier): Declares that this display inherits its layers and attributes from the parent display named as the argument. Expects the identifier of the parent display or a string if the name of the parent contains spaces
 * `refresh` (boolean): Indicates the condition under which this output should be refreshed (default is true)
@@ -1306,7 +1307,7 @@ display my_display [additional options] { ... }
 * Each display can include different layers (like in a GIS).
 
 ``` 
-display gridWithElevationTriangulated type: opengl ambient_light: 100 { 
+display gridWithElevationTriangulated type: opengl { 
 	grid cell elevation: true triangulation: true; 
 	species people aspect: base; 
 }
@@ -1968,7 +1969,7 @@ method exploration with:[["a"::0.5, "b"::10],["a"::0.1, "b"::100]];
 ### focus 
 #### Facets 
 
-* `agent_cause` (agent): the agentCause value of the created belief (can be nil
+* `agent_cause` (agent): the value of the agent causing the created belief (can be nil
 * `belief` (predicate): The predicate to focus on the beliefs of the other agent
 * `desire` (predicate): The predicate to focus on the desires of the other agent
 * `emotion` (emotion): The emotion to focus on the emotions of the other agent
@@ -2500,6 +2501,7 @@ Declaration and initialization of a temporary variable.
 * **`name`** (string), (omissible) : The name of the light source, must be unique (otherwise the last definition prevails). Will be used to populate a menu where light sources can be easily turned on and off. Special names can be used:Using the special constant #ambient will allow to redefine or control the ambient light intensity and presenceUsing the special constant #default will replace the default directional light of the surrounding display
 * `active` (boolean): a boolean expression telling if the light is on or off. (default value if not specified : true)
 * `angle` (float): the angle of the spot light in degree (only for spot light). (default value : 45)
+* `constant_attenuation` (float): the constant attenuation of the positionnal light. (default value : 0)
 * `direction` (point): the direction of the light (only for direction and spot light). (default value : {0.5,0.5,-1})
 * `dynamic` (boolean): specify if the parameters of the light need to be updated every cycle or treated as constants. (default value : true).
 * `intensity` (any type in [int, rgb]): an int / rgb / rgba value to specify either the color+intensity of the light or simply its intensity. (default value if not specified can be set in the Preferences. If not, it is equal to: (160,160,160,255) ).
@@ -2518,7 +2520,7 @@ Declaration and initialization of a temporary variable.
 * The general syntax is:
 
 ``` 
-light 1 type:point location:{20,20,20} color:255, linear_attenuation:0.01 quadratic_attenuation:0.0001 draw_light:true update:false; 
+light 1 type:point location:{20,20,20} color:255, linear_attenuation:0.01 quadratic_attenuation:0.0001 show:true dynamic:false; 
 light 'spot1' type: #spot location:{20,20,20} direction:{0,0,-1} color:255 angle:25 linear_attenuation:0.01 quadratic_attenuation:0.0001 draw:true dynamic: false; 
 light 'point2' type: #point direction:{1,1,-1} color:255 draw:true dynamic: false;
 ```
@@ -2894,42 +2896,13 @@ experiment exp_name type: gui {
 ```
 
     
-* See also: [display](#display), [monitor](#monitor), [inspect](#inspect), [output_file](#output_file), [layout](#layout), 
+* See also: [display](#display), [monitor](#monitor), [inspect](#inspect), [layout](#layout), 
 
 #### Embedments
 
 * The `output` statement is of type: **Output**
 * The `output` statement can be embedded into: Model, Experiment, 
-* The `output` statement embeds statements: [display](#display),  [inspect](#inspect),  [layout](#layout),  [monitor](#monitor),  [output_file](#output_file),  
-
-----
-
-
-
-
-### output_file 
-#### Facets 
-  
-* **`name`** (an identifier), (omissible) : The name of the file where you want to export the data  
-* **`data`** (string): The data you want to export
-* `footer` (string): Define a footer for your export file
-* `header` (string): Define a header for your export file
-* `refresh` (boolean): Indicates the condition under which this file should be saved (default is true)
-* `rewrite` (boolean): Rewrite or not the existing file
-* `type` (an identifier), takes values in: {csv, text, xml}: The type of your output data 
- 	
-#### Definition
-
-Represents an output that writes the result of expressions into a file
-
-#### Usages
-
-
-#### Embedments
-
-* The `output_file` statement is of type: **Output**
-* The `output_file` statement can be embedded into: output, permanent, 
-* The `output_file` statement embeds statements: 
+* The `output` statement embeds statements: [display](#display),  [inspect](#inspect),  [layout](#layout),  [monitor](#monitor),  
 
 ----
 
@@ -3076,8 +3049,7 @@ perceive name_of_perception target: the_agents_you_want_to_perceive in: distance
 
 ### permanent 
 #### Facets 
-
-* `synchronized` (boolean): Indicates whether the displays that compose this output should be synchronized with the simulation cycles 
+ 
  	
 #### Definition
 
@@ -3103,7 +3075,7 @@ permanent {
 
 * The `permanent` statement is of type: **Output**
 * The `permanent` statement can be embedded into: Experiment, 
-* The `permanent` statement embeds statements: [display](#display),  [inspect](#inspect),  [monitor](#monitor),  [output_file](#output_file),  
+* The `permanent` statement embeds statements: [display](#display),  [inspect](#inspect),  [monitor](#monitor),  
 
 ----
 
@@ -3499,7 +3471,7 @@ global {
  	
 #### Definition
 
-Allows to restore any agent that has been previously serialised or saved to a file, e.g. `string s <- serialize(a, 'json'); ...  restore a from: s; ` or `save simulation to: 'sim.gsim' format: `binary`; ... restore simulation from: file('sim.gsim') `
+Allows to restore any agent that has been previously serialised or saved to a file, e.g. `string s <- serialize(a);` ...  `restore a from: s;` or `save simulation to: 'sim.gsim' format: 'binary';` ... `restore simulation from: file('sim.gsim');`
 
 #### Usages
 
@@ -3707,6 +3679,7 @@ declare the actions an agent execute when enforcing norms of others during a per
 
 * `data` (any type), (omissible) : the data that will be saved to the file or the file itself to save when data is used in its simplest form
 * `attributes` (any type in [map, list]): Allows to specify the attributes of a shape file or GeoJson file where agents are saved. Can be expressed as a list of string or as a literal map. When expressed as a list, each value should represent the name of an attribute of the shape or agent. The keys of the map are the names of the attributes that will be present in the file, the values are whatever expressions neeeded to define their value.
+* `buffering` (string): Allows to specify a buffering strategy to write the file. Accepted values are `per_cycle` and `per_simulation`, `no_buffering`. In the case of `per_cycle` or `per_simulation`, all the write operations in the simulation which used these values would be executed all at once at the end of the cycle or simulation while keeping the initial order. In case of 'per_agent' all operations will be released when the agent is killed (or the simulation ends). Those strategies can be used to optimise a simulation's execution time on models that extensively write in files. The `no_buffering` (which is the system's default) will directly write into the file.
 * `crs` (any type): the name of the projection, e.g. crs:"EPSG:4326" or its EPSG id, e.g. crs:4326. Here a list of the CRS codes (and EPSG id): http://spatialreference.org
 * `format` (string): a string representing the format of the output file (e.g. "shp", "asc", "geotiff", "png", "text", "csv"). If the file extension is non ambiguous in facet 'to:', this format does not need to be specified. However, in many cases, it can be useful to do it (for instance, when saving a string to a .pgw file, it is always better to clearly indicate that the expected format is 'text').
 * `header` (boolean): an expression that evaluates to a boolean, specifying whether the save will write a header if the file does not exist
@@ -3722,56 +3695,56 @@ Allows to save data in a file.
 * Its simple syntax is:
 
 ``` 
-save data to: output_file type: a_type_file;
+save data to: output_file format: a_file_format;
 ```
 
 
 * To save data in a text file:
 
 ``` 
-save (string(cycle) + "->"  + name + ":" + location) to: "save_data.txt" type: "text";
+save (string(cycle) + "->"  + name + ":" + location) to: "save_data.txt" format: "text";
 ```
 
 
 * To save the values of some attributes of the current agent in csv file:
 
 ``` 
-save [name, location, host] to: "save_data.csv" type: "csv";
+save [name, location, host] to: "save_data.csv" format: "csv";
 ```
 
 
 * To save the values of all attributes of all the agents of a species into a csv (with optional attributes):
 
 ``` 
-save species_of(self) to: "save_csvfile.csv" type: "csv" header: false;
+save species_of(self) to: "save_csvfile.csv" format: "csv" header: false;
 ```
 
 
 * To save the geometries of all the agents of a species into a shapefile (with optional attributes):
 
 ``` 
-save species_of(self) to: "save_shapefile.shp" type: "shp" attributes: ['nameAgent'::name, 'locationAgent'::location] crs: "EPSG:4326";
+save species_of(self) to: "save_shapefile.shp" format: "shp" attributes: ['nameAgent'::name, 'locationAgent'::location] crs: "EPSG:4326";
 ```
 
 
 * To save the grid_value attributes of all the cells of a grid into an ESRI ASCII Raster file:
 
 ``` 
-save grid to: "save_grid.asc" type: "asc";
+save grid to: "save_grid.asc" format: "asc";
 ```
 
 
 * To save the grid_value attributes of all the cells of a grid into geotiff:
 
 ``` 
-save grid to: "save_grid.tif" type: "geotiff";
+save grid to: "save_grid.tif" format: "geotiff";
 ```
 
 
 * To save the grid_value attributes of all the cells of a grid into png (with a worldfile):
 
 ``` 
-save grid to: "save_grid.png" type: "image";
+save grid to: "save_grid.png" format: "image";
 ```
 
 
@@ -3932,7 +3905,6 @@ do socialize;
 * `nSteps` (float): Adams-Bashforth and Adams-Moulton methods only. The number of past steps used for computation excluding the one being computed (default value: 2
 * `scalAbsoluteTolerance` (float): allowed absolute error (used with dp853 method only)
 * `scalRelativeTolerance` (float): allowed relative error (used with dp853 method only)
-* `step` (float): (deprecated) integration step, use with fixed step integrator methods (default value: 0.005*step)
 * `step_size` (float): integration step, use with fixed step integrator methods (default value: 0.005*step)
 * `t0` (float): the first bound of the integration interval (defaut value: cycle*step, the time at the begining of the current cycle.)
 * `tf` (float): the second bound of the integration interval. Can be smaller than t0 for a backward integration (defaut value: cycle*step, the time at the begining of the current cycle.) 
@@ -3945,7 +3917,7 @@ Solves all equations which matched the given name, with all systems of agents th
 
 * Other examples of use: 
 ``` 
-solve SIR method: #rk4 step:0.001;
+solve SIR method: #rk4 step_size:0.001;
 ``` 
   
 
@@ -4743,14 +4715,12 @@ using topology(grid_ant) {
 * **`name`** (a new identifier), (omissible) : The name of the attribute
 * `<-` (any type): The initial value of the attribute. Same as init:
 * `->` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
-* `category` (string): Soon to be deprecated. Declare the parameter in an experiment instead
 * `const` (boolean): Indicates whether this attribute can be subsequently modified or not
 * `function` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to '->'. This facet is incompatible with both 'init:', 'update:' and 'on_change:' (or the equivalent final block)
 * `index` (a datatype identifier): The type of the key used to retrieve the contents of this attribute
 * `init` (any type): The initial value of the attribute. Same as <-
 * `of` (a datatype identifier): The type of the contents of this container attribute
 * `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
-* `parameter` (any type in [string, boolean]): Soon to be deprecated. Declare the parameter in an experiment instead
 * `type` (a datatype identifier): The type of the attribute
 * `update` (any type): An expression that will be evaluated each cycle to compute a new value for the attribute 
  	
@@ -4779,14 +4749,12 @@ Declaration of an attribute of a species or an experiment
 * `<-` (any type in [int, float, point, date]): The initial value of the attribute. Same as 'init:'
 * `->` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
 * `among` (list): A list of constant values among which the attribute can take its value
-* `category` (string): Soon to be deprecated. Declare the parameter in an experiment instead
 * `const` (boolean): Indicates whether this attribute can be subsequently modified or not
 * `function` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to '->'. This facet is incompatible with both 'init:' and 'update:'
 * `init` (any type in [int, float, point, date]): The initial value of the attribute. Same as '<-'
 * `max` (any type in [int, float, point, date]): The maximum value this attribute can take. The value will be automatically clampled if it is higher.
 * `min` (any type in [int, float, point, date]): The minimum value this attribute can take. The value will be automatically clamped if it is lower.
 * `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
-* `parameter` (any type in [string, boolean]): Soon to be deprecated. Declare the parameter in an experiment instead
 * `step` (any type in [int, float, point, date]): A discrete step (used in conjunction with min and max) that constrains the values this variable can take
 * `type` (a datatype identifier): The type of the attribute, either 'int', 'float', 'point' or 'date'
 * `update` (any type in [int, float, point, date]): An expression that will be evaluated each cycle to compute a new value for the attribute 
@@ -4816,14 +4784,12 @@ Declaration of an attribute of a species or an experiment; this type of attribut
 * `<-` (any type): The initial value of the attribute. Same as init:
 * `->` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
 * `among` (list): A list of constant values among which the attribute can take its value
-* `category` (string): Soon to be deprecated. Declare the parameter in an experiment instead
 * `const` (boolean): Indicates whether this attribute can be subsequently modified or not
 * `function` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. This facet is incompatible with both 'init:', 'update:' and 'on_change:' (or the equivalent final block)
 * `index` (a datatype identifier): The type of the index used to retrieve elements if the type of the attribute is a container type
 * `init` (any type): The initial value of the attribute. Same as <-
 * `of` (a datatype identifier): The type of the elements contained in the type of this attribute if it is a container type
 * `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
-* `parameter` (any type in [string, boolean]): Soon to be deprecated. Declare the parameter in an experiment instead
 * `type` (a datatype identifier): The type of this attribute. Can be combined with facets 'of' and 'index' to describe container types
 * `update` (any type): An expression that will be evaluated each cycle to compute a new value for the attribute 
  	
@@ -4879,7 +4845,9 @@ warn "This is a warning from " + self;
 #### Facets 
   
 * **`message`** (any type), (omissible) : the message to display. Modelers can add some formatting characters to the message (carriage returns, tabs, or Unicode characters), which will be used accordingly in the console.
-* `color` (rgb): The color with wich the message will be displayed. Note that different simulations will have different (default) colors to use for this purpose if this facet is not specified 
+* `buffering` (string): Allows to specify a buffering strategy to write in the console. Accepted values are `per_cycle` and `per_simulation`, `no_buffering`. In the case of `per_cycle` or `per_simulation`, all the write operations in the simulation which used these values would be executed all at once at the end of the cycle or simulation while keeping the initial order. In case of 'per_agent' all operations will be released when the agent is killed (or the simulation ends). Those strategies can be used to optimise a simulation's execution time on models that extensively write in files. The `no_buffering` (which is the system's default) will directly write into the file.
+* `color` (rgb): The color with wich the message will be displayed. Note that different simulations will have different (default) colors to use for this purpose if this facet is not specified
+* `end` (string): The string to be appened at the end of the message. By default it's a new line character: '\n' or '\r\n' depending on the operating system. 
  	
 #### Definition
 

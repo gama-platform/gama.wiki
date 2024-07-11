@@ -51,327 +51,7 @@ if speed = 5 {
 
 ## Table of Contents
 
-[advanced_driving](#advanced_driving), [dynamic_body](#dynamic_body), [fipa](#fipa), [messaging](#messaging), [moving](#moving), [moving3D](#moving3d), [network](#network), [pedestrian](#pedestrian), [pedestrian_road](#pedestrian_road), [skill_road](#skill_road), [skill_road_node](#skill_road_node), [SQLSKILL](#sqlskill), [static_body](#static_body), [thread](#thread), 
-    	
-----
-
-
-
-
-## `advanced_driving`
-
- 
-
-### Variables
-
-	   
-* **`acc_bias`** (`float`): the bias term used for asymmetric lane changing, parameter 'a_bias' in MOBIL   
-* **`acc_gain_threshold`** (`float`): the minimum acceleration gain for the vehicle to switch to another lane, introduced to prevent frantic lane changing. Known as the parameter 'a_th' in the MOBIL lane changing model   
-* **`acceleration`** (`float`): the current acceleration of the vehicle (in m/s^2)   
-* **`allowed_lanes`** (`list`): a list containing possible lane index values for the attribute lowest_lane   
-* **`current_index`** (`int`): the index of the current edge (road) in the path   
-* **`current_lane`** (`int`): the current lane on which the agent is   
-* **`current_path`** (`path`): the path which the agent is currently following   
-* **`current_road`** (`agent`): the road which the vehicle is currently on   
-* **`current_target`** (`agent`): the current target of the agent   
-* **`delta_idm`** (`float`): the exponent used in the computation of free-road acceleration in the Intelligent Driver Model   
-* **`distance_to_current_target`** (`float`): euclidean distance to the current target node   
-* **`distance_to_goal`** (`float`): euclidean distance to the endpoint of the current segment   
-* **`final_target`** (`agent`): the final target of the agent   
-* **`follower`** (`agent`): the vehicle following this vehicle   
-* **`ignore_oneway`** (`boolean`): if set to `true`, the vehicle will be able to violate one-way traffic rule   
-* **`lane_change_cooldown`** (`float`): the duration that a vehicle must wait before changing lanes again   
-* **`lane_change_limit`** (`int`): the maximum number of lanes that the vehicle can change during a simulation step   
-* **`leading_distance`** (`float`): the distance to the leading vehicle   
-* **`leading_speed`** (`float`): the speed of the leading vehicle   
-* **`leading_vehicle`** (`agent`): the vehicle which is right ahead of the current vehicle.
-If this is set to nil, the leading vehicle does not exist or might be very far away.   
-* **`linked_lane_limit`** (`int`): the maximum number of linked lanes that the vehicle can use; the default value is -1, i.e. the vehicle can use all available linked lanes   
-* **`lowest_lane`** (`int`): the lane with the smallest index that the vehicle is in   
-* **`max_acceleration`** (`float`): the maximum acceleration of the vehicle. Known as the parameter 'a' in the Intelligent Driver Model   
-* **`max_deceleration`** (`float`): the maximum deceleration of the vehicle. Known as the parameter 'b' in the Intelligent Driver Model   
-* **`max_safe_deceleration`** (`float`): the maximum deceleration that the vehicle is willing to induce on its back vehicle when changing lanes. Known as the parameter 'b_save' in the MOBIL lane changing model   
-* **`max_speed`** (`float`): the maximum speed that the vehicle can achieve. Known as the parameter 'v0' in the Intelligent Driver Model   
-* **`min_safety_distance`** (`float`): the minimum distance of the vehicle's front bumper to the leading vehicle's rear bumper, known as the parameter s0 in the Intelligent Driver Model   
-* **`min_security_distance`** (`float`): the minimal distance to another vehicle   
-* **`next_road`** (`agent`): the road which the vehicle will enter next   
-* **`num_lanes_occupied`** (`int`): the number of lanes that the vehicle occupies   
-* **`on_linked_road`** (`boolean`): is the agent on the linked road?   
-* **`politeness_factor`** (`float`): determines the politeness level of the vehicle when changing lanes. Known as the parameter 'p' in the MOBIL lane changing model   
-* **`proba_block_node`** (`float`): probability to block a node (do not let other vehicle cross the crossroad), within one second   
-* **`proba_lane_change_down`** (`float`): probability to change to a lower lane (right lane if right side driving) to gain acceleration, within one second   
-* **`proba_lane_change_up`** (`float`): probability to change to a upper lane (left lane if right side driving) to gain acceleration, within one second   
-* **`proba_respect_priorities`** (`float`): probability to respect priority (right or left) laws, within one second   
-* **`proba_respect_stops`** (`list`): probability to respect stop laws - one value for each type of stop, within one second   
-* **`proba_use_linked_road`** (`float`): probability to change to a linked lane to gain acceleration, within one second   
-* **`real_speed`** (`float`): the actual speed of the agent (in meter/second)   
-* **`right_side_driving`** (`boolean`): are vehicles driving on the right size of the road?   
-* **`safety_distance_coeff`** (`float`): the coefficient for the computation of the the min distance between two vehicles (according to the vehicle speed - security_distance =max(min_security_distance, security_distance_coeff `*` min(self.real_speed, other.real_speed) )   
-* **`security_distance_coeff`** (`float`): the coefficient for the computation of the the min distance between two vehicles (according to the vehicle speed - safety_distance =max(min_safety_distance, safety_distance_coeff `*` min(self.real_speed, other.real_speed) )   
-* **`segment_index_on_road`** (`int`): current segment index of the agent on the current road   
-* **`speed`** (`float`): the speed of the agent (in meter/second)   
-* **`speed_coeff`** (`float`): speed coefficient for the speed that the vehicle want to reach (according to the max speed of the road)   
-* **`targets`** (`list`): the current list of points that the agent has to reach (path)   
-* **`time_headway`** (`float`): the time gap that to the leading vehicle that the driver must maintain. Known as the parameter 'T' in the Intelligent Driver Model   
-* **`time_since_lane_change`** (`float`): the elapsed time since the last lane change   
-* **`using_linked_road`** (`boolean`): indicates if the vehicle is occupying at least one lane on the linked road   
-* **`vehicle_length`** (`float`): the length of the vehicle (in meters)   
-* **`violating_oneway`** (`boolean`): indicates if the vehicle is moving in the wrong direction on an one-way (unlinked) road 
- 	
-### Actions
-	  
-	 
-#### **`advanced_follow_driving`**
-
-**moves the agent towards along the path passed in the arguments while considering the other agents in the network (only for graph topology)**
-
-
-**Returned type:** `float`  : the remaining time
-
-##### Additional facets: 
-  	 			
-* **`path`** (path): a path to be followed. 			
-* **`target`** (point): the target to reach 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`time`** (float): time to travel
-
-##### Examples: 
-``` 
-do osm_follow path: the_path on: road_network;
-```
-  
-	 
-#### **`choose_lane`**
-
-**Override this if you want to manually choose a lane when entering new road. By default, the vehicle tries to stay in the current lane. If the new road has fewer lanes than the current one and the current lane index is too big, it tries to enter the most uppermost lane.**
-
-
-**Returned type:** `int`  : an integer representing the lane index
-
-##### Additional facets: 
-  	 			
-* **`new_road`** (agent): the new road that's the vehicle is going to enter  
-	 
-#### **`compute_path`**
-
-**Action to compute the shortest path to the target node, or shortest path based on the provided list of nodes**
-
-
-**Returned type:** `path`  : the computed path, or nil if no valid path is found
-
-##### Additional facets: 
-  	 			
-* **`graph`** (graph): the graph representing the road network 			
-* **`target`** (agent): the target node to reach 			
-* **`source`** (agent): the source node (optional, if not defined, closest node to the agent location) 			
-* **`nodes`** (list): the nodes forming the resulting path
-
-##### Examples: 
-``` 
-do compute_path graph: road_network target: target_node; 
-do compute_path graph: road_network nodes: [node1, node5, node10];
-```
-  
-	 
-#### **`drive`**
-
-**action to drive toward the target**
-
-
-**Returned type:** `bool`
-
-
-##### Examples: 
-``` 
-do drive;
-```
-  
-	 
-#### **`drive_random`**
-
-**action to drive by chosen randomly the next road**
-
-
-**Returned type:** `bool`
-
-##### Additional facets: 
-  	 			
-* **`graph`** (graph): a graph representing the road network 			
-* **`proba_roads`** (map): a map containing for each road (key), the probability to be selected as next road (value)
-
-##### Examples: 
-``` 
-do drive_random init_node: some_node;
-```
-  
-	 
-#### **`external_factor_impact`**
-
-**action that allows to define how the remaining time is impacted by external factor**
-
-
-**Returned type:** `float`  : the remaining time
-
-##### Additional facets: 
-  	 			
-* **`new_road`** (agent): the road on which to the vehicle wants to go 			
-* **`remaining_time`** (float): the remaining time
-
-##### Examples: 
-``` 
-do external_factor_impact new_road: a_road remaining_time: 0.5;
-```
-  
-	 
-#### **`force_move`**
-
-**action to drive by chosen randomly the next road**
-
-
-**Returned type:** `float`
-
-##### Additional facets: 
-  	 			
-* **`lane`** (int): the lane on which to make the agent move 			
-* **`acceleration`** (float): acceleration of the vehicle 			
-* **`time`** (float): time of move
-
-##### Examples: 
-``` 
-do drive_random init_node: some_node;
-```
-  
-	 
-#### **`goto_drive`**
-
-**moves the agent towards the target passed in the arguments.**
-
-
-**Returned type:** `path`  : optional: the path followed by the agent.
-
-##### Additional facets: 
-  	 			
-* **`target`** (geometry): the entity towards which to move. 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`on`** (any type): graph, topology, list of geometries or map of geometries that restrain this move 			
-* **`recompute_path`** (boolean): if false, the path is not recompute even if the graph is modified (by default: true) 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false) 			
-* **`following`** (path): Path to follow.
-
-##### Examples: 
-``` 
-do goto_drive target: one_of road on: road_network;
-```
-  
-	 
-#### **`lane_choice`**
-
-**action to choose a lane**
-
-
-**Returned type:** `int`  : the chosen lane, return -1 if no lane can be taken
-
-##### Additional facets: 
-  	 			
-* **`new_road`** (agent): the road on which to choose the lane
-
-##### Examples: 
-``` 
-do lane_choice new_road: a_road;
-```
-  
-	 
-#### **`on_entering_new_road`**
-
-**override this if you want to do something when the vehicle enters a new road (e.g. adjust parameters)**
-
-
-**Returned type:** `void`
-  
-	 
-#### **`path_from_nodes`**
-
-**action to compute a path from a list of nodes according to a given graph**
-
-
-**Returned type:** `path`  : the computed path, return nil if no path can be taken
-
-##### Additional facets: 
-  	 			
-* **`graph`** (graph): the graph representing the road network 			
-* **`nodes`** (list): the list of nodes composing the path
-
-##### Examples: 
-``` 
-do compute_path_from_nodes graph: road_network nodes: [node1, node5, node10];
-```
-  
-	 
-#### **`ready_to_cross`**
-
-**action to test if the vehicle cross a road node to move to a new road**
-
-
-**Returned type:** `bool`  : true if the vehicle can cross the road node, false otherwise
-
-##### Additional facets: 
-  	 			
-* **`node`** (agent): the road node to test 			
-* **`new_road`** (agent): the road to test
-
-##### Examples: 
-``` 
-do is_ready_next_road new_road: a_road lane: 0;
-```
-  
-	 
-#### **`speed_choice`**
-
-**action to choose a speed**
-
-
-**Returned type:** `float`  : the chosen speed
-
-##### Additional facets: 
-  	 			
-* **`new_road`** (agent): the road on which to choose the speed
-
-##### Examples: 
-``` 
-do speed_choice new_road: the_road;
-```
-  
-	 
-#### **`test_next_road`**
-
-**action to test if the vehicle can take the given road**
-
-
-**Returned type:** `bool`  : true (the vehicle can take the road) or false (the vehicle cannot take the road)
-
-##### Additional facets: 
-  	 			
-* **`new_road`** (agent): the road to test
-
-##### Examples: 
-``` 
-do test_next_road new_road: a_road;
-```
-  
-	 
-#### **`unregister`**
-
-**remove the vehicle from its current roads**
-
-
-**Returned type:** `bool`
-
-
-##### Examples: 
-``` 
-do unregister
-```
-
+[dynamic_body](#dynamic_body), [fipa](#fipa), [intersection_skill](#intersection_skill), [messaging](#messaging), [moving](#moving), [moving3D](#moving3d), [network](#network), [pedestrian](#pedestrian), [pedestrian_road](#pedestrian_road), [road_skill](#road_skill), [SQLSKILL](#sqlskill), [static_body](#static_body), [thread](#thread), 
     	
 ----
 
@@ -595,20 +275,6 @@ The fipa skill offers some primitives and built-in variables which enable agent 
 * **`message`** (message): The message to be replied 			
 * **`contents`** (list): The content of the replying message  
 	 
-#### **`send`**
-
-**Starts a conversation/interaction protocol.**
-
-
-**Returned type:** `message`
-
-##### Additional facets: 
-  	 			
-* **`to`** (list): A list of receiver agents 			
-* **`contents`** (list): The content of the message. A list of any GAML type 			
-* **`performative`** (string): A string, representing the message performative 			
-* **`protocol`** (string): A string representing the name of interaction protocol  
-	 
 #### **`start_conversation`**
 
 **Starts a conversation/interaction protocol.**
@@ -634,6 +300,27 @@ The fipa skill offers some primitives and built-in variables which enable agent 
   	 			
 * **`message`** (message): The message to be replied 			
 * **`contents`** (list): The content of the replying message
+    	
+----
+
+
+
+
+## `intersection_skill`
+
+ 
+
+### Variables
+
+	   
+* **`block`** (`map`): define the list of agents blocking the node, and for each agent, the list of concerned roads   
+* **`priority_roads`** (`list`): the list of priority roads   
+* **`roads_in`** (`list`): the list of input roads   
+* **`roads_out`** (`list`): the list of output roads   
+* **`stop`** (`list`): define for each type of stop, the list of concerned roads 
+ 	
+### Actions
+	
     	
 ----
 
@@ -684,7 +371,6 @@ The moving skill is intended to define the minimal set of behaviours required fo
 	   
 * **`current_edge`** (`geometry`): Represents the agent/geometry on which the agent is located (only used with a graph)   
 * **`current_path`** (`path`): Represents the path on which the agent is moving on (goto action on a graph)   
-* **`destination`** (`point`): Represents the next location of the agent if it keeps its current speed and heading (read-only). ** Only correct in continuous topologies and may return nil values if the destination is outside the environment **   
 * **`heading`** (`float`): Represents the absolute heading of the agent in degrees.   
 * **`location`** (`point`): Represents the current position of the agent   
 * **`real_speed`** (`float`): Represents the actual speed of the agent (in meter/second)   
@@ -1162,14 +848,13 @@ do initialize distance: 10.0 obstacles: [building];
 
 
 
-## `skill_road`
+## `road_skill`
 
  
 
 ### Variables
 
 	   
-* **`agents_on`** (`list`): for each lane of the road, the list of agents for each segment   
 * **`all_agents`** (`list`): the list of agents on the road   
 * **`linked_road`** (`agent`): the linked road: the lanes of this linked road will be usable by drivers on the road   
 * **`maxspeed`** (`float`): the maximal speed on the road   
@@ -1199,45 +884,7 @@ do initialize distance: 10.0 obstacles: [building];
 ``` 
 do register agent: the_driver lane: 0;
 ```
-  
-	 
-#### **`unregister`**
 
-**unregister the agent on the road**
-
-
-**Returned type:** `bool`
-
-##### Additional facets: 
-  	 			
-* **`agent`** (agent): the agent to unregister on the road.
-
-##### Examples: 
-``` 
-do unregister agent: the_driver;
-```
-
-    	
-----
-
-
-
-
-## `skill_road_node`
-
- 
-
-### Variables
-
-	   
-* **`block`** (`map`): define the list of agents blocking the node, and for each agent, the list of concerned roads   
-* **`priority_roads`** (`list`): the list of priority roads   
-* **`roads_in`** (`list`): the list of input roads   
-* **`roads_out`** (`list`): the list of output roads   
-* **`stop`** (`list`): define for each type of stop, the list of concerned roads 
- 	
-### Actions
-	
     	
 ----
 

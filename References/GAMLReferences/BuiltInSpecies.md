@@ -177,15 +177,7 @@ AgentDB is an abstract species that can be extended to provide agents with capab
 
 ##### Additional facets: 
   	 			
-* **`params`** (map): Connection parameters  
-	 
-#### **`timeStamp`**
-
-**Get the current time of the system.**
-
-
-**Returned type:** `float`  : Current time of the system in millisecondes
-
+* **`params`** (map): Connection parameters
     	
 ----
 
@@ -219,6 +211,7 @@ GUI experiments are experiments used to visualise and interact with simulations 
 ### Variables
 
 	   
+* **`cycle`** (`int`): Returns the current cycle of the simulation   
 * **`maximum_cycle_duration`** (`float`): The maximum duration (in seconds) a simulation cycle should last. Default is 1. Units can be used to pass values greater than a second (for instance '10 #sec')   
 * **`minimum_cycle_duration`** (`float`): The minimum duration (in seconds) a simulation cycle should last. Default is 0. Units can be used to pass values smaller than a second (for instance '10 #msec')   
 * **`model_path`** (`string`): Contains the absolute path to the folder in which the current model is located   
@@ -228,8 +221,7 @@ GUI experiments are experiments used to visualise and interact with simulations 
 * **`rng_usage`** (`int`): Returns the number of times the random number generator of the experiment has been drawn   
 * **`seed`** (`float`): The seed of the random number generator. Each time it is set, the random number generator is reinitialized. WARNING: Setting it to zero actually means that you let GAMA choose a random seed   
 * **`simulation`** (`agent`): Contains a reference to the current simulation being run by this experiment   
-* **`simulations`** (`list`): Contains the list of currently running simulations   
-* **`workspace_path`** (`string`): Contains the absolute path to the workspace of GAMA 
+* **`simulations`** (`list`): Contains the list of currently running simulations 
  	
 ### Actions
 	  
