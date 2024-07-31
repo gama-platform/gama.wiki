@@ -168,8 +168,8 @@ A file named `simulation-output.xml` is created with the following contents when
 > NB2: The `value` of an output display gives the relative path to the generated image saved in '.png' format.
 ## Calling GAMA headless legacy on Windows
 
-The example below assumes that your GAMA application is in folder `D:\software\` and your project (model) file is in folder `D:\my_models\`
-The data structure of the example model as in following. The example models can be found in the GAMA headless folder (GAMA_1.9.2_Windows_with_JDK\headless\samples\predatorPrey)
+The example below assumes that your GAMA application is in folder `D:\software\gama` and your project (model) file is in folder `D:\my_models\`
+The data structure of the example model as in following. The example models can be found in the GAMA headless folder (`D:\software\gama\headless\samples\predatorPrey`)
 ```
 predatorPrey
 ├── includes
@@ -187,7 +187,7 @@ cd D:\software\GAMA_1.9.2_Windows_with_JDK\headless\
 .\gama-headless.bat D:\my_models\predatorPrey\models\predatorPrey.xml D:\my_models\predatorPrey\results
 ```
 ### Command Prompt
-* You can open Command Prompt, change your directory to the headless folder D:\software\GAMA_1.9.2_Windows_with_JDK\headless\ then run the commands:
+* You can open Command Prompt, change your directory to the headless folder `D:\software\gama\headless\` then run the commands:
 ```bash
 gama-headless.bat -xml prey_predator D:\my_models\predatorPrey\models\predatorPrey.gaml D:\my_models\predatorPrey\models\predatorPrey.xml
 gama-headless.bat D:\my_models\predatorPrey\models\predatorPrey.xml D:\my_models\predatorPrey\results
@@ -199,7 +199,7 @@ gama-headless.bat D:\my_models\predatorPrey\models\predatorPrey.xml D:\my_models
 
 ```python
 import os
-os.chdir("D:\software\GAMA_1.9.2_Windows_with_JDK\headless")
+os.chdir("D:\software\gama\headless")
 os.system("gama-headless.bat -xml prey_predator D:\my_models\predatorPrey\models\predatorPrey.gaml D:\my_models\predatorPrey\models\predatorPrey.xml")
 os.system("gama-headless.bat D:\my_models\predatorPrey\models\predatorPrey.xml D:\my_models\predatorPrey\results")
 ```
