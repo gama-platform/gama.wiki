@@ -629,7 +629,7 @@ Displays in the console the duration in ms of the execution of the statements in
 * **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`outputs`** (list): The list of output variables to analyse  
 * **`report`** (string): The path to the file where the Betad report will be written  
-* **`sampling`** (an identifier): The sampling method to build parameters sets that must be factorial based to some extends - available are saltelli and default uniform
+* **`sampling`** (an identifier): The sampling method to build parameters sets that must be factorial based to some extends - available are: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
 * `factorial` (list): The number of automated steps to swip over, when step facet is missing in parameter definition. Default is 9
 * `results` (string): The path to the file where the automatic batch report will be written
 * `sample` (int): The number of sample required. 
@@ -1905,12 +1905,14 @@ Declaration of a particular type of agent that can manage simulations. If the ex
 #### Facets 
   
 * **`name`** (an identifier), (omissible) : The name of the method. For internal use only
-* `factorial` (list): The number of sample required.
+* `factorial` (list): The number slices (value) applied to each parameter to build the factorial experimental plan.
 * `from` (string): a path to a file where each lines correspond to one parameter set and each colon a parameter
 * `iterations` (int): The number of iteration for orthogonal sampling, 5 by default
 * `levels` (int): The number of levels for morris sampling, 4 by default
+* `outputs` (list): The list of output variables to track throughout exploration
+* `results` (string): The path to the file where the automatic batch report will be written
 * `sample` (int): The number of sample required, 132 by default
-* `sampling` (string): The name of the sampling method (among saltelli/morris/latinhypercube/orthogonal/uniform/factorial)
+* `sampling` (string): The name of the sampling method among: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
 * `with` (list): the list of parameter sets to explore; a parameter set is defined by a map: key: name of the variable, value: expression for the value of the variable 
  	
 #### Definition
@@ -4183,6 +4185,7 @@ status ("This is my status " + self) color: #yellow;
 * **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`outputs`** (list): The list of output variables to analyse  
 * **`report`** (string): The path to the file where the Sobol report will be written
+* `iterations` (int): The number of iteration for orthogonal sampling, 5 by default
 * `results` (string): The path to the file where the automatic batch report will be written
 * `sample` (int): The number of sample required , 10 by default
 * `sampling` (an identifier): The sampling method to build parameters sets. Available methods are: latinhypercube, orthogonal, factorial, uniform, saltelli, morris 
