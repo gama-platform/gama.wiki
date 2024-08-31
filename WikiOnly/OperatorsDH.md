@@ -279,7 +279,7 @@ Note that due to the fact that actions are written by modelers, the general func
 ----
 
 ### Strings-related operators
-[+](OperatorsAA#+), [<](OperatorsAA#<), [<=](OperatorsAA#<=), [>](OperatorsAA#>), [>=](OperatorsAA#>=), [at](OperatorsAA#at), [capitalize](OperatorsBC#capitalize), [char](OperatorsBC#char), [compress](OperatorsBC#compress), [contains](OperatorsBC#contains), [contains_all](OperatorsBC#contains_all), [contains_any](OperatorsBC#contains_any), [copy_between](OperatorsBC#copy_between), [date](OperatorsDH#date), [empty](OperatorsDH#empty), [first](OperatorsDH#first), [in](OperatorsIM#in), [indented_by](OperatorsIM#indented_by), [index_of](OperatorsIM#index_of), [is_number](OperatorsIM#is_number), [last](OperatorsIM#last), [last_index_of](OperatorsIM#last_index_of), [length](OperatorsIM#length), [lower_case](OperatorsIM#lower_case), [regex_matches](OperatorsNR#regex_matches), [replace](OperatorsNR#replace), [replace_regex](OperatorsNR#replace_regex), [reverse](OperatorsNR#reverse), [sample](OperatorsSZ#sample), [shuffle](OperatorsSZ#shuffle), [split_with](OperatorsSZ#split_with), [string](OperatorsSZ#string), [uncompress](OperatorsSZ#uncompress), [upper_case](OperatorsSZ#upper_case), 
+[+](OperatorsAA#+), [<](OperatorsAA#<), [<=](OperatorsAA#<=), [>](OperatorsAA#>), [>=](OperatorsAA#>=), [at](OperatorsAA#at), [capitalize](OperatorsBC#capitalize), [char](OperatorsBC#char), [compress](OperatorsBC#compress), [concatenate](OperatorsBC#concatenate), [contains](OperatorsBC#contains), [contains_all](OperatorsBC#contains_all), [contains_any](OperatorsBC#contains_any), [copy_between](OperatorsBC#copy_between), [date](OperatorsDH#date), [empty](OperatorsDH#empty), [first](OperatorsDH#first), [in](OperatorsIM#in), [indented_by](OperatorsIM#indented_by), [index_of](OperatorsIM#index_of), [is_number](OperatorsIM#is_number), [last](OperatorsIM#last), [last_index_of](OperatorsIM#last_index_of), [length](OperatorsIM#length), [lower_case](OperatorsIM#lower_case), [regex_matches](OperatorsNR#regex_matches), [replace](OperatorsNR#replace), [replace_regex](OperatorsNR#replace_regex), [reverse](OperatorsNR#reverse), [sample](OperatorsSZ#sample), [shuffle](OperatorsSZ#shuffle), [split_with](OperatorsSZ#split_with), [string](OperatorsSZ#string), [uncompress](OperatorsSZ#uncompress), [upper_case](OperatorsSZ#upper_case), 
 
 ----
 
@@ -325,8 +325,8 @@ Note that due to the fact that actions are written by modelers, the general func
   * **`darker`** (`image` , `float`) --->  `image` 
 
 #### Result: 
-Used to return an image 10% darker. This operation can be applied multiple times in a row if greater than 10% changes in brightness are desired.
 Used to return an image darker by a percentage (between 0 - no change - and 1 - 100% darker). If the percentage is below zero or abovde 1, returns the image untouched
+Used to return an image 10% darker. This operation can be applied multiple times in a row if greater than 10% changes in brightness are desired.
     	
 ----
 
@@ -707,8 +707,8 @@ Discretize a list of values into n bins (computes the bins from a numerical vari
 
 #### Examples: 
 ``` 
-map var0 <- distribution_of([1,1,2,12.5]); // var0 equals map(['values'::[2,1,0,0,0,0,1,0,0,0],'legend'::['[0.0:2.0]','[2.0:4.0]','[4.0:6.0]','[6.0:8.0]','[8.0:10.0]','[10.0:12.0]','[12.0:14.0]','[14.0:16.0]','[16.0:18.0]','[18.0:20.0]'],'parlist'::[1,0]]) 
-map var1 <- distribution_of([1,1,2,12.5],10); // var1 equals map(['values'::[2,1,0,0,0,0,1,0,0,0],'legend'::['[0.0:2.0]','[2.0:4.0]','[4.0:6.0]','[6.0:8.0]','[8.0:10.0]','[10.0:12.0]','[12.0:14.0]','[14.0:16.0]','[16.0:18.0]','[18.0:20.0]'],'parlist'::[1,0]]) 
+map var0 <- distribution_of([1,1,2,12.5],10); // var0 equals map(['values'::[2,1,0,0,0,0,1,0,0,0],'legend'::['[0.0:2.0]','[2.0:4.0]','[4.0:6.0]','[6.0:8.0]','[8.0:10.0]','[10.0:12.0]','[12.0:14.0]','[14.0:16.0]','[16.0:18.0]','[18.0:20.0]'],'parlist'::[1,0]]) 
+map var1 <- distribution_of([1,1,2,12.5]); // var1 equals map(['values'::[2,1,0,0,0,0,1,0,0,0],'legend'::['[0.0:2.0]','[2.0:4.0]','[4.0:6.0]','[6.0:8.0]','[8.0:10.0]','[10.0:12.0]','[12.0:14.0]','[14.0:16.0]','[16.0:18.0]','[18.0:20.0]'],'parlist'::[1,0]]) 
 map var2 <- distribution_of([1,1,2,12.5]); // var2 equals map(['values'::[2,1,0,0,0,0,1,0,0,0],'legend'::['[0.0:2.0]','[2.0:4.0]','[4.0:6.0]','[6.0:8.0]','[8.0:10.0]','[10.0:12.0]','[12.0:14.0]','[14.0:16.0]','[16.0:18.0]','[18.0:20.0]'],'parlist'::[1,0]])
 ```
       
@@ -753,14 +753,14 @@ map var2 <- distribution2d_of([1,1,2,12.5],10); // var2 equals map(['values'::[2
 ### `div`
 
 #### Possible uses: 
-  * `int` **`div`** `float` --->  `int`
-  * **`div`** (`int` , `float`) --->  `int`
   * `int` **`div`** `int` --->  `int`
   * **`div`** (`int` , `int`) --->  `int`
-  * `float` **`div`** `int` --->  `int`
-  * **`div`** (`float` , `int`) --->  `int`
+  * `int` **`div`** `float` --->  `int`
+  * **`div`** (`int` , `float`) --->  `int`
   * `float` **`div`** `float` --->  `int`
-  * **`div`** (`float` , `float`) --->  `int` 
+  * **`div`** (`float` , `float`) --->  `int`
+  * `float` **`div`** `int` --->  `int`
+  * **`div`** (`float` , `int`) --->  `int` 
 
 #### Result: 
 Returns the truncation of the division of the left-hand operand by the right-hand operand.
@@ -770,10 +770,10 @@ Returns the truncation of the division of the left-hand operand by the right-han
 
 #### Examples: 
 ``` 
-int var0 <- 40 div 4.1; // var0 equals 9 
-int var1 <- 40 div 3; // var1 equals 13 
-int var2 <- 40.5 div 3; // var2 equals 13 
-int var3 <- 40.1 div 4.5; // var3 equals 8
+int var0 <- 40 div 3; // var0 equals 13 
+int var1 <- 40 div 4.1; // var1 equals 9 
+int var2 <- 40.1 div 4.5; // var2 equals 8 
+int var3 <- 40.5 div 3; // var3 equals 13
 ```
       
 
@@ -877,23 +877,23 @@ file f <- dxf_file("file.dxf",#m);
 ### `edge`
 
 #### Possible uses: 
-  * **`edge`** (`unknown`) --->  `unknown`
   * **`edge`** (`pair`) --->  `unknown`
-  * `unknown` **`edge`** `float` --->  `unknown`
-  * **`edge`** (`unknown` , `float`) --->  `unknown`
-  * `unknown` **`edge`** `unknown` --->  `unknown`
-  * **`edge`** (`unknown` , `unknown`) --->  `unknown`
-  * `pair` **`edge`** `float` --->  `unknown`
-  * **`edge`** (`pair` , `float`) --->  `unknown`
-  * `pair` **`edge`** `int` --->  `unknown`
-  * **`edge`** (`pair` , `int`) --->  `unknown`
+  * **`edge`** (`unknown`) --->  `unknown`
   * `unknown` **`edge`** `int` --->  `unknown`
   * **`edge`** (`unknown` , `int`) --->  `unknown`
-  * **`edge`** (`unknown`, `unknown`, `float`) --->  `unknown`
+  * `pair` **`edge`** `int` --->  `unknown`
+  * **`edge`** (`pair` , `int`) --->  `unknown`
+  * `unknown` **`edge`** `unknown` --->  `unknown`
+  * **`edge`** (`unknown` , `unknown`) --->  `unknown`
+  * `unknown` **`edge`** `float` --->  `unknown`
+  * **`edge`** (`unknown` , `float`) --->  `unknown`
+  * `pair` **`edge`** `float` --->  `unknown`
+  * **`edge`** (`pair` , `float`) --->  `unknown`
   * **`edge`** (`unknown`, `unknown`, `int`) --->  `unknown`
   * **`edge`** (`unknown`, `unknown`, `unknown`) --->  `unknown`
-  * **`edge`** (`pair`, `unknown`, `int`) --->  `unknown`
   * **`edge`** (`pair`, `unknown`, `float`) --->  `unknown`
+  * **`edge`** (`unknown`, `unknown`, `float`) --->  `unknown`
+  * **`edge`** (`pair`, `unknown`, `int`) --->  `unknown`
   * **`edge`** (`unknown`, `unknown`, `unknown`, `int`) --->  `unknown`
   * **`edge`** (`unknown`, `unknown`, `unknown`, `float`) --->  `unknown` 
 
@@ -1036,7 +1036,7 @@ geometry var0 <- ellipse(10, 10); // var0 equals a geometry as an ellipse of wid
       
 
 
-**See also:** [around](OperatorsAA#around), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [circle](OperatorsBC#circle), [squircle](OperatorsSZ#squircle), [triangle](OperatorsSZ#triangle), [elliptical_arc](OperatorsDH#elliptical_arc), [arc](OperatorsAA#arc), [cross](OperatorsBC#cross), 
+**See also:** [around](OperatorsAA#around), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [circle](OperatorsBC#circle), [squircle](OperatorsSZ#squircle), [triangle](OperatorsSZ#triangle), [cross](OperatorsBC#cross), [elliptical_arc](OperatorsDH#elliptical_arc), [arc](OperatorsAA#arc), 
     	
 ----
 
@@ -1135,19 +1135,19 @@ bool var1 <- empty ('abced'); // var1 equals false
 #### Possible uses: 
   * `string` **`enter`** `bool` --->  `unknown`
   * **`enter`** (`string` , `bool`) --->  `unknown`
-  * `string` **`enter`** `any GAML type` --->  `unknown`
-  * **`enter`** (`string` , `any GAML type`) --->  `unknown`
-  * `string` **`enter`** `unknown` --->  `unknown`
-  * **`enter`** (`string` , `unknown`) --->  `unknown`
-  * `string` **`enter`** `float` --->  `unknown`
-  * **`enter`** (`string` , `float`) --->  `unknown`
   * `string` **`enter`** `string` --->  `unknown`
   * **`enter`** (`string` , `string`) --->  `unknown`
+  * `string` **`enter`** `unknown` --->  `unknown`
+  * **`enter`** (`string` , `unknown`) --->  `unknown`
   * `string` **`enter`** `int` --->  `unknown`
   * **`enter`** (`string` , `int`) --->  `unknown`
+  * `string` **`enter`** `float` --->  `unknown`
+  * **`enter`** (`string` , `float`) --->  `unknown`
+  * `string` **`enter`** `any GAML type` --->  `unknown`
+  * **`enter`** (`string` , `any GAML type`) --->  `unknown`
   * **`enter`** (`string`, `any GAML type`, `unknown`) --->  `unknown`
-  * **`enter`** (`string`, `int`, `int`, `int`) --->  `unknown`
   * **`enter`** (`string`, `float`, `float`, `float`) --->  `unknown`
+  * **`enter`** (`string`, `int`, `int`, `int`) --->  `unknown`
   * **`enter`** (`string`, `int`, `int`, `int`, `int`) --->  `unknown`
   * **`enter`** (`string`, `float`, `float`, `float`, `float`) --->  `unknown` 
 
@@ -1281,53 +1281,53 @@ bool var1 <- even(-12); // var1 equals true
 ### `every`
 
 #### Possible uses: 
-  * **`every`** (`int`) --->  `bool`
   * **`every`** (`any expression`) --->  `bool`
-  * `list` **`every`** `int` --->  `list`
-  * **`every`** (`list` , `int`) --->  `list`
-  * `unknown` **`every`** `int` --->  `unknown`
-  * **`every`** (`unknown` , `int`) --->  `unknown`
-  * `any expression` **`every`** `bool` --->  `bool`
-  * **`every`** (`any expression` , `bool`) --->  `bool`
+  * **`every`** (`int`) --->  `bool`
   * `bool` **`every`** `int` --->  `bool`
   * **`every`** (`bool` , `int`) --->  `bool`
+  * `unknown` **`every`** `int` --->  `unknown`
+  * **`every`** (`unknown` , `int`) --->  `unknown`
   * `float` **`every`** `int` --->  `float`
   * **`every`** (`float` , `int`) --->  `float`
+  * `any expression` **`every`** `bool` --->  `bool`
+  * **`every`** (`any expression` , `bool`) --->  `bool`
+  * `int` **`every`** `int` --->  `int`
+  * **`every`** (`int` , `int`) --->  `int`
   * `list` **`every`** `any expression` --->  `list<date>`
   * **`every`** (`list` , `any expression`) --->  `list<date>`
-  * `int` **`every`** `int` --->  `int`
-  * **`every`** (`int` , `int`) --->  `int` 
+  * `list` **`every`** `int` --->  `list`
+  * **`every`** (`list` , `int`) --->  `list` 
 
 #### Result: 
-Retrieves elements from the first argument every `step` (second argument) elements. Raises an error if the step is negative or equal to zero
-returns the first operand every 2nd operand * cycle, nil otherwise
-expects a frequency (expressed in seconds of simulated time) as argument and a bool to use (default) the optimzied version (true) and the old one (false). Will return true every time the current_date matches with this frequency
-true every operand * cycle, false otherwise
 returns the first bool operand every 2nd operand * cycle, false otherwise
+returns the first operand every 2nd operand * cycle, nil otherwise
 returns the first float operand every 2nd operand * cycle, 0.0 otherwise
-applies a step to an interval of dates defined by 'date1 to date2'. Beware that using every with #month or #year will produce odd results,as these pseudo-constants are not constant; only the first value will be used to compute the intervals, so, for instance, if current_date is set to February#month will only represent 28 or 29 days. 
+expects a frequency (expressed in seconds of simulated time) as argument. Will return true every time the current_date matches with this frequency
+expects a frequency (expressed in seconds of simulated time) as argument and a bool to use (default) the optimzied version (true) and the old one (false). Will return true every time the current_date matches with this frequency
 returns the first integer operand every 2nd operand * cycle, 0 otherwise
-expects a frequency (expressed in seconds of simulated time) as argument. Will return true every time the current_date matches with this frequency  
+applies a step to an interval of dates defined by 'date1 to date2'. Beware that using every with #month or #year will produce odd results,as these pseudo-constants are not constant; only the first value will be used to compute the intervals, so, for instance, if current_date is set to February#month will only represent 28 or 29 days. 
+true every operand * cycle, false otherwise
+Retrieves elements from the first argument every `step` (second argument) elements. Raises an error if the step is negative or equal to zero  
 
 #### Comment: 
-the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `object every(10#cycle)` is strictly equivalent to `every(10#cycle) ? object : nil`Used to do something at regular intervals of time. Can be used in conjunction with 'since', 'after', 'before', 'until' or 'between', so that this computation only takes place in the temporal segment defined by these operators. In all cases, the starting_date of the model is used as a reference starting pointthe value of the every operator depends on the cycle. It can be used to do something every x cycle.the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `object every(10#cycle)` is strictly equivalent to `every(10#cycle) ? object : false`the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `1000.0 every(10#cycle)` is strictly equivalent to `every(10#cycle) ? 1000.0 : 0.0`the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `1000 every(10#cycle)` is strictly equivalent to `every(10#cycle) ? 1000 : 0`Used to do something at regular intervals of time. Can be used in conjunction with 'since', 'after', 'before', 'until' or 'between', so that this computation only takes place in the temporal segment defined by these operators. In all cases, the starting_date of the model is used as a reference starting point
+the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `object every(10#cycle)` is strictly equivalent to `every(10#cycle) ? object : false`the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `object every(10#cycle)` is strictly equivalent to `every(10#cycle) ? object : nil`the value of the every operator depends on the cycle. It can be used to return a value every x cycle. `1000.0 every(10#cycle)` is strictly equivalent to `every(10#cycle) ? 1000.0 : 0.0`Used to do something at regular intervals of time. Can be used in conjunction with 'since', 'after', 'before', 'until' or 'between', so that this computation only takes place in the temporal segment defined by these operators. In all cases, the starting_date of the model is used as a reference starting pointUsed to do something at regular intervals of time. Can be used in conjunction with 'since', 'after', 'before', 'until' or 'between', so that this computation only takes place in the temporal segment defined by these operators. In all cases, the starting_date of the model is used as a reference starting pointthe value of the every operator depends on the cycle. It can be used to return a value every x cycle. `1000 every(10#cycle)` is strictly equivalent to `every(10#cycle) ? 1000 : 0`the value of the every operator depends on the cycle. It can be used to do something every x cycle.
 
 #### Examples: 
 ``` 
-if ({2000,2000} every(2#cycle) != nil) {write "this is a point";} 
-	     else {write "this is nil";} 
-reflex when: every(2#days, false) since date('2000-01-01') { .. } 
-if every(2#cycle) {write "the cycle number is even";} 
-	     else {write "the cycle number is odd";} 
 if (true every(2#cycle) != false) {write "this is true";} 
 	     else {write "this is false";} 
+if ({2000,2000} every(2#cycle) != nil) {write "this is a point";} 
+	     else {write "this is nil";} 
 if (1000.0 every(2#cycle) != 0) {write "this is a value";} 
 	     else {write "this is 0.0";} 
-(date('2000-01-01') to date('2010-01-01')) every (#day) // builds an interval between these two dates which contains all the days starting from the beginning of the interval 
+reflex when: every(2#days) since date('2000-01-01') { .. } 
+state a { transition to: b when: every(2#mn);} state b { transition to: a when: every(30#s);} // This oscillatory behavior will use the starting_date of the model as its starting point in time 
+reflex when: every(2#days, false) since date('2000-01-01') { .. } 
 if (1000 every(2#cycle) != 0) {write "this is a value";} 
 	     else {write "this is 0";} 
-reflex when: every(2#days) since date('2000-01-01') { .. } 
-state a { transition to: b when: every(2#mn);} state b { transition to: a when: every(30#s);} // This oscillatory behavior will use the starting_date of the model as its starting point in time
+(date('2000-01-01') to date('2010-01-01')) every (#day) // builds an interval between these two dates which contains all the days starting from the beginning of the interval 
+if every(2#cycle) {write "the cycle number is even";} 
+	     else {write "the cycle number is odd";}
 ```
       
 
@@ -1382,8 +1382,8 @@ int var1 <- evidence_theory_DM([[1.0, 7.0],[4.0,2.0],[3.0, 3.0]], [["name"::"uti
 ### `exp`
 
 #### Possible uses: 
-  * **`exp`** (`float`) --->  `float`
-  * **`exp`** (`int`) --->  `float` 
+  * **`exp`** (`int`) --->  `float`
+  * **`exp`** (`float`) --->  `float` 
 
 #### Result: 
 Returns Euler's number e raised to the power of the operand.
@@ -1492,7 +1492,7 @@ point var0 <- geom farthest_point_to(pt); // var0 equals the farthest point of g
       
 
 
-**See also:** [any_location_in](OperatorsAA#any_location_in), [any_point_in](OperatorsAA#any_point_in), [closest_points_with](OperatorsBC#closest_points_with), [points_at](OperatorsNR#points_at), [centroid](OperatorsBC#centroid), [points_on](OperatorsNR#points_on), [points_along](OperatorsNR#points_along), 
+**See also:** [any_location_in](OperatorsAA#any_location_in), [any_point_in](OperatorsAA#any_point_in), [closest_points_with](OperatorsBC#closest_points_with), [points_at](OperatorsNR#points_at), [points_along](OperatorsNR#points_along), [centroid](OperatorsBC#centroid), [points_on](OperatorsNR#points_on), 
     	
 ----
 
@@ -1605,8 +1605,8 @@ if file_exists(file_name){
 ### `first`
 
 #### Possible uses: 
-  * **`first`** (`string`) --->  `string`
   * **`first`** (`container<KeyType,ValueType>`) --->  `ValueType`
+  * **`first`** (`string`) --->  `string`
   * `int` **`first`** `container` --->  `list`
   * **`first`** (`int` , `container`) --->  `list` 
 
@@ -1624,17 +1624,17 @@ the first operator behavior depends on the nature of the operand
   * if it is a matrix, first returns the element at {0,0} in the matrix    
   * for a matrix of int or float, it will return 0 if the matrix is empty    
   * for a matrix of object or geometry, it will return nil if the matrix is empty    
-  * if it is a string, first returns a string composed of its first character 
-  
-``` 
-string var0 <- first ('abce'); // var0 equals 'a'
-``` 
-
-    
   * if it is a list, first returns the first element of the list, or nil if the list is empty 
   
 ``` 
-int var1 <- first ([1, 2, 3]); // var1 equals 1
+int var0 <- first ([1, 2, 3]); // var0 equals 1
+``` 
+
+    
+  * if it is a string, first returns a string composed of its first character 
+  
+``` 
+string var1 <- first ('abce'); // var1 equals 'a'
 ``` 
 
     
@@ -1985,13 +1985,13 @@ int var0 <- fuzzy_choquet_DM([[1.0, 7.0],[4.0,2.0],[3.0, 3.0]], ["utility", "pri
   * **`fuzzy_kappa`** (`list<agent>`, `list<unknown>`, `list<unknown>`, `list<float>`, `list<unknown>`, `matrix<float>`, `float`, `list<unknown>`) --->  `float` 
 
 #### Result: 
-fuzzy kappa indicator for 2 map comparisons: fuzzy_kappa(agents_list,list_vals1,list_vals2, output_similarity_per_agents,categories,fuzzy_categories_matrix, fuzzy_distance, weights). Reference: Visser, H., and T. de Nijs, 2006. The map comparison kit, Environmental Modelling & Software, 21
 fuzzy kappa indicator for 2 map comparisons: fuzzy_kappa(agents_list,list_vals1,list_vals2, output_similarity_per_agents,categories,fuzzy_categories_matrix, fuzzy_distance). Reference: Visser, H., and T. de Nijs, 2006. The map comparison kit, Environmental Modelling & Software, 21
+fuzzy kappa indicator for 2 map comparisons: fuzzy_kappa(agents_list,list_vals1,list_vals2, output_similarity_per_agents,categories,fuzzy_categories_matrix, fuzzy_distance, weights). Reference: Visser, H., and T. de Nijs, 2006. The map comparison kit, Environmental Modelling & Software, 21
 
 #### Examples: 
 ``` 
-fuzzy_kappa([ag1, ag2, ag3, ag4, ag5],[cat1,cat1,cat2,cat3,cat2],[cat2,cat1,cat2,cat1,cat2], similarity_per_agents,[cat1,cat2,cat3],[[1,0,0],[0,1,0],[0,0,1]], 2, [1.0,3.0,2.0,2.0,4.0]) 
-fuzzy_kappa([ag1, ag2, ag3, ag4, ag5],[cat1,cat1,cat2,cat3,cat2],[cat2,cat1,cat2,cat1,cat2], similarity_per_agents,[cat1,cat2,cat3],[[1,0,0],[0,1,0],[0,0,1]], 2)
+fuzzy_kappa([ag1, ag2, ag3, ag4, ag5],[cat1,cat1,cat2,cat3,cat2],[cat2,cat1,cat2,cat1,cat2], similarity_per_agents,[cat1,cat2,cat3],[[1,0,0],[0,1,0],[0,0,1]], 2) 
+fuzzy_kappa([ag1, ag2, ag3, ag4, ag5],[cat1,cat1,cat2,cat3,cat2],[cat2,cat1,cat2,cat1,cat2], similarity_per_agents,[cat1,cat2,cat3],[[1,0,0],[0,1,0],[0,0,1]], 2, [1.0,3.0,2.0,2.0,4.0])
 ```
   
     	
@@ -2190,7 +2190,7 @@ float var0 <- gamma_rnd(9,0.5); // var0 equals 0.731
       
 
 
-**See also:** [binomial](OperatorsBC#binomial), [gauss_rnd](OperatorsDH#gauss_rnd), [lognormal_rnd](OperatorsIM#lognormal_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [gamma_trunc_rnd](OperatorsDH#gamma_trunc_rnd), [exp_density](OperatorsDH#exp_density), [lognormal_density](OperatorsIM#lognormal_density), [weibull_density](OperatorsSZ#weibull_density), [exp_rnd](OperatorsDH#exp_rnd), 
+**See also:** [binomial](OperatorsBC#binomial), [gauss_rnd](OperatorsDH#gauss_rnd), [lognormal_rnd](OperatorsIM#lognormal_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [gamma_trunc_rnd](OperatorsDH#gamma_trunc_rnd), [exp_density](OperatorsDH#exp_density), [weibull_density](OperatorsSZ#weibull_density), [exp_rnd](OperatorsDH#exp_rnd), [lognormal_density](OperatorsIM#lognormal_density), 
     	
 ----
 
@@ -2201,24 +2201,24 @@ float var0 <- gamma_rnd(9,0.5); // var0 equals 0.731
 ### `gamma_trunc_rnd`
 
 #### Possible uses: 
-  * **`gamma_trunc_rnd`** (`float`, `float`, `float`, `float`) --->  `float`
-  * **`gamma_trunc_rnd`** (`float`, `float`, `float`, `bool`) --->  `float` 
+  * **`gamma_trunc_rnd`** (`float`, `float`, `float`, `bool`) --->  `float`
+  * **`gamma_trunc_rnd`** (`float`, `float`, `float`, `float`) --->  `float` 
 
 #### Result: 
 returns a random value from a truncated gamma distribution (in a range or given only one boundary) with specified values of the shape and scale parameters.
 
 #### Special cases:     
-  * when 2 float operands are specified, they are taken as mininimum and maximum values for the result 
-  
-``` 
-gamma_trunc_rnd(2,3,0,5)
-``` 
-
-    
   * when 1 float and a boolean (isMax) operands are specified, the float value represents the single boundary (max if the boolean is true, min otherwise), 
   
 ``` 
 gamma_trunc_rnd(2,3,5,true)
+``` 
+
+    
+  * when 2 float operands are specified, they are taken as mininimum and maximum values for the result 
+  
+``` 
+gamma_trunc_rnd(2,3,0,5)
 ``` 
 
     
@@ -2287,21 +2287,23 @@ returns a random scale-free network (following Barabasi-Albert (BA) model).
 The Barabasi-Albert (BA) model is an algorithm for generating random scale-free networks using a preferential attachment mechanism. A scale-free network is a network whose degree distribution follows a power law, at least asymptotically.Such networks are widely observed in natural and human-made systems, including the Internet, the world wide web, citation networks, and some social networks. [From Wikipedia article]The map operand should includes following elements:The Barabasi-Albert (BA) model is an algorithm for generating random scale-free networks using a preferential attachment mechanism. A scale-free network is a network whose degree distribution follows a power law, at least asymptotically.Such networks are widely observed in natural and human-made systems, including the Internet, the world wide web, citation networks, and some social networks. [From Wikipedia article]The map operand should includes following elements:The Barabasi-Albert (BA) model is an algorithm for generating random scale-free networks using a preferential attachment mechanism. A scale-free network is a network whose degree distribution follows a power law, at least asymptotically.Such networks are widely observed in natural and human-made systems, including the Internet, the world wide web, citation networks, and some social networks. [From Wikipedia article]The map operand should includes following elements:The Barabasi-Albert (BA) model is an algorithm for generating random scale-free networks using a preferential attachment mechanism. A scale-free network is a network whose degree distribution follows a power law, at least asymptotically.Such networks are widely observed in natural and human-made systems, including the Internet, the world wide web, citation networks, and some social networks. [From Wikipedia article]The map operand should includes following elements:
 
 #### Special cases:     
-  * "nbInitNodes": number of initial nodes; "nodes": list of existing nodes to connect (agents or geometries); "nbEdgesAdded": number of edges of each new node added during the network growth; "directed": is the graph directed or not;  
-  
-``` 
-graph myGraph <- generate_watts_strogatz(people, 10,1,false);
-``` 
-
-    
-  * "nbInitNodes": number of initial nodes; "nbEdgesAdded": number of edges of each new node added during the network growth; "nbNodes": final number of nodes; "directed": is the graph directed or not;  
+  * "nbInitNodes": number of initial nodes; "nbEdgesAdded": number of edges of each new node added during the network growth; "nbNodes": final number of nodes; "directed": is the graph directed or not; "node_species": the species of vertices; "edges_species": the species of edges 
   
 ``` 
 graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz( 
 			60, 
 			1, 
 			100, 
-		true);
+		true, 
+			myVertexSpecies, 
+			myEdgeSpecies);
+``` 
+
+    
+  * "nbInitNodes": number of initial nodes; "nodes": list of existing nodes to connect (agents or geometries); "nbEdgesAdded": number of edges of each new node added during the network growth; "directed": is the graph directed or not;  
+  
+``` 
+graph myGraph <- generate_watts_strogatz(people, 10,1,false);
 ``` 
 
     
@@ -2317,22 +2319,20 @@ graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz(
 ``` 
 
     
-  * "nbInitNodes": number of initial nodes; "nbEdgesAdded": number of edges of each new node added during the network growth; "nbNodes": final number of nodes; "directed": is the graph directed or not; "node_species": the species of vertices; "edges_species": the species of edges 
+  * "nbInitNodes": number of initial nodes; "nbEdgesAdded": number of edges of each new node added during the network growth; "nbNodes": final number of nodes; "directed": is the graph directed or not;  
   
 ``` 
 graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz( 
 			60, 
 			1, 
 			100, 
-		true, 
-			myVertexSpecies, 
-			myEdgeSpecies);
+		true);
 ``` 
 
     
 
 
-**See also:** [generate_watts_strogatz](OperatorsDH#generate_watts_strogatz), [generate_random_graph](OperatorsDH#generate_random_graph), [generate_complete_graph](OperatorsDH#generate_complete_graph), 
+**See also:** [generate_watts_strogatz](OperatorsDH#generate_watts_strogatz), [generate_complete_graph](OperatorsDH#generate_complete_graph), [generate_random_graph](OperatorsDH#generate_random_graph), 
     	
 ----
 
@@ -2347,24 +2347,14 @@ graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz(
   * **`generate_complete_graph`** (`int` , `bool`) --->  `graph`
   * `bool` **`generate_complete_graph`** `list` --->  `graph`
   * **`generate_complete_graph`** (`bool` , `list`) --->  `graph`
-  * **`generate_complete_graph`** (`bool`, `list`, `species`) --->  `graph`
   * **`generate_complete_graph`** (`int`, `bool`, `species`) --->  `graph`
+  * **`generate_complete_graph`** (`bool`, `list`, `species`) --->  `graph`
   * **`generate_complete_graph`** (`int`, `bool`, `species`, `species`) --->  `graph` 
 
 #### Result: 
 returns a fully connected graph.
 
 #### Special cases:     
-  * "directed": is the graph has to be directed or not;"nodes": the list of existing nodes; "edges_species": the species of edges  
-  
-``` 
-graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_complete_graph( 
-true, 
-nodes, 
-edge_species);
-``` 
-
-    
   * `nbNodes`: number of nodes to create;`directed`: is the graph directed or not;`node_species`: the species of nodes 
   
 ``` 
@@ -2404,6 +2394,16 @@ edge_species);
 ``` 
 
     
+  * "directed": is the graph has to be directed or not;"nodes": the list of existing nodes; "edges_species": the species of edges  
+  
+``` 
+graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_complete_graph( 
+true, 
+nodes, 
+edge_species);
+``` 
+
+    
 
 
 **See also:** [generate_barabasi_albert](OperatorsDH#generate_barabasi_albert), [generate_watts_strogatz](OperatorsDH#generate_watts_strogatz), 
@@ -2432,8 +2432,8 @@ The method allows to build a network of corridors to be used by pedestrian while
 
 #### Examples: 
 ``` 
-list<geometry> var0 <- generate_pedestrian_network([wall], [world],true,false,3.0,0.1, true,0.1,0.0,0.0,0.0,0.0); // var0 equals a list of polylines corresponding to the pedestrian paths 
-list<geometry> var1 <- generate_pedestrian_network([wall], [world],true,false,3.0,0.1, true,0.1,0.0,0.0,0.0,50.0); // var1 equals a list of polylines corresponding to the pedestrian paths 
+list<geometry> var0 <- generate_pedestrian_network([wall], [world],true,false,3.0,0.1, true,0.1,0.0,0.0,0.0,50.0); // var0 equals a list of polylines corresponding to the pedestrian paths 
+list<geometry> var1 <- generate_pedestrian_network([wall], [world],true,false,3.0,0.1, true,0.1,0.0,0.0,0.0,0.0); // var1 equals a list of polylines corresponding to the pedestrian paths 
 list<geometry> var2 <- generate_pedestrian_network([wall], [world], [road], true,false,3.0,0.1, true,0.1,0.0,0.0,0.0,50.0); // var2 equals a list of polylines corresponding to the pedestrian paths 
 list<geometry> var3 <- generate_pedestrian_network([wall], [world], [road], true,false,3.0,0.1, true,0.1,0.0,0.0,0.0); // var3 equals a list of polylines corresponding to the pedestrian paths
 ```
@@ -2468,6 +2468,16 @@ edge_species);
 ``` 
 
     
+  * `nbNodes`: number of nodes to create;`nbEdges`: number of edges to create;`directed`: is the graph directed or not 
+  
+``` 
+graph myGraph <- generate_random_graph( 
+50, 
+100, 
+true);
+``` 
+
+    
   * `nbNodes`: number of nodes to create;`nbEdges`: number of edges to create;`directed`: is the graph directed or not;`node_species`: the species of nodes 
   
 ``` 
@@ -2476,16 +2486,6 @@ graph myGraph <- generate_random_graph(
 100, 
 true, 
 node_species);
-``` 
-
-    
-  * `nbNodes`: number of nodes to create;`nbEdges`: number of edges to create;`directed`: is the graph directed or not 
-  
-``` 
-graph myGraph <- generate_random_graph( 
-50, 
-100, 
-true);
 ``` 
 
     
@@ -2516,8 +2516,8 @@ This operator allows to generate a pseudo-terrain using a simplex noise generato
 ### `generate_watts_strogatz`
 
 #### Possible uses: 
-  * **`generate_watts_strogatz`** (`int`, `float`, `int`, `bool`) --->  `graph`
   * **`generate_watts_strogatz`** (`container`, `float`, `int`, `bool`) --->  `graph`
+  * **`generate_watts_strogatz`** (`int`, `float`, `int`, `bool`) --->  `graph`
   * **`generate_watts_strogatz`** (`int`, `float`, `int`, `bool`, `species`) --->  `graph`
   * **`generate_watts_strogatz`** (`int`, `float`, `int`, `bool`, `species`, `species`) --->  `graph` 
 
@@ -2528,6 +2528,17 @@ returns a random small-world network (following Watts-Strogatz model).
 The Watts-Strogatz model is a random graph generation model that produces graphs with small-world properties, including short average path lengths and high clustering.A small-world network is a type of graph in which most nodes are not neighbors of one another, but most nodes can be reached from every other by a small number of hops or steps. [From Wikipedia article]The map operand should includes following elements:The Watts-Strogatz model is a random graph generation model that produces graphs with small-world properties, including short average path lengths and high clustering.A small-world network is a type of graph in which most nodes are not neighbors of one another, but most nodes can be reached from every other by a small number of hops or steps. [From Wikipedia article]The map operand should includes following elements:The Watts-Strogatz model is a random graph generation model that produces graphs with small-world properties, including short average path lengths and high clustering.A small-world network is a type of graph in which most nodes are not neighbors of one another, but most nodes can be reached from every other by a small number of hops or steps. [From Wikipedia article]The map operand should includes following elements:The Watts-Strogatz model is a random graph generation model that produces graphs with small-world properties, including short average path lengths and high clustering.A small-world network is a type of graph in which most nodes are not neighbors of one another, but most nodes can be reached from every other by a small number of hops or steps. [From Wikipedia article]The map operand should includes following elements:
 
 #### Special cases:     
+  * "nodes": the list of nodes to connect; "p": probability to "rewire" an edge (so it must be between 0 and 1, the parameter is often called beta in the literature); "k": the base degree of each node (k must be greater than 2 and even); "directed": is the graph directed or not 
+  
+``` 
+graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz( 
+			people, 
+			0.3, 
+			5, 
+		true);
+``` 
+
+    
   * "nbNodes": the graph will contain (size + 1) nodes (size must be greater than k); "p": probability to "rewire" an edge (so it must be between 0 and 1, the parameter is often called beta in the literature); "k": the base degree of each node (k must be greater than 2 and even); "directed": is the graph directed or not; "node_species": the species of vertices 
   
 ``` 
@@ -2537,6 +2548,17 @@ graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz(
 			5, 
 		true, 
 			myVertexSpecies);
+``` 
+
+    
+  * "nbNodes": the graph will contain (size + 1) nodes (size must be greater than k); "p": probability to "rewire" an edge (so it must be between 0 and 1, the parameter is often called beta in the literature); "k": the base degree of each node (k must be greater than 2 and even); "directed": is the graph directed or not 
+  
+``` 
+graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz( 
+			100, 
+			0.3, 
+			5, 
+		true);
 ``` 
 
     
@@ -2553,31 +2575,9 @@ graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz(
 ``` 
 
     
-  * "nbNodes": the graph will contain (size + 1) nodes (size must be greater than k); "p": probability to "rewire" an edge (so it must be between 0 and 1, the parameter is often called beta in the literature); "k": the base degree of each node (k must be greater than 2 and even); "directed": is the graph directed or not 
-  
-``` 
-graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz( 
-			100, 
-			0.3, 
-			5, 
-		true);
-``` 
-
-    
-  * "nodes": the list of nodes to connect; "p": probability to "rewire" an edge (so it must be between 0 and 1, the parameter is often called beta in the literature); "k": the base degree of each node (k must be greater than 2 and even); "directed": is the graph directed or not 
-  
-``` 
-graph<myVertexSpecy,myEdgeSpecy> myGraph <- generate_watts_strogatz( 
-			people, 
-			0.3, 
-			5, 
-		true);
-``` 
-
-    
 
 
-**See also:** [generate_barabasi_albert](OperatorsDH#generate_barabasi_albert), [generate_random_graph](OperatorsDH#generate_random_graph), [generate_complete_graph](OperatorsDH#generate_complete_graph), 
+**See also:** [generate_barabasi_albert](OperatorsDH#generate_barabasi_albert), [generate_complete_graph](OperatorsDH#generate_complete_graph), [generate_random_graph](OperatorsDH#generate_random_graph), 
     	
 ----
 
@@ -2722,6 +2722,7 @@ geometry var0 <- geometry_collection([{0,0}, {0,10}, {10,10}, {10,0}]); // var0 
 
 
 ### `get`
+   Same signification as [read](OperatorsNR#read)
 
 #### Possible uses: 
   * `geometry` **`get`** `string` --->  `unknown`
@@ -3467,10 +3468,10 @@ file f <- gml_file("file.gml", "EPSG:32648",true);
   * **`gradient`** (`rgb`, `rgb`, `float`) --->  `map<rgb,float>` 
 
 #### Result: 
-returns the definition of a linear gradient between two colors, represented internally as a color map [start::0.0,stop::1.0]
-returns the definition of a linear gradient between n colors provided with their positions on a scale between 0 and 1. A similar color map is returned, in the same color order, with all the positions normalized (so that they are shifted and scaled to fit between 0 and 1). Throws an error if the number of colors is less than 2 or if the positions are not strictly ordered
 returns the definition of a linear gradient between two colors, with a ratio (between 0 and 1, otherwise clamped) represented internally as a color map [start::0.0,(start*r+stop*(1-r))::r, stop::1.0]
+returns the definition of a linear gradient between n colors provided with their positions on a scale between 0 and 1. A similar color map is returned, in the same color order, with all the positions normalized (so that they are shifted and scaled to fit between 0 and 1). Throws an error if the number of colors is less than 2 or if the positions are not strictly ordered
 returns the definition of a linear gradient between n colors, represented internally as a color map [c1::0,c2::1/n-1, ... cn::n-1/n-1]
+returns the definition of a linear gradient between two colors, represented internally as a color map [start::0.0,stop::1.0]
     	
 ----
 
@@ -4137,8 +4138,8 @@ bool var0 <- has_uncertainty_with_name_op(self,"has_water"); // var0 equals fals
 ### `hexagon`
 
 #### Possible uses: 
-  * **`hexagon`** (`point`) --->  `geometry`
   * **`hexagon`** (`float`) --->  `geometry`
+  * **`hexagon`** (`point`) --->  `geometry`
   * `float` **`hexagon`** `float` --->  `geometry`
   * **`hexagon`** (`float` , `float`) --->  `geometry` 
 
@@ -4153,8 +4154,8 @@ the center of the hexagon is by default the location of the current agent in whi
 
 #### Examples: 
 ``` 
-geometry var0 <- hexagon({10,5}); // var0 equals a geometry as a hexagon of width of 10 and height of 5. 
-geometry var1 <- hexagon(10); // var1 equals a geometry as a hexagon of width of 10 and height of 10. 
+geometry var0 <- hexagon(10); // var0 equals a geometry as a hexagon of width of 10 and height of 10. 
+geometry var1 <- hexagon({10,5}); // var1 equals a geometry as a hexagon of width of 10 and height of 5. 
 geometry var2 <- hexagon(10,5); // var2 equals a geometry as a hexagon of width of 10 and height of 5.
 ```
       
@@ -4227,8 +4228,8 @@ Returns an image flipped horizontally by reflecting the original image around th
 
 #### Possible uses: 
   * **`hsb`** (`float`, `float`, `float`) --->  `rgb`
-  * **`hsb`** (`float`, `float`, `float`, `float`) --->  `rgb`
-  * **`hsb`** (`float`, `float`, `float`, `int`) --->  `rgb` 
+  * **`hsb`** (`float`, `float`, `float`, `int`) --->  `rgb`
+  * **`hsb`** (`float`, `float`, `float`, `float`) --->  `rgb` 
 
 #### Result: 
 Converts hsb (h=hue, s=saturation, b=brightness) value to Gama color  
@@ -4238,13 +4239,13 @@ h,s and b components should be floating-point values between 0.0 and 1.0 and whe
 
 #### Examples: 
 ``` 
-rgb var0 <- hsb (0.5,1.0,1.0,0.0); // var0 equals rgb("cyan",0) 
-rgb var1 <- hsb (0.0,1.0,1.0); // var1 equals rgb("red")
+rgb var0 <- hsb (0.0,1.0,1.0); // var0 equals rgb("red") 
+rgb var1 <- hsb (0.5,1.0,1.0,0.0); // var1 equals rgb("cyan",0)
 ```
       
 
 
-**See also:** [rgb](OperatorsNR#rgb), [blend](OperatorsBC#blend), [grayscale](OperatorsDH#grayscale), [rnd_color](OperatorsNR#rnd_color), 
+**See also:** [rgb](OperatorsNR#rgb), [blend](OperatorsBC#blend), [rnd_color](OperatorsNR#rnd_color), [grayscale](OperatorsDH#grayscale), 
     	
 ----
 
