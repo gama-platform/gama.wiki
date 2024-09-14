@@ -603,6 +603,9 @@ assert 'abc' is string warning: true
 #### Facets 
 
 * `message` (any type), (omissible) : A message to display alongside the results. Should concisely describe the contents of the benchmark
+* `buffering` (string): Allows to specify a buffering strategy to write in the console. Accepted values are `per_cycle` and `per_simulation`, `no_buffering`. In the case of `per_cycle` or `per_simulation`, all the write operations in the simulation which used these values would be executed all at once at the end of the cycle or simulation while keeping the initial order. In case of 'per_agent' all operations will be released when the agent is killed (or the simulation ends). Those strategies can be used to optimise a simulation's execution time on models that extensively write in files. The `no_buffering` (which is the system's default) will directly write into the file.
+* `color` (rgb): The color with wich the message will be displayed. Note that different simulations will have different (default) colors to use for this purpose if this facet is not specified
+* `end` (string): The string to be appened at the end of the message. By default it's a new line character: '\n' or '\r\n' depending on the operating system.
 * `repeat` (int): An int expression describing how many executions of the block must be handled. The output in this case will return the min, max and average durations 
  	
 #### Definition
