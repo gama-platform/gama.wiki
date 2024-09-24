@@ -633,7 +633,7 @@ Displays in the console the duration in ms of the execution of the statements in
 * **`outputs`** (list): The list of output variables to analyse  
 * **`report`** (string): The path to the file where the Betad report will be written  
 * **`sampling`** (an identifier): The sampling method to build parameters sets that must be factorial based to some extends - available are: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
-* `factorial` (list): The number of automated steps to swip over, when step facet is missing in parameter definition. Default is 9
+* `bootstrap` (list): The number of time each parameter value is boostraped (or resampled in another context)
 * `results` (string): The path to the file where the automatic batch report will be written
 * `sample` (int): The number of sample required. 
  	
