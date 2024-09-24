@@ -45,7 +45,7 @@ When an agent is asked to _step_, it means that it is expected to:
 * run its behaviors (reflex, state...),
 * _step_ its micro-agents (if any).
 
-```
+```gaml
 step of agent agent_a
     {
         species_a <- agent_a.species
@@ -77,13 +77,13 @@ To influence this schedule, then, one possible way is to change the way populati
 [//]: # (keyword|concept_random)
 A practical application of this facet is to reduce simulation artifacts created by the default scheduling of populations, which is sequential (i.e. their agents are executed in turn in their order of creation). To enable pseudo-parallel scheduling based on a random scheduling recomputed at each step, one has simply to define the corresponding species like in the following example:
 
-```
+```gaml
 species A schedules: shuffle(A) {...}
 ```
 
 Moving further, it is possible to enable completely random scheduling, that will eliminate the sequential scheduling of populations, by defining a custom species acting as a scheduler of the agents (that will be executed after the `world` agent):
 
-```
+```gaml
 global {...}
 
 species scheduler schedules: shuffle(A + B + C);
@@ -97,8 +97,8 @@ It is important to suppress the population-based scheduling to avoid having agen
 
 Other schemes are possible. For instance, the following definition will completely suppress the default scheduling mechanism to replace it with a custom scheduler that will execute the world, then all agents of species A in a random way and then all agents of species B in their order of creation:
 
-```
-global {...} 
+```gaml
+global {/* some code */} 
 
 species scheduler schedules: shuffle(A) + B; // explicit scheduling in the world
 
@@ -109,7 +109,7 @@ species B schedules: [];
 
 Complex conditions can be used to express which agents need to be scheduled at each step. For instance, in the following definition, only agents of A that return true to a particular condition are scheduled:
 
-```
+```gaml
 species A schedules: A where each.can_be_scheduled() {
 
     bool can_be_scheduled() {
@@ -121,7 +121,7 @@ species A schedules: A where each.can_be_scheduled() {
 
 Be aware that enabling a custom scheduling can potentially end up in non-functional simulations. For example, the following definition will result in an **infinite loop** (which will trigger a stack overflow at some point):
 
-```
+```gaml
 global {} // The world is normally scheduled...
 
 species my_scheduler schedules: [world]; // ... but schedules itself again as a consequence of scheduling the micro-species 'my_scheduler'
