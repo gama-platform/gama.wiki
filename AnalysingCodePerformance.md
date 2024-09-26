@@ -100,7 +100,7 @@ Once you have the csv file you can open it in your favourite spreadsheet to visu
 Each of these cases call for a different approach
 
 #### Stable duration throughout the simulation
-Congratulation, your model is already stable which means it is probably already well thought! Now it may be harder for you as there are no real clue as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#WhatToPayTheMostAttentionTo) that often cost a lot of execution time.
+Congratulation, your model is already stable which means it is probably already well thought! Now it may be harder for you as there are no real clue as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#What-to-pay-the-most-attention-to) that often cost a lot of execution time.
 
 #### Step duration increases during the simulation
 That kind of result points toward an increase of the simulation complexity during its lifespan: as the simulation progresses there are more and more things to process. 
@@ -127,7 +127,7 @@ Another thing you can try is to register individually all reflex/action calls as
 #### comparing to alternative code
 
 
-## What to pay the most attention To
+## What to pay the most attention to
 1. every kind of loop (including the ask statements)
 2. number of agents and interactions
 3. accumulating data
