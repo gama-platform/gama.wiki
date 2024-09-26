@@ -52,20 +52,20 @@ In addition to this, gaml provides a statement, [benchmark](Statements#benchmark
 Executing the code multiple times is a common technique in the code optimization world as it is sometimes necessary to eliminate (or assess) the impact of randomness in the given code or on the computer: for example maybe some hidden task starts just at the same moment and impacts the performances of 1 execution.
 Here is an example of the use of the benchmark statement to compare two alternative codes:
 ```gaml
-		benchmark message:"concatenation standard" repeat:10{
-			string result <- '';
-			loop times:nb_concat{
-				result <- result + rnd(0,10);
-			}
-		}
-		
-		benchmark message:"concatenation optimized" repeat:10{
-			list<string> content;
-			loop times:nb_concat{
-				content <+ string(rnd(0,10));
-			}
-			string result <- concatenate(content);			
-		}
+benchmark message:"concatenation standard" repeat:10{
+	string result <- '';
+	loop times:nb_concat{
+		result <- result + rnd(0,10);
+	}
+}
+
+benchmark message:"concatenation optimized" repeat:10{
+	list<string> content;
+	loop times:nb_concat{
+		content <+ string(rnd(0,10));
+	}
+	string result <- concatenate(content);			
+}
 ```
 and the result in the console would look something like this:
 
