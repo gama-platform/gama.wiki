@@ -2,30 +2,38 @@
 
 # Analysing code performance
 
-It is a common mistake when trying to optimize any piece of code to go in head first and try to optimize everything possible. The problem with this approach is that basically everything could be optimized in a computer program and that the task of optimizing itself can be very time consuming. So before even optimizing a model, it is important to analyse it, in order to know which part has the most impact on the simulation duration and to have precise data on your initial execution time.
+It is a common mistake when trying to optimize any piece of code to go in head first and try to optimize everything possible. The problem with this approach is that basically everything could be optimized in a computer program and that the task of optimizing itself can be very time consuming. So before even optimizing a model, it is important to analyse it, in order to know which part has the most impact on the simulation duration and to have precise data on your initial execution time to be able to assess your progression.
 
 ## Some general concepts and tips before starting
 
 ### Randomness
 In gaml, many operators have an implicit use of randomness (for example the [one_of](OperatorsNR#one_of) operator) and this can of course impact the simulation duration.
 Depending on your case, you may need to set the random generator to a certain seed during the analysis part, to make sure that every time the simulation is ran, it will get exactly the same data and operations done, and thus comparisons of execution time are more fair/stable.
+You can do so by adding this line of code in your experiment or in your global:
+```
+float seed <- 1.0; // put any number you want apart from 0 which would mean "pick a random (different) seed for every simulation"
+```
 
-In other cases you may want to take that randomness into account in your optimization, and in this case the right approach would be to repeat the tests a certain amount of time that you think is reasonable to "neutralize" the effect of randomness.
+In other cases, randomness plays a "real" role in your model, and you may want to take that randomness into account in your optimization. In this case, the right approach would be to repeat the tests a certain amount of time that you think is reasonable to "neutralize" the effect of randomness and to get an idea of what would be the "average" behaviour, or what could be the extrema.
 
-In any cases, it is important to keep in mind that randomness exists in gama and to be mindful of it when analysing execution time as it can have an impact.
+In any cases, it is important to keep in mind that randomness exists in GAMA and to be mindful of it when analysing execution time as it can have an impact.
 
 ### Exponential processes
-In reality, most of the real (unexpected) problems regarding execution time are caused by exponential processes. Those are the ones we are really looking for when analysing code most of the time.
-By exponential process you have to understand anything that has an execution time that grows faster than linearly (proportionally) in function of its parameters. 
+In reality, most of the real (unexpected) problems regarding execution time are caused by exponential processes. Those are the ones we are trying to spot when analysing the code most of the time.
+By exponential process you have to understand anything that has an execution time that grows faster than linearly (meaning that grows proportionally) in function of its parameters. 
 
-For example if in my simulation I have 100 agents of the same species, if I run it again with 200 agents, I would expect the simulation time to approximately double too. If it is not the case and the simulation takes 10 times longer to execute then there's probably a reflex and/or an action somewhere in the model that has an exponential growth of its processing time in function of the number of agents, and this reflex/action is something you really want to monitor. Of course in this case it could also be something else like a part of the code that only triggers when the number of agents is greater than 150.
+_**For example:**_ if in my simulation I have 100 agents of the same species and I run it again with 200 agents, I would expect the simulation time to approximately double too. If it is not the case and the simulation takes 10 times longer to execute then there's probably a reflex and/or an action somewhere in the model that has an exponential growth of its processing time in function of the number of agents, and this reflex/action is something you really want to monitor. Of course in this case it could also be something else like a part of the code that only triggers when the number of agents is greater than 150.
 
-Sometimes it is possible to change an algorithm of exponential complexity by a linear one, but sometimes it is simply not possible as the nature of the problem we try to address is exponential. But knowing that some part of the code have an exponential growth is still very important as it can help to mitigate its effect on the overall execution time. If we go back to my previous example, maybe we can determine a number of agents under which the execution time is still reasonable and find ways to keep the number of agents in the simulation under that number.
+Sometimes it is possible to switch an algorithm of exponential complexity for a linear one, but sometimes it is simply not possible as the nature of the problem we try to address is exponential. But knowing that some part of the code have an exponential growth is still very valuable as it can help to mitigate its effect on the overall execution time. If we go back to the previous example: maybe we can determine a number of agents under which the execution time is still reasonable and adapt the simulation to keep the number of agents under that number.
 
 
-## The different ways to get elapsed time in gaml
+## Using GAML to get the duration of some code's execution time
 Analysing a model or a piece of code's performance always comes down to assessing the time it took to do something.
 To do so, we have a few options in gaml:
+1. Getting the total duration of the previous cycle
+2. Processing yourself the elapsed time between two parts of the code using the machine time
+3. Using gaml statements to "benchmark" a precise piece of code
+4. Getting a detailed report on every duration of every line of code executed
 
 ### The `duration` variable
 The [`duration`](GlobalSpecies#duration) variable can be used to get the time that the previous step took to execute. At the first step of the simulation it will be 0, then at the next step it will be the time that the first step took etc.
@@ -49,7 +57,7 @@ global{
 
 ### Using the `benchmark` statement
 In addition to this, gaml provides a statement, [benchmark](Statements#benchmark), that could be used to execute code a certain number of time and that will print in the console the minimum, maximum and average duration of those executions. This could be useful to quickly test different parts of the code or alternative codes one after another.
-Executing the code multiple times is a common technique in the code optimization world as it is sometimes necessary to eliminate (or assess) the impact of randomness in the given code or on the computer: for example maybe some hidden task starts just at the same moment and impacts the performances of 1 execution.
+Executing the code multiple times is a common technique in the code optimization world as it is sometimes necessary to eliminate (or assess) the impact of randomness in the given code (as talked about in the section on [randomness](#Randomness)) or on the computer: for example maybe some hidden task starts just at the same moment and impacts the performances of 1 execution.
 Here is an example of the use of the benchmark statement to compare two alternative codes:
 ```gaml
 benchmark message:"concatenation standard" repeat:10{
@@ -80,7 +88,7 @@ This is a more advanced use, the experiment in gaml have a facet called `benchma
 
 ### Having an overview of the model's execution time step by step
 
-When you want to optimize a model but don't know where to start, a good (and easy to implement) starting point is to check at the global shape of execution time during your simulation.
+When you want to optimize a model but don't know where to start, a good (and easy to implement) starting point is to check the global shape of execution time during your simulation.
 For that we are going to record each step's duration and plot it to get an idea of what's going on during the execution.
 
 To do so, simply add this reflex into your global block:
@@ -108,9 +116,10 @@ This is typical of either the number of agent continuously increasing or cumulat
 
 #### Some steps are significantly longer than the rest
 This means that under certain condition, your model will execute intensive code that is normally not executed. To find exactly what it is, you can inspect the `when` facets of your reflexes and the `if` and `loop while:` conditions in your reflexes and actions.
+If those longer steps happen with some form of regularity (for example every 100 steps) it is very probable that it is linked to some behaviour triggered by time or cycle condition, you can look up for `every`, `#now` or `cycle` keyword use in the code.
 
 #### Chaotic step durations
-This may be the hardest case to analyse, as the complexity seem to come from a combination of "unstable" things. 
+This may be the hardest case to analyse, as the complexity seems to come from a combination of "unstable" things. 
 A good approach here could be to try and isolate different parts of the code. Let's say that your model has two main dynamics that interact together, in that case what you want to do is to try and analyse each one separately.
 To do so, you will probably need to recreate two new models each only containing one of those dynamics. If both dynamics cannot function without the other you could mimic the other with a very simple functions that for example always return the same thing, or return values that you already processed in a previous simulation so it doesn't cost anything in execution time.
 
