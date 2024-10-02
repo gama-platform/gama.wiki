@@ -60,7 +60,7 @@
     1. [Run Several Simulations](RunSeveralSimulations)
     2. [Batch Experiments](BatchExperiments)
     3. [Exploration Methods](ExplorationMethods)
-8. [Optimizing Model Section](OptimizingModelsSection)
+8. [Optimizing Models](OptimizingModelsSection)
     1. [Runtime Concepts](RuntimeConcepts)
     2. [Analyzing code performance](AnalysingCodePerformance)
     3. [Optimizing Models](OptimizingModels)
