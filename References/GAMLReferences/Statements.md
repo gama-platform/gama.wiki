@@ -633,7 +633,7 @@ Displays in the console the duration in ms of the execution of the statements in
 * **`outputs`** (list): The list of output variables to analyse  
 * **`report`** (string): The path to the file where the Betad report will be written  
 * **`sampling`** (an identifier): The sampling method to build parameters sets that must be factorial based to some extends - available are: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
-* `bootstrap` (list): The number of time each parameter value is boostraped (or resampled in another context)
+* `bootstrap` (int): The number of time each parameter value is boostraped (or resampled in another context)
 * `results` (string): The path to the file where the automatic batch report will be written
 * `sample` (int): The number of sample required. 
  	
@@ -1908,7 +1908,7 @@ Declaration of a particular type of agent that can manage simulations. If the ex
 #### Facets 
   
 * **`name`** (an identifier), (omissible) : The name of the method. For internal use only
-* `factorial` (list): The number slices (value) applied to each parameter to build the factorial experimental plan.
+* `factorial` (int): The number of slice (value) applied to each parameter to build the factorial experimental plan.
 * `from` (string): a path to a file where each lines correspond to one parameter set and each colon a parameter
 * `iterations` (int): The number of iteration for orthogonal sampling, 5 by default
 * `levels` (int): The number of levels for morris sampling, 4 by default
