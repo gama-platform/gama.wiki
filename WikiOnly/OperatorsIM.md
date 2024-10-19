@@ -342,15 +342,15 @@ map<geometry,float> var0 <- IDW([ag1, ag2, ag3, ag4, ag5],[{10,10}::25.0, {10,80
 #### Possible uses: 
   * `int` **`image`** `int` --->  `image`
   * **`image`** (`int` , `int`) --->  `image`
-  * **`image`** (`file`, `int`, `int`) --->  `image`
   * **`image`** (`int`, `int`, `rgb`) --->  `image`
+  * **`image`** (`file`, `int`, `int`) --->  `image`
   * **`image`** (`int`, `int`, `bool`) --->  `image` 
 
 #### Result: 
-Builds a new image from the specified file, p	assing the width and height in parameter 
-Builds a new blank image of the specified dimensions, which does not accept transparency
 Builds a new image with the specified dimensions and already filled with the given rgb color
+Builds a new image from the specified file, p	assing the width and height in parameter 
 Builds a new blank image with the specified dimensions and indicates if it will support transparency or not
+Builds a new blank image of the specified dimensions, which does not accept transparency
     	
 ----
 
@@ -603,16 +603,16 @@ map var0 <- [1,2,3,4,5,6,7,8] index_by (each - 1); // var0 equals [0::1, 1::2, 2
 ### `index_of`
 
 #### Possible uses: 
-  * `map<unknown,unknown>` **`index_of`** `unknown` --->  `unknown`
-  * **`index_of`** (`map<unknown,unknown>` , `unknown`) --->  `unknown`
-  * `species` **`index_of`** `unknown` --->  `int`
-  * **`index_of`** (`species` , `unknown`) --->  `int`
-  * `list` **`index_of`** `unknown` --->  `int`
-  * **`index_of`** (`list` , `unknown`) --->  `int`
   * `string` **`index_of`** `string` --->  `int`
   * **`index_of`** (`string` , `string`) --->  `int`
   * `matrix` **`index_of`** `unknown` --->  `point`
-  * **`index_of`** (`matrix` , `unknown`) --->  `point` 
+  * **`index_of`** (`matrix` , `unknown`) --->  `point`
+  * `map<unknown,unknown>` **`index_of`** `unknown` --->  `unknown`
+  * **`index_of`** (`map<unknown,unknown>` , `unknown`) --->  `unknown`
+  * `list` **`index_of`** `unknown` --->  `int`
+  * **`index_of`** (`list` , `unknown`) --->  `int`
+  * `species` **`index_of`** `unknown` --->  `int`
+  * **`index_of`** (`species` , `unknown`) --->  `int` 
 
 #### Result: 
 the index of the first occurence of the right operand in the left operand container  
@@ -623,25 +623,25 @@ The definition of index_of and the type of the index depend on the container
 #### Special cases:     
   * if the left operand is a map, index_of returns the index of a value or nil if the value is not mapped    
   * if the left operator is a species, returns the index of an agent in a species. If the argument is not an agent of this species, returns -1. Use int(agent) instead    
-  * if the left operand is a list, index_of returns the index as an integer 
-  
-``` 
-int var1 <- [1,2,3,4,5,6] index_of 4; // var1 equals 3 
-int var2 <- [4,2,3,4,5,4] index_of 4; // var2 equals 0
-``` 
-
-    
   * if both operands are strings, returns the index within the left-hand string of the first occurrence of the given right-hand string 
   
 ``` 
-int var3 <- "abcabcabc" index_of "ca"; // var3 equals 2
+int var1 <- "abcabcabc" index_of "ca"; // var1 equals 2
 ``` 
 
     
   * if the left operand is a matrix, index_of returns the index as a point 
   
 ``` 
-point var4 <- matrix([[1,2,3],[4,5,6]]) index_of 4; // var4 equals {1.0,0.0}
+point var2 <- matrix([[1,2,3],[4,5,6]]) index_of 4; // var2 equals {1.0,0.0}
+``` 
+
+    
+  * if the left operand is a list, index_of returns the index as an integer 
+  
+``` 
+int var3 <- [1,2,3,4,5,6] index_of 4; // var3 equals 3 
+int var4 <- [4,2,3,4,5,4] index_of 4; // var4 equals 0
 ``` 
 
 
@@ -678,7 +678,7 @@ list<geometry> var1 <- (species1 + species2) inside (self); // var1 equals the a
       
 
 
-**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [closest_to](OperatorsBC#closest_to), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), [partially_overlapping](OperatorsNR#partially_overlapping), [agents_at_distance](OperatorsAA#agents_at_distance), [farthest_to](OperatorsDH#farthest_to), [agents_touching](OperatorsAA#agents_touching), [agents_crossing](OperatorsAA#agents_crossing), [agents_covering](OperatorsAA#agents_covering), [crossing](OperatorsBC#crossing), [at_distance](OperatorsAA#at_distance), [touching](OperatorsSZ#touching), [agent_farthest_to](OperatorsAA#agent_farthest_to), [covering](OperatorsBC#covering), 
+**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [closest_to](OperatorsBC#closest_to), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [agents_covering](OperatorsAA#agents_covering), [agents_touching](OperatorsAA#agents_touching), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), [covering](OperatorsBC#covering), [at_distance](OperatorsAA#at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [touching](OperatorsSZ#touching), [crossing](OperatorsBC#crossing), [farthest_to](OperatorsDH#farthest_to), [agents_at_distance](OperatorsAA#agents_at_distance), [agents_crossing](OperatorsAA#agents_crossing), [partially_overlapping](OperatorsNR#partially_overlapping), 
     	
 ----
 
@@ -1637,14 +1637,14 @@ returns the list of clusters (list of instance indices) computed with the kmeans
   * The maximum number of (third operand) can be omitted. 
   
 ``` 
-list<list> var1 <- kmeans ([[2,4,5], [3,8,2], [1,1,3], [4,3,4]],2); // var1 equals [[0,2,3],[1]]
+list<list> var0 <- kmeans ([[2,4,5], [3,8,2], [1,1,3], [4,3,4]],2); // var0 equals [[0,2,3],[1]]
 ``` 
 
 
 
 #### Examples: 
 ``` 
-list<list> var0 <- kmeans ([[2,4,5], [3,8,2], [1,1,3], [4,3,4]],2,10); // var0 equals [[0,2,3],[1]]
+list<list> var1 <- kmeans ([[2,4,5], [3,8,2], [1,1,3], [4,3,4]],2,10); // var1 equals [[0,2,3],[1]]
 ```
   
     	
@@ -1676,17 +1676,17 @@ casts the operand in a kml object.
   * **`kurtosis`** (`float` , `float`) --->  `float` 
 
 #### Result: 
-Returns the kurtosis from a moment and a standard deviation
 Returns the kurtosis (aka excess) of a list of values (kurtosis = { [n(n+1) / (n -1)(n - 2)(n-3)] sum[(x_i - mean)^4] / std^4 } - [3(n-1)^2 / (n-2)(n-3)])
+Returns the kurtosis from a moment and a standard deviation
 
 #### Special cases:     
   * if the length of the list is lower than 3, returns NaN
 
 #### Examples: 
 ``` 
-float var0 <- kurtosis(3,12) with_precision(4); // var0 equals -2.9999 
-float var1 <- kurtosis ([1,2,3,4,5]); // var1 equals -1.200000000000002 
-float var2 <- kurtosis([13,2,1,4,1,2]) with_precision(4); // var2 equals 4.8083
+float var0 <- kurtosis ([1,2,3,4,5]); // var0 equals -1.200000000000002 
+float var1 <- kurtosis([13,2,1,4,1,2]) with_precision(4); // var1 equals 4.8083 
+float var2 <- kurtosis(3,12) with_precision(4); // var2 equals -2.9999
 ```
   
     	
@@ -1715,8 +1715,8 @@ The algorithm is a near linear time algorithm capable of discovering communities
 ### `last`
 
 #### Possible uses: 
-  * **`last`** (`container<KeyType,ValueType>`) --->  `ValueType`
   * **`last`** (`string`) --->  `string`
+  * **`last`** (`container<KeyType,ValueType>`) --->  `ValueType`
   * `int` **`last`** `container` --->  `list`
   * **`last`** (`int` , `container`) --->  `list` 
 
@@ -1734,17 +1734,17 @@ the last operator behavior depends on the nature of the operand
   * if it is a matrix, last returns the element at {length-1,length-1} in the matrix    
   * for a matrix of int or float, it will return 0 if the matrix is empty    
   * for a matrix of object or geometry, it will return nil if the matrix is empty    
-  * if it is a list, last returns the last element of the list, or nil if the list is empty 
-  
-``` 
-int var0 <- last ([1, 2, 3]); // var0 equals 3
-``` 
-
-    
   * if it is a string, last returns a string composed of its last character, or an empty string if the operand is empty 
   
 ``` 
-string var1 <- last ('abce'); // var1 equals 'e'
+string var0 <- last ('abce'); // var0 equals 'e'
+``` 
+
+    
+  * if it is a list, last returns the last element of the list, or nil if the list is empty 
+  
+``` 
+int var1 <- last ([1, 2, 3]); // var1 equals 3
 ``` 
 
     
@@ -1761,16 +1761,16 @@ string var1 <- last ('abce'); // var1 equals 'e'
 ### `last_index_of`
 
 #### Possible uses: 
-  * `species` **`last_index_of`** `unknown` --->  `int`
-  * **`last_index_of`** (`species` , `unknown`) --->  `int`
+  * `matrix` **`last_index_of`** `unknown` --->  `point`
+  * **`last_index_of`** (`matrix` , `unknown`) --->  `point`
   * `list` **`last_index_of`** `unknown` --->  `int`
   * **`last_index_of`** (`list` , `unknown`) --->  `int`
   * `map<unknown,unknown>` **`last_index_of`** `unknown` --->  `unknown`
   * **`last_index_of`** (`map<unknown,unknown>` , `unknown`) --->  `unknown`
+  * `species` **`last_index_of`** `unknown` --->  `int`
+  * **`last_index_of`** (`species` , `unknown`) --->  `int`
   * `string` **`last_index_of`** `string` --->  `int`
-  * **`last_index_of`** (`string` , `string`) --->  `int`
-  * `matrix` **`last_index_of`** `unknown` --->  `point`
-  * **`last_index_of`** (`matrix` , `unknown`) --->  `point` 
+  * **`last_index_of`** (`string` , `string`) --->  `int` 
 
 #### Result: 
 the index of the last occurence of the right operand in the left operand container  
@@ -1780,38 +1780,38 @@ The definition of last_index_of and the type of the index depend on the containe
 
 #### Special cases:     
   * if the left operand is a species, the last index of an agent is the same as its index    
+  * if the left operand is a matrix, last_index_of returns the index as a point 
+  
+``` 
+point var0 <- matrix([[1,2,3],[4,5,4]]) last_index_of 4; // var0 equals {1.0,2.0}
+``` 
+
+    
   * if the left operand is a list, last_index_of returns the index as an integer 
   
 ``` 
-int var0 <- [1,2,3,4,5,6] last_index_of 4; // var0 equals 3 
-int var1 <- [4,2,3,4,5,4] last_index_of 4; // var1 equals 5
+int var1 <- [1,2,3,4,5,6] last_index_of 4; // var1 equals 3 
+int var2 <- [4,2,3,4,5,4] last_index_of 4; // var2 equals 5
 ``` 
 
     
   * if the left operand is a map, last_index_of returns the index as an int (the key of the pair) 
   
 ``` 
-unknown var2 <- [1::2, 3::4, 5::4] last_index_of 4; // var2 equals 5
+unknown var3 <- [1::2, 3::4, 5::4] last_index_of 4; // var3 equals 5
 ``` 
 
     
   * if both operands are strings, returns the index within the left-hand string of the rightmost occurrence of the given right-hand string 
   
 ``` 
-int var3 <- "abcabcabc" last_index_of "ca"; // var3 equals 5
-``` 
-
-    
-  * if the left operand is a matrix, last_index_of returns the index as a point 
-  
-``` 
-point var4 <- matrix([[1,2,3],[4,5,4]]) last_index_of 4; // var4 equals {1.0,2.0}
+int var4 <- "abcabcabc" last_index_of "ca"; // var4 equals 5
 ``` 
 
     
 
 
-**See also:** [at](OperatorsAA#at), [index_of](OperatorsIM#index_of), [last_index_of](OperatorsIM#last_index_of), [all_indexes_of](OperatorsAA#all_indexes_of), 
+**See also:** [at](OperatorsAA#at), [last_index_of](OperatorsIM#last_index_of), [index_of](OperatorsIM#index_of), [all_indexes_of](OperatorsAA#all_indexes_of), 
     	
 ----
 
@@ -2034,21 +2034,21 @@ A polyline geometry from the given list of points.
   * if a radius is added, the given list of points represented as a cylinder of radius r 
   
 ``` 
-geometry var0 <- polyline([{0,0}, {0,10}, {10,10}, {10,0}],0.2); // var0 equals a polyline geometry composed of the 4 points.
+geometry var3 <- polyline([{0,0}, {0,10}, {10,10}, {10,0}],0.2); // var3 equals a polyline geometry composed of the 4 points.
 ``` 
 
 
 
 #### Examples: 
 ``` 
-geometry var1 <- polyline([{0,0}, {0,10}, {10,10}]); // var1 equals a polyline geometry composed of the 3 points. 
-geometry var2 <- line([{10,10}, {10,0}]); // var2 equals a line from 2 points. 
-string var3 <- string(polyline([{0,0}, {0,10}, {10,10}])+line([{10,10}, {10,0}])); // var3 equals "MULTILINESTRING ((0 0, 0 10, 10 10), (10 10, 10 0))"
+geometry var0 <- polyline([{0,0}, {0,10}, {10,10}]); // var0 equals a polyline geometry composed of the 3 points. 
+geometry var1 <- line([{10,10}, {10,0}]); // var1 equals a line from 2 points. 
+string var2 <- string(polyline([{0,0}, {0,10}, {10,10}])+line([{10,10}, {10,0}])); // var2 equals "MULTILINESTRING ((0 0, 0 10, 10 10), (10 10, 10 0))"
 ```
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygone](OperatorsSZ#polygone), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [elliptical_arc](OperatorsDH#elliptical_arc), [polyhedron](OperatorsNR#polyhedron), [geometry_collection](OperatorsDH#geometry_collection), [ellipse](OperatorsDH#ellipse), [arc](OperatorsAA#arc), [cylinder](OperatorsBC#cylinder), [pyramid](OperatorsNR#pyramid), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [cube](OperatorsBC#cube), [squircle](OperatorsSZ#squircle), [box](OperatorsBC#box), [cross](OperatorsBC#cross), [polygon](OperatorsNR#polygon), [cone3D](OperatorsBC#cone3d), [curve](OperatorsBC#curve), [sphere](OperatorsSZ#sphere), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygone](OperatorsSZ#polygone), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [elliptical_arc](OperatorsDH#elliptical_arc), [cone3D](OperatorsBC#cone3d), [polyhedron](OperatorsNR#polyhedron), [polygon](OperatorsNR#polygon), [arc](OperatorsAA#arc), [cross](OperatorsBC#cross), [ellipse](OperatorsDH#ellipse), [cylinder](OperatorsBC#cylinder), [squircle](OperatorsSZ#squircle), [cube](OperatorsBC#cube), [box](OperatorsBC#box), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [sphere](OperatorsSZ#sphere), [pyramid](OperatorsNR#pyramid), [curve](OperatorsBC#curve), [geometry_collection](OperatorsDH#geometry_collection), 
     	
 ----
 
@@ -2078,7 +2078,7 @@ geometry var0 <- link (geom1,geom2); // var0 equals a link geometry between geom
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [plan](OperatorsNR#plan), [elliptical_arc](OperatorsDH#elliptical_arc), [polyhedron](OperatorsNR#polyhedron), [geometry_collection](OperatorsDH#geometry_collection), [ellipse](OperatorsDH#ellipse), [arc](OperatorsAA#arc), [cylinder](OperatorsBC#cylinder), [pyramid](OperatorsNR#pyramid), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [cube](OperatorsBC#cube), [squircle](OperatorsSZ#squircle), [box](OperatorsBC#box), [cross](OperatorsBC#cross), [cone3D](OperatorsBC#cone3d), [curve](OperatorsBC#curve), [sphere](OperatorsSZ#sphere), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [elliptical_arc](OperatorsDH#elliptical_arc), [cone3D](OperatorsBC#cone3d), [polyhedron](OperatorsNR#polyhedron), [plan](OperatorsNR#plan), [arc](OperatorsAA#arc), [cross](OperatorsBC#cross), [ellipse](OperatorsDH#ellipse), [cylinder](OperatorsBC#cylinder), [squircle](OperatorsSZ#squircle), [cube](OperatorsBC#cube), [box](OperatorsBC#box), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [sphere](OperatorsSZ#sphere), [pyramid](OperatorsNR#pyramid), [curve](OperatorsBC#curve), [geometry_collection](OperatorsDH#geometry_collection), 
     	
 ----
 
@@ -2130,8 +2130,8 @@ list var0 <- list_with(5,2); // var0 equals [2,2,2,2,2]
 ### `ln`
 
 #### Possible uses: 
-  * **`ln`** (`float`) --->  `float`
-  * **`ln`** (`int`) --->  `float` 
+  * **`ln`** (`int`) --->  `float`
+  * **`ln`** (`float`) --->  `float` 
 
 #### Result: 
 Returns the natural logarithm (base e) of the operand.
@@ -2141,8 +2141,8 @@ Returns the natural logarithm (base e) of the operand.
 
 #### Examples: 
 ``` 
-float var0 <- ln(exp(1)); // var0 equals 1.0 
-float var1 <- ln(1); // var1 equals 0.0
+float var0 <- ln(1); // var0 equals 0.0 
+float var1 <- ln(exp(1)); // var1 equals 1.0
 ```
       
 
@@ -2197,8 +2197,8 @@ loaded submodel
 ### `log`
 
 #### Possible uses: 
-  * **`log`** (`int`) --->  `float`
-  * **`log`** (`float`) --->  `float` 
+  * **`log`** (`float`) --->  `float`
+  * **`log`** (`int`) --->  `float` 
 
 #### Result: 
 Returns the logarithm (base 10) of the operand.
@@ -2208,8 +2208,8 @@ Returns the logarithm (base 10) of the operand.
 
 #### Examples: 
 ``` 
-float var0 <- log(1); // var0 equals 0.0 
-float var1 <- log(10); // var1 equals 1.0
+float var0 <- log(10); // var0 equals 1.0 
+float var1 <- log(1); // var1 equals 0.0
 ```
       
 
@@ -2281,7 +2281,7 @@ float var0 <- lognormal_rnd(2,3); // var0 equals 0.731
       
 
 
-**See also:** [binomial](OperatorsBC#binomial), [gamma_rnd](OperatorsDH#gamma_rnd), [gauss_rnd](OperatorsDH#gauss_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [lognormal_trunc_rnd](OperatorsIM#lognormal_trunc_rnd), [exp_density](OperatorsDH#exp_density), [exp_rnd](OperatorsDH#exp_rnd), [weibull_density](OperatorsSZ#weibull_density), [gamma_density](OperatorsDH#gamma_density), 
+**See also:** [binomial](OperatorsBC#binomial), [gamma_rnd](OperatorsDH#gamma_rnd), [gauss_rnd](OperatorsDH#gauss_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [lognormal_trunc_rnd](OperatorsIM#lognormal_trunc_rnd), [exp_density](OperatorsDH#exp_density), [weibull_density](OperatorsSZ#weibull_density), [gamma_density](OperatorsDH#gamma_density), [exp_rnd](OperatorsDH#exp_rnd), 
     	
 ----
 
@@ -2292,24 +2292,24 @@ float var0 <- lognormal_rnd(2,3); // var0 equals 0.731
 ### `lognormal_trunc_rnd`
 
 #### Possible uses: 
-  * **`lognormal_trunc_rnd`** (`float`, `float`, `float`, `bool`) --->  `float`
-  * **`lognormal_trunc_rnd`** (`float`, `float`, `float`, `float`) --->  `float` 
+  * **`lognormal_trunc_rnd`** (`float`, `float`, `float`, `float`) --->  `float`
+  * **`lognormal_trunc_rnd`** (`float`, `float`, `float`, `bool`) --->  `float` 
 
 #### Result: 
 returns a random value from a truncated Log-Normal distribution (in a range or given only one boundary) with specified values of the shape (alpha) and scale (beta) parameters. See https://en.wikipedia.org/wiki/Log-normal_distribution for more details.
 
 #### Special cases:     
-  * when 1 float and a boolean (isMax) operands are specified, the float value represents the single boundary (max if the boolean is true, min otherwise), 
-  
-``` 
-lognormal_trunc_rnd(2,3,5,true)
-``` 
-
-    
   * when 2 float operands are specified, they are taken as mininimum and maximum values for the result 
   
 ``` 
 lognormal_trunc_rnd(2,3,0,5)
+``` 
+
+    
+  * when 1 float and a boolean (isMax) operands are specified, the float value represents the single boundary (max if the boolean is true, min otherwise), 
+  
+``` 
+lognormal_trunc_rnd(2,3,5,true)
 ``` 
 
     
@@ -2688,7 +2688,7 @@ unknown var0 <- median ([4.5, 3.5, 5.5, 3.4, 7.0]); // var0 equals 4.5
       
 
 
-**See also:** [mean](OperatorsIM#mean), [geometric_mean](OperatorsDH#geometric_mean), [variance](OperatorsSZ#variance), [harmonic_mean](OperatorsDH#harmonic_mean), 
+**See also:** [mean](OperatorsIM#mean), [variance](OperatorsSZ#variance), [harmonic_mean](OperatorsDH#harmonic_mean), [geometric_mean](OperatorsDH#geometric_mean), 
     	
 ----
 
