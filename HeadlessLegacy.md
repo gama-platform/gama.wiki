@@ -3,8 +3,21 @@
 ## Getting started
 
 This headless mode is the _Legacy_ one. So, if you are already familiar with headless from version 1.8.1 or older, nothing changed.
+This mode is able to run one or a finite set of simulations. Those simulations, mostly for legacy reason, have to be of _type_ `gui`, and does not work with `batch` experiments.
 
-This mode relies on writing an explicit simulation plan in XML file. Those simulations, mostly for legacy reason, have to be of _type_ `gui` (which is pretty counterintuitive, but this type let you set the parameter value to each simulation independently), but you don't have to write it explicitly as it's the default type for an experiment.
+### Easy mode
+
+If you just want to run one experiment of a file, with default parameters and stop it at a given step, there is a simplified way of doing so that doesn't require you to write intermediate files.
+To use it you will need to use the `gama-headless` script (see the [running headless page](RunningHeadless)) with the parameter `-gaml` followed **in that order** by the _experiment name_, the _path to the experiment file_ and the _path to an output folder_ where the snapshots of the displays and the console outputs will be saved. _Optionally _you can use the parameter `-steps` followed by a number to indicate the number of steps you want to execute, if this parameter is omitted the default value will be 1000 steps. It is required that the `-steps` parameter and its value are placed before the _experiment name_.
+
+So for example, to run 243 steps of the experiment `exp` in the model file `/home/user/my_model.gaml` and to store its outputs in `/home/user/my_results/`, you could use this command line:
+```bash
+gama-headless.sh -gaml -steps 243 exp /home/user/my_model.gaml /home/user/my_results/
+```
+
+### Advanced mode
+
+If you need more control over the experiment to run, for example exploring different values for the parameters, then you will need to have an explicit simulation plan in an XML file, fortunately we have some commands ready to help.
 
 
 You can generate a first XML file corresponding to an existing experiment with the following command: 
@@ -18,7 +31,7 @@ You can generate a first XML file corresponding to an existing experiment with t
   * `/path/to/inputFile.gaml`: the path (relative or absolute) to your GAML file containing the experiment you want to run
   * `/path/to/outputFile.xml`: the path (relative or absolute) to the generated XML file
 
-You can see more in details the content of the generated XML file (applied on the model _Predator Prey_) in [the Experiment Input File part](#experiment-input-file).
+You can see more in details the content of the generated XML file (applied on the model _Predator Prey_) in [the Experiment Input File part](#experiment-input-file) to learn how to edit the XML so it fits your needs.
 
 Once you finished preparing your XML file, you can run it with a command similar to the following one:
 ```bash 
