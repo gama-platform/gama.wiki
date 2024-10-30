@@ -5,7 +5,7 @@
 This headless mode is the _Legacy_ one. So, if you are already familiar with headless from version 1.8.1 or older, nothing changed.
 This mode is able to run one or a finite set of simulations. Those simulations, mostly for legacy reason, have to be of _type_ `gui`, and does not work with `batch` experiments.
 
-### Easy mode
+## Easy mode
 
 If you just want to run one experiment of a file, with default parameters and stop it at a given step, there is a simplified way of doing so that doesn't require you to write intermediate files.
 To use it you will need to use the `gama-headless` script (see the [running headless page](RunningHeadless)) with the parameter `-gaml` followed **in that order** by the _experiment name_, the _path to the experiment file_ and the _path to an output folder_ where the snapshots of the displays and the console outputs will be saved. _Optionally _you can use the parameter `-steps` followed by a number to indicate the number of steps you want to execute, if this parameter is omitted the default value will be 1000 steps. It is required that the `-steps` parameter and its value are placed before the _experiment name_.
@@ -15,7 +15,7 @@ So for example, to run 243 steps of the experiment `exp` in the model file `/hom
 gama-headless.sh -gaml -steps 243 exp /home/user/my_model.gaml /home/user/my_results/
 ```
 
-### Advanced mode
+## Advanced mode
 
 If you need more control over the experiment to run, for example exploring different values for the parameters, then you will need to have an explicit simulation plan in an XML file, fortunately we have some commands ready to help.
 
@@ -43,7 +43,7 @@ Once you finished preparing your XML file, you can run it with a command similar
 
 You can see result output folder in [the Simulation Output part](#simulation-output)
 
-## Experiment Input File
+### Experiment Input File
 
 The XML input file contains for example (you can find it next to the file `gama-headless.sh` at the path `samples/predatorPrey.xml`:
 
@@ -72,7 +72,7 @@ The XML input file contains for example (you can find it next to the file `gama-
 
 > NB: Several simulations can be determined in one experiment plan. These simulations are run in parallel according to the number of allocated cores.
 
-### Simulation
+#### Simulation
 
 ```xml
 <Simulation experiment="prey_predatorExp" finalStep="1000" id="0" seed="1.0" sourcePath="./samples/predatorPrey/predatorPrey.gaml">
@@ -87,7 +87,7 @@ The XML input file contains for example (you can find it next to the file `gama-
   * `until` (optional): defines a stop condition in GAML. It can be combined with the `finalStep` facet (in this case a simulation will finish when the stop condition is fulfilled or when the final step is reached). 
 
 
-### Parameters
+#### Parameters
 One line per parameter you want to specify a value to:
 
 ```xml
@@ -102,7 +102,7 @@ One line per parameter you want to specify a value to:
 
 > NB: You need to set at least one of the attributes `name` or `var` in your `Parameter` tag)
 
-### Outputs
+#### Outputs
 One line per output value you want to retrieve. Outputs can be the name of monitors or displays defined in the 'output' section of experiments, or the names of attributes defined in the experiment or the model itself (in the 'global' section).
 
 ```xml
@@ -146,7 +146,7 @@ out
   * `simulation-outputs<simulationId>.xml`: containing variables' results in a XML format
   * `snapshot`: containing the snapshots (i.e. screenshots of gui displays) produced during the simulation
 
-## Simulation Output
+### Simulation Output
 A file named `simulation-output.xml` is created with the following contents when the experiment runs.
 
 ```xml
