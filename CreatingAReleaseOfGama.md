@@ -10,7 +10,7 @@ It is located at the root of the `gama` Git repository on your computer. The eas
 Simply type `../build.sh` in your terminal and the build should begin and log its activity.
 
 ## Locate the applications built by the script
-They are in `ummisco.gama.product/target/products/ummisco.gama.application.product` in their binary form or alternatively in `ummisco.gama.product/target/products` in their zipped form. 
+They are in `gama.product/target/products/gama.application.product` in their binary form or alternatively in `gama.product/target/products` in their zipped form. 
 
 
 ## Instruction for Travis build (Continuous Integration)
