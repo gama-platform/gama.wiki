@@ -8,7 +8,7 @@ GAMA comes in a version for each 3 environments Windows, macOS and Linux package
 
 > For advanced users : 
 > * GAMA provide also some versions without embedded JDK allowing you to download a lighter archive
->   * This version requires **Java 17 JDK** to be installed on your computer (at least 17.0.3+7)
+>   * This version requires **Java 21 JDK** to be installed on your computer
 > * It's also possible to download these 2 kinds of releases in simple zip archive (i.e. without installers), if you do so, please refer to the [post-installation procedure](#windows-post-installation-setting-only-for-zip-install) at the end of this page
 > 
 > You'll find them on the [Github Release page](https://github.com/gama-platform/gama/releases/latest)
