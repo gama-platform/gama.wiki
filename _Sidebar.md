@@ -70,6 +70,7 @@
 
 ## [Recipes](Recipes)
 1. [Manipulate OSM Data](ManipulateOSMDatas)
+1. [Cleaning OSM Data](CleaningGISData)
 2. [Diffusion](Diffusion)
 3. [Using Database](UsingDatabase)
 4. [Using FIPA ACL](UsingFIPAACL)
