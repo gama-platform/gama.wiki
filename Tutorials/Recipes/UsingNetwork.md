@@ -16,7 +16,7 @@ Notice that in this communication, roles are asymetric: the simulations should c
 In the GAMA network, 6 kinds of protocol can be used. Each of them has a particular purpose.
 
 * **MQTT**: this is the default protocol that should be used to make agents of various GAMA instances to communicate through a MQTT server (that should be run as an external application, e.g. ActiveMQ that can be downloaded from: http://activemq.apache.org/),
-* **UDP**: this protocol should be limited to fast (and unsecured) exchanges of small pieces of data from GAMA to an external application (for example, mouse location from a Processing application to GAMA, c.f. model library),
+* **UDP**: this protocol should be limited to fast (and unsecured) exchanges of small pieces of data between GAMA and an external application (for example, mouse location from a Processing application to GAMA, c.f. model library),
 * **TCP and Websocket**: these protocols can be used both to communicate between GAMA agents in a simulation or between GAMA and an external application.
 * **HTTP requests**: this protocol should be used to communicate with an external webservice.
 * **Arduino**: this protocol should be used to communicate with an arduino device
@@ -36,8 +36,7 @@ species Networking_Client skills: [network] {
 }
 ```
 
-A list exhaustive of the additional attributes and available actions provided by this skill are described here:
-[network skill preference page](https://github.com/gama-platform/gama/wiki/BuiltInSkills#network).
+An exhaustive list of the additional attributes and actions provided by this skill is available in the [network skill preference page](https://github.com/gama-platform/gama/wiki/BuiltInSkills#network).
 
 
 ## Creation of a network agent
