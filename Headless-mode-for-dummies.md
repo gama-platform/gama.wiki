@@ -8,8 +8,8 @@ Headless mode is documented [in its dedicated part](RunningHeadless), here, we f
 In headless-mode, GAMA can be seen as any shell command, whose behavior is controlled by passing arguments to it.
 You must provide 2 arguments : 
 
-* an **input experiment file **, used to describe the execution plan of your model, its inputs and the expected outputs.
-* an ** output directory **, where the results of the execution are stored
+* an **input experiment file**, used to describe the execution plan of your model, its inputs and the expected outputs.
+* an **output directory**, where the results of the execution are stored
  
 Headless-mode is a little more technical to handle than the general GAMA use-case, and the following commands and code have been solely tested on a Linux Ubuntu 22.04 machine with the default GAMA 1.9.2 (installer version, with embedded JDK).
 
@@ -21,18 +21,18 @@ You may have to perform some adjustments (such as paths definition) according to
 
 ### GAMA version
 
-Headless mode is frequently updated by GAMA developers, so you have to get the very latest build version of GAMA. You can download it here  [https://github.com/gama-platform/gama/releases](https://github.com/gama-platform/gama/releases) Be sure to pick the ** Continuous build **  version (The name looks like `GAMA1.7_Linux_64_02.26.17_da33f5b.zip`) and ** not ** the major release, e.g. `GAMA1.7_Linux_64.zip`.
+Headless mode is frequently updated by GAMA developers, so you have to get the very latest build version of GAMA. You can download it here  [https://github.com/gama-platform/gama/releases](https://github.com/gama-platform/gama/releases) Be sure to pick the **Continuous build**  version (The name looks like `GAMA1.7_Linux_64_02.26.17_da33f5b.zip`) and **not** the major release, e.g. `GAMA1.7_Linux_64.zip`.
 Big note on Windows OS (maybe on others), GAMA must be placed outside of several sensible folders (Program Files, Program Filesx64, Windows).  RECOMMENDED: Place GAMA in Users Folder of windows OS.
 
 ### gama-headless.sh script setup
 
 
-The `gama-headless.sh` script can be found under the `headless` directory, in GAMA installation directory e.g. : `~/GAMA/headless/
+The `gama-headless.sh` script can be found under the `headless` directory, in GAMA installation directory e.g. : `~/GAMA/headless/`
 
 
 ### Modifying the script (a little bit)
 
-The original script looks like this : 
+The original script looks like this: 
 ```bash
 #! /bin/bash
 memory=2048m
@@ -62,7 +62,7 @@ echo "******************************************************************"
 passWork=.work$RANDOM	
 
 java -cp ../plugins/org.eclipse.equinox.launcher*.jar -Xms512m -Xmx$memory  -Djava.awt.headless=true org.eclipse.core.launcher.Main  -application msi.gama.headless.id4 -data $passWork $PARAM $mfull $outputFile
-	rm -rf $passWork
+rm -rf $passWork
 ```
 
 Notice the final command of the script `rm -rf $passWork`. It is intended to remove the temporary file used during the execution of the script. For now, we should comment this commmand, in order to check the logs if an error appears: `#rm -rf $passWork`
@@ -73,7 +73,7 @@ Notice the final command of the script `rm -rf $passWork`. It is intended to rem
 Headless mode uses a XML file to describe the execution plan of a model. An example is given in the [headless mode documentation page](RunningHeadless).
 
 The script looks like this :
-** N.B. this version of the script, given as an example, is deprecated**
+**N.B. this version of the script, given as an example, is deprecated**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <Experiment_plan>
@@ -115,7 +115,7 @@ Simulation `id` is a string. Don't introduce weird symbols into it.
 
 Here we want to execute the [fourth model of the Predator Prey tutorial suite](PredatorPrey_step4), located in `~/GAMA/plugins/msi.gama.models_1.7.0.XXXXXXXXXXXX/models/Tutorials/Predator Prey/models` (with XXXXXXXXXXXX replaced by the number of the release you downloaded)
   
-So we set sourcePath="../plugins/msi.gama.models_1.7.0.201702260518/models/Tutorials/Predator Prey/models/Model 07.gaml"  (Remember that the headless script is located in `~/GAMA/headless/`)
+So we set `sourcePath="../plugins/msi.gama.models_1.7.0.201702260518/models/Tutorials/Predator Prey/models/Model 07.gaml"`  (Remember that the headless script is located in `~/GAMA/headless/`)
  
 Depending on the directory you want to run the `gama-headless.sh` script, sourcePath must me modified accordingly.
 Another workaround for shell more advanced users is to define a  `$GAMA_PATH`, `$MODEL_PATH` and `$OUPUT_PATH` in `gama-headless.sh` script.
@@ -163,7 +163,7 @@ The path to the GAMA installation directory has also to be adapted of course.
 The parameters section of the experiment file describes the parameters names, types and values to be passed to the model for its execution.
 
 Let's say we want to fix the number of preys and their max energy  for this simulation.
-We look at the experiment section of the model code and use their ** title **. 
+We look at the experiment section of the model code and use their **title**. 
 The title of a parameter is the name that comes right after the `parameter` statement. In our case,  the strings "Initial number of preys: " and "Prey max energy: " (Mind the spaces, quotes and colon)
 
 
@@ -200,7 +200,7 @@ Outputs must have an id, a name, and a framerate.
 * framerate is the rate at which the output is written in the result file. It's a number of cycle of simulation (integer). In this example the display is saved every 10 cycle
 * `name` is either the "title" of the corresponding monitor. In our case, the second output's is the title of the monitor `"Number of preys"`, i.e. "Number of preys"
 
-We also save a **display ** output, that is an image of the simulation graphical display named `main_display` in the code of the model. Theses images is what you would have seen if you had run the model in the traditional GUI mode.
+We also save a **display** output, that is an image of the simulation graphical display named `main_display` in the code of the model. Theses images is what you would have seen if you had run the model in the traditional GUI mode.
 
 
 
@@ -232,13 +232,13 @@ Our new version of the experiment file is ready :
 
 We have to launch the `gama-headless.sh` script and provide two arguments : the experiment file we just completed and the path of a directory where the results will be written.
 
-** Warning ** In this example ,we are lazy and define the source path as the absolute path to the model we want to execute. If you want to use a relative path, note that it has to be define relatively to the location of your ** ExperimentFile.xml location ** (and the location where you launched the script)
+**Warning** In this example ,we are lazy and define the source path as the absolute path to the model we want to execute. If you want to use a relative path, note that it has to be define relatively to the location of your **ExperimentFile.xml location** (and the location where you launched the script)
 
 
 
-In a terminal, position yourself in the headless directory : `~/GAMA/headless/'.
+In a terminal, position yourself in the headless directory : `~/GAMA/headless/`.
 
-Then type the following command :  
+Then type the following command:  
 	
 ```bash 
 gama-headless.sh -v ~/a/path/to/MyExperimentFile.xml  /path/to/the/desired/output/directory  
