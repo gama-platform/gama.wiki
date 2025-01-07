@@ -31,7 +31,7 @@ _Note:  since GAMA 1.6.1, some optimizations have become obsolete because they h
 [//]: # (keyword|attribute_machine_time)
 ## Benchmarking
 
-In order to optimize a model, it is important to exactly know which part of the model take times. It is thus possible to benchmark the global execution of the model using the `benchmark` facet of the `experiment` statement: it will produce a global report on the number of times any keyword has been used and how long has been spent to execute them.
+In order to optimize a model, it is important to exactly know which part of the model takes time. It is thus possible to benchmark the global execution of the model using the `benchmark` facet of the `experiment` statement: it will produce a global report on the number of times any keyword has been used and how long has been spent to execute them.
 
 ```
 experiment Benchmarking type: gui benchmark: true { }
@@ -44,12 +44,12 @@ global {
 	create people number: 300;
     }
 	
-    reflex neighboorhood {
-	benchmark "Benchmark of closest_to operator" repeat: 100 {
-	    ask people {
-		do get_closest_people;
-	    }
-	}
+    reflex neighbourhood {
+		benchmark "Benchmark of closest_to operator" repeat: 100 {
+	    	ask people {
+			do get_closest_people;
+		    }
+		}
     }
 }
 ```
@@ -228,7 +228,7 @@ species bug {
 [//]: # (keyword|operator_rectangle)
 [//]: # (keyword|operator_cube)
 ### circle vs square / sphere vs cube
-Note that in OpenGL and Java2D (the two rendering subsystems used in GAMA), creating and drawing a circle geometry is more time consuming than creating and drawing a square (or a rectangle). In the same way, drawing a sphere is more time consuming than drawing a cube. Hence, if you want to optimize your model displays and if the rendering does not explicitly need "rounded" agents, try to use squares/cubes rather than circles/spheres.
+Note that in OpenGL (3D) and Java2D (2D), the two rendering subsystems used in GAMA, creating and drawing a circle geometry is more time consuming than creating and drawing a square (or a rectangle). In the same way, drawing a sphere is more time consuming than drawing a cube. Hence, if you want to optimize your model displays and if the rendering does not explicitly need "rounded" agents, try to use squares/cubes rather than circles/spheres.
 
 [//]: # (keyword|concept_opengl)
 [//]: # (keyword|concept_refresh)
