@@ -82,7 +82,12 @@ and the result in the console would look something like this:
 > concatenation optimized (over 10 iteration(s)): min = 15.3127 ms (iteration #3) | max = 16.3495 ms (iteration #8) | average = 15.753850000000003ms
 
 ### Using the `benchmark` facet of an experiment
-This is a more advanced use, the experiment in gaml have a facet called `benchmark` which can be turned to true, in that case every executed line of code will be recorded in a csv along with its number of call and cumulated execution time.
+This is a more advanced use, the experiment in gaml have a facet called `benchmark` which can be turned to true, in that case every executed line of code will be recorded in a **csv** file along with its number of call and accumulated execution time.
+
+```gama
+experiment Benchmarking type: gui benchmark: true { }
+```
+
 
 ## How to proceed in practice
 
