@@ -9,7 +9,6 @@ _Note:  since GAMA 1.6.1, some optimizations have become obsolete because they h
 
 ## Table of contents 
 
-* [Benchmarking](#benchmarking)
 * [Scheduling](#scheduling)
 * [Grid](#grid)
   * [Optimization Facets](#optimization-facets)
@@ -27,41 +26,6 @@ _Note:  since GAMA 1.6.1, some optimizations have become obsolete because they h
   * [circle vs square / sphere vs cube](#circle-vs-square--sphere-vs-cube)
   * [OpenGL refresh facets](#opengl-refresh-facets)
 
-
-[//]: # (keyword|attribute_machine_time)
-## Benchmarking
-
-In order to optimize a model, it is important to exactly know which part of the model takes time. It is thus possible to benchmark the global execution of the model using the `benchmark` facet of the `experiment` statement: it will produce a global report on the number of times any keyword has been used and how long has been spent to execute them.
-
-```
-experiment Benchmarking type: gui benchmark: true { }
-```
-
-`benchmark` is also a statement that can be used on a block of codes to evaluate its execution. In addition, it provides the possibility to run the block of code several times to get more accurate results.
-```
-global {
-    init {
-	create people number: 300;
-    }
-	
-    reflex neighbourhood {
-		benchmark "Benchmark of closest_to operator" repeat: 100 {
-	    	ask people {
-			do get_closest_people;
-		    }
-		}
-    }
-}
-```
-
-Finally the manual way to evaluate the execution of a code could be using the `machine_time` built-in global variable that gives the current time in milliseconds. Then to compute the time taken by a statement, a possible way is to write:
-
-```
-float t <- machine_time;
-// here a block of instructions that you consider as "critical"
-// ...
-write "duration of the last instructions: " + (machine_time - t);
-```
 
 
 [//]: # (keyword|concept_scheduler)
