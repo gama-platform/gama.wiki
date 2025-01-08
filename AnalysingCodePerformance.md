@@ -39,6 +39,8 @@ To do so, we have a few options in gaml:
 The [`duration`](GlobalSpecies#duration) variable can be used to get the time that the previous step took to execute. At the first step of the simulation it will be 0, then at the next step it will be the time that the first step took etc.
 It is very useful to easily get an idea of the duration of steps, but if we need to get the duration of the initialization phase, or of some piece of code that is happening inside one step we will need another tool.
 
+
+[//]: # (keyword|attribute_machine_time)
 ### Using `gama.machine_time`
 The [`machine_time`](GlobalSpecies#machine_time) variable is a more versatile tool, it just returns the current time on the computer running the simulation. Using this we can process the duration of anything we want in the simulation. 
 
