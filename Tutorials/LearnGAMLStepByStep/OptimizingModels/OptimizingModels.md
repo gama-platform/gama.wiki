@@ -25,7 +25,7 @@ _Note:  since GAMA 1.6.1, some optimizations have become obsolete because they h
   * [shape](#shape)
   * [circle vs square / sphere vs cube](#circle-vs-square--sphere-vs-cube)
   * [OpenGL refresh facets](#opengl-refresh-facets)
-
+* [Manipulating lists/containers](#Manipulating-containers)
 
 
 [//]: # (keyword|concept_scheduler)
@@ -197,7 +197,7 @@ Note that in OpenGL (3D) and Java2D (2D), the two rendering subsystems used in G
 [//]: # (keyword|concept_opengl)
 [//]: # (keyword|concept_refresh)
 ### OpenGL refresh facets
-In OpenGL display, it is possible to specify that it is not necessary to refresh a layer with the facet **`refresh`**. If a species of agents is never modified in terms of visualization (location, shape or color), you can set **`refresh`** to false. Example:
+In OpenGL display, it is possible to specify that it is not necessary to refresh a layer with the facet **`refresh`**. If in a species, the properties used for visualization (location, shape or color) are never modified, you can set **`refresh`** to false. Example:
 ```
 display city_display_opengl type: opengl{
      species building aspect: base refresh: false;
@@ -205,5 +205,56 @@ display city_display_opengl type: opengl{
      species people aspect: base;
 }
 ```
+
+## Manipulating containers and species
+
+### parallel
+It is possible to execute the reflexes of agents of a species in parallel threads. This can greatly improve the execution time of a model as by default agents are executed one after another. To activate parallel execution of agents you just need to set the `parallel` facet of the `species` (or `grid`) to true:
+```
+species dummy_species parallel:true{
+
+}
+grid my_grid parallel:true{
+
+}
+```
+**Note:** By default this option is not activated because we **cannot guaranty the reproducibility of an experiment** if it is. It implies that we do not know in advance which agent is going to be executed first, this also means that if your agents are meant to be executed in a certain order, this could break your model.
+Take for example this model where each cell of a grid has an effect on its neighbouring cells ,here disabling them, each disabled cell will be represented by the red color and enabled cells by the green color:
+```
+model parallel
+
+grid my_grid parallel:false width:5 height:5 {
+	
+	bool to_be_executed <- true;
+	rgb color <- #green update:to_be_executed ? #green : #red;
+	reflex cancel_neighbours {
+		if to_be_executed{
+			write "I am cell '" + name + "' and my reflexes are executed";
+			loop c over:neighbors{
+				c.to_be_executed <- false;
+			}			
+		}
+		to_be_executed <- true; // we reset for the next cycle
+	}
+}
+
+experiment a {
+	
+	output{
+		display main type:2d antialias:false{			
+			grid my_grid border:#black;
+		}
+		
+	}
+}
+```
+With parallel set to `false` (the default) the order of execution of each cell is always the same and can be predicted to yield this display after the first cycle:
+![image](https://github.com/user-attachments/assets/8f968b7c-930f-4f15-a03d-260432417a39)
+But if you change its value to `true` you can end up with this:
+![image](https://github.com/user-attachments/assets/6a8c0f96-c71d-4a0f-bce4-bfef87cb7375)
+And it can change every cycle (or not) and there's no way to know in advance how it's going to look.
+
+## Threads
+
 
 [//]: # (endConcept|optimizing_tips)
