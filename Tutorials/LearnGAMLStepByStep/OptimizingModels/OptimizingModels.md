@@ -208,6 +208,8 @@ display city_display_opengl type: opengl{
 
 ## Manipulating containers and species
 
+Manipulating containers (lists, maps etc.) and agents are usually the core of a model and the most critical parts of the code in terms of performances.
+
 ### parallel
 It is possible to execute the reflexes of agents of a species in parallel threads. This can greatly improve the execution time of a model as by default agents are executed one after another. To activate parallel execution of agents you just need to set the `parallel` facet of the `species` (or `grid`) to true:
 ```
@@ -253,6 +255,202 @@ With parallel set to `false` (the default) the order of execution of each cell i
 But if you change its value to `true` you can end up with this:
 ![image](https://github.com/user-attachments/assets/6a8c0f96-c71d-4a0f-bce4-bfef87cb7375)
 And it can change every cycle (or not) and there's no way to know in advance how it's going to look.
+
+## Iterating
+
+In gama there are multiple ways of iterating over containers and agents:
+* the `ask` statement to iterate over agents
+* the `loop` statement to iterate over anything, with its multiple syntaxes:
+  * `times` iterates a certain number of times
+  * `over` iterates directly over a list
+  * `from` and `to` provide an index to iterate in a range of values
+  * `until` iterates until a certain condition is met
+* the different container operators (such as `collect` or `where`) provide shortcuts for generic list manipulation tasks
+
+In general the specialized operators (see [this page](OperatorsAA#containers-related-operators) in the documentation for the full list) are way more efficient, followed by `ask` and the loop `over`, then comes the other loop syntaxes.
+So as a general rule of thumb you should **use as much as possible the container-related operators** instead of the generic `loop` and `ask` statements.
+Here is an example model that showcases the difference in execution time of the different methods to sum the value of a property of all the agents in the simulation:
+```
+model accessinglistitems
+
+global{
+	int nb_agents <- 50000;	
+}
+
+species b{
+	
+	int v;
+	
+	init {
+		v <- rnd(0, 10);
+	}
+}
+
+experiment e {
+
+	parameter "number of agents" var:nb_agents;
+
+	reflex fill_list_from_agents {
+		
+		write "Start benchmarking with " + nb_agents + " agents";
+		
+		// we reset the agents
+		ask b{
+			do die;
+		}
+		create b number:nb_agents;
+		
+		int s1 <- 0;
+		benchmark "sum with loop over" repeat:100{
+			s1 <- 0;
+			loop obj over:b{
+				s1 <- s1 + obj.v;
+			}
+		}
+		
+		int s2 <- 0;
+		benchmark "sum with loop from to" repeat:100{
+			int to <- length(b)-1;
+			s2 <- 0;
+			loop i from:0 to:to{
+				s2 <- s2 + b[i].v;
+			}
+		}
+		
+		int s3 <- 0;
+		benchmark "sum with loop times" repeat:100{
+			int to <- length(b);
+			int i <- 0;
+			s3 <- 0;
+			loop times:to{
+				s3 <- s3 + b[i].v;
+				i <- i + 1;
+			}
+		}
+		
+		int s4 <- 0;
+		benchmark "sum with ask"  repeat:100{
+			s4 <- 0;
+			ask b{
+				s4 <- s4 + v;
+			}
+		}
+		
+		int s5 <- 0;
+		benchmark "sum with collect" repeat:100{
+			s5 <- sum(b collect (each.v));
+		}
+		
+		// we check that all methods yield the same result
+		assert s1 = s2;
+		assert s2 = s3;
+		assert s3 = s4;
+		assert s4 = s5;
+		
+	}
+}
+```
+Which gives results similar to this:
+
+![image](https://github.com/user-attachments/assets/6baa35bb-0dc6-4957-bcc8-b59827c3545c)
+
+
+## Big string manipulation
+
+String manipulation, and especially concatenation (adding two strings together) is harmless for performances in normal condition, but once strings become big enough (thousands of characters), every operation becomes extremely costly. Moreover, the execution time of concatenation seem to be an exponential function of the size of the string.
+Take for example this model:
+```
+model stringconcat
+
+experiment test {
+	
+	reflex concat {
+		string s;
+		int nb_concat <- 100;
+		loop times:nb_concat{
+			s <- s + rnd(0,10);
+		}
+		
+	}
+}
+```
+
+We are simply concatenating random digits into a string, ending up with a 100 character string.
+So far so good, this is good enough and works flawlessly on most machines. Now change `nb_concat` to `100000` and the operation starts to be non-negligible (for example it takes more than half a second on my computer).
+We can modify a bit the model to have a precise value of how long it takes:
+```
+model stringconcat
+
+experiment test {
+	
+	
+	action concatenate_string(int nb){
+		string s <- '';			
+		loop times:nb{
+			s <- s + rnd(0,10);
+		}
+	}
+	reflex concat {
+		
+		benchmark "concatening 100 000 times" repeat:10  {
+			do concatenate_string(100000);			
+		}
+		
+		benchmark "concatening 200 000 times" repeat:10  {
+			do concatenate_string(200000);			
+		}
+		
+		benchmark "concatening 300 000 times" repeat:10  {
+			do concatenate_string(300000);			
+		}
+		
+	}
+}
+```
+
+With that model you should notice that 200 000  characters is significantly slower than 100 000, in my case it was more than 4 times slower, and 300 000 even more as it was almost 10 times slower. Results on my computer looked like this:
+
+![image](https://github.com/user-attachments/assets/fd31d76a-875b-4bd3-9e36-ce19aa7c3f11)
+
+This can be particularly annoying because creating big string is itself a way to optimize outputing data from a model (it is often faster to write a big string once than small strings many times).
+
+To help with string concatenation, it is advised to use the [concatenate](OperatorsBC#concatenate) operator: instead of concatenating many times your text into one string, append each small string into a list of string, and when all the component are collected, merge them only once with the operator.
+Let's modify the previous model to see how it works:
+```
+model stringconcat
+
+experiment test {
+	
+	
+	action concatenate_string(int nb){
+		list<string> list_strings <- [];			
+		loop times:nb{
+			list_strings <+ string(rnd(0,10));
+		}
+		string s <- concatenate(list_strings);
+	}
+	reflex concat {
+		
+		benchmark "concatening 100 000 times" repeat:10  {
+			do concatenate_string(100000);			
+		}
+		
+		benchmark "concatening 200 000 times" repeat:10  {
+			do concatenate_string(200000);			
+		}
+		
+		benchmark "concatening 300 000 times" repeat:10  {
+			do concatenate_string(300000);			
+		}
+		
+	}
+}
+```
+On the same computer as in the previous example I get those results:
+
+![image](https://github.com/user-attachments/assets/b2416f5e-f0c2-48aa-bc8d-32ad09b6f9bc)
+
+Not only it is orders of magnitude faster, but it is also growing linearly instead of exponentially.
 
 ## Threads
 
