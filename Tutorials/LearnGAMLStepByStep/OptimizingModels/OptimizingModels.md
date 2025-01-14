@@ -4,8 +4,9 @@
 
 This page aims at presenting some tips to optimize the memory footprint or the execution time of a model in GAMA.
 
-_Note:  since GAMA 1.6.1, some optimizations have become obsolete because they have been included in the compiler. They have, then, been removed from this page. For instance, writing 'rgb(0,0,0)' is now compiled directly as '#black'._
+_**Note**: The optimizations presented here are only general ideas that work most of the time, but every model is different and sometimes those optimizations won't work or even produce worse execution time. It is thus highly recommended that you try them yourself on your setup and that you build test environment with the tools explained in the previous page ([analysing code performance](AnalysingCodePerformance)) to make sure that they are useful **to your model**._
 
+_Note 2: Some previously known optimizations from GAMA 1.6.1 and above, have become obsolete because they have been included in the compiler. They have, then, been removed from this page. For instance, writing 'rgb(0,0,0)' is now compiled directly as '#black'._
 
 [//]: # (keyword|concept_scheduler)
 ## Scheduling
@@ -371,15 +372,15 @@ experiment test {
 	}
 	reflex concat {
 		
-		benchmark "concatening 100 000 times" repeat:10  {
+		benchmark "concatenating 100 000 times" repeat:10  {
 			do concatenate_string(100000);			
 		}
 		
-		benchmark "concatening 200 000 times" repeat:10  {
+		benchmark "concatenating 200 000 times" repeat:10  {
 			do concatenate_string(200000);			
 		}
 		
-		benchmark "concatening 300 000 times" repeat:10  {
+		benchmark "concatenating 300 000 times" repeat:10  {
 			do concatenate_string(300000);			
 		}
 		
@@ -388,6 +389,10 @@ experiment test {
 ```
 
 With that model you should notice that 200 000  characters is significantly slower than 100 000, in my case it was more than 4 times slower, and 300 000 even more as it was almost 10 times slower. Results on my computer looked like this:
+
+|100 000 characters |200 000 characters|300 000 characters|
+|:---:|:---:|:---:|
+|619 | 2563 | 5749|
 
 ![image](https://github.com/user-attachments/assets/fd31d76a-875b-4bd3-9e36-ce19aa7c3f11)
 
@@ -410,15 +415,15 @@ experiment test {
 	}
 	reflex concat {
 		
-		benchmark "concatening 100 000 times" repeat:10  {
+		benchmark "concatenating 100 000 times" repeat:10  {
 			do concatenate_string(100000);			
 		}
 		
-		benchmark "concatening 200 000 times" repeat:10  {
+		benchmark "concatenating 200 000 times" repeat:10  {
 			do concatenate_string(200000);			
 		}
 		
-		benchmark "concatening 300 000 times" repeat:10  {
+		benchmark "concatenating 300 000 times" repeat:10  {
 			do concatenate_string(300000);			
 		}
 		
@@ -427,9 +432,20 @@ experiment test {
 ```
 On the same computer as in the previous example I get those results:
 
-![image](https://github.com/user-attachments/assets/b2416f5e-f0c2-48aa-bc8d-32ad09b6f9bc)
+|100 000 characters |200 000 characters|300 000 characters|
+|:---:|:---:|:---:|
+|15 | 35 | 45|
 
-Not only it is orders of magnitude faster, but it is also growing linearly instead of exponentially.
+Now let's compare them:
+
+|100 000 characters |200 000 characters|300 000 characters|
+|:---:|:---:|:---:|
+|619 | 2563 | 5749|
+|15 | 35 | 45|
+
+![image](https://github.com/user-attachments/assets/8a02a277-6f96-404a-ad0d-01df23bc3696)
+
+Not only it is orders of magnitude faster, but it is also growing linearly instead of exponentially which is more sustainable in case I want to concatenate even bigger strings in the future.
 
 ## Threads
 
