@@ -454,6 +454,7 @@ Not only it is orders of magnitude faster, but it is also growing linearly inste
 
 Since GAMA 1.9.1, a new skill has been added to implement [threads](BuiltInSkills#thread) in agents. The idea is not to give full control of threads to parallelize operations inside the simulation (though this could be achieved too), but to provide a way to communicate with the outside without blocking the execution of your simulation.
 GAMA simulation running mostly on one thread, having some heavy asynchronous operation running in a separate thread could greatly improve the simulation time, for example you can use threads to push the state of your simulation to an external web API every 10 minutes.
+
 **Note:** Using threads to interact with your simulation could completely break its reproducibility in a similar way as it is explained in [the parallel section](#parallel). 
 
 [//]: # (endConcept|optimizing_tips)
