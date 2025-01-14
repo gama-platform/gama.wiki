@@ -61,6 +61,8 @@ For more details about the pros and cons of doing so, please refer to the [paral
 
 ## Operators
 
+In GAMA, as in any other languages, some operators or order of execution of operators are more efficient than others. This section is dedicated to identify common mistakes and provide better alternative in the use of operators.
+
 ### List operators
 [//]: # (keyword|operator_first_with)
 [//]: # (keyword|operator_shuffle)
@@ -237,7 +239,7 @@ But if you change its value to `true` you can end up with this:
 ![image](https://github.com/user-attachments/assets/6a8c0f96-c71d-4a0f-bce4-bfef87cb7375)
 And it can change every cycle (or not) and there's no way to know in advance how it's going to look.
 
-## Iterating
+### Iterating over containers
 
 In gama there are multiple ways of iterating over containers and agents:
 * the `ask` statement to iterate over agents
@@ -439,7 +441,7 @@ On the same computer as in the previous example I get those results:
 
 Now let's compare them:
 
-|100 000 characters |200 000 characters|300 000 characters|
+|100 000 characters|200 000 characters|300 000 characters|
 |:---:|:---:|:---:|
 |619 | 2563 | 5749|
 |15 | 35 | 45|
@@ -450,5 +452,8 @@ Not only it is orders of magnitude faster, but it is also growing linearly inste
 
 ## Threads
 
+Since GAMA 1.9.1, a new skill has been added to implement [threads](BuiltInSkills#thread) in agents. The idea is not to give full control of threads to parallelize operations inside the simulation (though this could be achieved too), but to provide a way to communicate with the outside without blocking the execution of your simulation.
+GAMA simulation running mostly on one thread, having some heavy asynchronous operation running in a separate thread could greatly improve the simulation time, for example you can use threads to push the state of your simulation to an external web API every 10 minutes.
+**Note:** Using threads to interact with your simulation could completely break its reproducibility in a similar way as it is explained in [the parallel section](#parallel). 
 
 [//]: # (endConcept|optimizing_tips)
