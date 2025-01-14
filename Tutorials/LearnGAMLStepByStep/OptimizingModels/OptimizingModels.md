@@ -360,7 +360,7 @@ experiment test {
 
 We are simply concatenating random digits into a string, ending up with a 100 character string.
 So far so good, this is good enough and works flawlessly on most machines. Now change `nb_concat` to `100000` and the operation starts to be non-negligible (for example it takes more than half a second on my computer).
-We can modify a bit the model to have a precise value of how long it takes:
+We can modify a bit the model to have a more precise idea of how long it takes, and let's check how long it would take to compute 200 000 and 300 000 concatenations:
 ```
 model stringconcat
 
@@ -393,9 +393,9 @@ experiment test {
 
 With that model you should notice that 200 000  characters is significantly slower than 100 000, in my case it was more than 4 times slower, and 300 000 even more as it was almost 10 times slower. Results on my computer looked like this:
 
-|100 000 characters |200 000 characters|300 000 characters|
-|:---:|:---:|:---:|
-|619 | 2563 | 5749|
+|number of concatenations|100 000 characters|200 000 characters|300 000 characters|
+|---:|:---:|:---:|:---:|
+|**duration**|619 ms| 2563 ms | 5749 ms|
 
 ![image](https://github.com/user-attachments/assets/fd31d76a-875b-4bd3-9e36-ce19aa7c3f11)
 
@@ -434,17 +434,16 @@ experiment test {
 }
 ```
 On the same computer as in the previous example I get those results:
-
-|100 000 characters |200 000 characters|300 000 characters|
-|:---:|:---:|:---:|
-|15 | 35 | 45|
+|number of concatenations|100 000 characters|200 000 characters|300 000 characters|
+|---:|:---:|:---:|:---:|
+|**duration**|15 ms| 35 ms| 45 ms|
 
 Now let's compare them:
 
-|100 000 characters|200 000 characters|300 000 characters|
-|:---:|:---:|:---:|
-|619 | 2563 | 5749|
-|15 | 35 | 45|
+|number of concatenations|100 000 characters|200 000 characters|300 000 characters|
+|---:|:---:|:---:|:---:|
+|**duration initial approach**|619 ms| 2563 ms| 5749 ms|
+|**duration using concatenate**|15 ms| 35 ms| 45 ms|
 
 ![image](https://github.com/user-attachments/assets/8a02a277-6f96-404a-ad0d-01df23bc3696)
 
