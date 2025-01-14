@@ -56,6 +56,7 @@ grid cell width: 50 height: 50 use_individual_shapes: false ;
 
 ### Parallel execution
 The `grid` statement can also specify whether the agents of the grid are computed in parallel, using the facet `parallel`. This could increase (depending on the computation) the execution time.
+For more details about the pros and cons of doing so, please refer to the [parallel](#parallel) section.
 
 
 ## Operators
