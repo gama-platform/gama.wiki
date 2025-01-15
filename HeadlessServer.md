@@ -28,7 +28,8 @@ gama-headless -socket 6868
 to run a Gama server on the port `6868`. 
 
 ### From the source code
-In Eclipse, instantiate a headless server by running ```msi.gama.headless.id4_full``` with the following argument ```-os ${target.os} -ws ${target.ws} -arch ${target.arch} -nl ${target.nl} -socket 6868``` (you can specify any other port)
+In Eclipse, instantiate a headless server by running ```gama.headless.product``` in the `gama.product` project: open the product file, and in the `Launching` section add `-socket 6868` (you can specify any other port) in the `Program Arguments` field.
+Then go back to `Overview`, click on `Synchronize` and then `Launch an Eclipse application`.
 
 ### From docker
 
