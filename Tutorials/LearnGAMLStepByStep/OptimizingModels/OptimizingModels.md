@@ -6,7 +6,7 @@ This page aims at presenting some tips to optimize the memory footprint or the e
 
 _**Note**: The optimizations presented here are only general ideas that work most of the time, but every model is different and sometimes those optimizations won't work or even produce worse execution time. It is thus highly recommended that you try them yourself on your setup and that you build test environment with the tools explained in the previous page ([analysing code performance](AnalysingCodePerformance)) to make sure that they are useful **to your model**._
 
-_Note 2: Some previously known optimizations from GAMA 1.6.1 and above, have become obsolete because they have been included in the compiler. They have, then, been removed from this page. For instance, writing 'rgb(0,0,0)' is now compiled directly as '#black'._
+_**Note 2**: Some previously known optimizations from GAMA 1.6.1 and above, have become obsolete because they have been included in the compiler. They have, then, been removed from this page. For instance, writing `rgb(0,0,0)` is now compiled directly as `#black`._
 
 [//]: # (keyword|concept_scheduler)
 ## Scheduling
