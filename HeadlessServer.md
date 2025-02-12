@@ -321,6 +321,96 @@ The `syntax` parameter is a boolean and can be used to ask for a syntactical che
 If no error has been found, the server will return a `CommandExecutedSuccessfully` message, else it will be a `UnableToExecuteRequest` where the content will be the list of errors.
 
 
+### The `describe` command
+
+This command is used to ask the server more information on a given model. When received, the server will compile the model and return the different components found, depending on the option picked by the client.  
+It is triggered by sending a json object formatted as follows to the server
+```yaml
+{
+  "type": "describe",
+  "model": "<path to the model>",
+  "experiments": "<returns the experiment names>", // optional
+  "speciesNames": "<returns the species names>", // optional
+  "speciesVariables": "<returns the variables in the species>", // optional
+  "speciesActions": "<returns the actions in the species>", // optional
+}
+```
+
+The `experiments`, `speciesNames`, `speciesVariables` and `speciesActions` parameters are optional booleans that can be used to include or not experiment names, species names, variables declared in species and actions declared in species. Their default value if ignored is `true`, and if `speciesNames` is set to `false` but `speciesVariables` or `speciesActions` are set to `true`, it will be considered `true` anyway.
+
+#### Answer from gama-server
+In case of compilation error, wrong file path or exception during the reading of files, a `UnableToExecuteRequest` message will be sent back to the client with more detail on what happened.
+In case everything worked as expected, the client will receive a `CommandExecutedSuccessfully` message formatted as following:
+```yaml
+{
+  "type": "CommandExecutedSuccessfully",
+  "content": {
+    "path": "full/path/to/the/model",
+    "name": "name_of_the_model",
+    "species": [
+      {
+        "name": "name_species1",
+        "variables": [
+          {
+            "name": "name_variable1_declared_in_species1",
+            "type": "type_variable1_declared_in_species1"
+          },
+          {
+            "name": "name_variable2_declared_in_species1",
+            "type": "type_variable2_declared_in_species1"
+          },
+          ...
+        ],
+        "actions": [
+          {
+            "name": "action1_in_species1",
+            "type": "return_type",
+            "parameters": [
+              {
+                "name": "parameter1_in_action1",
+                "type": "type_of_parameter1"
+              }
+              {
+                "name": "parameter2_in_action1",
+                "type": "type_of_parameter2"
+              },
+              ...
+            ]  // end list of parameters of the action
+          },
+          {
+            "name": "action2_in_species1",
+            "type": "return_type",
+            "parameters": []
+          },
+          ...
+        ] // end list of actions in a species
+      }, // end of species1
+      ...
+    ], // end list of species and their content
+
+    "experiments": [
+     "name": "simulationBase",
+        "parameters": [
+          {
+            "name": "parameter1_name",
+            "description": "parameter1_description",
+            "type": "parameter1_type"
+          },
+          {
+            "name": "parameter2_name",
+            "description": "parameter2_description",
+            "type": "parameter2_type"
+          },
+          ...
+        ]
+    ] // end list of experiments
+  }
+}
+```
+
+In case some information is asked to be ignored with a parameter, the corresponding field(s) would not be present at all in the answer.
+
+
 ### The `download` command
 
 This command is used to download a file from the gama-server file system. 
