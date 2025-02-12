@@ -360,7 +360,7 @@ list var0 <- (self neighbors_at (10)); // var0 equals all the agents located at 
       
 
 
-**See also:** [neighbors_of](OperatorsNR#neighbors_of), [closest_to](OperatorsBC#closest_to), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [at_distance](OperatorsAA#at_distance), [farthest_to](OperatorsDH#farthest_to), [crossing](OperatorsBC#crossing), [touching](OperatorsSZ#touching), [inside](OperatorsIM#inside), [partially_overlapping](OperatorsNR#partially_overlapping), [agents_at_distance](OperatorsAA#agents_at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [covering](OperatorsBC#covering), 
+**See also:** [neighbors_of](OperatorsNR#neighbors_of), [closest_to](OperatorsBC#closest_to), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [at_distance](OperatorsAA#at_distance), [touching](OperatorsSZ#touching), [inside](OperatorsIM#inside), [partially_overlapping](OperatorsNR#partially_overlapping), [covering](OperatorsBC#covering), [farthest_to](OperatorsDH#farthest_to), [agents_at_distance](OperatorsAA#agents_at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [crossing](OperatorsBC#crossing), 
     	
 ----
 
@@ -400,7 +400,7 @@ list var3 <- graphFromMap neighbors_of node({12,45}); // var3 equals [{1.0,5.0},
       
 
 
-**See also:** [neighbors_at](OperatorsNR#neighbors_at), [closest_to](OperatorsBC#closest_to), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [predecessors_of](OperatorsNR#predecessors_of), [successors_of](OperatorsSZ#successors_of), [farthest_to](OperatorsDH#farthest_to), [at_distance](OperatorsAA#at_distance), [crossing](OperatorsBC#crossing), [touching](OperatorsSZ#touching), [inside](OperatorsIM#inside), [partially_overlapping](OperatorsNR#partially_overlapping), [agents_at_distance](OperatorsAA#agents_at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [covering](OperatorsBC#covering), 
+**See also:** [neighbors_at](OperatorsNR#neighbors_at), [closest_to](OperatorsBC#closest_to), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [predecessors_of](OperatorsNR#predecessors_of), [successors_of](OperatorsSZ#successors_of), [touching](OperatorsSZ#touching), [at_distance](OperatorsAA#at_distance), [inside](OperatorsIM#inside), [partially_overlapping](OperatorsNR#partially_overlapping), [covering](OperatorsBC#covering), [farthest_to](OperatorsDH#farthest_to), [agents_at_distance](OperatorsAA#agents_at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [crossing](OperatorsBC#crossing), 
     	
 ----
 
@@ -412,25 +412,48 @@ list var3 <- graphFromMap neighbors_of node({12,45}); // var3 equals [{1.0,5.0},
 
 #### Possible uses: 
   * **`new_emotion`** (`string`) --->  `emotion`
-  * `string` **`new_emotion`** `predicate` --->  `emotion`
-  * **`new_emotion`** (`string` , `predicate`) --->  `emotion`
   * `string` **`new_emotion`** `agent` --->  `emotion`
   * **`new_emotion`** (`string` , `agent`) --->  `emotion`
   * `string` **`new_emotion`** `float` --->  `emotion`
   * **`new_emotion`** (`string` , `float`) --->  `emotion`
-  * **`new_emotion`** (`string`, `float`, `float`) --->  `emotion`
-  * **`new_emotion`** (`string`, `float`, `agent`) --->  `emotion`
+  * `string` **`new_emotion`** `predicate` --->  `emotion`
+  * **`new_emotion`** (`string` , `predicate`) --->  `emotion`
   * **`new_emotion`** (`string`, `predicate`, `agent`) --->  `emotion`
   * **`new_emotion`** (`string`, `float`, `predicate`) --->  `emotion`
-  * **`new_emotion`** (`string`, `float`, `predicate`, `agent`) --->  `emotion`
+  * **`new_emotion`** (`string`, `float`, `float`) --->  `emotion`
+  * **`new_emotion`** (`string`, `float`, `agent`) --->  `emotion`
   * **`new_emotion`** (`string`, `float`, `float`, `agent`) --->  `emotion`
   * **`new_emotion`** (`string`, `float`, `predicate`, `float`) --->  `emotion`
+  * **`new_emotion`** (`string`, `float`, `predicate`, `agent`) --->  `emotion`
   * **`new_emotion`** (`string`, `float`, `predicate`, `float`, `agent`) --->  `emotion` 
 
 #### Result: 
 a new emotion with the given properties (at least its name, and eventually intensity, parameters...)
 
 #### Special cases:     
+  * a new emotion with a given name and the agent which has caused this emotion  
+  
+``` 
+new_emotion("joy",agent1)
+``` 
+
+    
+  * Various combinations are possible to create the emotion: (name,intensity,about), (name,about,cause), (name,intensity,cause)...  
+  
+``` 
+new_emotion("joy",12.3,eatFood) 
+new_emotion("joy",eatFood,agent1) 
+new_emotion("joy",12.3,agent1)
+``` 
+
+    
+  * a new emotion with a name and an initial intensity:  
+  
+``` 
+new_emotion("joy",12.3)
+``` 
+
+    
   * A decay value value can be added to define a new emotion. 
   
 ``` 
@@ -445,38 +468,15 @@ new_emotion("joy",estFood)
 new_emotion("joy",agent1)
 ``` 
 
-    
-  * a new emotion with a given name and the agent which has caused this emotion  
-  
-``` 
-new_emotion("joy",agent1)
-``` 
-
-    
-  * a new emotion with a name and an initial intensity:  
-  
-``` 
-new_emotion("joy",12.3)
-``` 
-
-    
-  * Various combinations are possible to create the emotion: (name,intensity,about), (name,about,cause), (name,intensity,cause)...  
-  
-``` 
-new_emotion("joy",12.3,eatFood) 
-new_emotion("joy",eatFood,agent1) 
-new_emotion("joy",12.3,agent1)
-``` 
-
 
 
 #### Examples: 
 ``` 
-new_emotion("joy",12.3,eatFood,agent1) 
 emotion("joy", 12.3, 4, agent1) 
-emotion("joy",12.3,eatFood,4,agent1) 
+new_emotion("joy",12.3,eatFood,4.0) 
 new_emotion("joy") 
-new_emotion("joy",12.3,eatFood,4.0)
+emotion("joy",12.3,eatFood,4,agent1) 
+new_emotion("joy",12.3,eatFood,agent1)
 ```
   
     	
@@ -518,64 +518,64 @@ file dirNewT <- new_folder("incl/");   	// dirNewT represents the repository "..
 
 #### Possible uses: 
   * **`new_mental_state`** (`string`) --->  `mental_state`
-  * `string` **`new_mental_state`** `mental_state` --->  `mental_state`
-  * **`new_mental_state`** (`string` , `mental_state`) --->  `mental_state`
-  * `string` **`new_mental_state`** `emotion` --->  `mental_state`
-  * **`new_mental_state`** (`string` , `emotion`) --->  `mental_state`
   * `string` **`new_mental_state`** `predicate` --->  `mental_state`
   * **`new_mental_state`** (`string` , `predicate`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `emotion`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `mental_state`, `int`) --->  `mental_state`
+  * `string` **`new_mental_state`** `emotion` --->  `mental_state`
+  * **`new_mental_state`** (`string` , `emotion`) --->  `mental_state`
+  * `string` **`new_mental_state`** `mental_state` --->  `mental_state`
+  * **`new_mental_state`** (`string` , `mental_state`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `predicate`, `float`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `mental_state`, `agent`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `mental_state`, `float`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `emotion`, `float`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `predicate`, `agent`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `predicate`, `int`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `emotion`, `int`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `predicate`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `emotion`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `mental_state`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `mental_state`, `int`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `emotion`, `float`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `mental_state`, `int`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `predicate`, `float`, `int`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `emotion`, `float`, `int`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `mental_state`, `float`, `int`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `emotion`, `float`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `predicate`, `int`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `mental_state`, `float`, `agent`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `predicate`, `float`, `agent`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `emotion`, `int`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `mental_state`, `float`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `emotion`, `float`, `int`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `emotion`, `float`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `predicate`, `float`, `int`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `predicate`, `int`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `mental_state`, `float`, `int`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `mental_state`, `int`, `agent`) --->  `mental_state`
+  * **`new_mental_state`** (`string`, `predicate`, `float`, `int`, `agent`) --->  `mental_state`
   * **`new_mental_state`** (`string`, `mental_state`, `float`, `int`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `emotion`, `float`, `int`, `agent`) --->  `mental_state`
-  * **`new_mental_state`** (`string`, `predicate`, `float`, `int`, `agent`) --->  `mental_state` 
+  * **`new_mental_state`** (`string`, `emotion`, `float`, `int`, `agent`) --->  `mental_state` 
 
 #### Result: 
 creates a new mental state with a given modality (e.g. belief or desire) and various properties (a predicate it is about, a strength, a lifetime, an ower agent  and an emotion it is about
 
 #### Examples: 
 ``` 
-new_mental_state("belief", my_joy, agent1) 
-new_mental_state("belief", mental_state1, 10) 
-new_mental_state("belief", raining, 12.3, agent1) 
-new_mental_state("belief", raining, 0.5) 
-new_mental_state("belief", mental_state1, agent1) 
-new_mental_state("belief", mental_state1) 
-new_mental_state("belief", my_joy, 10, agent1) 
-new_mental_state("belief", mental_state1, 12.3) 
-new_mental_state("belief", mental_state1, 12.2, agent1) 
-new_mental_state("belief", mental_state1, 12.3, 10, agent1) 
-new_mental_state("belief", my_joy, 12.3) 
-new_mental_state("belief", raining, 10) 
-new_mental_state("belief",  my_joy, 10) 
+new_mental_state("belief", mental_state1, 10, agent1) 
+new_mental_state("belief", raining, 12.4, 10) 
 new_mental_state("belief", my_joy, 12.3, 10) 
-new_mental_state("belief", my_joy, 12.3, 10, agent1) 
+new_mental_state("belief",raining, 12.3, 10, agent1) 
+new_mental_state("belief", raining) 
+new_mental_state("belief", raining, 0.5) 
+new_mental_state("belief", mental_state1, 12.3) 
+new_mental_state("belief", raining, agent1) 
+new_mental_state("belief", raining, 10) 
+new_mental_state("belief", mental_state1, 12.3, 10) 
+new_mental_state("belief", my_joy) 
+new_mental_state("belief",  my_joy, 10) 
+new_mental_state("belief", my_joy, agent1) 
 new_mental_state("belief", my_joy, 12.3, agent1) 
 new_mental_state("belief") 
-new_mental_state("belief", raining, 12.4, 10) 
-new_mental_state("belief", my_joy) 
-new_mental_state("belief", raining, agent1) 
+new_mental_state("belief", mental_state1, 12.3, 10, agent1) 
+new_mental_state("belief", mental_state1) 
+new_mental_state("belief", my_joy, 12.3, 10, agent1) 
 new_mental_state("belief", raining, 10, agent1) 
-new_mental_state("belief", mental_state1, 12.3, 10) 
-new_mental_state("belief", mental_state1, 10, agent1) 
-new_mental_state("belief", raining) 
-new_mental_state("belief",raining, 12.3, 10, agent1)
+new_mental_state("belief", mental_state1, agent1) 
+new_mental_state("belief", mental_state1, 10) 
+new_mental_state("belief", my_joy, 12.3) 
+new_mental_state("belief", mental_state1, 12.2, agent1) 
+new_mental_state("belief", raining, 12.3, agent1) 
+new_mental_state("belief", my_joy, 10, agent1)
 ```
   
     	
@@ -589,14 +589,14 @@ new_mental_state("belief",raining, 12.3, 10, agent1)
 
 #### Possible uses: 
   * **`new_predicate`** (`string`) --->  `predicate`
-  * `string` **`new_predicate`** `map` --->  `predicate`
-  * **`new_predicate`** (`string` , `map`) --->  `predicate`
   * `string` **`new_predicate`** `bool` --->  `predicate`
   * **`new_predicate`** (`string` , `bool`) --->  `predicate`
   * `string` **`new_predicate`** `agent` --->  `predicate`
   * **`new_predicate`** (`string` , `agent`) --->  `predicate`
-  * **`new_predicate`** (`string`, `map`, `agent`) --->  `predicate`
+  * `string` **`new_predicate`** `map` --->  `predicate`
+  * **`new_predicate`** (`string` , `map`) --->  `predicate`
   * **`new_predicate`** (`string`, `map`, `bool`) --->  `predicate`
+  * **`new_predicate`** (`string`, `map`, `agent`) --->  `predicate`
   * **`new_predicate`** (`string`, `map`, `bool`, `agent`) --->  `predicate` 
 
 #### Result: 
@@ -604,13 +604,13 @@ creates a new predicate with a given name and adidtional properties (values, age
 
 #### Examples: 
 ``` 
-new_predicate("people to meet", ["time"::10], true, agentA) 
-new_predicate("people to meet", ["time"::10], agentA) 
-new_predicate("people to meet", map(["val1"::23]) ) 
-new_predicate("people to meet", ["time"::10], true) 
 new_predicate("hasWater", true) 
 new_predicate("people to meet", agent1) 
-new_predicate("people to meet")
+new_predicate("people to meet") 
+new_predicate("people to meet", ["time"::10], true) 
+new_predicate("people to meet", map(["val1"::23]) ) 
+new_predicate("people to meet", ["time"::10], agentA) 
+new_predicate("people to meet", ["time"::10], true, agentA)
 ```
   
     	
@@ -1218,7 +1218,7 @@ list<geometry> var0 <- [ag1, ag2, ag3] overlapping(self); // var0 equals return 
       
 
 
-**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [agent_closest_to](OperatorsAA#agent_closest_to), [agents_inside](OperatorsAA#agents_inside), [closest_to](OperatorsBC#closest_to), [inside](OperatorsIM#inside), [agents_overlapping](OperatorsAA#agents_overlapping), [farthest_to](OperatorsDH#farthest_to), [agents_covering](OperatorsAA#agents_covering), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), [at_distance](OperatorsAA#at_distance), [agents_touching](OperatorsAA#agents_touching), [agents_crossing](OperatorsAA#agents_crossing), [crossing](OperatorsBC#crossing), [touching](OperatorsSZ#touching), [partially_overlapping](OperatorsNR#partially_overlapping), [agents_at_distance](OperatorsAA#agents_at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [covering](OperatorsBC#covering), 
+**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [agent_closest_to](OperatorsAA#agent_closest_to), [agents_inside](OperatorsAA#agents_inside), [closest_to](OperatorsBC#closest_to), [inside](OperatorsIM#inside), [agents_overlapping](OperatorsAA#agents_overlapping), [touching](OperatorsSZ#touching), [agents_covering](OperatorsAA#agents_covering), [at_distance](OperatorsAA#at_distance), [partially_overlapping](OperatorsNR#partially_overlapping), [covering](OperatorsBC#covering), [farthest_to](OperatorsDH#farthest_to), [agents_crossing](OperatorsAA#agents_crossing), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), [agents_at_distance](OperatorsAA#agents_at_distance), [agent_farthest_to](OperatorsAA#agent_farthest_to), [agents_touching](OperatorsAA#agents_touching), [crossing](OperatorsBC#crossing), 
     	
 ----
 
@@ -1382,31 +1382,31 @@ path p <- path([{12,12},{30,30},{50,50}]);
 #### Possible uses: 
   * `topology` **`path_between`** `container<unknown,geometry>` --->  `path`
   * **`path_between`** (`topology` , `container<unknown,geometry>`) --->  `path`
-  * `list<agent>` **`path_between`** `container<unknown,geometry>` --->  `path`
-  * **`path_between`** (`list<agent>` , `container<unknown,geometry>`) --->  `path`
   * `map<agent,unknown>` **`path_between`** `container<unknown,geometry>` --->  `path`
   * **`path_between`** (`map<agent,unknown>` , `container<unknown,geometry>`) --->  `path`
-  * **`path_between`** (`topology`, `geometry`, `geometry`) --->  `path`
+  * `list<agent>` **`path_between`** `container<unknown,geometry>` --->  `path`
+  * **`path_between`** (`list<agent>` , `container<unknown,geometry>`) --->  `path`
   * **`path_between`** (`map<agent,unknown>`, `geometry`, `geometry`) --->  `path`
+  * **`path_between`** (`list<agent>`, `geometry`, `geometry`) --->  `path`
   * **`path_between`** (`graph`, `unknown`, `unknown`) --->  `path`
-  * **`path_between`** (`list<agent>`, `geometry`, `geometry`) --->  `path` 
+  * **`path_between`** (`topology`, `geometry`, `geometry`) --->  `path` 
 
 #### Result: 
 The shortest path between two objects according to set of cells with corresponding weights
-The shortest path between a list of two objects in a graph
-The shortest path between two objects according to set of cells
-The shortest path between several objects according to set of cells
 The shortest path between several objects according to set of cells with corresponding weights
+The shortest path between two objects according to set of cells
+The shortest path between a list of two objects in a graph
+The shortest path between several objects according to set of cells
 
 #### Examples: 
 ``` 
-path var0 <- my_topology path_between (ag1, ag2); // var0 equals A path between ag1 and ag2 
-path var1 <- my_topology path_between [ag1, ag2]; // var1 equals A path between ag1 and ag2 
-path var2 <- path_between (cell_grid as_map (each::each.is_obstacle ? 9999.0 : 1.0), ag1, ag2); // var2 equals A path between ag1 and ag2 passing through the given cell_grid agents with a minimal cost 
-path var3 <- path_between (my_graph, ag1, ag2); // var3 equals A path between ag1 and ag2 
-path var4 <- path_between (cell_grid where each.is_free, ag1, ag2); // var4 equals A path between ag1 and ag2 passing through the given cell_grid agents 
-path var5 <- path_between (cell_grid where each.is_free, [ag1, ag2, ag3]); // var5 equals A path between ag1 and ag2 and ag3 passing through the given cell_grid agents 
-path var6 <- path_between (cell_grid as_map (each::each.is_obstacle ? 9999.0 : 1.0), [ag1, ag2, ag3]); // var6 equals A path between ag1 and ag2 and ag3 passing through the given cell_grid agents with minimal cost
+path var0 <- my_topology path_between [ag1, ag2]; // var0 equals A path between ag1 and ag2 
+path var1 <- path_between (cell_grid as_map (each::each.is_obstacle ? 9999.0 : 1.0), ag1, ag2); // var1 equals A path between ag1 and ag2 passing through the given cell_grid agents with a minimal cost 
+path var2 <- path_between (cell_grid as_map (each::each.is_obstacle ? 9999.0 : 1.0), [ag1, ag2, ag3]); // var2 equals A path between ag1 and ag2 and ag3 passing through the given cell_grid agents with minimal cost 
+path var3 <- path_between (cell_grid where each.is_free, ag1, ag2); // var3 equals A path between ag1 and ag2 passing through the given cell_grid agents 
+path var4 <- path_between (my_graph, ag1, ag2); // var4 equals A path between ag1 and ag2 
+path var5 <- my_topology path_between (ag1, ag2); // var5 equals A path between ag1 and ag2 
+path var6 <- path_between (cell_grid where each.is_free, [ag1, ag2, ag3]); // var6 equals A path between ag1 and ag2 and ag3 passing through the given cell_grid agents
 ```
       
 
@@ -1910,7 +1910,7 @@ point var2 <- polygon([{0,0}, {0,10}, {10,10}, {10,0}]).location; // var2 equals
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [sphere](OperatorsSZ#sphere), [pyramid](OperatorsNR#pyramid), [squircle](OperatorsSZ#squircle), [cone3D](OperatorsBC#cone3d), [cross](OperatorsBC#cross), [ellipse](OperatorsDH#ellipse), [cube](OperatorsBC#cube), [arc](OperatorsAA#arc), [cylinder](OperatorsBC#cylinder), [box](OperatorsBC#box), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [elliptical_arc](OperatorsDH#elliptical_arc), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [teapot](OperatorsSZ#teapot), [cone3D](OperatorsBC#cone3d), [squircle](OperatorsSZ#squircle), [ellipse](OperatorsDH#ellipse), [arc](OperatorsAA#arc), [pyramid](OperatorsNR#pyramid), [hexagon](OperatorsDH#hexagon), [cylinder](OperatorsBC#cylinder), [box](OperatorsBC#box), [cross](OperatorsBC#cross), [elliptical_arc](OperatorsDH#elliptical_arc), [sphere](OperatorsSZ#sphere), [cube](OperatorsBC#cube), 
     	
 ----
 
@@ -2257,17 +2257,17 @@ builds a list of int representing all contiguous values from zero to the argumen
 
 #### Special cases:     
   * Passing 0 will return a singleton list with 0.    
-  * When used with 3 operands, it returns a list of int representing all contiguous values from the first to the second argument, using the step represented by the third argument. The range can be increasing or decreasing. Passing the same value for both will return a singleton list with this value. Passing a step of 0 will result in an exception. Attempting to build infinite ranges (e.g. end > start with a negative step) will similarly not be accepted and yield an exception 
-  
-``` 
-list var0 <- range(0,6,2); // var0 equals [0,2,4,6]
-``` 
-
-    
   * When used with 2 operands, it returns the list of int representing all contiguous values from the first to the second argument. Passing the same value for both will return a singleton list with this value 
   
 ``` 
-list var1 <- range(0,2); // var1 equals [0,1,2]
+list var0 <- range(0,2); // var0 equals [0,1,2]
+``` 
+
+    
+  * When used with 3 operands, it returns a list of int representing all contiguous values from the first to the second argument, using the step represented by the third argument. The range can be increasing or decreasing. Passing the same value for both will return a singleton list with this value. Passing a step of 0 will result in an exception. Attempting to build infinite ranges (e.g. end > start with a negative step) will similarly not be accepted and yield an exception 
+  
+``` 
+list var1 <- range(0,6,2); // var1 equals [0,2,4,6]
 ``` 
 
 
@@ -2346,7 +2346,7 @@ geometry var2 <- rectangle(10, 5); // var2 equals a geometry as a rectangle with
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [polyhedron](OperatorsNR#polyhedron), [sphere](OperatorsSZ#sphere), [pyramid](OperatorsNR#pyramid), [squircle](OperatorsSZ#squircle), [cone3D](OperatorsBC#cone3d), [plan](OperatorsNR#plan), [cross](OperatorsBC#cross), [ellipse](OperatorsDH#ellipse), [cube](OperatorsBC#cube), [arc](OperatorsAA#arc), [cylinder](OperatorsBC#cylinder), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [elliptical_arc](OperatorsDH#elliptical_arc), [geometry_collection](OperatorsDH#geometry_collection), [curve](OperatorsBC#curve), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [polyhedron](OperatorsNR#polyhedron), [teapot](OperatorsSZ#teapot), [cone3D](OperatorsBC#cone3d), [geometry_collection](OperatorsDH#geometry_collection), [squircle](OperatorsSZ#squircle), [ellipse](OperatorsDH#ellipse), [arc](OperatorsAA#arc), [pyramid](OperatorsNR#pyramid), [hexagon](OperatorsDH#hexagon), [cylinder](OperatorsBC#cylinder), [cross](OperatorsBC#cross), [elliptical_arc](OperatorsDH#elliptical_arc), [plan](OperatorsNR#plan), [sphere](OperatorsSZ#sphere), [cube](OperatorsBC#cube), [curve](OperatorsBC#curve), 
     	
 ----
 
@@ -2559,9 +2559,9 @@ residuals(my_regression)
 ### `reverse`
 
 #### Possible uses: 
-  * **`reverse`** (`map<K,V>`) --->  `map`
   * **`reverse`** (`string`) --->  `string`
-  * **`reverse`** (`container<KeyType,ValueType>`) --->  `container<unknown,unknown>` 
+  * **`reverse`** (`container<KeyType,ValueType>`) --->  `container<unknown,unknown>`
+  * **`reverse`** (`map<K,V>`) --->  `map` 
 
 #### Result: 
 the operand elements in the reversed order in a copy of the operand.  
@@ -2576,28 +2576,28 @@ the reverse operator behavior depends on the nature of the operand
   * if it is a string, reverse returns a new string with characters in the reversed order 
   
 ``` 
-string var2 <- reverse ('abcd'); // var2 equals 'dcba'
+string var0 <- reverse ('abcd'); // var0 equals 'dcba'
 ``` 
 
     
   * if it is a list, reverse returns a copy of the operand list with elements in the reversed order 
   
 ``` 
-list<int> var3 <- reverse ([10,12,14]); // var3 equals [14, 12, 10]
+list<int> var1 <- reverse ([10,12,14]); // var1 equals [14, 12, 10]
 ``` 
 
     
   * if it is a map, reverse returns a copy of the operand map with each pair in the reversed order (i.e. all keys become values and values become keys) 
   
 ``` 
-map<int,string> var4 <- reverse (['k1'::44, 'k2'::32, 'k3'::12]); // var4 equals [44::'k1', 32::'k2', 12::'k3']
+map<int,string> var2 <- reverse (['k1'::44, 'k2'::32, 'k3'::12]); // var2 equals [44::'k1', 32::'k2', 12::'k3']
 ``` 
 
     
   * if it is a matrix, reverse returns a new matrix containing the transpose of the operand. 
   
 ``` 
-matrix<string> var5 <- reverse(matrix([["c11","c12","c13"],["c21","c22","c23"]])); // var5 equals matrix([["c11","c21"],["c12","c22"],["c13","c23"]])
+matrix<string> var3 <- reverse(matrix([["c11","c12","c13"],["c21","c22","c23"]])); // var3 equals matrix([["c11","c21"],["c12","c22"],["c13","c23"]])
 ``` 
 
 
@@ -2605,7 +2605,7 @@ matrix<string> var5 <- reverse(matrix([["c11","c12","c13"],["c21","c22","c23"]])
 #### Examples: 
 ``` 
 map<int,int> m <- [1::111,2::222, 3::333, 4::444]; 
-map var1 <- reverse(m); // var1 equals map([111::1,222::2,333::3,444::4])
+map var5 <- reverse(m); // var5 equals map([111::1,222::2,333::3,444::4])
 ```
   
     	
@@ -2642,35 +2642,35 @@ graph var1 <- graphEpidemio rewire_n 10; // var1 equals the graph with 3 edges r
 ### `rgb`
 
 #### Possible uses: 
+  * `rgb` **`rgb`** `int` --->  `rgb`
+  * **`rgb`** (`rgb` , `int`) --->  `rgb`
   * `string` **`rgb`** `int` --->  `rgb`
   * **`rgb`** (`string` , `int`) --->  `rgb`
   * `rgb` **`rgb`** `float` --->  `rgb`
   * **`rgb`** (`rgb` , `float`) --->  `rgb`
-  * `rgb` **`rgb`** `int` --->  `rgb`
-  * **`rgb`** (`rgb` , `int`) --->  `rgb`
   * **`rgb`** (`int`, `int`, `int`) --->  `rgb`
-  * **`rgb`** (`int`, `int`, `int`, `int`) --->  `rgb`
-  * **`rgb`** (`int`, `int`, `int`, `float`) --->  `rgb` 
+  * **`rgb`** (`int`, `int`, `int`, `float`) --->  `rgb`
+  * **`rgb`** (`int`, `int`, `int`, `int`) --->  `rgb` 
 
 #### Result: 
 Returns a color defined by red, green, blue components and an alpha blending value.
 
 #### Special cases:     
-  * It can be used with a name of color and alpha (between 0 and 255)    
-  * It can be used with a color and an alpha between 0 and 1    
-  * It can be used with r=red, g=green, b=blue, each between 0 and 255    
-  * It can be used with r=red, g=green, b=blue (each between 0 and 255), a=alpha (between 0 and 255)    
   * It can be used with a color and an alpha between 0 and 255    
-  * It can be used with r=red, g=green, b=blue (each between 0 and 255), a=alpha (between 0.0 and 1.0)
+  * It can be used with r=red, g=green, b=blue, each between 0 and 255    
+  * It can be used with a name of color and alpha (between 0 and 255)    
+  * It can be used with r=red, g=green, b=blue (each between 0 and 255), a=alpha (between 0.0 and 1.0)    
+  * It can be used with r=red, g=green, b=blue (each between 0 and 255), a=alpha (between 0 and 255)    
+  * It can be used with a color and an alpha between 0 and 1
 
 #### Examples: 
 ``` 
-rgb var0 <- rgb ("red"); // var0 equals rgb(255,0,0) 
-rgb var1 <- rgb(rgb(255,0,0),0.5); // var1 equals a light red color 
-rgb var2 <- rgb (255,0,0); // var2 equals #red 
-rgb var3 <- rgb (255,0,0,125); // var3 equals a light red color 
-rgb var4 <- rgb(rgb(255,0,0),125); // var4 equals a light red color 
-rgb var5 <- rgb (255,0,0,0.5); // var5 equals a light red color
+rgb var0 <- rgb(rgb(255,0,0),125); // var0 equals a light red color 
+rgb var1 <- rgb (255,0,0); // var1 equals #red 
+rgb var2 <- rgb ("red"); // var2 equals rgb(255,0,0) 
+rgb var3 <- rgb (255,0,0,0.5); // var3 equals a light red color 
+rgb var4 <- rgb (255,0,0,125); // var4 equals a light red color 
+rgb var5 <- rgb(rgb(255,0,0),0.5); // var5 equals a light red color
 ```
       
 
@@ -2723,8 +2723,8 @@ float var2 <-  rms(length(data_sequence),sum(squares)) with_precision(4) ; // va
 ### `rnd`
 
 #### Possible uses: 
-  * **`rnd`** (`float`) --->  `float`
   * **`rnd`** (`point`) --->  `point`
+  * **`rnd`** (`float`) --->  `float`
   * **`rnd`** (`int`) --->  `int`
   * `int` **`rnd`** `int` --->  `int`
   * **`rnd`** (`int` , `int`) --->  `int`
@@ -2732,9 +2732,9 @@ float var2 <-  rms(length(data_sequence),sum(squares)) with_precision(4) ; // va
   * **`rnd`** (`float` , `float`) --->  `float`
   * `point` **`rnd`** `point` --->  `point`
   * **`rnd`** (`point` , `point`) --->  `point`
-  * **`rnd`** (`point`, `point`, `float`) --->  `point`
   * **`rnd`** (`float`, `float`, `float`) --->  `float`
-  * **`rnd`** (`int`, `int`, `int`) --->  `int` 
+  * **`rnd`** (`int`, `int`, `int`) --->  `int`
+  * **`rnd`** (`point`, `point`, `float`) --->  `point` 
 
 #### Result: 
 returns a random value in a range (the type value depends on the operand type): when called with an integer, it returns a random integer in the interval [0, operand]  
@@ -2743,25 +2743,25 @@ returns a random value in a range (the type value depends on the operand type): 
 to obtain a probability between 0 and 1, use the expression (rnd n) / n, where n is used to indicate the precision
 
 #### Special cases:     
-  * if the operand is a float, returns an uniformly distributed float random number in [0.0, to]    
-  * if the operand is a point, returns a point with three random float ordinates, each in the interval [0, ordinate of argument]
+  * if the operand is a point, returns a point with three random float ordinates, each in the interval [0, ordinate of argument]    
+  * if the operand is a float, returns an uniformly distributed float random number in [0.0, to]
 
 #### Examples: 
 ``` 
-float var0 <- rnd(3.4); // var0 equals a random float between 0.0 and 3.4 
-int var1 <- rnd (2, 4); // var1 equals 2, 3 or 4 
-float var2 <- rnd (2.0, 4.0); // var2 equals a float number between 2.0 and 4.0 
+int var0 <- rnd (2, 4); // var0 equals 2, 3 or 4 
+float var1 <- rnd (2.0, 4.0, 0.5); // var1 equals a float number between 2.0 and 4.0 every 0.5 
+int var2 <- rnd (2, 12, 4); // var2 equals 2, 6 or 10 
 point var3 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0}, 1); // var3 equals a point with x = 2.0, y equal to 2.0, 3.0 or 4.0 and z between 0.0 and 10.0 every 1.0 
 point var4 <- rnd ({2.5,3, 0.0}); // var4 equals {x,y} with x in [0.0,2.0], y in [0.0,3.0], z = 0.0 
-point var5 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0}); // var5 equals a point with x = 2.0, y between 2.0 and 4.0 and z between 0.0 and 10.0 
-float var6 <- rnd (2.0, 4.0, 0.5); // var6 equals a float number between 2.0 and 4.0 every 0.5 
-int var7 <- rnd (2); // var7 equals 0, 1 or 2 
-int var8 <- rnd (2, 12, 4); // var8 equals 2, 6 or 10
+float var5 <- rnd(3.4); // var5 equals a random float between 0.0 and 3.4 
+float var6 <- rnd (2.0, 4.0); // var6 equals a float number between 2.0 and 4.0 
+point var7 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0}); // var7 equals a point with x = 2.0, y between 2.0 and 4.0 and z between 0.0 and 10.0 
+int var8 <- rnd (2); // var8 equals 0, 1 or 2
 ```
       
 
 
-**See also:** [binomial](OperatorsBC#binomial), [gamma_rnd](OperatorsDH#gamma_rnd), [gauss_rnd](OperatorsDH#gauss_rnd), [lognormal_rnd](OperatorsIM#lognormal_rnd), [poisson](OperatorsNR#poisson), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [gauss](OperatorsDH#gauss), [flip](OperatorsDH#flip), [rnd_choice](OperatorsNR#rnd_choice), 
+**See also:** [binomial](OperatorsBC#binomial), [gamma_rnd](OperatorsDH#gamma_rnd), [gauss_rnd](OperatorsDH#gauss_rnd), [lognormal_rnd](OperatorsIM#lognormal_rnd), [poisson](OperatorsNR#poisson), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_rnd](OperatorsSZ#weibull_rnd), [rnd_choice](OperatorsNR#rnd_choice), [flip](OperatorsDH#flip), [gauss](OperatorsDH#gauss), 
     	
 ----
 
@@ -2803,16 +2803,16 @@ unknown var1 <- rnd_choice(["toto"::0.2,"tata"::0.5,"tonton"::0.3]); // var1 equ
   * **`rnd_color`** (`int` , `int`) --->  `rgb` 
 
 #### Result: 
-rgb color
-Return a random color equivalent to rgb(rnd(first_op, last_op),rnd(first_op, last_op),rnd(first_op, last_op))  
+Return a random color equivalent to rgb(rnd(first_op, last_op),rnd(first_op, last_op),rnd(first_op, last_op))
+rgb color  
 
 #### Comment: 
 Return a random color equivalent to rgb(rnd(operand),rnd(operand),rnd(operand))
 
 #### Examples: 
 ``` 
-rgb var0 <- rnd_color(255); // var0 equals a random color, equivalent to rgb(rnd(255),rnd(255),rnd(255)) 
-rgb var1 <- rnd_color(100, 200); // var1 equals a random color, equivalent to rgb(rnd(100, 200),rnd(100, 200),rnd(100, 200))
+rgb var0 <- rnd_color(100, 200); // var0 equals a random color, equivalent to rgb(rnd(100, 200),rnd(100, 200),rnd(100, 200)) 
+rgb var1 <- rnd_color(255); // var1 equals a random color, equivalent to rgb(rnd(255),rnd(255),rnd(255))
 ```
       
 
@@ -2828,14 +2828,14 @@ rgb var1 <- rnd_color(100, 200); // var1 equals a random color, equivalent to rg
 ### `rotated_by`
 
 #### Possible uses: 
-  * `geometry` **`rotated_by`** `int` --->  `geometry`
-  * **`rotated_by`** (`geometry` , `int`) --->  `geometry`
   * `point` **`rotated_by`** `pair` --->  `point`
   * **`rotated_by`** (`point` , `pair`) --->  `point`
-  * `geometry` **`rotated_by`** `float` --->  `geometry`
-  * **`rotated_by`** (`geometry` , `float`) --->  `geometry`
   * `geometry` **`rotated_by`** `pair` --->  `geometry`
   * **`rotated_by`** (`geometry` , `pair`) --->  `geometry`
+  * `geometry` **`rotated_by`** `int` --->  `geometry`
+  * **`rotated_by`** (`geometry` , `int`) --->  `geometry`
+  * `geometry` **`rotated_by`** `float` --->  `geometry`
+  * **`rotated_by`** (`geometry` , `float`) --->  `geometry`
   * **`rotated_by`** (`geometry`, `float`, `point`) --->  `geometry` 
 
 #### Result: 
@@ -2843,14 +2843,14 @@ A geometry resulting from the application of a rotation by the operand angles (d
 A geometry resulting from the application of a rotation by the right-hand operand angle (degree) to the left-hand operand (geometry, agent, point)
 
 #### Special cases:     
-  * the right-hand operand representing  the angle can be a float or an integer    
-  * When used  with a  point and  a pair angle::point, it returns a point resulting from the application of the right-hand rotation operand (angles in degree) to the left-hand operand point
+  * When used  with a  point and  a pair angle::point, it returns a point resulting from the application of the right-hand rotation operand (angles in degree) to the left-hand operand point    
+  * the right-hand operand representing  the angle can be a float or an integer
 
 #### Examples: 
 ``` 
-geometry var0 <- rotated_by(pyramid(10),45.0, {1,0,0}); // var0 equals the geometry resulting from a 45 degrees rotation along the {1,0,0} vector to the geometry of the agent applying the operator. 
-geometry var1 <- self rotated_by 45; // var1 equals the geometry resulting from a 45 degrees rotation to the geometry of the agent applying the operator. 
-geometry var2 <- rotated_by(pyramid(10),45.0::{1,0,0}); // var2 equals the geometry resulting from a 45 degrees rotation along the {1,0,0} vector to the geometry of the agent applying the operator.
+geometry var0 <- rotated_by(pyramid(10),45.0::{1,0,0}); // var0 equals the geometry resulting from a 45 degrees rotation along the {1,0,0} vector to the geometry of the agent applying the operator. 
+geometry var1 <- rotated_by(pyramid(10),45.0, {1,0,0}); // var1 equals the geometry resulting from a 45 degrees rotation along the {1,0,0} vector to the geometry of the agent applying the operator. 
+geometry var2 <- self rotated_by 45; // var2 equals the geometry resulting from a 45 degrees rotation to the geometry of the agent applying the operator.
 ```
       
 
@@ -2924,7 +2924,7 @@ point var3 <- {12345.78943,  12345.78943, 12345.78943} with_precision 2; // var3
       
 
 
-**See also:** [int](OperatorsIM#int), [with_precision](OperatorsSZ#with_precision), [round](OperatorsNR#round), [floor](OperatorsDH#floor), [ceil](OperatorsBC#ceil), 
+**See also:** [int](OperatorsIM#int), [with_precision](OperatorsSZ#with_precision), [round](OperatorsNR#round), [ceil](OperatorsBC#ceil), [floor](OperatorsDH#floor), 
     	
 ----
 
