@@ -408,7 +408,7 @@ In case everything worked as expected, the client will receive a `CommandExecute
 }
 ```
 
-In case some information is asked to be ignored with a parameter, the corresponding field(s) would not be present at all in the answer.
+If certain information is requested to be ignored via a parameter (as explained above), the corresponding field(s) will be omitted from the response.
 
 
 ### The `download` command
