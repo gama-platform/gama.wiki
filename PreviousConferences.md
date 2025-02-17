@@ -1,11 +1,19 @@
 # Previous Conferences
 This page references videos of previous conferences involving GAMA
 
-## GAMA Days 2022
+## [GAMA Days 2024](https://gama-platform.org/gama-days-2024/)
 
-You can find the proceedings of the conference on [HAL](https://hal.ird.fr/ird-04179579)
+You can find the proceedings of the conference on [HAL](https://ird.hal.science/search/index?q=gama+days+2024).
 
-## GAMA Days 2021
+---
+
+## [GAMA Days 2022](https://gama-platform.org/gama.resources/conferences/Gama-Days-2022/)
+
+You can find the proceedings of the conference on [HAL](https://hal.ird.fr/ird-04179579).
+
+---
+
+## [GAMA Days 2021](https://www.irit.fr/GamaDays2021/)
 1. [GamaDays 2021](https://www.youtube.com/playlist?list=PLIf4h7zpeBeHrK7GY7HeWojXniBU_6nN-)
 2. [GamaDays 2021 - Keynote 1 - Alexis Drogoul: GAMA: 14 years and counting](https://www.youtube.com/watch?v=X4gCl23SvrQ)
 3. [GamaDays 2021 - Keynote 2 - Can we trust models?](https://www.youtube.com/watch?v=PukPjbNgumM)
@@ -17,7 +25,7 @@ You can find the proceedings of the conference on [HAL](https://hal.ird.fr/ird-0
 9. [GamaDays 2021 - Sessions 14, 15, 16](https://www.youtube.com/watch?v=jwvuILV2stU)
 10. [GamaDays 2021 - Session 17, 18, 19](https://www.youtube.com/watch?v=p5FcGPV1aRM)
 
-## [Covid 19](https://www.youtube.com/playlist?list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen)
+### [Covid 19](https://www.youtube.com/playlist?list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen)
 1. [Simulation of containment measures against CoVid19 using GAMA](https://www.youtube.com/watch?v=4AxIPHSZZkQ&list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen&index=1)
 2. [Side by side simulation of CoVid19 propagation in two case studies](https://www.youtube.com/watch?v=PxFljiGkXrc&list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen&index=2)
 3. [Comparing the impacts of different proportions of people wearing masks](https://www.youtube.com/watch?v=FYehyECkoh4&list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen&index=3)
