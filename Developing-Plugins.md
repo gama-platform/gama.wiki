@@ -25,7 +25,7 @@ Here are detailed steps to create and configure a new GAMA plug-in.
   3. In the `New plug-in Project`/`Content` window:
      1. `ID`: could contain the name of your institution and/or your project, e.g. `irit.maelia.gaml.additions`
      2. `Version`: `1.0.0.qualifier` (this latter mention is important if you plan on distributing the plugin on GAMA update site)
-     3. `Name`: `This is my First Plugin.`
+     3. `Name`: a concise description of the plugin
      4. Uncheck `Generate an activator`, a Java class that controls the plug-in's life cycle.
      5. Uncheck `This plug-in will make contributions to the UI`
      6. Check `No` when it asks if you would like to `create a rich client application?`
@@ -89,7 +89,7 @@ Here are detailed steps to create and configure a new GAMA plug-in.
 
       ![Annotation 2023-04-13 191019_agamlAnnotation](https://user-images.githubusercontent.com/4437331/231834418-a3a12596-2192-4665-b7d2-181e97d1f2a1.png)
 
-      3. Go again to `Java Compiler`, then `Annotation Processing`, then `Factory path`: check `Enable project specific settings`, then `Add Jars` and choose `gama.processor/gama.processor.1.4.0.jar`
+      3. Go again to `Java Compiler`, then `Annotation Processing`, then `Factory path`: check `Enable project specific settings`, then `Add Jars` and choose `gama.processor/gama.processor.jar`
    
       ![Annotation 2023-04-13 192132_factoryPath](https://user-images.githubusercontent.com/4437331/231836600-da9bdd60-e725-431d-ad07-f3cfc6f14607.png)
 
