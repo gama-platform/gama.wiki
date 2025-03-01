@@ -327,13 +327,13 @@ Note that due to the fact that actions are written by modelers, the general func
   * **`sample`** (`list`, `int`, `bool`, `list`) --->  `list` 
 
 #### Result: 
-takes a sample of the specified size from the elements of x using either with or without replacement
 takes a sample of the specified size from the elements of x using either with or without replacement with given weights
+takes a sample of the specified size from the elements of x using either with or without replacement
 
 #### Examples: 
 ``` 
-list var0 <- sample([2,10,1],2,false); // var0 equals [10,1] 
-list var1 <- sample([2,10,1],2,false,[0.1,0.7,0.2]); // var1 equals [10,2]
+list var0 <- sample([2,10,1],2,false,[0.1,0.7,0.2]); // var0 equals [10,2] 
+list var1 <- sample([2,10,1],2,false); // var1 equals [10,1]
 ```
   
     	
@@ -647,13 +647,13 @@ Application of a sharpening filter to the image passed in parameter. This operat
 
 #### Possible uses: 
   * **`shuffle`** (`string`) --->  `string`
-  * **`shuffle`** (`matrix`) --->  `matrix`
-  * **`shuffle`** (`container`) --->  `list` 
+  * **`shuffle`** (`container`) --->  `list`
+  * **`shuffle`** (`matrix`) --->  `matrix` 
 
 #### Result: 
 Returns a new string with randomly shuffled letters
-Returns a new matrix of the same size as the operand, with randomly shuffled elements
 Returns a new list containing the randomly shuffled elements of the container.
+Returns a new matrix of the same size as the operand, with randomly shuffled elements
 
 #### Special cases:     
   * if the operand is empty, returns an empty list (or string, matrix)
@@ -661,8 +661,8 @@ Returns a new list containing the randomly shuffled elements of the container.
 #### Examples: 
 ``` 
 string var0 <- shuffle ('abc'); // var0 equals 'bac' (for example) 
-matrix var1 <- shuffle (matrix([["c11","c12","c13"],["c21","c22","c23"]])); // var1 equals matrix([["c12","c21","c11"],["c13","c22","c23"]]) (for example) 
-list var2 <- shuffle ([12, 13, 14]); // var2 equals [14,12,13] (for example)
+list var1 <- shuffle ([12, 13, 14]); // var1 equals [14,12,13] (for example) 
+matrix var2 <- shuffle (matrix([["c11","c12","c13"],["c21","c22","c23"]])); // var2 equals matrix([["c12","c21","c11"],["c13","c22","c23"]]) (for example)
 ```
       
 
@@ -678,8 +678,8 @@ list var2 <- shuffle ([12, 13, 14]); // var2 equals [14,12,13] (for example)
 ### `signum`
 
 #### Possible uses: 
-  * **`signum`** (`float`) --->  `int`
-  * **`signum`** (`int`) --->  `int` 
+  * **`signum`** (`int`) --->  `int`
+  * **`signum`** (`float`) --->  `int` 
 
 #### Result: 
 Returns -1 if the argument is negative, +1 if it is positive, 0 if it is equal to zero or not a number
@@ -687,12 +687,12 @@ Returns -1 if the argument is negative, +1 if it is positive, 0 if it is equal t
 
 #### Examples: 
 ``` 
-int var0 <- signum(-12.8); // var0 equals -1 
-int var1 <- signum(14.5); // var1 equals 1 
-int var2 <- signum(0.0); // var2 equals 0 
-int var3 <- signum(-12); // var3 equals -1 
-int var4 <- signum(14); // var4 equals 1 
-int var5 <- signum(0); // var5 equals 0
+int var0 <- signum(-12); // var0 equals -1 
+int var1 <- signum(14); // var1 equals 1 
+int var2 <- signum(0); // var2 equals 0 
+int var3 <- signum(-12.8); // var3 equals -1 
+int var4 <- signum(14.5); // var4 equals 1 
+int var5 <- signum(0.0); // var5 equals 0
 ```
   
     	
@@ -799,7 +799,7 @@ float var1 <- sin (0); // var1 equals 0.0
       
 
 
-**See also:** [cos](OperatorsBC#cos), [tan](OperatorsSZ#tan), [asin](OperatorsAA#asin), [cos_rad](OperatorsBC#cos_rad), 
+**See also:** [cos](OperatorsBC#cos), [tan](OperatorsSZ#tan), [cos_rad](OperatorsBC#cos_rad), [asin](OperatorsAA#asin), 
     	
 ----
 
@@ -983,8 +983,8 @@ geometry var0 <- smooth(square(10), 0.0); // var0 equals a 'rounded' square
 
 #### Result: 
 Takes a snapshot of the display whose name is passed in parameter and returns the image. The search for the display begins in the agent passed in parameter and, if not found, its experiment. A custom size (a point representing width x height) can be given Returns nil if no display can be found or the snapshot cannot be taken.
-Takes a snapshot of the display whose name is passed in parameter and returns the image. The search for the display begins in the agent passed in parameter and, if not found, its experiment. The size of the snapshot will be that of the viewReturns nil if no display can be found or the snapshot cannot be taken.
 Takes a snapshot of the display whose name is passed in parameter and returns the image. The search for the display begins in the current agent's simulation and, if not found, its experiment. Returns nil if no display can be found or the snapshot cannot be taken.
+Takes a snapshot of the display whose name is passed in parameter and returns the image. The search for the display begins in the agent passed in parameter and, if not found, its experiment. The size of the snapshot will be that of the viewReturns nil if no display can be found or the snapshot cannot be taken.
     	
 ----
 
@@ -1286,15 +1286,15 @@ list<geometry> var2 <- to_rectangles(self, {10.0, 15.0}); // var2 equals the lis
   * **`split_in`** (`list<unknown>`, `int`, `bool`) --->  `list<list<unknown>>` 
 
 #### Result: 
-Splits a list of numbers into n bins defined by n-1 bounds between the minimum and maximum values found in the first argument. The boolean argument controls whether or not the splitting is  strict (if true, elements are in the ith bin if they are strictly smaller than the ith bound)
 Splits a list of numbers into n bins defined by n-1 bounds between the minimum and maximum values found in the first argument. The splitting is strict (i.e. elements are in the ith bin if they are strictly smaller than the ith bound)
+Splits a list of numbers into n bins defined by n-1 bounds between the minimum and maximum values found in the first argument. The boolean argument controls whether or not the splitting is  strict (if true, elements are in the ith bin if they are strictly smaller than the ith bound)
 
 #### Examples: 
 ``` 
-list<float> l <- [1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0,19.9,35.9,40.0]; 
-list<list<unknown>> var1 <- split_in(l,3, true); // var1 equals [[1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0],[19.9],[35.9,40.0]] 
 list<float> li <- [1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0,19.9,35.9,40.0]; 
-list<list<unknown>> var3 <- split_in(li,3); // var3 equals [[1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0],[19.9],[35.9,40.0]]
+list<list<unknown>> var1 <- split_in(li,3); // var1 equals [[1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0],[19.9],[35.9,40.0]] 
+list<float> l <- [1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0,19.9,35.9,40.0]; 
+list<list<unknown>> var3 <- split_in(l,3, true); // var3 equals [[1.0,3.1,5.2,6.0,9.2,11.1,12.0,13.0],[19.9],[35.9,40.0]]
 ```
       
 
@@ -1377,9 +1377,9 @@ Delimiters themselves are excluded from the resulting list.
 
 #### Examples: 
 ``` 
-list var0 <- 'to be or not to be,that is the question' split_with ' ,'; // var0 equals ['to','be','or','not','to','be','that','is','the','question'] 
-list var1 <- 'aa::bb:cc' split_with ('::', true); // var1 equals ['aa','bb:cc'] 
-list var2 <- 'aa::bb:cc' split_with ('::', false); // var2 equals ['aa','bb','cc']
+list var0 <- 'aa::bb:cc' split_with ('::', true); // var0 equals ['aa','bb:cc'] 
+list var1 <- 'aa::bb:cc' split_with ('::', false); // var1 equals ['aa','bb','cc'] 
+list var2 <- 'to be or not to be,that is the question' split_with ' ,'; // var2 equals ['to','be','or','not','to','be','that','is','the','question']
 ```
   
     	
@@ -1392,8 +1392,8 @@ list var2 <- 'aa::bb:cc' split_with ('::', false); // var2 equals ['aa','bb','cc
 ### `sqrt`
 
 #### Possible uses: 
-  * **`sqrt`** (`float`) --->  `float`
-  * **`sqrt`** (`int`) --->  `float` 
+  * **`sqrt`** (`int`) --->  `float`
+  * **`sqrt`** (`float`) --->  `float` 
 
 #### Result: 
 Returns the square root of the operand.
@@ -1436,7 +1436,7 @@ float var1 <- var0.area; // var1 equals 100.0
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [triangle](OperatorsSZ#triangle), [squircle](OperatorsSZ#squircle), [elliptical_arc](OperatorsDH#elliptical_arc), [plan](OperatorsNR#plan), [ellipse](OperatorsDH#ellipse), [arc](OperatorsAA#arc), [polyhedron](OperatorsNR#polyhedron), [cylinder](OperatorsBC#cylinder), [box](OperatorsBC#box), [geometry_collection](OperatorsDH#geometry_collection), [sphere](OperatorsSZ#sphere), [pyramid](OperatorsNR#pyramid), [cross](OperatorsBC#cross), [curve](OperatorsBC#curve), [cone3D](OperatorsBC#cone3d), [teapot](OperatorsSZ#teapot), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [triangle](OperatorsSZ#triangle), [sphere](OperatorsSZ#sphere), [cone3D](OperatorsBC#cone3d), [ellipse](OperatorsDH#ellipse), [teapot](OperatorsSZ#teapot), [cylinder](OperatorsBC#cylinder), [elliptical_arc](OperatorsDH#elliptical_arc), [pyramid](OperatorsNR#pyramid), [polyhedron](OperatorsNR#polyhedron), [cross](OperatorsBC#cross), [squircle](OperatorsSZ#squircle), [plan](OperatorsNR#plan), [box](OperatorsBC#box), [geometry_collection](OperatorsDH#geometry_collection), [curve](OperatorsBC#curve), [arc](OperatorsAA#arc), 
     	
 ----
 
@@ -1559,8 +1559,8 @@ converts a date to astring following a custom pattern. The pattern can use "%Y %
 
 #### Examples: 
 ``` 
-string(#now, 'yyyy-MM-dd') 
-string(#now, 'yyyy-MM-dd', 'en')
+string(#now, 'yyyy-MM-dd', 'en') 
+string(#now, 'yyyy-MM-dd')
 ```
   
     	
@@ -1857,7 +1857,7 @@ float var1 <- tan(90); // var1 equals 1.633123935319537E16
       
 
 
-**See also:** [cos](OperatorsBC#cos), [sin](OperatorsSZ#sin), [atan](OperatorsAA#atan), [cos_rad](OperatorsBC#cos_rad), 
+**See also:** [cos](OperatorsBC#cos), [sin](OperatorsSZ#sin), [cos_rad](OperatorsBC#cos_rad), [atan](OperatorsAA#atan), 
     	
 ----
 
@@ -2102,17 +2102,17 @@ date('2000-01-01') to date('2010-01-01') // builds an interval between these two
   * **`to_GAMA_CRS`** (`geometry` , `string`) --->  `geometry`
 
 #### Special cases:     
-  * returns the geometry corresponding to the transformation of the given geometry to the GAMA CRS (Coordinate Reference System) assuming the given geometry is referenced by the current CRS, the one corresponding to the world's agent one 
-  
-``` 
-geometry var0 <- to_GAMA_CRS({121,14}); // var0 equals a geometry corresponding to the agent geometry transformed into the GAMA CRS
-``` 
-
-    
   * returns the geometry corresponding to the transformation of the given geometry to the GAMA CRS (Coordinate Reference System) assuming the given geometry is referenced by given CRS 
   
 ``` 
-geometry var1 <- to_GAMA_CRS({121,14}, "EPSG:4326"); // var1 equals a geometry corresponding to the agent geometry transformed into the GAMA CRS
+geometry var0 <- to_GAMA_CRS({121,14}, "EPSG:4326"); // var0 equals a geometry corresponding to the agent geometry transformed into the GAMA CRS
+``` 
+
+    
+  * returns the geometry corresponding to the transformation of the given geometry to the GAMA CRS (Coordinate Reference System) assuming the given geometry is referenced by the current CRS, the one corresponding to the world's agent one 
+  
+``` 
+geometry var1 <- to_GAMA_CRS({121,14}); // var1 equals a geometry corresponding to the agent geometry transformed into the GAMA CRS
 ``` 
 
 
@@ -2197,10 +2197,10 @@ list<float> var0 <- to_hsb (#cyan); // var0 equals [0.5,1.0,1.0]
   * **`to_json`** (`unknown` , `bool`) --->  `string` 
 
 #### Result: 
-Serializes any object/agent/simulation into a string, using the json format. A flag can be passed to enable/disable pretty printing (`false` by default).
-The format used by GAMA follows simple rules. `int`, `float`, `bool`, `string` values are outputted as they are. `nil` is outputted as `null`. A list is outputted as a json array. Any other object or agent is outputted as a json object. If this object possesses the attribute `gaml_type`, it is an instance of the corresponding type, and the members that follow contain the attributes and the values necessary to reconstruct it. If it has the `agent_reference` attribute, its value represents the reference to an agent. If any reference to an agent is found, the json string returned will be an object with two attributes: `gama_object`, the object containing the references, and `reference_table` a dictionary mapping the references to the json description of the agents (their `species`, `name`, `index`, and list of attributes). This choice allows to manage cross references between agents
 Serializes any object/agent/simulation into a string, using the json format and no pretty printing.
-The format used by GAMA follows simple rules. `int`, `float`, `bool`, `string` values are outputted as they are. `nil` is outputted as `null`. A `list` is outputted as a json array. Any other object or agent is outputted as a json object. If this object possesses the "gaml_type" attribute, it is an instance of the corresponding type, and the members that follow contain the attributes and the values necessary to reconstruct it. If it has the "agent_reference" attribute, its value represent the reference to an agent. If any reference to an agent is found, the json string returned will be an object with two attributes: "gama_object", the object containing the references, and "reference_table" a dictionary mapping the references to the json description of the agents (their species, name, index, and list of attributes). This choice allows to manage cross references between agents    
+The format used by GAMA follows simple rules. `int`, `float`, `bool`, `string` values are outputted as they are. `nil` is outputted as `null`. A `list` is outputted as a json array. Any other object or agent is outputted as a json object. If this object possesses the "gaml_type" attribute, it is an instance of the corresponding type, and the members that follow contain the attributes and the values necessary to reconstruct it. If it has the "agent_reference" attribute, its value represent the reference to an agent. If any reference to an agent is found, the json string returned will be an object with two attributes: "gama_object", the object containing the references, and "reference_table" a dictionary mapping the references to the json description of the agents (their species, name, index, and list of attributes). This choice allows to manage cross references between agents
+Serializes any object/agent/simulation into a string, using the json format. A flag can be passed to enable/disable pretty printing (`false` by default).
+The format used by GAMA follows simple rules. `int`, `float`, `bool`, `string` values are outputted as they are. `nil` is outputted as `null`. A list is outputted as a json array. Any other object or agent is outputted as a json object. If this object possesses the attribute `gaml_type`, it is an instance of the corresponding type, and the members that follow contain the attributes and the values necessary to reconstruct it. If it has the `agent_reference` attribute, its value represents the reference to an agent. If any reference to an agent is found, the json string returned will be an object with two attributes: `gama_object`, the object containing the references, and `reference_table` a dictionary mapping the references to the json description of the agents (their `species`, `name`, `index`, and list of attributes). This choice allows to manage cross references between agents    
 
 
 **See also:** [serialize](OperatorsSZ#serialize), [to_gaml](OperatorsSZ#to_gaml), 
@@ -2229,6 +2229,7 @@ casts the operand to a list, making an explicit copy if it is already a list or 
 
 
 ### `to_rectangles`
+   Same signification as [split_geometry](OperatorsSZ#split_geometry)
 
 #### Possible uses: 
   * **`to_rectangles`** (`geometry`, `point`, `bool`) --->  `list<geometry>`
@@ -2279,14 +2280,14 @@ list<geometry> var0 <- to_segments(line([{10,10},{80,10},{80,80}])); // var0 equ
   * **`to_squares`** (`geometry`, `int`, `bool`, `float`) --->  `list<geometry>` 
 
 #### Result: 
-A list of a given number of squares from the decomposition of the geometry into squares (geometry, nb_square, overlaps, precision_coefficient), if overlaps = true, add the squares that overlap the border of the geometry, coefficient_precision should be close to 1.0
 A list of squares of the size corresponding to the given size that result from the decomposition of the geometry into squares (geometry, size, overlaps), if overlaps = true, add the squares that overlap the border of the geometry
+A list of a given number of squares from the decomposition of the geometry into squares (geometry, nb_square, overlaps, precision_coefficient), if overlaps = true, add the squares that overlap the border of the geometry, coefficient_precision should be close to 1.0
 A list of a given number of squares from the decomposition of the geometry into squares (geometry, nb_square, overlaps), if overlaps = true, add the squares that overlap the border of the geometry
 
 #### Examples: 
 ``` 
-list<geometry> var0 <- to_squares(self, 10, true, 0.99); // var0 equals the list of 10 squares corresponding to the discretization into squares of the geometry of the agent applying the operator. The squares overlapping the border of the geometry are kept 
-list<geometry> var1 <- to_squares(self, 10.0, true); // var1 equals the list of squares of side size 10.0 corresponding to the discretization into squares of the geometry of the agent applying the operator. The squares overlapping the border of the geometry are kept 
+list<geometry> var0 <- to_squares(self, 10.0, true); // var0 equals the list of squares of side size 10.0 corresponding to the discretization into squares of the geometry of the agent applying the operator. The squares overlapping the border of the geometry are kept 
+list<geometry> var1 <- to_squares(self, 10, true, 0.99); // var1 equals the list of 10 squares corresponding to the discretization into squares of the geometry of the agent applying the operator. The squares overlapping the border of the geometry are kept 
 list<geometry> var2 <- to_squares(self, 10, true); // var2 equals the list of 10 squares corresponding to the discretization into squares of the geometry of the agent applying the operator. The squares overlapping the border of the geometry are kept
 ```
   
@@ -2309,8 +2310,8 @@ A list of geometries resulting after spliting the geometry into sub-geometries.
 
 #### Examples: 
 ``` 
-list<geometry> var0 <- to_sub_geometries(rectangle(10, 50), [0.1, 0.5, 0.4]); // var0 equals a list of three geometries corresponding to 3 sub-geometries 
-list<geometry> var1 <- to_sub_geometries(rectangle(10, 50), [0.1, 0.5, 0.4], 1.0); // var1 equals a list of three geometries corresponding to 3 sub-geometries using cubes of 1m size
+list<geometry> var0 <- to_sub_geometries(rectangle(10, 50), [0.1, 0.5, 0.4], 1.0); // var0 equals a list of three geometries corresponding to 3 sub-geometries using cubes of 1m size 
+list<geometry> var1 <- to_sub_geometries(rectangle(10, 50), [0.1, 0.5, 0.4]); // var1 equals a list of three geometries corresponding to 3 sub-geometries
 ```
   
     	
@@ -2543,7 +2544,7 @@ geometry var1 <- triangle(5, 10); // var1 equals a geometry as a triangle with a
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [cube](OperatorsBC#cube), [squircle](OperatorsSZ#squircle), [elliptical_arc](OperatorsDH#elliptical_arc), [plan](OperatorsNR#plan), [ellipse](OperatorsDH#ellipse), [arc](OperatorsAA#arc), [polyhedron](OperatorsNR#polyhedron), [cylinder](OperatorsBC#cylinder), [box](OperatorsBC#box), [geometry_collection](OperatorsDH#geometry_collection), [sphere](OperatorsSZ#sphere), [cross](OperatorsBC#cross), [hexagon](OperatorsDH#hexagon), [curve](OperatorsBC#curve), [cone3D](OperatorsBC#cone3d), [teapot](OperatorsSZ#teapot), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [sphere](OperatorsSZ#sphere), [cone3D](OperatorsBC#cone3d), [ellipse](OperatorsDH#ellipse), [teapot](OperatorsSZ#teapot), [hexagon](OperatorsDH#hexagon), [cylinder](OperatorsBC#cylinder), [elliptical_arc](OperatorsDH#elliptical_arc), [cube](OperatorsBC#cube), [polyhedron](OperatorsNR#polyhedron), [cross](OperatorsBC#cross), [squircle](OperatorsSZ#squircle), [plan](OperatorsNR#plan), [box](OperatorsBC#box), [geometry_collection](OperatorsDH#geometry_collection), [curve](OperatorsBC#curve), [arc](OperatorsAA#arc), 
     	
 ----
 
@@ -2554,30 +2555,30 @@ geometry var1 <- triangle(5, 10); // var1 equals a geometry as a triangle with a
 ### `triangulate`
 
 #### Possible uses: 
-  * **`triangulate`** (`geometry`) --->  `list<geometry>`
   * **`triangulate`** (`list<geometry>`) --->  `list<geometry>`
-  * `geometry` **`triangulate`** `float` --->  `list<geometry>`
-  * **`triangulate`** (`geometry` , `float`) --->  `list<geometry>`
+  * **`triangulate`** (`geometry`) --->  `list<geometry>`
   * `list<geometry>` **`triangulate`** `float` --->  `list<geometry>`
   * **`triangulate`** (`list<geometry>` , `float`) --->  `list<geometry>`
+  * `geometry` **`triangulate`** `float` --->  `list<geometry>`
+  * **`triangulate`** (`geometry` , `float`) --->  `list<geometry>`
   * **`triangulate`** (`geometry`, `float`, `float`) --->  `list<geometry>`
   * **`triangulate`** (`geometry`, `float`, `float`, `bool`) --->  `list<geometry>` 
 
 #### Result: 
-A list of geometries (triangles) corresponding to the Delaunay triangulation of the operand geometry (geometry, agent, point)
-A list of geometries (triangles) corresponding to the Delaunay triangulation computed from the list of polylines
-A list of geometries (triangles) corresponding to the Delaunay triangulation of the operand geometry (geometry, agent, point) with the given tolerance for the clipping
-A list of geometries (triangles) corresponding to the Delaunay triangulation computed from the list of polylines with the given tolerance for the triangulation
 A list of geometries (triangles) corresponding to the Delaunay triangulation of the operand geometry (geometry, agent, point, use_approx_clipping) with the given tolerance for the clipping and for the triangulation with using an approximate clipping is the last operand is true
+A list of geometries (triangles) corresponding to the Delaunay triangulation computed from the list of polylines
+A list of geometries (triangles) corresponding to the Delaunay triangulation computed from the list of polylines with the given tolerance for the triangulation
+A list of geometries (triangles) corresponding to the Delaunay triangulation of the operand geometry (geometry, agent, point) with the given tolerance for the clipping
+A list of geometries (triangles) corresponding to the Delaunay triangulation of the operand geometry (geometry, agent, point)
 A list of geometries (triangles) corresponding to the Delaunay triangulation of the operand geometry (geometry, agent, point) with the given tolerance for the clipping and for the triangulation
 
 #### Examples: 
 ``` 
-list<geometry> var0 <- triangulate(self); // var0 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
+list<geometry> var0 <- triangulate(self,0.1, 1.0, true); // var0 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
 list<geometry> var1 <- triangulate([line([{0,50},{100,50}]), line([{50,0},{50,100}])); // var1 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
-list<geometry> var2 <- triangulate(self, 0.1); // var2 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
-list<geometry> var3 <- triangulate([line([{0,50},{100,50}]), line([{50,0},{50,100}], 0.01)); // var3 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator with the a tolerance of 0.01 for the triangulation. 
-list<geometry> var4 <- triangulate(self,0.1, 1.0, true); // var4 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
+list<geometry> var2 <- triangulate([line([{0,50},{100,50}]), line([{50,0},{50,100}], 0.01)); // var2 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator with the a tolerance of 0.01 for the triangulation. 
+list<geometry> var3 <- triangulate(self, 0.1); // var3 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
+list<geometry> var4 <- triangulate(self); // var4 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator. 
 list<geometry> var5 <- triangulate(self,0.1, 1.0); // var5 equals the list of geometries (triangles) corresponding to the Delaunay triangulation of the geometry of the agent applying the operator.
 ```
   
@@ -2747,7 +2748,6 @@ reflex when: until(starting_date) {} 	// This reflex will be run only once at th
 
 
 ### `unzip`
-   Same signification as [uncompress](OperatorsSZ#uncompress)
 
 #### Possible uses: 
   * `string` **`unzip`** `string` --->  `bool`
@@ -2848,15 +2848,15 @@ Asks the user for some values and returns a map containing these values. Takes a
 
 #### Examples: 
 ``` 
-map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
+map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18), #blue, true); 
+create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+map<string,unknown> values_no_title <- user_input_dialog([enter('Number',100), enter('Location',point, {10, 10})]); 
 create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})]); 
 create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
 create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
-map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18), #blue, true); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
-map<string,unknown> values_no_title <- user_input_dialog([enter('Number',100), enter('Location',point, {10, 10})]); 
+map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
 create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))];
 ```
   
@@ -2912,8 +2912,8 @@ unknown var0 <- (agents closest_to self) using topology(world); // var0 equals t
 
 #### Result: 
 the variance of the elements of the operand. See <a href="http://en.wikipedia.org/wiki/Variance">Variance</a> for more details.
-Returns the variance of a data sequence. That is (sumOfSquares - mean*sum) / size with mean = sum/size.
-Returns the variance from a standard deviation.  
+Returns the variance from a standard deviation.
+Returns the variance of a data sequence. That is (sumOfSquares - mean*sum) / size with mean = sum/size.  
 
 #### Comment: 
 The operator casts all the numerical element of the list into float. The elements that are not numerical are discarded. In the example we consider variance of [1,3,5,7]. The size is 4, the sum is 1+3+5+7=16 and the sum of squares is 84.The variance is (84- 16^2/4)/4. CQFD.
@@ -2921,8 +2921,8 @@ The operator casts all the numerical element of the list into float. The element
 #### Examples: 
 ``` 
 float var0 <- variance ([4.5, 3.5, 5.5, 7.0]); // var0 equals 1.671875 
-int var1 <- int(variance(4,16,84)); // var1 equals 5 
-int var2 <- int(variance([1,3,5,6,9,11,12,13])); // var2 equals 17
+int var1 <- int(variance([1,3,5,6,9,11,12,13])); // var1 equals 17 
+int var2 <- int(variance(4,16,84)); // var2 equals 5
 ```
       
 
@@ -3002,8 +3002,8 @@ A list of geometries corresponding to the Voronoi diagram built from the list of
 
 #### Examples: 
 ``` 
-list<geometry> var0 <- voronoi([{10,10},{50,50},{90,90},{10,90},{90,10}]); // var0 equals the list of geometries corresponding to the Voronoi Diagram built from the list of points. 
-list<geometry> var1 <- voronoi([{10,10},{50,50},{90,90},{10,90},{90,10}], square(300)); // var1 equals the list of geometries corresponding to the Voronoi Diagram built from the list of points with a square of 300m side size as clip.
+list<geometry> var0 <- voronoi([{10,10},{50,50},{90,90},{10,90},{90,10}], square(300)); // var0 equals the list of geometries corresponding to the Voronoi Diagram built from the list of points with a square of 300m side size as clip. 
+list<geometry> var1 <- voronoi([{10,10},{50,50},{90,90},{10,90},{90,10}]); // var1 equals the list of geometries corresponding to the Voronoi Diagram built from the list of points.
 ```
   
     	
@@ -3481,22 +3481,22 @@ unknown var4 <- [1::2, 3::4, 5::6] with_min_of (each); // var4 equals 2
 #### Possible uses: 
   * `geometry` **`with_precision`** `int` --->  `geometry`
   * **`with_precision`** (`geometry` , `int`) --->  `geometry`
-  * `point` **`with_precision`** `int` --->  `point`
-  * **`with_precision`** (`point` , `int`) --->  `point`
   * `float` **`with_precision`** `int` --->  `float`
-  * **`with_precision`** (`float` , `int`) --->  `float` 
+  * **`with_precision`** (`float` , `int`) --->  `float`
+  * `point` **`with_precision`** `int` --->  `point`
+  * **`with_precision`** (`point` , `int`) --->  `point` 
 
 #### Result: 
 A geometry corresponding to the rounding of points of the operand considering a given precison.
-Rounds off the ordinates of the left-hand point to the precision given by the value of right-hand operand
 Rounds off the value of left-hand operand to the precision given by the value of right-hand operand
+Rounds off the ordinates of the left-hand point to the precision given by the value of right-hand operand
 
 #### Examples: 
 ``` 
 geometry var0 <- self with_precision 2; // var0 equals the geometry resulting from the rounding of points of the geometry with a precision of 0.1. 
-point var1 <- {12345.78943, 12345.78943, 12345.78943} with_precision 2 ; // var1 equals {12345.79, 12345.79, 12345.79} 
-float var2 <- 12345.78943 with_precision 2; // var2 equals 12345.79 
-float var3 <- 123 with_precision 2; // var3 equals 123.00
+float var1 <- 12345.78943 with_precision 2; // var1 equals 12345.79 
+float var2 <- 123 with_precision 2; // var2 equals 123.00 
+point var3 <- {12345.78943, 12345.78943, 12345.78943} with_precision 2 ; // var3 equals {12345.79, 12345.79, 12345.79}
 ```
       
 
@@ -3747,13 +3747,13 @@ float var1 <- without_holes(polygon([{0,50}, {0,0}, {50,0}, {50,50}, {0,50}]) - 
   * **`wizard`** (`string`, `action`, `list<map<string,unknown>>`) --->  `map<string,map<string,unknown>>` 
 
 #### Result: 
-Build a wizard and return the values enter by the user as a map of map ["title page 1"::["var1"::1,"var2"::2]]. Takes a string, an action and a list of calls to the `wizard_page()` operator. The first string is used to specify the title. The action to describe when the wizard is supposed to be finished. A classic way of defining the action is bool eval_finish(map<string,map> input_map) {return input_map["page1"]["file"] != nil;}. The list is to specify the wizard pages.
 Build a wizard and return the values enter by the user as a map of map ["title page 1"::["var1"::1,"var2"::2]]. Takes a string, a list of calls to the `wizard_page()` operator. The first string is used to specify the title. The list is to specify the wizard pages.
+Build a wizard and return the values enter by the user as a map of map ["title page 1"::["var1"::1,"var2"::2]]. Takes a string, an action and a list of calls to the `wizard_page()` operator. The first string is used to specify the title. The action to describe when the wizard is supposed to be finished. A classic way of defining the action is bool eval_finish(map<string,map> input_map) {return input_map["page1"]["file"] != nil;}. The list is to specify the wizard pages.
 
 #### Examples: 
 ``` 
-map results <-  wizard("My wizard",eval_finish, [wizard_page("page1","enter info" ,[enter("var1",string)], font("Arial", 10))]); 
-map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("var1",string)], font("Arial", 10))]);
+map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("var1",string)], font("Arial", 10))]); 
+map results <-  wizard("My wizard",eval_finish, [wizard_page("page1","enter info" ,[enter("var1",string)], font("Arial", 10))]);
 ```
   
     	
@@ -3770,13 +3770,13 @@ map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("va
   * **`wizard_page`** (`string`, `string`, `list`, `font`) --->  `map<string,unknown>` 
 
 #### Result: 
-Build a wizard page. Takes two strings and a list of calls to the `enter()` or `choose()` operators. The first string is used to specify the title, the second the description of the dialog box. The list is to specify the parameters the user can enter
 Build a wizard page. Takes two strings, a list of calls to the `enter()` or `choose()` operators and a font as arguments. The first string is used to specify the title, the second the description of the dialog box. The list is to specify the parameters the user can enter. The font is used to specify the font
+Build a wizard page. Takes two strings and a list of calls to the `enter()` or `choose()` operators. The first string is used to specify the title, the second the description of the dialog box. The list is to specify the parameters the user can enter
 
 #### Examples: 
 ``` 
-map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("var1",string)])]); 
-map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("var1",string)], font("Arial", 10))]);
+map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("var1",string)], font("Arial", 10))]); 
+map results <-  wizard("My wizard",[wizard_page("page1","enter info" ,[enter("var1",string)])]);
 ```
   
     	
@@ -3892,6 +3892,7 @@ int var0 <- years_between(date('2000-01-01'), date('2010-01-01')); // var0 equal
 
 
 ### `zip`
+   Same signification as [compress](OperatorsBC#compress)
 
 #### Possible uses: 
   * `list<string>` **`zip`** `string` --->  `bool`
