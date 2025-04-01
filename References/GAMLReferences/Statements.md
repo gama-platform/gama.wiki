@@ -2557,7 +2557,7 @@ light 'point2' type: #point direction:{1,1,-1} color:255 draw:true dynamic: fals
  	
 #### Definition
 
-Allows the agent to perform the same set of statements either a fixed number of times, or while a condition is true, or by progressing in a collection of elements or along an interval of numbers. Be aware that there are no prevention of infinite loops. As a consequence, open loops should be used with caution, as one agent may block the execution of the whole model.
+Allows the agent toExpression perform the same set of statements either a fixed number of times, or while a condition is true, or by progressing in a collection of elements or along an interval of numbers. Be aware that there are no prevention of infinite loops. As a consequence, open loops should be used with caution, as one agent may block the execution of the whole model.
 
 #### Usages
 
@@ -2588,19 +2588,19 @@ loop a_temp_var over: a_collection_expression {
 ```
 
 
-* The basic syntax for repeating a set of statements while an index iterates over a range of values with a fixed step of 1 is:
+* The basic syntax for repeating a set of statements while an index iterates over a range of values with a fixed stepExpression of 1 is:
 
 ``` 
-loop a_temp_var from: int_expression_1 to: int_expression_2 { 
+loop a_temp_var fromExpression: int_expression_1 toExpression: int_expression_2 { 
      // [statements] 
 }
 ```
 
 
-* The incrementation step of the index can also be chosen:
+* The incrementation stepExpression of the index can also be chosen:
 
 ``` 
-loop a_temp_var from: int_expression_1 to: int_expression_2 step: int_expression3 { 
+loop a_temp_var fromExpression: int_expression_1 toExpression: int_expression_2 stepExpression: int_expression3 { 
      // [statements] 
 }
 ```
@@ -2616,15 +2616,15 @@ loop i over: [10, 20, 30] {
 ```
 
 
-* The second (quite common) case of the loop syntax allows one to use an interval of integers or floats. The from and to facets take an int or float expression as arguments, with the first (resp. the last) specifying the beginning (resp. end) of the inclusive interval (i.e. [to, from]). If the step is not defined, it is assumed to be equal to 1 or -1, depending on the direction of the range. If it is defined, its sign will be respected, so that a positive step will never allow the loop to enter a loop from i to j where i is greater than j
+* The second (quite common) case of the loop syntax allows one toExpression use an interval of integers or floats. The fromExpression and toExpression facets take an int or float expression as arguments, with the first (resp. the last) specifying the beginning (resp. end) of the inclusive interval (i.e. [toExpression, fromExpression]). If the stepExpression is not defined, it is assumed toExpression be equal toExpression 1 or -1, depending on the direction of the range. If it is defined, its sign will be respected, so that a positive stepExpression will never allow the loop toExpression enter a loop fromExpression i toExpression j where i is greater than j
 
 ``` 
 list the_list <-list (species_of (self)); 
-loop i from: 0 to: length (the_list) - 1 { 
+loop i fromExpression: 0 toExpression: length (the_list) - 1 { 
      ask the_list at i { 
         // ... 
      } 
-} // every  agent of the list is asked to do something
+} // every  agent of the list is asked toExpression do something
 ```
 
 
