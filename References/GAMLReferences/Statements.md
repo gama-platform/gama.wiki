@@ -2919,30 +2919,12 @@ experiment exp_name type: gui {
 
 * `background` (rgb): the background color of the overlay displayed inside the view (the bottom overlay remains black)
 * `border` (rgb): Color to apply to the border of the rectangular shape of the overlay. Nil by default
-* `center` (any type): an expression that will be evaluated and displayed in the center section of the bottom overlay
 * `color` (any type in [list, rgb]): the color(s) used to display the expressions given in the 'left', 'center' and 'right' facets
-* `left` (any type): an expression that will be evaluated and displayed in the left section of the bottom overlay
 * `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer. In case of negative value OpenGl will position the layer out of the environment.
-* `right` (any type): an expression that will be evaluated and displayed in the right section of the bottom overlay
 * `rounded` (boolean): Whether or not the rectangular shape of the overlay should be rounded. True by default
 * `size` (point): extent of the layer in the view from its position. Coordinates in [0,1[ are treated as percentages of the total surface of the view, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Unlike  'position', no elevation can be provided with the z coordinate
 * `transparency` (float): the transparency rate of the overlay (between 0 -- opaque and 1 -- fully transparent) when it is displayed inside the view. The bottom overlay will remain at 0.75
-* `visible` (boolean): Defines whether this layer is visible or not 
- 	
-#### Definition
-
-`overlay` allows the modeler to display a line to the already existing bottom overlay, where the results of 'left', 'center' and 'right' facets, when they are defined, are displayed with the corresponding color if defined.
-
-#### Usages
-
-* To display information in the bottom overlay, the syntax is:
-
-``` 
-overlay "Cycle: " + (cycle) center: "Duration: " + total_duration + "ms" right: "Model time: " + as_date(time,"") color: [#yellow, #orange, #yellow];
-```
-
-    
-* See also: [display](#display), [agents](#agents), [chart](#chart), [event](#event), [graphics](#graphics), [display_grid](#display_grid), [image](#image), [species_layer](#species_layer), 
+* `visible` (boolean): Defines whether this layer is visible or not
 
 #### Embedments
 
