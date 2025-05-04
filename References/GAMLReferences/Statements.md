@@ -825,12 +825,14 @@ Allows to define a category of parameters that will serve to group parameters in
 * `axes` (rgb): the axis color
 * `background` (rgb): the background color
 * `color` (rgb): Text color
+* `flat` (boolean): Whether or not to draw 'flat' histograms. Defaut value is true
 * `gap` (float): minimum gap between bars (in proportion)
 * `label_background_color` (rgb): Color of the label background (for Pie chart)
 * `label_font` (any type in [string, font]): Label font face. Either the name of a font face or a font
 * `label_text_color` (rgb): Color of the label text (for Pie chart)
 * `legend_font` (any type in [string, font]): Legend font face. Either the name of a font face or a font
-* `memorize` (boolean): Whether or not to keep the values in memory (in order to produce a csv file, for instance). The default value, true, can also be changed in the preferences
+* `lines` (boolean): Whether or not to draw the XY grid lines in the background (even when no tick unit/lines have been defined). Default is true
+* `memorize` (boolean): Whether or not to keep the values in memory (in order to produce a csv file, for instance). The default value is true
 * `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer.
 * `reverse_axes` (boolean): reverse X and Y axis (for example to get horizental bar charts
 * `series_label_position` (an identifier), takes values in: {default, none, legend, onchart, yaxis, xaxis}: Position of the Series names: default (best guess), none, legend, onchart, xaxis (for category plots) or yaxis (uses the first serie name).
