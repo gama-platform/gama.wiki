@@ -22,7 +22,7 @@ The wrapper file can be found in the `headless` directory located inside [Gama's
 You can start using it like so :
 
 ```bash 
-./gama-headless.sh [m/c/hpc/v] [launchingMode]
+bash ./gama-headless.sh [m/c/hpc/v] [launchingMode]
 ```
 
 with:
