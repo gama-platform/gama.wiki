@@ -2,7 +2,7 @@
 
 # Analysing code performance
 
-It is a common mistake when trying to optimize any piece of code to go in head first and try to optimize everything possible. The problem with this approach is that everything could be optimized in a computer program, and that the task of optimizing itself can be very time-consuming. **So before even optimizing a model, it is important to analyse it, in order to know which part has the most impact on the simulation duration** and to have precise data on your initial execution time to be able to assess your progression.
+It is a common mistake when trying to optimize any piece of code to go in head first and try to optimize everything possible. The problem with this approach is that everything could be optimized in a computer program, and the task of optimizing itself can be very time-consuming. **So before even optimizing a model, it is important to analyse it, in order to know which part has the most impact on the simulation duration** and to have precise data on your initial execution time to be able to assess your progression.
 
 ## Some general concepts and tips before starting
 
@@ -106,14 +106,14 @@ reflex save_step_duration when: cycle>0 {
 }
 ```
 
-This way you will have every step duration saved in a csv file that you can analyse later on.
-Once you have the csv file you can open it in your favourite spreadsheet to visualise it. From there, there are a few possibilities:
+This way, you will have every step duration saved in a csv file that you can analyse later on.
+Once you have the csv file, you can open it in your favourite spreadsheet to visualise it. From there, there are a few possibilities:
 1. The durations are always pretty much the same, no big variation
 2. The durations globally increase during the whole simulation
-3. The durations have a baseline but sometimes there are steps that are significantly longer than that baseline
+3. The durations have a baseline, but sometimes there are steps that are significantly longer than that baseline
 4. The durations are chaotic, once low then high, there's no real baseline
 
-Each of these cases call for a different approach.
+Each of these cases calls for a different approach.
 
 #### Stable duration throughout the simulation
 Congratulations, your model is already stable, which means it is probably already well thought! Now it may be harder for you as there are no real clues as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#What-to-pay-the-most-attention-to) that often cost a lot of execution time.
