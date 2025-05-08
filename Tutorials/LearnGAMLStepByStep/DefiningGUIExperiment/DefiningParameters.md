@@ -12,7 +12,7 @@ When playing a simulation, you have the possibility to define input parameters, 
 
 ## Defining parameters
 
-You need to define your parameter within the experiment using the parameter statement. First, specify the name of your parameter, then indicate the name of the global variable using the var facet.
+You need to define your parameter within the experiment using the `parameter` statement. First, specify the name of your parameter, then indicate the name of the global variable using the `var` facet.
 
 ```
 global {
