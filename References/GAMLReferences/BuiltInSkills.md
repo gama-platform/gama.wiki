@@ -556,6 +556,14 @@ The network skill provides new features to let agents exchange message through n
 ```
   
 	 
+#### **`disconnect`**
+
+**Disconnects from all the servers previously connected to. Will return true if everything went well, false in case of an error.**
+
+
+**Returned type:** `bool`
+  
+	 
 #### **`execute`**
 
 **Action that executes a command in the OS, as if it is executed from a terminal.**
@@ -642,7 +650,7 @@ do send to:"group name" contents:"I am new in this group";
 	 
 #### **`leave_group`**
 
-**leave a group of agents. The leaving agent will not receive any message from the group. Overwhise, it can send messages to the left group**
+**leave a group of agents. The leaving agent will not receive any message from the group. Otherwise, it can send messages to the left group**
 
 
 **Returned type:** `bool`
