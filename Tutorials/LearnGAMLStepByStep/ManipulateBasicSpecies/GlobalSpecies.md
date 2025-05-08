@@ -126,7 +126,7 @@ To learn more about time, please read the [recipe about dates](ManipulateDates).
 * string, read-only, represents the average of duration since the beginning of the simulation.
 
 [//]: # (keyword|concept_system)
-### `machine_time`
+### `gama.machine_time`
 
 * float, read-only, represents the current machine time in milliseconds.
 

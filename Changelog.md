@@ -492,7 +492,7 @@ All the major libraries on which GAMA is relying have been bumped to their lates
 * `to_list` cannot be used anymore as a species or variable name.
 
 #### 🔴 Errors 🔴: concepts that need to be written differently
-* `timeStamp()` in `SQLSKILL` does not exist anymore. Use `machine_time` instead.
+* `timeStamp()` in `SQLSKILL` does not exist anymore. Use `gama.machine_time` instead.
 * `dem(...)` operators do not exist anymore. Use a combination of `field` and `mesh` layer to load and draw a digital elevation model
 * `event ['k']` should be rewritten as `event 'k'`.
 * `generate_complete_graph`, `generate_barabasi_albert`, `generate_watts_strogatz`, and `as_distance_graph` now take different arguments. Please refer to their documentation. 
