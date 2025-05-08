@@ -29,22 +29,21 @@ Sometimes it is possible to switch from an algorithm of exponential complexity t
 
 ## Using GAML to get the duration of some code's execution time
 Analysing a model or a piece of code's performance always comes down to assessing the time it took to do something.
-To do so, we have a few options in gaml:
+To do so, we have a few options in GAML:
 1. Getting the total duration of the previous cycle
 2. Processing yourself the elapsed time between two parts of the code using the machine time
-3. Using gaml statements to "benchmark" a precise piece of code
+3. Using GAML statements to "benchmark" a precise piece of code
 4. Getting a detailed report on every duration of every line of code executed
 
 ### The `duration` variable
-The [`duration`](GlobalSpecies#duration) variable can be used to get the time that the previous step took to execute. At the first step of the simulation it will be 0, then at the next step it will be the time that the first step took etc.
-It is very useful to easily get an idea of the duration of steps, but if we need to get the duration of the initialization phase, or of some piece of code that is happening inside one step we will need another tool.
+The [`duration`](GlobalSpecies#duration) variable can be used to get the time that the previous step took to execute. At the first step of the simulation, it will be 0, then at the next step it will be the time that the first step took, etc.
+It is very useful to easily get an idea of the duration of steps, but if we need to get the duration of the initialization phase, or of some piece of code that is happening inside one step, we will need another tool.
 
 
-[//]: # (keyword|attribute_machine_time)
 ### Using `gama.machine_time`
-The [`gama.machine_time`](GlobalSpecies#machine_time) variable is a more versatile tool, it just returns the current time on the computer running the simulation. Using this we can process the duration of anything we want in the simulation. 
+The [`gama.machine_time`](GlobalSpecies#machine_time) variable is a more versatile tool, it just returns the current time on the computer running the simulation. Using this, we can process the duration of anything we want in the simulation. 
 
-For example to get (an approximation of) the duration of the initialization of a model, we could write:
+For example, to get (an approximation of) the duration of the initialization of a model, we could write:
 ```gaml
 global{
     float init_time <- gama.machine_time;
@@ -58,18 +57,20 @@ global{
 ```
 
 ### Using the `benchmark` statement
-In addition to this, gaml provides a statement, [benchmark](Statements#benchmark), that could be used to execute code a certain number of time and that will print in the console the minimum, maximum and average duration of those executions. This could be useful to quickly test different parts of the code or alternative codes one after another.
+In addition to this, GAML provides a statement, [benchmark](Statements#benchmark), **that could be used to execute code a certain number of times and that will print in the console the minimum, maximum, and average duration of those executions**. This could be useful to quickly test different parts of the code or alternative codes one after another.
 Executing the code multiple times is a common technique in the code optimization world as it is sometimes necessary to eliminate (or assess) the impact of randomness in the given code (as talked about in the section on [randomness](#Randomness)) or on the computer: for example maybe some hidden task starts just at the same moment and impacts the performances of 1 execution.
 Here is an example of the use of the benchmark statement to compare two alternative codes:
 ```gaml
-benchmark message:"concatenation standard" repeat:10{
+int nb_concat <- 100000;
+
+benchmark message: "concatenation standard" repeat: 10 {
 	string result <- '';
 	loop times:nb_concat{
 		result <- result + rnd(0,10);
 	}
 }
 
-benchmark message:"concatenation optimized" repeat:10{
+benchmark message: "concatenation optimized" repeat:10 {
 	list<string> content;
 	loop times:nb_concat{
 		content <+ string(rnd(0,10));
@@ -79,12 +80,12 @@ benchmark message:"concatenation optimized" repeat:10{
 ```
 and the result in the console would look something like this:
 
-> concatenation standard (over 10 iteration(s)): min = 591.1828 ms (iteration #4) | max = 681.7818 ms (iteration #0) | average = 607.1486699999999ms
+> concatenation standard (over 10 iteration(s)): min = 687.640833 ms (iteration #0) | max = 1137.205125 ms (iteration #4) | average = 982.2098748999999ms
 
-> concatenation optimized (over 10 iteration(s)): min = 15.3127 ms (iteration #3) | max = 16.3495 ms (iteration #8) | average = 15.753850000000003ms
+> concatenation optimized (over 10 iteration(s)): min = 35.088792 ms (iteration #8) | max = 38.443292 ms (iteration #0) | average = 36.3634376ms
 
 ### Using the `benchmark` facet of an experiment
-This is a more advanced use, the experiment in gaml have a facet called `benchmark` which can be turned to true, in that case every executed line of code will be recorded in a **csv** file along with its number of call and accumulated execution time.
+This is a more advanced use, the experiment in GAML has a facet called `benchmark` which can be turned to true, in that case every executed line of code will be recorded in a **csv** file along with **its number of calls and accumulated execution time**.
 
 ```gama
 experiment Benchmarking type: gui benchmark: true { }
@@ -95,8 +96,8 @@ experiment Benchmarking type: gui benchmark: true { }
 
 ### Having an overview of the model's execution time step by step
 
-When you want to optimize a model but don't know where to start, a good (and easy to implement) starting point is to check the global shape of execution time during your simulation.
-For that we are going to record each step's duration and plot it to get an idea of what's going on during the execution.
+When you want to optimize a model but do not know where to start, a good (and easy to implement) starting point is to check the global shape of execution time during your simulation.
+For that, **we are going to record each step's duration and plot it to get an idea of what's going on during the execution**.
 
 To do so, simply add this reflex into your global block:
 ```gama
