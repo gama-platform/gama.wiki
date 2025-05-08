@@ -91,16 +91,16 @@ This command is used to ask the server to initialize a specific experiment in a 
 It is triggered by sending a json object formatted as follows to the server:
 ```yaml
 {
-  "type": "load",
-  "model": "<gaml_file_path>",
-  "experiment": "<experiment_name>",
-  "console": "<console>", //optional
-  "status": "<status>", //optional
-  "dialog": "<dialog>", //optional
-  "runtime": "<runtime>",//optional
-  "parameters": "<params>", //optional
-  "until": "<end_condition>", //optional
-}
+    "type": "load",
+    "model": "<gaml_file_path: string>",
+    "experiment": "<experiment_name: string>",
+    "console": "<console: boolean>",  //optional, boolean, defaults to true
+    "status": "<status: boolean>",    //optional, boolean, defaults to false 
+    "dialog": "<dialog: boolean>",    //optional, boolean, defaults to false
+    "runtime": "<runtime: boolean>",  //optional, boolean, defaults to true
+    "parameters": "<params[]>",       //optional, used to initialize experiment variable
+    "until": "<end_condition>",       //optional
+  }
 ```
 The `model` parameter indicates the path of the experiment file on the server's file-system, and `experiment` is the actual name of the experiment to run.
 The four parameters `console`, `status`, `dialog` and `runtime` are booleans used to determine if the messages from respectively the console, the status-bar, the dialogs and the runtime errors should be redirected to the client. They are optional as per default `console` and `runtime` are set to `true` and the two others to `false`. 
