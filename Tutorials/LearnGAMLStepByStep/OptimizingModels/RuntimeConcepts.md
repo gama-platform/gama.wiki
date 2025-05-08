@@ -75,13 +75,13 @@ The global scheduling of agents is then simply the application of this previous 
 To influence this schedule, then, one possible way is to change the way populations compute their lists of agents to schedule, which can be done in a model by providing custom definitions to the `schedules` facet of one or several species.
 
 [//]: # (keyword|concept_random)
-A practical application of this facet is to reduce simulation artifacts created by the default scheduling of populations, which is sequential (i.e. their agents are executed in turn in their order of creation). To enable pseudo-parallel scheduling based on a random scheduling recomputed at each step, one has simply to define the corresponding species like in the following example:
+A practical application of this facet is to reduce simulation artifacts created by the default scheduling of populations, which is sequential (i.e., their agents are executed in turn in their order of creation). To enable pseudo-parallel scheduling based on a random scheduling recomputed at each step, one simply has to define the corresponding species as in the following example:
 
 ```gaml
 species A schedules: shuffle(A) {...}
 ```
 
-Moving further, it is possible to enable completely random scheduling, that will eliminate the sequential scheduling of populations, by defining a custom species acting as a scheduler of the agents (that will be executed after the `world` agent):
+Moving further, it is possible to enable completely random scheduling, which will eliminate the sequential scheduling of populations, by defining a custom species acting as a scheduler of the agents (that will be executed after the `world` agent):
 
 ```gaml
 global {...}
@@ -95,7 +95,7 @@ species C schedules: [] {...}
 
 It is important to suppress the population-based scheduling to avoid having agents being scheduled 2 times (one time in the custom definition, one time by their population). Note that it is not necessary to create a scheduler agent.
 
-Other schemes are possible. For instance, the following definition will completely suppress the default scheduling mechanism to replace it with a custom scheduler that will execute the world, then all agents of species A in a random way and then all agents of species B in their order of creation:
+Other schemes are possible. For instance, the following definition will completely suppress the default scheduling mechanism to replace it with a custom scheduler that will execute the world, then all agents of species A in a random way, and then all agents of species B in their order of creation:
 
 ```gaml
 global {/* some code */} 
