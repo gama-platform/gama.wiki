@@ -129,7 +129,7 @@ If the loading process went well (the `type` field in the answer has a value of 
 The experiment id should be used in all the other commands to refer to that specific experiment in order to control it.
 
 In case the model could be compiled, you will receive an answer of type `UnableToExecuteRequest` and the `content` field will contain a json object describing the problems encountered. The field would be looking like this:
-```yaml
+```json
 {
    "exception":"GamaCompilationFailedException",
    "message":"The model couldn't be compiled because of compilation errors",
