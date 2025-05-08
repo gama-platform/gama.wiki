@@ -113,27 +113,27 @@ Once you have the csv file you can open it in your favourite spreadsheet to visu
 3. The durations have a baseline but sometimes there are steps that are significantly longer than that baseline
 4. The durations are chaotic, once low then high, there's no real baseline
 
-Each of these cases call for a different approach
+Each of these cases call for a different approach.
 
 #### Stable duration throughout the simulation
-Congratulation, your model is already stable which means it is probably already well thought! Now it may be harder for you as there are no real clue as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#What-to-pay-the-most-attention-to) that often cost a lot of execution time.
+Congratulations, your model is already stable, which means it is probably already well thought! Now it may be harder for you as there are no real clues as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#What-to-pay-the-most-attention-to) that often cost a lot of execution time.
 
 #### Step duration increases during the simulation
-That kind of result points toward an increase of the simulation complexity during its lifespan: as the simulation progresses there are more and more things to process. 
-This is typical of either the number of agent continuously increasing or cumulative data being held and used for processing. 
+That kind of result points toward an increase in the simulation complexity during its lifespan: as the simulation progresses, there are more and more things to process. 
+This is typical of either the number of agents continuously increasing or cumulative data being held and used for processing. 
 
 #### Some steps are significantly longer than the rest
-This means that under certain condition, your model will execute intensive code that is normally not executed. To find exactly what it is, you can inspect the `when` facets of your reflexes and the `if` and `loop while:` conditions in your reflexes and actions.
-If those longer steps happen with some form of regularity (for example every 100 steps) it is very probable that it is linked to some behaviour triggered by time or cycle condition, you can look up for `every`, `#now` or `cycle` keyword use in the code.
+This means that under certain conditions, your model will execute intensive code that is normally not executed. To find exactly what it is, you can inspect the `when` facets of your reflexes and the `if` and `loop while:` conditions in your reflexes and actions.
+If those longer steps happen with some form of regularity (for example, every 100 steps), it is very probable that it is linked to some behaviour triggered by time or cycle condition, you can look for `every`, `#now`, or `cycle` keyword use in the code.
 
 #### Chaotic step durations
 This may be the hardest case to analyse, as the complexity seems to come from a combination of "unstable" things. 
-A good approach here could be to try and isolate different parts of the code. Let's say that your model has two main dynamics that interact together, in that case what you want to do is to try and analyse each one separately.
-To do so, you will probably need to recreate two new models each only containing one of those dynamics. If both dynamics cannot function without the other you could mimic the other with a very simple functions that for example always return the same thing, or return values that you already processed in a previous simulation so it doesn't cost anything in execution time.
+A good approach here could be to try and isolate different parts of the code. Let's say that your model has two main dynamics that interact together; in that case, what you want to do is to try and analyse each one separately.
+To do so, you will probably need to recreate two new models, each only containing one of those dynamics. If both dynamics cannot function without the other, you could mimic the other with a very simple functions that, for example, always return the same thing, or returns values that you have already processed in a previous simulation, so it does not cost anything in execution time.
 
-If there are no such things in your model as different dynamics then you could go a step further and log for each reflex and/or action when it is called and the duration of the call. This way you could identify the cost of each action/reflex on the overall simulation duration and work from there to optimize only the actions/reflexes that matter the most.
+If there are no such things in your model as different dynamics, then **you could go a step further and log for each reflex and/or action when it is called and the duration of the call**. This way, you could identify the cost of each action/reflex on the overall simulation duration and work from there to optimize only the actions/reflexes that matter the most.
 
-Another thing you can try is to register individually all reflex/action calls as well as their duration to try and get a better idea of what is happening. Alternatively you could use the `benchmark` facet of the experiment as described previously, but that may be too much details for now.
+Another thing you can try is to register individually all reflex/action calls, as well as their duration to try and get a better idea of what is happening. Alternatively you could use the `benchmark` facet of the experiment as described previously, but that may be too much details for now.
 
 
 ### Identifying the problem in the code
