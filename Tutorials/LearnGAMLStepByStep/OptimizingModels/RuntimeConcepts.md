@@ -20,30 +20,30 @@ It initializes all its attributes with their init values. This includes its `sha
 
 If a species of type [grid](GridSpecies) exists in the model, agents of this species are created.
 
-Finally, the `init` statement of the `global` is executed. It should include the creation of all the other agents of [regular species](RegularSpecies) of the simulation. After their creation and initialization, they are added in the list `members` the `world` (that contains all the micro-agent of the `world`).
+Finally, the `init` statement of the `global` is executed. It should include the creation of all the other agents of [regular species](RegularSpecies) of the simulation. After their creation and initialization, they are added to the list `members` of the `world` (that contains all the micro-agents of the `world`).
 
 [//]: # (keyword|concept_optimization)
 [//]: # (keyword|statement_create)
 [//]: # (keyword|concept_init)
 ## Agents Creation
-Except [`grid`](GridSpecies) agents, other agents are created using the [`create` statement](Statements#create). It is used to allocate memory for each agent and to initialize all its attributes.
+Except for [`grid`](GridSpecies) agents, other agents are created using the [`create` statement](Statements#create). It is used to allocate memory for each agent and to initialize all its attributes.
 
 If no explicit initialization exists for an attribute, it will get the default value corresponding to its [type](DataTypes).
 
 The initialization of an attribute can be located at several places in the code; they are executed in the following order (which means that, if several ways are used, the attribute will finally have the value of the last applied one):
 
-* in the attribute declaration, using the `init` or `<-` facet.
-* using the `from:` or `with` facet of the `create` statement.
-* in the `init` block of the species.
-* in the embedded block of the `create` statement.
+1. in the attribute declaration, using the `init` or `<-` facet.
+2. using the `from:` or `with` facet of the `create` statement.
+3. in the `init` block of the species.
+4. in the embedded block of the `create` statement.
 
 [//]: # (keyword|concept_cycle)
 ## Agents Step
 When an agent is asked to _step_, it means that it is expected to:
 
-* update its variables (facet `update` in the variable declaration), 
-* run its behaviors (reflex, state...),
-* _step_ its micro-agents (if any).
+1. update its variables (facet `update` in the variable declaration), 
+2. run its behaviors (reflex, state...),
+3. _step_ its micro-agents (if any).
 
 ```gaml
 step of agent agent_a
@@ -62,7 +62,7 @@ step of agent agent_a
     }
 ```
 
-Notice that, using architecture to manage the behavior of agents, is only a possibility provided by GAMA to ease the development of a model. Modelers who need precise control on the agents' step can:
+Notice that using architecture to manage the behavior of agents is only a possibility provided by GAMA to ease the development of a model. Modelers who need precise control over the agents' steps can:
 
 * redefine the `_step_` action of the species, in order to explicit how the agents will behave,
 * implement no behavior in the species (but only `action`). The execution of agents can thus be controlled from a reflex of the `global` that can control the execution of each of them.
