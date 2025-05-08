@@ -10,10 +10,9 @@ Allows to save data in a file. The type of file can be "shp", "json" and "kml" f
   * `data`, optional, expects any type - the data that will be saved to the file
   * `header`, optional, expects bool - an expression that evaluates to a boolean, specifying whether the save will write a header if the file does not exist
   * `rewrite`, optional, expects bool - a boolean expression specifying whether to erase the file if it exists or append data at the end of it. Only applicable to "text" or "csv" files. Default is true
-  * `to`, optional, expects string - an expression that evaluates to an string, the path to the file, or directly to a file
+  * `to`, mandatory, expects string - an expression that evaluates to an string, the path to the file, or directly to a file
   * `format`, optional, a string representing the format of the output file (e.g. `shp`, `asc`, `geotiff`, `png`, `text`, `csv`). If the file extension is non ambiguous in facet 'to:', this format does not need to be specified. However, in many cases, it can be useful to do it (for instance, when saving a string to a .pgw file, it is always better to clearly indicate that the expected format is 'text'). 
-  * `type`, optional, deprecated, use `format` instead. 
-
+ 
 ### Usages
 
 * Its simple syntax is:
@@ -23,29 +22,29 @@ save data to: output_file format: a_type_file;
 
 * To save data in a text file:
 ```
-save (string(cycle) + "->"  + name + ":" + location) to: "save_data.txt" format: text;
+save (string(cycle) + "->"  + name + ":" + location) to: "save_data.txt" format: "text";
 ```
 
 * To save the values of some attributes of the current agent in csv file:
 ```
-save [name, location, host] to: "save_data.csv" format: csv;
+save [name, location, host] to: "save_data.csv" format: "csv";
 ```
 
 * To save the geometries of all the agents of a species into a shapefile or a geojson (with optional attributes):
 ```
-save species_of(self) to: "save_shapefile.shp" format: shp attributes: [name::"nameAgent", location::"locationAgent"] crs: "EPSG:4326";
-save species_of(self) to: "save_shapefile.geojson" format: json attributes: [name::"nameAgent", location::"locationAgent"] ;
+save species_of(self) to: "save_shapefile.shp" format: "shp" attributes: [name::"nameAgent", location::"locationAgent"] crs: "EPSG:4326";
+save species_of(self) to: "save_shapefile.geojson" format: "json" attributes: [name::"nameAgent", location::"locationAgent"] ;
 ```
 
 * To save a grid into a geotiff or a asc file (the value considered will be the "grid_value" attribute of the cell):
 ```
-save cell to:"../results/grid.tif" format:geotiff;
-save cell to:"../results/grid.asc" format:asc;
+save cell to:"../results/grid.tif" format:"geotiff";
+save cell to:"../results/grid.asc" format:"asc";
 ```
 
 * To save a grid into an image file:
 ```
-save cell to:"../results/grid.png" format:image;
+save cell to:"../results/grid.png" format:"image";
 ```
 
 
