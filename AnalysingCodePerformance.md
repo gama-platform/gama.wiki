@@ -136,14 +136,6 @@ If there are no such things in your model as different dynamics, then **you coul
 Another thing you can try is to register individually all reflex/action calls, as well as their duration to try and get a better idea of what is happening. Alternatively, you could use the `benchmark` facet of the experiment as described previously, but that may be too many details for now.
 
 
-### Identifying the problems in the code
-
-#### Isolating the code in a simpler model
-#### Looking for exponential behaviour
-#### Benchmarking
-#### Comparing to alternative code
-
-
 ## What to pay the most attention to
 1. every kind of loop (including the ask statements)
 2. number of agents and interactions
