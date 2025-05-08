@@ -12,19 +12,7 @@ When playing a simulation, you have the possibility to define input parameters, 
 
 ## Defining parameters
 
-You can define parameters inside the global scope when defining your global variables with the facet `parameter` (**this way of defining parameters is not the recommended one**, as it makes the variable a parameter of all the experiments that will be defined and does not offer the possibility to redefine its initial and possible values in several ways in each experiment):
-
-```
-global {
-    int my_integer_global_value <- 5 parameter: "My integer global value";
-}
-```
-
-When launching your experiment, the parameter will appear in your "Parameters" panel, with the name you chose for the `parameter` facet.
-
-![The Parameter View with a single parameter.](resources/images/definingGUIExperiment/parameters_1.png)
-
-You can also define your parameter inside the experiment (**recommended**), using the statement `parameter`. You have to specify first the name of your parameter, then the name of the global variable through the facet `var`.
+You need to define your parameter within the experiment using the parameter statement. First, specify the name of your parameter, then indicate the name of the global variable using the var facet.
 
 ```
 global {
@@ -35,6 +23,7 @@ experiment MyExperiment type: gui {
     parameter "My integer global value" var:my_integer_global_value;
 }
 ```
+When launching your experiment, the parameter will appear in your "Parameters" panel, with the name you chose for the `parameter` facet.
 
 NB: This variable has to be initialized with a value. If you do not want to initialize your value in the `global` block, you can initialize the value directly in the `parameter` statement, using the facet `init` or `<-`.
 
