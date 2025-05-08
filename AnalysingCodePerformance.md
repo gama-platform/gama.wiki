@@ -133,15 +133,15 @@ To do so, you will probably need to recreate two new models, each only containin
 
 If there are no such things in your model as different dynamics, then **you could go a step further and log for each reflex and/or action when it is called and the duration of the call**. This way, you could identify the cost of each action/reflex on the overall simulation duration and work from there to optimize only the actions/reflexes that matter the most.
 
-Another thing you can try is to register individually all reflex/action calls, as well as their duration to try and get a better idea of what is happening. Alternatively you could use the `benchmark` facet of the experiment as described previously, but that may be too much details for now.
+Another thing you can try is to register individually all reflex/action calls, as well as their duration to try and get a better idea of what is happening. Alternatively, you could use the `benchmark` facet of the experiment as described previously, but that may be too many details for now.
 
 
-### Identifying the problem in the code
+### Identifying the problems in the code
 
-#### isolating the code in a simpler model
+#### Isolating the code in a simpler model
 #### Looking for exponential behaviour
-#### benchmarking
-#### comparing to alternative code
+#### Benchmarking
+#### Comparing to alternative code
 
 
 ## What to pay the most attention to
