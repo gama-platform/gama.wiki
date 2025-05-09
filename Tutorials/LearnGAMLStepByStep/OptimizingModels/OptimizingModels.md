@@ -102,7 +102,7 @@ For more details about the pros and cons of doing so, please refer to the [paral
 
 #### Performance (Memory used)
 
-> To investigate the memory footprint by fields, we compute the memory used by a simulation (in fact, the average over 5 initializations) after the initialisation when creating 1, 5, 10 fields of different sizes. As a comparison, a grid 2000*2000 with 1 attribute (so equivalent to 1 field) uses ~3300MB (versus ~1850MB for 1 field).
+> To investigate the memory footprint by fields, we compute the memory used by a simulation (in fact, the average over 5 initializations) after the initialisation when creating 1, 5, 10 fields of different sizes. As a comparison, a grid 2000*2000 with 1 attribute (so equivalent to 1 field) uses ~3300MB (versus ~1850MB for 1 field) and a grid 5000*5000 with 1 attribute uses at least 21GBytes, with an initialization time much higher.
 
 | Number of Agents | 1 Field (MB) | 5 Fields (MB) | 10 Fields (MB)   |
 |------------------|--------------|---------------|------------------|
@@ -112,6 +112,12 @@ For more details about the pros and cons of doing so, please refer to the [paral
 | 20000 * 20000    | 6207.72      | 18417.16      | More than 32 GB  |
 
 #### Performance (time)
+
+> A simple test of time performance consists of executing a simple update of an attribute of the grid or an update of the field values. The following table displays the average duration of a step, with and without the parallel facet set to true for the grid. Field is much faster for this simple update.
+
+| Filed (ms) | Grid with parallel: false (ms) | Grid with parallel: true (ms) |
+|------------|--------------------------------|-------------------------------|
+| 0.015      | 1920                           | 670                           | 
 
 
 ## Operators
