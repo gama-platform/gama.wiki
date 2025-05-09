@@ -143,6 +143,7 @@ bug one_big_bug <- shuffle(bug) first_with (each.size > 10);
 ##### Performance
 
 > Below are some performance data. The second method (shuffle and first_with) provides much better results, whatever the size of the lsit of bugs. The results below have been produced with 1M bug agents.
+
 | Method         | Average Time (ms)  |
 |----------------|--------------------|
 | `one_of`       | 450.61             |
