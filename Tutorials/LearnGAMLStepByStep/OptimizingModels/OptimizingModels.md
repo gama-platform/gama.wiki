@@ -102,7 +102,7 @@ For more details about the pros and cons of doing so, please refer to the [paral
 
 #### Performance (Memory used)
 
-> To investigate the memory footprint by fields, we compute the memory used by a simulation (in fact, the average over 5 initializations) after the initialisation when creating 1, 5, 10 fields of different sizes. As a comparison, a grid 2000*2000 with 1 attribute (so equivalent to 1 field) uses ~3300MB (versus ~1850MB for 1 field) and a grid 5000*5000 with 1 attribute uses at least 21GBytes, with an initialization time much higher.
+> To investigate the memory footprint by fields, we compute the memory used by a simulation (in fact, the average over 5 initializations) after the initialisation when creating 1, 5, 10 fields of different sizes. As a comparison, a grid 2000x2000 with 1 attribute (so equivalent to 1 field) uses ~3300MB (versus ~1850MB for 1 field) and a grid 5000x5000 with 1 attribute uses at least 21GBytes, with an initialization time much higher.
 
 | Number of Agents | 1 Field (MB) | 5 Fields (MB) | 10 Fields (MB)   |
 |------------------|--------------|---------------|------------------|
@@ -142,7 +142,7 @@ bug one_big_bug <- shuffle(bug) first_with (each.size > 10);
 
 ##### Performance
 
-> Below are some performance data. The second method (shuffle and first_with) provides much better results, whatever the size of the lsit of bugs. The results below have been produced with 1M bug agents.
+> Below are some performance data. The second method (shuffle and first_with) provides much better results, whatever the size of the list of bugs. The results below have been produced with 1M bug agents.
 
 | Method         | Average Time (ms)  |
 |----------------|--------------------|
@@ -154,18 +154,18 @@ bug one_big_bug <- shuffle(bug) first_with (each.size > 10);
 [//]: # (keyword|operator_count)
 #### where / count
 It is quite common to want to count the number of elements of a list or a container that verify a condition.
-The obvious to do it is:
+Several options are possible, including:
 ```
 int n <- length(my_container where (each.size > 10));
 ```
-This will however, create an intermediary list before counting it, and this operation can be time-consuming if the number of elements is large. To alleviate this problem, GAMA includes an operator called **`count`** that will count the elements that verify the condition by iterating directly on the container (no useless list created):
+or using the dedicated `count` operator:
 ```
 int n <- my_container count (each.size > 10);
 ```
 
 ##### Performance 
 
-> Below are some performance data. We can notice the execution is approximately in O(n) (linear with the number of elements of the list.
+> Below are some performance data. We can notice that **both methods have similar results** (showing that `length` operator execution time is very small). The execution is approximately linear with the number of elements of the list.
 
 | Number of Elements | length / where (avg ms) | count (avg ms) |
 |--------------------|-------------------------|----------------|
