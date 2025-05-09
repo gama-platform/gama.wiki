@@ -45,7 +45,7 @@ global {
 grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
 ```
 
-> With 1 million grid cells, 1 step lasts in average 0.3 ms without scheduling my_grid agents vs 250 ms with scheduling.
+> With 1 million grid cells, 1 step lasts in average 0.3 ms without scheduling my_grid agents vs 250 ms with scheduling (GAMA 2025-05).
 
 [//]: # (keyword|concept_grid)
 ## Grid
