@@ -158,10 +158,23 @@ The obvious to do it is:
 ```
 int n <- length(my_container where (each.size > 10));
 ```
-This will however create an intermediary list before counting it, and this operation can be time consuming if the number of elements is important. To alleviate this problem, GAMA includes an operator called **`count`** that will count the elements that verify the condition by iterating directly on the container (no useless list created):
+This will however, create an intermediary list before counting it, and this operation can be time-consuming if the number of elements is large. To alleviate this problem, GAMA includes an operator called **`count`** that will count the elements that verify the condition by iterating directly on the container (no useless list created):
 ```
 int n <- my_container count (each.size > 10);
 ```
+
+##### Performance 
+
+> Below are some performance data. We can notice the execution is approximately in O(n) (linear with the number of elements of the list.
+
+| Number of Elements | length / where (avg ms) | count (avg ms) |
+|--------------------|-------------------------|----------------|
+| 100                | 0.0424                  | 0.0616         |
+| 1,000              | 0.3556                  | 0.3268         |
+| 10,000             | 4.4532                  | 4.9113         |
+| 100,000            | 53.6059                 | 54.8167        |
+| 1,000,000          | 614.4510                | 602.4465       |
+
 
 ### Spatial operators
 [//]: # (keyword|operator_closest_to)
@@ -170,7 +183,7 @@ int n <- my_container count (each.size > 10);
 [//]: # (keyword|operator_inside)
 #### container of agents in `closest_to`, `at_distance`, `overlapping`, `inside`
 
-Several spatial query operators (such as **`closest_to`**, **`at_distance`**, **`overlapping`** or **`inside`**) allow to restrict the agents being queried to a container of agents. For instance, one can write:
+Several spatial query operators (such as **`closest_to`**, **`at_distance`**, **`overlapping`**, or **`inside`**) allow to restrict the agents being queried to a container of agents. For instance, one can write:
 ```
 agent closest_agent <- a_container_containing_agents closest_to self;
 ```
