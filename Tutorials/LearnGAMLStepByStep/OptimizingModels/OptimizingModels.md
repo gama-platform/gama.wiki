@@ -100,6 +100,19 @@ For more details about the pros and cons of doing so, please refer to the [paral
 ### Use of `field` instead of grids
 `grid` provides a simple way to manipulate raster data in an agent-based model using agents. It is also perfect to discretize the environment and provides an easy way to locate and move agents in space. Nevertheless, as each cell is an agent, it can be very memory-consuming to use this approach. To round this issue, `field` data types have been introduced. **A `field` can be summarized as a spatialized matrix.** It could be considered as a great alternative to grid when the agentification of each cell is not so important, e.g., when the grid represents a landscape where cells contain a biomass value of a crop.
 
+#### Performance (Memory used)
+
+> To investigate the memory footprint by fields, we compute the memory used by a simulation (in fact, the average over 5 initializations) after the initialisation when creating 1, 5, 10 fields of different sizes. As a comparison, a grid 2000*2000 with 1 attribute (so equivalent to 1 field) uses ~3300MB (versus ~1850MB for 1 field).
+
+| Number of Agents | 1 Field (MB) | 5 Fields (MB) | 10 Fields (MB)   |
+|------------------|--------------|---------------|------------------|
+| 2000 * 2000      | 1844.53      | 3299.00       | 3467.11          |
+| 5000 * 5000      | 2004.59      | 4103.78       | 5066.26          |
+| 10000 * 10000    | 2583.22      | 6981.23       | 10823.51         |
+| 20000 * 20000    | 4873.97      | 18417.16      | More than 32 GB  |
+
+#### Performance (time)
+
 
 ## Operators
 
