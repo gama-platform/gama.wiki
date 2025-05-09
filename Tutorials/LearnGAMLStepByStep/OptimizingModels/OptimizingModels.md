@@ -138,6 +138,16 @@ bug one_big_bug <- one_of (bug where (each.size > 10));
 Whereas it is often more optimized to use the **`shuffle`** operator to shuffle the list, then the **`first_with`** operator to select the first element that verifies the condition:
 ```
 bug one_big_bug <- shuffle(bug) first_with (each.size > 10);
+
+##### Performance
+
+> Below are some performance data. The second method (shuffle and first_with) provides much better results, whatever the size of the lsit of bugs. The results below have been produced with 1M bug agents.
+| Method         | Average Time (ms)  |
+|----------------|--------------------|
+| `one_of`       | 450.61             |
+| `first_with`   | 128.48             |
+
+
 ```
 [//]: # (keyword|operator_where)
 [//]: # (keyword|operator_count)
