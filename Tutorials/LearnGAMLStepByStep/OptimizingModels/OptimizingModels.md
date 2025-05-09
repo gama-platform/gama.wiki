@@ -70,14 +70,27 @@ grid cell width: 50 height: 50 use_individual_shapes: false ;
 Consider the following model:
 ```
 global {	
-	int nb_cells <- 1000;
-	bool is_scheduled <- true;
+	int nb_cells <- 2000;
+	bool Puse_individual_shapes <- true;
+	bool Puse_regular_agents <- true;
 }
 
-grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
+
+grid my_grid height: nb_cells width: nb_cells 	
+		use_individual_shapes: Puse_individual_shapes 
+		use_regular_agents: Puse_regular_agents {
+	string toto;
+}
 ```
 
-> With 1 million grid cells, 1 step lasts in average **0.3 ms without scheduling my_grid agents vs 250 ms with scheduling** (GAMA 2025-05).
+> With 4 million grid cells, the memory used by the creation of the grid is displayed below, depending on the the values of the 2 facets of grids (GAMA 2025-05).
+
+| use_individual_shapes | use_regular_agents | Memory used (MB) |
+|-----------------------|--------------------|------------------|
+| false                 | false              | 3308.38          |
+| false                 | true               | 3307.90          |
+| true                  | false              | 5097.77          |
+| true  (default)       | true   (default)   | 5073.43          |
 
 
 ### Parallel execution
