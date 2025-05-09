@@ -206,8 +206,8 @@ But `closest_to` is much faster **if the container is large**, as it will query 
 | 1,000,000          | 202.15              | 1125.64                             |
 
 
-
-Now consider a very common case: you need to restrict the agents being queried, not to a container, but to a species (which, actually, acts as a container in most cases). For instance, you want to know which predator is the closest to the current agent. If we apply the pattern above, we would write:
+In the previous example, we focused on getting the closest agent over a set of agents. But it is common to want to get the closest agent among all the agents of a species. In that case, we can use the species name instead of a container. The species name is, in fact, the population of all the agents of a species. Note that, even if predator and list(predator) are very similar, they are not of the same datatype.
+ 
 ```
 predator closest_predator <- predator with_min_of (each distance_to self);
 ```
@@ -216,11 +216,23 @@ or
 predator closest_predator <- list(predator) closest_to self;
 ```
 
-But these two operators can be painfully slow if your species has many instances (even in the second form). In that case, always prefer using **directly** the species as the left member:
+But these two operators can be painfully slow if your species has many instances (even in the second form). In that case, always prefer using **directly** the species directly as the left member:
 ```
 predator closest_ predator <- predator closest_to self;
 ```
 Not only is the syntax clearer, but the speed gain can be phenomenal because, in that case, the list of instances is not used (we just check if the agent is an instance of the left species).
+
+> Below are the results of the execution of the 3 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N agents of a species and 1 agent of another species. **We can see that species closest_to is definitely highly more performant than the 2 other approaches.**
+
+
+| Number of Elements | with_min_of / distance_to (avg ms)  | list closest_to (avg ms)  | species closest_to (avg ms)  |
+|--------------------|-------------------------------------|---------------------------|------------------------------|
+| 100                | 0.016                               | 0.017                     | 0.008                        |
+| 1,000              | 0.145                               | 0.085                     | 0.006                        |
+| 10,000             | 1.661                               | 0.834                     | 0.004                        |
+| 100,000            | 23.738                              | 12.393                    | 0.019                        |
+| 1,000,000          | 554.434                             | 310.786                   | 0.159                        |
+
 
 However, what happens if one wants to query instances belonging to 2 or more species? If we follow our reasoning, the immediate way to write it would be (if predator 1 and predator 2 are two species):
 ```
@@ -230,7 +242,18 @@ or, more simply:
 ```
 agent closest_agent <- (predator1 + predator2) closest_to self;
 ```
-The first syntax suffers from the same problem than the previous syntax: GAMA has to browse through the list (created by the concatenation of the species populations) to filter agents. The solution, then, is again to use directly the species, as GAMA is clever enough to create a temporary "fake" population out of the concatenation of several species, which can be used exactly like a list of agents, but provides the advantages of a species population (no iteration made during filtering).
+The first syntax suffers from the same problem as the previous syntax: GAMA has to browse through the list (created by the concatenation of the species populations) to filter agents. The solution, then, is again to use directly the species, as GAMA is clever enough to create a temporary "fake" population out of the concatenation of several species, which can be used exactly like a list of agents, but provides the advantages of a species population (no iteration made during filtering).
+
+> Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N/2 agents of each of 2 species and 1 agent of another third species. **We can see that species closest_to is definitely highly more performant than the other approache.**
+
+| Number of Elements | concat list (avg ms) | concat species (avg ms) |
+|--------------------|----------------------|--------------------------|
+| 100                | 0.019                | 0.010                    |
+| 1,000              | 0.103                | 0.003                    |
+| 10,000             | 1.066                | 0.015                    |
+| 100,000            | 10.748               | 0.041                    |
+| 1,000,000          | 214.712              | 0.252                    |
+
 
 #### Accelerate **`closest_to`** with a first spatial filtering
 
