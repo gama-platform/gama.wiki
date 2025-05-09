@@ -45,26 +45,40 @@ global {
 grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
 ```
 
-> With 1 million grid cells, 1 step lasts in average 0.3 ms without scheduling my_grid agents vs 250 ms with scheduling (GAMA 2025-05).
+> With 1 million grid cells, 1 step lasts in average **0.3 ms without scheduling my_grid agents vs 250 ms with scheduling** (GAMA 2025-05).
 
 [//]: # (keyword|concept_grid)
 ## Grid
 
 ### Optimization Facets
-In this section, we present some facets that allow to optimize the use of grid (in particular in terms of memories). Note that all these facet can be combined (see the Life model from the Models library).
+In this section, we present some facets that allow to optimize the use of grids (in particular in terms of memory). Note that all these facets can be combined (see the Life model from the Models library).
 
-#### use_regular_agents
-If false, then a special class of agents is used. This special class of agents used less memories but has some limitation: the agents cannot inherit from a "normal" species, they cannot have sub-populations, their name cannot be modified, etc.
+#### `use_regular_agents`
+If false, then a special class of agents is used. This special class of agents uses fewer memories but has some limitations: the agents cannot inherit from a "normal" species, they cannot have sub-populations, their name cannot be modified, etc.
 ```
 grid cell width: 50 height: 50 use_regular_agents: false ;
 ```
 
-#### use_individual_shapes
+#### `use_individual_shapes`
 If false, then only one geometry is used for all agents. This facet allows to gain a lot of memory, but should not be used if the geometries of the agents are often activated (for instance, by an aspect).
 
 ```
 grid cell width: 50 height: 50 use_individual_shapes: false ;	
 ```
+
+#### Performances
+Consider the following model:
+```
+global {	
+	int nb_cells <- 1000;
+	bool is_scheduled <- true;
+}
+
+grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
+```
+
+> With 1 million grid cells, 1 step lasts in average **0.3 ms without scheduling my_grid agents vs 250 ms with scheduling** (GAMA 2025-05).
+
 
 ### Parallel execution
 The `grid` statement can also specify whether the agents of the grid are computed in parallel, using the facet `parallel`. This could increase (depending on the computation) the execution time.
