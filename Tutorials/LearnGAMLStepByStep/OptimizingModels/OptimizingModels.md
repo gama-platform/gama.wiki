@@ -97,6 +97,9 @@ grid my_grid height: nb_cells width: nb_cells
 The `grid` statement can also specify whether the agents of the grid are computed in parallel, using the facet `parallel`. This could increase (depending on the computation) the execution time.
 For more details about the pros and cons of doing so, please refer to the [parallel](#parallel) section.
 
+### Use of `field` instead of grids
+`grid` provides a simple way to manipulate raster data in an agent-based model using agents. It is also perfect to discretize the environment and provides an easy way to locate and move agents in space. Nevertheless, as each cell is an agent, it can be very memory-consuming to use this approach. To round this issue, `field` data types have been introduced. **A `field` can be summarized as a spatialized matrix.** It could be considered as a great alternative to grid when the agentification of each cell is not so important, e.g., when the grid represents a landscape where cells contain a biomass value of a crop.
+
 
 ## Operators
 
