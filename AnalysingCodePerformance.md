@@ -91,6 +91,13 @@ This is a more advanced use, the experiment in GAML has a facet called `benchmar
 experiment Benchmarking type: gui benchmark: true { }
 ```
 
+## Using GAML to get the memory footprint of a simulation
+
+GAML provides 2 variables `gama.max_memory` and `gama.free_memory` that allow the modeler to monitor the footprint of a simulation:
+* `gama.max_memory` (in Byte) returns the maximum amount of memory allocated to GAMA. It is thus constant all over an execution. [It can be changed in the configuration file of GAMA](Troubleshooting#memory-problems).
+* `gama.free_memory` (in Byte) returns the amount of memory that remains available for the simulation. It allows to deduce the memory used by the simulations.
+
+
 
 ## How to proceed in practice
 
