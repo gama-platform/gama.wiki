@@ -34,6 +34,18 @@ species my_species frequency: 0 {
 }
 ```
 
+#### Performances
+Consider the following model:
+```
+global {	
+	int nb_cells <- 1000;
+	bool is_scheduled <- true;
+}
+
+grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
+```
+
+> With 1 million grid cells, 1 step lasts in average 0.3 ms without scheduling my_grid agents vs 250 ms with scheduling.
 
 [//]: # (keyword|concept_grid)
 ## Grid
