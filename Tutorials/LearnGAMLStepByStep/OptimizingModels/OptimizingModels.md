@@ -193,7 +193,19 @@ This expression is formally equivalent to :
 agent closest_agent <- a_container_containing_agent with_min_of (each distance_to self);
 ```
 
-But it is much faster **if your container is large**, as it will query the agents using a spatial index (instead of browsing through the whole container). Note that in some cases, when you have a small number of agents, the first syntax will be faster. The same applies to the other operators. 
+But `closest_to` is much faster **if the container is large**, as it will query the agents using a spatial index (instead of browsing the whole container). Note that sometimes, when you have a small number of agents, the first syntax will be faster. The same applies to the other operators. 
+
+> Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the container. The model creates 1,000,001 agents, chooses 1 randomly, and creates sublists of various sizes among all the other agents.
+
+| Number of Elements | closest_to (avg ms) | with_min_of / distance_to (avg ms) |
+|--------------------|---------------------|-------------------------------------|
+| 100                | 89.65               | 0.05                                |
+| 1,000              | 79.30               | 0.39                                |
+| 10,000             | 2.90                | 4.80                                |
+| 100,000            | 18.29               | 94.85                               |
+| 1,000,000          | 202.15              | 1125.64                             |
+
+
 
 Now consider a very common case: you need to restrict the agents being queried, not to a container, but to a species (which, actually, acts as a container in most cases). For instance, you want to know which predator is the closest to the current agent. If we apply the pattern above, we would write:
 ```
