@@ -261,7 +261,7 @@ The **`closest_to`** operator can sometimes be slow if numerous agents are conce
 
 For example, if the modeler wants first to do a spatial filtering of 10m:
 ```
-agent closest_agent <- (predator1 at_distance 10) closest_to self;
+predator1 closest_agent <- (predator1 at_distance 10) closest_to self;
 ```
 
 To be sure to find an agent, the modeler can use a test statement:
@@ -269,6 +269,16 @@ To be sure to find an agent, the modeler can use a test statement:
 agent closest_agent <- (predator1 at_distance 10) closest_to self;
 if (closest_agent = nil) {closest_agent  <- predator1 closest_to self;}
 ```
+> Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N/2 agents of each of 2 species and 1 agent of another third species. **We can see that species closest_to is definitely highly more performant than the other approach.**
+
+| Number of Elements | `filter → closest_to` (avg ms)  | `closest_to on species → filter` (avg ms) |
+|--------------------|---------------------------------|-------------------------------------------|
+| 100                | 0.01077                         | 0.00849                                   |
+| 1,000              | 0.02844                         | 0.00227                                   |
+| 10,000             | 0.21476                         | 0.00374                                   |
+| 100,000            | 3.698                           | 0.02328                                   |
+| 1,000,000          | 52.077                          | 0.16445                                   |
+
 
 
 [//]: # (keyword|concept_display)
