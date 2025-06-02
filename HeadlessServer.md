@@ -469,7 +469,7 @@ The different types possibles are:
 * `SimulationOutput`: Signals a message as would be written in the console by a `write` statement in gama with an interface
 * `SimulationDebug`: Signals a message as would be written in the console by a `debug` statement in gama with an interface
 * `SimulationDialog`: Signals a message representing what would be a dialog in gama with an interface
-* `SimulationErrorDialog`: Signals a message representing what would be an dialog in gama with an interface
+* `SimulationErrorDialog`: Signals a message representing what would be a dialog in gama with an interface
 * `SimulationError`: Signals a message representing an error raised in a running simulation
 * `RuntimeError`: Signals a message representing an exception raised in gama-server while trying to process a command
 * `GamaServerError`: Signals a message representing an unknown exception raised in gama-server (can be unrelated to any command)
