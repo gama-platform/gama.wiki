@@ -109,32 +109,32 @@ container c  <- list species1;
 ### conversation
 * **Definition:** a datatype that represents a conversation between agents in a  FIPA-ACL interaction. It contains in particular all the exchanged messages.
 * **Built-in attributes:**
-  * `messages` (type = list of messages): the list of messages that compose this conversation
-  * `protocol` (type = string): the name of the protocol followed by the conversation
-  * `initiator` (type = agent): the agent that has initiated this conversation
-  * `participants` (type = list of agents): the list of agents that participate to this conversation
-  * `ended` (type = bool): whether this conversation has ended or not 
+  * messages (type = list of messages): the list of messages that compose this conversation
+  * protocol (type = string): the name of the protocol followed by the conversation
+  * initiator (type = agent): the agent that has initiated this conversation
+  * participants (type = list of agents): the list of agents that participate to this conversation
+  * ended (type = bool): whether this conversation has ended or not 
 
 [Top of the page](#types)
 
 ### date
 * **Definition:** a datatype that represents a date (day, month, year, and time). Any date variable can be created in the model. 2 built-in variables exist in a model: `starting_date` (containing the date at the start of the simulation), `current_date` (the date at the current step of the simulation, it is updated automatically from `starting_date`, `step` and `time`). In addition, the constant `#now` contains the current (real) date. Many operators can be used on dates (such as `+`, `-`, `add_years`...).
 * **Built-in attributes:**
-  * `year` (type = int): the year component of the date
-  * `month` (type = int): the month component of the date (1-12)
-  * `day` (type = int): the day component of the date (1-31)
-  * `hour` (type = int): the number of hours in the current day of this date (0-23)
-  * `minute` (type = int): the number of minutes in the current hour of this date (0-59) 
-  * `second` (type = int): the number of seconds in the current minute of this date (0-59) 
-  * `day_of_year` (type = int): the current day number in the year of this date (1-366)
-  * `day_of_week` (type = int): the index of the day in the current week (with Monday being 1)
-  * `second_of_day` (type = int): the index of seconds in the day of this date (0-86399)
-  * `minute_of_day` (type = int): the index of the minute in the day of this date  (0-1439)
-  * `week_of_year` (type = int): the index of the week in the current year (1-52)
-  * `days_in_month` (type = int): the number of days in the current month of this date (28-31) 
-  * `days_in_year` (type = int): the number of days in the current year of this date (365-366)
-  * `leap` (type = bool): returns true if the year is a leap year
-  * `date` (type = date): returns a new date object with only the year-month-day components of this date
+  * year (type = int): the year component of the date
+  * month (type = int): the month component of the date (1-12)
+  * day (type = int): the day component of the date (1-31)
+  * hour (type = int): the number of hours in the current day of this date (0-23)
+  * minute (type = int): the number of minutes in the current hour of this date (0-59) 
+  * second (type = int): the number of seconds in the current minute of this date (0-59) 
+  * day_of_year (type = int): the current day number in the year of this date (1-366)
+  * day_of_week (type = int): the index of the day in the current week (with Monday being 1)
+  * second_of_day (type = int): the index of seconds in the day of this date (0-86399)
+  * minute_of_day (type = int): the index of the minute in the day of this date  (0-1439)
+  * week_of_year (type = int): the index of the week in the current year (1-52)
+  * days_in_month (type = int): the number of days in the current month of this date (28-31) 
+  * days_in_year (type = int): the number of days in the current year of this date (365-366)
+  * leap (type = bool): returns true if the year is a leap year
+  * date (type = date): returns a new date object with only the year-month-day components of this date
 
 * **Declaration:** a date can be created using different sets of information.
   * The simplest one consists in using a list of int values: [year, month of the year, day of the month, hour of the day, minute of the hour, second of the minute] or simply [year, month of the year, day of the month] (time is set to 0 in this case).
