@@ -37,7 +37,7 @@ The general objective of SIMPLE is to develop a coherent, persistent, multilingu
 
 **Contact:** Alexis Drogoul
 
-![image](https://github.com/user-attachments/assets/ac29152f-3874-4628-a766-422576d0b5de)
+![image](https://github.com/user-attachments/assets/24752842-085e-4b0e-abc7-9bbe5c47c8df)
 
 ### Moov'Hanoi (2023-2026)
 
@@ -86,7 +86,7 @@ COMOKIT aims at supporting deciders in answering the most pressing of these ques
 
 **Contact:** Alexis Drogoul
 
-![COMOKIT visualisation](resources/images/project/COMOKIT.jpg)  
+![image](https://github.com/user-attachments/assets/40ab9560-b3f4-4289-8845-ec691b7176cb)
 
 ### SWITCH: Simulating the transition of transport Infrastructures Toward smart and sustainable Cities (ANR 2019-2023 )
 
