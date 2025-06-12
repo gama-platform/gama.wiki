@@ -8,6 +8,21 @@ Interested readers can also have a look at [the page listing the Ph.D. theses an
 
 ## Projects
 
+
+### SIMPLE (2023-2027 )
+
+**Description:**
+
+The general objective of SIMPLE is to develop a coherent, persistent, multilingual set of 3D virtual universes (VUs) to raise the awareness of young audiences on environmental issues and bridge the gap between scientists, education experts, young citizens, CSOs and local authorities of the Lower Mekong countries. These VUs will share the same technological underpinnings and pedagogical methods, but will be dedicated, in each country of implementation, to a specific case study. 
+
+**Publication:** 
+*  [Drogoul, A., Taillandier, P., Brugière, A., Martinez, L., Sillano, L., Lesquoy, B., & Nghi, H. Q. Coupling Agent-Based Simulations and VR Universes: the Case of GAMA and Unity.](https://www.scitepress.org/Papers/2024/127576/127576.pdf)
+* [Taillandier, P., Brugière, A., & Drogoul, A. (2024, November). SIMPLE Toolchain: Coupling GAMA simulation with VR universe. In GAMA Days 2024.](https://ird.hal.science/ird-04889169/)
+* [Do Nguyen, T., Taillandier, P., Brugiere, A., Drogoul, A., Dang, T. L., Dang, Q. N., ... & Dinh, N. Q. (2024, November). Exploring VR Interaction Possibilities: Prototyping the flood simulation in Dong Hoi, Quang Binh Province with SIMPLE's Coupling Tool in Unity and GAMA. In GAMA Days 2024.](https://ird.hal.science/ird-04890257/)
+
+**Website:** [https://project-simple.eu/](https://project-simple.eu/)
+
+**Contact:** Alexis Drogoul
  
 ### TSH-system project (2021-)
 
@@ -26,7 +41,7 @@ The project aims to assist in:
 
 **Contact:** Liu Yang (Research Fellow in the School of Architecture, Southeast University (Nanjing, China))
 
-### COMOKIT (2020- )
+### COMOKIT (ANRS 2020-2022 )
 
 **Description:**
 
@@ -45,7 +60,7 @@ COMOKIT aims at supporting deciders in answering the most pressing of these ques
 
 ![COMOKIT visualisation](resources/images/project/COMOKIT.jpg)  
 
-### SWITCH: Simulating the transition of transport Infrastructures Toward smart and sustainable Cities (ANR 2019- )
+### SWITCH: Simulating the transition of transport Infrastructures Toward smart and sustainable Cities (ANR 2019-2023 )
 
 **Description:**
 
