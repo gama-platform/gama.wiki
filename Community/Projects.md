@@ -8,16 +8,23 @@ Interested readers can also have a look at [the page listing the Ph.D. theses an
 
 ## Projects
 
-### SWITCH: Simulating the transition of transport Infrastructures Toward smart and sustainable Cities (ANR 2019- )
+ 
+### TSH-system project (2021-)
 
 **Description:**
+The main objective of the project is to develop decision-making tools to support urban Transport-Spaces-Humans system planning and design.
 
-Transport infrastructures play a large part in defining the city of the future, which should be smart, sustainable and resilient. Their management will need to deal with the emergence of novel technologies (i.e. autonomous cars, Internet of Things) and the increase of novel modalities and practices (increase of multi-modality, electric bicycles, shared cars). The SwITCh project aims at supporting decision-making for urban planning by simulating the gradual introduction of disruptive innovations on technology, usage and behaviour of infrastructure. It requires providing a model that is able to assess the impact of these innovations on several key indicators on mobility, user satisfaction and security, economic costs and air pollution. SwITCh integrates a large variety of urban transport modalities (private car, walk, tramway, etc.) and associated infrastructures (pavement, bicycle path, etc.). It uses agent- based modelling (ABM) and participatory simulation as a unifying framework that allows coupling different models and taking into account both temporal and spatial scales in order to build a holistic model. The resulting interactive simulator and serious game will be used by the city planners to explore the potential impact of innovations in various contexts, test and assess different alternatives and situations in two case studies: Bordeaux Metropole and the Urban Community of Dijon. 
+The project aims to assist in:
+1. analysing the interdependence between the urban transportation system, public space system, and their users both qualitatively and quantitatively at multiple spatial dimensions;
+2. quantifying the impact of architecture layouts and transport-land use plans;
+3. predicting the usage of different land uses, activity supports, automobile travel demands, active travel demands, and transport mode choice;
+4. supporting the selection of plan scenarios.
 
-**Website:** [https://www6.inrae.fr/switch](https://www6.inrae.fr/switch)
+**Publication:** 
 
-**Contact:** Franck Taillandier
+**Website:** [https://nmyangliu.wixsite.com/tsh-system](https://nmyangliu.wixsite.com/tsh-system)
 
+**Contact:** Liu Yang (Research Fellow in the School of Architecture, Southeast University (Nanjing, China))
 
 ### COMOKIT (2020- )
 
@@ -38,6 +45,29 @@ COMOKIT aims at supporting deciders in answering the most pressing of these ques
 
 ![COMOKIT visualisation](resources/images/project/COMOKIT.jpg)  
 
+### SWITCH: Simulating the transition of transport Infrastructures Toward smart and sustainable Cities (ANR 2019- )
+
+**Description:**
+
+Transport infrastructures play a large part in defining the city of the future, which should be smart, sustainable and resilient. Their management will need to deal with the emergence of novel technologies (i.e. autonomous cars, Internet of Things) and the increase of novel modalities and practices (increase of multi-modality, electric bicycles, shared cars). The SwITCh project aims at supporting decision-making for urban planning by simulating the gradual introduction of disruptive innovations on technology, usage and behaviour of infrastructure. It requires providing a model that is able to assess the impact of these innovations on several key indicators on mobility, user satisfaction and security, economic costs and air pollution. SwITCh integrates a large variety of urban transport modalities (private car, walk, tramway, etc.) and associated infrastructures (pavement, bicycle path, etc.). It uses agent- based modelling (ABM) and participatory simulation as a unifying framework that allows coupling different models and taking into account both temporal and spatial scales in order to build a holistic model. The resulting interactive simulator and serious game will be used by the city planners to explore the potential impact of innovations in various contexts, test and assess different alternatives and situations in two case studies: Bordeaux Metropole and the Urban Community of Dijon. 
+
+**Website:** [https://www6.inrae.fr/switch](https://www6.inrae.fr/switch)
+
+**Contact:** Franck Taillandier
+
+### HoanKiemAir (French Embassy  2019-2020)
+
+**Description:**
+
+The development of permanent or temporary pedestrian areas, whether for leisure or to decrease air pollution, has become an integral part of urban planning in numerous cities around the world. Hanoi, the capital of Vietnam, began to implement its first area, around the iconic Hoan Kiem lake, a few years ago. In most cases, however, a road closure is likely to deport traffic to nearby neighborhoods with the consequences of intensifying congestion and, possibly, increasing air pollution in these areas. Because this outcome might appear counter-intuitive to most stakeholders, it is becoming more and more necessary to analyze, assess, and share the impacts of these developments in terms of traffic and pollution shifts before implementing them. In the HoanKiemAir project, we used the GAMA platform to build an agent-based model that simulates the traffic, its emissions of air pollutants, and the diffusion of these pollutants in the district of Hoan Kiem. This simulation has been designed so as to serve either as a decision support tool for local authorities or as an awareness-raising tool for the general public: thanks to its display on a physical 3D model of the district, people can effectively and very naturally interact with it at public venues. Although still in progress, the simulation is already able to reflect traffic and air pollution peaks during rush hours, allowing residents and developers to understand the impact of pedestrianization on air quality in different scenarios.
+
+**Publication:** 
+* [Duc, P.M., Chapuis, K., Drogoul, A., Gaudou, B., Grignard, A., Marilleau, N. and Nguyen-Huu, T., 2020. HoanKiemAir: simulating impacts of urban management practices on traffic and air pollution using a tangible agent-based model. In 2020 RIVF International Conference on Computing and Communication Technologies (RIVF) (pp. 1-7). IEEE.](https://ieeexplore.ieee.org/abstract/document/9140787)
+
+**Contact:** Benoit Gaudou
+
+![HKA visualisation](resources/images/project/HKA_visual.JPG)  
+
 ### CITYSCOPE (2016- )
 
 **Description:**
@@ -51,23 +81,20 @@ In this context GAMA has been used in different applications and projects since 
 **Website:** [https://www.media.mit.edu/projects/cityscope/overview/](https://www.media.mit.edu/projects/cityscope/overview/)
 
 **Contact:** Arnaud Grignard
- 
-### TSH-system project (2021-)
+
+
+### ESCAPE: Exploring by Simulation Cities Awareness on Population Evacuation (ANR 2016-2020)
 
 **Description:**
-The main objective of the project is to develop decision-making tools to support urban Transport-Spaces-Humans system planning and design.
 
-The project aims to assist in:
-1. analysing the interdependence between the urban transportation system, public space system, and their users both qualitatively and quantitatively at multiple spatial dimensions;
-2. quantifying the impact of architecture layouts and transport-land use plans;
-3. predicting the usage of different land uses, activity supports, automobile travel demands, active travel demands, and transport mode choice;
-4. supporting the selection of plan scenarios.
+A summary is available on the [ANR website](https://anr.fr/Project-ANR-16-CE39-0011).
 
-**Publication:** 
+**Publication:**
+* [Daudé, E., Chapuis, K., Taillandier, P., Tranouez, P., Caron, C., Drogoul, A., Gaudou, B., Rey-Coyrehourq, S., Saval, A., Zucker, J. D., 2019. ESCAPE: Exploring by Simulation Cities Awareness on Population Evacuation. In ISCRAM 2019 conference, Valencia, Spain.](https://hal.archives-ouvertes.fr/hal-02130387/document)
 
-**Website:** [https://nmyangliu.wixsite.com/tsh-system](https://nmyangliu.wixsite.com/tsh-system)
+**Contact:** Eric Daudé
 
-**Contact:** Liu Yang (Research Fellow in the School of Architecture, Southeast University (Nanjing, China))
+![ESCAPE Hanoi visualisation](resources/images/project/ESCAPE_hanoi.jpg)  
 
 
 ### LittoSIM / LittoGEN / LittoKong (2015-)
@@ -86,34 +113,6 @@ The LittoSIM project has been extended on several other case studies in France (
 **Website:** [https://littosim.hypotheses.org/](https://littosim.hypotheses.org/)
 
 **Contact:** Nicolas Bécu and Marion Amalric
-
-
-### ESCAPE: Exploring by Simulation Cities Awareness on Population Evacuation (ANR 2016-2020)
-
-**Description:**
-
-A summary is available on the [ANR website](https://anr.fr/Project-ANR-16-CE39-0011).
-
-**Publication:**
-* [Daudé, E., Chapuis, K., Taillandier, P., Tranouez, P., Caron, C., Drogoul, A., Gaudou, B., Rey-Coyrehourq, S., Saval, A., Zucker, J. D., 2019. ESCAPE: Exploring by Simulation Cities Awareness on Population Evacuation. In ISCRAM 2019 conference, Valencia, Spain.](https://hal.archives-ouvertes.fr/hal-02130387/document)
-
-**Contact:** Eric Daudé
-
-![ESCAPE Hanoi visualisation](resources/images/project/ESCAPE_hanoi.jpg)  
-
-
-### HoanKiemAir (French Embassy  2019-2020)
-
-**Description:**
-
-The development of permanent or temporary pedestrian areas, whether for leisure or to decrease air pollution, has become an integral part of urban planning in numerous cities around the world. Hanoi, the capital of Vietnam, began to implement its first area, around the iconic Hoan Kiem lake, a few years ago. In most cases, however, a road closure is likely to deport traffic to nearby neighborhoods with the consequences of intensifying congestion and, possibly, increasing air pollution in these areas. Because this outcome might appear counter-intuitive to most stakeholders, it is becoming more and more necessary to analyze, assess, and share the impacts of these developments in terms of traffic and pollution shifts before implementing them. In the HoanKiemAir project, we used the GAMA platform to build an agent-based model that simulates the traffic, its emissions of air pollutants, and the diffusion of these pollutants in the district of Hoan Kiem. This simulation has been designed so as to serve either as a decision support tool for local authorities or as an awareness-raising tool for the general public: thanks to its display on a physical 3D model of the district, people can effectively and very naturally interact with it at public venues. Although still in progress, the simulation is already able to reflect traffic and air pollution peaks during rush hours, allowing residents and developers to understand the impact of pedestrianization on air quality in different scenarios.
-
-**Publication:** 
-* [Duc, P.M., Chapuis, K., Drogoul, A., Gaudou, B., Grignard, A., Marilleau, N. and Nguyen-Huu, T., 2020. HoanKiemAir: simulating impacts of urban management practices on traffic and air pollution using a tangible agent-based model. In 2020 RIVF International Conference on Computing and Communication Technologies (RIVF) (pp. 1-7). IEEE.](https://ieeexplore.ieee.org/abstract/document/9140787)
-
-**Contact:** Benoit Gaudou
-
-![HKA visualisation](resources/images/project/HKA_visual.JPG)  
 
 
 ### ACTEUR: Cognitive Territorial Agents for the Study of Urban Dynamics and Risks (ANR 2014-2018)
