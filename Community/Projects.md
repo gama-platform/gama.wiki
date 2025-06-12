@@ -9,7 +9,20 @@ Interested readers can also have a look at [the page listing the Ph.D. theses an
 ## Projects
 
 
-### SIMPLE (2023-2027 )
+### SLAM-B: Scenario Labs and Integrated Assessment Modelling for Bioeconomy Development (2023-2028)
+
+**Description:**
+
+To achieve carbon neutrality by 2050, the SLAM-B project aims to develop a sustainable bioeconomy by leveraging Integrated Assessment and Modelling (IAMs). By uniting French researchers, SLAM-B will collaboratively design a bioeconomy based on agroecology, examining various bioeconomic forces. The project is structured into three work packages: WP1 will enhance the MAELIA platform with new simulation modules; WP2 will establish six scenario labs across diverse regions to demonstrate the practical utility of IAMs; and WP3 will apply IAMs at national and European scales to assess bioeconomy potentials. With over 90 researchers from various institutions contributing their expertise, SLAM-B will tackle major scientific challenges, ultimately enhancing the understanding of transitional pathways towards a sustainable bioeconomy and providing valuable insights for policymakers. 
+
+**Website:** [https://www.slamb.fr/eng/](https://www.slamb.fr/eng/)
+
+**Contact:** Olivier Therond, Lorie Hamelin, Bernard Kurek, Manon Dardonville.
+
+![image](https://github.com/user-attachments/assets/7a4b0b0f-65ba-4246-8b2b-af7ba37dba22)
+
+
+### SIMPLE: Sustainability Issues Metaverse for building Participatory Learning Environments (2023-2027)
 
 **Description:**
 
@@ -23,6 +36,21 @@ The general objective of SIMPLE is to develop a coherent, persistent, multilingu
 **Website:** [https://project-simple.eu/](https://project-simple.eu/)
 
 **Contact:** Alexis Drogoul
+
+![image](https://github.com/user-attachments/assets/ac29152f-3874-4628-a766-422576d0b5de)
+
+### Moov'Hanoi (2023-2026)
+
+**Description:**
+
+Hanoi, like many rapidly urbanizing cities in Asia, faces significant mobility challenges due to its high population growth, reliance on private vehicles, and underdeveloped public transport systems. This paper presents an agent-based model developed to simulate multimodal urban traffic within the complex environment of Hanoi, Vietnam. As part of the Moov’Hanoi project, our model integrates geographic data, public transport schedules, and population mobility surveys to create a virtual environment for testing various urban mobility scenarios. The model simulates individual travelers, multiple transportation modes (including motorbikes, cars, buses, and metro), and their interactions within Hanoi’s urban landscape.
+
+**Publication:** 
+* [Tuan, N. T., Taillandier, P., Langlet, I., Bisbau, M., Grignard, A., & Drogoul, A. (2024, November). Moov'Hanoi: A Data-Driven Agent-Based Model for Simulating Multimodal Urban Mobility in Hanoi. In GAMA Days 2024.](https://ird.hal.science/ird-04889289v1)
+
+**Contact:** 
+
+![image](https://github.com/user-attachments/assets/b4d26b57-f006-42b0-babc-03810ab3d930)
  
 ### TSH-system project (2021-)
 
