@@ -26,6 +26,8 @@ To achieve carbon neutrality by 2050, the SLAM-B project aims to develop a susta
 
 **Description:**
 
+The project “Sustainability Issues and Metaverse for Building Participatory Learning Environments” (SIMPLE) aims at designing teaching methods using innovative combinations of serious games, scientific models and virtual reality activities to give every child access to evidence- based knowledge and experiential learning about environmental issues in the classroom.
+
 The general objective of SIMPLE is to develop a coherent, persistent, multilingual set of 3D virtual universes (VUs) to raise the awareness of young audiences on environmental issues and bridge the gap between scientists, education experts, young citizens, CSOs and local authorities of the Lower Mekong countries. These VUs will share the same technological underpinnings and pedagogical methods, but will be dedicated, in each country of implementation, to a specific case study. 
 
 **Publication:** 
