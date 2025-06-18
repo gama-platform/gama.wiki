@@ -1,19 +1,9 @@
-[//]: # (startConcept|runtime_and_schedulers)
-[//]: # (keyword|concept_scheduler)
 # Runtime Concepts
 
 When a model is being simulated, a number of algorithms are applied, for instance, to determine the order in which to run the different agents, or the order in which the initialization of agents is performed, etc. This section details some of them, which can be important when building models and understanding how they will be effectively simulated.
 
-
-## Table of contents 
-
-* [Simulation initialization](#simulation-initialization)
-* [Agents Creation](#agents-creation)
-* [Agents Step](#agents-step)
-* [Schedule Agents](#schedule-agents)
-
-
 ## Simulation initialization
+
 Once the user launches an experiment, GAMA starts by creating an experiment agent that will manage the initialization of the simulation(s). For each simulation, first, it creates a [`world` agent](GlobalSpecies).
 
 It initializes all its attributes with their init values. This includes its `shape` (that will be used as the environment of the simulation).
@@ -22,10 +12,8 @@ If a species of type [grid](GridSpecies) exists in the model, agents of this spe
 
 Finally, the `init` statement of the `global` is executed. It should include the creation of all the other agents of [regular species](RegularSpecies) of the simulation. After their creation and initialization, they are added to the list `members` of the `world` (that contains all the micro-agents of the `world`).
 
-[//]: # (keyword|concept_optimization)
-[//]: # (keyword|statement_create)
-[//]: # (keyword|concept_init)
 ## Agents Creation
+
 Except for [`grid`](GridSpecies) agents, other agents are created using the [`create` statement](Statements#create). It is used to allocate memory for each agent and to initialize all its attributes.
 
 If no explicit initialization exists for an attribute, it will get the default value corresponding to its [type](DataTypes).
@@ -37,8 +25,8 @@ The initialization of an attribute can be located at several places in the code;
 3. in the `init` block of the species.
 4. in the embedded block of the `create` statement.
 
-[//]: # (keyword|concept_cycle)
 ## Agents Step
+
 When an agent is asked to _step_, it means that it is expected to:
 
 1. update its variables (facet `update` in the variable declaration), 
@@ -74,7 +62,6 @@ The global scheduling of agents is then simply the application of this previous 
 
 To influence this schedule, then, one possible way is to change the way populations compute their lists of agents to schedule, which can be done in a model by providing custom definitions to the `schedules` facet of one or several species.
 
-[//]: # (keyword|concept_random)
 A practical application of this facet is to reduce simulation artifacts created by the default scheduling of populations, which is sequential (i.e., their agents are executed in turn in their order of creation). To enable pseudo-parallel scheduling based on a random scheduling recomputed at each step, one simply has to define the corresponding species as in the following example:
 
 ```gaml
@@ -128,5 +115,3 @@ species my_scheduler schedules: [world]; // ... but schedules itself again as a 
 ```
 
 Note that `schedules` facet will not be taken into account when it is added to the `global`. It is thus not possible to unschedule the `world` agent.
-
-[//]: # (endConcept|runtime_and_schedulers)
