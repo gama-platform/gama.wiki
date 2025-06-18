@@ -24,8 +24,6 @@ The hierarchy of types in GAML (only primitive and complex types are displayed h
 ```
 bool (0) -> false
 ```
-[Top of the page](#types)
-
 
 ### float
 * **Definition:** primitive datatype holding floating point values, its absolute value is comprised between 4.9E-324 and 1.8E308.
@@ -36,8 +34,6 @@ bool (0) -> false
 ```
 float (12) -> 12.0
 ```
-[Top of the page](#types)
-
 
 ### int
 * **Definition:** primitive datatype holding integer values comprised between -2147483648 and 2147483647 (i.e. between `-2^31` and `2^31 - 1`.
@@ -48,8 +44,6 @@ float (12) -> 12.0
 ```
 int (234.5) -> 234.
 ```
-[Top of the page](#types)
-
 
 ### string
 * **Definition:** a datatype holding a sequence of characters.
@@ -57,11 +51,6 @@ int (234.5) -> 234.
 * **Litteral declaration:** a sequence of characters enclosed in quotes, like 'this is a string' . If one wants to literally declare strings that contain quotes, one has to double these quotes in the declaration. Strings accept escape characters like `\n` (newline), `\r` (carriage return), `\t` (tabulation), as well as any Unicode character (`\uXXXX`).
 * **Other declarations:** see string
 * **Example:** see [string operators](OperatorsAA#strings-related-operators).
-
-[Top of the page](#types)
-
-
-
 
 
 ## Complex built-in types
@@ -88,8 +77,6 @@ bool fileTextReadable <- fileText.readable;
 * **Comments:** This datatype is barely used since species name can be directly used as datatypes themselves.
 * **Declaration:** the agent casting operator can be applied to any unknown object to cast it as an agent.
 
-[Top of the page](#types)
-
 
 ### container
 * **Definition:** a generic datatype that represents a collection of data.
@@ -104,8 +91,6 @@ container c  <- map ["x"::5, "y"::12];
 container c  <- list species1;
 ```
 
-[Top of the page](#types)
-
 ### conversation
 * **Definition:** a datatype that represents a conversation between agents in a  FIPA-ACL interaction. It contains in particular all the exchanged messages.
 * **Built-in attributes:**
@@ -114,8 +99,6 @@ container c  <- list species1;
   * initiator (type = agent): the agent that has initiated this conversation
   * participants (type = list of agents): the list of agents that participate to this conversation
   * ended (type = bool): whether this conversation has ended or not 
-
-[Top of the page](#types)
 
 ### date
 * **Definition:** a datatype that represents a date (day, month, year, and time). Any date variable can be created in the model. 2 built-in variables exist in a model: `starting_date` (containing the date at the start of the simulation), `current_date` (the date at the current step of the simulation, it is updated automatically from `starting_date`, `step` and `time`). In addition, the constant `#now` contains the current (real) date. Many operators can be used on dates (such as `+`, `-`, `add_years`...).
@@ -160,7 +143,6 @@ container c  <- list species1;
 * **Note:** date creation format has been defined in an ISO norm. More examples can be found here: [https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns)
 * **See also**: [Date operators](OperatorsAA#date-related-operators)
 
-[Top of the page](#types)
 
 ###  field
 * **Definition:** Fields are two-dimensional matrices holding float values. They can be easily created from arbitrary sources (grid, raster or DEM files, matrices grids) and of course by hand. The values they hold are accessible by agents like grids are, using their current location. They can be the target of the 'diffuse' statement and can be displayed using the 'mesh' layer definition. As such, they represent a lightweight alternative to grids, as they hold spatialized discrete values without having to build agents, which can be particularly interesting for models with large raster data. Several fields can of course be defined, and it makes sense to define them in the global section as, for the moment, they cover by default the whole environment, exactly like grids, and are created alongside them.
@@ -237,9 +219,6 @@ write(properties(a_string)) // returns a property file which is available for wr
 
 ```
 
-[Top of the page](#types)
-
-
 ### geometry
 * **Definition:** a datatype that represents a vector geometry, i.e. a list of georeferenced points.
 * **Built-in attributes:**
@@ -263,9 +242,6 @@ write(properties(a_string)) // returns a property file which is available for wr
 geometry varGeom <- circle(5);
 geometry polygonGeom <- polygon([{3,5}, {5,6},{1,4}]);
 ```
-
-[Top of the page](#types)
-
 
 ### graph
 * **Definition:** a datatype that represents a graph composed of vertices linked by edges.
@@ -293,9 +269,6 @@ graph(a_graph)  --: a_graph
 graph(node1)    --: null
 ```
 
-[Top of the page](#types)
-
-
 ### list
 * **Definition:** a composite datatype holding an ordered collection of values.
 * **Comments:** lists are more or less equivalent to instances of ArrayList in Java (although they are backed up by a specific class). They grow and shrink as needed, can be accessed via an index (see @ or index\_of), support set operations (like union and difference), and provide the modeller with a number of utilities that make it easy to deal with collections of agents (see, for instance, shuffle, reverse,where,sort\_by,...).
@@ -310,8 +283,6 @@ list (1) -> [1]
 list<int> myList <- [1,2,3,4]; 
 myList[2] => 3
 ```
-[Top of the page](#types)
-
 
 ### map
 * **Definition:** a composite datatype holding an ordered collection of pairs (a key, and its associated value).
@@ -329,8 +300,6 @@ map (1) -> [1::1]
 map ({1,5}) -> [x::1, y::5]
 []   // empty map 
 ```
-[Top of the page](#types)
-
 
 ### matrix
 * **Definition:** a composite datatype that represents either a two-dimension array (matrix) or a one-dimension array (vector), holding any type of data (including other matrices).
@@ -352,8 +321,6 @@ matrix mat3 <- matrix([["c11","c12","c13"],["c21","c22","c23"]]);
        c12;c22
        c13;c23
 ```
-[Top of the page](#types)
-
 
 ### message
 * **Definition:** a datatype containing a message (sent during a communication, such as the one sent/received in a FIPA interaction).
@@ -377,8 +344,6 @@ matrix mat3 <- matrix([["c11","c12","c13"],["c21","c22","c23"]]);
 pair testPair <- "key"::56;
 pair<string,int> pairWithType <- "tot"::23;
 ```
-[Top of the page](#types)
-
 
 ### path
 * **Definition:** a datatype representing a path linking two agents or geometries in a graph.
@@ -412,9 +377,6 @@ path_between (a_graph, a_source, a_target) // idem with a the given graph as top
 
 ```
 
-[Top of the page](#types)
-
-
 ### point
 * **Definition:** a datatype normally holding two positive float values. Represents the absolute coordinates of agents in the model.
 * **Built-in attributes:**
@@ -429,8 +391,6 @@ path_between (a_graph, a_source, a_target) // idem with a the given graph as top
 point ([12,123.45]) -> {12.0, 123.45} 
 point (2) -> {2.0, 2.0}
 ```
-[Top of the page](#types)
-
 
 ### rgb
 * **Definition:** a datatype that represents a color in the RGB space.
@@ -456,8 +416,6 @@ rgb test <- rgb(3,5,67);                     // rgb [3,5,67]
 rgb te <- rgb(340);                            // rgb [0,1,84]
 rgb tete <- rgb(["r"::34, "g"::56, "b"::345]); // rgb [34,56,255]
 ```
-[Top of the page](#types)
-
 
 ### species
 * Definition: a generic datatype that represents a species
@@ -466,9 +424,6 @@ rgb tete <- rgb(["r"::34, "g"::56, "b"::345]); // rgb [34,56,255]
 * Comments: this datatype is actually a "meta-type". It allows to manipulate (in a rather limited fashion, however) the species themselves as any other values.
 * Litteral declaration: the name of a declared species is already a literal declaration of species.
 * Other declarations: the species casting operator, or its variant called species\_of can be applied to an agent in order to get its species.
-
-[Top of the page](#types)
-
 
 ### Species names as types
 
@@ -489,15 +444,11 @@ global {
          }
      }
 }
-entities {
-    species human {
-        human friend <- nil;
-    }
+
+species human {
+    human friend <- nil;
 }
 ```
-
-[Top of the page](#types)
-
 
 ### topology
 
@@ -516,9 +467,21 @@ entities {
   * a geometry graph: returns a graph topology which computes specifically neighborhood and distances
 More complex topologies can also be built using dedicated operators, e.g. to decompose a geometry...
 
+### unknown
 
+* **Definition:** a wildcard type representing any values whose specific type cannot be determined at compile time. Acts as a placeholder for any GAMA type when the actual type is unresolved or generic.
+* **Comment:** The `unknown` type functions as GAMA's wildcard type, quite similarly to `?` in Java generics. It's mainly used internally when the type system encounters generic parameters, untyped Java objects, or returned values that could be of any type.
 
-
+```gaml
+global {
+	unknown aBool <- true;
+	unknown aGeometry <- circle(5);
+	
+	unknown aFunction {
+		return flip(0.5) ? "a string" : 42;
+	}
+}
+```
 
 ## Defining custom types
 
