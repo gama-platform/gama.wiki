@@ -4,9 +4,9 @@
 
 GAMA exists since 2007 and has undergone a number of changes since its first release, materialized by different versions of the platform. Although we do not maintain these versions anymore, some are still used in lectures or specific projects. This page provides a list of these versions and, for each of them, a summary of its features and a link to its documentation in PDF format.
 
-## GAMA 2024-06 (June 2024)
+## GAMA 2025-06 (June 2025)
 
-GAMA 2024-06 is the current recommended version. It is the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users as the release cycle is now more regular than it used to be. This version went through some internal cleanup and as the previous one focuses on improving stability and adding functionalities for bigger models.
+GAMA 2025-06 is the current recommended version. It is the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users. This release brings major upgrades to the modeling language and core platform, including numerous new GAML operators, enhanced error handling, and improved server and headless capabilities. Significant work has been done on the user interface, installer, and build system, and the model library has been expanded with new examples and better documentation. Altogether, these changes make GAMA more robust, flexible, and ready for larger and more complex simulations.
 
 
 ## GAMA 1.9.3 (January 2024)
