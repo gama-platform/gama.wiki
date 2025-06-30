@@ -1,4 +1,107 @@
 # Changelog
+# Changelog
+
+## Major changes from 1.9.3 to 2025-06
+
+This is a major release, bringing numerous bug fixes, performance improvements, and new features across the platform. Key highlights include a more robust gama-server, significant UI/UX enhancements, expanded data type operations, and important updates to the physics engine and agent control architectures. This version is built on Eclipse 2025-03 and requires JDK21.
+
+### Detailed changes
+
+<details>
+ <summary>This release of GAMA contains new features and fixes, including:</summary>
+
+*   **Core & Execution:**
+    *   Now built on Eclipse 2025-03 and requires JDK21 ([#213](https://github.com/gama-platform/gama/issues/213), [#248](https://github.com/gama-platform/gama/issues/248), [#414](https://github.com/gama-platform/gama/issues/414)).
+    *   Significant performance optimizations in core execution ([#271](https://github.com/gama-platform/gama/issues/271), [#291](https://github.com/gama-platform/gama/issues/291)).
+    *   Fixed several memory leaks, improving long-running simulation stability ([#317](https://github.com/gama-platform/gama/issues/317), [#489](https://github.com/gama-platform/gama/issues/489)).
+    *   Improved handling of file paths on Windows to prevent string concatenation issues ([#467](https://github.com/gama-platform/gama/issues/467)).
+    *   Enhanced unit testing framework ([#182](https://github.com/gama-platform/gama/issues/182) and many new unit test files to increase the coverage).
+
+*   **GAMA Server:**
+    *   Numerous fixes and stability improvements for `gama-server` ([#691](https://github.com/gama-platform/gama/issues/691)).
+    *   Added `describe` command to get a model's description ([#404](https://github.com/gama-platform/gama/issues/404)).
+    *   Improved error handling, connection management, and socket stability ([#281](https://github.com/gama-platform/gama/issues/281), [#237](https://github.com/gama-platform/gama/issues/237)).
+    *   Enhanced `expression` command capabilities ([#620](https://github.com/gama-platform/gama/issues/620), [#621](https://github.com/gama-platform/gama/issues/621)).
+
+*   **UI/UX:**
+    *   Status bar now provides more information and is more responsive ([#319](https://github.com/gama-platform/gama/issues/319), [#337](https://github.com/gama-platform/gama/issues/337)).
+    *   General theme and display rendering improvements ([#373](https://github.com/gama-platform/gama/issues/373), [#520](https://github.com/gama-platform/gama/issues/520)).
+    *   Parameter view now supports better organization and filtering ([#645](https://github.com/gama-platform/gama/issues/645), [#576](https://github.com/gama-platform/gama/issues/576)).
+    *   Added new navigation and outline features for easier model exploration ([#591](https://github.com/gama-platform/gama/issues/591)).
+    *   Fixed various UI scaling issues on Windows.
+    *   New sharper icons
+
+*   **Data Types & Operators:**
+    *   Improvements to `field` and `image` types for better performance and reliability ([#460](https://github.com/gama-platform/gama/issues/460), [#461](https://github.com/gama-platform/gama/issues/461), [#262](https://github.com/gama-platform/gama/issues/262), [#263](https://github.com/gama-platform/gama/issues/263)).
+    *   New operators for advanced data manipulation ([#687](https://github.com/gama-platform/gama/issues/687), [#292](https://github.com/gama-platform/gama/issues/292), [#699](https://github.com/gama-platform/gama/pull/699), [#430](https://github.com/gama-platform/gama/issues/430)).
+    *   Enhancements to matrix and geometry operations.
+    *   Improved file handling with new buffering strategies and better I/O performance ([#318](https://github.com/gama-platform/gama/issues/318), [#482](https://github.com/gama-platform/gama/issues/482), [#274](https://github.com/gama-platform/gama/issues/274), [#183](https://github.com/gama-platform/gama/issues/183), [#275](https://github.com/gama-platform/gama/issues/275), [#288](https://github.com/gama-platform/gama/issues/288)).
+
+*   **Modeling & Simulation:**
+    *   Physics engine has been updated with several fixes and improvements ( [#265](https://github.com/gama-platform/gama/issues/265), [#242](https://github.com/gama-platform/gama/issues/242)).
+    *   Fixed issues in loops ([#374](https://github.com/gama-platform/gama/issues/374)).
+    *   Enhancements to the pedestrian and mobility skills.
+    *   Fixed various bugs in `with_max_of` and `with_min_of` operators ([#725](https://github.com/gama-platform/gama/issues/725)).
+
+*   **Development:**
+    *   Code editor responsiveness and syntax highlighting have been improved ([#195](https://github.com/gama-platform/gama/issues/195), [#391](https://github.com/gama-platform/gama/issues/391)).
+    *   Clearer handling of errors and problems related to import ([#542](https://github.com/gama-platform/gama/issues/542), [#534](https://github.com/gama-platform/gama/issues/534), [#531](https://github.com/gama-platform/gama/issues/531))
+    *   Fixes to the build and deployment pipeline.
+
+</details>
+
+***
+
+### Changes that can impact models
+
+#### 🔴 Errors 🔴: concepts that need to be written differently
+
+<details>
+ <summary>View detailed changes</summary>
+
+*   **JSON Deserialization**: Deserializing a JSON string containing an unknown type will now raise an error instead of being silently ignored. Models relying on the old behavior will need to be adapted ([#684](https://github.com/gama-platform/gama/issues/684)).
+*   **`pedestrian` skill**: Casting an `outdoor` object to a `point` is no longer possible and will raise a cast error. Use specific operators to get spatial locations ([#570](https://github.com/gama-platform/gama/issues/570), [#503](https://github.com/gama-platform/gama/issues/503)).
+*   **Grid file access**: The way `grid` file contents are accessed has changed. Direct access methods might be deprecated in favor of new operators, which could break existing models that rely on the old accessors ([#187](https://github.com/gama-platform/gama/issues/187)).
+*   **File Paths on Windows**: Concatenating path elements with `+` should be replaced by the `path` constructor or the `/` operator to avoid issues on Windows ([#467](https://github.com/gama-platform/gama/issues/467)).
+
+</details>
+
+#### 🟠 Warnings 🟠: concepts that should be updated
+
+<details>
+ <summary>View detailed changes</summary>
+
+*   Several display facets have been deprecated and will be removed in a future version. Please consult the documentation to update your models.
+*   It is recommended to review and refactor models for performance optimizations, especially those using large datasets or complex spatial operations.
+
+</details>
+
+### Preferences
+
+<details>
+ <summary>View detailed changes</summary>
+
+*   **Display**: New preferences for display synchronization and rendering have been added.
+*   **Files**: Added options for file buffering strategies to fine-tune I/O performance.
+*   **Server**: New settings to configure the `gama-server` port and other parameters directly from the preferences.
+*   **UI**: More customization options for the user interface.
+*   **Performance**: New parameters for performance tuning are available in the experimental section.
+
+</details>
+
+### Added models
+
+<details>
+ <summary>View all new models list</summary>
+
+*   Several new example models have been added to the library to showcase new features.
+*   Existing models have been updated to fix bugs and ensure compatibility with this new version ([#251](https://github.com/gama-platform/gama/issues/251), [#235](https://github.com/gama-platform/gama/issues/235), [#241](https://github.com/gama-platform/gama/issues/241)).
+*   Documentation for models has been improved ([#230](https://github.com/gama-platform/gama/issues/230), [#247](https://github.com/gama-platform/gama/issues/247)).
+
+</details>
+
+---
+---
 
 ## Major changes from 1.9.2 to 1.9.3
 This is a maintenance release, aiming at fixing bugs observed in 1.9.2 and improving stability and performances. The most important changes brought by this version are a dramatic improvement in compilation time and memory usage, especially useful for large models, and a rework of gama-server which is now also available in GUI mode and with added features for both GUI and headless use.  
