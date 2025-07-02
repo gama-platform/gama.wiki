@@ -79,7 +79,7 @@ global {
 [Regular species](RegularSpecies) can be declared with the keyword `species`. You can declare several regular species, and they all have to be named. A species defines its [attributes](RegularSpecies#declaration), [actions and behaviors](DefiningActionsAndBehaviors) and [aspects](RegularSpecies#the-aspect-statement).
 ```
 species nameOfSpecies {
-	// definition of your species attributes, actions and behaviors and aspects
+	// definition of your species attributes, actions, behaviors and aspects
 }
 ```
 Note that the possibility to define the species _after_ the `global` definition is actually a convenience: these species are micro-species of the model species and, hence, could be perfectly defined as nested species of `global`. For instance:
