@@ -83,7 +83,7 @@ A large number of elements of the gaml langage that were considered deprecated h
   - `path_from_nodes` &rarr; use `compute_path` with `nodes` facet
   - `speed_choice` &rarr; removed
   - `lane_choice` &rarr; use `choose_lane` instead
-- **Skills:**
+- **Names:**
   - `advanced_driving` &rarr; renamed to `driving`
   - `skill_road` &rarr; renamed to `road_skill`
   - `skill_road_node` &rarr; renamed to `intersection`
@@ -99,9 +99,10 @@ A large number of elements of the gaml langage that were considered deprecated h
 ---
 
 ###### **Communicating/FIPA Skill**
+- **Names:**
+  - `communicating` skill &rarr; use `fipa` skill instead
 - **Actions:**
   - `send` in `fipa` &rarr; use `start_conversation`
-  - `communicating` skill &rarr; use `fipa` skill instead
 
 ---
 
@@ -214,7 +215,7 @@ A large number of elements of the gaml langage that were considered deprecated h
 ---
 
 ###### **Diffusion Statement**
-- **Keyword:**
+- **Name:**
   - `diffusion` keyword &rarr; use `diffuse`
 
 ---
