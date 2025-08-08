@@ -71,171 +71,165 @@ A large number of elements of the gaml langage that were considered deprecated h
 ##### In skills
 
 ###### **Driving Skill**
-**Variables:**
-- `real_speed` &rarr; use `speed` instead
-- `targets` (list of points) &rarr; removed
-- `security_distance_coeff`, `min_security_distance` &rarr; use `safety_distance_coeff`, `min_safety_distance`
-- `current_lane` &rarr; removed, no replacement
-- `on_linked_road` &rarr; use `using_linked_road` instead
-- `proba_lane_change_up`, `proba_lane_change_down` &rarr; use MOBIL model parameters
-
-**Actions:**
-- `advanced_follow_driving` &rarr; removed
-- `path_from_nodes` &rarr; use `compute_path` with `nodes` facet
-- `speed_choice` &rarr; removed
-- `lane_choice` &rarr; use `choose_lane` instead
-
-**Skills:**
-- `advanced_driving` &rarr; renamed to `driving`
-- `skill_road` &rarr; renamed to `road_skill`
-- `skill_road_node` &rarr; renamed to `intersection`
-
-**Other:**
-- `unregister` action in `road` skill &rarr; use `unregister` of the driving skill
+- **Variables:**
+  - `real_speed` &rarr; use `speed` instead
+  - `targets` (list of points) &rarr; removed
+  - `security_distance_coeff`, `min_security_distance` &rarr; use `safety_distance_coeff`, `min_safety_distance`
+  - `current_lane` &rarr; removed, no replacement
+  - `on_linked_road` &rarr; use `using_linked_road` instead
+  - `proba_lane_change_up`, `proba_lane_change_down` &rarr; use MOBIL model parameters
+- **Actions:**
+  - `advanced_follow_driving` &rarr; removed
+  - `path_from_nodes` &rarr; use `compute_path` with `nodes` facet
+  - `speed_choice` &rarr; removed
+  - `lane_choice` &rarr; use `choose_lane` instead
+- **Skills:**
+  - `advanced_driving` &rarr; renamed to `driving`
+  - `skill_road` &rarr; renamed to `road_skill`
+  - `skill_road_node` &rarr; renamed to `intersection`
+- **Other:**
+  - `unregister` action in `road` skill &rarr; use `unregister` of the driving skill
 
 ---
 
 ###### **Moving Skill**
-**Variables:**
-- `destination` &rarr; removed
+- **Variables:**
+  - `destination` &rarr; removed
 
 ---
 
 ###### **Communicating/FIPA Skill**
-**Actions:**
-- `send` in `fipa` &rarr; use `start_conversation`
-- `communicating` skill &rarr; use `fipa` skill instead
+- **Actions:**
+  - `send` in `fipa` &rarr; use `start_conversation`
+  - `communicating` skill &rarr; use `fipa` skill instead
 
 ---
 
 ###### **Database Skill**
-**Actions:**
-- `timeStamp` &rarr; use `gama.machine_time` variable
+- **Actions:**
+  - `timeStamp` &rarr; use `gama.machine_time` variable
 
 ---
 
 ###### **Grid Context**
-**Variables:**
-- `neighbours` &rarr; use `neighbors` instead
+- **Variables:**
+  - `neighbours` &rarr; use `neighbors` instead
 
 ---
 
-## In statements
+##### In statements
 
 ###### **Display Statement**
-**Facets:**
-- `refresh_every` &rarr; use `refresh: every(n)`
-- `focus` &rarr; insert `camera default target: the_agent;` in layer definitions (not available in Java2D)
-- `synchronized` &rarr; now a property of `output`, not per-view
-- `scale` &rarr; always displayed, facet removed
-- `draw_env` &rarr; use `axes`
-- `ambient_light`, `diffuse_light`, `draw_diffuse_light` &rarr; use `light` statement
-- Camera facets: `camera_pos`, `camera_location`, `camera_target`, `camera_look_pos`, `camera_orientation`, `camera_up_vector`, `camera_lens`, `camera_interaction` &rarr; use `camera` statement
-- `rotate` &rarr; removed
+- **Facets:**
+  - `refresh_every` &rarr; use `refresh: every(n)`
+  - `focus` &rarr; insert `camera default target: the_agent;` in layer definitions (not available in Java2D)
+  - `synchronized` &rarr; now a property of `output`, not per-view
+  - `scale` &rarr; always displayed, facet removed
+  - `draw_env` &rarr; use `axes`
+  - `ambient_light`, `diffuse_light`, `draw_diffuse_light` &rarr; use `light` statement
+  - Camera facets: `camera_pos`, `camera_location`, `camera_target`, `camera_look_pos`, `camera_orientation`, `camera_up_vector`, `camera_lens`, `camera_interaction` &rarr; use `camera` statement
+  - `rotate` &rarr; removed
 
---
+---
 
 ###### **Monitor Statement**
-**Facets:**
-- `refresh_every` &rarr; use `refresh: every(n)`
+- **Facets:**
+  - `refresh_every` &rarr; use `refresh: every(n)`
 
 ---
 
 ###### **Permanent Statement**
-**Facets:**
-- `layout`, `toolbars`, `tabs` &rarr; use `layout` statement
-- `synchronized` &rarr; removed
+- **Facets:**
+  - `layout`, `toolbars`, `tabs` &rarr; use `layout` statement
+  - `synchronized` &rarr; removed
 
 ---
 
 ###### **Do Statement**
-**Facets:**
-- `returns` &rarr; assign result directly to variable
+- **Facets:**
+  - `returns` &rarr; assign result directly to variable
 
 ---
 
 ###### **Save Statement**
-**Facets:**
-- `type` &rarr; use `format`
-- `with` &rarr; use `attributes`
+- **Facets:**
+  - `type` &rarr; use `format`
+  - `with` &rarr; use `attributes`
 
 ---
 
 ###### **Draw Statement**
-**Facets:**
-- `rounded` &rarr; use `squircle` operator for rounded circles
-- `bitmap` &rarr; use `perspective`
-- `empty` &rarr; use `wireframe`
+- **Facets:**
+  - `rounded` &rarr; use `squircle` operator for rounded circles
+  - `bitmap` &rarr; use `perspective`
+  - `empty` &rarr; use `wireframe`
 
 ---
 
 ###### **Variable Declarations**
-**Facets:**
-- `value` &rarr; use `update`
-- `category`, `parameter` facets &rarr; use `parameter` statement and `category` facet in `experiment`
-- `size`, `fill_with` facets (container variables) &rarr; use `matrix_with(size, fill_with)` or `list_with(size, fill_with)`
+- **Facets:**
+  - `value` &rarr; use `update`
+  - `category`, `parameter` facets &rarr; use `parameter` statement and `category` facet in `experiment`
+  - `size`, `fill_with` facets (container variables) &rarr; use `matrix_with(size, fill_with)` or `list_with(size, fill_with)`
 
 ---
 
 ###### **Solve Statement**
-**Facets:**
-- `integrated_times`, `integrated_values` &rarr; use `t[]`, `S[]`, `I[]`
-- `step` &rarr; use `steps_size`
+- **Facets:**
+  - `integrated_times`, `integrated_values` &rarr; use `t[]`, `S[]`, `I[]`
+  - `step` &rarr; use `steps_size`
 
 ---
 
 ###### **Image Layer Statement**
-**Facets:**
-- `file` &rarr; pass image file directly to default facet
-- `matrix` &rarr; pass matrix directly or use `field`/`mesh` layer statement
+- **Facets:**
+  - `file` &rarr; pass image file directly to default facet
+  - `matrix` &rarr; pass matrix directly or use `field`/`mesh` layer statement
 
 ---
 
 ###### **Chart Layer Statement**
-**Facets:**
-- `tick_font_size`, `tick_font_style` &rarr; use font in `tick_font`
-- `label_font_size`, `label_font_style` &rarr; use font in `label_font`
-- `legend_font_size`, `label_font_style` &rarr; use font in `legend_font`
-- `title_font_size`, `label_font_style` &rarr; use font in `title_font`
+- **Facets:**
+  - `tick_font_size`, `tick_font_style` &rarr; use font in `tick_font`
+  - `label_font_size`, `label_font_style` &rarr; use font in `label_font`
+  - `legend_font_size`, `label_font_style` &rarr; use font in `legend_font`
+  - `title_font_size`, `label_font_style` &rarr; use font in `title_font`
 
 ---
 
-**Grid Layer Statement** 
-**Facets:**
-- `lines` &rarr; use `border`
-- `draw_as_dem`, `dem` &rarr; use `elevation`
-- `empty` &rarr; use `wireframe`
+###### **Grid Layer Statement** 
+- **Facets:**
+  - `lines` &rarr; use `border`
+  - `draw_as_dem`, `dem` &rarr; use `elevation`
+  - `empty` &rarr; use `wireframe`
 
 ###### **Light Statement**
-**Facets:**
-- `position` &rarr; use `location`
-- `spot_angle` &rarr; use `angle`
-- `color` &rarr; use `intensity`
-- `draw_light` &rarr; use `show`
-- `update` &rarr; use `dynamic`
+- **Facets:**
+  - `position` &rarr; use `location`
+  - `spot_angle` &rarr; use `angle`
+  - `color` &rarr; use `intensity`
+  - `draw_light` &rarr; use `show`
+  - `update` &rarr; use `dynamic`
 
 ---
 
-###### **Statements**
-- `diffusion` keyword &rarr; use `diffuse`
+###### **Diffusion Statement**
+- **Keyword:**
+  - `diffusion` keyword &rarr; use `diffuse`
 
 ---
 
-## In the global
+##### In the global
 
-**Global Variables:**
-- `machine_time` &rarr; use `gama.machine_time`
-- `workspace_path` &rarr; use `gama.workspace_path` or `gama.workspace`
-
----
-
-## Operators
-
-- `with_optimizer_type` (graph, string) &rarr; use `with_shortestpath_algorithm`
-- `buffer`, `enlarged_by`, `+` (shape, map) &rarr; use those operators with (shape, distance, number_of_segments) or (shape, distance, number_of_segments, end_cap) parameters instead
-- `is_clockwise`, `change_clockwise` (geometry) &rarr; removed as all geometries now clockwise
-- `user_input` &rarr; use `user_input_dialog`, replace maps by lists of `enter()`/`choose()`
-- `as_json_string` &rarr; use `to_json`
+- **Global Variables:**
+  - `machine_time` &rarr; use `gama.machine_time`
+  - `workspace_path` &rarr; use `gama.workspace_path` or `gama.workspace`
+- **Operators:**
+  - `with_optimizer_type` (graph, string) &rarr; use `with_shortestpath_algorithm`
+  - `buffer`, `enlarged_by`, `+` (shape, map) &rarr; use those operators with (shape, distance, number_of_segments) or (shape, distance, number_of_segments, end_cap) parameters instead
+  - `is_clockwise`, `change_clockwise` (geometry) &rarr; removed as all geometries now clockwise
+  - `user_input` &rarr; use `user_input_dialog`, replace maps by lists of `enter()`/`choose()`
+  - `as_json_string` &rarr; use `to_json`
 
 
 </details>
