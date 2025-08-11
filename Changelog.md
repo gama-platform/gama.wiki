@@ -61,10 +61,7 @@ This is a major release, bringing numerous bug fixes, performance improvements, 
 <details>
  <summary>View detailed changes</summary>
 
-*   **JSON Deserialization**: Deserializing a JSON string containing an unknown type will now raise an error instead of being silently ignored. Models relying on the old behavior will need to be adapted ([#684](https://github.com/gama-platform/gama/issues/684)).
-*   **`pedestrian` skill**: Casting an `outdoor` object to a `point` is no longer possible and will raise a cast error. Use specific operators to get spatial locations ([#570](https://github.com/gama-platform/gama/issues/570), [#503](https://github.com/gama-platform/gama/issues/503)).
-*   **Grid file access**: The way `grid` file contents are accessed has changed. Direct access methods might be deprecated in favor of new operators, which could break existing models that rely on the old accessors ([#187](https://github.com/gama-platform/gama/issues/187)).
-*   **File Paths on Windows**: Concatenating path elements with `+` should be replaced by the `path` constructor or the `/` operator to avoid issues on Windows ([#467](https://github.com/gama-platform/gama/issues/467)).
+*   **Data manipulation**: Due to stricter typing rules, manipulating data, especially of containers, now requires either more explicit typing from the beginning or casting otherwise some compilation errors might appear. Overall there is no difference in what could be achieved with the language, see [#684](https://github.com/gama-platform/gama/issues/684) for example.
 
 A large number of elements of the gaml langage that were considered deprecated have been deleted, here is an exhaustive list of the changes and what you could use as a replacement:
 
