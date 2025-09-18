@@ -7,7 +7,7 @@ Models that users want to simulate in GAMA have to be written in a special langu
 
 GAML is born from the necessity to have a high-level declarative way of defining and reusing structures found in almost all agent-based models. See [here](Introduction) for more information about its background.
 
-Although this choice requires users to learn a new programming (or better, _modeling_) language, everything has been made in GAMA to support a short learning curve, so that they can become almost autonomous in a limited time (informal measures taken at the different [events centered on GAMA](Events) have shown that one day is enough to acquire sufficient skills in writing complete models in GAML).
+Although this choice requires users to learn a new programming (or better, _modeling_) language, everything has been made in GAMA to support a short learning curve, so that they can become almost autonomous in a limited time (informal measures taken at the different [events centered on GAMA](TrainingSession) have shown that one day is enough to acquire sufficient skills in writing complete models in GAML).
 
 The documentation on GAML is organized in 5 main points:
 
