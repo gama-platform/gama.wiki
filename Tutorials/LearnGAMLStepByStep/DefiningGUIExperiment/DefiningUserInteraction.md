@@ -184,8 +184,8 @@ Note that if the world is inspected (this `user_command` appears thus as a butto
 
 ### user_input
 
-[//]: # (keyword|operator_user_input)
-As it is also, sometimes, necessary to ask the user for some values (not defined as parameters), the `user_input` unary operator has been introduced. This operator takes a map [string::value] as argument (the key is the name of the chosen parameter, the value is the default value), displays a dialog asking the user for these values, and returns the same map with the modified values (if any). You can also add a text as first argument of the operator, which will be displayed as a title for your dialog popup. The dialog is modal and will interrupt the execution of the simulation until the user has either dismissed or accepted it. It can be used, for instance, in an init section like the following one to force the user to input new values instead of relying on the initial values of parameters.
+[//]: # (keyword|operator_user_input_dialog)
+As it is also, sometimes, necessary to ask the user for some values (not defined as parameters), the `user_input_dialog` unary operator has been introduced. This operator takes a map [string::value] as argument (the key is the name of the chosen parameter, the value is the default value), displays a dialog asking the user for these values, and returns the same map with the modified values (if any). You can also add a text as first argument of the operator, which will be displayed as a title for your dialog popup. The dialog is modal and will interrupt the execution of the simulation until the user has either dismissed or accepted it. It can be used, for instance, in an init section like the following one to force the user to input new values instead of relying on the initial values of parameters.
 
 Here is an example of implementation:
 
@@ -194,7 +194,7 @@ model quick_user_command_model
 
 global {
    init {
-      map values <- user_input("Choose a number of agent to create",["Number" :: 100]);
+      map values <- user_input_dialog("Choose a number of agent to create",["Number" :: 100]);
       create my_species number: int(values at "Number");
    }
 }
@@ -217,6 +217,8 @@ experiment expe type:gui {
 When running this model, you will first have to input a number:
 
 ![images/input_cmd.png](resources/images/definingGUIExperiment/input_cmd.png)
+
+A working example has also been given in the models library under **Library models -> Visualization and User Interaction -> User Interaction -> models -> User input.gaml**
 
 ## User Control Architecture
 
