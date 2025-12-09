@@ -4,7 +4,7 @@
 
 This headless mode is the _Batch_ one. 
 
-The advantage of this mode is how easily it is to prepare and launch, contrarily to the [Headless Legacy](HeadlessLegacy), this mode does not need any other file than the GAML file holding the experiment of _type_ [**batch**](BatchExperiments).
+The advantage of this mode is how easily it is to prepare and launch, contrarily to the [Headless Legacy](HeadlessLegacy), this mode does not need any other file than the GAML file holding the experiment.
 
 You can run your gama experiment with a command similar to this:
 ```bash 
