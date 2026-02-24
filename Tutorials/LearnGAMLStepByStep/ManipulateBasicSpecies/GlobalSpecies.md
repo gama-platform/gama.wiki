@@ -3,7 +3,7 @@
 [//]: # (keyword|concept_global)
 
 We will start this chapter by studying a special species: the global species. 
-In the global species, you can define the attributes, actions, and behaviors that describe the world agent. There is one unique world agent per simulation: it is this agent that is created when a user runs an experiment and that initializes the simulation through its **init** scope. The global species is a species like others and can be manipulated as them. In addition, the global species automatically inherits from several built-in variables and actions. Note that a specificity of the global species is that all its attributes can be referred by all agents of the simulation.
+In the global species, you can define the attributes, actions, and behaviors that describe the world agent. There is one unique world agent per simulation: it is this agent that is created when a user runs an experiment and that initializes the simulation through its **init** scope. The global species is a species like others and can be manipulated like them. In addition, the global species automatically inherits from several built-in variables and actions. Note that a specificity of the global species is that all its attributes and actions can be referred to by all agents of the simulation (prefixed by the `world` agent, e.g. `world.shape` refers to the shape of the `world` agent, which is the shape of the environment in which all the other agents evolve).
 
 ## Index
 
@@ -29,12 +29,12 @@ global {
 ![images/torus.png](resources/images/manipulateBasicSpecies/torus.png) 
 
 ```
-global torus:true {
+global torus: true {
 	// definition of global attributes, actions, behaviours
 }
 ```
 
-Other facets such as `control` or `schedules` are also available, but we will explain them later.
+Other facets, such as `control` or `schedules` are also available, but we will explain them later.
 
 Directly in the `global` scope, you have to declare all your global attributes (can be seen as "static members" in Java or C++). To declare them, proceed exactly as for declaring basic variables. Those attributes are accessible wherever you want inside the species scope.
 
@@ -44,7 +44,7 @@ Directly in the `global` scope, you have to declare all your global attributes (
 [//]: # (keyword|concept_geometry)
 [//]: # (keyword|type_geometry)
 [//]: # (keyword|concept_dimension)
-In the global context, you have to define the size and shape for your environment. In fact, an attribute already exists for the global species (inherited from agent): it's called **`shape`**, and its type is a [`geometry`](DataTypes#geometry). By default, `shape` is equal to a 100m*100m square. You can change the geometry of the shape by initializing it with another value:
+In the global context, you have to define the size and shape of your environment. In fact, an attribute already exists for the global species (inherited from agent): it's called **`shape`**, and its type is a [`geometry`](DataTypes#geometry). By default, `shape` is equal to a 100m*100m square. You can change the geometry of the shape by initializing it with another value:
 
 ```
 geometry shape <- circle(50#mm);
@@ -54,7 +54,7 @@ geometry shape <- polygon([{1°m,2°m},{3°m,50°cm},{3.4°m,60°dm}]);
 
 Note that the final shape of the world will always be a rectangle equal to the envelope of the geometry provided. 
 
-nb: there are just examples. Try to avoid mixing dimensions! If no dimensions are specified, it will be meter by default.
+nb: There are just examples. Try to avoid mixing dimensions! If no dimensions are specified, it will be meter by default.
 
 ## Built-in attributes
 
@@ -95,7 +95,7 @@ global {
 [//]: # (keyword|concept_time)
 ### `time`
 
-* float, read-only, represents the current simulated time in seconds (the default unit). It is the time in the model time. Begins at zero. Basically, we have:   **time = cycle `*` step**  .
+* float, read-only, represents the current simulated time in seconds (the default unit). It is the time in the model time. Begins at zero. Basically, we have:   **time = cycle `*` step**.
 
 ```
 global {
@@ -109,7 +109,7 @@ To learn more about time, please read the [recipe about dates](ManipulateDates).
 
 ### `starting_date` and `current_date`
 
-* date, represent the starting date (resp. the current date) of the simulation. The `current_date` is updated from the `starting_date` by the value `step` at each simulation step.
+* date, represents the starting date (resp. the current date) of the simulation. The `current_date` is updated from the `starting_date` by the value `step` at each simulation step.
 
 To learn more about time, please read the [recipe about dates](ManipulateDates).
 
@@ -132,12 +132,12 @@ To learn more about time, please read the [recipe about dates](ManipulateDates).
 
 ### `seed`
 
-* float, the seed of the random number generator. It will influence the set of random numbers that will be generated all over the simulation. 2 simulations of a model with the same parameters' values should behave identically when the seed is set to the same value. If it is not redefined by the modeler, it will be chosen randomly.
+* float, the seed of the random number generator. It will influence the set of random numbers that will be generated all over the simulation. 2 simulations of a model with the same parameter values should behave identically when the seed is set to the same value. If it is not redefined by the modeler, it will be chosen randomly.
 
 
 ### `agents`
 
-* list, read-only, returns a list of all the agents of the model that are considered as "active" (i.e. all the agents with behaviors, excluding the places). Note that obtaining this list can be quite time consuming, as the world has to go through all the species and get their agents before assembling the result. For instance, instead of writing something like:
+* list, read-only, returns a list of all the agents of the model that are considered as "active" (i.e. all the agents with behaviors, excluding the places). Note that obtaining this list can be quite time-consuming, as the world has to go through all the species and get their agents before assembling the result. For instance, instead of writing something like:
 
 ```
 ask agents of_species my_species {
@@ -176,7 +176,7 @@ global {
 
 [//]: # (keyword|concept_die)
 ### `die`
-* stops the simulation (in fact it kills the simulation). 
+* stops the simulation (in fact, it kills the simulation). 
 ```
 global {
     ...
