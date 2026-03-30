@@ -8,7 +8,7 @@ This mode is able to run one or a finite set of simulations. Those simulations, 
 ## Easy mode
 
 If you just want to run one experiment of a file, with default parameters and stop it at a given step, there is a simplified way of doing so that doesn't require you to write intermediate files.
-To use it you will need to use the `gama-headless` script (see the [running headless page](RunningHeadless)) with the parameter `-gaml` followed **in that order** by the _experiment name_, the _path to the experiment file_ and the _path to an output folder_ where the snapshots of the displays and the console outputs will be saved. _Optionally _you can use the parameter `-steps` followed by a number to indicate the number of steps you want to execute, if this parameter is omitted the default value will be 1000 steps. It is required that the `-steps` parameter and its value are placed before the _experiment name_.
+To use it you will need to use the `gama-headless` script (see the [running headless page](RunningHeadless)) with the parameter `-gaml` followed **in that order** by the _experiment name_, the _path to the experiment file_ and the _path to an output folder_ where the snapshots of the displays and the console outputs will be saved. _Optionally_ you can use the parameter `-steps` followed by a number to indicate the number of steps you want to execute, if this parameter is omitted the default value will be 1000 steps. It is required that the `-steps` parameter and its value are placed before the _experiment name_.
 
 So for example, to run 243 steps of the experiment `exp` in the model file `/home/user/my_model.gaml` and to store its outputs in `/home/user/my_results/`, you could use this command line:
 ```bash
