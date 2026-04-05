@@ -7,7 +7,7 @@
 
 The following tutorial describes the installation for this version.
 
-## Install Eclipse **2025-06**
+## Install Eclipse **2026-03**
 
 Download the ["Eclipse IDE for Java and DSL Developers 2026-03"](https://www.eclipse.org/downloads/packages/release/2026-03/r/eclipse-ide-java-and-dsl-developers). You can also use the Eclipse launcher and choose to install the **Eclipse IDE for Java and DSL Developers** version. This is the latest version under which GAMA is certified to work. 
 
