@@ -96,7 +96,7 @@ C:\Program Files\Java\JDK21\bin
 
 ### Run GAMA
 0. Be sure to be in the Java Perspective (top right button)
-1. In the `ummisco.gama.product` plugin, open the `gama.product` file (`gama.headless.product` is used to produce the headless).
+1. In the `gama.product` plugin, open the `gama.product` file (`gama.headless.product` is used to produce the headless).
 3. Go to "Overview" tab and click on Synchronize
 4. Click on "Launch an Eclipse Application"
 
