@@ -1,7 +1,7 @@
 # Installing the GIT version
 
 **Important note:** the current Git version contains 1 main branch:
-  * `main`: that contains the current development version of GAMA (it works with **JDK 23** and **Eclipse 2026-03**).
+  * `main`: that contains the current development version of GAMA (it works with **JDK 25** and **Eclipse 2026-03**).
 
 **Changes made to other branches won't be added to the next GAMA release unless they go through the whole pull-request mechanism.**
 
