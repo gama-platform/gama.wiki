@@ -11,7 +11,7 @@ The following tutorial describes the installation for this version.
 
 Download the ["Eclipse IDE for Java and DSL Developers 2026-03"](https://www.eclipse.org/downloads/packages/release/2026-03/r/eclipse-ide-java-and-dsl-developers). You can also use the Eclipse launcher and choose to install the **Eclipse IDE for Java and DSL Developers** version. This is the latest version under which GAMA is certified to work. 
 
-Note: Regarding Java, Eclipse embeds the [Adoptium (ex _Adopt-OpenJDK_) 21 hotspot](https://adoptium.net/en-GB/temurin/releases/?variant=openjdk21&jvmVariant=hotspot), which is the recommended version for GAMA, you may be able to use another one, but we won't fix any related issue. 
+Note: Regarding Java, Eclipse embeds the [Adoptium Temurin 25](https://adoptium.net/fr/temurin/releases?version=25&os=any&arch=any), which is the recommended version for GAMA, you may be able to use another one, but we won't fix any related issue. 
 
 
 ## Install GAMA source code
