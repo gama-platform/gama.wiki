@@ -27,3 +27,11 @@ The source code for Gama is downloaded from GitHub using Eclipse by following th
 This can take a while...
 
 You can now return to the development version [setup page](https://gama-platform.org/wiki/InstallingDevVersion) to continue the installation with the "Import projects into workspace" section. 
+
+### GIT Tutorials
+For those who want to learn more about Git and Egit, please consult the following tutorials/papers
+
+1. EGIT/User Guide http://wiki.eclipse.org/EGit/User_Guide
+2. Git version control with Eclipse (EGIT) - Tutorial http://www.vogella.com/tutorials/EclipseGit/article.html
+3. 10 things I hate about Git http://stevebennett.me/2012/02/24/10-things-i-hate-about-git/
+4. Learn Git and GitHub Tutorial https://www.youtube.com/playlist?list=PL1F56EA413018EEE1
