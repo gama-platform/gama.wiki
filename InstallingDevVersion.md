@@ -1,4 +1,4 @@
-# Installing the GIT version
+# Installing the development version
 
 **Important note:** the current Git version contains 1 main branch:
   * `main`: that contains the current development version of GAMA (it works with **JDK 25** and **Eclipse 2026-03**).
@@ -13,8 +13,10 @@ Download the ["Eclipse IDE for Java and DSL Developers 2026-03"](https://www.ecl
 
 Note: Regarding Java, Eclipse embeds the [Adoptium Temurin 25](https://adoptium.net/fr/temurin/releases?version=25&os=any&arch=any), which is the recommended version for GAMA, you may be able to use another one, but we won't fix any related issue. 
 
+## The GAMA code
+There are several ways to obtain the GAMA source code via Git. There is no preferred method, but if you need help, one option is described in detail on this page: [Download GAMA development code using the Eclipse plugin](https://gama-platform.org/wiki/GetGamaDevCodeUsingEclipsePlugin).
 
-### Import projects into workspace
+## Import projects into workspace
 You have now to import projects into the workspace (notice that the folders downloaded during the clone will neither be copied nor moved).
 
 _**Note:** contrarily to previous Eclipse versions, import project from the Git perspective does not work properly for GAMA._
@@ -70,12 +72,3 @@ C:\Program Files\Java\JDK21\bin
 1. In the `gama.product` plugin, open the `gama.product` file (`gama.headless.product` is used to produce the headless).
 3. Go to "Overview" tab and click on Synchronize
 4. Click on "Launch an Eclipse Application"
-
-
-### GIT Tutorials
-For those who want to learn more about Git and Egit, please consult the following tutorials/papers
-
-1. EGIT/User Guide http://wiki.eclipse.org/EGit/User_Guide
-2. Git version control with Eclipse (EGIT) - Tutorial http://www.vogella.com/tutorials/EclipseGit/article.html
-3. 10 things I hate about Git http://stevebennett.me/2012/02/24/10-things-i-hate-about-git/
-4. Learn Git and GitHub Tutorial https://www.youtube.com/playlist?list=PL1F56EA413018EEE1
