@@ -14,35 +14,6 @@ Download the ["Eclipse IDE for Java and DSL Developers 2026-03"](https://www.ecl
 Note: Regarding Java, Eclipse embeds the [Adoptium Temurin 25](https://adoptium.net/fr/temurin/releases?version=25&os=any&arch=any), which is the recommended version for GAMA, you may be able to use another one, but we won't fix any related issue. 
 
 
-## Install GAMA source code
-
-The source is to be downloaded from GitHub in two steps: by creating a local clone of the GitHub repository and then importing the different projects that constitute GAMA into the Eclipse workspace.
-
-1. Open the Git perspective:
-  * Windows > Perspective > Open Perspective > Other...
-  * Choose `Git`
-![Open GIT perspective](resources/images/developpingExtension/GIT_open_perspective.png)
-2. Click on "Clone a Git repository"
-![Clone Repository](resources/images/developpingExtension/GIT_Clone_Repository.png)
-  * In **Source Git repository** window: 
-    * Fill in the URI label with: `https://github.com/gama-platform/gama.git`
-    * Other fields will be automatically filled in.
-![Source GIT repository](resources/images/developpingExtension/GIT_source_git_repository.png)    
-  * In **Branch Selection** windows, 
-    * check the `2024-06` branch
-    * Next
-
-![gama_import](https://user-images.githubusercontent.com/55246822/167071984-130df447-fa3b-490e-acdb-32831cf1f970.PNG)  
-* In **Local Destination** windows,
-    * Choose a Directory (where the source files will be downloaded).
-    * Everything else should be unchecked 
-    * Finish
-
-![Local destination](resources/images/developpingExtension/GIT_local_destination.png)
-
-This can take a while...
-
-
 ### Import projects into workspace
 You have now to import projects into the workspace (notice that the folders downloaded during the clone will neither be copied nor moved).
 
