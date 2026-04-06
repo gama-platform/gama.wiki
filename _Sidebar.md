@@ -111,7 +111,7 @@
 8. [Exhaustive list of GAMA Keywords](Exhaustive-list-of-GAMA-Keywords)
 
 ## [Developing GAMA](developingGAMA)
-1. [Installing the GIT version](InstallingGitVersion)
+1. [Installing the GIT version](InstallingDevVersion)
 2. [Developing Extensions](DevelopingExtensions)
     1. [Developing Plugins](Developing-Plugins)
     2. [Developing Skills](DevelopingSkills)
