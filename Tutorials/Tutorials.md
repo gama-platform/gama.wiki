@@ -7,7 +7,6 @@ We propose some tutorials that are designed to allow modelers to become progress
 
 * Predator Prey
 * Road Traffic
-* 3D Tutorial
 * Luneray's flu
 * Incremental Model
 * BDI architecture
@@ -25,14 +24,6 @@ This tutorial introduces the basic concepts of GAMA and the use of grids. It is 
 ![resources/images/tutorials/road_traffic.png](resources/images/tutorials/road_traffic.png)
 
 This tutorial introduces the use of GIS data. It is based on a mobility and daily activity model. It is particularly adapted to modelers that want to quickly learn how to integrate GIS data in their model and to use a road shapefile for the movement of their agents.
-
-
-
-
-## [3D Tutorial](ThreeD)
-
-This tutorial introduces the use of 3D in GAMA. In particular, it offers a quick overview of the 3D capabilities of the platform and how to integrate 3D features in models.
-
 
 ## [Luneray's flu tutorial](LuneraysFlu)
 
