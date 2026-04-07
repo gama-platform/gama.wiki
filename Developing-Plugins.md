@@ -114,6 +114,13 @@ To test the plug-in and use it into GAMA, developers have to define a new **feat
 
 The use of feature project is also mandatory to define a plug-in that can be uploaded on the update site and can be installed in the release of GAMA.
 
+## 2. Using an already existng plug-in
+
+To use an external plugin already developed (eventually stored in a github):
+ 1. Get the folder locally that should contain at least 2 folders called `gama.feature.extension.NAME_OF_YOUR_PLUGIN` and `gama.extension.NAME_OF_YOUR_PLUGIN`
+ 2. In Eclipse go to your workspace and right click Import->General->Existing Projects into Workspace and then choose the folder containing your Plugin. The two folder (extension and feature.extension) should appear in the workspace.
+3. In gama.product go to the `Contents` tabs and click on `Add` to add your plugin as a feature
+4. Synchronize and launch your project, if your plugin existing model they should appear in the Plugin Models 
 
 ## Creation of a feature
 
