@@ -138,6 +138,7 @@
 4. [Incremental Model](IncrementalModel)
 5. [Luneray's flu](LuneraysFlu)
 6. [BDI Agents](BDIAgents)
+7. [Forager RL](ForagerRL)
 
 ---
 ## [Community](Community)
