@@ -98,7 +98,6 @@ reflex save_results {
             self.cycle
         ]
         to:      "../results/lhs_results.csv"
-        type:    "csv"
         rewrite: false
         header:  true;
     }
@@ -173,9 +172,8 @@ species person {
     }
 
     aspect base {
-        draw circle(1.5) color:
-            (status = "infected")  ? #red  :
-            (status = "recovered") ? #blue : #green;
+        draw circle(1) at: location color:
+    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
 
@@ -230,7 +228,6 @@ experiment SIR_LHS type: batch repeat: 1 keep_seed: false
                 self.cycle
             ]
             to:      "../results/lhs_results.csv"
-            type:    "csv"
             rewrite: false
             header:  true;
         }
