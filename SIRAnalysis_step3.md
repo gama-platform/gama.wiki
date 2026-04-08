@@ -112,6 +112,19 @@ names on the first write only.
 > rows from previous runs will accumulate. Delete or rename the file between runs to 
 > keep results clean.
 
+# Interpretation of results
+
+[csv result file for LHS](https://github.com/user-attachments/assets/385c76ad-3264-42ec-808b-61750aef66d8)
+
+The CSV file contains one row per simulation run. Each row records:
+
+- **`int(self)`** — the run index, from 0 to sample−1
+- **`self.nb_agents`** to **`self.recovery_time`** — the five input parameter values drawn by the LHS algorithm for that run
+- **`self.nb_recovered`** — the output metric recorded at the end of the run
+- **`self.cycle`** — the cycle at which the simulation stopped, either because no infected agents remained or because `max_steps` was reached
+
+With `sample: 50`, the file will contain 50 rows. Each row is an independent simulation with a different combination of parameter values, guaranteed by LHS to cover the full range of each parameter without clustering.
+
 ---
 
 ## Complete model
