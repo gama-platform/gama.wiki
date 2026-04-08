@@ -44,7 +44,7 @@ This makes Beta^d sensitive to effects that Morris and Sobol can miss:
 |---|---|---|---|
 | **Basis** | Elementary effects | Variance decomposition | Distribution shift |
 | **Main index** | μ\* | ST | β^d |
-| **Interactions** | Detected via σ | Quantified via S2 | Fully included |
+| **Interactions** | Detected via σ | Quantified via ST | Fully included |
 | **Detects tail effects** | No | No | Yes |
 | **Cost** | r × (k+1) | N × (2k+2) | sample |
 | **Best for** | Screening | Quantification | Distribution-aware screening |
@@ -96,6 +96,11 @@ method betad
 ---
 
 ## Reading the report
+
+Our experiment resulted in the following report :
+
+![Beta^d report](https://github.com/user-attachments/assets/ac0f93ed-59b2-4208-92e0-4cb73c0365f0)
+
 
 After the run, `betad_report.txt` lists one Beta^d index per parameter. Higher values 
 indicate parameters whose variation causes larger shifts in the output distribution. 
@@ -162,12 +167,13 @@ global {
     }
 }
 
-species person {
-    string status          <- "susceptible";
-    int    infection_timer <- 0;
+species person skills: [moving] {
+    string status <- "susceptible";
+    int infection_timer <- 0;
+    float speed <- 1.0;
 
     reflex move {
-        do wander speed: 1.0;
+        do wander();
     }
 
     reflex infect when: status = "infected" {
@@ -184,9 +190,8 @@ species person {
     }
 
     aspect base {
-        draw circle(1.5) color:
-            (status = "infected")  ? #red  :
-            (status = "recovered") ? #blue : #green;
+        draw circle(1) at: location color:
+    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
 
