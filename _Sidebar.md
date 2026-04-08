@@ -112,7 +112,7 @@
 
 ## [Developing GAMA](developingGAMA)
 1. [Installing the development version](InstallingDevVersion)
-    1. [GAMA development](GetGamaDevCodeUsingEclipsePlugin)
+    1. [Install GAMA source code with Eclipse plugin](GetGamaDevCodeUsingEclipsePlugin)
 2. [Developing Extensions](DevelopingExtensions)
     1. [Developing Plugins](Developing-Plugins)
     2. [Developing Skills](DevelopingSkills)
