@@ -23,7 +23,9 @@ The model is intentionally kept simple — no spatial structure, no demographics
 seasonality — so that the focus remains entirely on the exploration and analysis 
 methodology rather than on the model itself.
 
-![SIR display showing agents and dynamics chart](resources/images/tutorials/SIR_display.png)
+
+
+![SIR display showing agents and dynamics chart](https://github.com/user-attachments/assets/41956a35-be38-4d60-8ded-dca6357efb39)
 
 ---
 
