@@ -138,6 +138,7 @@
 4. [Luneray's flu](LuneraysFlu)
 5. [BDI Agents](BDIAgents)
 6. [Forager RL](ForagerRL)
+7. [SIR Analysis](SIRAnalysis)
 
 ---
 ## [Community](Community)
