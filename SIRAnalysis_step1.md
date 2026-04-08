@@ -197,12 +197,13 @@ global {
     }
 }
 
-species person {
-    string status          <- "susceptible";
-    int    infection_timer <- 0;
+species person skills: [moving] {
+    string status <- "susceptible";
+    int infection_timer <- 0;
+    float speed <- 1.0;
 
     reflex move {
-        do wander speed: 1.0;
+        do wander();
     }
 
     reflex infect when: status = "infected" {
