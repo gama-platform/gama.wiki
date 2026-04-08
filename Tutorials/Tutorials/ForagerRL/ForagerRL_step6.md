@@ -467,8 +467,6 @@ experiment smart_forager type: gui {
 3. **Test**: Press ▶️ again. The forager turns **orange** and moves **slowly** following the optimal policy.
 4. **Observe**: Reach the food, the simulation **pauses** with results. Press ▶️ for more tests.
 
-![Console output showing training completion and test results](step6_console.png)
-
 ---
 
 # Summary
