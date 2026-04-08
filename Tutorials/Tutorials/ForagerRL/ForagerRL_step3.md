@@ -1,4 +1,4 @@
-# The Smart Forager — Step 3: Rewards and Episodes
+# 3. Rewards and Episodes
 
 By **Killian Trouillet**
 

@@ -1,4 +1,4 @@
-# The Smart Forager — Step 4: The Q-Table
+# 4. The Q-Table
 
 By **Killian Trouillet**
 

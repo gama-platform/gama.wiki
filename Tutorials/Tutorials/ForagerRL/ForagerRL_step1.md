@@ -1,4 +1,4 @@
-# The Smart Forager — Step 1: The Grid World
+# 1. The Grid World
 
 By **Killian Trouillet**
 

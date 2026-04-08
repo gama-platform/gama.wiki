@@ -1,4 +1,4 @@
-# The Smart Forager — Step 5: Q-Learning Algorithm
+# 5. Q-Learning Algorithm
 
 By **Killian Trouillet**
 

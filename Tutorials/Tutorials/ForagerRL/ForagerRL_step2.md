@@ -1,4 +1,4 @@
-# The Smart Forager — Step 2: The Forager Agent
+# 2. The Forager Agent
 
 By **Killian Trouillet**
 

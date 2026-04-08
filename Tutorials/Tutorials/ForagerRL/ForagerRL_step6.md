@@ -1,4 +1,4 @@
-# The Smart Forager — Step 6: Charts, Automatic Test and Visualization
+# 6. Charts, Automatic Test and Visualization
 
 By **Killian Trouillet**
 
