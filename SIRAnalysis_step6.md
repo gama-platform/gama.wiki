@@ -6,7 +6,7 @@ both on its own and through interactions with other parameters. It is the refere
 method for variance-based global sensitivity analysis.
 
 In particular, this step presents:
-- The principle of the Sobol method and its three indices S1, ST and S2
+- The principle of the Sobol method and its three indices S1 and ST (GAMA doesn't compute S2 in its current state)
 - The Saltelli sampling scheme and how to calculate the total number of runs
 - How to declare `method sobol` and configure its facets
 - How to read and interpret the report file produced by GAMA
@@ -26,7 +26,6 @@ interactions:
 |---|---|
 | **S1** | First-order index: fraction of output variance explained by Xi **alone**, ignoring all interactions. The sum of all S1 ≤ 1. |
 | **ST** | Total-order index: fraction explained by Xi **including all interactions** involving Xi. ST ≥ S1 always. |
-| **S2** | Second-order index: extra variance from the **Xi × Xj** pairwise interaction, beyond their individual S1 effects. |
 
 Three diagnostic rules:
 
@@ -61,8 +60,8 @@ is sufficient to detect dominant parameters. For publication-quality estimates,
 | | Morris | Sobol |
 |---|---|---|
 | **Cost** | r × (k+1) | N × (2k+2) |
-| **Indices** | μ, μ\*, σ | S1, ST, S2 |
-| **Interactions** | Detected via σ (qualitative) | Quantified exactly via S2 |
+| **Indices** | μ, μ\*, σ | S1, ST |
+| **Interactions** | Detected via σ (qualitative) | Quantified via ST |
 | **Best for** | Screening — many parameters | Quantification — fewer parameters |
 
 The recommended workflow is to run Morris first to eliminate negligible parameters, 
@@ -141,12 +140,13 @@ global {
     }
 }
 
-species person {
-    string status          <- "susceptible";
-    int    infection_timer <- 0;
+species person skills: [moving] {
+    string status <- "susceptible";
+    int infection_timer <- 0;
+    float speed <- 1.0;
 
     reflex move {
-        do wander speed: 1.0;
+        do wander();
     }
 
     reflex infect when: status = "infected" {
@@ -163,9 +163,8 @@ species person {
     }
 
     aspect base {
-        draw circle(1.5) color:
-            (status = "infected")  ? #red  :
-            (status = "recovered") ? #blue : #green;
+        draw circle(1) at: location color:
+    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
 
