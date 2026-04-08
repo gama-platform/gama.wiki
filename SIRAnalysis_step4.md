@@ -137,12 +137,13 @@ global {
     }
 }
 
-species person {
-    string status          <- "susceptible";
-    int    infection_timer <- 0;
+species person skills: [moving] {
+    string status <- "susceptible";
+    int infection_timer <- 0;
+    float speed <- 1.0;
 
     reflex move {
-        do wander speed: 1.0;
+        do wander();
     }
 
     reflex infect when: status = "infected" {
@@ -159,9 +160,8 @@ species person {
     }
 
     aspect base {
-        draw circle(1.5) color:
-            (status = "infected")  ? #red  :
-            (status = "recovered") ? #blue : #green;
+        draw circle(1) at: location color:
+    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
 
