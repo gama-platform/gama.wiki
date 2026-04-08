@@ -71,9 +71,9 @@ Agents are displayed as colored circles: **red** for infected, **blue** for reco
 
 ```gaml
     aspect base {
-        draw circle(1.5) color:
-            (status = "infected")  ? #red  :
-            (status = "recovered") ? #blue : #green;
+        aspect base {
+        draw circle(1) at: location color:
+    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
 ```
