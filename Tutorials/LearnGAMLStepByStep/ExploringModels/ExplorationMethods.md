@@ -221,7 +221,7 @@ In this example, 40 x 3 simulations will be run; stochastic indexes will be comp
 
 This is an implementation of the Sobol sensitivity analysis exploration. It is based on the implementation of the algorithm provided by http://moeaframework.org under the GPL GNU licence.
 
-Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first and total ordered sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method). 
+Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first and total order sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method). 
 
 
 #### Useful facet:
