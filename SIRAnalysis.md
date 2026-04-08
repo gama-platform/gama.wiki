@@ -32,7 +32,7 @@ methodology rather than on the model itself.
 This tutorial is composed of 7 steps corresponding to 7 models which are incremental 
 representations of the same simulation, starting from the simplest agent model and 
 progressively adding exploration and sensitivity analysis capabilities. For each step, 
-we present its purpose, the concepts introduced, and the corresponding GAML code.
+we present its purpose, the concepts introduced, and the corresponding GAML code and outputs.
 
 1. [Simple SIR model](SIRAnalysis_step1)
 1. [Stop condition and simulation timer](SIRAnalysis_step2)
