@@ -219,9 +219,8 @@ species person {
     }
 
     aspect base {
-        draw circle(1.5) color:
-            (status = "infected")  ? #red  :
-            (status = "recovered") ? #blue : #green;
+        draw circle(1) at: location color:
+    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
 
