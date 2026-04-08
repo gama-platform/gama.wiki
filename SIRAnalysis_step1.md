@@ -36,7 +36,7 @@ species person {
 
 ### Movement
 
-At each step, every agent wanders randomly across the environment using the built-in `wander` action from the `moving` skill. The `speed` parameter controls how many meters the agent moves per step.
+At each step, every agent wanders randomly across the environment using the built-in `wander` action from the `moving` skill. The `speed` parameter controls how many units of space the agent moves per step.
 
 ```species person skills: [moving] {
     string status <- "susceptible";
