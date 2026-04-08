@@ -90,17 +90,17 @@ method sobol
 
 ## Reading the report
 
+Our experiment reulted in the following report :
+
+![Sobol report](https://github.com/user-attachments/assets/dcf2005b-387e-4c12-94f1-e9c8ed0d5b76)
+
+
 After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result 
 on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, 
 confirming the Morris ranking. Parameters with ST close to 0 — here `recovery_time` — 
 can be fixed without loss of output variability. A large ST − S1 gap for a parameter 
 indicates it contributes substantially through interactions.
 
-> **Known issue:** As with Morris, the `report:` file may not be generated in some GAMA 
-> versions. The `results:` raw CSV is always produced and the indices can be recomputed 
-> from it manually. See the 
-> [GAMA issue tracker](https://github.com/gama-platform/gama/issues) for the latest 
-> status.
 
 ---
 
