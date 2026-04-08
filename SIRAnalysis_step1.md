@@ -134,7 +134,14 @@ A global reflex recounts the three populations at each step using the `count` op
 
 ## The experiment
 
+> **Important:** If a parameter has a fixed value in the experiment (no `min:` and 
+> `max:` facets), it will still be explored relative to the `min:` and `max:` values 
+> defined in the `global` block. If a variable is not declared as a `parameter` at all 
+> in the experiment, it will not be explored and will keep its default value as defined 
+> in `global`.
+
 The GUI experiment exposes the five parameters and defines two displays and three monitors.
+
 
 ```gaml
 experiment SIR_gui type: gui {
