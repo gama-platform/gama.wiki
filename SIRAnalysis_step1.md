@@ -38,10 +38,16 @@ species person {
 
 At each step, every agent wanders randomly across the environment using the built-in `wander` action from the `moving` skill. The `speed` parameter controls how many meters the agent moves per step.
 
-```gaml
+```species person skills: [moving] {
+    string status <- "susceptible";
+    int infection_timer <- 0;
+    float speed <- 1.0;
+
     reflex move {
-        do wander speed: 1.0;
+        do wander();
     }
+
+   ...
 ```
 
 ### Infection
