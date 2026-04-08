@@ -114,7 +114,7 @@ names on the first write only.
 
 # Interpretation of results
 
-[csv result file for LHS](https://github.com/user-attachments/assets/385c76ad-3264-42ec-808b-61750aef66d8)
+![CSV result file for LHS](https://github.com/user-attachments/assets/385c76ad-3264-42ec-808b-61750aef66d8)
 
 The CSV file contains one row per simulation run. Each row records:
 
