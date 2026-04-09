@@ -172,7 +172,7 @@ species forager {
 	}
 	
 	aspect default {
-		draw circle(0.4) color: #blue;
+		draw circle(0.8) color: #blue;
 	}
 }
 
@@ -183,7 +183,7 @@ experiment smart_forager type: gui {
 			species forager;
 			graphics "food" {
 				ask world_cell where each.is_food {
-					draw circle(0.4) color: rgb(50, 180, 50);
+					draw circle(5) color: rgb(50, 180, 50);
 				}
 			}
 		}

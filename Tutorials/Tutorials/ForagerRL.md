@@ -19,5 +19,15 @@ Build a tabular Q-Learning agent entirely in GAML, step by step:
 
 ![Expected console output after training and testing](resources/images/tutorials/forager_step6.png)
 
+---
 
+## Part 2: Deep RL with Gymnasium — Continuous Forager
+
+In this part, we move from the grid world to a **continuous environment** and train a neural network using **PPO** via the `gama-gymnasium` Python bridge.
+
+7. [**Step 7: Introduction & The Continuous World**](ForagerRL_step7) — Why Deep RL? Architecture overview. Continuous world setup.
+8. [**Step 8: The GymAgent Bridge**](ForagerRL_step8) — The bridge species, spaces, and GAMA↔Python communication.
+9. [**Step 9: Sensors, Movement & Rewards**](ForagerRL_step9) — Ray-cast sensors, velocity actions, reward shaping. Complete GAML model.
+10. [**Step 10: Headless Training with PPO**](ForagerRL_step10) — Python script, PPO explained, training process.
+11. [**Step 11: Testing in GAMA GUI**](ForagerRL_step11) — Load and visualize the trained policy. Summary.
 

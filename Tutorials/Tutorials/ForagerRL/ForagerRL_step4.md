@@ -8,7 +8,7 @@ By **Killian Trouillet**
 
 ## Content
 
-This fourth step introduces the **Q-Table**, the memory of the agent. A Q-Table stores a "quality score" for every possible (state, action) pair. In this step, we define the data structure but the agent still moves randomly — we are setting up the infrastructure.
+In Step 3, we added a reward function and episode management. Now it's time to give the agent a **memory**: the Q-Table. This data structure stores a "quality score" for every possible (state, action) pair. In this step, we define the data structure but the agent still moves randomly — we are setting up the infrastructure.
 
 ## Formulation
 

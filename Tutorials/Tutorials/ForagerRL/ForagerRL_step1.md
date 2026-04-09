@@ -141,6 +141,8 @@ global {
 		write "Food location: (" + food_x + ", " + food_y + ")";
 		write "Number of obstacles: " + length(obstacle_positions);
 	}
+}
+
 grid world_cell width: 10 height: 10 neighbors: 4 {
 	bool is_food <- false;
 	bool is_obstacle <- false;

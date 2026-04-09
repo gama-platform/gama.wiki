@@ -103,6 +103,8 @@ After each episode, we color the grid cells based on the maximum Q-value the age
                 }
             }
             if (max_q > 0) {
+                // Multiply by 3 to spread the color range:
+                // a Q-value of ~85 (typical food-adjacent cell) maps to full blue
                 int intensity <- min([255, int(max_q * 3)]);
                 color <- rgb(255 - intensity, 255 - intensity, 255);
             } else {
