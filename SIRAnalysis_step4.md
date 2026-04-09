@@ -35,7 +35,7 @@ progressively increasing the number of replications from 2 up to `repeat`:
 The key quantity is the **Neyman-Pearson estimate** — it directly tells you what value 
 to use for `repeat:` in the Morris, Sobol and Beta^d experiments that follow.
 
-Total runs = `sample` × `repeat` = 10 × 20 = **200 runs**.
+Total runs = `sample` × `repeat` = 100 × 25 = **2500 runs**.
 
 ---
 
@@ -50,80 +50,57 @@ method stochanalyse
     outputs: ["nb_recovered"]
     report:  "../results/stoch_report.txt"
     results: "../results/stoch_raw.csv"
-    sample:  10;
+    sampling: uniform
+    sample:  100;
 ```
 
-> **Note:** Unlike Morris and Sobol, `stochanalyse` has no dedicated sampling algorithm 
-> facet — it draws parameter points uniformly at random from the ranges defined by the 
-> `parameter` statements.
+> **Note:** Unlike Morris and Sobol, `stochanalyse` has no dedicated (default) sampling algorithm 
+> facet — it draws parameter points according to the sampling facet.
 
----
-
-## The `permanent` block
-
-The `permanent` block defines displays that persist across all simulation runs and are 
-refreshed at the end of each run rather than at each cycle. It is the standard way to 
-visualise aggregate results in a batch experiment directly within GAMA, without needing 
-an external tool.
-
-Here we use it to show the distribution of `nb_recovered` across all runs as a 
-histogram, giving immediate visual intuition of how wide the stochastic spread is.
-
-```gaml
-permanent {
-    display "Stochastic spread" type: java2D {
-        chart "nb_recovered across all runs" type: histogram background: #white {
-            data "nb_recovered"
-                value: simulations collect each.nb_recovered
-                color: #steelblue;
-        }
-    }
-}
-```
-
-A **narrow histogram** means stochasticity is low — a single replication per parameter 
-point may be sufficient. A **wide, flat histogram** means the random seed contributes 
-substantially to output variability and several replications will be needed.
-
----
+--
 
 ## Reading the report
 
+Below is the report generated after our experiment : 
 
-The report is structured around three complementary measures, each giving a recommended 
+![Stochanalysis report](https://github.com/user-attachments/assets/4347e4ab-dda1-45bc-9b48-7c48033f08e6)
+
+
+The report is structured around three complementary measures, each giving a recommended
 minimum number of replications for the output `nb_recovered`:
 
-**Coefficient of variation and Standard error** — both report the minimum, maximum and 
-average number of replications needed across the 150 sampled parameter points, for three 
-decreasing thresholds (0.05, 0.01, 0.001). In our case both measures agree: an average 
-of 5–6 replications is sufficient at the 0.05 threshold, rising to 6 at the stricter 
-0.001 threshold. The spread (min = 2, max = 9) shows that some parameter configurations 
-are more stochastic than others.
+**Coefficient of variation and Standard error** — both report the minimum, maximum and
+average number of replications needed across the 100 sampled parameter points, for three
+decreasing thresholds (0.05, 0.01, 0.001). In our case both measures agree: an average
+of 5–7 replications is sufficient at the 0.05 threshold, rising to 10 at the stricter
+0.001 threshold. The spread (min = 2, max = 24) shows that some parameter configurations
+are considerably more stochastic than others.
 
-**Critical effect size** — this test estimates the number of replications needed to 
-reliably detect an effect of a given standardised size, controlling for both Type I 
-(false positive, α = 0.01) and Type II (false negative, β = 0.05) errors. The results 
+**Critical effect size** — this test estimates the number of replications needed to
+reliably detect an effect of a given standardised size, controlling for both Type I
+(false positive, α = 0.01) and Type II (false negative, β = 0.05) errors. The results
 are reported for six conventional effect sizes:
 
 | Effect size | Label | Replications needed (average) |
 |---|---|---|
-| 0.01 | ultra-micro | > 10 — not enough with current `repeat` |
-| 0.05 | micro | 10 |
-| 0.1 | small | 10 |
-| 0.2 | medium | 10 |
-| 0.4 | large | 9 |
-| 0.8 | huge | 9 |
+| 0.01 | ultra-micro | 25 — requires more than current `repeat` |
+| 0.05 | micro | 23 |
+| 0.1  | small | 23 |
+| 0.2  | medium | 22 |
+| 0.4  | large | 22 |
+| 0.8  | huge | 21 |
 
-The theoretical minimum for ultra-micro effects is over 1000 replications — far beyond 
-what is practical. For effects of small size or larger, 9–10 replications suffice.
+The theoretical minimum for ultra-micro effects is 173 replications — far beyond what is
+practical. For effects of small size or larger, around 22–23 replications are needed,
+which exceeds the current `repeat: 25` budget by a small margin for the most demanding
+configurations.
 
-**Practical conclusion for this model:** the CV and standard error tests suggest that 
-**6 replications** provide robust aggregated outputs at strict thresholds. If you are 
-only interested in detecting medium to large effects, **9–10 replications** cover the 
-critical effect size requirements within the `repeat: 10` budget. For the Morris, Sobol 
-and Beta^d experiments that follow, setting `repeat: 5` is a reasonable compromise 
-between robustness and computational cost.
-
+**Practical conclusion for this model:** the CV and standard error tests suggest that
+**10 replications** provide robust aggregated outputs at strict thresholds. The critical
+effect size analysis confirms that **22–25 replications** are needed to reliably detect
+even small effects. For the Morris, Sobol and Beta^d experiments that follow, setting
+`repeat: 10` is a reasonable compromise between robustness and computational cost for
+medium to large effects.
 ---
 
 ## Complete model
@@ -234,15 +211,6 @@ experiment SIR_Stochanalyse type: batch
         report:  "../results/stoch_report.txt"
         results: "../results/stoch_raw.csv"
         sample:  10;
-
-    permanent {
-        display "Stochastic spread" type: java2D {
-            chart "nb_recovered across all runs" type: histogram background: #white {
-                data "nb_recovered"
-                    value: simulations collect each.nb_recovered
-                    color: #steelblue;
-            }
-        }
     }
 }
 ```
