@@ -212,7 +212,6 @@ experiment SIR_Stochanalyse type: batch
         results: "../results/stoch_raw.csv"
         sample:  10;
     }
-}
 ```
 
 ---
