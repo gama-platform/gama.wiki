@@ -96,11 +96,12 @@ which exceeds the current `repeat: 25` budget by a small margin for the most dem
 configurations.
 
 **Practical conclusion for this model:** the CV and standard error tests suggest that
-**10 replications** provide robust aggregated outputs at strict thresholds. The critical
-effect size analysis confirms that **22–25 replications** are needed to reliably detect
+10 replications provide robust aggregated outputs at strict thresholds. The critical
+effect size analysis confirms that 22–25 replications are needed to reliably detect
 even small effects. For the Morris, Sobol and Beta^d experiments that follow, setting
 `repeat: 10` is a reasonable compromise between robustness and computational cost for
 medium to large effects.
+
 ---
 
 ## Complete model
