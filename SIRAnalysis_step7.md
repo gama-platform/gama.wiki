@@ -111,26 +111,6 @@ their variance contribution.
 
 ---
 
-## Synthesis across all three methods
-
-Having completed all three analyses, you can now build a unified view of parameter 
-sensitivity. The table below shows the expected ranking pattern for our SIR model 
-across all methods:
-
-| Parameter | Morris μ\* rank | Sobol ST rank | Beta^d rank |
-|---|---|---|---|
-| `nb_agents` | 1 | 1 | 1 |
-| `infection_distance` | 2 | 2 | 2 |
-| `nb_infected_init` | 3 | 3 | 3 |
-| `infection_rate` | 4 | 4 | 4 |
-| `recovery_time` | 5 | 5 | 5 |
-
-When all three methods agree on a ranking, the conclusion is robust. When they diverge, 
-the nature of the divergence informs further investigation — a parameter ranked low by 
-Sobol but high by Beta^d is a candidate for distributional analysis.
-
----
-
 ## Complete model
 
 ```gaml
