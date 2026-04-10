@@ -54,8 +54,7 @@ method stochanalyse
     sample:  100;
 ```
 
-> **Note:** Unlike Morris and Sobol, `stochanalyse` has no dedicated (default) sampling algorithm 
-> facet — it draws parameter points according to the sampling facet.
+> **Note:** The default sampling strategy is factorial - precise the sampling method if you want to use another strategy.
 
 --
 
@@ -211,6 +210,7 @@ experiment SIR_Stochanalyse type: batch
         outputs: ["nb_recovered"]
         report:  "../results/stoch_report.txt"
         results: "../results/stoch_raw.csv"
+        sampling: uniform
         sample:  10;
     }
 ```
