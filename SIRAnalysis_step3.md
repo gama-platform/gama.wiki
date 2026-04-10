@@ -227,7 +227,7 @@ experiment SIR_LHS type: batch repeat: 1 keep_seed: false
     parameter "Infection distance"  var: infection_distance min: 1   max: 20;
     parameter "Recovery time"       var: recovery_time      min: 10  max: 200;
 
-    method exploration sampling: latinhypercube sample: 50;
+    method exploration sampling: "latinhypercube" sample: 50;
 
     reflex save_results {
         ask simulations {
