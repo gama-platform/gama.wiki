@@ -142,11 +142,11 @@ species person skills: [moving] {
     }
 
     aspect base {
-        aspect base {
         draw circle(1) at: location color:
     		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
-    }
+    }    
 }
+
 
 experiment SIR_gui type: gui {
     parameter "Number of agents"    var: nb_agents;
