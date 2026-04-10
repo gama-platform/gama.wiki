@@ -46,7 +46,7 @@ A global reflex checks whether the episode should end:
     reflex manage_episode {
         step_count <- step_count + 1;
         if (food_found or step_count >= max_steps_per_episode) {
-            do end_episode;
+            do end_episode();
         }
     }
 ```
@@ -58,7 +58,7 @@ A global reflex checks whether the episode should end:
 This action logs the episode result, resets all counters, restores the food, and moves the forager back to the start.
 
 ```gaml
-    action end_episode {
+    action end_episode() {
         episode <- episode + 1;
         last_episode_reward <- episode_reward;
         write "Episode " + episode + " | Steps: " + step_count
@@ -170,11 +170,11 @@ global {
 	reflex manage_episode {
 		step_count <- step_count + 1;
 		if (food_found or step_count >= max_steps_per_episode) {
-			do end_episode;
+			do end_episode();
 		}
 	}
 	
-	action end_episode {
+	action end_episode() {
 		episode <- episode + 1;
 		last_episode_reward <- episode_reward;
 		write "Episode " + episode + " | Steps: " + step_count 

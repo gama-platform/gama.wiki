@@ -26,7 +26,7 @@ species forager {
     
     init {
         previous_distance <- location distance_to food_location;
-        do compute_observation;
+        do compute_observation();
     }
 }
 ```
@@ -40,7 +40,7 @@ species forager {
 Python sends a 2D velocity vector `[dx, dy]`, where each component is in `[-1, 1]`.
 
 ```gaml
-action apply_action {
+action apply_action() {
     if (gym_agent.next_action = nil) { return; }
     list act <- list(gym_agent.next_action);
     if (length(act) < 2) { return; }
@@ -175,7 +175,7 @@ Each sensor returns a value between 0 and 1:
 A well-designed reward function is critical for learning. We use **reward shaping** to guide the agent.
 
 ```gaml
-action compute_reward {
+action compute_reward() {
     float dist <- location distance_to food_location;
     
     // Goal reached!
@@ -184,7 +184,7 @@ action compute_reward {
         gym_agent.terminated <- true;
         gym_agent.truncated <- false;
         gym_agent.info <- [];
-        ask gym_agent { do update_data; }
+        ask gym_agent { do update_data(); }
         return;
     }
     
@@ -194,7 +194,7 @@ action compute_reward {
         gym_agent.terminated <- false;
         gym_agent.truncated <- true;
         gym_agent.info <- [];
-        ask gym_agent { do update_data; }
+        ask gym_agent { do update_data(); }
         return;
     }
     
@@ -206,7 +206,7 @@ action compute_reward {
     gym_agent.terminated <- false;
     gym_agent.truncated <- false;
     gym_agent.info <- [];
-    ask gym_agent { do update_data; }
+    ask gym_agent { do update_data(); }
 }
 ```
 
@@ -296,9 +296,9 @@ global {
 	reflex main_loop {
 		if (GymAgent[0].next_action = nil) { return; }
 		ask forager[0] {
-			do apply_action;
-			do compute_observation;
-			do compute_reward;
+			do apply_action();
+			do compute_observation();
+			do compute_reward();
 		}
 	}
 }
@@ -314,7 +314,7 @@ species GymAgent {
 	unknown next_action;
 	map<string, unknown> data;
 	
-	action update_data {
+	action update_data() {
 		data <- [
 			"State"::state,
 			"Reward"::reward,
@@ -332,10 +332,10 @@ species forager {
 	
 	init {
 		previous_distance <- location distance_to food_location;
-		do compute_observation;
+		do compute_observation();
 	}
 	
-	action apply_action {
+	action apply_action() {
 		if (gym_agent.next_action = nil) { return; }
 		list act <- list(gym_agent.next_action);
 		if (length(act) < 2) { return; }
@@ -361,7 +361,7 @@ species forager {
 		current_step <- current_step + 1;
 	}
 	
-	action compute_observation {
+	action compute_observation() {
 		float dist <- location distance_to food_location;
 		float angle <- location towards food_location;
 		list<float> sensors;
@@ -393,14 +393,14 @@ species forager {
 		] + sensors;
 	}
 	
-	action compute_reward {
+	action compute_reward() {
 		float dist <- location distance_to food_location;
 		if (dist < food_radius) {
 			gym_agent.reward <- 100.0;
 			gym_agent.terminated <- true;
 			gym_agent.truncated <- false;
 			gym_agent.info <- [];
-			ask gym_agent { do update_data; }
+			ask gym_agent { do update_data(); }
 			return;
 		}
 		if (current_step >= max_steps) {
@@ -408,7 +408,7 @@ species forager {
 			gym_agent.terminated <- false;
 			gym_agent.truncated <- true;
 			gym_agent.info <- [];
-			ask gym_agent { do update_data; }
+			ask gym_agent { do update_data(); }
 			return;
 		}
 		float delta <- previous_distance - dist;
@@ -417,7 +417,7 @@ species forager {
 		gym_agent.terminated <- false;
 		gym_agent.truncated <- false;
 		gym_agent.info <- [];
-		ask gym_agent { do update_data; }
+		ask gym_agent { do update_data(); }
 	}
 	
 	aspect default {

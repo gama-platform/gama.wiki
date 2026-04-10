@@ -37,7 +37,7 @@ species GymAgent {
     
     map<string, unknown> data;   // Container read by the bridge
     
-    action update_data {
+    action update_data() {
         data <- [
             "State"::state,
             "Reward"::reward,
@@ -216,9 +216,9 @@ global {
 
 	reflex main_loop {
 		ask forager[0] {
-			do apply_action;
-			do compute_observation;
-			do compute_reward;
+			do apply_action();
+			do compute_observation();
+			do compute_reward();
 		}
 	}
 }
@@ -237,7 +237,7 @@ species GymAgent {
 	unknown next_action;
 	map<string, unknown> data;
 
-	action update_data {
+	action update_data() {
 		data <- [
 			"State"::state,
 			"Reward"::reward,
@@ -258,15 +258,15 @@ species forager {
 		previous_distance <- location distance_to food_location;
 	}
 
-	action apply_action {
+	action apply_action() {
 		// To be implemented in Step 9
 	}
 
-	action compute_observation {
+	action compute_observation() {
 		// To be implemented in Step 9
 	}
 
-	action compute_reward {
+	action compute_reward() {
 		// To be implemented in Step 9
 	}
 

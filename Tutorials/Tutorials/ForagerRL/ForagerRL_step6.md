@@ -53,7 +53,7 @@ To avoid GAMA's parameter reset issue, we split the logic into two automatic pha
     reflex manage_training when: not training_done {
         step_count <- step_count + 1;
         if (food_found or step_count >= max_steps_per_episode) {
-            do end_training_episode;
+            do end_training_episode();
         }
     }
 ```
@@ -67,21 +67,21 @@ To avoid GAMA's parameter reset issue, we split the logic into two automatic pha
         
         step_count <- step_count + 1;
         if (food_found or step_count >= max_steps_per_episode) {
-            do end_test_episode;
+            do end_test_episode();
         }
     }
 ```
 
 ### Training transition and Pause
 
-When training ends, we print a summary and prepare the first test run, then use `do pause` to freeze GAMA so the user can read the console.
+When training ends, we print a summary and prepare the first test run, then use `do pause()` to freeze GAMA so the user can read the console.
 
 ```gaml
     if (episode >= max_episodes) {
         training_done <- true;
         // ... summary ...
-        do prepare_test;
-        do pause;
+        do prepare_test();
+        do pause();
     }
 ```
 
@@ -92,7 +92,7 @@ Pressing **Play ▶️** after this point will run a test episode.
 After each episode, we color the grid cells based on the maximum Q-value the agent has learned for that cell.
 
 ```gaml
-    action update_heatmap {
+    action update_heatmap() {
         ask world_cell where (not each.is_obstacle and not each.is_food) {
             string state_key <- string(grid_x) + "_" + string(grid_y);
             float max_q <- 0.0;
@@ -191,11 +191,11 @@ global {
 	reflex manage_training when: not training_done {
 		step_count <- step_count + 1;
 		if (food_found or step_count >= max_steps_per_episode) {
-			do end_training_episode;
+			do end_training_episode();
 		}
 	}
 	
-	action end_training_episode {
+	action end_training_episode() {
 		episode <- episode + 1;
 		last_episode_reward <- episode_reward;
 		add episode_reward to: reward_history;
@@ -236,9 +236,9 @@ global {
 			write "========================================";
 			
 			// Prepare for first test
-			do prepare_test;
-			do update_heatmap;
-			do pause;
+			do prepare_test();
+			do update_heatmap();
+			do pause();
 			return;
 		}
 		
@@ -251,7 +251,7 @@ global {
 			location <- my_cell.location;
 		}
 		
-		do update_heatmap;
+		do update_heatmap();
 	}
 	
 	// === TEST PHASE ===
@@ -263,11 +263,11 @@ global {
 		
 		step_count <- step_count + 1;
 		if (food_found or step_count >= max_steps_per_episode) {
-			do end_test_episode;
+			do end_test_episode();
 		}
 	}
 	
-	action prepare_test {
+	action prepare_test() {
 		step_count <- 0;
 		episode_reward <- 0.0;
 		food_found <- false;
@@ -280,7 +280,7 @@ global {
 		}
 	}
 	
-	action end_test_episode {
+	action end_test_episode() {
 		test_episode <- test_episode + 1;
 		write "";
 		write "===== TEST " + test_episode + " FINISHED =====";
@@ -290,12 +290,12 @@ global {
 		write "====================================";
 		
 		// Prepare for next test (reset position)
-		do prepare_test;
-		do pause;
+		do prepare_test();
+		do pause();
 	}
 	
 	// === Q-value heatmap ===
-	action update_heatmap {
+	action update_heatmap() {
 		ask world_cell where (not each.is_obstacle and not each.is_food) {
 			string state_key <- string(grid_x) + "_" + string(grid_y);
 			float max_q <- 0.0;
@@ -327,7 +327,7 @@ species forager {
 	map<string, float> q_table;
 	list<string> action_list <- ["up", "right", "down", "left"];
 	
-	string get_state {
+	string get_state() {
 		return string(my_cell.grid_x) + "_" + string(my_cell.grid_y);
 	}
 	
@@ -339,7 +339,7 @@ species forager {
 		return 0.0;
 	}
 	
-	string choose_action {
+	string choose_action() {
 		string s <- get_state();
 		// After training, always exploit (epsilon forced to 0)
 		float effective_epsilon <- training_done ? 0.0 : epsilon;
@@ -488,7 +488,7 @@ experiment smart_forager type: gui {
 
 ### Key GAML Keywords Used
 
-`global`, `grid`, `species`, `reflex`, `aspect`, `init`, `action`, `experiment`, `parameter`, `monitor`, `chart`, `display`, `map`, `list`, `switch`, `match`, `loop`, `ask`, `create`, `flip`, `rnd`, `one_of`, `contains_key`, `grid_at`, `update:`, `when:`, `do pause`
+`global`, `grid`, `species`, `reflex`, `aspect`, `init`, `action`, `experiment`, `parameter`, `monitor`, `chart`, `display`, `map`, `list`, `switch`, `match`, `loop`, `ask`, `create`, `flip`, `rnd`, `one_of`, `contains_key`, `grid_at`, `update:`, `when:`, `do pause()`
 
 ### Next Steps
 

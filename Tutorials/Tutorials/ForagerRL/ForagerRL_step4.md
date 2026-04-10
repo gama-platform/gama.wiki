@@ -129,11 +129,11 @@ global {
 	reflex manage_episode {
 		step_count <- step_count + 1;
 		if (food_found or step_count >= max_steps_per_episode) {
-			do end_episode;
+			do end_episode();
 		}
 	}
 	
-	action end_episode {
+	action end_episode() {
 		episode <- episode + 1;
 		last_episode_reward <- episode_reward;
 		write "Episode " + episode + " | Steps: " + step_count 
@@ -166,7 +166,7 @@ species forager {
 	list<string> action_list <- ["up", "right", "down", "left"];
 	
 	// Convert the current grid position into a string key
-	string get_state {
+	string get_state() {
 		return string(my_cell.grid_x) + "_" + string(my_cell.grid_y);
 	}
 	

@@ -14,7 +14,7 @@ During training, we used GAMA in headless mode for **speed**. Now that the model
 
 | Mode | Port | Speed | Display | Use |
 |------|------|-------|---------|-----|
-| Headless | `6868` | Fast (no rendering) | None | Training |
+| Headless | `1001` | Fast (no rendering) | None | Training |
 | GUI | `1000` | Slow (renders display) | Yes | Testing / Visualization |
 
 ---
