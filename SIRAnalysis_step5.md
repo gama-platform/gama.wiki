@@ -12,7 +12,7 @@ In particular, this step presents:
 - The computational cost of the method and how to tune it
 
 The model file for this step can be found in:
-`msi.gama.models/models/Tutorials/SIR Analysis/models/SIR Model 05.gaml`
+`Library models/Tutorials/SIRAnalysis/models/SIR_Morris.gaml`
 
 ---
 
