@@ -10,7 +10,7 @@ In particular, this step presents:
 - How to track global output metrics
 
 The model file for this step can be found in:
-`msi.gama.models/models/Tutorials/SIR Analysis/models/SIR Model 01.gaml`
+`Library models/Tutorials/SIRAnalysis/models/SIR.gaml`
 
 ---
 
