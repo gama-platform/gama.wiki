@@ -12,7 +12,7 @@ In particular, this step presents:
 - How to read the report and combine results across all three methods
 
 The model file for this step can be found in:
-`msi.gama.models/models/Tutorials/SIR Analysis/models/SIR Model 07.gaml`
+`Library models/Tutorials/SIRAnalysis/models/SIRbetad.gaml`
 
 ---
 
