@@ -13,7 +13,7 @@ In particular, this step presents:
 - How to interpret the `until:` stop condition in a batch context
 
 The model file for this step can be found in:
-`msi.gama.models/models/Tutorials/SIR Analysis/models/SIR Model 03.gaml`
+`Library models/Tutorials/SIRAnalysis/models/SIR_LHS.gaml`
 
 ---
 
