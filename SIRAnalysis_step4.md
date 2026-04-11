@@ -16,7 +16,7 @@ In particular, this step presents:
 - How the result informs the `repeat:` value to use in subsequent batch experiments
 
 The model file for this step can be found in:
-`msi.gama.models/models/Tutorials/SIR Analysis/models/SIR Model 04.gaml`
+`Library models/Tutorials/SIRAnalysis/models/SIR_Stochanalysis.gaml`
 
 ---
 
