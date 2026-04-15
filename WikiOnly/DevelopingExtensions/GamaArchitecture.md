@@ -1,18 +1,16 @@
 # Architecture of GAMA
 
-
-
 GAMA is made of a number of Eclipse Java projects, some representing the core projects without which the platform cannot be run, others additional plugins adding functionalities or concepts to the platform.
 
 __Vocabulary:__
-Each project is either designed as a __plugin__ (containing an xml file "plugin.xml") or as a __feature__ (containing an xml file "feature.xml").
+Each project is either designed as a __plugin__ (containing an xml file `plugin.xml`) or as a __feature__ (containing an xml file `feature.xml`).
 
-  * A __plugin__ can be seen as a module (or bundle in the OSGI architecture), which can be necessary (the GAMA platform can't run without it) or optional (providing new functionalities to the platform). This decomposition between several plugins ensure the cohesion between functional blocks, each plugin has to be as independent as he can.
-  * A __feature__ is a group of one or several modules (or plugin), which can be loaded. NB : Unlike a plugin, a feature does not include source code, but only two files : a build.properties and a feature.xml.
+  * A __plugin__ can be seen as a module (or bundle in the OSGI architecture), which can be necessary (the GAMA platform can't run without it) or optional (providing new functionalities to the platform). This decomposition between several plugins ensures the cohesion between functional blocks, each plugin has to be as independent as possible.
+  * A __feature__ is a group of one or several modules (or plugins), which can be loaded. NB: Unlike a plugin, a feature does not include source code, but only metadata files such as `build.properties` and `feature.xml`.
 
 To see how to create a plugin and a feature, please read [this page](InstallingGitVersion).
 
-## Table of contents 
+## Table of contents
 
 * [Architecture of GAMA](#architecture-of-gama)
 	* [The minimal configuration](#the-minimal-configuration)
@@ -27,24 +25,24 @@ To see how to create a plugin and a feature, please read [this page](InstallingG
 
 ## The minimal configuration
 
-Here is the list of projects which have to be imported in order to run the GAMA platform, and to execute a simple model in gaml language:
+Here is the list of projects which have to be imported in order to run the GAMA platform, and to execute a simple model in GAML:
 
-  * `msi.gama.core` : Encapsulates the core of the modeling and simulation facilities offered by the platform : runtime, simulation, meta-model, data structures, simulation kernel, scheduling, etc. It contains 2 main packages :
-    * `msi.gama`
-    * `msi.gaml`, wich defines the GAML modeling language: keywords, operators, statements, species, skills
-  * `msi.gama.application` : Describes the graphical user interface (`msi.gama.gui` package). This project also contains the file gama1.7.Eclipse3_8_2.product, when you can configure the application (and also launch the application). It contains the following sub-packages :
-    * `msi.gama.gui.displays`
-    * `msi.gama.gui.navigator`
-    * `msi.gama.gui.parameters`
-    * `msi.gama.gui.swt`
-    * `msi.gama.gui.views`
-    * `msi.gama.gui.wizards`
-    * `msi.gama.gui.viewers`
-  * `msi.gama.ext` : Gathers all the external libraries upon which GAMA relies upon
-    * `msi.gama.lang.gaml` : Contains the gaml.xtext file which defines the GAML grammar
-    * `msi.gama.lang.gaml.ui` : Contains the GAML Editor (syntax highlighting, code completion)
-  * `msi.gama.processor` : Is responsible for processing the annotations made in the Java source code and producing additions to GAML (Java, properties and documentation files), which are added into a source package called "gaml.additions" (containing two main generated files: GamlAdditions.java and GamlDocumentation.java). These additions are loaded automatically when GAMA launches, allowing extensions made by developers in other plugins to be recognized when their plugin is added to the platform.
-  * `ummisco.gaml.editbox` : Project used to define the edit boxes in the gaml ui.
+  * `gama.core` : Encapsulates the core of the modeling and simulation facilities offered by the platform: runtime, simulation, meta-model, data structures, simulation kernel, scheduling, etc. It contains the core runtime and many built-in GAML concepts.
+  * `gama.ui.application` : Describes the graphical user interface entry point. The UI is now split into several plugins instead of being concentrated in a single monolithic UI bundle. The main UI-related plugins are:
+    * `gama.ui.shared`
+    * `gama.ui.navigator`
+    * `gama.ui.editor`
+    * `gama.ui.viewers`
+    * `gama.ui.experiment`
+    * `gama.ui.display.java2d`
+    * `gama.ui.display.opengl`
+  * `gama.dependencies` : Gathers all the external libraries upon which GAMA relies upon.
+    * `gaml.compiler` : Contains the GAML compiler and language integration layer.
+    * `gama.ui.editor` : Contains the current GAML Editor (syntax highlighting, code completion, editing support).
+  * `gama.annotations` : Contains the annotations used in the Java source code to declare operators, statements, skills, species, types and documentation entries.
+  * `gama.processor` : Is responsible for processing the annotations made in the Java source code and producing additions to GAML (Java, properties and documentation files), which are added into generated sources. These additions are loaded automatically when GAMA launches, allowing extensions made by developers in other plugins to be recognized when their plugin is added to the platform.
+  * `gama.headless` : Enables running simulations in console mode, without the graphical user interface.
+  * `gama.library` : Contains the distributed models, examples and tests shipped with GAMA.
 
 Minimal configuration projects dependencies:
 
@@ -53,73 +51,81 @@ Minimal configuration projects dependencies:
 ## Optional Plugins
 
 ### Plugins present in the release version
-From this minimal configuration, it is possible to add some features. Here is the list of the features installed by default in the release version:
+From this minimal configuration, it is possible to add some features. Here is the list of the plugins installed by default in the release version, with the current naming:
 
-  * `idees.gama.mapcomparison` : Contains some useful tools to do map comparaison
-  * `msi.gaml.extensions.fipa` : Provides some operators for communication between agents, using the FIPA standards
-  * `msi.gama.headless` : Enables to run simulations in console mode
-  * `simtools.gaml.extensions.traffic` : Provides operators and skills for traffic simulation
-  * `simtools.gaml.extensions.physics` : Physics engine, collision modelling, using the library JBullet
-  * `ummisco.gaml.extensions.maths` : Solving differential equation, using Euler methods and Runge Kutta.
-  * `irit.gaml.extensions.database` : Provides database manipulation tools, using SQL requests
-  * `irit.gaml.extensions.test` : Add unitary test statements
-  * `ummisco.gama.opengl` : Provide a 3D visualization using OpenGL.
-  * `simtools.gamanalyzer.fr` : Adding tools for the analysis of several execution result of a simulation (in order to find some correlations).
-  * `dream.gama.opengis` : Used to load some geographic information datas from online GIS server.
+  * `idees.gama.mapcomparison` : Contains some useful tools to do map comparison
+  * `gama.extension.fipa` : Provides some operators for communication between agents, using the FIPA standards
+  * `gama.headless` : Enables running simulations in console mode
+  * `gama.extension.traffic` : Provides operators and skills for traffic simulation
+  * `gama.extension.physics` : Physics engine, collision modelling, using the library JBullet
+  * `gama.extension.maths` : Solving differential equations, using Euler methods and Runge Kutta
+  * `gama.extension.database` : Provides database manipulation tools, using SQL requests
+  * `irit.gaml.extensions.test` : Adds unit test statements
+  * `gama.ui.display.opengl` : Provides a 3D visualization using OpenGL
+  * `simtools.gamanalyzer.fr` : Adds tools for the analysis of several execution results of a simulation
+  * `dream.gama.opengis` : Used to load some geographic information data from online GIS servers
   * `simtools.graphanalysis.fr` : Advanced graph operators
- 
-### Plugins not present by default in the release version
-Some other plugins are not present by default in the release version (because their use is very specific), but it's possible to install them through features.
-Here is the list of those plugins:
 
-  * `idees.gama.weka` : Data-mining operators, using the library Weka.
-  * `msi.gaml.architecture.simplebdi` : Architecture for using the Belief-Desire-Intention software model.
-  * `ummisco.gaml.extensions.sound` : Use of sound in simulations
-  * `ummisco.gaml.extensions.stats` : Advanced statistics operators
+### Plugins not present by default in the release version
+Some other plugins are not present by default in the release version (because their use is very specific), but it is possible to install them through features. Here is the list of those plugins, rewritten with the current naming when an equivalent exists:
+
+  * `idees.gama.weka` : Data-mining operators, using the library Weka
+  * `gama.extension.bdi` : Architecture for using the Belief-Desire-Intention software model
+  * `gama.extension.sound` : Use of sound in simulations
+  * `gama.extension.stats` : Advanced statistics operators
   * `ummisco.gama.communicator` : Communication between several instances of GAMA
   * `ummisco.gaml.extensions.rjava` : Adding the R language into GAMA for data mining
- 
-### Plugins not designated to be in the release version
-Other plugins will never be on the released version, and will never be loaded during the gama execution. They are just used in the "developer" version:
 
-  * `msi.gama.documentation` : Generate automatically the documentation in the wiki form (and also a pdf file)
- 
+### Plugins not designated to be in the release version
+Other plugins will never be on the released version, and will never be loaded during the GAMA execution. They are just used in the developer version:
+
+  * `gama.documentation` : Generates the documentation automatically in wiki form (and also a PDF file)
+
 ## Unmaintained projects
 
-Some other projects are still in the git repository in case we need to work on it one day, but they are either unfinished, obsolete, or used in very rare situations (They are not delivered in release versions, of course). Here is the list:
+Some other projects are still in the git repository in case they need work one day, but they are either unfinished, obsolete, or used in very rare situations. They are not delivered in release versions. Here is the list:
 
-  * `cenres.gaml.extensions.hydro` : Provide some tools in order to create hydrology models
-  * `msi.gaml.extensions.traffic2d` : Provide some tools for traffic in 2 dimensions (depreciated, now replace by msi.gaml.extensions.traffic)
-  * `msi.gaml.extensions.humainmoving` : Provide a skill to represent human movement
-  * `ummisco.gama.gpu` : Computation directly on the GPU for more efficiency. Results or not concluant, slower than using CPU.
-  * `msi.gama.hpc` : "High Power Computing" to execute gama simulation in several computers.
-  * `msi.gaml.extensions.cplex` : Originaly designed to be able to run CPLEX function in GAMA. The CPLEX is a proprietary library, we can't deliver it in the project. Instead, we use a stub, "cplex.jar", that you can replace by the real cplex.jar file.
-  * `irit.maelia.gaml.additions` : Used for the project "Maelia". Provide the possibility to represent the computing time in a simulation.
-  * `msi.gama.display.web` : Originaly designed to run some GAMA simulation in a browser, inside gama application, using WebGL. Does not work for the moment
-  * `ummisco.miro.extension` : Once used for the "miro" project, no longer used.
-  * `ummisco.miro.extension.traffic` : Once used for the "miro" project, no longer used.
- 
+  * `cenres.gaml.extensions.hydro` : Provides tools to create hydrology models
+  * `msi.gaml.extensions.traffic2d` : Provides tools for traffic in 2 dimensions (deprecated, replaced by `gama.extension.traffic`)
+  * `msi.gaml.extensions.humainmoving` : Provides a skill to represent human movement
+  * `ummisco.gama.gpu` : Computation directly on the GPU for more efficiency. Results were not conclusive, slower than using CPU
+  * `msi.gama.hpc` : High Performance Computing to execute GAMA simulations on several computers
+  * `msi.gaml.extensions.cplex` : Originally designed to be able to run CPLEX functions in GAMA. The CPLEX library is proprietary, so it cannot be delivered in the project. Instead, a stub `cplex.jar` is used and can be replaced by the real one
+  * `irit.maelia.gaml.additions` : Used for the project "Maelia". Provides the possibility to represent the computing time in a simulation
+  * `msi.gama.display.web` : Originally designed to run some GAMA simulations in a browser, inside GAMA application, using WebGL. Does not work for the moment
+  * `ummisco.miro.extension` : Once used for the "miro" project, no longer used
+  * `ummisco.miro.extension.traffic` : Once used for the "miro" project, no longer used
+
 ## Features
- 
-  * `ummisco.gama.feature.audio` : sound plugin
-  * `ummisco.feature.stats` : stats plugin
-  * `ummisco.gama.feature.opengl.jogl2` : gathers physics and opengl plugins
-  * `simtools.graphlayout.feature` : gathers core, ext, processor and graphanalysis plugins
-  * `ummisco.gama.feature.core` : gathers mapcomparison, database, test, application, core, ext, headless, gaml, gaml.ui, processor, fipa, traffic and maths plugins
-  * `ummisco.gama.feature.dependencies` : a bunch of libraries and plugins
-  * `other.gama.feature.plugins` gathers hydro, opengis, addition, web, hpc, cplex, traffic2d, communicator, gpu, stats, extensions and traffic plugins
-  * `ummisco.gama.feature.models` : model plugin
+
+Below is the same section rewritten with the current feature names:
+
+  * `gama.feature.extension.sound` : sound plugin
+  * `gama.feature.extension.stats` : stats plugin
+  * `gama.feature.ui.experiment` : gathers the experiment UI and display plugins (`gama.ui.experiment`, `gama.ui.display.java2d`, `gama.ui.display.opengl`)
+  * `simtools.graphlayout.feature` : gathers core, dependencies, processor and graphanalysis plugins
+  * `gama.feature.core` : gathers the core runtime plugins such as `gama.core`, `gama.annotations`, `gama.processor`, `gaml.compiler`, `gama.headless`, and the main base runtime modules
+  * `gama.feature.dependencies` : a bundle of libraries and dependency plugins centered on `gama.dependencies`
+  * `gama.feature.extensions` : gathers the main extension plugins such as database, fipa, maths, network, pedestrian, physics, serialize, stats and traffic
+  * `gama.feature.library` : model library feature
   * `idees.gama.features.weka` : weka plugin
-  * `ummisco.gama.feature.jogl2.product` : gathering of the following features : core, dependencies, models, jogl2
-  * `ummisco.gama.feature.product` : gathering of the following features : core, dependencies, models, jogl1
- 
+  * `gama.product` : gathers the current core, dependencies, library, UI and extension features
+
+You may also want to mention the current UI-oriented features explicitly:
+
+  * `gama.feature.ui` : gathers the base UI plugins (`gama.ui.application`, `gama.ui.shared`)
+  * `gama.feature.ui.dependencies` : gathers the UI dependency layer
+  * `gama.feature.ui.editor` : gathers the editor-oriented UI plugins (`gama.ui.editor`, `gama.ui.navigator`, `gama.ui.viewers`)
+  * `gama.feature.extension.image` : image extension feature
+
 ## Models
- 
-Beside those plugins and features, a project dedicated to gather a bunch of examples is also in the git repository. It contains gaml code:
-  * `msi.gama.models`
+
+Beside those plugins and features, a project dedicated to gather a bunch of examples is also in the git repository. It contains GAML code:
+
+  * `gama.library`
 
 ## Plugins overview
 
-Global architecture of GAMA (nb: the features graphlayout, core, dependencies, plugins, jogl2.product and product are not represented here)
+Global architecture of GAMA (NB: the historical graph is kept below, but it reflects the older architecture and naming scheme, not the exact current `gama.*` / `gama.feature.*` structure)
 
 ![Global architecture of GAMA](resources/images/developpingExtension/plugin_architecture.png)
