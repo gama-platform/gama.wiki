@@ -43,13 +43,24 @@ This loads the neural network weights saved during training.
 The only change from training: the **port number**.
 
 ```python
-env = gym.make(
-    "gama_gymnasium_env/GamaEnv-v0",
-    gaml_experiment_path="path/to/forager_gym.gaml",
-    gaml_experiment_name="gym_env",
-    gama_ip_address="localhost",
-    gama_port=1000,  # ← GUI port instead of 6868
-)
+# We use a retry loop because GAMA GUI takes time to initialize the simulation
+env = None
+for attempt in range(5):
+    try:
+        env = gym.make(
+            "gama_gymnasium_env/GamaEnv-v0",
+            gaml_experiment_path="path/to/forager_gym.gaml",
+            gaml_experiment_name="gym_env",
+            gama_ip_address="localhost",
+            gama_port=1000,
+        )
+        break
+    except Exception as e:
+        print(f"GAMA GUI not ready. Retrying in 5s...")
+        time.sleep(5)
+
+if env is None:
+    raise RuntimeError("Failed to connect to GAMA GUI after several attempts.")
 ```
 
 ### Deterministic Evaluation
@@ -110,13 +121,30 @@ async def test():
     model = PPO.load(MODEL_PATH)
     print("Model loaded successfully!")
     
-    env = gym.make(
-        "gama_gymnasium_env/GamaEnv-v0",
-        gaml_experiment_path=GAML_FILE,
-        gaml_experiment_name=EXPERIMENT_NAME,
-        gama_ip_address="localhost",
-        gama_port=GAMA_PORT,
-    )
+    # ---- Create the environment (connected to GAMA GUI) ----
+    # We use a retry loop because GAMA GUI takes time to initialize the simulation
+    env = None
+    for attempt in range(5):
+        try:
+            print(f"Connecting to GAMA GUI (attempt {attempt + 1}/5)...")
+            env = gym.make(
+                "gama_gymnasium_env/GamaEnv-v0",
+                gaml_experiment_path=GAML_FILE,
+                gaml_experiment_name=EXPERIMENT_NAME,
+                gama_ip_address="localhost",
+                gama_port=GAMA_PORT,
+            )
+            break
+        except Exception as e:
+            if "Unable to find" in str(e) or "NOTREADY" in str(e):
+                print(f"GAMA simulation not ready yet. Waiting 5s...")
+                time.sleep(5)
+            else:
+                raise e
+    
+    if env is None:
+        print("Failed to connect to GAMA GUI after several attempts.")
+        return
     
     print(f"\nRunning {NUM_EPISODES} test episodes...\n")
     
@@ -210,7 +238,7 @@ Running 5 test episodes...
 | Continuous world | No grid, free `{x, y}` movement in 100×100 space |
 | GAMA↔Python bridge | `GymAgent` species + `gama-gymnasium` WebSocket |
 | Neural network policy | `PPO("MlpPolicy", ...)` via Stable Baselines3 |
-| Headless training | `gama-headless.bat -socket 6868` → fast, no GUI |
+| Headless training | `gama-headless.bat -socket 1001` → fast, no GUI |
 | GUI testing | `PPO.load()` + connect to GAMA GUI (port `1000`) |
 | Action space | `Box([-1,-1], [1,1])` — continuous velocity (dx, dy) |
 | Observation space | `Box([0]×13, [1]×13)` — position + food direction + 8 sensors |
@@ -231,4 +259,3 @@ Running 5 test episodes...
 | `models/gym/forager_gym.gaml` | GAMA model with GymAgent bridge |
 | `models/gym/train_forager.py` | PPO training script (headless) |
 | `models/gym/test_forager.py` | Testing script (GUI visualization) |
-

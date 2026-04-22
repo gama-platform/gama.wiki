@@ -41,7 +41,7 @@ Python sends a 2D velocity vector `[dx, dy]`, where each component is in `[-1, 1
 
 ```gaml
 action apply_action() {
-    if (gym_agent.next_action = nil) { return; }
+    if (empty(gym_agent.next_action)) { return; }
     list act <- list(gym_agent.next_action);
     if (length(act) < 2) { return; }
     float dx <- float(act[0]);  // normalized x velocity [-1, 1]
@@ -294,7 +294,7 @@ global {
 	}
 	
 	reflex main_loop {
-		if (GymAgent[0].next_action = nil) { return; }
+		if (empty(GymAgent[0].next_action)) { return; }
 		ask forager[0] {
 			do apply_action();
 			do compute_observation();
@@ -306,13 +306,19 @@ global {
 species GymAgent {
 	map<string, unknown> action_space;
 	map<string, unknown> observation_space;
-	unknown state;
+	list<float> state;
 	float reward;
 	bool terminated;
 	bool truncated;
 	map<string, unknown> info;
-	unknown next_action;
+	list<float> next_action;
 	map<string, unknown> data;
+	
+	// Action to receive action values from Python (avoids list literal bug in expression API)
+	action set_action(float dx, float dy) {
+		next_action <- [dx, dy];
+		return "ok";
+	}
 	
 	action update_data() {
 		data <- [
@@ -336,7 +342,7 @@ species forager {
 	}
 	
 	action apply_action() {
-		if (gym_agent.next_action = nil) { return; }
+		if (empty(gym_agent.next_action)) { return; }
 		list act <- list(gym_agent.next_action);
 		if (length(act) < 2) { return; }
 		float dx <- float(act[0]);

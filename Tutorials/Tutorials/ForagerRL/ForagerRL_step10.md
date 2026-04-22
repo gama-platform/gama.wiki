@@ -59,6 +59,7 @@ Wait for the message indicating the server is ready before running the Python sc
 ### `MlpPolicy`
 
 This stands for **Multi-Layer Perceptron Policy**. It's a fully connected neural network with:
+
 - Input layer: 13 neurons (one per observation value)
 - Hidden layer 1: 64 neurons (ReLU activation)
 - Hidden layer 2: 64 neurons (ReLU activation)
@@ -76,16 +77,28 @@ import gama_gymnasium
 from stable_baselines3 import PPO
 
 # Create the environment — connects to GAMA headless
-env = gym.make(
-    "gama_gymnasium_env/GamaEnv-v0",
-    gaml_experiment_path="path/to/forager_gym.gaml",
-    gaml_experiment_name="gym_env",
-    gama_ip_address="localhost",
-    gama_port=1001,  # Must match the headless port
-)
+# We use a retry loop to handle GAMA's initialization delay
+env = None
+for attempt in range(5):
+    try:
+        env = gym.make(
+            "gama_gymnasium_env/GamaEnv-v0",
+            gaml_experiment_path="path/to/forager_gym.gaml",
+            gaml_experiment_name="gym_env",
+            gama_ip_address="localhost",
+            gama_port=1001,
+        )
+        break
+    except Exception as e:
+        print(f"Connection attempt {attempt + 1} failed. Retrying in 5s...")
+        time.sleep(5)
+
+if env is None:
+    raise RuntimeError("Failed to connect to GAMA after several attempts.")
 ```
 
 The `gym.make()` call:
+
 1. Connects to the GAMA WebSocket server
 2. Loads and starts the experiment
 3. Reads the action/observation spaces from the `GymAgent`
@@ -118,6 +131,7 @@ env.close()
 ```
 
 That's it! Stable Baselines3 handles the entire training loop internally:
+
 - Collecting rollouts (2048 steps each)
 - Computing advantages using GAE
 - Optimizing the policy with clipped surrogate objective
@@ -163,7 +177,7 @@ Smart Forager - PPO Training Script (Headless)
 Author: Killian Trouillet
 
 Usage:
-    1. Start GAMA headless: gama-headless.bat -socket 6868
+    1. Start GAMA headless: gama-headless.bat -socket 1001
     2. Run this script:     python train_forager.py
 """
 
@@ -245,13 +259,30 @@ async def train():
     print(f"  Timesteps:    {TOTAL_TIMESTEPS:,}")
     print("=" * 50)
     
-    env = gym.make(
-        "gama_gymnasium_env/GamaEnv-v0",
-        gaml_experiment_path=GAML_FILE,
-        gaml_experiment_name=EXPERIMENT_NAME,
-        gama_ip_address="localhost",
-        gama_port=GAMA_PORT,
-    )
+    # Create the environment
+    # We use a retry loop because GAMA can take time to be 'ready'
+    env = None
+    for attempt in range(5):
+        try:
+            print(f"Connecting to GAMA (attempt {attempt + 1}/5)...")
+            env = gym.make(
+                "gama_gymnasium_env/GamaEnv-v0",
+                gaml_experiment_path=GAML_FILE,
+                gaml_experiment_name=EXPERIMENT_NAME,
+                gama_ip_address="localhost",
+                gama_port=GAMA_PORT,
+            )
+            break
+        except Exception as e:
+            if "Unable to find" in str(e) or "NOTREADY" in str(e):
+                print(f"GAMA not ready yet. Waiting 5s...")
+                time.sleep(5)
+            else:
+                raise e
+    
+    if env is None:
+        print("Failed to connect to GAMA after several attempts.")
+        return
     
     print(f"\nObservation space: {env.observation_space}")
     print(f"Action space:      {env.action_space}")
@@ -304,4 +335,3 @@ python train_forager.py
 3. **30k-50k steps**: The forager reliably reaches the food. Reward ≈ 90+.
 
 A reward plot is saved automatically to `saved_models/training_rewards.png`.
-

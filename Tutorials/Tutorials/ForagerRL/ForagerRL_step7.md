@@ -39,7 +39,7 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 │  ├─ 8 ray-cast sensors       │     │  └─ Gymnasium interface          │
 │  └─ GymAgent bridge species  │     │                                  │
 │                              │     │  test_forager.py                 │
-│     WebSocket (port 6868)    │     │  └─ Load model + visualize       │
+│     WebSocket (port 1001)    │     │  └─ Load model + visualize       │
 └──────────────────────────────┘     └──────────────────────────────────┘
 ```
 

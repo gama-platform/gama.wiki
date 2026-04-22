@@ -27,15 +27,21 @@ species GymAgent {
     map<string, unknown> action_space;
     map<string, unknown> observation_space;
     
-    unknown state;          // Current observation sent to Python
+    list<float> state;      // Current observation sent to Python
     float reward;           // Reward for this step
     bool terminated;        // True when goal is reached (episode ends)
     bool truncated;         // True when max steps exceeded (episode ends)
     map<string, unknown> info;   // Additional info (can be empty)
     
-    unknown next_action;    // Action received FROM Python
+    list<float> next_action; // Action received FROM Python
     
     map<string, unknown> data;   // Container read by the bridge
+    
+    // Action to receive action values from Python (avoids list literal bug in expression API)
+    action set_action(float dx, float dy) {
+        next_action <- [dx, dy];
+        return "ok";
+    }
     
     action update_data() {
         data <- [
@@ -142,11 +148,11 @@ The global reflex connects everything:
 ```gaml
 reflex main_loop {
     // Guard: skip if Python hasn't sent an action yet (e.g. right after reset)
-    if (GymAgent[0].next_action = nil) { return; }
+    if (empty(GymAgent[0].next_action)) { return; }
     ask forager[0] {
-        do apply_action;         // Read action from Python, move
-        do compute_observation;  // Build the observation vector
-        do compute_reward;       // Compute reward + check termination
+        do apply_action();         // Read action from Python, move
+        do compute_observation();  // Build the observation vector
+        do compute_reward();       // Compute reward + check termination
     }
 }
 ```
@@ -228,14 +234,20 @@ species GymAgent {
 	map<string, unknown> action_space;
 	map<string, unknown> observation_space;
 
-	unknown state;
+	list<float> state;
 	float reward;
 	bool terminated;
 	bool truncated;
 	map<string, unknown> info;
 
-	unknown next_action;
+	list<float> next_action;
 	map<string, unknown> data;
+
+	// Action to receive action values from Python (avoids list literal bug in expression API)
+	action set_action(float dx, float dy) {
+		next_action <- [dx, dy];
+		return "ok";
+	}
 
 	action update_data() {
 		data <- [
