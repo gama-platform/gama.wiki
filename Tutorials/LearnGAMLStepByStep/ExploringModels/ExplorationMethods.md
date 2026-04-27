@@ -90,7 +90,7 @@ When no precise hypothesis is made on the configuration of the parameter space, 
 
 ```
 experiment exploration type: batch keep_seed:true until:( time > 5000 ) repeat:40 {
-	method exploration sample:100 sampling:uniform;
+	method exploration sample:100 sampling:"uniform";
 }
 ```
 
@@ -145,7 +145,7 @@ Example:
 
 ```
 experiment exploration type: batch until:( time > 5000 ) repeat:40 {
-	method exploration sample:100 sampling:uniform;
+	method exploration sample:100 sampling:"uniform";
 }
 ```
 
@@ -157,7 +157,7 @@ Example:
 
 ```
 experiment exploration type: batch until:( time > 5000 ) repeat:40 {
-	method exploration sample:100 sampling:latinhypercube;
+	method exploration sample:100 sampling:"latinhypercube";
 }
 ```
 
@@ -169,7 +169,7 @@ Example:
 
 ```
 experiment exploration type: batch until:( time > 5000 ) repeat:40 {
-	method exploration sample:100 sampling:othogonal;
+	method exploration sample:100 sampling:"othogonal";
 }
 ```
 
