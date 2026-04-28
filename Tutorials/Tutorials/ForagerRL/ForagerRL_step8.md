@@ -37,9 +37,10 @@ species GymAgent {
     
     map<string, unknown> data;   // Container read by the bridge
     
-    // Action to receive action values from Python (avoids list literal bug in expression API)
-    action set_action(float dx, float dy) {
-        next_action <- [dx, dy];
+    // Called by gama-gymnasium with a JSON string like '[0.32, -0.08]'
+    // Generic: works for any action type and any number of dimensions
+    action set_action(string json_str) {
+        next_action <- list(from_json(json_str));
         return "ok";
     }
     
@@ -83,7 +84,7 @@ Python                              GAMA
 |-----------|------|-----------|-------------|
 | `action_space` | `map` | GAMA → Python | Defines what actions Python can send |
 | `observation_space` | `map` | GAMA → Python | Defines the observation format |
-| `next_action` | `unknown` | Python → GAMA | The action chosen by the Python agent |
+| `next_action` | `list<float>` | Python → GAMA | The action chosen by the Python agent (set via JSON) |
 | `state` | `unknown` | GAMA → Python | Current observation vector |
 | `reward` | `float` | GAMA → Python | Reward for the last action |
 | `terminated` | `bool` | GAMA → Python | Goal reached? |
@@ -243,9 +244,10 @@ species GymAgent {
 	list<float> next_action;
 	map<string, unknown> data;
 
-	// Action to receive action values from Python (avoids list literal bug in expression API)
-	action set_action(float dx, float dy) {
-		next_action <- [dx, dy];
+	// Called by gama-gymnasium with a JSON string like '[0.32, -0.08]'
+	// Generic: works for any action type and any number of dimensions
+	action set_action(string json_str) {
+		next_action <- list(from_json(json_str));
 		return "ok";
 	}
 

@@ -314,9 +314,10 @@ species GymAgent {
 	list<float> next_action;
 	map<string, unknown> data;
 	
-	// Action to receive action values from Python (avoids list literal bug in expression API)
-	action set_action(float dx, float dy) {
-		next_action <- [dx, dy];
+	// Called by gama-gymnasium with a JSON string like '[0.32, -0.08]'
+	// Generic: works for any action type and any number of dimensions
+	action set_action(string json_str) {
+		next_action <- list(from_json(json_str));
 		return "ok";
 	}
 	
