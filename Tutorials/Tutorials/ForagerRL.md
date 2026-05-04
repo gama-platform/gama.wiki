@@ -31,3 +31,13 @@ In this part, we move from the grid world to a **continuous environment** and tr
 10. [**Step 10: Headless Training with PPO**](ForagerRL_step10) — Python script, PPO explained, training process.
 11. [**Step 11: Testing in GAMA GUI**](ForagerRL_step11) — Load and visualize the trained policy. Summary.
 
+---
+
+## Part 3: Multi-Agent Deep RL with PettingZoo — Cooperative Foragers
+
+In this part, we extend the continuous world to **multiple foragers** that must cooperate: using `gama-pettingzoo` and independent PPO models, both agents must reach the food **together**.
+
+12. [**Step 12: From Single Agent to Multi-Agent**](ForagerRL_step12) — PettingZoo Parallel API, `PetzAgent` bridge, cooperative reward design.
+13. [**Step 13: The Multi-Agent GAML Model**](ForagerRL_step13) — Multi-forager species, observation sharing, reward logic.
+14. [**Step 14: Training Multiple Agents**](ForagerRL_step14) — Independent PPO, `PetzSingleAgentEnv` Gymnasium wrapper, alternating training rounds.
+15. [**Step 15: Testing & Tutorial Summary**](ForagerRL_step15) — GUI testing, success criteria, recap of all 3 parts.

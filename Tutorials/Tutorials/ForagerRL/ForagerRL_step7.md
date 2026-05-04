@@ -34,8 +34,8 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 │      GAMA (Headless)         │     │          Python                  │
 │                              │     │                                  │
 │  forager_gym.gaml            │◄───►│  train_forager.py                │
-│  ├─ Continuous world         │     │  ├─ Stable Baselines3 (PPO)      │
-│  ├─ Obstacles (geometry)     │     │  ├─ Neural Network policy        │
+│  ├─ Continuous world         │     │  ├─ Custom PyTorch PPO           │
+│  ├─ Obstacles (geometry)     │     │  ├─ ActorCritic neural network   │
 │  ├─ 8 ray-cast sensors       │     │  └─ Gymnasium interface          │
 │  └─ GymAgent bridge species  │     │                                  │
 │                              │     │  test_forager.py                 │
@@ -50,7 +50,7 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 Install the required Python packages:
 
 ```bash
-pip install gama-gymnasium stable-baselines3
+pip install gama-gymnasium torch
 ```
 
 Make sure you have **GAMA 2024.09+** installed with headless server support.

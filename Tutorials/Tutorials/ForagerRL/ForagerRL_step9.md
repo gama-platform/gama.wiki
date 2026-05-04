@@ -37,45 +37,43 @@ species forager {
 
 ### Action Format
 
-Python sends a 2D velocity vector `[dx, dy]`, where each component is in `[-1, 1]`.
+Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** — this creates smooth, natural trajectories instead of instant direction changes.
 
 ```gaml
+// Velocity variables on the forager species
+float velocity_x  <- 0.0;
+float velocity_y  <- 0.0;
+float friction    <- 0.8;      // damping per step
+float accel_force <- 1.5;      // how much the action pushes
+float max_speed   <- 3.0;      // speed cap
+bool  bumped      <- false;    // tracking collision for penalty
+
 action apply_action() {
     if (empty(gym_agent.next_action)) { return; }
     list act <- list(gym_agent.next_action);
     if (length(act) < 2) { return; }
-    float dx <- float(act[0]);  // normalized x velocity [-1, 1]
-    float dy <- float(act[1]);  // normalized y velocity [-1, 1]
+    float ax <- float(act[0]);   // acceleration [-1, 1]
+    float ay <- float(act[1]);
     
-    // Scale: max movement = 3.0 units per step
-    float move_x <- dx * 3.0;
-    float move_y <- dy * 3.0;
+    // Update velocity: friction + acceleration
+    velocity_x <- velocity_x * friction + ax * accel_force;
+    velocity_y <- velocity_y * friction + ay * accel_force;
     
-    float new_x <- location.x + move_x;
-    float new_y <- location.y + move_y;
-    
-    // Clamp to world bounds
-    new_x <- max([1.0, min([world_size - 1.0, new_x])]);
-    new_y <- max([1.0, min([world_size - 1.0, new_y])]);
-    
-    point new_loc <- {new_x, new_y};
-    
-    // Check obstacle collision
-    bool blocked <- false;
-    loop obs over: obstacles {
-        if (new_loc intersects obs) {
-            blocked <- true;
-            break;
-        }
+    // Cap speed
+    float speed <- sqrt(velocity_x^2 + velocity_y^2);
+    if (speed > max_speed) {
+        velocity_x <- velocity_x * max_speed / speed;
+        velocity_y <- velocity_y * max_speed / speed;
     }
     
-    if (!blocked) {
-        location <- new_loc;
-    }
-    
+    float move_x <- velocity_x;
+    float move_y <- velocity_y;
+    // ... collision + sliding (see complete model) ...
     current_step <- current_step + 1;
 }
 ```
+
+> **Why friction?** Without it, the forager would accelerate indefinitely. `friction = 0.8` means each step, 20% of velocity is lost. To maintain speed, the agent must keep "pushing". To stop, it just outputs `[0, 0]` and the velocity decays naturally.
 
 ### Compared to Part 1
 
@@ -218,6 +216,7 @@ action compute_reward() {
 | **Get closer** | `+delta × 2.0` | Encourages approach. If agent moves 1.5 units closer → reward = +3.0 |
 | **Get farther** | `−delta × 2.0` | Penalizes moving away from food |
 | **Each step** | `−0.01` | Small living penalty to encourage speed |
+| **Wall friction** | `−1.00` | Penalty if agent bumps or rubs against a wall |
 | **Timeout** | `−1.0` | Mild penalty for not finding food in 300 steps |
 
 ### `terminated` vs `truncated`
@@ -333,8 +332,14 @@ species GymAgent {
 }
 
 species forager {
-	float sensor_range <- 30.0;
+	float sensor_range      <- 30.0;
 	float previous_distance <- 0.0;
+	float velocity_x        <- 0.0;
+	float velocity_y        <- 0.0;
+	float friction          <- 0.8;
+	float accel_force       <- 1.5;
+	float max_speed         <- 3.0;
+	bool  bumped            <- false;
 	GymAgent gym_agent <- GymAgent[0];
 	
 	init {
@@ -343,27 +348,46 @@ species forager {
 	}
 	
 	action apply_action() {
+		bumped <- false;
 		if (empty(gym_agent.next_action)) { return; }
 		list act <- list(gym_agent.next_action);
 		if (length(act) < 2) { return; }
-		float dx <- float(act[0]);
-		float dy <- float(act[1]);
-		float move_x <- dx * 3.0;
-		float move_y <- dy * 3.0;
+		float ax <- float(act[0]);
+		float ay <- float(act[1]);
+		velocity_x <- velocity_x * friction + ax * accel_force;
+		velocity_y <- velocity_y * friction + ay * accel_force;
+		float speed <- sqrt(velocity_x^2 + velocity_y^2);
+		if (speed > max_speed) {
+			velocity_x <- velocity_x * max_speed / speed;
+			velocity_y <- velocity_y * max_speed / speed;
+		}
+		float move_x <- velocity_x;
+		float move_y <- velocity_y;
 		float new_x <- location.x + move_x;
 		float new_y <- location.y + move_y;
-		new_x <- max([1.0, min([world_size - 1.0, new_x])]);
-		new_y <- max([1.0, min([world_size - 1.0, new_y])]);
+		if (new_x < 1.0) { new_x <- 1.0; velocity_x <- 0.0; bumped <- true; }
+		if (new_x > world_size - 1.0) { new_x <- world_size - 1.0; velocity_x <- 0.0; bumped <- true; }
+		if (new_y < 1.0) { new_y <- 1.0; velocity_y <- 0.0; bumped <- true; }
+		if (new_y > world_size - 1.0) { new_y <- world_size - 1.0; velocity_y <- 0.0; bumped <- true; }
 		point new_loc <- {new_x, new_y};
 		bool blocked <- false;
 		loop obs over: obstacles {
-			if (new_loc intersects obs) {
-				blocked <- true;
-				break;
-			}
+			if (new_loc intersects obs) { blocked <- true; bumped <- true; break; }
 		}
 		if (!blocked) {
 			location <- new_loc;
+		} else {
+			point slide_x <- {new_x, location.y};
+			point slide_y <- {location.x, new_y};
+			bool x_ok <- true;
+			loop obs over: obstacles { if (slide_x intersects obs) { x_ok <- false; break; } }
+			bool y_ok <- true;
+			loop obs over: obstacles { if (slide_y intersects obs) { y_ok <- false; break; } }
+			if (x_ok and y_ok) {
+				location <- (abs(move_x) >= abs(move_y)) ? slide_x : slide_y;
+			} else if (x_ok) { location <- slide_x; velocity_y <- 0.0;
+			} else if (y_ok) { location <- slide_y; velocity_x <- 0.0;
+			} else { velocity_x <- 0.0; velocity_y <- 0.0; }
 		}
 		current_step <- current_step + 1;
 	}
@@ -380,6 +404,14 @@ species forager {
 			};
 			geometry ray <- line([location, ray_end]);
 			float closest <- 1.0;
+			geometry border <- polyline([{0,0}, {world_size,0}, {world_size,world_size}, {0,world_size}, {0,0}]);
+			if (ray intersects border) {
+				geometry inter <- ray inter border;
+				if (inter != nil) {
+					float d <- (location distance_to inter.location) / sensor_range;
+					closest <- min([closest, d]);
+				}
+			}
 			loop obs over: obstacles {
 				if (ray intersects obs) {
 					geometry inter <- ray inter obs;
@@ -419,7 +451,9 @@ species forager {
 			return;
 		}
 		float delta <- previous_distance - dist;
-		gym_agent.reward <- delta * 2.0 - 0.01;
+		float step_reward <- delta * 2.0 - 0.01;
+		if (bumped) { step_reward <- step_reward - 1.0; }
+		gym_agent.reward <- step_reward;
 		previous_distance <- dist;
 		gym_agent.terminated <- false;
 		gym_agent.truncated <- false;
@@ -428,7 +462,7 @@ species forager {
 	}
 	
 	aspect default {
-		draw circle(3) color: #blue;
+		draw circle(0.8) color: #blue;
 		draw circle(sensor_range) color: rgb(0, 0, 255, 30) border: rgb(0, 0, 255, 80);
 	}
 }

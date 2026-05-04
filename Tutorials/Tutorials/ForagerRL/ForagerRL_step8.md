@@ -222,6 +222,7 @@ global {
 	}
 
 	reflex main_loop {
+		if (empty(GymAgent[0].next_action)) { return; }
 		ask forager[0] {
 			do apply_action();
 			do compute_observation();
