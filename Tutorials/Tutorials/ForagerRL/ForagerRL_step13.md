@@ -21,14 +21,20 @@ species PetzAgent {
     map<string, unknown> observation_spaces;
     map<string, unknown> action_spaces;
 
-    map<string, unknown>             observations;
-    map<string, float>               rewards;
-    map<string, bool>                terminations;
-    map<string, bool>                truncations;
-    map<string, map<string,unknown>> infos;
+    map<string, unknown> observations;
+    map<string, float>   rewards;
+    map<string, bool>    terminations;
+    map<string, bool>    truncations;
+    map<string, unknown> infos;
 
-    map<string, unknown>             actions;   // filled by Python each step
-    map<string, map<string,unknown>> data;       // assembled by update_data
+    map<string, unknown> actions;   // filled by Python each step
+    map<string, unknown> data;      // assembled by update_data
+
+    // Called by gama-pettingzoo: receives JSON '{"forager_0":[dx,dy],...}'
+    action set_actions(string json_str) {
+        actions <- map(from_json(json_str));
+        return "ok";
+    }
 
     action update_data {
         data <- [

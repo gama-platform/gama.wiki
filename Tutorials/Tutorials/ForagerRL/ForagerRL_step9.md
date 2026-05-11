@@ -181,7 +181,7 @@ action compute_reward() {
         gym_agent.reward <- 100.0;
         gym_agent.terminated <- true;
         gym_agent.truncated <- false;
-        gym_agent.info <- [];
+        gym_agent.info <- map([]);
         ask gym_agent { do update_data(); }
         return;
     }
@@ -191,19 +191,21 @@ action compute_reward() {
         gym_agent.reward <- -1.0;
         gym_agent.terminated <- false;
         gym_agent.truncated <- true;
-        gym_agent.info <- [];
+        gym_agent.info <- map([]);
         ask gym_agent { do update_data(); }
         return;
     }
     
     // Shaping: encourage getting closer
     float delta <- previous_distance - dist;
-    gym_agent.reward <- delta * 2.0 - 0.01;
+    float step_reward <- delta * 2.0 - 0.01;
+    if (bumped) { step_reward <- step_reward - 1.0; }
+    gym_agent.reward <- step_reward;
     previous_distance <- dist;
     
     gym_agent.terminated <- false;
     gym_agent.truncated <- false;
-    gym_agent.info <- [];
+    gym_agent.info <- map([]);
     ask gym_agent { do update_data(); }
 }
 ```
@@ -233,7 +235,7 @@ Python handles them identically (both trigger `env.reset()`), but they mean diff
 
 ```gaml
 aspect default {
-    draw circle(3) color: #blue;
+    draw circle(0.8) color: #blue;
     draw circle(sensor_range) color: rgb(0, 0, 255, 30) border: rgb(0, 0, 255, 80);
 }
 ```
@@ -305,13 +307,13 @@ global {
 species GymAgent {
 	map<string, unknown> action_space;
 	map<string, unknown> observation_space;
-	list<float> state;
-	float reward;
-	bool terminated;
-	bool truncated;
-	map<string, unknown> info;
+	list<float> state <- list_with(13, 0.0);
+	float reward <- 0.0;
+	bool terminated <- false;
+	bool truncated <- false;
+	map<string, unknown> info <- [];
 	list<float> next_action;
-	map<string, unknown> data;
+	map<string, unknown> data <- [];
 	
 	// Called by gama-gymnasium with a JSON string like '[0.32, -0.08]'
 	// Generic: works for any action type and any number of dimensions
@@ -345,6 +347,7 @@ species forager {
 	init {
 		previous_distance <- location distance_to food_location;
 		do compute_observation();
+		ask gym_agent { do update_data(); }
 	}
 	
 	action apply_action() {
@@ -394,7 +397,10 @@ species forager {
 	
 	action compute_observation() {
 		float dist <- location distance_to food_location;
-		float angle <- location towards food_location;
+		float angle <- 0.0;
+		if (dist > 0.001) {
+			angle <- location towards food_location;
+		}
 		list<float> sensors;
 		loop i from: 0 to: 7 {
 			float ray_angle <- float(i) * 45.0;
@@ -438,7 +444,7 @@ species forager {
 			gym_agent.reward <- 100.0;
 			gym_agent.terminated <- true;
 			gym_agent.truncated <- false;
-			gym_agent.info <- [];
+			gym_agent.info <- map([]);
 			ask gym_agent { do update_data(); }
 			return;
 		}
@@ -446,7 +452,7 @@ species forager {
 			gym_agent.reward <- -1.0;
 			gym_agent.terminated <- false;
 			gym_agent.truncated <- true;
-			gym_agent.info <- [];
+			gym_agent.info <- map([]);
 			ask gym_agent { do update_data(); }
 			return;
 		}
@@ -457,7 +463,7 @@ species forager {
 		previous_distance <- dist;
 		gym_agent.terminated <- false;
 		gym_agent.truncated <- false;
-		gym_agent.info <- [];
+		gym_agent.info <- map([]);
 		ask gym_agent { do update_data(); }
 	}
 	
@@ -469,6 +475,7 @@ species forager {
 
 experiment gym_env {
 	parameter "communication_port" var: gama_server_port;
+	parameter "Random Seed" var: seed <- 0.0;
 	output {
 		display "Continuous World" type: 2d {
 			graphics "background" {

@@ -88,24 +88,13 @@ Watch the GAMA display — the blue forager should navigate smoothly around obst
 ==================================================
   Smart Forager - PPO Test (GUI)
 ==================================================
-Model loaded ← saved_models/ppo_forager.pth
+  Step 0: obs[:5]=[0.05, 0.05, 0.95, 0.52, 0.48] action=[0.73, 0.71]
+  Step 1: obs[:5]=[0.07, 0.07, 0.93, 0.54, 0.50] action=[0.81, 0.78]
+  ...
 
-Running 5 test episodes...
+  Result: FOUND FOOD! | Steps: 49 | Reward: 92.6
 
-  Episode 1/5: FOUND FOOD! | Steps: 47 | Reward: 93.2
-  Episode 2/5: FOUND FOOD! | Steps: 52 | Reward: 91.8
-  Episode 3/5: FOUND FOOD! | Steps: 45 | Reward: 94.1
-  Episode 4/5: FOUND FOOD! | Steps: 49 | Reward: 92.5
-  Episode 5/5: FOUND FOOD! | Steps: 51 | Reward: 91.4
-
-==================================================
-  Test Results Summary
-==================================================
-  Episodes:      5
-  Avg Reward:    92.6
-  Avg Steps:     49
-  Success Rate:  100%
-==================================================
+Done.
 ```
 
 ---

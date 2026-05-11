@@ -62,15 +62,20 @@ species PetzAgent {
     map<string, unknown> observation_spaces;       // one entry per agent
     map<string, unknown> action_spaces;            // one entry per agent
 
-    map<string, unknown>             observations; // populated by GAML
-    map<string, float>               rewards;
-    map<string, bool>                terminations;
-    map<string, bool>                truncations;
-    map<string, map<string,unknown>> infos;
+    map<string, unknown> observations;            // populated by GAML
+    map<string, float>   rewards;
+    map<string, bool>    terminations;
+    map<string, bool>    truncations;
+    map<string, unknown> infos;
 
-    map<string, unknown>             actions;      // populated by Python
+    map<string, unknown> actions;                 // populated by Python
+    map<string, unknown> data;                    // assembled map
 
-    map<string, map<string,unknown>> data;         // assembled map
+    // Called by gama-pettingzoo: receives JSON '{"forager_0":[dx,dy],...}'
+    action set_actions(string json_str) {
+        actions <- map(from_json(json_str));
+        return "ok";
+    }
 
     action update_data {
         data <- [
@@ -196,8 +201,8 @@ global {
 			loop id over: agent_ids { infos << id::[]; }
 		}
 
-		create forager with: [agent_id::"forager_0", agent_index::0, location::{5.0,  5.0}];
-		create forager with: [agent_id::"forager_1", agent_index::1, location::{5.0, 15.0}];
+		create forager (agent_id::"forager_0", agent_index::0, location::{15.0,  5.0});
+		create forager (agent_id::"forager_1", agent_index::1, location::{5.0, 15.0});
 		ask forager { do compute_observation; }
 	}
 
