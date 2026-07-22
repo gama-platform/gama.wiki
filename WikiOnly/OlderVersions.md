@@ -37,7 +37,7 @@ Starting with this version, GAMA 1.X.X won't have any major new update but moved
 
 ## GAMA 1.8.2 (May 2022)
 
-Version 1.8.2 was originally built to bring the compatibility with Windows 11, macOS Monterey, Apple Silicon processors, and JDK 17 (the latest long-term support version of Java). It also provides several new features, bug fixes and enhancements of existing features, which are listed on the [release description](https://github.com/gama-platform/gama.old/releases/tag/1.8.2-RC2). 
+Version 1.8.2 was originally built to bring the compatibility with Windows 11, macOS Monterey, Apple Silicon processors, and JDK 17 (the latest long-term support version of Java). It also provides several new features, bug fixes and enhancements of existing features, which are listed on the [release description](https://github.com/gama-platform/gama/releases/tag/1.8.2-RC2). 
 
 * Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv1.8.2.pdf)
 
@@ -45,7 +45,7 @@ Version 1.8.2 was originally built to bring the compatibility with Windows 11, m
 
 ## GAMA 1.8.1 (June 2020)
 
-Version 1.8.1 improved many features over version 1.8. You can check the related changelog on the [release description](https://github.com/gama-platform/gama.old/releases/tag/1.8.1). It is the last version of GAMA running on JDK 8.
+Version 1.8.1 improved many features over version 1.8. You can check the related changelog on the [release description](https://github.com/gama-platform/gama/releases/tag/1.8.1). It is the last version of GAMA running on JDK 8.
 
 * Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv1.8.1.pdf)
 

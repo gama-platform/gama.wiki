@@ -52,7 +52,7 @@ global {
 }
 ```
 
-All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama.old/tree/main/msi.gama.models/models/Tutorials/Road%20Traffic/includes).
+All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama/tree/main/gama.library/models/Tutorials/Road%20Traffic/includes).
 
 In the experiment section, we add three parameters to allow the user to change the shapefile used directly through the UI:
 
@@ -128,7 +128,7 @@ global {
 }
 ```
 
-All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama.old/tree/main/msi.gama.models/models/Tutorials/Road%20Traffic/includes).
+All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama/tree/main/gama.library/models/Tutorials/Road%20Traffic/includes).
 
 In the experiment section, we add three parameters to allow the user to change the shapefile used directly through the UI:
 
@@ -204,7 +204,7 @@ global {
 }
 ```
 
-All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama.old/tree/main/msi.gama.models/models/Tutorials/Road%20Traffic/includes).
+All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama/tree/main/gama.library/models/Tutorials/Road%20Traffic/includes).
 
 In the experiment section, we add three parameters to allow the user to change the shapefile used directly through the UI:
 
@@ -280,7 +280,7 @@ global {
 }
 ```
 
-All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama.old/tree/main/msi.gama.models/models/Tutorials/Road%20Traffic/includes).
+All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama/tree/main/gama.library/models/Tutorials/Road%20Traffic/includes).
 
 In the experiment section, we add three parameters to allow the user to change the shapefile used directly through the UI:
 
@@ -333,5 +333,5 @@ Building a GIS environment in GAMA requires nothing special, just to define the 
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama.old/blob/main/msi.gama.models/models/Tutorials/Road%20Traffic/models/Model%2001.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Road%20Traffic/models/Model%2001.gaml
 ```

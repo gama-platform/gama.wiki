@@ -56,5 +56,5 @@ Inspectors allow to obtain information about a species or an agent. There are tw
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama.old/blob/main/msi.gama.models/models/Tutorials/Predator%20Prey/models/Model%2004.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey/models/Model%2004.gaml
 ```

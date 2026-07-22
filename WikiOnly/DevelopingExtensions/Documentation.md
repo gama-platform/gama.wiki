@@ -90,7 +90,7 @@ The generated files are (by default) generated in various locations depending on
 
 * wiki files: they are generated in the plugin `gama.wiki`.
 * pdf file: they are generated in the plugin `msi.gama.documentation`, in the folder `files/gen/pdf`.
-* unit test files: they are generated in the plugin `msi.gama.models`, in the folder `models/Tests`.
+* unit test files: they are generated in the plugin `gama.library`, in the folder `models/Tests`.
 
 
 
@@ -121,7 +121,7 @@ The typical workflow to generate the wiki files is as follow:
 
 * Clean and Build all the GAMA projects,
 * Run the `MainGenerateUnitTest.java` file in the `msi.gama.documentation`,
-* The wiki files are generated in the `msi.gama.models` plugin.
+* The wiki files are generated in the `gama.library` plugin.
 
 
 ## Main internal steps

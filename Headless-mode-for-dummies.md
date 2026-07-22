@@ -113,9 +113,9 @@ Simulation `id` is a string. Don't introduce weird symbols into it.
 
 `sourcePath` is the relative (or absolute) path to the model file you want to execute headlessly.
 
-Here we want to execute the [fourth model of the Predator Prey tutorial suite](PredatorPrey_step4), located in `~/GAMA/plugins/msi.gama.models_1.7.0.XXXXXXXXXXXX/models/Tutorials/Predator Prey/models` (with XXXXXXXXXXXX replaced by the number of the release you downloaded)
+Here we want to execute the [fourth model of the Predator Prey tutorial suite](PredatorPrey_step4), located in `~/GAMA/plugins/gama.library_1.7.0.XXXXXXXXXXXX/models/Tutorials/Predator Prey/models` (with XXXXXXXXXXXX replaced by the number of the release you downloaded)
   
-So we set `sourcePath="../plugins/msi.gama.models_1.7.0.201702260518/models/Tutorials/Predator Prey/models/Model 07.gaml"`  (Remember that the headless script is located in `~/GAMA/headless/`)
+So we set `sourcePath="../plugins/gama.library_1.7.0.201702260518/models/Tutorials/Predator Prey/models/Model 07.gaml"`  (Remember that the headless script is located in `~/GAMA/headless/`)
  
 Depending on the directory you want to run the `gama-headless.sh` script, sourcePath must me modified accordingly.
 Another workaround for shell more advanced users is to define a  `$GAMA_PATH`, `$MODEL_PATH` and `$OUPUT_PATH` in `gama-headless.sh` script.
@@ -150,11 +150,11 @@ experiment prey_predator type: gui {
 So we are now able to constitute the entire Simulation tag: 
 
 ```xml
-<Simulation id="2" sourcePath="~/GAMA/plugins/msi.gama.models_1.7.0.201702260518/models/Tutorials/Predator Prey/models/Model 01.gaml" finalStep="1000" experiment="prey_predator">
+<Simulation id="2" sourcePath="~/GAMA/plugins/gama.library_1.7.0.201702260518/models/Tutorials/Predator Prey/models/Model 01.gaml" finalStep="1000" experiment="prey_predator">
 ```
 	
 
-N.B. the numbers after `msi.gama.models` (the number of your GAMA release actually) have to be adapted to your own release of GAMA number.
+N.B. the numbers after `gama.library` (the number of your GAMA release actually) have to be adapted to your own release of GAMA number.
 The path to the GAMA installation directory has also to be adapted of course.
 
 
@@ -297,7 +297,7 @@ The values of the monitor "Number of preys" are stored in the xml file `simulati
 Probably a typo in the name or the title of a parameter. check spaces, capital letters, symbols and so on.
 
 
-`java.io.IOException: Model file does not exist: /home/ubuntu/dev/tutoGamaHeadless/../plugins/msi.gama.models_1`
+`java.io.IOException: Model file does not exist: /home/ubuntu/dev/tutoGamaHeadless/../plugins/gama.library_1`
 This may be a relative path mistake; try with absolute path.
 
 `java.lang.NumberFormatException: For input string: "1.0"`

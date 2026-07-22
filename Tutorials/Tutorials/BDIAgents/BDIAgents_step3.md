@@ -142,7 +142,7 @@ experiment{
 
 
 ```gaml reference
-https://github.com/gama-platform/gama.old/blob/main/msi.gaml.architecture.simplebdi/models/BDI%20Architecture/models/Tutorial/BDI%20tutorial%203.gaml
+https://github.com/gama-platform/gama/blob/main/msi.gaml.architecture.simplebdi/models/BDI%20Architecture/models/Tutorial/BDI%20tutorial%203.gaml
 ```
 
 

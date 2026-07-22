@@ -241,5 +241,5 @@ output {
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama.old/blob/main/msi.gama.models/models/Tutorials/Luneray%20flu/models/model1.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model1.gaml
 ```

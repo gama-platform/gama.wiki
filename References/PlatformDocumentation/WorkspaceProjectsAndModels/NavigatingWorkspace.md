@@ -33,7 +33,7 @@ In the _Navigator_, models are organized in four different categories: _Models l
 
 ### Library models
 
-This category represents the models that are shipped with each version of GAMA. They do not reside in the workspace but are considered as _linked_ from it. This link is established every time a new workspace is created. Their actual location is within a plugin (msi.gama.models) of the GAMA application. This category contains 7 main projects in GAMA 1.9, which are further refined in folders and sub-folders that contain model files and resources.
+This category represents the models that are shipped with each version of GAMA. They do not reside in the workspace but are considered as _linked_ from it. This link is established every time a new workspace is created. Their actual location is within a plugin (gama.library) of the GAMA application. This category contains 7 main projects in GAMA 1.9, which are further refined in folders and sub-folders that contain model files and resources.
 
 ![Library models expanded.](resources/images/workspaceProjectsAndModels/navigator_library_2_folders_expanded.png)
 

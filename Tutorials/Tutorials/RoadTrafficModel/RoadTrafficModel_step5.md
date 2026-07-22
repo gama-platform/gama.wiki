@@ -66,5 +66,5 @@ species people skills: [moving]{
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama.old/blob/main/msi.gama.models/models/Tutorials/Road%20Traffic/models/Model%2005.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Road%20Traffic/models/Model%2005.gaml
 ```
