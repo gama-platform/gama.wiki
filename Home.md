@@ -56,7 +56,7 @@ It is, in any case, recommended to follow the instructions on [this page](Instal
 ## Citing GAMA
 If you use GAMA in your research and want to cite it (in a paper, presentation, whatever), please use this reference:
 
-> Taillandier, P., Gaudou, B., Grignard, A.,Huynh, Q.-N., Marilleau, N., P. Caillou, P., Philippon, D., & Drogoul, A. (2019). Building, composing and experimenting complex spatial models with the GAMA platform. Geoinformatica, (2019), 23 (2), pp. 299-322, [doi:10.1007/s10707-018-00339-6]
+> Taillandier, P., Gaudou, B., Grignard, A., Huynh, Q.-N., Marilleau, N., P. Caillou, P., Philippon, D., & Drogoul, A. (2019). Building, composing and experimenting complex spatial models with the GAMA platform. Geoinformatica, (2019), 23 (2), pp. 299-322, [doi:10.1007/s10707-018-00339-6]
 
 or you can choose to cite the website instead:
 

@@ -3,7 +3,7 @@
 ## Introduction
 
 This headless mode is the _Legacy_ one. So, if you are already familiar with headless from version 1.8.1 or older, nothing changed.
-This mode is able to run one or a finite set of simulations. Those simulations, mostly for legacy reason, have to be of _type_ `gui`, and does not work with `batch` experiments.
+This mode is able to run one or a finite set of simulations. Those simulations, mostly for legacy reasons, have to be of _type_ `gui`, and do not work with `batch` experiments.
 
 ## Easy mode
 

@@ -19,7 +19,7 @@ There are several ways to obtain the GAMA source code via Git. There is no prefe
 ## Import projects into workspace
 You have now to import projects into the workspace (notice that the folders downloaded during the clone will neither be copied nor moved).
 
-_**Note:** contrarily to previous Eclipse versions, import project from the Git perspective does not work properly for GAMA._
+_**Note:** contrarily to previous Eclipse versions, import projects from the Git perspective doesn't work properly for GAMA._
 
 1. In the **Java perspective**, choose:
   * `File` / `Import...`,
@@ -52,7 +52,7 @@ _**Note:** contrarily to previous Eclipse versions, import project from the Git 
 
 
 ### If you have errors...
-If errors continue to show in the different projects, be sure to correctly set the JDK used in the Eclipse preferences. GAMA (version 2026-04) is targeting JDK 25, and Eclipse could produce errors if it did not find in your environment. So, either you set the compatibility to 25 by default (in Preferences > Java > Compiler > Compiler Compliance Level) or you change the error produced by Eclipse to a warning only (in Preferences > Java > Compiler > Building > "No strictly compatible JRE for execution environment available).
+If errors continue to show in the various projects, be sure to correctly set the JDK used in the Eclipse preferences. GAMA (version 2026-04) is targeting JDK 25, and Eclipse could produce errors if it did not find in your environment. So, either you set the compatibility to 25 by default (in Preferences > Java > Compiler > Compiler Compliance Level) or you change the error produced by Eclipse to a warning only (in Preferences > Java > Compiler > Building > "No strictly compatible JRE for execution environment available).
 
 On Windows : if the project still do not compile, try to add the vm argument in eclipse.ini files (inside the directory where your eclipse is installed)
 before the -startup line
@@ -68,7 +68,7 @@ C:\Program Files\Java\JDK25\bin
 ```
 
 ### Run GAMA
-0. Be sure to be in the Java Perspective (top right button)
+0. Make sure you're in the Java Perspective (top right button)
 1. In the `gama.product` plugin, open the `gama.product` file (`gama.headless.product` is used to produce the headless).
 3. Go to "Overview" tab and click on Synchronize
 4. Click on "Launch an Eclipse Application"

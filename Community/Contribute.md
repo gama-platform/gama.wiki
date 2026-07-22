@@ -22,9 +22,9 @@ https://gama-platform.org/wiki/Home
                           ^^^^
 ```
 
-If in the URL you have the keyword `wiki`, you should modify the _GAMA wiki_ and the correction will appear in the website after the next build done by Travis CI.
+If in the URL you have the keyword `wiki`, you should modify the GAMA wiki and the correction will appear on the website after the next CI build.
 
-To keep the same example, the file to edit will be here :
+To keep the same example, the file to edit can be found here:
 
 ```
 https://gama-platform.org/wiki/Home
@@ -37,7 +37,7 @@ https://gama-platform.org/wiki/Home
 
 ### Source Code
 
-GAMA can be downloaded as a regular application or [built from source](https://github.com/gama-platform/gama), which is necessary, if you want to contribute to the platform.
+GAMA can be downloaded as a regular application or [built from source](https://github.com/gama-platform/gama), which is necessary if you want to contribute to the platform.
 The source code is available from this GitHub repository:
 
 ```
@@ -49,7 +49,7 @@ It is, in any case, recommended to follow the instructions on [this page](https:
 
 ### GAMA Dev mailing list
 
-If you want to contribute to the platform, you can send a request to the developping team to be in the [gama-dev@googlegroups.com mailing list](http://groups.google.com/group/gama-dev).
+If you want to contribute to the platform, you can send a request to the developing team to be in the [gama-dev@googlegroups.com mailing list](http://groups.google.com/group/gama-dev).
 
 
 
@@ -57,16 +57,7 @@ If you want to contribute to the platform, you can send a request to the develop
 
 ### User-Forum
 
-You may refer to this weblink for gettings answers for your questions from other users and developers
-
-
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
-<br />
+You may refer to [the GAMA forum](https://gama-platform.org/forum) to get answers to your questions from other users and developers.
 
 
 

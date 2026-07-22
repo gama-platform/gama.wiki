@@ -6,8 +6,8 @@ This page references a number of code examples with a capture of it running in G
       
 1. [3D shapefile loading.gaml](3D_shapefile_loading), _1 experiment, 3D_
 2. [ASC File Import.gaml](ESRI_ASCII_to_grid_model) - _ESRI ASCII to grid model, 1 experiment, 2D_
-2. [Contour Lines.gaml](Contour_Lines_Import) - _Contour Lines Import, 1 experiment, 3D_
-2. [DXF File Import.gaml](DXF_to_Agents_Model), _1 experiment, 2D_
+3. [Contour Lines.gaml](Contour_Lines_Import) - _Contour Lines Import, 1 experiment, 3D_
+4. [DXF File Import.gaml](DXF_to_Agents_Model), _1 experiment, 2D_
 3. [GEOJSON File Import](GEOJSON_File_Loading), _1 experiment, 3D_
 4. [Grid DEM.gaml](ASCII_File_to_DEM_Representation) - _ASCII File to DEM Representation, 3 experiments, 3D_
 5. [Image Vectorisation.gaml](Image_Vectorisation), _1 experiment, 2D_

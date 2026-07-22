@@ -113,7 +113,7 @@ operations relative to points
 
 `IType`: The main class to manipulate GamaType (main implementation of IType) is [Types](https://github.com/gama-platform/gama/blob/master/msi.gama.core/src/msi/gaml/types/Types.java), that provides access to most common type manipulated in Gama
 
-Opérateur de cast: 
+Cast operator: 
 ```
 Types.get(IType.class)
 ```
