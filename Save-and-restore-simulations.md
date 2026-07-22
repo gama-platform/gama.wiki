@@ -1,83 +1,58 @@
 # Save and Restore simulations
 
-Last version of GAMA has introduced new features to save the state of a simulation at a given simulation cycle. This has two main applications:
+GAMA provides built-in support for saving and restoring simulation state. This enables two main features:
 
-* The possibility to save the state of a simulation
-* The possibility to restore a simulation from this file.
-* The possibility to go backward to an older state of a simulation.
+* Saving the state of a simulation to a file
+* Restoring a simulation from a saved file
 
+## Saving a simulation state during a simulation
 
-## Save a simulation
-
+You can save the simulation state at any point in your model using the `save` statement:
 
 ```
 experiment saveSimu type: gui {
 
 	reflex store when: cycle = 5 {		
 		write "================ START SAVE + self " + " - " + cycle ;		
-		write "Save of simulation : " + save_simulation('saveSimu.gsim');
+		save simulation to: 'saveSimu.gsim' format: 'xml';
 		write "================ END SAVE + self " + " - " + cycle ;			
-	}	
-	
-	output {
-		display main_display {
-			species road aspect: geom;
-			species people aspect: base;						
-		}
 	}	
 }
 ```
 
-## Restore a simulation
+> **Note:** The saved simulation file (`.gsim`) can be restored later using the `restore` statement or the GAMA UI's "Restore Simulation" feature.
+
+## Restoring a simulation
+
+There are several ways to restore a saved simulation:
+
+### 1. From within a model using the `restore` statement
 
 ```
 experiment reloadSavedSimuOnly type: gui {
 	
 	action _init_() {
-		create simulation from: saved_simulation_file("saveSimu.gsim");	
+		// Load the simulation state from a file
+		simulation s <- restore simulation from: file('saveSimu.gsim');	
 	}
 
 	output {
 		display main_display {
-			species road aspect: geom;
-			species people aspect: base;						
 		}
 	}	
 }
 ```
 
-## Memorize simulation 
+### 2. Using the GAMA UI
+
+GAMA provides a built-in "Restore Simulation" command in the Experiment menu, allowing you to load a previously saved `.gsim` file and continue from the saved state.
+
+### 3. Saving model snapshots
+
+In batch experiments, you can use the `save` statement with the output facet to automatically save simulation state at each step:
 
 ```
-model memorize
-
-global {
-	init{
-		create people number:1;	
-	}
-}
-	
-species people skills: [moving] {
-		
-	init{
-		location <- {50, 50};		
-	}
-	reflex movement {
-		location <- {location.x + 1,location.y};
-	}
-		
-	aspect base {
-		draw circle(5) color: color;
-		draw ""+cycle;
-	}
-}
-
-experiment memorizeExp type: memorize {
-
-	output {
-		display map {
-			species people aspect: base;
-		}
-	}
+output {
+	simulation type: 'gsim' to: 'results/saved_step';
 }
 ```

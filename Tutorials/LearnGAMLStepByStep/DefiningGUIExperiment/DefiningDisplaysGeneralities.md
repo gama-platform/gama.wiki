@@ -12,7 +12,7 @@
   * [species layer](#species-layer)
   * [grid layer](#grid-layer)
   * [agents layer](#agents-layer)
-  * [image layer](#image-layer)
+  * [picture layer](#picture-layer)
   * [graphics layer](#graphics-layer)
 
 ## Displays and layers
@@ -67,7 +67,7 @@ Each display can be decomposed in one or several layers. Most of the time, all t
 
 ## Organize your layers
 
-In one 2D display, you will have several types of layers, giving what you want to display in your model. You have a large number of layers available. You already know some of them, such as `species`, `agents`, `grid`, but other specific layers such as `image` (to display image) and `graphics` (to freely draw shapes/geometries/texts without having to define a species) are also available
+In one 2D display, you will have several types of layers, giving what you want to display in your model. You have a large number of layers available. You already know some of them, such as `species`, `agents`, `grid`, but other specific layers such as `picture` (to display image backgrounds) and `graphics` (to freely draw shapes/geometries/texts without having to define a species) are also available
 
 Each layer will be displayed in the same order as you declare them. The last declared layer will be above the others. As a consequence, any layer can hide elements of the lower levels.
 
@@ -161,10 +161,10 @@ Please read the documentation about [`grid` agents](GridSpecies) if you are inte
 
 Please read the documentation about [`agents` statement](Statements#agents) if you are interested.
 
-### image layer
-`image` allows the modeler to display an image (e.g. as the background of a simulation).
+### Picture layer
+`picture` allows the modeler to display an image (e.g. as the background of a simulation).
 
-Please read the documentation about [`image` statement](Statements#image) if you are interested.
+Please read the documentation about [`picture` statement](Statements#picture) if you are interested.
 
 [//]: # (keyword|concept_text)
 ### graphics layer
