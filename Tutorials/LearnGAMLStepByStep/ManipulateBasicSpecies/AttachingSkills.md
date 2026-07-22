@@ -27,13 +27,13 @@ species my_species skills: [moving] {
 }
 ```
 
-Once your species has the moving skill, it earns automatically the following attributes: `speed`, `heading`, `destination` and the following actions: `move`, `goto`, `follow`, `wander` and `wander_3D`.
+Once your species has the moving skill, it earns automatically the following attributes: `speed`, `heading` and the following actions: `move`, `goto`, `follow`, `wander` and `wander_3D`.
 
 ### Attributes:
 
 * **`speed`** (float) designs the speed of the agent, in m/s.
 * **`heading`** (int) designs the heading of an agent in degrees, which means that is the maximum angle the agent can turn around each step.
-* **`destination`** (point) is the updated destination of the agent, with respect to its speed and heading. It's a read-only attribute, you can't change its value.
+#### `destination` _(deprecated, removed)_
 
 ### Actions:
 
@@ -87,7 +87,7 @@ Moves the agent towards a random location (3D point) at the maximum distance (wi
 A lot of other skills are available. Some of them can be [built in skills](BuiltInSkills), integrated by default in GAMA, other are linked to [additional plugins](Extension).
 
 This is the list of skills:
-`Advanced_driving`, `communication`, `driving`, `GAMASQL`, `graphic`, `grid`, `MDXSKILL`, `moving`, `moving3D`, `physical3D`, `skill_road`, `skill_road`, `skill_road_node`, `SQLSKILL`
+[Advanced_driving](Deprecated), [communication](Deprecated), [driving](BuiltInSkills#driving), [GAMASQL](Deprecated), [graphic](Deprecated), [grid](Deprecated), [MDXSKILL](Deprecated), [moving](BuiltInSkills#moving), [moving3D](Deprecated), [physical3D](Deprecated), [road_skill](BuiltInSkills#road_skill), [SQLSKILL](Deprecated), [intersection_skill](BuiltInSkills#intersection_skill)
 
 ### Example
 

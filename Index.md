@@ -29,7 +29,7 @@
 ----
 
 ## Skills
-[advanced_driving](BuiltInSkills#advanced_driving), [driving](BuiltInSkills#driving), [dynamic_body](BuiltInSkills#dynamic_body), [fipa](BuiltInSkills#fipa), [messaging](BuiltInSkills#messaging), [moving](BuiltInSkills#moving), [moving3D](BuiltInSkills#moving3D), [network](BuiltInSkills#network), [public_transport](BuiltInSkills#public_transport), [public_transport_scheduler](BuiltInSkills#public_transport_scheduler), [skill_road](BuiltInSkills#skill_road), [skill_road_node](BuiltInSkills#skill_road_node), [SQLSKILL](BuiltInSkills#SQLSKILL), [static_body](BuiltInSkills#static_body), 
+[advanced_driving (deprecated) ](BuiltInSkills#advanced_driving), [driving](BuiltInSkills#driving), [dynamic_body](BuiltInSkills#dynamic_body), [fipa](BuiltInSkills#fipa), [messaging](BuiltInSkills#messaging), [moving](BuiltInSkills#moving), [moving3D](BuiltInSkills#moving3D), [network](BuiltInSkills#network), [public_transport](BuiltInSkills#public_transport), [public_transport_scheduler](BuiltInSkills#public_transport_scheduler), [skill_road](BuiltInSkills#skill_road), [skill_road_node](BuiltInSkills#skill_road_node), [SQLSKILL](BuiltInSkills#SQLSKILL), [static_body](BuiltInSkills#static_body), 
 
 ----
 
