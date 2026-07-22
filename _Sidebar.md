@@ -155,5 +155,4 @@
 ## Resources
 1. [Videos](Resources_TrainingVideos) 
 2. [Conferences](PreviousConferences)
-3. [Code Examples](CodeExamples)
-4. [Pedagogical materials](Pedagogical-Materials)
+3. [Pedagogical materials](Pedagogical-Materials)
