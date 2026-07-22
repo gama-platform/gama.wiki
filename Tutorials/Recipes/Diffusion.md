@@ -60,7 +60,7 @@ global {
 	// Declare a diffusion on the grid "cells" and on "quick_cells". 
         // The diffusion declared on "quick_cells" will make 10 computations at each step to accelerate the process. 
 	// The value of the diffusion will be store in the new variable "phero" of the cell.
-	diffuse var: phero on: cells /*HERE WRITE DOWN THE DIFFUSION PROPERTIES*/;			
+	diffuse phero on: cells /*HERE WRITE DOWN THE DIFFUSION PROPERTIES*/;			
     }
 }
 
@@ -99,7 +99,7 @@ matrix<float> mat_diff <- matrix([
 In the `diffuse` statement, you then have to specify the matrix of diffusion you want in the facet `matrix`.
 
 ```
-diffuse var: phero on: cells matrix:mat_diff;
+diffuse phero on: cells matrix:mat_diff;
 ```
 
 Using the facet `propagation`, you can specify if you want the value to be propagated as a _diffusion_ or as a _gradient_.
@@ -149,7 +149,7 @@ matrix<float> mat_diff <- matrix([
 		[2/81,4/81,6/81,4/81,2/81],
 		[1/81,2/81,3/81,2/81,1/81]]);
 reflex diff {
-    diffuse var: phero on: cells matrix:mat_diff;
+    diffuse phero on: cells matrix:mat_diff;
 ```
 and
 ```
@@ -158,7 +158,7 @@ matrix<float> mat_diff <- matrix([
 		[1/9,1/9,1/9],
 		[1/9,1/9,1/9]]);
 reflex diff {
-    diffuse var: phero on: cells matrix:mat_diff cycle_length:2;
+    diffuse phero on: cells matrix:mat_diff cycle_length:2;
 ```
 
 ### Executing several diffusion matrix
@@ -274,8 +274,8 @@ matrix<float> mat_diff_left_wall <- matrix([
 			[0.0,0.0,2/9]]);
 
 reflex diff { 
-    diffuse var: phero on: (cells where(each.grid_x>30)) matrix:mat_diff;
-    diffuse var: phero on: (cells where(each.grid_x=30)) matrix:mat_diff_left_wall;
+    diffuse phero on: (cells where(each.grid_x>30)) matrix:mat_diff;
+    diffuse phero on: (cells where(each.grid_x=30)) matrix:mat_diff_left_wall;
 }
 ```
 
@@ -304,9 +304,9 @@ matrix<float> mat_wind_from_north <- matrix([
 		[1/9,1/9,1/9]]);
 
 reflex diff { 
-    diffuse var: phero on: cells matrix:mat_diff;
-    diffuse var: phero on: cells matrix:mat_wind_from_north;
-    diffuse var: phero on: (cells where (each.grid_y>=32)) matrix:mat_wind_from_west;
+    diffuse phero on: cells matrix:mat_diff;
+    diffuse phero on: cells matrix:mat_wind_from_north;
+    diffuse phero on: (cells where (each.grid_y>=32)) matrix:mat_wind_from_west;
 }
 ```
 
@@ -334,8 +334,8 @@ matrix<float> mat_diff_upper_edge <- matrix([
 			[1/9,1/9,1/9]]);
 
 reflex diff { 
-    diffuse var: phero on: (cells where(each.grid_y>0)) matrix:mat_diff;
-    diffuse var: phero on: (cells where(each.grid_y=0)) matrix:mat_diff_upper_edge;
+    diffuse phero on: (cells where(each.grid_y>0)) matrix:mat_diff;
+    diffuse phero on: (cells where(each.grid_y=0)) matrix:mat_diff_upper_edge;
 }
 ```
 

@@ -25,7 +25,7 @@ Thus, all the attributes, actions and reflex of the mother species are inherited
 ```
 species mother_species {
     int attribute_A;
-    action action_A {}
+    action action_A() {}
 }
 
 species child_species parent: mother_species {
@@ -62,7 +62,7 @@ In the redefined action, it is common to call the action of the mother species w
 species animal {
     int age <- 0;
 	
-    action grow {
+    action grow() {
 	age <- age + 1;
     }
 	
@@ -72,7 +72,7 @@ species animal {
 }
 
 species cat parent: animal {
-    action grow {
+    action grow() {
 	invoke grow();   // call the action growth of the mother species animal
 	write "I am a cat and I grow up";
     }
@@ -102,7 +102,7 @@ species virtual_mother_species {
 }
 
 species child_species parent: virtual_mother_species {
-    action my_action {
+    action my_action() {
 	// some statements
     }
 }

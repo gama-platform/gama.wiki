@@ -109,7 +109,7 @@ This information is not stored in the agent, but can be computed using the `insi
 
 ```
  grid cell width: 10 height: 10 neighbors: 4 { 
-        list<bug> bugs_inside -> {bug inside self};
+        list<bug> bugs_inside-> bug inside self;
    }
 ```
 
@@ -327,7 +327,7 @@ species my_species skills:[moving] {
 
 grid my_grid width:30 height:30 {
     int color_value <- 0;
-    action update_color {
+    action update_color() {
 	if (color_value = 0) {
 	    color <- #green;
 	} else if (color_value = 1) {

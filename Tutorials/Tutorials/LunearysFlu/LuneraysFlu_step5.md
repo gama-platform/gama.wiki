@@ -69,7 +69,7 @@ experiment main_experiment type: gui {
     // monitor and other displays	
 	display view3D type: opengl antialias: false {
 		light #ambient intensity: 80;
-		image "../includes/luneray.jpg" refresh: false; 
+		picture "../includes/luneray.jpg" refresh: false; 
 		species building aspect: geom3D refresh: false;
 		species road aspect: geom3D refresh: false;
 		species people aspect: geom3D; 

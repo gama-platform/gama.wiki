@@ -77,7 +77,7 @@ species PetzAgent {
         return "ok";
     }
 
-    action update_data {
+    action update_data() {
         data <- [
             "Observations"::observations,
             "Rewards"::rewards,
@@ -230,7 +230,7 @@ species PetzAgent {
 	map<string, unknown>             actions;
 	map<string, map<string,unknown>> data;
 
-	action update_data {
+	action update_data() {
 		data <- [
 			"Observations"::observations, "Rewards"::rewards,
 			"Terminations"::terminations, "Truncations"::truncations, "Infos"::infos
@@ -254,7 +254,7 @@ species forager {
 
 	init { previous_distance <- location distance_to food_location; }
 
-	action apply_action {
+	action apply_action() {
 		bumped <- false;
 		if (at_food) { return; }
 		if (not (bridge.actions contains_key agent_id)) { return; }
@@ -295,7 +295,7 @@ species forager {
 		}
 	}
 
-	action compute_observation {
+	action compute_observation() {
 		float dist  <- location distance_to food_location;
 		float angle <- location towards food_location;
 		list<float> sensors;
@@ -330,7 +330,7 @@ species forager {
 		] + sensors + [other_x, other_y];
 	}
 
-	action compute_reward {
+	action compute_reward() {
 		float dist <- location distance_to food_location;
 		if (dist < food_radius and not at_food) { at_food <- true; agents_at_food[agent_index] <- true; }
 		if (agents_at_food all_match each) {

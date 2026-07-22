@@ -255,7 +255,7 @@ species my_node parent: graph_node edge_species: edge_agent {
         return false;
     }
 	
-    action update_neighbors {
+    action update_neighbors() {
 	list<my_node> list_neighbors <- my_graph neighbors_of (self);
 
 	loop neighb over: list_neighbors {

@@ -52,7 +52,7 @@ global {
 experiment my_experiment type:gui  {
 	parameter name:"background color:" var:bgd_color init:#blue;
 	init {
-		create simulation with:[bgd_color::#red];
+		create simulation with: (bgd_color:#red);
 	}
 	output {
 		display "my_display" background:bgd_color{}
@@ -121,7 +121,7 @@ global {
 	}
 	
 	action changeWorld(rgb color, point loc) {
-		create people with:[color::color, location::loc] {
+		create people with: (color:color, location:loc) {
 			my_cell <- cell(location);
 		}
 	}
@@ -155,7 +155,7 @@ grid cell width: grid_size height: grid_size;
 
 experiment fromWorldToWorld type: gui {
 	init {
-		 create simulation with:[grid_size::20, modelleft::false, id::1, nb_agents::0];
+		 create simulation with: (grid_size:20, modelleft:false, id:1, nb_agents:0);
 	}
 	
 	output {
@@ -203,7 +203,7 @@ If you run several simulations, you may want to use the same seed for each one o
 Let's remind you that `seed` is a built-in attribute of the model. You than just need to specify the value of your seed during the creation of the simulation if you want to fix the seed :
 
 ```
-create simulation with:[seed::10.0];
+create simulation with: (seed:10.0);
 ```
 
 You can also specify the seed if you are inside the `init` scope of your `global` agent.
@@ -258,7 +258,7 @@ experiment my_experiment type:gui  {
 	float seed <- seedValue; // force the value of the seed.
 	init {
 		// create a second simulation with the same seed as the main simulation
-		create simulation with:[seed::seedValue];
+		create simulation with: (seed:seedValue);
 	}
 	output {
 		display my_display {
@@ -307,7 +307,7 @@ experiment my_experiment type:gui  {
 	float seedValue <- 10.0;
 	float seed <- seedValue; // force the value of the seed.
 	init {
-		create simulation with:[seed::seedValue,number_of_speciesB::2];
+		create simulation with: (seed:seedValue,number_of_speciesB:2);
 	}
 	output {
 		display my_display {
@@ -345,7 +345,7 @@ experiment my_experiment type:gui  {
 	float seedValue <- 10.0;
 	float seed <- seedValue; // force the value of the seed.
 	init {
-		create simulation with:[seed::seedValue,iteration_number::2];
+		create simulation with: (seed:seedValue,iteration_number:2);
 	}
 	output {
 	}
@@ -421,8 +421,8 @@ species my_species skills:[moving] {
 experiment my_experiment type:gui  {
 	float seed <- 10.0;
 	init {
-		create simulation with:[rng::"threaded",seed::10.0];
-		create simulation with:[rng::"java",seed::10.0];
+		create simulation with: (rng:"threaded",seed:10.0);
+		create simulation with: (rng:"java",seed:10.0);
 	}
 	output {
 		display my_display {

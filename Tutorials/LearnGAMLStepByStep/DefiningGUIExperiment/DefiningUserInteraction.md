@@ -30,8 +30,7 @@ The `event` statement has to be defined in the `experiment`/`output`/`display` s
 ```
 global
 {
-	action my_action
-	{
+	action my_action() {
 		write "do action";
 	}
 
@@ -52,6 +51,7 @@ experiment my_experiment type: gui
 		}
 	}
 }
+}
 ```
 
 ## Define User command
@@ -64,116 +64,14 @@ Their syntax can be (depending of the modeler needs) either:
 ```
 user_command cmd_name action: action_without_arg_name;
 //or
-user_command cmd_name action: action_name with: [arg1::val1, arg2::val2];
-//or
-user_command cmd_name {
-   // statements
-}
-```
-
-For instance:
-
-```
-user_command kill_myself action: die;
-//or
-user_command kill_myself action: some_action with: [arg1::5, arg2::3];
-//or
-user_command kill_myself {
-    do die;
-}
-```
-
-### Defining User command in GUI Experiment scope
-
-The user command can be defined directly inside the GUI experiment scope. In that case, the implemented action appears as a button in the top of the parameter view.
-
-Here is a very short code example :
-
-```
-model quick_user_command_model
-
-global {
-	action createAgent
-	{
-		create my_species;
-	}
-}
-
-species my_species {
-	aspect base {
-		draw circle(1) color:#blue;
-	}
-}
-
-experiment expe type:gui {
-	user_command cmd_inside_experiment action:createAgent;
-	output {
-		display my_display {
-			species my_species aspect:base;
-		}
-	}
-}
-```
-
-And here is screenshots of the execution :
-
-![images/user_command_inside_expe.png](resources/images/definingGUIExperiment/user_command_inside_expe.png)
-
-### Defining User command in a global or regular species
-
-The user command can also be defined inside a species scope (either global or regular one). Here is a quick example of model :
-
-```
-model quick_user_command_model
-
-global {
-	init {
-		create my_species number:10;
-	}
-}
-
-species my_species {
-	user_command cmd_inside_experiment action:die;
-	aspect base {
-		draw circle(1) color:#blue;
-	}
-}
-
-experiment expe type:gui {
-	output {
-		display my_display {
-			species my_species aspect:base;
-		}
-	}
-}
-```
-
-During the execution, you have 2 ways to access to the action:
-
-* When the agent is inspected, they appear as buttons above the agents' attributes
-
-![images/user_command_inside_species1.png](resources/images/definingGUIExperiment/user_command_inside_species1.png)
-
-* When the agent is selected by a right-click in a display, these commands appear under the usual "Inspect", "Focus" and "Highlight" commands in the pop-up menu.
-
-![images/user_command_inside_species2.png](resources/images/definingGUIExperiment/user_command_inside_species2.png)
-
-
-Remark: The execution of a command obeys the following rules:
-
-* when the command is called from right-click pop-menu, it is executed immediately
-* when the command is called from panels, its execution is postponed until the end of the current step and then executed at that time.
-
-### user_location
-
-In the special case when the `user_command` is called from the pop-up menu (from a right-click on an agent in a display), the location chosen by the user (translated into the model coordinates) is passed to the execution scope under the name `user_location`.
+user_command cmd_name action: action_name u (from a right-click on an agent in a display), the location chosen by the user (translated into the model coordinates) is passed to the execution scope under the name `user_location`.
 
 Example:
 
 ```
 global {
    user_command "Create agents here" {
-      create my_species number: 10 with: [location::user_location];
+      create my_species number: 10 with: (location:user_location);
    }
 }
 ```

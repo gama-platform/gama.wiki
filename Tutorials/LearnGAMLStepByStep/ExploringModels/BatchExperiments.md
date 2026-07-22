@@ -42,7 +42,7 @@ experiment 'Run 5 simulations' type: batch repeat: 5 keep_seed: true until: ( ti
     int cpt <- 0;
 
     reflex save_people {
-	    save people type:"shp" to:"people_shape" + cpt + ".shp" with: [is_infected::"INFECTED", is_immune::"IMMUNE"];
+	    save people type:"shp" to:"people_shape" + cpt + ".shp" with: (is_infected:"INFECTED", is_immune:"IMMUNE");
 	    cpt <- cpt + 1;
     }
 }
@@ -56,7 +56,7 @@ experiment 'Run 5 simulations' type: batch repeat: 5 keep_seed: true until: ( ti
     reflex end_of_runs {
 	int cpt <- 0;
 	    ask simulations {
-	        save people type: "shp" to: "result/people_shape" + cpt + ".shp" with: [is_infected::"INFECTED", is_immune::"IMMUNE"];
+	        save people type: "shp" to: "result/people_shape" + cpt + ".shp" with: (is_infected:"INFECTED", is_immune:"IMMUNE");
 	        cpt <- cpt + 1;
 	    }
     }
@@ -148,12 +148,12 @@ global {
 	
 	
 	//Action to initialize the people agents
-	action initialize_people { 
+	action initialize_people() { 
 		create people number: number_of_people; 
 		all_people <- people as list ;  
 	} 
 	//Action to initialize the places
-	action initialize_places { 
+	action initialize_places() { 
 		all_places <- shuffle (space);
 		free_places <- all_places;  
 	} 

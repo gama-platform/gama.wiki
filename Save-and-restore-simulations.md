@@ -33,7 +33,7 @@ experiment saveSimu type: gui {
 ```
 experiment reloadSavedSimuOnly type: gui {
 	
-	action _init_ {
+	action _init_() {
 		create simulation from: saved_simulation_file("saveSimu.gsim");	
 	}
 

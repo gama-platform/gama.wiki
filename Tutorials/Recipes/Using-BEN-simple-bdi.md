@@ -229,13 +229,13 @@ The intensity and decay value of the emotion acquired by contagion are automatic
 
 * If Em<sub>j</sub>(P) already exists: 
   * _I[Em<sub>j</sub>(P)] = I[Em<sub>j</sub>(P)] + I[Em<sub>i</sub>(P)] x Ch<sub>i</sub> x R<sub>j</sub>_ 
-  * if _pEm<sub>i</sub>(P)] > I[Em<sub>j</sub>(P)]_: 
-    * _De[Em<sub>j</sub>(P)] = De[Em<sub>i</sub>(P)]_  
-  * if _I[Em<sub>j</sub>(P)] > I[Em<sub>i</sub>(P)]_:
-    * _De[Em<sub>j</sub>(P)] = De[Em<sub>j</sub>(P)]_
+  * if _pEm<sub>i</sub>(P)] > I[Em<sub>j</sub>(P))_: 
+    * _De[Em<sub>j</sub>(P)] = De[Em<sub>i</sub>(P))_  
+  * if _I[Em<sub>j</sub>(P)] > I[Em<sub>i</sub>(P))_:
+    * _De[Em<sub>j</sub>(P)] = De[Em<sub>j</sub>(P))_
 * If Em<sub>j</sub>(P) does not already exist: 
   * _I[Em<sub>j</sub>(P)] = I[Em<sub>i</sub>(P)] x Ch<sub>i</sub> x R<sub>j</sub>_ 
-  * _De[Em<sub>j</sub>(P)] = De[Em<sub>i</sub>(P)]_.
+  * _De[Em<sub>j</sub>(P)] = De[Em<sub>i</sub>(P))_.
 
 In GAML, _emotional\_contagion_ statement helps to define an emotional contagion during a perception, as shown below: 
 

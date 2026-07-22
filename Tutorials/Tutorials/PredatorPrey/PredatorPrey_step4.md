@@ -20,7 +20,7 @@ We use as well the operator `length` that returns the number of elements in a li
 
 Thus, in the global section, we add the `nb_preys` global variable:
 ```
-int nb_preys -> {length (prey)};
+int nb_preys-> length (prey);
 ```
 
 ### monitor

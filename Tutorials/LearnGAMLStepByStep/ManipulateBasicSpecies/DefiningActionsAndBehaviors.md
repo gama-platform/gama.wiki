@@ -27,7 +27,7 @@ species my_species {
 	// statements...
 	return 1;
     }
-    action action_without_return_value {
+    action action_without_return_value() {
 	// statements...
     }
 }
@@ -156,7 +156,7 @@ species balloon {
 	return round_value;
     }
 	
-    action balloon_burst {
+    action balloon_burst() {
 	write "the baloon is dead !";
 	nbBaloonDead <- nbBaloonDead + 1;
 	do die;

@@ -490,8 +490,8 @@ Sometimes, besides the species of agents that compose the model, it can be neces
 ```
 species bottle {
     float volume <- 0.0 max:1 min:0.0;
-    bool is_empty -> {volume = 0.0};
-    action fill {
+    bool is_empty-> volume = 0.0;
+    action fill() {
          volume <- 1.0;
     }
 }
@@ -514,7 +514,7 @@ species drinker {
     float quantity <- rnd (100) / 100;
     bool thirsty <- false update: flip (0.1);
     ...
-    action drink {
+    action drink() {
          if condition: ! bottle.is_empty {
               bottle.volume <-bottle.volume - quantity;
               thirsty <- false;

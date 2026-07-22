@@ -99,15 +99,15 @@ For example, consider the following example:
 species dummy control: fsm {       
     state state1 initial: true { 
 	write string(cycle) + ":" + name + "->" + "state1";
-	transition to: state2 when: flip(0.5) {
+	transition state2 when: flip(0.5) {
 	    write string(cycle) + ":" + name + "->" + "transition to state1";
 	}
-	transition to: state3 when: flip(0.2) ; 
+	transition state3 when: flip(0.2) ; 
     }
 
     state state2 {
 	write string(cycle) + ":" + name + "->" + "state2";
-	transition to: state1 when: flip(0.5) { 
+	transition state1 when: flip(0.5) { 
 	    write string(cycle) + ":" + name + "->" + "transition to state1";
 	}
 	exit {
@@ -117,10 +117,10 @@ species dummy control: fsm {
 	
     state state3 {
 	write string(cycle) + ":" + name + "->" + "state3";
-	transition to: state1 when: flip(0.5)  {
+	transition state1 when: flip(0.5)  {
 	    write string(cycle) + ":" + name + "->" + "transition to state1";
 	}
-	transition to: state2 when: flip(0.2)  ;
+	transition state2 when: flip(0.2)  ;
     }   
 }
 ```
@@ -342,8 +342,8 @@ Follows a simple example, where, every 10 steps, and depending on the value of a
 ```
 species user control:user_only {
    user_panel default initial: true {
-      transition to: "Basic Control" when: every (10 #cycles) and !advanced_user_control;
-      transition to: "Advanced Control" when: every(10 #cycles) and advanced_user_control;
+      transition "Basic Control" when: every (10 #cycles) and !advanced_user_control;
+      transition "Advanced Control" when: every(10 #cycles) and advanced_user_control;
    }
    
    user_panel "Basic Control" {
@@ -355,7 +355,7 @@ species user control:user_only {
       user_command "Create one cell" {
         create cell ;
       } 
-      transition to: default when: true;
+      transition default when: true;
    }
    user_panel "Advanced Control" {
       user_command "Kill cells" {
@@ -368,7 +368,7 @@ species user control:user_only {
         user_input "Number" returns: number type: int <- 10;
         create cell number: number ;
       } 
-      transition to: default when: true;
+      transition default when: true;
    }
 }
 ```

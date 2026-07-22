@@ -115,7 +115,7 @@ species animal {
 In this example, `agent_to_feed.energy`, `myself.energy` and `each.energy` show different remote accesses to the attribute energy. The dotted notation used here can be employed in assignments as well. For instance, an action allowing two agents to exchange their energy could be defined as:
 
 ```
-action random_exchange {//exchanges our energy with that of the closest agent
+action random_exchange() {//exchanges our energy with that of the closest agent
      animal one_agent <- agent_closest_to (self);
      float temp <- one_agent.energy; // temporary storage of the agent's energy
      one_agent.energy <- energy; // assignment of the agent's energy with our energy

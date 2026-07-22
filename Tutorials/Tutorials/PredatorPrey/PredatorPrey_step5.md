@@ -213,7 +213,7 @@ Definition of a global variable `nb_predator` that returns the current number of
 ```
 global {
     ...
-    int nb_predators -> {length (predator)};
+    int nb_predators-> length (predator);
     ...
 }
 ```

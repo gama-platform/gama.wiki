@@ -70,7 +70,7 @@ Exploration is the simplest and the most intuitive way to get a better understan
 When you want to explicitly define the points in the parameter space to explore, just put them (a point is a map of parameter name as key and parameter value as value) in a list
 
 ```
-method exploration with: [
+method exploration with: (
 		["parameter1"::0.1, "parameter2":: 0.01],
 		["parameter1"::0.5, "parameter2":: 0.2],
 		["parameter1"::1.0, "parameter2":: 0.05],
