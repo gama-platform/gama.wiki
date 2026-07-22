@@ -2,7 +2,7 @@
 
 This page details how to create a new plug-in in order to extend the GAML language with new **skills**, **species**, **displays** or **operators**.
 It also details how to create a plug-in that can be  uploaded on an update site and can be installed into the GAMA release.
-We consider here that the developer version of GAMA has been installed (as detailled in [this page](InstallingGitVersion)).
+We consider here that the developer version of GAMA has been installed (as detailled in [this page](InstallingDevVersion)).
 
 
 ## I. Creation of a plug-in
@@ -217,7 +217,7 @@ It will fix this compilation error `Project configuration is not up-to-date with
   * `Initialize from the plugin list` -> check all plugins needed: `institution.gama.pluginsName (1.0.0.qualifier)`
 * `Finish`
 * Open `feature.xml`, in the tab `Overview`, in the `General Information` section type in:
-  * `Update Site URL`: `http://updates.gama-platform.org/experimental`
+  * `Update Site URL`: `https://updates.gama-platform.org/experimental`
   * `Update Site Name`: `GAMA Experimental Plugins Update Site`
 
 ####  Add `pom.xml` for feature `institution.gama.feature.pluginsName`:

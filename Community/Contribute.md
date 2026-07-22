@@ -45,7 +45,7 @@ https://github.com/gama-platform/gama
 ```
 
 Which you can also browse from the web [here](https://github.com/gama-platform/gama).
-It is, in any case, recommended to follow the instructions on [this page](https://github.com/gama-platform/gama/wiki/InstallingGitVersion) in order to build GAMA from source.
+It is, in any case, recommended to follow the instructions on [this page](https://github.com/gama-platform/gama/wiki/InstallingDevVersion) in order to build GAMA from source.
 
 ### GAMA Dev mailing list
 

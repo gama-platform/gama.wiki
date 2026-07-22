@@ -195,7 +195,7 @@ In the predatorPrey model, we have a **GUI experiment** named **prey_predator**
 ### Windows PowerShell
 * You can open Windows PowerShell, change your directory to the headless folder and run gama-headless command:
 ```bash
-cd D:\software\GAMA_1.9.2_Windows_with_JDK\headless\
+cd D:\software\main_Windows_with_JDK\headless\
 .\gama-headless.bat -xml prey_predator D:\my_models\predatorPrey\models\predatorPrey.gaml D:\my_models\predatorPrey\models\predatorPrey.xml
 .\gama-headless.bat D:\my_models\predatorPrey\models\predatorPrey.xml D:\my_models\predatorPrey\results
 ```

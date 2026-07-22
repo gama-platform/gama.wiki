@@ -28,7 +28,7 @@ The example below assumes that your GAMA application is in folder `D:\software\`
 
 * You can open Windows PowerShell, change your directory to the headless folder and run gama-headless command:
 ```bash
-cd D:\software\GAMA_1.9.2_Windows_with_JDK\headless\
+cd D:\software\main_Windows_with_JDK\headless\
 .\gama-headless.bat -batch Optimization D:\my_models\predatorPrey\predatorPrey.gaml
 ```
 
@@ -37,7 +37,7 @@ cd D:\software\GAMA_1.9.2_Windows_with_JDK\headless\
 
 * You can open Command Prompt, change your directory to the headless folder and run gama-headless command:
 ```bash
-cd D:\software\GAMA_1.9.2_Windows_with_JDK\headless\
+cd D:\software\main_Windows_with_JDK\headless\
 gama-headless.bat -batch Optimization D:\my_models\predatorPrey\predatorPrey.gaml
 ```
 
@@ -48,6 +48,6 @@ gama-headless.bat -batch Optimization D:\my_models\predatorPrey\predatorPrey.gam
 
 ```python
 import os
-os.chdir("D:\software\GAMA_1.9.2_Windows_with_JDK\headless")
+os.chdir("D:\software\main_Windows_with_JDK\headless")
 os.system("gama-headless.bat -batch Optimization D:\my_models\predatorPrey\predatorPrey.gaml") 
 ```

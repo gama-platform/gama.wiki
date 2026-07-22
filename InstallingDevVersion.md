@@ -60,7 +60,7 @@ Example :
 ```
 -vm
 
-C:\Program Files\Java\JDK21\bin
+C:\Program Files\Java\JDK25\bin
 
 -startup 
 

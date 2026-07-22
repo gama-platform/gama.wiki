@@ -6,7 +6,7 @@ There are, however, some important restrictions:
 
 1. The current version of GAMA is based on Eclipse, which excludes de facto all the plugins targeting solely a specific different version of the IDE. These will refuse to install anyway.
 2. The Eclipse foundations in GAMA are only a subset of the complete Eclipse platform, and a number of libraries or frameworks (for example the Java Development Toolkit) are not (and will never be) installed in GAMA. So plugins relying on their existence will refuse to install as well.
-3. Some components of GAMA rely on a specific version of other plugins and will refuse to work with other versions, essentially because their compatibility will not be ensured anymore. For instance, the parser and validator of the GAML language in GAMA 1.9.2 require [XText v. 2.29.0](http://www.eclipse.org/Xtext/) to be installed.
+3. Some components of GAMA rely on a specific version of other plugins and will refuse to work with other versions, essentially because their compatibility will not be ensured anymore. For instance, the parser and validator of the GAML language require [XText](https://www.eclipse.org/Xtext/) to be installed.
 
 With these restrictions in mind, it is, however, possible to install interesting additional plugins. We propose here a list of some of these plugins (known to work with GAMA), but feel free to either add a comment if you have tested plugins not listed here or [create an issue](Troubleshooting) if a plugin does not work, in order for us to see what the requirements to make it work are and how we can satisfy them (or not) in GAMA.
 
@@ -25,13 +25,13 @@ gama.experimental.p2updatesite - https://updates.gama-platform.org/experimental
 
 If it is not available, you can simply type the address of the update site in the text field:
 ```
-http://updates.gama-platform.org/experimental/<GAMA-VERSION>
+https://updates.gama-platform.org/experimental/<GAMA-VERSION>
 ```
 
 > [!NOTE]  
 > The `<GAMA-VERSION>` should be replaced by the version of GAMA you are using. 
 > 
-> For example, if your version is _GAMA **1.9.2**_, then the address is this : `http://updates.gama-platform.org/experimental/1.9.2`
+> For example, if your version is _GAMA **1.9.2**_, then the address is this : `https://updates.gama-platform.org/experimental/1.9.2`
 
 Among all the plugins, select `RJava` in the category "Optional components of GAMA" and click on "Next >" button.
 
@@ -94,5 +94,5 @@ For automated deployments, CI/CD pipelines, or when you need to install plugins 
 
 ## Selected plugins provided by the GAMA community
 
-The update site located at the address `http://updates.gama-platform.org/experimental` contains new plugins for GAMA mainly developed by the GAMA community ([its Github repository is available here](https://github.com/gama-platform/gama.experimental)). **As the name of the repository highlights it, these plugins are most of them still in development, before integration in the kernel of GAMA.**
+The update site located at the address `https://updates.gama-platform.org/experimental` contains new plugins for GAMA mainly developed by the GAMA community ([its Github repository is available here](https://github.com/gama-platform/gama.experimental)). **As the name of the repository highlights it, these plugins are most of them still in development, before integration in the kernel of GAMA.**
 

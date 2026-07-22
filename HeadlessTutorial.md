@@ -9,7 +9,7 @@ All the files related to this tutorial (images and models) are available in the 
 import os
 
 # GAMA Folder is the full path to you GAMA headless folder. 
-GAMA_folder_with_SDK = r"D:\software\GAMA_1.9.2_Windows_with_JDK\headless"
+GAMA_folder_with_SDK = r"D:\software\main_Windows_with_JDK\headless"
 
 # The example model can be found in the sample folder.
 Model_file = GAMA_folder_with_SDK + r"\samples\predatorPrey\predatorPrey.gaml"
@@ -36,7 +36,7 @@ The results of the experiment is stored in the set folder. In which the snapshot
 # This is an example using python to call GAMA headless batch.
 import os
 # GAMA Folder is the full path to you GAMA headless folder. 
-GAMA_folder_with_SDK = r"D:\software\GAMA_1.9.2_Windows_with_JDK\headless"
+GAMA_folder_with_SDK = r"D:\software\main_Windows_with_JDK\headless"
 
 # The example model can be found in the sample folder.
 Model_file = GAMA_folder_with_SDK + r"\samples\predatorPrey\predatorPrey.gaml"

@@ -11,7 +11,7 @@ You must provide 2 arguments :
 * an **input experiment file**, used to describe the execution plan of your model, its inputs and the expected outputs.
 * an **output directory**, where the results of the execution are stored
  
-Headless-mode is a little more technical to handle than the general GAMA use-case, and the following commands and code have been solely tested on a Linux Ubuntu 22.04 machine with the default GAMA 1.9.2 (installer version, with embedded JDK).
+Headless-mode is a little more technical to handle than the general GAMA use-case, and the following commands and code have been solely tested on a Linux Ubuntu 22.04 machine with the default GAMA 2026-03 (installer version, with embedded JDK).
 
 You may have to perform some adjustments (such as paths definition) according to your machine, OS, java and GAMA versions and so on.
 
@@ -22,7 +22,7 @@ You may have to perform some adjustments (such as paths definition) according to
 ### GAMA version
 
 Headless mode is frequently updated by GAMA developers, so you have to get the very latest build version of GAMA. You can download it here  [https://github.com/gama-platform/gama/releases](https://github.com/gama-platform/gama/releases) Be sure to pick the **Continuous build**  version (The name looks like `GAMA1.7_Linux_64_02.26.17_da33f5b.zip`) and **not** the major release, e.g. `GAMA1.7_Linux_64.zip`.
-Big note on Windows OS (maybe on others), GAMA must be placed outside of several sensible folders (Program Files, Program Filesx64, Windows).  RECOMMENDED: Place GAMA in Users Folder of windows OS.
+Big note on Windows OS (maybe on others), GAMA must be placed outside of several sensible folders (Program Files, Program Filesx64, Windows). RECOMMENDED: Place GAMA in Users Folder of Windows OS.
 
 ### gama-headless.sh script setup
 
@@ -55,7 +55,7 @@ fi
 done	
 
 echo "******************************************************************"
-echo "* GAMA version 1.9.2                                             *"
+echo "* GAMA version 2026.0.0                                         *"
 echo "* http://gama-platform.org                                       *"
 echo "* (c) 2007-2023 UMI 209 UMMISCO IRD/UPMC & Partners              *"
 echo "******************************************************************"

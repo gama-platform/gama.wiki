@@ -39,7 +39,7 @@ The section summarizes:
 
 ## Requirements
 
-To generate automatically the documentation, the GAMA Git version is required. See [Install Git version](InstallingGitVersion) for more details. 
+To generate automatically the documentation, the GAMA Git version is required. See [Install Git version](InstallingDevVersion) for more details. 
 
 Among all the GAMA plugins, the following ones are related to documentation generation:
 

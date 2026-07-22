@@ -15,7 +15,7 @@ Running GAMA for the first time requires that you launch the application (`Gama.
 The extraction of the downloaded archive provides:
 
 * on Mac OS X: a single file named `Gama.app`
-* on Windows and Linux: a folder named `GAMA_1.8_YOUR_OS_NAME` containing, among many other files and folders, the `Gama.exe` file (for Windows) and `Gama` (for Linux).
+* on Windows and Linux: a folder named `main_YOUR_OS_NAME` containing, among many other files and folders, the `Gama.exe` file (for Windows) and `Gama` (for Linux).
 
 Running GAMA requires that you launch the application file (`Gama.app` on Mac OS X, `Gama.exe` on Windows, `Gama` on Linux) by double-clicking on them or from a terminal.
 
