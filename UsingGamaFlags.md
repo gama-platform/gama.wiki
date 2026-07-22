@@ -22,15 +22,15 @@ GAMA flags are flags that are build directly by GAMA developers, they have to be
 
 ## Using Eclipse and SWT flags
 
-GAMA 2026-03 uses Eclipse 2026-03 as the based component for the IDE. 
+GAMA 2026-06 uses Eclipse 2026-03 as the based component for the IDE. 
 
-More precisely, GAMA uses the **Eclipse Runtime** which provides the foundational support for plug-ins, extension points and extensions (among other facilities), it's the application structure and is built on top of the [OSGi framework](http://osgi.org/osgi_technology). 
+More precisely, GAMA uses the **Eclipse Runtime** which provides the foundational support for plug-ins, extension points and extensions (among other facilities), it's the application structure and is built on top of the [OSGi framework](http://osgi.org/osgi_technology). 
 
 GAMA also uses the [**Standard Widget Toolkit**](https://www.eclipse.org/swt/) (or SWT for short). SWT is designed to provide efficient, portable access to the user-interface facilities of the operating systems on which it is implemented.
 
 ### Available flags
 
-Both components can be tweaked thanks to the eclipse's [Rich Client Platform interface](https://wiki.eclipse.org/Rich_Client_Platform) using some flags and parameters documented in [the official documentation for Eclipse 2026-03](https://help.eclipse.org/2026-03/index.jsp). 
+Both components can be tweaked thanks to the eclipse's [Rich Client Platform interface](https://wiki.eclipse.org/Rich_Client_Platform) using some flags and parameters documented in [the official Eclipse documentation](https://help.eclipse.org/2026-03/index.jsp). 
 
 Here are some links to more detailed explanations about both components and their respective flags:
 - [Eclipse Runtime](https://help.eclipse.org/2026-03/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fmisc%2Fruntime-options.html)

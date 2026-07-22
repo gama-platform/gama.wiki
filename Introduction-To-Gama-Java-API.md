@@ -27,11 +27,11 @@ This introduction to the Java API is dedicated to programmers that want to parti
 
 ### Container factories
 
-GAMA provides 2 factories for containers: `GamaListFactory` and `GamaMapFactory`. Each of them has `create` methods to create objects of type `IList` and `IMap`. The types of elements in the container can be specified at creation using one of the elements defined in [`Types`](https://github.com/gama-platform/gama/blob/master/msi.gama.core/src/msi/gaml/types/Types.java). 
+GAMA provides 2 factories for containers: `GamaListFactory` and `GamaMapFactory`. Each of them has `create` methods to create objects of type `IList` and `IMap`. The types of elements in the container can be specified at creation using one of the elements defined in [`Types`](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/gaml/types/Types.java). 
 
 Warning: the `create` method is used to create the container, with elements of a given type, **but it also converts elements added in this type**. To avoid conversion (not recommended), use the method `createWithoutCasting`.
 
-1. GamaListFactory : factory to create list of different type (see [Java class](https://github.com/gama-platform/gama/blob/master/msi.gama.core/src/msi/gama/util/GamaListFactory.java)) 
+1. GamaListFactory : factory to create list of different type (see [Java class](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/types/list/GamaListFactory.java)) 
 
 As an example:
 ```
@@ -48,7 +48,7 @@ IList<Object> result = GamaListFactory.create();
 ```
 
 
-2. GamaMapFactory : factory to create map of different type (see [Java class](https://github.com/gama-platform/gama/blob/master/msi.gama.core/src/msi/gama/util/GamaMapFactory.java)) 
+2. GamaMapFactory : factory to create map of different type (see [Java class](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/types/map/GamaMapFactory.java)) 
 
 As an example:
 ```
@@ -111,7 +111,7 @@ operations relative to points
 
 ## Type
 
-`IType`: The main class to manipulate GamaType (main implementation of IType) is [Types](https://github.com/gama-platform/gama/blob/master/msi.gama.core/src/msi/gaml/types/Types.java), that provides access to most common type manipulated in Gama
+`IType`: The main class to manipulate GamaType (main implementation of IType) is [Types](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/gaml/types/Types.java), that provides access to most common type manipulated in Gama
 
 Cast operator: 
 ```
@@ -142,7 +142,7 @@ boolean b = scope.interrupted();
 
 ## Exception
 
-[Exceptions](https://github.com/gama-platform/gama/tree/main/msi.gama.core/src/msi/gama/runtime/exceptions) in GAMA
+[Exceptions](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/exceptions) in GAMA
 
 An exception that can appear in the GAMA platform can be run using the `GamaRuntimeException` class. This class allows throwing an error (using `error(String,IScope)` method) or a warning (using `warning(String,IScope)` method). 
 
@@ -158,7 +158,7 @@ try {
 
 ## Debug
 
-Main class for debug is in ummisco.gama.dev.utils : [DEBUG](https://github.com/gama-platform/gama/tree/main/ummisco.gama.annotations/src/ummisco/gama/dev/utils) 
+Main class for debug is in ummisco.gama.dev.utils : [DEBUG](https://github.com/gama-platform/gama/tree/main/gama.dev/src/gama/dev/DEBUG.java) 
 
 - To turn GAMA Git version to debug mode change variable of the Debug class like: `GLOBAL_OFF = false`
 
@@ -204,7 +204,7 @@ The main plugin of the GAMA Platform that defines the core functionalities: most
 ### Util
 ***
 
-1. Randomness in Gama: [msi.gama.util.random](https://github.com/gama-platform/gama/tree/main/msi.gama.core/src/msi/gama/util/random)
+1. Randomness in Gama: [msi.gama.util.random](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/utils/random)
 
 GamaRND is the main class that implements Random java class. It has several implementations and is mainly used with RandomUtils that define all the Gaml random operators
 
