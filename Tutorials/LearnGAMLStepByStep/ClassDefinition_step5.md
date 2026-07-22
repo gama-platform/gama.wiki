@@ -273,7 +273,7 @@ experiment "Advanced Features" type: gui {
 
 ## Try It Yourself
 
-1. Open GAMA 2026-0.0+.
+1. Open GAMA 2026-06+.
 2. Import the model `Classes - 05 - Advanced Features` from GAMA's model library.
 3. Run the experiment and observe both the console output and the visual display.
 4. Try adding a new action to `message_object` that creates a reply by copying the content with a different sender.

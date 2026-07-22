@@ -1,7 +1,7 @@
 # Versions of GAMA
 
 
-GAMA exists since 2007 and has undergone a number of changes since its first release, materialized by different versions of the platform. The current version is GAMA 2026-0.0. For older versions, see below.
+GAMA exists since 2007 and has undergone a number of changes since its first release, materialized by different versions of the platform. The current version is GAMA 2026-06. For older versions, see below.
 
 ## GAMA 2025-06 (June 2025)
 

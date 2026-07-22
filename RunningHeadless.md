@@ -42,7 +42,7 @@ You also can display general help on every options with this command:
 Which, for release 2026-03 will output:
 ```
 ******************************************************************
-* GAMA version 2026.0.0-SNAPSHOT                                         *
+* GAMA version 2026-06-SNAPSHOT                                         *
 * http://gama-platform.org                                       *
 * (c) 2007-2024 UMI 209 UMMISCO IRD/SU and Partners              *
 ******************************************************************
@@ -58,7 +58,7 @@ memory = 4096m
 > FLAG  : enable_logging                                set to________ true
 > FLAG  : use_global_preference_store                   set to________ true
 > JAI   : ImageIO extensions                            loaded for____ BTF|TF8|TIF|TIFF|arx|asc|bmp|btf|gif|jp2|jpeg|jpg|pbm|pgm|png|ppm|tf8|tif|tiff|wbmp
-> GAMA  : version 2026.0.0-SNAPSHOT                     loading on____ Windows 11 10.0, processor amd64, JDK OpenJDK 64-Bit Server VM Eclipse Adoptium version 25.0.0+0
+> GAMA  : version 2026-06-SNAPSHOT                     loading on____ Windows 11 10.0, processor amd64, JDK OpenJDK 64-Bit Server VM Eclipse Adoptium version 25.0.0+0
 > GAMA  : Plugin gama.core                              loaded in_____ 2256ms
 > GAMA  : Plugin gama.extension.bdi                     loaded in_____ 176ms
 > GAMA  : Plugin gama.extension.database                loaded in_____ 276ms

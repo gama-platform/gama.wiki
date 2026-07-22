@@ -165,7 +165,7 @@ experiment "Class Definition and Instantiation" type: gui {}
 
 ## Try It Yourself
 
-1. Open GAMA 2026-0.0+.
+1. Open GAMA 2026-06+.
 2. Import the model `Classes - 01 - Class Definition and Instantiation` from GAMA's model library.
 3. Run the experiment and observe the console output.
 4. Try adding a new attribute to `point2d` and updating the constructor calls.

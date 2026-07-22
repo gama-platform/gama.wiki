@@ -1,13 +1,13 @@
-# Migrating from GAMA 2025-06 to 2026-0.0
+# Migrating from GAMA 2025-06 to 2026-06
 
-This page lists all breaking changes and deprecations between GAMA 2025-06 and 2026-0.0, with guidance on how to update your models.
+This page lists all breaking changes and deprecations between GAMA 2025-06 and 2026-06, with guidance on how to update your models.
 
 For a complete list of all changes, see the [Changelog](Changelog).
 
 ## Before You Start
 
 1. **Back up your models** before applying any changes.
-2. **Use the auto-upgrade tool** included in GAMA 2026-0.0 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, etc.). See [Using GAMA flags](UsingGamaFlags) for details.
+2. **Use the auto-upgrade tool** included in GAMA 2026-06 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, etc.). See [Using GAMA flags](UsingGamaFlags) for details.
 3. **Read the full Changelog** — [Major changes from 1.9.3 to 2026-0](Changelog) covers everything listed here plus additional improvements.
 
 ## GAML Language Changes
@@ -16,7 +16,7 @@ For a complete list of all changes, see the [Changelog](Changelog).
 
 The `diffuse` statement no longer accepts the `var:` facet.
 
-| Before (2025-06) | After (2026-0.0) |
+| Before (2025-06) | After (2026-06) |
 |---|---|
 | `diffuse var: my_variable amount: 0.1` | `diffuse my_variable amount: 0.1` |
 
@@ -51,7 +51,7 @@ The `returns` facet of `do` is removed. Assign directly.
 
 ### `action` declaration
 
-Actions no longer use the deprecated declaration syntax. Actions are always declared at the top of the species block in GAML 2026-0.0.
+Actions no longer use the deprecated declaration syntax. Actions are always declared at the top of the species block in GAML 2026-06.
 
 ### `let` variables
 
@@ -277,6 +277,6 @@ See [Save and restore Simulations](Save-and-restore-simulations).
 
 ## Notes
 
-- Models created in GAMA 2026-0.0 are **not** compatible with GAMA 2025-06.
+- Models created in GAMA 2026-06 are **not** compatible with GAMA 2025-06.
 - The auto-upgrade tool can fix most syntax changes but may not handle semantic changes (e.g., skill renames, operator name changes).
-- For the full list of changes from GAMA 1.9.3 → 2026-0.0 and beyond, see the [Changelog](Changelog).
+- For the full list of changes from GAMA 1.9.3 → 2026-06 and beyond, see the [Changelog](Changelog).

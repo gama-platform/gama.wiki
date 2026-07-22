@@ -55,7 +55,7 @@ fi
 done	
 
 echo "******************************************************************"
-echo "* GAMA version 2026.0.0                                         *"
+echo "* GAMA version 2026-06                                         *"
 echo "* http://gama-platform.org                                       *"
 echo "* (c) 2007-2023 UMI 209 UMMISCO IRD/UPMC & Partners              *"
 echo "******************************************************************"

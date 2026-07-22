@@ -261,7 +261,7 @@ experiment "Virtual Classes" type: gui {}
 
 ## Try It Yourself
 
-1. Open GAMA 2026-0.0+.
+1. Open GAMA 2026-06+.
 2. Import the model `Classes - 04 - Virtual Classes` from GAMA's model library.
 3. Run the experiment and observe the console output.
 4. Try adding a `wind_sensor` that extends `sensor` (not `calibrated_sensor`) with `wind_speed` and unit `"m/s"`.

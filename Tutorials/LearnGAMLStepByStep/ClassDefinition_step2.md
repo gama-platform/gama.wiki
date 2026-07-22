@@ -164,7 +164,7 @@ global {
 
 ## Try It Yourself
 
-1. Open GAMA 2026-0.0+.
+1. Open GAMA 2026-06+.
 2. Import the model `Classes - 02 - Attributes and Actions` from GAMA's model library.
 3. Run the experiment and observe the console output.
 4. Try adding an action that returns a `point2d` object, and use it in the global block.

@@ -250,7 +250,7 @@ experiment "Inheritance" type: gui {}
 
 ## Try It Yourself
 
-1. Open GAMA 2026-0.0+.
+1. Open GAMA 2026-06+.
 2. Import the model `Classes - 03 - Inheritance` from GAMA's model library.
 3. Run the experiment and observe the console output.
 4. Try adding a new child class (e.g., `electric_car` that extends `car` but has a `battery` instead of `fuel`).
