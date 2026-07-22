@@ -1,7 +1,6 @@
 ## [Home](Home)
 1. [What's new (Changelog)](Changelog)
 2. [Migration Guide (2025-06 → 2026-0.0)](Migrating-from-2025-06)
-
 ## [Platform](PlatformDocumentation)
 1. [Installation and Launching](InstallationAndLaunching)
     1. [Installation](Installation)
@@ -31,7 +30,6 @@
     3. [Headless Legacy](HeadlessLegacy)
 6. [Preferences](Preferences)
 7. [Troubleshooting](Troubleshooting)
-
 ## [Learn GAML step by step](LearnGAMLStepByStep)
 1. [Introduction](Introduction)
     1. [Start with GAML](StartWithGAML)
@@ -74,7 +72,6 @@
 9. [Multi-Paradigm Modeling](MultiParadigmModeling)
     1. [Control Architecture](ControlArchitecture)
     2. [Defining Differential Equations](DifferentialEquations)
-
 ## [Recipes](Recipes)
 1. [Manipulate OSM Data](ManipulateOSMDatas)
 2. [Cleaning OSM Data](CleaningGISData)
@@ -96,7 +93,6 @@
     1. [Calling R](CallingR)
     2. [Using Graphical Editor](G__GraphicalEditor)
     3. [Using Git from GAMA](Using_Git)
-
 ## [GAML References](GamlReference)
 1. [Built-in Species](BuiltInSpecies)
 2. [Built-in Skills](BuiltInSkills)
@@ -108,7 +104,7 @@
 8. [Sound Extension](ExtensionSound)
 9. [BDI Extension](ExtensionBDI)
 10. [FIPA Skill](BuiltInFIPA)
-7. [Expressions](Expressions)
+11. [Expressions](Expressions)
     1. [Literals](Literals)
     2. [Units and Constants](UnitsAndConstants)
     3. [Pseudo Variables](PseudoVariables)
@@ -119,8 +115,7 @@
     8. [Operators [I-M]](OperatorsIM)
     9. [Operators [N-R]](OperatorsNR)
     10. [Operators [S-Z]](OperatorsSZ)
-8. [Exhaustive list of GAMA Keywords](Exhaustive-list-of-GAMA-Keywords)
-
+12. [Exhaustive list of GAMA Keywords](Exhaustive-list-of-GAMA-Keywords)
 ## [Developing GAMA](developingGAMA)
 1. [Installing the development version](InstallingDevVersion)
     1. [Install GAMA source code with Eclipse plugin](GetGamaDevCodeUsingEclipsePlugin)
@@ -139,27 +134,24 @@
 4. [Using GAMA flags](UsingGamaFlags)
 5. [Creating a release of GAMA](CreatingAReleaseOfGama)
 6. [Documentation generation](Documentation)
-
 ---
-
 ## [Tutorials](Tutorials)
-1. [Predator Prey](PredatorPrey)
-2. [Road Traffic](RoadTrafficModel)
-3. [Incremental Model](IncrementalModel)
-4. [Luneray's flu](LuneraysFlu)
-5. [BDI Agents](BDIAgents)
-6. [Forager RL](ForagerRL)
-7. [SIR Analysis](SIRAnalysis)
-
+---
+1. [Learn GAML step by step](LearnGAMLStepByStep)
+2. [Predator Prey](PredatorPrey)
+3. [Road Traffic](RoadTrafficModel)
+4. [Incremental Model](IncrementalModel)
+5. [Luneray's flu](LuneraysFlu)
+6. [BDI Agents](BDIAgents)
+7. [Forager RL](ForagerRL)
+8. [SIR Analysis](SIRAnalysis)
 ---
 ## [Community](Community)
 1. [Team](Team)
 2. [Projects using GAMA](Projects)
 3. [Scientific References](References)
 4. [Training Sessions](TrainingSession)
-
 ## [Versions of GAMA](OlderVersions)
-
 ## Resources
 1. [Videos](Resources_TrainingVideos) 
 2. [Conferences](PreviousConferences)
