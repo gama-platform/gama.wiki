@@ -11,7 +11,7 @@ GAMA is a free opensource software and we take pride in sharing the source code 
 
 
 
-You saw an error on the website and you want to correct it. The first thing is to check which page should be updated !
+You saw an error on the wiki and want to fix it? The first step is to check which page needs updating.
 
 ## Editing `wiki`
 

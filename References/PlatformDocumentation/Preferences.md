@@ -198,7 +198,7 @@ These preferences pertain to the use of external libraries or data with GAMA.
 ![The Data and Operators pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/6ede50c7-3fa0-4932-9814-f3814db02683)
 
 * **Http connections**
-  * **Connection timeout (in ms)**: set the connection timeout when the model tries to access a resource on the web. This value is used to decide when to give up the connection try to an HTTP server in case of response absence.
+  * **Connection timeout (in ms)**: set the connection timeout when the model tries to access a resource on the web. This value is used to decide when to give up trying to connect to an HTTP server in case of absent response.
   * **Read timeout (in ms)**: similar to connection timeout, but related to the time GAMA will wait for a response in case of reading demand.
   * **Number of times to retry if connection cannot be established**
   * **Empty the local cache of files downloaded from the web**: if true, after having downloaded the files and used them in the model, the files will be deleted.

@@ -24,12 +24,6 @@ Trainers: Alexis Drogoul, Arthur Brugière, Baptiste Lesquoy
 
 Trainers: Kevin Chapuis, Arnaud Grignard, Julius Millano Bañgate
 
-## Multi-platform International Summer School on Agent-Based Modelling & Simulation for Renewable Resources Management (MISS-ABMS) 2023
-
-**_September - Agropolis, Montpellier, France_**
-
-GAMA Trainers: Kevin Chapuis, Julius Millano Bañgate, Benoit Gaudou
-
 ## GAMA classes at USTH 2022
 
 **_June-July - Hanoi, Vietnam_**
