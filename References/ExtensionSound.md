@@ -110,4 +110,4 @@ species SoundMusic type: music_player {
 
 ## See Also
 
-- [Sounds](https://gama-platform.org/wiki/next/Headless-mode-for-dummies#sounds)
+- [headless documentation](HeadlessServer)

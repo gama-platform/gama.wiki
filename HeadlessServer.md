@@ -574,21 +574,125 @@ The `content` field will be formatted as follows:
 }
 ```
 
-## Python wrapper
+## Using a WebSocket Client Library
 
-A python package is available to interact with Gama server as a client, you can find it [here](https://github.com/gama-platform/gama.clients/tree/main/python). It will take care of formatting the queries to the server and receiving the answers. You simply have to install the package into your python environment with the command `pip install gama-client` and then import `gama_client` into your python files. For more information follow the `README.md` available on the package's github.
+Instead of raw WebSocket code, use the official client libraries:
 
-## Javascript Client
-There is also a javascript client being developed in this repository [gama.clients](https://github.com/gama-platform/gama.clients)
+| Language | Package | Link |
+|---|---|---|
+| Python |`pip install gama-client` | [gama.clients](https://github.com/gama-platform/gama.clients) |
+| JavaScript | Included in repo | [gama.clients](https://github.com/gama-platform/gama.clients) |
 
-### Hello World Visualization in MapBox
-- Clone the repository [gama.clients](https://github.com/gama-platform/gama.clients)
-- In `javascript/js_static/js/gama_client.js` edit the following variable `ABSOLUTE_PATH_TO_GAMA` to your local path (e.g `var ABSOLUTE_PATH_TO_GAMA = '/Users/arno/';`) 
-- open `index.html`in a browser
+Example Python script:
 
-### Hello World Message example 
-- In `javascript/js_static/js/simple_syntax.js` edit the following variable `modelPath` to your model's path 
-- open `syntax.html`in a browser
+```python
+import asyncio
+from gama_client.base_client import GamaBaseClient
+
+async def main():
+    client = GamaBaseClient("localhost", 6868)
+    await client.connect()
+    exp_id = (await client.load("/path/to/model.gaml", "MyExperiment")).content
+    await client.play(exp_id)
+
+asyncio.run(main())
+```
+
+## Communication Protocol
+
+All client commands are sent as JSON objects. The server replies with JSON responses.
+
+### Basic Workflow
+
+1. Start the server: `gama-headless.sh -socket 6868`
+2. Connect: `ws://localhost:6868`
+3. Send commands (`load`, `play`, `step`, `pause`, `expression`, `stop`)
+4. Close — server destroys all experiments for that client
+
+### Command Format
+
+All commands sent to the server are JSON objects:
+
+```json
+{
+  "type": "command_type",
+  "exp_id": "experiment_id",
+  "other_field": "value"
+}
+```
+
+### Server Messages
+
+All messages sent by the server follow this format:
+
+```json
+{
+  "type": "message_type",
+  "content": "data",
+  "exp_id": "experiment_id_or_absent",
+  "command": { "original": "command_that_triggered_this" }
+}
+```
+
+### Message Types
+
+| Type | Description |
+|---|---|
+| `ConnectionSuccessful` | Client connected successfully |
+| `CommandExecutedSuccessfully` | Command executed without errors |
+| `UnableToExecuteRequest` | Command cannot be executed (wrong state, simulation not running) |
+| `MalformedRequest` | Invalid command format / missing parameters |
+| `RuntimeError` | Exception caught in GAML code execution |
+| `GamaServerError` | Internal GAMA server exception |
+| `SimulationEnded` | Simulation reached its end condition |
+| `SimulationOutput` | Console output (`write` statement) |
+| `SimulationDebug` | Debug output (`debug` statement) |
+| `SimulationDialog` / `SimulationErrorDialog` | Dialog displayed during simulation |
+| `SimulationStatus` / `SimulationStatusInform` / `SimulationStatusNeutral` / `SimulationStatusError` | Status bar messages |
+
+## Python Client (`gama-client` package)
+
+Official Python wrapper: `pip install gama-client`
+
+```python
+import asyncio
+from gama_client.base_client import GamaBaseClient
+
+async def main():
+    client = GamaBaseClient("localhost", 6868)
+    await client.connect()
+    exp_id = (await client.load("/path/to/model.gaml", "MyExperiment")).content
+    await client.play(exp_id)
+
+asyncio.run(main())
+```
+
+See the [gama.clients](https://github.com/gama-platform/gama.clients) repository for full examples.
+
+## JavaScript Client
+
+A WebSocket client is available in the same [gama.clients](https://github.com/gama-platform/gama.clients) repository.
+
+### MapBox Visualization Example
+
+1. Clone [gama.clients](https://github.com/gama-platform/gama.clients)
+2. Set `ABSOLUTE_PATH_TO_GAMA = '/your/path/'` in `javascript/js_static/js/gama_client.js`
+3. Open `index.html` in a browser
+
+## Troubleshooting
+
+### `NoClassDefFoundError: ResourcesPlugin` when loading a model
+
+Gama-server tries to create a workspace but lacks write permissions.
+
+**Cause:** Running from a restricted directory (e.g., Windows `Program Files` without admin rights).
+
+**Fix:** Run the server from a writable directory (not under `Program Files` on Windows, and not in system directories on any platform).
+
+```bash
+cd ~/my_workspace/
+gama-headless.sh -socket 6868
+```
 
 ## Troubleshooting
 
