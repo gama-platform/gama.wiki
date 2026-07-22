@@ -194,9 +194,9 @@ Considering a working GAMA plugin named institution.gama.pluginsName
   * Open `pom.xml` in `institution.gama.pluginsName`
   * In the tab `Overview`, `Parent` section, type in:
     * `Group id`: `org.gama`
-    * `Artifact id`: `gama.experimental.parent`
-    * `Version`: `2024-07-SNAPSHOT` replace by the gama version you want your plugin to be deployed for, followed by `-SNAPSHOT`
-    * `Relative path`: `../gama.experimental.parent`
+    * `Artifact id`: `gama.parent`
+    * `Version`: `2026-06-SNAPSHOT` (replace with the current GAMA version followed by `-SNAPSHOT`)
+    * `Relative path`: `../gama.parent`
   * Save
 
 #### Update maven cache in eclipse (optional)
@@ -236,9 +236,9 @@ It will fix this compilation error `Project configuration is not up-to-date with
 * Open `pom.xml` in the project `institution.gama.pluginsName`
 * In the `Overview` section in the tab `Parent` type in:
   * `Group id`: `org.gama`
-  * `Artifact id`: `gama.experimental.parent`
-  * `Version`: `2024-07-SNAPSHOT` replace by the gama version you want your plugin to be deployed for, followed by `-SNAPSHOT`
-  * `Relative path`: `../gama.experimental.parent`
+  * `Artifact id`: `gama.parent`
+  * `Version`: `2026-06-SNAPSHOT` (replace with the current GAMA version followed by `-SNAPSHOT`)
+  * `Relative path`: `../gama.parent`
 * `Save`
 
 
@@ -246,5 +246,5 @@ It will fix this compilation error `Project configuration is not up-to-date with
 It will fix this compilation error `Project configuration is not up-to-date with pom.xml`. Select: `Maven`->`Update Project...` from the project contextual menu or use `Quick Fix`.
 
 ### Update p2updatesite
-* Open `gama.experimental.p2updatesite`
+* Open `gama.p2site` (previously `gama.experimental.p2updatesite`)
 * Tab `Managing the Categories` -> `Add feature` -> `institution.gama.feature.pluginsName`

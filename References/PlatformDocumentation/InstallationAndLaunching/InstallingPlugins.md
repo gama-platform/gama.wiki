@@ -20,7 +20,7 @@ Let suppose that we want to install a GAMA plugin developed in order to allow GA
 
 Choose in the "Work with..." text field:
 ```
-gama.experimental.p2updatesite - https://updates.gama-platform.org/experimental
+GAMA Experimental Plugins - https://updates.gama-platform.org/experimental
 ```
 
 If it is not available, you can simply type the address of the update site in the text field:
@@ -31,7 +31,7 @@ https://updates.gama-platform.org/experimental/<GAMA-VERSION>
 > [!NOTE]  
 > The `<GAMA-VERSION>` should be replaced by the version of GAMA you are using. 
 > 
-> For example, if your version is _GAMA **1.9.2**_, then the address is this : `https://updates.gama-platform.org/experimental/1.9.2`
+> For example, if your version is _GAMA **2026-06**_, then the address is this : `https://updates.gama-platform.org/experimental/2026-06`
 
 Among all the plugins, select `RJava` in the category "Optional components of GAMA" and click on "Next >" button.
 
@@ -94,5 +94,5 @@ For automated deployments, CI/CD pipelines, or when you need to install plugins 
 
 ## Selected plugins provided by the GAMA community
 
-The update site located at the address `https://updates.gama-platform.org/experimental` contains new plugins for GAMA mainly developed by the GAMA community ([its Github repository is available here](https://github.com/gama-platform/gama.experimental)). **As the name of the repository highlights it, these plugins are most of them still in development, before integration in the kernel of GAMA.**
+The update site located at the address `https://updates.gama-platform.org/experimental` contains new plugins for GAMA mainly developed by the GAMA community. **Many of these plugins have been migrated to the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), where the plugins are now maintained as separate repositories.**
 

@@ -10,10 +10,9 @@ You can use those to ask questions about your model, GAMA in general or even ask
 
 ## Sharing your model
 
-You can find models shared by the community in the [experimental repository](https://github.com/gama-platform/gama.models.experimental). From there you can just download the zip file of the repository, decompress it and import the models you want to try.
+Community-shared models are available in the [GAMA GAMA library repository]({{site.baseurl}}models/gama-library/). You can browse and download examples from the model library section or explore the tutorials section for community models.
 
-If you want to share your model to the community you can simply click on the `add file` button on the main page and upload the directory containing your GAMA project.
-![image](https://user-images.githubusercontent.com/6374469/166864887-499169d8-d3be-466e-a07a-03dce5c65385.png)
+If you want to share your model to the community, contact the maintainers via the [mailing-list](https://groups.google.com/g/gama-platform) or [GitHub discussions](https://github.com/gama-platform/gama/discussions).
 
 ## Social media
 
