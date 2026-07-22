@@ -1,5 +1,6 @@
 ## [Home](Home)
 1. [What's new (Changelog)](Changelog)
+2. [Migration Guide (2025-06 → 2026-0.0)](Migrating-from-2025-06)
 
 ## [Platform](PlatformDocumentation)
 1. [Installation and Launching](InstallationAndLaunching)
@@ -97,6 +98,10 @@
 4. [Statements](Statements)
 5. [Data Type](DataTypes)
 6. [File Type](FileTypes)
+7. [Stats Extension](ExtensionStats)
+8. [Sound Extension](ExtensionSound)
+9. [BDI Extension](ExtensionBDI)
+10. [FIPA Skill](BuiltInFIPA)
 7. [Expressions](Expressions)
     1. [Literals](Literals)
     2. [Units and Constants](UnitsAndConstants)

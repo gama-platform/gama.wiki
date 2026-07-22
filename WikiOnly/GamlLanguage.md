@@ -1,20 +1,137 @@
+# GAML Language Reference
 
-# GAML
+This page provides cross-links to all GAML constructs organized by category. For complete operator and statement documentation, see the [Statements](Statements) and [Expressions](Expressions) reference pages.
 
+## Core Types
 
+| Type | Documentation |
+|---|---|
+| `action` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
+| `behavior` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
+| `float` | [Data Type#float](DataTypes#float) |
+| `int` | [Data Type#int](DataTypes#int) |
+| `bool` | [Data Type#bool](DataTypes#bool) |
+| `string` | [Data Type#string](DataTypes#string) |
+| `point` | [Data Type#point](DataTypes#point) |
+| `color` | [Data Type#color](DataTypes#color) |
+| `list` | [Data Type#list](DataTypes#list) |
+| `matrix` | [Data Type#matrix](DataTypes#matrix) |
+| `map` | [Data Type#map](DataTypes#map) |
+| `geometry` | [Data Type#geometry](DataTypes#geometry) |
+| `type` | [Data Type#type](DataTypes#type) |
+| `image` | [Data Type#image](DataTypes#image) |
 
-Models that users want to simulate in GAMA have to be written in a special language, called **GAML** (short for **GA**ma **M**odeling **L**anguage)
+## Declarations
 
-GAML is born from the necessity to have a high-level declarative way of defining and reusing structures found in almost all agent-based models. See [here](Introduction) for more information about its background.
+| Keyword | Documentation |
+|---|---|
+| `species` | [Manipulate basic Species](ManipulateBasicSpecies) + [Defining Advanced Species](DefiningAdvancedSpecies) |
+| `experiment` | [Defining GUI Experiment](DefiningGUIExperiment) |
+| `model` | [Organization of a Model](ModelOrganization) |
+| `global` | [Organization of a Model](ModelOrganization) |
+| `action` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
+| `behavior` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
+| `var` / variable declaration | [Variables And Attributes](VariablesAndAttributes) |
+| `let` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| `class` | [Statements#class](Statements#class) |
+| `object` | [Statements#class](Statements#object) |
+| `enum` | [Literals#enum](Literals#enum) |
+| `default` | [Literals#default](Literals#default) |
+| `explicit` | [Statements#explicit](Statements#explicit) |
+| `virtual` | [Inheritance#virtual](Inheritance#virtual) |
 
-Although this choice requires users to learn a new programming (or better, _modeling_) language, everything has been made in GAMA to support a short learning curve, so that they can become almost autonomous in a limited time (informal measures taken at the different [events centered on GAMA](TrainingSession) have shown that one day is enough to acquire sufficient skills in writing complete models in GAML).
+## Control Flow
 
-The documentation on GAML is organized in 5 main points:
+| Keyword | Documentation |
+|---|---|
+| `if` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| `else` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| `for` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| `while` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| `do` | [Statements#do](Statements#do) |
+| `do_rule` | [Built-in Architectures#rules](BuiltInArchitectures#rules) |
+| `request` | [Statements#request](Statements#request) |
+| `injection` | [Gaml Editor#injection](GamlEditor#injection) |
 
-  * Description of the general structure of a model: see [this page](ModelOrganization)
-  * Description of the declaration of species (and all their components): see [this page](ManipulateBasicSpecies) and all its subpages
-  * Description of the declaration of experiments: see [this page](DefiningGUIExperiment) for regular experiments and [this one](BatchExperiments) for batch experiments.
-  * Reference of the [language](GamlReference) regarding all the structures provided to modelers
-  * Recipes of how to use special or advanced features offered in GAML: see this [page](Recipes).
+## Actions & Invocation
 
-In addition, some of the fundamental concepts behind GAML are also described in detail, both on the [modeling infrastructure](Introduction) and the [runtime infrastructure](RuntimeConcepts) on which GAML is relying to run experiments on models.
+| Keyword | Documentation |
+|---|---|
+| `action:` (deprecated) | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) — use `action:` without colon or `do` |
+| `do` | [Statements#do](Statements#do) |
+| `invoke` | [Statements#invoke](Statements#invoke) |
+
+## Operators
+
+| Operator Category | Documentation |
+|---|---|
+| Arithmetic | [Operators [A-C]](OperatorsAC), [Operators [D-H]](OperatorsDH) |
+| Boolean | [Operators [A-C]](OperatorsAC) |
+| String | [Operators [D-H]](OperatorsDH) |
+| List / Container | [Expressions](Expressions) |
+| Map | [Expressions](Expressions) |
+| Matrix | [Expressions](Expressions) |
+| Geometry | [Operators [S-Z]](OperatorsSZ) |
+| Point | [Operators [S-Z]](OperatorsSZ) |
+| Color | [Operators [S-Z]](OperatorsSZ) |
+| Misc | see [Expressions](Expressions) |
+
+See also [Data Types](DataTypes) for type-specific operators.
+
+## Pattern Matching
+
+| Operator | Documentation |
+|---|---|
+| `match_regex` | [Statements#match_regex](Statements#match_regex) |
+| `match_any_of`, `match_one`, `match_between` | [Statements#match_any_of](Statements#match_any_of), [Statements#match_one](Statements#match_one), [Statements#match_between](Statements#match_between) |
+
+## Output & Data
+
+| Keyword | Documentation |
+|---|---|
+| `data` | [Statements#data](Statements#data) |
+| `data_list` / `datalist` | [Statements#data_list](Statements#data_list) |
+| `output` | [Organizing a model](OrganizingaModel) |
+
+## Debugging & System
+
+| Keyword | Documentation |
+|---|---|
+| `benchmark` | [Statements#benchmark](Statements#benchmark) |
+| `abort` | [Statements#abort](Statements#abort) |
+
+## Environment & Layout
+
+| Keyword | Documentation |
+|---|---|
+| `highlight` | [Statements#highlight](Statements#highlight) |
+| `layout` | [Statements#layout](Statements#layout) |
+| `migrate` (deprecated) | [Statements#migrate](Statements#migrate) — use `replay` instead |
+| `mesh` | [Statements#mesh](Statements#mesh) |
+| `reflex` | [Built-in Architectures#reflex](BuiltInArchitectures#reflex) |
+| `init` | [Statements#init](Statements#init) |
+
+## Advanced Species
+
+| Feature | Documentation |
+|---|---|
+| `grid` | [Grid Species](GridSpecies) |
+| `graph` | [Graph Species](GraphSpecies) |
+| `mirror` | [Mirror Species](MirrorSpecies) |
+| `parent:` | [Inheritance](Inheritance) |
+
+## File Types
+
+| Type | Documentation |
+|---|---|
+| `simulation` | [Save and restore Simulations](Save-and-restore-simulations) |
+| `csv` | [Defining Export files](DefiningExportFiles) |
+| `image` / `picture` | [Defining Displays Generalities](DefiningDisplaysGeneralities) |
+
+## Pseudo Variables
+
+See [Pseudo Variables](PseudoVariables) for the full list of built-in pseudo variables (`#my`, `#agent`, `#time`, `#iteration`, etc.).
+
+## Operators Reference
+
+See [Expressions](Expressions) → [Operators [A-A]](OperatorsAA) through [Operators [S-Z]](OperatorsSZ).
