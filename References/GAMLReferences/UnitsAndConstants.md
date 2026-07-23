@@ -80,7 +80,7 @@ float one_cubic_inch <- 1 °sqin * 1 °inch;
 * **`#max_int`**, value= 2147483647, Comment: A constant holding the maximum value an int can have (Java Integer.MAX_VALUE)
 * **`#min_float`**, value= 4.9E-324, Comment: A constant holding the smallest positive nonzero value of type float (Java Double.MIN_VALUE)
 * **`#min_int`**, value= -2147483648, Comment: A constant holding the minimum value an int can have (Java Integer.MIN_VALUE)
-* **`#nan`**, value= NaN, Comment: A constant holding a Not-a-Number (NaN) value of type float (Java Double.POSITIVE_INFINITY)
+* **`#nan`**, value= NaN, Comment: A constant holding a Not-a-Number (NaN) value of type float (Java Double.NaN)
 * **`#NBAStar`**, value= NBAStar, Comment: NBAStar shortest path computation algorithm
 * **`#NBAStarApprox`**, value= NBAStarApprox, Comment: NBAStarApprox shortest path computation algorithm
 * **`#pi`**, value= 3.141592653589793, Comment: The PI constant
@@ -268,6 +268,10 @@ rgb my_color <- °teal;
 * **`#forestgreen`**, value= r=34, g=139, b=34, alpha=255
 * **`#fuchsia`**, value= r=255, g=0, b=255, alpha=255
 * **`#gainsboro`**, value= r=220, g=220, b=220, alpha=255
+* **`#gamablue`**, value= r=22, g=94, b=147, alpha=255
+* **`#gamagreen`**, value= r=81, g=135, b=56, alpha=255
+* **`#gamaorange`**, value= r=244, g=165, b=40, alpha=255
+* **`#gamared`**, value= r=217, g=72, b=33, alpha=255
 * **`#ghostwhite`**, value= r=248, g=248, b=255, alpha=255
 * **`#gold`**, value= r=255, g=215, b=0, alpha=255
 * **`#goldenrod`**, value= r=218, g=165, b=32, alpha=255

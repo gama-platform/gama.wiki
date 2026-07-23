@@ -67,7 +67,7 @@ A control architecture, based on the concept of tasks, which are executed with a
 
 
 ## reflex
-Represents the default behavioral architecture attached to species of agents if none is specified. This skills extends AbstractArchitecture and have all his actions and variables 
+Represents the default behavioral architecture attached to species of agents if none is specified 
 
 ### Variables
 
@@ -122,16 +122,16 @@ this architecture enables to define a behaviour using BDI. It is an implementati
 * **`openness`** (float): an openness value for the personality   
 * **`plan_base`** (list): the plan base of the agent   
 * **`plan_persistence`** (float): plan persistence   
-* **`probabilistic_choice`** (boolean): indicates if the choice is deterministic or probabilistic   
+* **`probabilistic_choice`** (bool): indicates if the choice is deterministic or probabilistic   
 * **`receptivity`** (float): a receptivity value. By default, it is computed with personality   
 * **`sanction_base`** (list): the sanction base of the agent   
 * **`social_link_base`** (list): the social link base of the agent   
 * **`thinking`** (list): the list of the last thoughts of the agent   
 * **`uncertainty_base`** (list): the uncertainty base of the agent   
-* **`use_emotions_architecture`** (boolean): indicates if emotions are automaticaly computed   
-* **`use_persistence`** (boolean): indicates if the persistence coefficient is computed with personality (false) or with the value given by the modeler   
-* **`use_personality`** (boolean): indicates if the personnality is used   
-* **`use_social_architecture`** (boolean): indicates if social relations are automaticaly computed 
+* **`use_emotions_architecture`** (bool): indicates if emotions are automaticaly computed   
+* **`use_persistence`** (bool): indicates if the persistence coefficient is computed with personality (false) or with the value given by the modeler   
+* **`use_personality`** (bool): indicates if the personnality is used   
+* **`use_social_architecture`** (bool): indicates if social relations are automaticaly computed 
  	
 ### Actions 
 	  
@@ -305,7 +305,7 @@ adds the predicates in the desire base.
 * returns: bool 			
 * **`predicate`** (mental_state): the intention that receives the sub_intention 			
 * **`subintention`** (predicate): the predicate to add as a subintention to the intention 			
-* **`add_as_desire`** (boolean): add the subintention as a desire as well (by default, false)  
+* **`add_as_desire`** (bool): add the subintention as a desire as well (by default, false)  
 	 
 #### **`add_uncertainty`**
 
@@ -852,7 +852,7 @@ removes the predicates from the intention base.
 
 * returns: bool 			
 * **`predicate`** (predicate): intention's predicate to remove 			
-* **`desire_also`** (boolean): removes also desire  
+* **`desire_also`** (bool): removes also desire  
 	 
 #### **`remove_intention_mental_state`**
 
@@ -860,7 +860,7 @@ removes the mental state from the intention base.
 
 * returns: bool 			
 * **`mental_state`** (mental_state): intention's mental state to remove 			
-* **`desire_also`** (boolean): removes also desire  
+* **`desire_also`** (bool): removes also desire  
 	 
 #### **`remove_obligation`**
 

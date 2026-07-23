@@ -83,7 +83,7 @@ if speed = 5 {
 
 ##### Additional facets: 
   	 			
-* **`clearance`** (boolean): If true clears all forces applied to the agent and clears its veolicity as well 			
+* **`clearance`** (bool): If true clears all forces applied to the agent and clears its veolicity as well 			
 * **`impulse`** (point): An idealised change of momentum. Adds to the velocity of the object. This is the kind of push that you would use on a pool billiard ball. 			
 * **`force`** (point): Move (push) the object once with a certain moment, expressed as a point (vector). Adds to the existing forces. 			
 * **`torque`** (point): Rotate (twist) the object once around its axes, expressed as a point (vector)
@@ -391,7 +391,7 @@ The moving skill is intended to define the minimal set of behaviours required fo
 * **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
 * **`path`** (path): a path to be followed. 			
 * **`move_weights`** (map): Weights used for the moving. 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false)
+* **`return_path`** (bool): if true, return the path followed (by default: false)
 
 ##### Examples: 
 ``` 
@@ -411,8 +411,8 @@ do follow speed: speed * 2 path: road_path;
 * **`target`** (geometry): the location or entity towards which to move. 			
 * **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
 * **`on`** (any type): graph, topology, list of geometries or map of geometries that restrain this move 			
-* **`recompute_path`** (boolean): if false, the path is not recompute even if the graph is modified (by default: true) 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false) 			
+* **`recompute_path`** (bool): if false, the path is not recompute even if the graph is modified (by default: true) 			
+* **`return_path`** (bool): if true, return the path followed (by default: false) 			
 * **`move_weights`** (map): Weights used for the moving.
 
 ##### Examples: 
@@ -533,11 +533,11 @@ The network skill provides new features to let agents exchange message through n
   	 			
 * **`protocol`** (string): protocol type (MQTT (by default), TCP, UDP, websocket, arduino): the possible value ares 'udp_server', 'udp_emitter', 'tcp_server', 'tcp_client', 'websocket_server', 'websocket_client', 'http', 'arduino', otherwise the MQTT protocol is used. 			
 * **`port`** (int): Port number 			
-* **`raw`** (boolean): message type raw or rich 			
+* **`raw`** (bool): message type raw or rich 			
 * **`with_name`** (string): ID of the agent (its name) for the simulation 			
 * **`login`** (string): login for the connection to the server 			
 * **`password`** (string): password associated to the login 			
-* **`force_network_use`** (boolean): force the use of the network even interaction between local agents 			
+* **`force_network_use`** (bool): force the use of the network even interaction between local agents 			
 * **`to`** (string): server URL (localhost or a server URL) 			
 * **`size_packet`** (int): For UDP connection, it sets the maximum size of received packets (default = 1024bits).
 
@@ -679,7 +679,7 @@ do send to:"group name" contents:"I am new in this group";
 	   
 * **`A_obstacles_SFM`** (`float`): Value of A in the SFM model for obstacles - the force of repulsive interactions (classic values : mean = 4.5, std = 0.3)   
 * **`A_pedestrians_SFM`** (`float`): Value of A in the SFM model for pedestrians - the force of repulsive interactions (classic values : mean = 4.5, std = 0.3)   
-* **`avoid_other`** (`boolean`): has the pedestrian to avoid other pedestrians?   
+* **`avoid_other`** (`bool`): has the pedestrian to avoid other pedestrians?   
 * **`B_obstacles_SFM`** (`float`): Value of B in the SFM model for obstacles - the range (in meters) of repulsive interactions   
 * **`B_pedestrians_SFM`** (`float`): Value of B in the SFM model for pedestrians - the range (in meters) of repulsive interactions   
 * **`current_index`** (`int`): the current index of the agent waypoint (according to the waypoint list)   
@@ -703,7 +703,7 @@ do send to:"group name" contents:"I am new in this group";
 * **`roads_waypoints`** (`map`): for each waypoint, the associated road   
 * **`shoulder_length`** (`float`): The width of the pedestrian (in meters) - classic values: [0.39, 0.515]   
 * **`tolerance_waypoint`** (`float`): distance to a waypoint (in meters) to consider that an agent is arrived at the waypoint   
-* **`use_geometry_waypoint`** (`boolean`): use geometries as waypoint instead of points   
+* **`use_geometry_waypoint`** (`bool`): use geometries as waypoint instead of points   
 * **`velocity`** (`point`): The velocity of the pedestrian (in meters)   
 * **`waypoints`** (`list`): the current list of points/shape that the agent has to reach (path) 
  	
@@ -933,7 +933,7 @@ do executeUpdate params: PARAMS updateComm: "INSERT INTO registration " + "VALUE
 	 
 #### **`insert`**
 
-**Action used to insert new data in a database**
+**Action used to insert data into a database table. Accepts a dataframe (several rows, batched), a map (a single named-column row) or a list (a single positional row).**
 
 
 **Returned type:** `int`
@@ -942,42 +942,22 @@ do executeUpdate params: PARAMS updateComm: "INSERT INTO registration " + "VALUE
   	 			
 * **`params`** (map): Connection parameters 			
 * **`into`** (string): Table name 			
-* **`columns`** (list): List of column name of table 			
-* **`values`** (list): List of values that are used to insert into table. Columns and values must have same size
+* **`data`** (any type): The data to insert. A dataframe inserts all its rows in a single batch (columns = dataframe column names). A map inserts a single row (keys = columns, values = values). A list inserts a single row, one value per column in the table's declaration order.
 
 ##### Examples: 
 ``` 
-do insert params: PARAMS into: "registration" values: [102, 'Mahnaz', 'Fatma', 25]; 
-do insert params: PARAMS into: "registration" columns: ["id", "first", "last"] values: [103, 'Zaid tim', 'Kha'];
-```
-  
-	 
-#### **`list2Matrix`**
-
-**Action that transforms the list of list of data and metadata (resulting from a query) into a matrix.**
-
-
-**Returned type:** `matrix`
-
-##### Additional facets: 
-  	 			
-* **`param`** (list): Param: a list of records and metadata 			
-* **`getName`** (boolean): getType: a boolean value, optional parameter 			
-* **`getType`** (boolean): getType: a boolean value, optional parameter
-
-##### Examples: 
-``` 
-list<list> t <- list<list> (select(PARAMS, "SELECT * FROM registration"));
-write list2Matrix(t, true, true);
+do insert params: PARAMS into: "registration" data: dataframe_with(["id","first","last","age"], [[102,'Mahnaz','Fatma',25],[103,'Zaid','Kha',30]]); 
+do insert params: PARAMS into: "registration" data: [104, 'Bill', 'Clark', 40]; 
+do insert params: PARAMS into: "registration" data: ["id"::105, "first"::"Zara", "last"::"Ali"];
 ```
   
 	 
 #### **`select`**
 
-**Action used to restrieve data from a database**
+**Action used to retrieve data from a database. The result is returned as a dataframe.**
 
 
-**Returned type:** `list`
+**Returned type:** `dataframe`
 
 ##### Additional facets: 
   	 			
@@ -987,7 +967,7 @@ write list2Matrix(t, true, true);
 
 ##### Examples: 
 ``` 
-list<list> t <- list<list> (select(PARAMS, "SELECT * FROM registration"));
+dataframe t <- select(PARAMS, "SELECT * FROM registration");
 ```
   
 	 
@@ -1038,7 +1018,7 @@ if (!first(DB_Accessor).testConnection(PARAMS)) {
 **This action can be redefined in order for the agent to implement a specific behavior when it comes into contact (collision) with another agent. It is automatically called by the physics simulation engine on both colliding agents. The default built-in behavior does nothing.**
 
 
-**Returned type:** `unknown`
+**Returned type:** `void`
 
 ##### Additional facets: 
   	 			
@@ -1049,7 +1029,7 @@ if (!first(DB_Accessor).testConnection(PARAMS)) {
 **This action can be redefined in order for the agent to implement a specific behavior when a previous contact with another agent is removed. It is automatically called by the physics simulation engine on both colliding agents. The default built-in behavior does nothing.**
 
 
-**Returned type:** `unknown`
+**Returned type:** `void`
 
 ##### Additional facets: 
   	 			
@@ -1060,7 +1040,7 @@ if (!first(DB_Accessor).testConnection(PARAMS)) {
 **This action must be called when the geometry of the agent changes in the simulation world and this change must be propagated to the physical world. The change of location (in either worlds) or the rotation due to physical forces do not count as changes, as they are already taken into account. However, a rotation in the simulation world need to be handled by calling this action. As it involves long operations (removing the agent from the physical world, then reinserting it with its new shape), this action should not be called too often.**
 
 
-**Returned type:** `unknown`
+**Returned type:** `void`
 
     	
 ----
@@ -1116,6 +1096,6 @@ do run_thread every: 10#ms;
 **A virtual action, which contains what to execute in the thread. It needs to be redefined in the species that implement the `thread` skill**
 
 
-**Returned type:** `unknown`
+**Returned type:** `void`
 
 	

@@ -111,7 +111,7 @@ float one_cubic_inch <- 1 °sqin * 1 °inch;
 
 * **`\#min_int`**, value= -2147483648, Comment: A constant holding the minimum value an int can have (Java Integer.MIN_VALUE)
 
-* **`\#nan`**, value= NaN, Comment: A constant holding a Not-a-Number (NaN) value of type float (Java Double.POSITIVE_INFINITY)
+* **`\#nan`**, value= NaN, Comment: A constant holding a Not-a-Number (NaN) value of type float (Java Double.NaN)
 
 * **`\#NBAStar`**, value= NBAStar, Comment: NBAStar shortest path computation algorithm
 
@@ -443,6 +443,14 @@ rgb my_color <- °teal;
 * **`\#fuchsia`**, value= r=255, g=0, b=255, alpha=255
 
 * **`\#gainsboro`**, value= r=220, g=220, b=220, alpha=255
+
+* **`\#gamablue`**, value= r=22, g=94, b=147, alpha=255
+
+* **`\#gamagreen`**, value= r=81, g=135, b=56, alpha=255
+
+* **`\#gamaorange`**, value= r=244, g=165, b=40, alpha=255
+
+* **`\#gamared`**, value= r=217, g=72, b=33, alpha=255
 
 * **`\#ghostwhite`**, value= r=248, g=248, b=255, alpha=255
 
