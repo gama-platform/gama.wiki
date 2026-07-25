@@ -104,10 +104,10 @@ float var1 <- beta_index(graphEpidemio); // var1 equals the beta index of the gr
 #### Possible uses: 
   * `date` **`between`** `date` --->  `bool`
   * **`between`** (`date` , `date`) --->  `bool`
-  * **`between`** (`date`, `date`, `date`) --->  `bool`
+  * **`between`** (`float`, `float`, `float`) --->  `bool`
   * **`between`** (`any expression`, `date`, `date`) --->  `bool`
   * **`between`** (`int`, `int`, `int`) --->  `bool`
-  * **`between`** (`float`, `float`, `float`) --->  `bool` 
+  * **`between`** (`date`, `date`, `date`) --->  `bool` 
 
 #### Result:
 Returns {@code true} if the first operand is strictly greater than the second operand and strictly less than the third operand. Both bounds are <b>exclusive</b>.
@@ -117,32 +117,32 @@ Returns {@code true} if the first operand is strictly greater than the second op
   * If {@code a} equals {@code inf} or {@code sup} exactly, returns {@code false} (open interval).    
   * If {@code inf > sup} (inverted bounds), the operator always returns {@code false}.    
   * If {@code a} equals {@code inf} or {@code sup} exactly, returns {@code false} (open interval).    
-  * returns true if the first operand is between the two dates passed in arguments (both exclusive). Can be combined with 'every' to express a frequency between two dates 
-  
-``` 
-bool var0 <- (date('2016-01-01') between(date('2000-01-01'), date('2020-02-02'))); // var0 equals true 
-// will return true every new day between these two dates, taking the first one as the starting point 
-every(#day between(date('2000-01-01'), date('2020-02-02'))) 
-``` 
-
-    
   * With only 2 date operands, it returns true if the current_date is between the 2 date  operands. 
   
 ``` 
-bool var3 <- between(date('2000-01-01'), date('2020-02-02')); // var3 equals false
+bool var7 <- between(date('2000-01-01'), date('2020-02-02')); // var7 equals false
+``` 
+
+    
+  * returns true if the first operand is between the two dates passed in arguments (both exclusive). Can be combined with 'every' to express a frequency between two dates 
+  
+``` 
+bool var8 <- (date('2016-01-01') between(date('2000-01-01'), date('2020-02-02'))); // var8 equals true 
+// will return true every new day between these two dates, taking the first one as the starting point 
+every(#day between(date('2000-01-01'), date('2020-02-02'))) 
 ``` 
 
 
 
 #### Examples: 
 ``` 
-bool var4 <- between(5, 1, 10); // var4 equals true 
-bool var5 <- between(1, 1, 10); // var5 equals false 
-bool var6 <- between(10, 1, 10); // var6 equals false 
-bool var7 <- between(0, 5, 1); // var7 equals false 
-bool var8 <- between(5.0, 1.0, 10.0); // var8 equals true 
-bool var9 <- between(1.0, 1.0, 10.0); // var9 equals false 
-bool var10 <- between(10.0, 1.0, 10.0); // var10 equals false
+bool var0 <- between(5.0, 1.0, 10.0); // var0 equals true 
+bool var1 <- between(1.0, 1.0, 10.0); // var1 equals false 
+bool var2 <- between(10.0, 1.0, 10.0); // var2 equals false 
+bool var3 <- between(5, 1, 10); // var3 equals true 
+bool var4 <- between(1, 1, 10); // var4 equals false 
+bool var5 <- between(10, 1, 10); // var5 equals false 
+bool var6 <- between(0, 5, 1); // var6 equals false
 ```
       
 
@@ -361,9 +361,9 @@ image var0 <- blend(img1, img2, 0.3); // var0 equals to a composed image with th
   * **`blurred`** (`image` , `int`) --->  `image` 
 
 #### Result:
-Application of a blurrying filter to the image passed in parameter. This operation is applied multiple times if the last argument is > 0. The original image is left untouched
-
 Application of a blurrying filter to the image passed in parameter. This operation can be applied multiple times. The original image is left untouched
+
+Application of a blurrying filter to the image passed in parameter. This operation is applied multiple times if the last argument is > 0. The original image is left untouched
     	
 ----
 
@@ -403,9 +403,9 @@ the center of the box is by default the location of the current agent in which h
 
 #### Examples: 
 ``` 
-geometry var0 <- box(10, 5 , 5); // var0 equals a geometry as a rectangle with width = 10, height = 5 depth= 5. 
-geometry var1 <- box({10, 5 , 5}); // var1 equals a geometry as a rectangle with width = 10, height = 5 depth= 5. 
-float var2 <-  (box({10, 10 , 5}) at_location point(50,50,0)).location.y; // var2 equals 50.0
+geometry var0 <- box({10, 5 , 5}); // var0 equals a geometry as a rectangle with width = 10, height = 5 depth= 5. 
+float var1 <-  (box({10, 10 , 5}) at_location point(50,50,0)).location.y; // var1 equals 50.0 
+geometry var2 <- box(10, 5 , 5); // var2 equals a geometry as a rectangle with width = 10, height = 5 depth= 5.
 ```
       
 
@@ -792,7 +792,7 @@ geometry var1 <- circle(10); // var1 equals a geometry as a circle of radius 10.
       
 
 
-**See also:** [around](OperatorsAA#around), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [ellipse](OperatorsDH#ellipse), [squircle](OperatorsSZ#squircle), [cube](OperatorsBC#cube), [cross](OperatorsBC#cross), [arc](OperatorsAA#arc), [hexagon](OperatorsDH#hexagon), [pyramid](OperatorsNR#pyramid), [elliptical_arc](OperatorsDH#elliptical_arc), [geometry_collection](OperatorsDH#geometry_collection), [polyhedron](OperatorsNR#polyhedron), [plan](OperatorsNR#plan), [curve](OperatorsBC#curve), [box](OperatorsBC#box), 
+**See also:** [around](OperatorsAA#around), [cone](OperatorsBC#cone), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [cube](OperatorsBC#cube), [plan](OperatorsNR#plan), [arc](OperatorsAA#arc), [cross](OperatorsBC#cross), [pyramid](OperatorsNR#pyramid), [elliptical_arc](OperatorsDH#elliptical_arc), [ellipse](OperatorsDH#ellipse), [polyhedron](OperatorsNR#polyhedron), [geometry_collection](OperatorsDH#geometry_collection), [squircle](OperatorsSZ#squircle), [hexagon](OperatorsDH#hexagon), [box](OperatorsBC#box), [curve](OperatorsBC#curve), 
     	
 ----
 
@@ -877,7 +877,7 @@ list<point> var0 <- geom1 closest_points_with(geom2); // var0 equals [pt1, pt2] 
       
 
 
-**See also:** [any_location_in](OperatorsAA#any_location_in), [any_point_in](OperatorsAA#any_point_in), [farthest_point_to](OperatorsDH#farthest_point_to), [points_at](OperatorsNR#points_at), [points_along](OperatorsNR#points_along), [points_on](OperatorsNR#points_on), [centroid](OperatorsBC#centroid), 
+**See also:** [any_location_in](OperatorsAA#any_location_in), [any_point_in](OperatorsAA#any_point_in), [farthest_point_to](OperatorsDH#farthest_point_to), [points_at](OperatorsNR#points_at), [points_on](OperatorsNR#points_on), [points_along](OperatorsNR#points_along), [centroid](OperatorsBC#centroid), 
     	
 ----
 
@@ -914,7 +914,7 @@ list<geometry> var2 <- [ag1, ag2, ag3] closest_to(self, 2); // var2 equals retur
       
 
 
-**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [inside](OperatorsIM#inside), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [agents_touching](OperatorsAA#agents_touching), [agent_farthest_to](OperatorsAA#agent_farthest_to), [at_distance](OperatorsAA#at_distance), [covering](OperatorsBC#covering), [agents_covering](OperatorsAA#agents_covering), [agents_at_distance](OperatorsAA#agents_at_distance), [partially_overlapping](OperatorsNR#partially_overlapping), [crossing](OperatorsBC#crossing), [agents_crossing](OperatorsAA#agents_crossing), [touching](OperatorsSZ#touching), [farthest_to](OperatorsDH#farthest_to), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), 
+**See also:** [neighbors_at](OperatorsNR#neighbors_at), [neighbors_of](OperatorsNR#neighbors_of), [inside](OperatorsIM#inside), [overlapping](OperatorsNR#overlapping), [agents_overlapping](OperatorsAA#agents_overlapping), [agents_inside](OperatorsAA#agents_inside), [agent_closest_to](OperatorsAA#agent_closest_to), [at_distance](OperatorsAA#at_distance), [agents_partially_overlapping](OperatorsAA#agents_partially_overlapping), [farthest_to](OperatorsDH#farthest_to), [crossing](OperatorsBC#crossing), [agents_touching](OperatorsAA#agents_touching), [agents_covering](OperatorsAA#agents_covering), [covering](OperatorsBC#covering), [agents_at_distance](OperatorsAA#agents_at_distance), [agents_crossing](OperatorsAA#agents_crossing), [partially_overlapping](OperatorsNR#partially_overlapping), [touching](OperatorsSZ#touching), [agent_farthest_to](OperatorsAA#agent_farthest_to), 
     	
 ----
 
@@ -926,15 +926,15 @@ list<geometry> var2 <- [ag1, ag2, ag3] closest_to(self, 2); // var2 equals retur
 
 #### Possible uses: 
   * **`collect`** (`string`, `container`, `any expression`) --->  `list`
-  * **`collect`** (`string`, `matrix`, `any expression`) --->  `matrix`
-  * **`collect`** (`string`, `field`, `any expression`) --->  `matrix` 
+  * **`collect`** (`string`, `field`, `any expression`) --->  `matrix`
+  * **`collect`** (`string`, `matrix`, `any expression`) --->  `matrix` 
 
 #### Result:
 returns a new list, in which each element is the evaluation of the right-hand operand.
 
-When applied to a matrix, collect returns a matrix of the same size, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand
+When applied to a field, collect returns a field of the same size if the right expression returns float values, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand
 
-When applied to a field, collect returns a field of the same size if the right expression returns float values, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand  
+When applied to a matrix, collect returns a matrix of the same size, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand  
 
 #### Comment:
 collect is similar to accumulate except that accumulate always produces flat lists if the right-hand operand returns a list.In addition, collect can be applied to any container.
@@ -987,28 +987,28 @@ list<unknown> var0 <- matrix([["el11","el12","el13"],["el21","el22","el23"],["el
 ### `column_at`
 
 #### Possible uses: 
-  * `dataframe` **`column_at`** `int` --->  `list`
-  * **`column_at`** (`dataframe` , `int`) --->  `list`
   * `dataframe` **`column_at`** `string` --->  `list`
-  * **`column_at`** (`dataframe` , `string`) --->  `list` 
+  * **`column_at`** (`dataframe` , `string`) --->  `list`
+  * `dataframe` **`column_at`** `int` --->  `list`
+  * **`column_at`** (`dataframe` , `int`) --->  `list` 
 
 #### Result:
-Returns the values of the column at the given integer position as a list. Overloads the matrix 'column_at' operator for dataframes.
-
 Returns the values of the named column of the dataframe as a list. Overloads the matrix 'column_at' operator to accept a column name.
 
-#### Special cases:     
-  * Get the first column 
-  
-``` 
-my_df column_at 0
-``` 
+Returns the values of the column at the given integer position as a list. Overloads the matrix 'column_at' operator for dataframes.
 
-    
+#### Special cases:     
   * Get the 'name' column 
   
 ``` 
 my_df column_at "name"
+``` 
+
+    
+  * Get the first column 
+  
+``` 
+my_df column_at 0
 ``` 
 
     
@@ -1037,7 +1037,7 @@ list<list<unknown>> var0 <- columns_list(matrix([["el11","el12","el13"],["el21",
       
 
 
-**See also:** [rows_list](OperatorsNR#rows_list), [as_list](OperatorsAA#as_list), [row_at](OperatorsNR#row_at), 
+**See also:** [rows_list](OperatorsNR#rows_list), [row_at](OperatorsNR#row_at), [as_list](OperatorsAA#as_list), 
     	
 ----
 
@@ -1105,20 +1105,20 @@ Returns a string that represents the compressed form (using gzip) of the argumen
 
 #### Special cases:     
   * If the list is empty, returns the empty string ''.    
-  * If the separator is empty, equivalent to concatenate/1.    
-  * If the list is empty, returns the empty string ''.    
   * nil elements are converted to 'nil'.    
-  * concatenates a list of string into a string, inserting the separator between each. More efficient than looping over the list and adding the strings individually 
-  
-``` 
-string var0 <- concatenate(['a','bc', 'cd'], '--'); // var0 equals 'a--bc--cd'
-``` 
-
-    
+  * If the list is empty, returns the empty string ''.    
+  * If the separator is empty, equivalent to concatenate/1.    
   * concatenates a list of string into a string. More efficient than looping over the list and adding the strings individually 
   
 ``` 
-string var1 <- concatenate(['a','bc']); // var1 equals 'abc'
+string var0 <- concatenate(['a','bc']); // var0 equals 'abc'
+``` 
+
+    
+  * concatenates a list of string into a string, inserting the separator between each. More efficient than looping over the list and adding the strings individually 
+  
+``` 
+string var1 <- concatenate(['a','bc', 'cd'], '--'); // var1 equals 'a--bc--cd'
 ``` 
 
 
@@ -1153,7 +1153,7 @@ geometry var1 <- cone({0, 45}); // var1 equals a geometry as a cone with min ang
       
 
 
-**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [ellipse](OperatorsDH#ellipse), [squircle](OperatorsSZ#squircle), [cube](OperatorsBC#cube), [cylinder](OperatorsBC#cylinder), [cross](OperatorsBC#cross), [arc](OperatorsAA#arc), [hexagon](OperatorsDH#hexagon), [pyramid](OperatorsNR#pyramid), [teapot](OperatorsSZ#teapot), [cone3D](OperatorsBC#cone3d), [sphere](OperatorsSZ#sphere), [elliptical_arc](OperatorsDH#elliptical_arc), [geometry_collection](OperatorsDH#geometry_collection), [polyhedron](OperatorsNR#polyhedron), [plan](OperatorsNR#plan), [curve](OperatorsBC#curve), [box](OperatorsBC#box), 
+**See also:** [around](OperatorsAA#around), [circle](OperatorsBC#circle), [line](OperatorsIM#line), [link](OperatorsIM#link), [norm](OperatorsNR#norm), [point](OperatorsNR#point), [polygon](OperatorsNR#polygon), [polyline](OperatorsNR#polyline), [rectangle](OperatorsNR#rectangle), [square](OperatorsSZ#square), [triangle](OperatorsSZ#triangle), [cube](OperatorsBC#cube), [cone3D](OperatorsBC#cone3d), [plan](OperatorsNR#plan), [arc](OperatorsAA#arc), [cross](OperatorsBC#cross), [pyramid](OperatorsNR#pyramid), [elliptical_arc](OperatorsDH#elliptical_arc), [ellipse](OperatorsDH#ellipse), [sphere](OperatorsSZ#sphere), [polyhedron](OperatorsNR#polyhedron), [cylinder](OperatorsBC#cylinder), [geometry_collection](OperatorsDH#geometry_collection), [teapot](OperatorsSZ#teapot), [squircle](OperatorsSZ#squircle), [hexagon](OperatorsDH#hexagon), [box](OperatorsBC#box), [curve](OperatorsBC#curve), 
     	
 ----
 
@@ -1199,16 +1199,16 @@ geometry var0 <- cone3D(10.0,5.0); // var0 equals a geometry as a cone with a ba
   * **`connected_components_of`** (`graph` , `bool`) --->  `list<list>` 
 
 #### Result:
-returns the connected components of a graph, i.e. the list of all vertices that are in the maximally connected component together with the specified vertex. 
+returns the connected components of a graph, i.e. the list of all edges (if the boolean is true) or vertices (if the boolean is false) that are in the connected components. 
 
-returns the connected components of a graph, i.e. the list of all edges (if the boolean is true) or vertices (if the boolean is false) that are in the connected components.
+returns the connected components of a graph, i.e. the list of all vertices that are in the maximally connected component together with the specified vertex.
 
 #### Examples: 
 ``` 
-graph my_graph <- graph([]); 
-list<list> var1 <- connected_components_of (my_graph); // var1 equals the list of all the components as list 
 graph my_graph2 <- graph([]); 
-list<list> var3 <- connected_components_of (my_graph2, true); // var3 equals the list of all the components as list
+list<list> var1 <- connected_components_of (my_graph2, true); // var1 equals the list of all the components as list 
+graph my_graph <- graph([]); 
+list<list> var3 <- connected_components_of (my_graph); // var3 equals the list of all the components as list
 ```
       
 
@@ -1323,37 +1323,37 @@ bool var0 <- 'abcded' contains 'bc'; // var0 equals true
 ### `contains_all`
 
 #### Possible uses: 
-  * `string` **`contains_all`** `list` --->  `bool`
-  * **`contains_all`** (`string` , `list`) --->  `bool`
   * `container` **`contains_all`** `container` --->  `bool`
-  * **`contains_all`** (`container` , `container`) --->  `bool` 
+  * **`contains_all`** (`container` , `container`) --->  `bool`
+  * `string` **`contains_all`** `list` --->  `bool`
+  * **`contains_all`** (`string` , `list`) --->  `bool` 
 
 #### Result:
-Returns true if the string contains all the elements of the list.
+true if the left operand contains all the elements of the right operand, false otherwise
 
-true if the left operand contains all the elements of the right operand, false otherwise  
+Returns true if the string contains all the elements of the list.  
 
 #### Comment:
 the definition of contains depends on the container
 
 #### Special cases:     
+  * if the right operand is nil or empty, contains_all returns true    
   * If the list is empty, returns true (vacuously true).    
   * Non-string elements in the list cause the method to return false.    
-  * if the right operand is nil or empty, contains_all returns true    
   * if the left-operand is a string, test whether the string contains all the element of the list; 
   
 ``` 
-bool var0 <- "abcabcabc" contains_all ["ca","xy"]; // var0 equals false
+bool var4 <- "abcabcabc" contains_all ["ca","xy"]; // var4 equals false
 ``` 
 
 
 
 #### Examples: 
 ``` 
-bool var1 <- [1,2,3,4,5,6] contains_all [2,4]; // var1 equals true  
-bool var2 <- [1,2,3,4,5,6] contains_all [2,8]; // var2 equals false 
-bool var3 <- [1::2, 3::4, 5::6] contains_all [1,3]; // var3 equals false  
-bool var4 <- [1::2, 3::4, 5::6] contains_all [2,4]; // var4 equals true
+bool var0 <- [1,2,3,4,5,6] contains_all [2,4]; // var0 equals true  
+bool var1 <- [1,2,3,4,5,6] contains_all [2,8]; // var1 equals false 
+bool var2 <- [1::2, 3::4, 5::6] contains_all [1,3]; // var2 equals false  
+bool var3 <- [1::2, 3::4, 5::6] contains_all [2,4]; // var3 equals true
 ```
       
 
@@ -1409,10 +1409,10 @@ bool var4 <- "abcabcabc" contains_any ["ca","xy"]; // var4 equals true
 ### `contains_edge`
 
 #### Possible uses: 
-  * `graph` **`contains_edge`** `pair` --->  `bool`
-  * **`contains_edge`** (`graph` , `pair`) --->  `bool`
   * `graph` **`contains_edge`** `unknown` --->  `bool`
-  * **`contains_edge`** (`graph` , `unknown`) --->  `bool` 
+  * **`contains_edge`** (`graph` , `unknown`) --->  `bool`
+  * `graph` **`contains_edge`** `pair` --->  `bool`
+  * **`contains_edge`** (`graph` , `pair`) --->  `bool` 
 
 #### Result:
 returns true if the graph(left-hand operand) contains the given edge (righ-hand operand), false otherwise
@@ -1422,7 +1422,7 @@ returns true if the graph(left-hand operand) contains the given edge (righ-hand 
   * if the right-hand operand is a pair, returns true if it exists an edge between the two elements of the pair in the graph 
   
 ``` 
-bool var0 <- graphEpidemio contains_edge (node(0)::node(3)); // var0 equals true
+bool var2 <- graphEpidemio contains_edge (node(0)::node(3)); // var2 equals true
 ``` 
 
 
@@ -1430,7 +1430,7 @@ bool var0 <- graphEpidemio contains_edge (node(0)::node(3)); // var0 equals true
 #### Examples: 
 ``` 
 graph graphFromMap <-  as_edge_graph([{1,5}::{12,45},{12,45}::{34,56}]); 
-bool var2 <- graphFromMap contains_edge link({1,5},{12,45}); // var2 equals true
+bool var1 <- graphFromMap contains_edge link({1,5},{12,45}); // var1 equals true
 ```
       
 
@@ -1580,8 +1580,8 @@ returns a copy of the operand.
 ### `copy_between`
 
 #### Possible uses: 
-  * **`copy_between`** (`string`, `int`, `int`) --->  `string`
-  * **`copy_between`** (`list`, `int`, `int`) --->  `list` 
+  * **`copy_between`** (`list`, `int`, `int`) --->  `list`
+  * **`copy_between`** (`string`, `int`, `int`) --->  `string` 
 
 #### Result:
 Returns a copy of the first operand between the indices determined by the second (inclusive) and third operands (exclusive)
@@ -1593,8 +1593,8 @@ Returns a copy of the first operand between the indices determined by the second
 
 #### Examples: 
 ``` 
-string var0 <- copy_between("abcabcabc", 2,6); // var0 equals "cabc" 
-list var1 <-  copy_between ([4, 1, 6, 9 ,7], 1, 3); // var1 equals [1, 6]
+list var0 <-  copy_between ([4, 1, 6, 9 ,7], 1, 3); // var0 equals [1, 6] 
+string var1 <- copy_between("abcabcabc", 2,6); // var1 equals "cabc"
 ```
       
 
@@ -1621,8 +1621,8 @@ copy a file or a folder
 
 #### Examples: 
 ``` 
-bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder"); 
-bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder",true);
+bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder",true); 
+bool copy_file_ok <- copy_file("../includes/my_folder","../includes/my_new_folder");
 ```
   
     	
@@ -1781,9 +1781,9 @@ float var1 <- cos_rad(#pi); // var1 equals -1.0
   * **`count`** (`string`, `container`, `any expression`) --->  `int` 
 
 #### Result:
-returns an int, equal to the number of elements of the left-hand operand that make the right-hand operand evaluate to true.
+Counts the number of time a specific string appears in another one
 
-Counts the number of time a specific string appears in another one  
+returns an int, equal to the number of elements of the left-hand operand that make the right-hand operand evaluate to true.  
 
 #### Comment:
 in the right-hand operand, the keyword each can be used to represent, in turn, each of the elements.
@@ -1793,19 +1793,19 @@ in the right-hand operand, the keyword each can be used to represent, in turn, e
 
 #### Examples: 
 ``` 
-int var0 <- [1,2,3,4,5,6,7,8] count (each > 3); // var0 equals 5 
+int var0 <- count("abcabc", "a"); // var0 equals 2 
+int var1 <- [1,2,3,4,5,6,7,8] count (each > 3); // var1 equals 5 
 // Number of nodes of graph g2 without any out edge 
 graph g2 <- graph([]); 
-int var3 <- g2 count (length(g2 out_edges_of each) = 0  ) ; // var3 equals the total number of out edges 
+int var4 <- g2 count (length(g2 out_edges_of each) = 0  ) ; // var4 equals the total number of out edges 
 // Number of agents node with x > 32 
 int n <- (list(node) count (round(node(each).location.x) > 32); 
-int var6 <- [1::2, 3::4, 5::6] count (each > 4); // var6 equals 1 
-int var7 <- count("abcabc", "a"); // var7 equals 2
+int var7 <- [1::2, 3::4, 5::6] count (each > 4); // var7 equals 1
 ```
       
 
 
-**See also:** [group_by](OperatorsDH#group_by), [none_matches](OperatorsNR#none_matches), [all_match](OperatorsAA#all_match), [one_matches](OperatorsNR#one_matches), 
+**See also:** [group_by](OperatorsDH#group_by), [all_match](OperatorsAA#all_match), [none_matches](OperatorsNR#none_matches), [one_matches](OperatorsNR#one_matches), 
     	
 ----
 
@@ -1934,8 +1934,8 @@ A cross, which radius is equal to the first operand (and eventually the width of
 
 #### Examples: 
 ``` 
-geometry var0 <- cross(10,2); // var0 equals a geometry as a cross of radius 10, and with a width of 2 for the lines  
-geometry var1 <- cross(10); // var1 equals a geometry as a cross of radius 10
+geometry var0 <- cross(10); // var0 equals a geometry as a cross of radius 10 
+geometry var1 <- cross(10,2); // var1 equals a geometry as a cross of radius 10, and with a width of 2 for the lines 
 ```
       
 
@@ -1970,7 +1970,7 @@ bool var2 <- polyline([{0,0},{25,25}]) crosses polygon([{10,10},{10,20},{20,20},
       
 
 
-**See also:** [disjoint_from](OperatorsDH#disjoint_from), [intersects](OperatorsIM#intersects), [overlaps](OperatorsNR#overlaps), [partially_overlaps](OperatorsNR#partially_overlaps), [touches](OperatorsSZ#touches), [covers](OperatorsBC#covers), [equals](OperatorsDH#equals), 
+**See also:** [disjoint_from](OperatorsDH#disjoint_from), [intersects](OperatorsIM#intersects), [overlaps](OperatorsNR#overlaps), [partially_overlaps](OperatorsNR#partially_overlaps), [touches](OperatorsSZ#touches), [equals](OperatorsDH#equals), [covers](OperatorsBC#covers), 
     	
 ----
 
@@ -2205,60 +2205,60 @@ geometry var0 <- cube(10); // var0 equals a geometry as a square of side size 10
 #### Possible uses: 
   * **`curve`** (`point`, `point`, `float`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `float`, `bool`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`, `point`) --->  `geometry`
   * **`curve`** (`point`, `point`, `float`, `float`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `bool`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`, `int`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `int`, `float`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `bool`, `int`) --->  `geometry`
   * **`curve`** (`point`, `point`, `point`, `point`, `int`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `bool`, `int`, `float`) --->  `geometry`
-  * **`curve`** (`point`, `point`, `float`, `int`, `float`, `float`) --->  `geometry` 
+  * **`curve`** (`point`, `point`, `float`, `bool`, `int`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `float`, `int`, `float`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `float`, `int`, `float`, `float`) --->  `geometry`
+  * **`curve`** (`point`, `point`, `float`, `bool`, `int`, `float`) --->  `geometry` 
 
 #### Result:
 The operator computes a Bezier curve geometry corresponding to control points provided in arguments, with a given number of points (default = 10).
 
 #### Special cases:     
   * if one  of the operand is nil, returns nil    
-  * When used with 2 points and a float coefficient, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. 
+  * When used with 2 points, a float coefficient, a boolean, an integer number of points, a float proportion, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given inflection point (between 0.0 and 1.0 - default 0.5), and the given rotation angle (90 = along the z axis). 
   
 ``` 
-geometry var0 <- curve({0,0},{10,10}, 0.5); // var0 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1.
-``` 
-
-    
-  * When used with 4 points, it computes a cubic Bezier curve geometry built with the four given control points and composed of 10 points. 
-  
-``` 
-geometry var1 <- curve({0,0}, {0,10}, {10,10}); // var1 equals a cubic Bezier curve geometry composed of 10 points with control points p0, ..., p3.
-``` 
-
-    
-  * When used with 2 points, a float coefficient, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius considering the given rotation angle (90 = along the z axis). 
-  
-``` 
-geometry var2 <- curve({0,0},{10,10}, 0.5, 90); // var2 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
-``` 
-
-    
-  * When used with 3 points in argument, it computes a quadratic Bezier curve geometry with these three control points. It is composed of the default number of points. 
-  
-``` 
-geometry var3 <- curve({0,0}, {0,10}, {10,10}); // var3 equals a quadratic Bezier curve geometry composed of 10 points, with control points p0, p1 and p2.
-``` 
-
-    
-  * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given rotation angle (90 = along the z axis). 
-  
-``` 
-geometry var4 <- curve({0,0},{10,10}, 0.5, 100, 90); // var4 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+geometry var0 <- curve({0,0},{10,10}, 0.5, 100, 0.8, 90); // var0 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
 ``` 
 
     
   * When used with 2 points, a float coefficient and a boolean, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. The last boolean is used to specified if it is the right side. 
   
 ``` 
-geometry var5 <- curve({0,0},{10,10}, 0.5, false); // var5 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1 at the left side.
+geometry var1 <- curve({0,0},{10,10}, 0.5, false); // var1 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1 at the left side.
+``` 
+
+    
+  * When used with 4 points, it computes a cubic Bezier curve geometry built with the four given control points and composed of 10 points. 
+  
+``` 
+geometry var2 <- curve({0,0}, {0,10}, {10,10}); // var2 equals a cubic Bezier curve geometry composed of 10 points with control points p0, ..., p3.
+``` 
+
+    
+  * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float proportion, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points - the boolean is used to specified if it is the right side and the last value to indicate where is the inflection point (between 0.0 and 1.0 - default 0.5). 
+  
+``` 
+geometry var3 <- curve({0,0},{10,10}, 0.5, false, 100, 0.8); // var3 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+``` 
+
+    
+  * When used with 4 points and an integer number of  points, it computes a cubic Bezier curve geometry built from the four given points composed of a given number of points. If the number of points is  lower than 2, it returns nil. 
+  
+``` 
+geometry var4 <- curve({0,0}, {0,10}, {10,10}); // var4 equals a cubic Bezier curve geometry composed of 10 points from p0 to p3.
+``` 
+
+    
+  * When used with 2 points, a float coefficient, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius considering the given rotation angle (90 = along the z axis). 
+  
+``` 
+geometry var5 <- curve({0,0},{10,10}, 0.5, 90); // var5 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
 ``` 
 
     
@@ -2269,31 +2269,31 @@ geometry var6 <- curve({0,0},{10,10}, 0.5, false, 100); // var6 equals a cubic B
 ``` 
 
     
-  * When used with 4 points and an integer number of  points, it computes a cubic Bezier curve geometry built from the four given points composed of a given number of points. If the number of points is  lower than 2, it returns nil. 
+  * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given rotation angle (90 = along the z axis). 
   
 ``` 
-geometry var7 <- curve({0,0}, {0,10}, {10,10}); // var7 equals a cubic Bezier curve geometry composed of 10 points from p0 to p3.
-``` 
-
-    
-  * When used with 2 points, a float coefficient, a boolean, an integer number of points, and a float proportion, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points - the boolean is used to specified if it is the right side and the last value to indicate where is the inflection point (between 0.0 and 1.0 - default 0.5). 
-  
-``` 
-geometry var8 <- curve({0,0},{10,10}, 0.5, false, 100, 0.8); // var8 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
-``` 
-
-    
-  * When used with 2 points, a float coefficient, a boolean, an integer number of points, a float proportion, and a float angle, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of the given number of points, considering the given inflection point (between 0.0 and 1.0 - default 0.5), and the given rotation angle (90 = along the z axis). 
-  
-``` 
-geometry var9 <- curve({0,0},{10,10}, 0.5, 100, 0.8, 90); // var9 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
+geometry var7 <- curve({0,0},{10,10}, 0.5, 100, 90); // var7 equals a cubic Bezier curve geometry composed of 100 points from p0 to p1 at the right side.
 ``` 
 
     
   * When used with 3 points p0, p1, p2 and an integer n, it  computes a n-points quadratic Bezier curve geometry built from control points p0, p1, p2. If n is inferior to 2, returns nil. 
   
 ``` 
-geometry var10 <- curve({0,0}, {0,10}, {10,10}, 20); // var10 equals a quadratic Bezier curve geometry composed of 20 points with control points p0, p1 and p2.
+geometry var8 <- curve({0,0}, {0,10}, {10,10}, 20); // var8 equals a quadratic Bezier curve geometry composed of 20 points with control points p0, p1 and p2.
+``` 
+
+    
+  * When used with 2 points and a float coefficient, it computes a cubic Bezier curve geometry built from the two given points with the given coefficient for the radius and composed of 10 points. 
+  
+``` 
+geometry var9 <- curve({0,0},{10,10}, 0.5); // var9 equals a cubic Bezier curve geometry composed of 10 points from p0 to p1.
+``` 
+
+    
+  * When used with 3 points in argument, it computes a quadratic Bezier curve geometry with these three control points. It is composed of the default number of points. 
+  
+``` 
+geometry var10 <- curve({0,0}, {0,10}, {10,10}); // var10 equals a quadratic Bezier curve geometry composed of 10 points, with control points p0, p1 and p2.
 ``` 
 
     
