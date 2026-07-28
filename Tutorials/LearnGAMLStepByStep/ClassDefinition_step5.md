@@ -100,13 +100,13 @@ vec2 combined <- v1.add(v2).scale(0.5);
 ## 4. Objects as Experiment Parameters
 
 ```
-experiment "Advanced Features" type: gui {
+experiment Advanced_Features title: "Advanced Features" type: gui {
 	
 	/** Number of nodes — also used as a parameter in the GUI. */
 	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
 	
 	output {
-		display "Nodes" type: 2d {
+		display Nodes title: "Nodes" type: 2d {
 			species node_agent;
 		}
 	}
@@ -248,10 +248,10 @@ global {
 	}
 }
 
-experiment "Advanced Features" type: gui {
+experiment Advanced_Features title: "Advanced Features" type: gui {
 	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
 	output {
-		display "Nodes" type: 2d {
+		display Nodes title: "Nodes" type: 2d {
 			species node_agent;
 		}
 	}

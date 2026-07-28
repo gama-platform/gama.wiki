@@ -430,7 +430,7 @@ experiment e {
 		
 		// we reset the agents
 		ask b{
-			do die;
+			do die();
 		}
 		create b number:nb_agents;
 		

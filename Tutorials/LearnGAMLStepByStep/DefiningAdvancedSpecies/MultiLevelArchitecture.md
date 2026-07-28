@@ -198,7 +198,7 @@ species micro_species skills:[moving] {
     geometry shape <- circle(1);
 
     reflex move{
-	do wander;
+	do wander();
     }
 
     aspect base {
@@ -219,7 +219,7 @@ species macro_species {
 	
     reflex release_reflex when: (remaining_release_time>0 and flip(0.1)) {
 	release members as: micro_species in:world;
-	do die;
+	do die();
     }
 	
     aspect base {

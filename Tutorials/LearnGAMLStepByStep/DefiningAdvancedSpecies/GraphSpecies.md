@@ -229,7 +229,7 @@ global {
     reflex update {
 	ask one_of(my_node) {
 	    status <- 2;
-	    do update_neighbors;
+	    do update_neighbors();
 	}
     }
 }

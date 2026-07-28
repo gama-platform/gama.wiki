@@ -203,17 +203,17 @@ global {
 
 		create forager (agent_id::"forager_0", agent_index::0, location::{15.0,  5.0});
 		create forager (agent_id::"forager_1", agent_index::1, location::{5.0, 15.0});
-		ask forager { do compute_observation; }
+		ask forager { do compute_observation(); }
 	}
 
 	reflex main_loop {
 		if (PetzAgent[0].actions = nil or empty(PetzAgent[0].actions)) { return; }
 		current_step <- current_step + 1;
-		ask forager { do apply_action; do compute_observation; do compute_reward; }
+		ask forager { do apply_action(); do compute_observation(); do compute_reward(); }
 		if (agents_at_food all_match each) or (current_step >= max_steps) {
 			PetzAgent[0].agents <- [];
 		}
-		ask PetzAgent { do update_data; }
+		ask PetzAgent { do update_data(); }
 	}
 }
 
@@ -364,7 +364,7 @@ species forager {
 experiment petz_env {
 	parameter "communication_port" var: gama_server_port;
 	output {
-		display "Multi-Agent World" type: 2d {
+		display Multi_Agent_World title: "Multi-Agent World" type: 2d {
 			graphics "background" { draw rectangle(world_size, world_size) at: {world_size/2, world_size/2} color: rgb(240, 240, 240); }
 			graphics "obstacles" { loop obs over: obstacles { draw obs color: rgb(80, 80, 80); } }
 			graphics "food" { draw circle(food_radius) at: food_location color: rgb(50, 180, 50); }

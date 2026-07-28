@@ -55,7 +55,7 @@ experiment my_experiment type:gui  {
 		create simulation with: (bgd_color:#red);
 	}
 	output {
-		display "my_display" background:bgd_color{}
+		display my_display title: "my_display" background:bgd_color{}
 	}
 }
 ```
@@ -136,7 +136,7 @@ species people {
 			ask smallWorld_model[1] {
 				do changeWorld(myself.color, {100 - myself.location.x,myself.location.y});
 		 	}
-		 	do die;
+		 	do die();
 		} else {
 			list<cell> free_cells <- list<cell> (my_cell.neighbors) where empty(people inside each);
 			if not empty(free_cells) {
@@ -246,7 +246,7 @@ global {
 
 species my_species skills:[moving] {
 	reflex update {
-		do wander;
+		do wander();
 	}
 	aspect base {
 		draw circle(2) color:#green;
@@ -287,7 +287,7 @@ global {
 
 species my_speciesA skills:[moving] {
 	reflex update {
-		do wander;
+		do wander();
 	}
 	aspect base {
 		draw circle(2) color:#green;
@@ -296,7 +296,7 @@ species my_speciesA skills:[moving] {
 
 species my_speciesB skills:[moving] {
 	reflex update {
-		do wander;
+		do wander();
 	}
 	aspect base {
 		draw circle(2) color:#red;
@@ -411,7 +411,7 @@ global {
 
 species my_species skills:[moving] {
 	reflex update {
-		do wander;
+		do wander();
 	}
 	aspect base {
 		draw square(2) color:#blue;

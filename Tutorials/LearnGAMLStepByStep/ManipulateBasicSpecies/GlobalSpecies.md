@@ -169,7 +169,7 @@ The global species is provided with two specific actions.
 global {
     ...
     reflex toto when: time = 100 {
-        do pause;
+        do pause();
     }
 }
 ```
@@ -181,7 +181,7 @@ global {
 global {
     ...
     reflex halting when: empty (agents) {
-        do die;
+        do die();
     }
 }
 ```
@@ -191,7 +191,7 @@ global {
     ...
     reflex halting when: empty (agents) {
         ask host {
-            do die;
+            do die();
         }
     }
 }

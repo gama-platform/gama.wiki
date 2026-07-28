@@ -128,7 +128,7 @@ global{
     }
 	
     reflex endSimulation when: nbBaloonDead>10 {
-	do pause;
+	do pause();
     }
 }
 
@@ -145,7 +145,7 @@ species balloon {
 	balloon_size <- balloon_size + 0.01;
 	if (balloon_size > 0.5) {
 	    if (flip(0.2)) {
-		do balloon_burst;
+		do balloon_burst();
 	    }
 	}
     }
@@ -159,7 +159,7 @@ species balloon {
     action balloon_burst() {
 	write "the baloon is dead !";
 	nbBaloonDead <- nbBaloonDead + 1;
-	do die;
+	do die();
     }
 	
     aspect balloon_aspect {

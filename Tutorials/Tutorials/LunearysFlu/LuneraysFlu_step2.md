@@ -51,7 +51,7 @@ global {
     //.. variable and init definition
 	
     reflex end_simulation when: infected_rate = 1.0 {
-	do pause;
+	do pause();
     }
 } 
 ```

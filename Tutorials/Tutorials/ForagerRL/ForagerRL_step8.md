@@ -294,7 +294,7 @@ species forager {
 experiment gym_env {
 	parameter "communication_port" var: gama_server_port;
 	output {
-		display "Continuous World" type: 2d {
+		display Continuous_World title: "Continuous World" type: 2d {
 			graphics "background" {
 				draw rectangle(world_size, world_size)
 					at: {world_size / 2, world_size / 2}

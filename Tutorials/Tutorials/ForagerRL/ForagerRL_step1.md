@@ -90,7 +90,7 @@ The `experiment` block defines how to run and visualize the simulation.
 ```gaml
 experiment smart_forager type: gui {
     output {
-        display "Grid World" {
+        display Grid_World title: "Grid World" {
             grid world_cell border: #lightgray;
             graphics "food" {
                 ask world_cell where each.is_food {
@@ -151,7 +151,7 @@ grid world_cell width: 10 height: 10 neighbors: 4 {
 
 experiment smart_forager type: gui {
 	output {
-		display "Grid World" {
+		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;
 			graphics "food" {
 				ask world_cell where each.is_food {

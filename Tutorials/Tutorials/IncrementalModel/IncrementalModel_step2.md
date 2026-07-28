@@ -44,7 +44,7 @@ We add a new reflex that stops the simulation when all the people agents are inf
 global {
     ...
     reflex end_simulation when: infected_rate = 1.0 {
-	do pause;
+	do pause();
     }
 }
 ```

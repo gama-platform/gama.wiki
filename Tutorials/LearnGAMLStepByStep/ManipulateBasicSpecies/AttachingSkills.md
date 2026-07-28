@@ -86,8 +86,8 @@ Moves the agent towards a random location (3D point) at the maximum distance (wi
 
 A lot of other skills are available. Some of them can be [built in skills](BuiltInSkills), integrated by default in GAMA, other are linked to [additional plugins](Extension).
 
-This is the list of skills:
-[Advanced_driving](Deprecated), [communication](Deprecated), [driving](BuiltInSkills#driving), [GAMASQL](Deprecated), [graphic](Deprecated), [grid](Deprecated), [MDXSKILL](Deprecated), [moving](BuiltInSkills#moving), [moving3D](Deprecated), [physical3D](Deprecated), [road_skill](BuiltInSkills#road_skill), [SQLSKILL](Deprecated), [intersection_skill](BuiltInSkills#intersection_skill)
+This is the list of built-in skills:
+[dynamic_body](BuiltInSkills#dynamic_body), [fipa](BuiltInSkills#fipa), [intersection_skill](BuiltInSkills#intersection_skill), [messaging](BuiltInSkills#messaging), [moving](BuiltInSkills#moving), [moving3D](BuiltInSkills#moving3d), [network](BuiltInSkills#network), [pedestrian](BuiltInSkills#pedestrian), [pedestrian_road](BuiltInSkills#pedestrian_road), [road_skill](BuiltInSkills#road_skill), [SQLSKILL](BuiltInSkills#sqlskill), [static_body](BuiltInSkills#static_body), [thread](BuiltInSkills#thread)
 
 ### Example
 

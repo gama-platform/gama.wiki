@@ -133,7 +133,7 @@ In order to add lights, or modifying the existing lights, you have to use the st
 ```
 experiment my_experiment type:gui {
     output {
-	display "my_display" type:opengl {
+	display my_display title: "my_display" type:opengl {
 	    light "my_light";
 	}
     }
@@ -153,7 +153,7 @@ The ambient light can be set when declaring a light, using the #ambient constant
 ```
 experiment my_experiment type: gui {
     output {
-	display "my_display" type: opengl  {
+	display my_display title: "my_display" type: opengl  {
 	    light #ambient intensity: 100;
 	}
     }

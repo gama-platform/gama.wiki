@@ -46,7 +46,7 @@ species people {
 }
 ```
 
-In addition, we want to add a new capability to our agent: the possibility to move randomly. For that, we add a specific skill to our people agents. A [skill](AttachingSkills) is a built-in module that provides the modeler a self-contain and relevant set of actions and variables. The [moving](__BuiltInSkills#moving) provides the agents with several attributes and actions related to movement. 
+In addition, we want to add a new capability to our agent: the possibility to move randomly. For that, we add a specific skill to our people agents. A [skill](AttachingSkills) is a built-in module that provides the modeler a self-contain and relevant set of actions and variables. The [moving](BuiltInSkills#moving) provides the agents with several attributes and actions related to movement. 
 
 ```
 species people skills: [moving]{
@@ -94,7 +94,7 @@ We define a first reflex called **move** that is activated at each simulation st
 species people skills:[moving]{		
     //variable definition
     reflex move{
-	do wander;
+	do wander();
     }
 }
 ```

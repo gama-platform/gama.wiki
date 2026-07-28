@@ -154,7 +154,7 @@ The first plan called `lets_wander` is defined to achieve the `find_gold` intent
 species miner skills: [moving] control: simple_bdi {
     ...
     plan lets_wander intention: find_gold {
-	do wander;
+	do wander();
     }
     ...
 }
@@ -249,7 +249,7 @@ global {
     }
 	
     reflex end_simulation when: sum(gold_mine collect each.quantity) = 0 and empty(miner where each.has_belief(has_gold)){
-	do pause;
+	do pause();
         ask miner {
 		write name + " : " +gold_sold;
 	}

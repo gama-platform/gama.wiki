@@ -233,7 +233,7 @@ experiment smart_forager type: gui {
 	parameter "Max steps per episode" var: max_steps_per_episode min: 50 max: 1000 category: "Simulation";
 	
 	output {
-		display "Grid World" {
+		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;
 			species forager;
 			graphics "food" {

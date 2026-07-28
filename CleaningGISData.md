@@ -90,7 +90,7 @@ global {
         
         // Remove old roads
         ask road {
-            do die;
+            do die();
         }
         
         // Create new roads

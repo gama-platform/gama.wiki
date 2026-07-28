@@ -115,7 +115,7 @@ To do so, you can use the `fetch_message_from_network` action to force the mailb
 reflex fetch {
 	write "waiting for server to send data"; 
 	loop while: !has_more_message()  { 
-		do fetch_message_from_network;
+		do fetch_message_from_network();
 	}
 	
 	//This second loop will only be reached once a message has been found into the agent's mailbox

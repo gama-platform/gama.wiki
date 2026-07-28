@@ -92,7 +92,7 @@ create forager number: 1 {
 We add the forager species to the display. **Order matters**: agents drawn later appear on top.
 
 ```gaml
-display "Grid World" {
+display Grid_World title: "Grid World" {
     grid world_cell border: #lightgray;
     species forager;
     graphics "food" {
@@ -178,7 +178,7 @@ species forager {
 
 experiment smart_forager type: gui {
 	output {
-		display "Grid World" {
+		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;
 			species forager;
 			graphics "food" {

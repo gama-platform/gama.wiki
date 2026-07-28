@@ -313,7 +313,7 @@ global{
 	    }
 	}
 	ask my_grid {
-	    do update_color;
+	    do update_color();
 	}	
     }
 }

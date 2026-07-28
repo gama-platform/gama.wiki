@@ -31,7 +31,7 @@ species mother_species {
 species child_species parent: mother_species {
     init {
 	attribute_A <- 5;
-	do action_A;
+	do action_A();
     }
 }
 ```
@@ -46,7 +46,7 @@ species child_species parent:mother_species {
 	speed <- 2.0;
     }
     reflex update {
-	do wander;
+	do wander();
     }
 }
 ```

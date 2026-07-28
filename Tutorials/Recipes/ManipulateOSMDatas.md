@@ -133,7 +133,7 @@ global {
     init {
     //Creation of Buildings agents from the shapefile (and reading some of the shapefile attributes)
     create Buildings from: shapeFile1
-        with: [elementId::int(read('full_id')), elementHeight::int(read('Height')), elementColor::string(read('attrForGam'))] ;
+        with: (elementId: int(read('full_id')), elementHeight: int(read('Height')), elementColor: string(read('attrForGam'))) ;
         
     create Parks from: shapeFile2;
     	

@@ -519,7 +519,7 @@ species miner control: simple_bdi skills: [moving]{
 	} else  {
 	    do goto target: target on: road_network move_weights: current_weights recompute_path: false;
 	    if (target = location)  {
-		do die;
+		do die();
 	    }		
 	}
     }	
@@ -532,7 +532,7 @@ species miner control: simple_bdi skills: [moving]{
 	} else  {
 	    do goto target: target on: road_network move_weights: current_weights recompute_path: false;
 	    if (target = location)  {
-		do die;
+		do die();
 	    }		
 	}
     }

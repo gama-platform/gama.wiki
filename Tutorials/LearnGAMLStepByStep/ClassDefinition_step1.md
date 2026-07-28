@@ -160,7 +160,7 @@ global {
 	}
 }
 
-experiment "Class Definition and Instantiation" type: gui {}
+experiment Class_Definition_and_Instantiation title: "Class Definition and Instantiation" type: gui {}
 ```
 
 ## Try It Yourself

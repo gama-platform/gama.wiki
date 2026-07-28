@@ -25,7 +25,7 @@ To define a chart, we have to use [the `chart` statement](Statements#chart). A c
 ```
 experiment my_experiment type: gui {
     output {
-	display "my_display" {
+	display my_display title: "my_display" {
 	    chart "my_chart" type:pie {
             
             }
@@ -56,7 +56,7 @@ global {
 experiment my_experiment type: gui {
    float minimum_cycle_duration <- 0.1;
    output {
-	display "my_display" {
+	display my_display title: "my_display" {
 	    chart "my_chart" type: pie {
 		data "numberA" value: numberA color: #red;
 		data "numberB" value: numberB color: #blue;
@@ -72,7 +72,7 @@ experiment my_experiment type: gui {
 The `datalist` statement is used to write several `data` statements in one statement.  Instead of giving simple values, `datalist` is expecting value lists. The previous chart is thus equivalent to the following one using the `datalist` statement:
 
 ```
-display "my_display2" {
+display my_display2 title: "my_display2" {
     chart "my_chart2" type: pie {
 	datalist ["numberA","numberB"] value:  [numberA,numberB] color: [#red,#blue] ;
     }
@@ -108,7 +108,7 @@ species people {
 experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
-    	display "my_display" {
+    	display my_display title: "my_display" {
 	   		chart "my_chart" type: series {
 				datalist people collect (each.name) value:  people collect (each.energy) color: people collect (each.color) ;
 		    }
@@ -145,7 +145,7 @@ global {
 experiment my_experiment type: gui {
      float minimum_cycle_duration <- 0.1;
      output {
-	display "my_display" {
+	display my_display title: "my_display" {
 		chart "my_chart" type: series {
 			data "numberA" value: numberA color: #red;
 			data "numberB" value: numberB color: #blue;
@@ -182,7 +182,7 @@ species people {
 experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
-        display "my_display" {
+        display my_display title: "my_display" {
 	    chart "my_chart" type: histogram {
 		datalist (distribution_of(people collect each.age,20,0,100) at "legend") 
 		    value:(distribution_of(people collect each.age,20,0,100) at "values");		
@@ -224,7 +224,7 @@ global {
 experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
-	display "my_display" {
+	display my_display title: "my_display" {
 	    chart "my_chart" type: radar background: #white axes:#black {
 		data "numberA" value: numberA color: #red accumulate_values: true;
 		data "numberB" value: numberB color: #blue accumulate_values: true;
@@ -264,13 +264,13 @@ species people {
 	    age <- 0.0;
 	}
 
-	do die;
+	do die();
     }
 }
 
 experiment my_experiment type: gui {
     output {
-	display "my_display" {
+	display my_display title: "my_display" {
 	    chart "my_chart" type: histogram {
 		datalist (distribution_of(people collect each.age, 20, 0, 100) at "legend") 
                     value: (distribution_of(people collect each.age, 20, 0, 100) at "values");
@@ -301,7 +301,7 @@ Here is an example of a chart of type `scatter` on the previous model example:
 ```
 experiment my_experiment type: gui {
     output {
-	display "my_display" {
+	display my_display title: "my_display" {
 	    chart "my_chart" type: scatter {
 		data "Avg age" value: (people collect each.age) accumulate_values: true line_visible:false ;
 	    }
@@ -338,14 +338,14 @@ species people {
 	create people {
 	    age <- 0.0;
 	}
-	do die;
+	do die();
 	}
 }
 
 experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
-	display "chart age" {
+	display chart_age title: "chart age" {
 	    chart "age" type: box_whisker 
 	    series_label_position:yaxis
 	    {
@@ -379,7 +379,7 @@ In this example, we plot the average age of agents in the population, with the m
 experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
-	display "my_display" {
+	display my_display title: "my_display" {
 	    chart "my_chart" type: series {
 		data "average age" value: people mean_of each.age color: #red 
                            y_err_values: [people min_of each.age,people max_of each.age];

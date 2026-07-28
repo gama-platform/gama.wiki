@@ -127,7 +127,7 @@ As an example, if we want  that the `global` agent can use R, we need to have th
 ```
 global skills: [RSkill] {
    init {
-      do startR;
+      do startR();
    }
 }
 ```
@@ -146,7 +146,7 @@ Example:
 global skills: [RSkill] {
 	
 	init{
-		do startR;
+		do startR();
 		
 		write R_eval("x<-1");
 		write R_eval("rnorm(50,0,5)");
@@ -163,7 +163,7 @@ To evaluate an R script, stored in a (text) file, open the file and execute each
 global skills:[RSkill]{
 	file Rcode <- text_file("../includes/rScript.txt");
 		init{
-		do startR;
+		do startR();
 		// Loop that takes each line of the R script and execute it.
 	 	loop s over: Rcode.contents{
 			unknown a <- R_eval(s);

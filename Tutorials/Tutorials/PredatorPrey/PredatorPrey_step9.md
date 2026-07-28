@@ -16,7 +16,7 @@ We add a new reflex that stops the simulation if the number of preys or the numb
 global {
     ...
     reflex stop_simulation when: (nb_preys = 0) or (nb_predators = 0) {
-        do pause ;
+        do pause();
     } 
 }
 ```

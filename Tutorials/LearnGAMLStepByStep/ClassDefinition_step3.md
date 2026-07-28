@@ -234,7 +234,7 @@ global {
 	}
 }
 
-experiment "Inheritance" type: gui {}
+experiment Inheritance title: "Inheritance" type: gui {}
 ```
 
 ## Key Takeaways

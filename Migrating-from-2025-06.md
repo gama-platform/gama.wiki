@@ -7,7 +7,7 @@ For a complete list of all changes, see the [Changelog](Changelog).
 ## Before You Start
 
 1. **Back up your models** before applying any changes.
-2. **Use the auto-upgrade tool** included in GAMA 2026-06 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, etc.). See [Using GAMA flags](UsingGamaFlags) for details.
+2. **Use the auto-upgrade tool** included in GAMA 2026-06 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, `do` parentheses, display/experiment names, etc.). It ships in the `gaml.grammar` plugin and can be run from the command line on a directory of models: `java gaml.grammar.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
 3. **Read the full Changelog** — [Major changes from 1.9.3 to 2026-0](Changelog) covers everything listed here plus additional improvements.
 
 ## GAML Language Changes
@@ -33,29 +33,74 @@ The `transition` statement no longer accepts `to:` or `from:`.
 
 ### `with:` pairs syntax
 
-The `with:` facet no longer uses square brackets `[]`. Use parentheses `()`.
+The `with:` facet no longer uses square brackets `[]` and double colons `::`. Use parentheses `()` and single colons `:`.
 
 | Before | After |
 |---|---|
-| `species foo with: [size:2; color: red]` | `species foo with: (size: 2; color: red)` |
+| `create foo with: [size::2, color::red]` | `create foo with: (size: 2, color: red)` |
 
-Note: the `with:` modifier in the global section follows the same rule.
+Note: the `with:` modifier in the global section follows the same rule. Nested `[...]` list expressions inside the argument list are untouched: `with: [values::[1, 2]]` becomes `with: (values: [1, 2])`.
 
 ### `do` and `invoke` statements
 
-The `returns` facet of `do` is removed. Assign directly.
+Parameter-less action calls now require an explicit (empty) argument list.
 
 | Before | After |
 |---|---|
-| `do some_action returns: result` | `result <- do some_action` |
+| `do my_action;` | `do my_action();` |
+
+The `returns` facet of `do` is removed. Call the action as an expression and assign directly.
+
+| Before | After |
+|---|---|
+| `do some_action returns: result;` | `result <- some_action();` |
+
+### Arrow (`->`) expressions — braces removed
+
+The outer curly braces around the body of `->` expressions are no longer valid.
+
+| Before | After |
+|---|---|
+| `int my_var -> { cycle * 2 };` | `int my_var -> cycle * 2;` |
+
+### Display and experiment names — explicit `title:`
+
+The name right after `display` or `experiment` must now be a valid identifier (no spaces or special characters); the human-readable label goes in the `title:` facet.
+
+| Before | After |
+|---|---|
+| `display "3 Simulations" { ... }` | `display _3_Simulations title: "3 Simulations" { ... }` |
+| `experiment "Hello World!" { ... }` | `experiment Hello_World title: "Hello World!" { ... }` |
 
 ### `action` declaration
 
 Actions no longer use the deprecated declaration syntax. Actions are always declared at the top of the species block in GAML 2026-06.
 
-### `let` variables
+### `let` and `set` statements
 
 Let-variables now behave differently at the scope level. They are fully local and do not propagate to other agents.
+
+The `let ... type: ...` and `set` forms are replaced by plain typed declarations and assignments:
+
+| Before | After |
+|---|---|
+| `let x type: int value: 5;` | `int x <- 5;` |
+| `set x value: 5;` (or `set x <- 5;`) | `x <- 5;` |
+
+### `list of:` type syntax
+
+| Before | After |
+|---|---|
+| `list of: int` | `list<int>` |
+| `list of: my_species` | `list<my_species>` |
+
+### `arg` statements in action bodies
+
+Arguments are no longer declared with `arg` statements inside the action body; declare them in the action signature.
+
+| Before | After |
+|---|---|
+| `int my_action { arg x type: int default: 1; ... }` | `int my_action (int x <- 1) { ... }` |
 
 ### `value` → `update`
 
@@ -73,7 +118,7 @@ The `save_simulation()` action has been removed. The `Save` statement now uses `
 |---|---|
 | `save_simulation()` | `save format: "json"` |
 | `save to: "file.sim" type: "json"` | `save to: "file.sim" format: "json"` |
-| `save to: "file.sim" with: [a; b]` | `save to: "file.sim" attributes: [a; b]` |
+| `save to: "file.sim" with: [a, b]` | `save to: "file.sim" attributes: [a, b]` |
 
 See [Save and restore Simulations](Save-and-restore-simulations) for examples with `save` / `restore`.
 
@@ -109,11 +154,7 @@ The `image` layer has been renamed to `picture`.
 
 | Before | After |
 |---|---|
-| `do action: my_action` | `do my_action` |
-
-### `global` → `world`
-
-The `global` keyword has been replaced by `world` in several contexts (e.g., `global my_variable` → `world my_variable`).
+| `do action: my_action;` | `do my_action();` |
 
 ## Skill Changes
 
@@ -203,7 +244,7 @@ All camera facets (`camera_pos`, `camera_location`, `camera_target`, etc.) are n
 | Old | New |
 |---|---|
 | `type: "json"` | `format: "json"` |
-| `with: [a;b]` | `attributes: [a;b]` |
+| `with: [a, b]` | `attributes: [a, b]` |
 
 ### Restore changes
 
@@ -217,7 +258,10 @@ See [Save and restore Simulations](Save-and-restore-simulations).
 
 - [ ] `diffuse var: X` → `diffuse X`
 - [ ] `transition to: X` → `transition X`
-- [ ] `with: [X]` → `with: (X)`
+- [ ] `with: [a::1]` → `with: (a: 1)`
+- [ ] `do X;` → `do X();` (parameter-less calls need parentheses)
+- [ ] `-> { expr }` → `-> expr` (arrow braces removed)
+- [ ] `display "My Title"` → `display My_Title title: "My Title"` (same for `experiment`)
 - [ ] `save_simulation()` → `save format: "json"`
 - [ ] `type:` → `format:` on save/restore
 - [ ] `with:` (save) → `attributes:`
@@ -227,18 +271,22 @@ See [Save and restore Simulations](Save-and-restore-simulations).
 - [ ] `skill_road_node` → `intersection`
 - [ ] `communicating` → `fipa`
 - [ ] `value:` → `update:` on variable declarations
-- [ ] `do action: X` → `do X`
-- [ ] `do action: X returns: v` → `v <- do X`
+- [ ] `do action: X` → `do X()`
+- [ ] `do X returns: v` → `v <- X()`
 
 ### Complete change checklist
 
 - [ ] **diffuse**: remove `var:` facet
 - [ ] **transition**: remove `to:` / `from:` keywords
-- [ ] **with: pairs**: replace `[]` with `()`
+- [ ] **with: pairs**: replace `[]` with `()` and `::` with `:`
 - [ ] **image → picture**: rename all image layers
-- [ ] **do/invoke**: remove `action:` keyword, remove `returns:` facet
+- [ ] **do/invoke**: remove `action:` keyword, remove `returns:` facet, add `()` to parameter-less calls
+- [ ] **arrow expressions**: remove braces around `->` bodies
+- [ ] **display/experiment names**: use identifiers, move labels to `title:`
+- [ ] **let/set**: replace with typed declarations and plain assignments
+- [ ] **list of: T**: replace with `list<T>`
+- [ ] **arg statements**: move action arguments into the signature
 - [ ] **save/restore**: use `format:` and `attributes:`, remove `save_simulation()`
-- [ ] **global → world**: replace in variable declarations
 - [ ] **value → update**: replace `value:` facet with `update:`
 - [ ] **save type**: replace `type:` with `format:` on save statement
 - [ ] **save with**: replace `with:` with `attributes:` on save statement

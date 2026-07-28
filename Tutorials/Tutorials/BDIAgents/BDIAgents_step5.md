@@ -152,7 +152,7 @@ species policeman skills: [moving] control:simple_bdi {
     }
 	
     plan patrol intention: patroling{
-	do wander;
+	do wander();
     }
 	
     aspect base{

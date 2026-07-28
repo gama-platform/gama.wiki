@@ -117,7 +117,7 @@ After each episode, we color the grid cells based on the maximum Q-value the age
 ### Charts
 
 ```gaml
-display "Training Progress" type: 2d {
+display Training_Progress title: "Training Progress" type: 2d {
     chart "Episode Reward" type: series size: {1.0, 0.5} position: {0, 0} {
         data "Last Reward" value: last_episode_reward color: #blue marker: false;
     }
@@ -429,7 +429,7 @@ experiment smart_forager type: gui {
 	parameter "Max steps per episode" var: max_steps_per_episode min: 50 max: 1000 category: "Training";
 	
 	output {
-		display "Grid World" {
+		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;
 			species forager;
 			graphics "food" {
@@ -439,7 +439,7 @@ experiment smart_forager type: gui {
 			}
 		}
 		
-		display "Training Progress" type: 2d {
+		display Training_Progress title: "Training Progress" type: 2d {
 			chart "Episode Reward" type: series size: {1.0, 0.5} position: {0, 0} {
 				data "Last Reward" value: last_episode_reward color: #blue marker: false;
 			}

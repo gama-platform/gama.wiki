@@ -7,7 +7,6 @@ This page provides cross-links to all GAML constructs organized by category. For
 | Type | Documentation |
 |---|---|
 | `action` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
-| `behavior` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
 | `float` | [Data Type#float](DataTypes#float) |
 | `int` | [Data Type#int](DataTypes#int) |
 | `bool` | [Data Type#bool](DataTypes#bool) |
@@ -30,14 +29,10 @@ This page provides cross-links to all GAML constructs organized by category. For
 | `model` | [Organization of a Model](ModelOrganization) |
 | `global` | [Organization of a Model](ModelOrganization) |
 | `action` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
-| `behavior` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
-| `var` / variable declaration | [Variables And Attributes](VariablesAndAttributes) |
-| `let` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| variable declarations | [Variables And Attributes](VariablesAndAttributes) |
 | `class` | [Statements#class](Statements#class) |
 | `object` | [Statements#class](Statements#object) |
-| `enum` | [Literals#enum](Literals#enum) |
 | `default` | [Literals#default](Literals#default) |
-| `explicit` | [Statements#explicit](Statements#explicit) |
 | `virtual` | [Inheritance#virtual](Inheritance#virtual) |
 
 ## Control Flow
@@ -46,12 +41,10 @@ This page provides cross-links to all GAML constructs organized by category. For
 |---|---|
 | `if` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
 | `else` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
-| `for` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
-| `while` | [Basic programming concepts in GAML](BasicProgrammingConceptsInGAML) |
+| `loop` | [Statements#loop](Statements#loop) |
+| `switch` / `match` | [Statements#switch](Statements#switch) |
 | `do` | [Statements#do](Statements#do) |
 | `do_rule` | [Built-in Architectures#rules](BuiltInArchitectures#rules) |
-| `request` | [Statements#request](Statements#request) |
-| `injection` | [Gaml Editor#injection](GamlEditor#injection) |
 
 ## Actions & Invocation
 
@@ -65,16 +58,17 @@ This page provides cross-links to all GAML constructs organized by category. For
 
 | Operator Category | Documentation |
 |---|---|
-| Arithmetic | [Operators [A-C]](OperatorsAC), [Operators [D-H]](OperatorsDH) |
-| Boolean | [Operators [A-C]](OperatorsAC) |
-| String | [Operators [D-H]](OperatorsDH) |
-| List / Container | [Expressions](Expressions) |
-| Map | [Expressions](Expressions) |
-| Matrix | [Expressions](Expressions) |
-| Geometry | [Operators [S-Z]](OperatorsSZ) |
-| Point | [Operators [S-Z]](OperatorsSZ) |
-| Color | [Operators [S-Z]](OperatorsSZ) |
-| Misc | see [Expressions](Expressions) |
+| Arithmetic | [Arithmetic operators](Operators#arithmetic-operators) |
+| Logical | [Logical operators](Operators#logical-operators) |
+| Comparison | [Comparison operators](Operators#comparison-operators) |
+| String | [Strings-related operators](Operators#strings-related-operators) |
+| List / Container | [Containers-related operators](Operators#containers-related-operators) |
+| Map | [Map-related operators](Operators#map-related-operators) |
+| Matrix | [Matrix-related operators](Operators#matrix-related-operators) |
+| Dataframe | [Dataframe-related operators](Operators#dataframe-related-operators) |
+| Spatial / Geometry | [Spatial operators](Operators#spatial-operators) |
+| Point | [Points-related operators](Operators#points-related-operators) |
+| Color | [Color-related operators](Operators#color-related-operators) |
 
 See also [Data Types](DataTypes) for type-specific operators.
 
@@ -91,7 +85,7 @@ See also [Data Types](DataTypes) for type-specific operators.
 |---|---|
 | `data` | [Statements#data](Statements#data) |
 | `data_list` / `datalist` | [Statements#data_list](Statements#data_list) |
-| `output` | [Organizing a model](OrganizingaModel) |
+| `output` | [Organization of a Model](ModelOrganization) |
 
 ## Debugging & System
 
@@ -106,7 +100,7 @@ See also [Data Types](DataTypes) for type-specific operators.
 |---|---|
 | `highlight` | [Statements#highlight](Statements#highlight) |
 | `layout` | [Statements#layout](Statements#layout) |
-| `migrate` (deprecated) | [Statements#migrate](Statements#migrate) — use `replay` instead |
+| `migrate` | [Statements#migrate](Statements#migrate) |
 | `mesh` | [Statements#mesh](Statements#mesh) |
 | `reflex` | [Built-in Architectures#reflex](BuiltInArchitectures#reflex) |
 | `init` | [Statements#init](Statements#init) |
@@ -130,7 +124,7 @@ See also [Data Types](DataTypes) for type-specific operators.
 
 ## Pseudo Variables
 
-See [Pseudo Variables](PseudoVariables) for the full list of built-in pseudo variables (`#my`, `#agent`, `#time`, `#iteration`, etc.).
+See [Pseudo Variables](PseudoVariables) for the full list of built-in pseudo variables (`self`, `super`, `myself`, `each`).
 
 ## Operators Reference
 

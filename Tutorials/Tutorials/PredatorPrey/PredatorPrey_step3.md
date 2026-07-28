@@ -115,7 +115,7 @@ We define a third reflex for the prey agent: when the agent has no more energy, 
 species prey {
     ...
     reflex die when: energy <= 0 {
-        do die ;
+        do die();
     }
 }
 ```

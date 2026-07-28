@@ -78,7 +78,7 @@ global {
     bool is_batch <- false;
     ...
     reflex stop_simulation when: ((nb_preys = 0) or (nb_predators = 0)) and !is_batch {
-	do pause ;
+	do pause();
     } 
 }
 ```

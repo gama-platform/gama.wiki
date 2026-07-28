@@ -10,7 +10,7 @@ You can use those to ask questions about your model, GAMA in general or even ask
 
 ## Sharing your model
 
-Community-shared models are available in the [GAMA GAMA library repository]({{site.baseurl}}models/gama-library/). You can browse and download examples from the model library section or explore the tutorials section for community models.
+Community-shared models are available in the [GAMA model library](https://github.com/gama-platform/gama/tree/main/gama.library). You can browse and download examples from the model library section or explore the tutorials section for community models.
 
 If you want to share your model to the community, contact the maintainers via the [mailing-list](https://groups.google.com/g/gama-platform) or [GitHub discussions](https://github.com/gama-platform/gama/discussions).
 

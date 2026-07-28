@@ -56,7 +56,7 @@ species cell skills: [moving3D]{
 Then we define a new reflex for the species `cell` that consists in calling the action `move` bundled in `moving3D` skill.
 ```
 reflex move {
-    do move;
+    do move();
 }	                    
 ```
 

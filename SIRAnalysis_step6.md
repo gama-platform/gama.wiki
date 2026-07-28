@@ -136,7 +136,7 @@ global {
     }
 
     reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt;
+        do halt();
     }
 }
 
@@ -176,10 +176,10 @@ experiment SIR_gui type: gui {
     parameter "Recovery time"       var: recovery_time;
 
     output {
-        display "Population" type: java2D {
+        display Population title: "Population" type: java2D {
             species person aspect: base;
         }
-        display "SIR Chart" type: java2D {
+        display SIR_Chart title: "SIR Chart" type: java2D {
             chart "SIR dynamics" type: series {
                 data "Susceptible" value: nb_susceptible color: #green;
                 data "Infected"    value: nb_infected    color: #red;

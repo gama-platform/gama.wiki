@@ -24,7 +24,7 @@ A display is one of the graphical outputs of your simulation. You can define sev
 ```
 experiment my_experiment type: gui {
     output {
-	display "display1" {
+	display display1 title: "display1" {
 	}
 	display name:"display2" {
 	}
@@ -37,13 +37,13 @@ Other facets are available when defining your display:
 
 * Use `background` to define a color for your background:
 ```
-display "my_display" background: #red
+display my_display title: "my_display" background: #red
 ```
 [//]: # (keyword|concept_refresh)
 
 * Use `refresh` if you want to refresh the display when a condition is true (to refresh your display every number of steps, use the operator `every`)
 ```
-display "my_display" refresh:every(10)
+display my_display title: "my_display" refresh:every(10)
 ```
 
 * You can choose between two types of displays, by using the facet `type`:

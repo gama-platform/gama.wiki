@@ -15,7 +15,7 @@ We add a new global variable:
 
 * `nb_preys`: returns, each time it is called, the current number of (live) prey agents
 
-To do so we use the `->{expression}` facet which returns the value of **expression**, each time it is called.
+To do so we use the `-> expression` facet which returns the value of **expression**, each time it is called.
 We use as well the operator `length` that returns the number of elements in a list.
 
 Thus, in the global section, we add the `nb_preys` global variable:
