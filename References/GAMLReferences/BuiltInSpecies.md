@@ -54,7 +54,7 @@ create cluster_builder returns: clusterer;
 ****
 
 
-**Returned type:** `unknown`
+**Returned type:** `void`
   
 	 
 #### **`_step_`**
@@ -63,7 +63,51 @@ create cluster_builder returns: clusterer;
 
 
 **Returned type:** `unknown`
+  
+	 
+#### **`debug`**
 
+****
+
+
+**Returned type:** `unknown`
+
+##### Additional facets: 
+  	 			
+* **`message`** (string): The message to display. 			
+* **`separator`** (string): The string to place between the message and the sender. By default a new line. 			
+* **`end`** (string): The string to append at the end. By default a new line.  
+	 
+#### **`die`**
+
+**Kills the agent and disposes of it. Once dead, the agent cannot behave anymore**
+
+
+**Returned type:** `unknown`
+  
+	 
+#### **`error`**
+
+****
+
+
+**Returned type:** `unknown`
+
+##### Additional facets: 
+  	 			
+* **`message`** (string): The message to display  
+	 
+#### **`tell`**
+
+****
+
+
+**Returned type:** `unknown`
+
+##### Additional facets: 
+  	 			
+* **`msg`** (string): The message to display 			
+* **`add_name`** (bool): Should the name of the agent that uses the action be displayed?
     	
 ----
 
@@ -126,16 +170,15 @@ AgentDB is an abstract species that can be extended to provide agents with capab
 	 
 #### **`insert`**
 
-**- Make a connection to DBMS - Executes the insert statement.**
+**Inserts data into a table on the current connection. Accepts a dataframe (several rows, batched), a map (a single named-column row) or a list (a single positional row).**
 
 
-**Returned type:** `int`  : Returns the number of updated rows.
+**Returned type:** `int`  : Returns the number of inserted rows.
 
 ##### Additional facets: 
   	 			
 * **`into`** (string): Table name 			
-* **`columns`** (list): List of column name of table 			
-* **`values`** (list): List of values that are used to insert into table. Columns and values must have same size  
+* **`data`** (any type): The data to insert. A dataframe inserts all its rows in a single batch (columns = dataframe column names). A map inserts a single row (keys = columns, values = values). A list inserts a single row, one value per column in the table's declaration order.  
 	 
 #### **`isConnected`**
 
@@ -150,7 +193,7 @@ AgentDB is an abstract species that can be extended to provide agents with capab
 **Make a connection to DBMS and execute the select statement.**
 
 
-**Returned type:** `list`  : Returns the obtained result from executing the select statement.
+**Returned type:** `dataframe`  : Returns the result of the select statement as a dataframe.
 
 ##### Additional facets: 
   	 			
@@ -212,6 +255,7 @@ GUI experiments are experiments used to visualise and interact with simulations 
 
 	   
 * **`cycle`** (`int`): Returns the current cycle of the simulation   
+* **`is_gui`** (`bool`): Get whether the experiment is a gui experiment or not   
 * **`maximum_cycle_duration`** (`float`): The maximum duration (in seconds) a simulation cycle should last. Default is 1. Units can be used to pass values greater than a second (for instance '10 #sec')   
 * **`minimum_cycle_duration`** (`float`): The minimum duration (in seconds) a simulation cycle should last. Default is 0. Units can be used to pass values smaller than a second (for instance '10 #msec')   
 * **`model_path`** (`string`): Contains the absolute path to the folder in which the current model is located   
@@ -243,7 +287,15 @@ GUI experiments are experiments used to visualise and interact with simulations 
 
 ##### Additional facets: 
   	 			
-* **`recompute`** (boolean): Whether or not to force the outputs to make a computation step
+* **`recompute`** (bool): Whether or not to force the outputs to make a computation step  
+	 
+#### **`update_parameters`**
+
+**Forces the parameters view, in GUI, to refresh, picking up any updated value of the parameters**
+
+
+**Returned type:** `unknown`
+
     	
 ----
 
@@ -306,13 +358,13 @@ The base species for models that act as a 3D physical world. Can register and ma
 ### Variables
 
 	   
-* **`accurate_collision_detection`** (`boolean`): Enables or not a better (but slower) collision detection   
-* **`automated_registration`** (`boolean`): If set to true (the default), makes the world automatically register and unregister agents provided with either the 'static_body' or 'dynamic_body' skill. Otherwise, they must be registered using the 'register' action, which can be useful when only some agents need to be considered as 'physical agents'. Note that, in any case, the world needs to manually register itself if it is supposed to act as a physical body.   
+* **`accurate_collision_detection`** (`bool`): Enables or not a better (but slower) collision detection   
+* **`automated_registration`** (`bool`): If set to true (the default), makes the world automatically register and unregister agents provided with either the 'static_body' or 'dynamic_body' skill. Otherwise, they must be registered using the 'register' action, which can be useful when only some agents need to be considered as 'physical agents'. Note that, in any case, the world needs to manually register itself if it is supposed to act as a physical body.   
 * **`gravity`** (`point`): Defines the value of gravity in this world. The default value is set to -9.80665 on the z-axis, that is 9.80665 m/s2 towards the 'bottom' of the world. Can be set to any direction and intensity and applies to all the bodies present in the physical world   
 * **`library`** (`string`): This attribute allows to manually switch between two physics library, named 'bullet' and 'box2D'. The Bullet library, which comes in two flavors (see 'use_native') and the Box2D libray in its Java version (https://github.com/jbox2d/jbox2d). Bullet is the default library but models in 2D should better use Box2D   
 * **`max_substeps`** (`int`): If equal to 0 (the default), makes the simulation engine be stepped alongside the simulation (no substeps allowed). Otherwise, sets the maximum number of physical simulation substeps that may occur within one GAMA simulation step   
 * **`terrain`** (`field`): This attribute is a matrix of float that can be used to represent a 3D terrain. The shape of the world, in that case, should be a box, where thedimension on the z-axis is used to scale the z-values of the DEM. The world needs to be register itself as a physical object   
-* **`use_native`** (`boolean`): This attribute allows to manually switch between the Java version of the Bullet library (JBullet, a modified version of https://github.com/stephengold/jbullet, which corresponds to version 2.72 of the original library) and the native Bullet library (Libbulletjme, https://github.com/stephengold/Libbulletjme, which is kept up-to-date with the 3.x branch of the original library).The native version is the default one unless the libraries cannot be loaded, making JBullet the default 
+* **`use_native`** (`bool`): This attribute allows to manually switch between the Java version of the Bullet library (JBullet, a modified version of https://github.com/stephengold/jbullet, which corresponds to version 2.72 of the original library) and the native Bullet library (Libbulletjme, https://github.com/stephengold/Libbulletjme, which is kept up-to-date with the 3.x branch of the original library).The native version is the default one unless the libraries cannot be loaded, making JBullet the default 
  	
 ### Actions
 	  
