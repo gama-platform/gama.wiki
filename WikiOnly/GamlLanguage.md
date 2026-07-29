@@ -12,12 +12,12 @@ This page provides cross-links to all GAML constructs organized by category. For
 | `bool` | [Data Type#bool](DataTypes#bool) |
 | `string` | [Data Type#string](DataTypes#string) |
 | `point` | [Data Type#point](DataTypes#point) |
-| `color` | [Data Type#color](DataTypes#color) |
+| `color` | [Data Type#rgb](DataTypes#rgb) |
 | `list` | [Data Type#list](DataTypes#list) |
 | `matrix` | [Data Type#matrix](DataTypes#matrix) |
 | `map` | [Data Type#map](DataTypes#map) |
 | `geometry` | [Data Type#geometry](DataTypes#geometry) |
-| `type` | [Data Type#type](DataTypes#type) |
+| `type` | [Data Type#gaml_type](DataTypes#gaml_type) |
 | `image` | [Data Type#image](DataTypes#image) |
 
 ## Declarations
@@ -31,9 +31,9 @@ This page provides cross-links to all GAML constructs organized by category. For
 | `action` | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) |
 | variable declarations | [Variables And Attributes](VariablesAndAttributes) |
 | `class` | [Statements#class](Statements#class) |
-| `object` | [Statements#class](Statements#object) |
-| `default` | [Literals#default](Literals#default) |
-| `virtual` | [Inheritance#virtual](Inheritance#virtual) |
+| `object` | [Classes and Objects](ClassDefinition) |
+| `default` | [Literals](Literals) |
+| `virtual` | [Inheritance#virtual-action](Inheritance#virtual-action) |
 
 ## Control Flow
 
@@ -77,14 +77,14 @@ See also [Data Types](DataTypes) for type-specific operators.
 | Operator | Documentation |
 |---|---|
 | `match_regex` | [Statements#match_regex](Statements#match_regex) |
-| `match_any_of`, `match_one`, `match_between` | [Statements#match_any_of](Statements#match_any_of), [Statements#match_one](Statements#match_one), [Statements#match_between](Statements#match_between) |
+| `match_one`, `match_between` | [Statements#match_one](Statements#match_one), [Statements#match_between](Statements#match_between) |
 
 ## Output & Data
 
 | Keyword | Documentation |
 |---|---|
 | `data` | [Statements#data](Statements#data) |
-| `data_list` / `datalist` | [Statements#data_list](Statements#data_list) |
+| `datalist` | [Statements#datalist](Statements#datalist) |
 | `output` | [Organization of a Model](ModelOrganization) |
 
 ## Debugging & System

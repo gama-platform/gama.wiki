@@ -53,14 +53,14 @@ This is a know bug in Eclipse as well, only on macOS. The only workaround consis
 
 ### Problem with some Radeon graphics cards and Opengl display
 
-Some Radeon graphics cards may cause GAMA to crash when using Opengl displays. The best solutions in this case are either to switch to java2D display or, if the computer is equipped with two graphics cards, to specify that the other graphics card should be used for GAMA (see [here](https://pureinfotech.com/set-gpu-app-windows-10/)). 
+Some Radeon graphics cards may cause GAMA to crash when using Opengl displays. The best solutions in this case are either to switch to a 2D display or, if the computer is equipped with two graphics cards, to specify that the other graphics card should be used for GAMA (see [here](https://pureinfotech.com/set-gpu-app-windows-10/)). 
 Sometimes just setting the second GPU as recommended for GAMA won't be enough and Windows will still try to run it from the Radeon chipset, you can try setting the second GPU as the default GPU for everything, for example with NVIDIA cards, in NVidia control panel you can set it as `prefered graphics processor` in the `Global settings` tab.
 Alternatively, it has been reported that installing the latest version of `AMD Software: Adrenalin edition` (last tried successfully with 22.10.1) solved the problem but at the cost of very slower rendering.
 
 
-### Problem with java2D displays
+### Problem with 2D displays
 
-For high-DPI screens, it is possible to observe an offset in java2D displays (not centered, not taking the whole panel, with an erroneous mouse location) with some scaling ratios. [Changing the scaling factor](https://support.microsoft.com/en-us/windows/view-display-settings-in-windows-37f0e05e-98a9-474c-317a-e85422daa8bb#WindowsVersion=Windows_10) to 100%, 125%, 150% or 200% should solve the problem.
+For high-DPI screens, it is possible to observe an offset in 2D displays (not centered, not taking the whole panel, with an erroneous mouse location) with some scaling ratios. [Changing the scaling factor](https://support.microsoft.com/en-us/windows/view-display-settings-in-windows-37f0e05e-98a9-474c-317a-e85422daa8bb#WindowsVersion=Windows_10) to 100%, 125%, 150% or 200% should solve the problem.
 
 ### General display problems (blurry icons, strange experiment displays, dark icons, blurry text, different appearance on second screen etc.)
 

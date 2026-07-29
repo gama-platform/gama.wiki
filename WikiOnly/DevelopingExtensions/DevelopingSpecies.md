@@ -73,4 +73,4 @@ This annotation contains:
   * **internal** (boolean, false by default): _whether this species is for internal use only_.
   * **doc** (set of @doc, empty by default): _the documentation attached to this operator._
 
-All these annotations are defined in the `GamlAnnotations.java` file of the `gama.processor` plug-in.
+All these annotations are defined as top-level annotation types in the `gama.annotations` package of the `gama.annotations` plug-in.

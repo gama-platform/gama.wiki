@@ -52,7 +52,7 @@ Note that the current directory to run gama-headless command must be $GAMA\_PATH
 ### Java Command
 
 ```
-java -cp $GAMA_CLASSPATH -Xms512m -Xmx2048m -Djava.awt.headless=true org.eclipse.core.launcher.Main -application msi.gama.headless.id4 $1 $2
+java -cp $GAMA_CLASSPATH -Xms512m -Xmx2048m -Djava.awt.headless=true org.eclipse.core.launcher.Main -application gama.headless.product $1 $2
 ```
 
 * with:

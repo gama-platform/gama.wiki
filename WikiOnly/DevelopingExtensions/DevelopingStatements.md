@@ -21,7 +21,7 @@ In addition the 4 following optional annotations can be added:
   * [@serializer](DevelopingIndexAnnotations#@serializer): in addition, statements can benefit from a custom serializer, by declaring `@serializer(CustomSerializer.class)`, with a class extending `SymbolSerializer`.
   * [@validator](DevelopingIndexAnnotations#@validator): in addition, statements can benefit from a custom validation during the validation process, by declaring `@validator(CustomValidator.class)` with a class implementing `IDescriptionValidator` as value. This class will receive the `IDescription` of the statement and be able to execute further validations on the type of expressions, etc. or even to change the `IDescription`  (by adding new information, changing the value of facets, etc.).
 
-Note: GAMA annotations are classes defined into the `msi.gama.precompiler.GamlAnnotations` class.
+Note: GAMA annotations are top-level annotation types defined in the `gama.annotations` package.
 
 
 
@@ -237,4 +237,4 @@ It allows to declare a custom validator for Symbols (statements, var declaration
 
   * **value** (Class): _the validator class_.
 
-All these annotations are defined in the `GamlAnnotations.java` file of the `msi.gama.processor` plug-in.
+All these annotations are defined as top-level annotation types in the `gama.annotations` package of the `gama.annotations` plug-in.

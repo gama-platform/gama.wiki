@@ -64,7 +64,7 @@ species people skills:[moving]{
 ### display
 The element that we have to modify is the display. We change its name to **map\_3D** to better reflect its visual aspect.
 
-In order to get a 3D aspect, we specify that this display will be an OpenGL one. For that, we just have to add the facet **`type: opengl`**. In addition, 
+In order to get a 3D aspect, we specify that this display will be an OpenGL one. For that, we just have to add the facet **`type: 3d`**. In addition, 
 we first add an ambient light with a `light` statement inside the `display` with the id `#ambient` and an `intensity` set to 20. To get a different light between night and day, we add one more `light` statement with the `#default` id and to have a nice effect night/day, we will set the intensity of the light to 50 during the night, and 127 for the day. To learn more about light, please read this [page](ManipulateLight).
 
 Then, we add a new layer that consists of an image (soil.jpg) by using the **`image`** statement.
@@ -76,7 +76,7 @@ experiment main_experiment type:gui{
     ...
     output {
 	...
-	display map_3D type: opengl {
+	display map_3D type: 3d {
 		light #ambient intensity: 20;
 		light #default intensity:(is_night ? 0 : 127);
 		picture "../includes/soil.jpg";

@@ -72,7 +72,7 @@ species edge_agent parent: base_edge {
 
 experiment MyExperiment type: gui {
     output {
-	display MyDisplay type: java2D {
+	display MyDisplay type: 2d {
 	    species my_node aspect: base;
 	    species edge_agent aspect: base;
 	}
@@ -285,7 +285,7 @@ species edge_agent parent: base_edge {
 
 experiment MyExperiment type: gui {
     output {
-	display MyDisplay type: java2D {
+	display MyDisplay type: 2d {
 	    species my_node aspect: base;
 	    species edge_agent aspect: base;
 	}
@@ -384,7 +384,7 @@ species edge_agent parent: base_edge {
 
 experiment MyExperiment type: gui {
     output {
-	display MyDisplay type: java2D {
+	display MyDisplay type: 2d {
 	    species my_node aspect: base;
 	    species edge_agent aspect: base;
 	    graphics "shortest path" {
@@ -449,7 +449,7 @@ global {
 
 experiment MyExperiment type: gui {
     output {
-	display MyDisplay type: java2D {
+	display MyDisplay type: 2d {
 	    graphics "shortest path" {
 		if (shortest_path != nil) {
 		    draw circle(3) at: point(shortest_path.source) color: #yellow;

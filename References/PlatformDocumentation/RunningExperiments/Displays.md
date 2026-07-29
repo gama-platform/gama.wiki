@@ -2,12 +2,14 @@
 
 GAMA allows modelers to [define two kinds of displays](DefiningDisplaysGeneralities) in a [GUI experiment](DefiningGUIExperiment):
 
-* java 2D displays
-* OpenGL displays
+* 2D displays (`type: 2d`), rendered with Java2D
+* 3D displays (`type: 3d`), rendered with OpenGL
 
-These 2 displays allow modeler to display the same objects (agents, charts, texts ...). However, the OpenGL display offers extended features in particular in terms of 3D visualization and provdies better performance for large scale simulation.
+These 2 displays allow modeler to display the same objects (agents, charts, texts ...). However, the 3D display offers extended features in particular in terms of 3D visualization and provides better performance for large scale simulation.
 
-## Classical displays (java2D)
+Since GAMA 2026-06, 3D displays are rendered by a new engine built on the **OpenGL 4.1 Core Profile** (the `gama.ui.display.opengl4` plugin): rendering is entirely shader-based, which brings higher frame rates, better polygon throughput and lower GPU memory usage. This change is transparent for modelers — no model modification is required.
+
+## Classical displays (2d)
 
 The classical displays displaying any kind of content can be manipulated via the mouse (if no mouse event has been defined):
 
@@ -45,15 +47,15 @@ When the View is displayed in **fullscreen mode**, the toolbar is now located in
 ![Toolbar in a fullscreen mode display.](resources/images/runningExperiments/displays_fullscreen_toolbar.png)
 
 
-## OpenGL displays
+## 3D displays
 
-The OpenGL displays displaying offers all the feature provided by java2D but a 3D environnement:
-  * same behaviors with left-click, right-click and wheel than in the Java2D displays.
+The 3D displays offer all the features provided by 2D displays, but in a 3D environment:
+  * same behaviors with left-click, right-click and wheel than in the 2D displays.
   * `command` pressed (on Mac OS) or `Ctrl` (on Windows and Linux) + `Left-Click` pressed + mouse move: it controls the camera and modify its location/target/orientation.  
 
 It opens many ways to visualize and understand your simulation(s) with most of the classical features provided by a 3D environment. More details and illustrations of those features can be found [here](Defining3DDisplays)
 
-Any OpenGL display has the same menu and buttons as the classical Java2D displays. Nevertheless, the sidebar provides more options to manage camera and other options related to OpenGL displays management.
+Any 3D display has the same menu and buttons as the classical 2D displays. Nevertheless, the sidebar provides more options to manage camera and other options related to 3D displays management.
 
 ![Opengl display.](resources/images/runningExperiments/displays_opengl.png)
 

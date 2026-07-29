@@ -38,11 +38,11 @@ To be complete, each experiment (as any agent) will call at each step (i.e. the 
 
 For instance, the following experiment runs the simulation 5 times, and saves the people agents in a single shapefile at the end of the 5 simulations.
 ```
-experiment 'Run 5 simulations' type: batch repeat: 5 keep_seed: true until: ( time > 1000 ) {
+experiment Run_5_simulations title: "Run 5 simulations" type: batch repeat: 5 keep_seed: true until: ( time > 1000 ) {
     int cpt <- 0;
 
     reflex save_people {
-	    save people type:"shp" to:"people_shape" + cpt + ".shp" with: (is_infected:"INFECTED", is_immune:"IMMUNE");
+	    save people format:"shp" to:"people_shape" + cpt + ".shp" attributes: ["INFECTED"::is_infected, "IMMUNE"::is_immune];
 	    cpt <- cpt + 1;
     }
 }
@@ -52,11 +52,11 @@ The same can be done using the `action _step_ {` instead of `reflex save_people 
 
 But if now we want to save information from the 5 simulations and save 1 shapefile per replication, we need to use the built-in attribute `simulations`. To save 1 shapefile per simulation run, we thus need to write:
 ```
-experiment 'Run 5 simulations' type: batch repeat: 5 keep_seed: true until: ( time > 1000 ) {
+experiment Run_5_simulations title: "Run 5 simulations" type: batch repeat: 5 keep_seed: true until: ( time > 1000 ) {
     reflex end_of_runs {
 	int cpt <- 0;
 	    ask simulations {
-	        save people type: "shp" to: "result/people_shape" + cpt + ".shp" with: (is_infected:"INFECTED", is_immune:"IMMUNE");
+	        save people format: "shp" to: "result/people_shape" + cpt + ".shp" attributes: ["INFECTED"::is_infected, "IMMUNE"::is_immune];
 	        cpt <- cpt + 1;
 	    }
     }
@@ -65,9 +65,9 @@ experiment 'Run 5 simulations' type: batch repeat: 5 keep_seed: true until: ( ti
 
 If now we want to save in a file aggregated values over the five simulations, such as the average number of infected people over the five simulations, we need to write:
 ```
-experiment 'Run 5 simulations' type: batch repeat: 5 keep_seed: true until: ( cycle > 1000 ) {
+experiment Run_5_simulations title: "Run 5 simulations" type: batch repeat: 5 keep_seed: true until: ( cycle > 1000 ) {
     reflex t {
-        save [cycle, simulations mean_of each.nb_infected] to: "result.txt" type: "csv";
+        save [cycle, simulations mean_of each.nb_infected] to: "result.txt" format: "csv";
     }
 }
 ```

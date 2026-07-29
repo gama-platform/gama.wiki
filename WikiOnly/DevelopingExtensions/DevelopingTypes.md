@@ -124,4 +124,4 @@ This annotation contains:
   * **internal** (boolean, false by default): _whether this type is for internal use only_.
   * **doc** (set of @doc, empty by default): _the documentation associated to the facet_.
 
-All these annotations are defined in the file [GamlAnnotations.java](https://github.com/gama-platform/gama/blob/main/gama.annotations/src/gama/annotations/support/GamlAnnotations.java).
+All these annotations are defined as top-level annotation types in the [`gama.annotations` package](https://github.com/gama-platform/gama/tree/main/gama.annotations/src/gama/annotations).

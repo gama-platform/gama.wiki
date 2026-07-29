@@ -48,8 +48,8 @@ display my_display title: "my_display" refresh:every(10)
 
 * You can choose between two types of displays, by using the facet `type`:
 
-   * `java2D` displays will be used when you want to have 2D visualization. It is used for example when you manipulate charts. This is the default value for the facet type. 
-   * `opengl` displays allows you to have 3D visualization.
+   * `2d` displays will be used when you want to have 2D visualization. It is used for example when you manipulate charts. This is the default value for the facet type. (The former name of this value, `java2D`, is still accepted.)
+   * `3d` displays allow you to have 3D visualization. (The former name of this value, `opengl`, is still accepted.)
 
 [//]: # (keyword|concept_autosave)
 [//]: # (keyword|concept_graphic)
@@ -57,7 +57,7 @@ display my_display title: "my_display" refresh:every(10)
 You can save the display on the disk, as a png file, in the folder name_of_model/models/snapshots, by using the facet `autosave`. This facet takes a boolean as argument (to allow or not to save each frame) or a point to define the size of your image (note that when no unit is provided, the unit is `#px` (pixel) ).
 
 ```
-display my_display autosave: true type: java2D {}
+display my_display autosave: true type: 2d {}
 ```
 
 The complete list of the display's facets are [available in the documentation](Statements#display)

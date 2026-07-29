@@ -17,7 +17,7 @@ This 11th step illustrates how to save data in a text file.
 
 The main way to write data inside a file is to use the `save` statement:
 ```
-save my_data type: file_type to: file_name;
+save my_data format: file_type to: file_name;
 ```
 With:
 

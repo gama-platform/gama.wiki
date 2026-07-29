@@ -80,7 +80,7 @@ graphics "env" {
 #### Output
 ```
 output {
-    display View1 type:opengl{
+    display View1 type:3d{
         graphics "env"{
             draw cube(environment_size) color: #black wireframe: true;	
         }

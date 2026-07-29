@@ -16,7 +16,7 @@ grid cells {
 
 experiment my_experiment type:gui{
     output {
-	display my_display type: opengl background: #darkblue {
+	display my_display type: 3d background: #darkblue {
 	    species cells aspect: base;
 	    graphics "my_layer" {
 		draw square(100) color:#white at:{50,50};
@@ -111,7 +111,7 @@ This specular light is not implemented yet in GAMA, only the two others are.
 
 In your OpenGL display, without specifying any light, you will have only one light, with those following properties :
 
-Those values have been chosen in order to have the same visual effect in both OpenGL and java2D displays, when you display 2D objects, and also to have a nice "3D effect" when using the OpenGL displays. We chose the following setting by default: 
+Those values have been chosen in order to have the same visual effect in both 3D and 2D displays, when you display 2D objects, and also to have a nice "3D effect" when using the OpenGL displays. We chose the following setting by default: 
 
 * The ambient light value: rgb(127,127,127,255)
 * diffuse light value: rgb(127,127,127,255)
@@ -133,7 +133,7 @@ In order to add lights, or modifying the existing lights, you have to use the st
 ```
 experiment my_experiment type:gui {
     output {
-	display my_display title: "my_display" type:opengl {
+	display my_display title: "my_display" type:3d {
 	    light "my_light";
 	}
     }
@@ -153,7 +153,7 @@ The ambient light can be set when declaring a light, using the #ambient constant
 ```
 experiment my_experiment type: gui {
     output {
-	display my_display title: "my_display" type: opengl  {
+	display my_display title: "my_display" type: 3d  {
 	    light #ambient intensity: 100;
 	}
     }

@@ -13,7 +13,7 @@ If you aim at reproducibility, you need to reduce as much as possible all the so
   * Set all of GAMA's settings regarding parallelization to false. You can find them in the `Preferences` menu, then under the tab `Execution` at the section `Parallelism` to disable them globally, or you can set them to false only in your experiment with the corresponding variables as shown belown:
 
 ```
-experiment 'any exp' {
+experiment any_exp title: "any exp" {
   init {
 	//Make grids schedule their agents in parallel
 	gama.pref_parallel_grids <- false;

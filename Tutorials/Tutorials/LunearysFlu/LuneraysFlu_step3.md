@@ -91,7 +91,7 @@ experiment main_experiment type: gui {
     output {
     ... //monitor definition
 
-	display map type: opengl{
+	display map type: 3d{
 	    species road aspect: geom;
 	    species building aspect: geom;
 	    species people aspect: circle;			

@@ -43,8 +43,8 @@ To generate automatically the documentation, the GAMA Git version is required. S
 
 Among all the GAMA plugins, the following ones are related to documentation generation:
 
-* `msi.gama.processor`: the java preprocessor is called during java compilation of the various plugins and extract information from the java code and the java annotations. For each plugin it produces the `docGAMA.xml` file in the `gaml` directory.
-* `msi.gama.documentation`: it contains all the java classes needed to gather all the `docGAMA.xml` files and generate wiki, pdf or unit test files.
+* `gama.processor`: the java preprocessor is called during java compilation of the various plugins and extract information from the java code and the java annotations. For each plugin it produces the `docGAMA.xml` file in the `gaml` directory.
+* `gama.documentation`: it contains all the java classes needed to gather all the `docGAMA.xml` files and generate wiki, pdf or unit test files.
 
 In addition, the folder containing the wiki files is required. In the GitHub architecture, the wiki documentation is stored in a separate Git repository `https://github.com/gama-platform/gama.wiki.git`. A local clone of this repository should thus be created:
 
@@ -80,16 +80,16 @@ Note that Latex should be installed in order to be able to generate PDF files. M
 
 ### Configuration
 
-The location where the files are generated (and other constants used by the generator) are defined in the file `msi.gama.documentation/src/msi/gama/doc/util/Constants.java`.
+The location where the files are generated (and other constants used by the generator) are defined in the file `gama.documentation/src/gama/documentation/util/Constants.java`.
 
-The use of Pandoc (path to the application and so on) is defined in the file `msi.gama.documentation/src/msi/gama/doc/util/ConvertToPDF.java`. *This should be changed in the future...*
+The PDF generation relies on Pandoc; its input files (LaTeX style, templates) are located in the `files/input/pandocPDF` folder of the `gama.documentation` plug-in.
 
 
 ### Generated files location
 The generated files are (by default) generated in various locations depending on their type:
 
 * wiki files: they are generated in the plugin `gama.wiki`.
-* pdf file: they are generated in the plugin `msi.gama.documentation`, in the folder `files/gen/pdf`.
+* pdf file: they are generated in the plugin `gama.documentation`, in the folder `files/gen/pdf`.
 * unit test files: they are generated in the plugin `gama.library`, in the folder `models/Tests`.
 
 
@@ -99,7 +99,7 @@ The generated files are (by default) generated in various locations depending on
 The typical workflow to generate the wiki files is as follow:
 
 * Clean and Build all the GAMA projects,
-* Run the `MainGenerateWiki.java` file in the `msi.gama.documentation`,
+* Run the `MainGenerateWiki.java` file in the `gama.documentation`,
 * The wiki files are generated in the `gama.wiki` plugin.
 
 ## Workflow to generate PDF files
@@ -108,8 +108,8 @@ The typical workflow to generate the wiki files is as follow:
 
 * Clean and Build all the GAMA projects,
 * In the file mytemplate.tex, specify the absolute path to your "gama_style.tex" (it should be just next to this file)
-* Run the `MainGeneratePDF.java` file in the `msi.gama.documentation`, accepting all the packages install of latex,
-* The wiki files are generated in the `msi.gama.documentation` plugin.
+* Run the `MainGeneratePDF.java` file in the `gama.documentation`, accepting all the packages install of latex,
+* The wiki files are generated in the `gama.documentation` plugin.
 
 Note that generating the PDF takes a lot of time. Please be patient!
 
@@ -120,7 +120,7 @@ If you want to update the file "gama_style.sty" (for syntax coloration), you hav
 The typical workflow to generate the wiki files is as follow:
 
 * Clean and Build all the GAMA projects,
-* Run the `MainGenerateUnitTest.java` file in the `msi.gama.documentation`,
+* Run the `MainGenerateUnitTest.java` file in the `gama.documentation`,
 * The wiki files are generated in the `gama.library` plugin.
 
 
@@ -147,7 +147,7 @@ After these common main first steps, each generator (wiki, pdf or unit test) per
 
 ### Generate pdf files
 
-The pdf generator uses the table of content (toc) file located in the `files/input/toc` folder (`msi.gama.documetation` plugin) to organize the wiki files in a pdf file.
+The pdf generator uses the table of content (toc) file located in the `files/input/toc` folder (`gama.documentation` plugin) to organize the wiki files in a pdf file.
 
 * `MainGeneratePDF.java` file parsers the toc file and create the associated PDF file using the wiki files associated to each element of the toc. The generation is tuned using files located in the `files/input/pandocPDF` folder.
 
@@ -221,7 +221,7 @@ By default, the `@example` annotation has the following default values:
 
 ### How to document operators
 
-A GAML operator is defined by a Java method annoted by the `@operator` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the operators are defined in the plugin `msi.gama.core` and in the package `msi.gaml.operators`.
+A GAML operator is defined by a Java method annoted by the `@operator` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the operators are defined in the plugin `gama.core` and in the package `gama.gaml.operators`.
 
 The documentation generator will use information from:
 
@@ -235,7 +235,7 @@ The documentation generator will use information from:
 
 ### How to document statements
 
-A GAML statement is defined by a Java class annoted by the `@symbol` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the statements are defined in the plugin `msi.gama.core` and in the package `msi.gaml.statements`.
+A GAML statement is defined by a Java class annoted by the `@symbol` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the statements are defined in the plugin `gama.core` and in the package `gama.gaml.statements`.
 
 The documentation generator will use information from:
 
@@ -246,7 +246,7 @@ The documentation generator will use information from:
 
 ### How to document skills
 
-A GAML skill is defined by a Java class annoted by the `@skill` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the skills are defined in the plugin `msi.gama.core` and in the package `msi.gaml.skills`.
+A GAML skill is defined by a Java class annoted by the `@skill` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the skills are defined in the plugin `gama.core` and in the package `gama.gaml.skills`.
 
 The documentation generator will use information from:
 
@@ -260,10 +260,10 @@ The documentation generator will use information from:
 If you make some modifications in the plugin processor, you have to rebuild the .jar file associated to the processor to take into account the changes.
 Here are the several steps you have to do:
 
-* In the `msi.gama.processor` plugin, click on `Generate Processor.jardesc` (in `processor`)
-* Click on Finish (you can check that `msi.gama.processor` and `ummisco.gama.annotations` are checked).
+* In the `gama.processor` plugin, click on `Generate Processor.jardesc` (in `processor`)
+* Click on Finish (you can check that `gama.processor` and `gama.annotations` are checked).
 Accept the warning popup.
-* It should have changed the `processor / plugins / msi.gama.processor_1.4.0.jar` file.
+* It should have changed the `gama.processor/gama.processor.jar` file.
 * Right-click on the folder `processor` to refresh.
 
 In case some projects have errors after the update of the processor:

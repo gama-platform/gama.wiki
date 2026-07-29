@@ -158,7 +158,7 @@ try {
 
 ## Debug
 
-Main class for debug is in ummisco.gama.dev.utils : [DEBUG](https://github.com/gama-platform/gama/tree/main/gama.dev/src/gama/dev/DEBUG.java) 
+Main class for debug is in `gama.dev` : [DEBUG](https://github.com/gama-platform/gama/tree/main/gama.dev/src/gama/dev/DEBUG.java) 
 
 - To turn GAMA Git version to debug mode change variable of the Debug class like: `GLOBAL_OFF = false`
 
@@ -204,7 +204,7 @@ The main plugin of the GAMA Platform that defines the core functionalities: most
 ### Util
 ***
 
-1. Randomness in Gama: [msi.gama.util.random](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/utils/random)
+1. Randomness in Gama: [gama.api.utils.random](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/utils/random)
 
 GamaRND is the main class that implements Random java class. It has several implementations and is mainly used with RandomUtils that define all the Gaml random operators
 

@@ -129,10 +129,10 @@ experiment SIR_gui type: gui {
     parameter "Recovery time"       var: recovery_time;
 
     output {
-        display Population title: "Population" type: java2D {
+        display Population title: "Population" type: 2d {
             species person aspect: base;
         }
-        display SIR_Chart title: "SIR Chart" type: java2D {
+        display SIR_Chart title: "SIR Chart" type: 2d {
             chart "SIR dynamics" type: series {
                 data "Susceptible" value: nb_susceptible color: #green;
                 data "Infected"    value: nb_infected    color: #red;

@@ -177,7 +177,7 @@ species node_agent {
 
 experiment loadgraph type: gui {
     output {
-	display map type: opengl {
+	display map type: 3d {
 	    species edge_agent;
 	    species node_agent;
 	}

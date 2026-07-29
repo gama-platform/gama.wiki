@@ -45,13 +45,13 @@ experiment explore_model type: batch until: time > 2#h repeat: 2 {
     reflex save_results {
 	ask simulations {
 	    write "proba_leave: " + proba_leave + " infected_rate: " + self.infected_rate;
-	    save [proba_leave, self.infected_rate] type: csv to:"results.csv" rewrite: (int(self) = 0) ? true : false header: true ;
+	    save [proba_leave, self.infected_rate] format: "csv" to:"results.csv" rewrite: (int(self) = 0) ? true : false header: true ;
 	}
     }
 }
 ```
 
-In order to do a deeper investigation, in particular with an external tool, it could be useful to save the values in a file. For this purpose, we use the [`save` statement](Statements#save). In our example, we save a list of values in the csv file (`type: csv`) specified in the `to` facet.
+In order to do a deeper investigation, in particular with an external tool, it could be useful to save the values in a file. For this purpose, we use the [`save` statement](Statements#save). In our example, we save a list of values in the csv file (`format: "csv"`) specified in the `to` facet.
 
 
 ### Calibration

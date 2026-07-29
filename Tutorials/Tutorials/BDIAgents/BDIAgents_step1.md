@@ -62,12 +62,12 @@ global {
 ```
 
 ### display
-We define a display to visualize the market and gold mine agents. We use for that the classic **`species`** keyword. In order to optimize the display, we use an OpenGL display (facet **`type: opengl`**).
+We define a display to visualize the market and gold mine agents. We use for that the classic **`species`** keyword. In order to optimize the display, we use an OpenGL display (facet **`type: 3d`**).
 
 In the **`experiment`** block:
 ```
 output {
-    display map type: opengl {
+    display map type: 3d {
 	species market ;
 	species gold_mine ;
    }

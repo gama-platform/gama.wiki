@@ -69,59 +69,6 @@ In order to know how to load a file, GAMA analyzes its extension. For instance f
 
 Indeed, GAMA integrates specific operators corresponding to different types of files.
 
-
-
-## Table of contents 
-
-* [File Types](#file-types)
-	* [Text File](#text-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [CSV File](#csv-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [Shapefile](#shapefile)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [OSM File](#osm-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [Grid File](#grid-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [Image File](#image-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [SVG File](#svg-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [Property File](#property-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [R File](#r-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [3DS File](#3ds-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-	* [OBJ File](#obj-file)
-		* [Extensions](#extensions)
-		* [Content](#content)
-		* [Operators](#operators)
-
-
-
-
 ## Text File
 ### Extensions
 Here the list of possible extensions for text file:
@@ -235,6 +182,37 @@ Finally, it is possible to check whether a file is a csv file:
 * **is\_csv(op)**: tests whether the operand is a csv file
 
 
+
+## Dataframe File
+### Extensions
+Here the list of possible extensions for dataframe files (introduced in GAMA 2026-06):
+
+  * "csv"
+  * "tsv"
+  * "json"
+  * "xlsx"
+  * "parquet"
+  * "avro"
+
+### Content
+The content of a dataframe file is a [dataframe](DataTypes#dataframe): a tabular structure with named columns. The format is deduced from the file extension.
+For example:
+```
+global {
+	init {
+		dataframe df <- dataframe(dataframe_file("../includes/cities.csv"));
+		write pretty_print(df);
+	}
+}
+```
+
+### Operators
+List of operators related to dataframe files:
+
+  * **dataframe\_file(string path)**: load a file (with an authorized extension) as a dataframe file.
+  * **is\_dataframe(op)**: tests whether the operand is a dataframe file
+
+See [Using Dataframes](UsingDataframes) for the operators available on the resulting dataframe.
 
 ## Shapefile
 Shapefiles are classical GIS data files. A shapefile is not simple file, but a set of several files (source: wikipedia):

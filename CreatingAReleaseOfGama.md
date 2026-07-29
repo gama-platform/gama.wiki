@@ -35,7 +35,7 @@ GAMA is built by Travis-ci.org. There are some triggers for developers to contro
   * "ci clean": used with ci deploy, this trigger remove all old artifacts/features in server's p2 repository
   * "ci docs": tell travis  to regenerate the documentation of operators on wiki page, and update the website githubio
   * "ci release": travis release zip package for OSs and place it on https://github.com/gama-platform/gama/releases/tag/latest
-  * "ci ext": The msi.gama.ext has big size, so it is not rebuilt every time, it will be compiled automatically only when it was changed, Or use this command to force travis to deploy msi.gama.ext
+  * "ci ext": The gama.dependencies has big size, so it is not rebuilt every time, it will be compiled automatically only when it was changed, Or use this command to force the CI to deploy gama.dependencies
   * "ci fullbuild": Full deploy all features/plugins
 
 These instructions above can be used in 2 ways:

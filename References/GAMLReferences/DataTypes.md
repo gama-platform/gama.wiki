@@ -66,6 +66,9 @@ file fileText <- file("../data/cell.Data");
 bool fileTextReadable <- fileText.readable;
 ```
 
+### action
+* **Definition:** the type of values that denote an action or an aspect of a species. It is mainly used internally, e.g. when passing actions as arguments to other actions.
+
 ### agent
 * **Definition:** a generic datatype that represents an agent whatever its actual species.
 * **Built-in attributes:** these attributes are common to any agent of the simulation
@@ -99,6 +102,9 @@ container c  <- list species1;
   * initiator (type = agent): the agent that has initiated this conversation
   * participants (type = list of agents): the list of agents that participate to this conversation
   * ended (type = bool): whether this conversation has ended or not 
+
+### dataframe
+* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-06). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Operators#dataframe-related-operators).
 
 ### date
 * **Definition:** a datatype that represents a date (day, month, year, and time). Any date variable can be created in the model. 2 built-in variables exist in a model: `starting_date` (containing the date at the start of the simulation), `current_date` (the date at the current step of the simulation, it is updated automatically from `starting_date`, `step` and `time`). In addition, the constant `#now` contains the current (real) date. Many operators can be used on dates (such as `+`, `-`, `add_years`...).
@@ -143,6 +149,9 @@ container c  <- list species1;
 * **Note:** date creation format has been defined in an ISO norm. More examples can be found here: [https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns)
 * **See also**: [Date operators](OperatorsAA#date-related-operators)
 
+
+### directory
+* **Definition:** a specific file type for directories (folders). Its contents is the list of the file names contained in the directory.
 
 ###  field
 * **Definition:** Fields are two-dimensional matrices holding float values. They can be easily created from arbitrary sources (grid, raster or DEM files, matrices grids) and of course by hand. The values they hold are accessible by agents like grids are, using their current location. They can be the target of the 'diffuse' statement and can be displayed using the 'mesh' layer definition. As such, they represent a lightweight alternative to grids, as they hold spatialized discrete values without having to build agents, which can be particularly interesting for models with large raster data. Several fields can of course be defined, and it makes sense to define them in the global section as, for the moment, they cover by default the whole environment, exactly like grids, and are created alongside them.
@@ -219,6 +228,12 @@ write(properties(a_string)) // returns a property file which is available for wr
 
 ```
 
+### font
+* **Definition:** represents font objects that can be passed directly as arguments to `draw` statements and text layers. A font is identified by its face name (e.g. `'Helvetica'`), its size in points (e.g. 12) and its style (`#bold`, `#italic`, or an addition of the two). Fonts are created with the `font` operator: `font my_font <- font("Helvetica", 12, #bold);`
+
+### gaml_type
+* **Definition:** the metatype of all types in GAML: its values are the types themselves, as returned for instance by the `type_of` operator.
+
 ### geometry
 * **Definition:** a datatype that represents a vector geometry, i.e. a list of georeferenced points.
 * **Built-in attributes:**
@@ -268,6 +283,12 @@ graph(['a'::345, 'b'::13])  --:  ([b: in[] + out[b::13], a: in[] + out[a::345], 
 graph(a_graph)  --: a_graph
 graph(node1)    --: null
 ```
+
+### image
+* **Definition:** represents ARGB image objects that can be passed directly as arguments to `draw` statements and other similar functions. An image can be created from many different sources: a field, a grid, a file containing an image, and a number of operators allow to apply filters or to combine images. Images can of course be saved on disk. Note that the former `image` **display layer** has been renamed to `picture` to avoid confusion with this type.
+
+### kml
+* **Definition:** a datatype that enables to store objects and to export them into a KML (Keyhole Markup Language) file.
 
 ### list
 * **Definition:** a composite datatype holding an ordered collection of values.
@@ -331,6 +352,9 @@ matrix mat3 <- matrix([["c11","c12","c13"],["c21","c22","c23"]]);
   * emission_timestamp (type = int): the emission time stamp of this message (I.e. at what cycle it has been emitted)
   * recention_timestamp (type = int): the reception time stamp of this message (I.e. at what cycle it has been received)
 
+
+### object
+* **Definition:** an instance of a GAML `class` (introduced in GAMA 2026-06). Contrary to agents, objects are pure data structures: they have no location, no shape and are not scheduled. Objects are created by calling the class constructor: `MyClass my_obj <- MyClass(attr1: value1, attr2: value2);`. See [Classes and Objects](ClassDefinition).
 
 ### pair
 * **Definition:** a datatype holding a key and its associated value.
@@ -416,6 +440,9 @@ rgb test <- rgb(3,5,67);                     // rgb [3,5,67]
 rgb te <- rgb(340);                            // rgb [0,1,84]
 rgb tete <- rgb(["r"::34, "g"::56, "b"::345]); // rgb [34,56,255]
 ```
+
+### skill
+* **Definition:** the meta-type of the skills present in the GAML language. It is mainly used internally; to test whether an agent's species implements a given skill, use the `is_skill` operator, e.g. `bool b <- my_agent is_skill "moving";`.
 
 ### species
 * Definition: a generic datatype that represents a species

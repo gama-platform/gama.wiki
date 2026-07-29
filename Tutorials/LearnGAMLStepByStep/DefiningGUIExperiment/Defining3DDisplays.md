@@ -2,16 +2,16 @@
 
 ## OpenGL display
 
-The use an OpenGL display, we have to define the attribute `type` of the display with `type:opengl` in the chosen `display` of your model (or use the preferences->display windows to use it by default):
+The use an OpenGL display, we have to define the attribute `type` of the display with `type:3d` in the chosen `display` of your model (or use the preferences->display windows to use it by default):
 ```
 output {
-    display DisplayName type: opengl {
+    display DisplayName type: 3d {
         species mySpecies;
     }
 }
 ```
 
-The OpenGL display shares most of the features that the java2D offers and that are described [here](DefiningDisplaysGeneralities). Using 3D display offers much more options to draw and show a simulation. A layer can be positioned and scaled in a 3D world. It is possible to superpose layers on different z value and display different information on the model at different positions on the screen.
+The 3D display shares most of the features that the 2D display offers and that are described [here](DefiningDisplaysGeneralities). Using 3D display offers much more options to draw and show a simulation. A layer can be positioned and scaled in a 3D world. It is possible to superpose layers on different z value and display different information on the model at different positions on the screen.
 
 Most of the features offers by GAMA in 3D can be found as model example in the model library in the [Visualization and User Interaction/3D Visualization](https://github.com/gama-platform/gama/tree/main/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/3D%20Visualization)
 

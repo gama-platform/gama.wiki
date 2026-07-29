@@ -15,7 +15,7 @@ The source code for Gama is downloaded from GitHub using Eclipse by following th
     * Other fields will be automatically filled in.
 ![Source GIT repository](resources/images/developpingExtension/GIT_source_git_repository.png)    
   * In **Branch Selection** windows, 
-    * check the `2024-06` branch
+    * check the `main` branch
     * Next
 
 ![gama_import](https://user-images.githubusercontent.com/55246822/167071984-130df447-fa3b-490e-acdb-32831cf1f970.PNG)  

@@ -227,7 +227,7 @@ Each display can include different layers (like in a GIS):
 * Images: **image** layer\_name file: image\_file;
 * Charts : see later.
 
-Note that it is possible to define a [opengl display](Defining3DDisplays) (for 3D display or just to optimize the display) by using the facet `type: opengl`.
+Note that it is possible to define a [3D display](Defining3DDisplays) (for 3D display or just to optimize the display) by using the facet `type: 3d`.
 
 ```
 output {

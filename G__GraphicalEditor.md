@@ -7,11 +7,11 @@ The graphical editor allows defining a GAMA model through a graphical interface 
 ## Installing the graphical editor
 Using the graphical editor requires to install the graphical modeling plug-in. See [here](InstallingPlugins) for information about plug-ins and their installation.
 
-The graphical editor plug-in is called **Graphical\_modeling** and is directly available from the GAMA update site **https://updates.gama-platform.org/graphical_modeling/1.9.0**
+The graphical editor plug-in is called **Graphical\_modeling** and is directly available from the GAMA update site **https://updates.gama-platform.org/plugin/2026-06**
+
+> **Warning:** the graphical editor plug-in has not been fully tested for GAMA 2026-06 yet.
 
 Note that the graphical editor is still under development. Updates of the plug-in will be added to the GAMA website. After installing the plug-in (and periodically), check for updates for this plug-in: in the "Help" menu, choose "Check for Updates" and install the proposed updates for the graphical modeling plug-in.
-
-
 
 
 ## Creating a first model
@@ -39,17 +39,11 @@ Reaching the **Experimentable** state requires that all errors are eliminated an
 Experiment buttons are updated in real-time to reflect what's in your code. If more than one experiment is defined, corresponding buttons will be displayed in addition to the first one.
 
 
-
-
-
 ## Diagram definition framework
 
 The following figure presents the editing framework:
 
 ![images/graphical_editor/framework.png](resources/images/graphicalEditor/framework.png)
-
-
-
 
 
 ## Features

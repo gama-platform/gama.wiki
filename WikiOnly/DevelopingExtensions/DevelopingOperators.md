@@ -51,4 +51,4 @@ It provides a unified way of attaching documentation to the various GAML element
   * **examples** (set of Strings, empty by default): _an array of String representing some examples or use-cases about how to use this element_.
   * **see** (set of Strings, empty by default): _an array of String representing cross-references to other elements in GAML_.
 
-All these annotations are defined in the `GamlAnnotations.java` file of the `msi.gama.processor` plug-in.
+All these annotations are defined as top-level annotation types in the `gama.annotations` package of the `gama.annotations` plug-in.

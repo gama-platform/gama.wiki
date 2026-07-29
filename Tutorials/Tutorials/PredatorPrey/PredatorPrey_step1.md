@@ -152,7 +152,7 @@ Each display can include different layers (like in a GIS):
 * Images: `image image_file;`
 * Charts: see later.
 
-Note that it is possible to define a [opengl display](Defining3DDisplays) (for 3D display) by using the facet `type: opengl`.
+Note that it is possible to define a [3D display](Defining3DDisplays) (for 3D display) by using the facet `type: 3d`.
 
 In our model, we define a display to draw the `prey` agents.
 ```

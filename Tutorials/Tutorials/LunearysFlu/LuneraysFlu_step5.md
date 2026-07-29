@@ -60,14 +60,14 @@ species people skills:[moving]{
 
 ### output
 
-We define a new display called `view3D` of type `opengl` with the facet `antialias` set to false. Inside this display, we first set a `light` of type `ambient` and with an intensity of 80. We then draw a background image representing the satellite image of the Luneray. Note that GAMA is able to manage world files to georeferenced images. In our case, as a PGW file exists in the includes folder, the satellite image will be well localized in the display. After drawing the background image, we display first the building species with their geom3D aspect, then the road species with their geom3D aspect and finally the people species with their geom3D aspect. Only the people agents will be redrawn at each simulation step.
+We define a new display called `view3D` of type `3d` with the facet `antialias` set to false. Inside this display, we first set a `light` of type `ambient` and with an intensity of 80. We then draw a background image representing the satellite image of the Luneray. Note that GAMA is able to manage world files to georeferenced images. In our case, as a PGW file exists in the includes folder, the satellite image will be well localized in the display. After drawing the background image, we display first the building species with their geom3D aspect, then the road species with their geom3D aspect and finally the people species with their geom3D aspect. Only the people agents will be redrawn at each simulation step.
 
 
 ```
 experiment main_experiment type: gui {
     output {
     // monitor and other displays	
-	display view3D type: opengl antialias: false {
+	display view3D type: 3d antialias: false {
 		light #ambient intensity: 80;
 		picture "../includes/luneray.jpg" refresh: false; 
 		species building aspect: geom3D refresh: false;

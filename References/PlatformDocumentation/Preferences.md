@@ -251,7 +251,7 @@ When you export your preferences, the GAML file will look like the following cod
 ```
 model preferences
 
-experiment 'Display Preferences' type: gui {
+experiment Display_Preferences title: "Display Preferences" type: gui {
 init {
 	//Append the name of simulations to their outputs
 	write sample(gama.pref_append_simulation_name);

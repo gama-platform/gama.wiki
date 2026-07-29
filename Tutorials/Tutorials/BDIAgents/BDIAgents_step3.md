@@ -130,7 +130,7 @@ species socialLinkRepresentation{
 
 experiment{
 ...
-        display socialLinks type: opengl{
+        display socialLinks type: 3d{
 		species socialLinkRepresentation aspect: base;
 	}
 ...

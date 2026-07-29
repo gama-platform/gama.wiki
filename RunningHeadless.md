@@ -76,7 +76,7 @@ For fine-grained control or custom build integrations:
 
 ```bash
 java -cp $GAMA_CLASSPATH -Xms512m -Xmx2048m -Djava.awt.headless=true \
-  org.eclipse.core.launcher.Main -application msi.gama.headless.id4 [options]
+  org.eclipse.core.launcher.Main -application gama.headless.product [options]
 ```
 
 > **Note:** The bash wrapper is strongly recommended. It handles classpath setup, JVM flags, and workspace management for you.

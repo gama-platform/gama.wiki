@@ -29,8 +29,8 @@ make sure you have the `default-jdk` and `default-jre` packages installed and th
 ##### For **Windows**
 make sure you have a `JAVA_HOME` and a `CLASSPATH` environment variable setup, if not you need to create and set them, for example:
 ```bash
-JAVA_HOME="C:\Program Files\Java\OpenJDK17\"
-CLASSPATH="C:\Program Files\Java\OpenJDK17\bin\"
+JAVA_HOME="C:\Program Files\Java\OpenJDK25\"
+CLASSPATH="C:\Program Files\Java\OpenJDK25\bin\"
 ```
 
 ### Set the environment variable `R_HOME`

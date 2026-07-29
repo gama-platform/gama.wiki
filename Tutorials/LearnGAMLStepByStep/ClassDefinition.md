@@ -34,4 +34,4 @@ GAML 2026 introduces the `class` and `object` keywords, bringing full object-ori
 * [Inheritance — Species](Inheritance)
 * [Defining Actions and Behaviors](DefiningActionsAndBehaviors)
 * [Built-in Statements#class](Statements#class)
-* [Built-in Statements#object](Statements#object)
+* [Built-in Statements#object](Statements#class)

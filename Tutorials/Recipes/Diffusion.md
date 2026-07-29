@@ -73,7 +73,7 @@ grid cells height: size width: size {
 
 experiment diffusion type: gui {
     output {
-	display a type: opengl {
+	display a type: 3d {
 	    // Display the grid with elevation
 	    grid cells elevation: phero * 10 triangulation: true;
 	}

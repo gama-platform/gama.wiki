@@ -230,7 +230,7 @@ species macro_species {
 
 experiment MyExperiment type: gui {
     output {
-	display MyDisplay type: java2D {
+	display MyDisplay type: 2d {
 	    species macro_species aspect: base;
 	    species micro_species aspect: base;
 	}

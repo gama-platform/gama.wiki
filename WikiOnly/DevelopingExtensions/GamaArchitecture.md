@@ -50,51 +50,37 @@ Minimal configuration projects dependencies:
 
 ## Optional Plugins
 
-### Plugins present in the release version
-From this minimal configuration, it is possible to add some features. Here is the list of the plugins installed by default in the release version, with the current naming:
+### Extension plugins present in the release version
+From this minimal configuration, it is possible to add some features. Here is the list of the extension plugins installed by default in the release version:
 
-  * `idees.gama.mapcomparison` : Contains some useful tools to do map comparison
-  * `gama.extension.fipa` : Provides some operators for communication between agents, using the FIPA standards
-  * `gama.headless` : Enables running simulations in console mode
-  * `gama.extension.traffic` : Provides operators and skills for traffic simulation
-  * `gama.extension.physics` : Physics engine, collision modelling, using the library JBullet
-  * `gama.extension.maths` : Solving differential equations, using Euler methods and Runge Kutta
-  * `gama.extension.database` : Provides database manipulation tools, using SQL requests
-  * `irit.gaml.extensions.test` : Adds unit test statements
-  * `gama.ui.display.opengl` : Provides a 3D visualization using OpenGL
-  * `simtools.gamanalyzer.fr` : Adds tools for the analysis of several execution results of a simulation
-  * `dream.gama.opengis` : Used to load some geographic information data from online GIS servers
-  * `simtools.graphanalysis.fr` : Advanced graph operators
-
-### Plugins not present by default in the release version
-Some other plugins are not present by default in the release version (because their use is very specific), but it is possible to install them through features. Here is the list of those plugins, rewritten with the current naming when an equivalent exists:
-
-  * `idees.gama.weka` : Data-mining operators, using the library Weka
+  * `gama.extension.batch` : Exploration and calibration methods for batch experiments
   * `gama.extension.bdi` : Architecture for using the Belief-Desire-Intention software model
+  * `gama.extension.database` : Provides database manipulation tools, using SQL requests
+  * `gama.extension.fipa` : Provides some operators for communication between agents, using the FIPA standards
+  * `gama.extension.image` : Image type and image manipulation operators
+  * `gama.extension.maths` : Solving differential equations, using Euler methods and Runge Kutta
+  * `gama.extension.network` : Network communication between simulations and external programs
+  * `gama.extension.pedestrian` : Skills for pedestrian movement modeling
+  * `gama.extension.physics` : Physics engine, collision modelling
+  * `gama.extension.serialize` : Serialization, save and restore of agents and simulations
   * `gama.extension.sound` : Use of sound in simulations
   * `gama.extension.stats` : Advanced statistics operators
-  * `ummisco.gama.communicator` : Communication between several instances of GAMA
-  * `ummisco.gaml.extensions.rjava` : Adding the R language into GAMA for data mining
+  * `gama.extension.traffic` : Provides operators and skills for traffic simulation
+
+The display back-ends are provided by dedicated UI plugins:
+
+  * `gama.ui.display.java2d` : 2D visualization using Java2D
+  * `gama.ui.display.opengl` : 3D visualization using OpenGL
+  * `gama.ui.display.opengl4` : The new 3D rendering engine based on the OpenGL 4.1 Core Profile (shader-based)
+
+### Community plugins not present in the release version
+Community-maintained plugins (R connector, Weka, Matlab, etc.) are developed in separate repositories, primarily under the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), and can be installed separately. See [Using extensions](Using-extensions).
 
 ### Plugins not designated to be in the release version
 Other plugins will never be on the released version, and will never be loaded during the GAMA execution. They are just used in the developer version:
 
   * `gama.documentation` : Generates the documentation automatically in wiki form (and also a PDF file)
-
-## Unmaintained projects
-
-Some other projects are still in the git repository in case they need work one day, but they are either unfinished, obsolete, or used in very rare situations. They are not delivered in release versions. Here is the list:
-
-  * `cenres.gaml.extensions.hydro` : Provides tools to create hydrology models
-  * `msi.gaml.extensions.traffic2d` : Provides tools for traffic in 2 dimensions (deprecated, replaced by `gama.extension.traffic`)
-  * `msi.gaml.extensions.humainmoving` : Provides a skill to represent human movement
-  * `ummisco.gama.gpu` : Computation directly on the GPU for more efficiency. Results were not conclusive, slower than using CPU
-  * `msi.gama.hpc` : High Performance Computing to execute GAMA simulations on several computers
-  * `msi.gaml.extensions.cplex` : Originally designed to be able to run CPLEX functions in GAMA. The CPLEX library is proprietary, so it cannot be delivered in the project. Instead, a stub `cplex.jar` is used and can be replaced by the real one
-  * `irit.maelia.gaml.additions` : Used for the project "Maelia". Provides the possibility to represent the computing time in a simulation
-  * `msi.gama.display.web` : Originally designed to run some GAMA simulations in a browser, inside GAMA application, using WebGL. Does not work for the moment
-  * `ummisco.miro.extension` : Once used for the "miro" project, no longer used
-  * `ummisco.miro.extension.traffic` : Once used for the "miro" project, no longer used
+  * `gama.dev` : Development utilities (debugging, benchmarking helpers)
 
 ## Features
 

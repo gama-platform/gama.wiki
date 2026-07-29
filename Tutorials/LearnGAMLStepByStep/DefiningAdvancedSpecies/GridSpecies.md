@@ -164,7 +164,7 @@ You can easily display your grid in your experiment as followed:
 ```
 experiment MyExperiment type: gui {
     output {
-        display MyDisplay type: opengl {
+        display MyDisplay type: 3d {
             grid MyGrid;
         }
     }
@@ -174,7 +174,7 @@ experiment MyExperiment type: gui {
 The grid will be displayed, using the color you defined for each cell (with the `color` built-in attribute). You can also show the border of each cell by using the facet `lines` and choosing a color:
 
 ```
-display MyDisplay type: opengl {
+display MyDisplay type: 3d {
     grid MyGrid lines: #black;
 }
 ```
@@ -193,7 +193,7 @@ grid MyGrid {
 
 experiment MyExperiment type: gui {
     output {
-        display MyDisplay type: opengl {
+        display MyDisplay type: 3d {
             species MyGrid aspect: firstAspect;
         }
     }
@@ -341,7 +341,7 @@ grid my_grid width:30 height:30 {
 
 experiment MyExperiment type: gui {
     output {
-        display MyDisplay type: java2D {
+        display MyDisplay type: 2d {
             grid my_grid lines: #black;
             species my_species aspect: default; 
         }

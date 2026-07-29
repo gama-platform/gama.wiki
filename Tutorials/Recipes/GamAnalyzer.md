@@ -3,7 +3,7 @@
 ## Install
 
 Go to Git View -> Click on Import Projects
-Add the dependencies in ummisco.gama.feature.dependencies
+Add the dependencies in `gama.feature.dependencies`
 
 GamAnalyzer is a tool to monitor several multi-agents simulation
 

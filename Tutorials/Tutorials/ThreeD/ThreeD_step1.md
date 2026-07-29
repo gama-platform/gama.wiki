@@ -74,7 +74,7 @@ experiment Tuto3D type: gui {
 In our model, we define a display to draw the `cell` agents in a 3D environment.
 ```
 output {
-    display View1 type:opengl {
+    display View1 type:3d {
         species cell;
     }
 }

@@ -39,7 +39,7 @@ In this section we will be creating a class "FirstClass", that is included in a 
       
 ## Using Annotations to define class as a skill
 
-Annotations are used to link Java methods and classes to GAML language. Note that GAMA annotations are classes defined into the `msi.gama.precompiler.GamlAnnotations` class.
+Annotations are used to link Java methods and classes to GAML language. Note that GAMA annotations are top-level annotation types defined in the `gama.annotations` package (of the `gama.annotations` plug-in).
 
 We need to tell GAMA that our class "FirstSkill" will be used as skill. To do that we will use Annotation in writing the code of the class. The annotations for skill is described as follows:
 
@@ -67,14 +67,14 @@ In line 3, a red broken line under the skill word can be seen. This is an error 
 
 
 
-To correct this error, we take the suggestion of importing 'skill' (msi.gama.precompiler.GamaAnnotations). Click on this option.
+To correct this error, we take the suggestion of importing 'skill' (`gama.annotations.skill`). Click on this option.
 
 ![Annotation 2023-04-21 074953_importskill](https://user-images.githubusercontent.com/4437331/233551037-ab339f1c-be52-42d9-8f33-f2b11f21cc3b.png)
 
 
 
 
-It is a good practice to define all the names of plugins/actions/variables in the IKeyword class, which is located in the plugin msi.gama.common.interfaces.IKeyword.java.
+It is a good practice to define all the names of plugins/actions/variables in the IKeyword class, which is located at `gama.annotations.constants.IKeyword` (in the `gama.annotations` plug-in).
 
 In this class you can define a string variable which contain the name of your plugin.
 
@@ -287,7 +287,7 @@ It provides a unified way of attaching documentation to the various GAML element
   * **examples** (set of Strings, empty by default): _an array of String representing some examples or use-cases about how to use this element_.
   * **see** (set of Strings, empty by default): _an array of String representing cross-references to other elements in GAML_.
 
-All these annotations are defined in the `GamlAnnotations.java` file of the `msi.gama.processor` plug-in.
+All these annotations are defined as top-level annotation types in the `gama.annotations` package of the `gama.annotations` plug-in.
 
 
 
@@ -296,19 +296,19 @@ All these annotations are defined in the `GamlAnnotations.java` file of the `msi
 ```java
 package skills;
 
-import msi.gama.common.interfaces.IKeyword;
-import msi.gama.metamodel.agent.IAgent;
-import msi.gama.precompiler.GamlAnnotations.action;
-import msi.gama.precompiler.GamlAnnotations.arg;
-import msi.gama.precompiler.GamlAnnotations.doc;
-import msi.gama.precompiler.GamlAnnotations.getter;
-import msi.gama.precompiler.GamlAnnotations.setter;
-import msi.gama.precompiler.GamlAnnotations.skill;
-import msi.gama.precompiler.GamlAnnotations.variable;
-import msi.gama.precompiler.GamlAnnotations.vars;
-import msi.gama.runtime.IScope;
-import msi.gaml.skills.Skill;
-import msi.gaml.types.IType;
+import gama.annotations.constants.IKeyword;
+import gama.api.kernel.agent.IAgent;
+import gama.annotations.action;
+import gama.annotations.arg;
+import gama.annotations.doc;
+import gama.annotations.getter;
+import gama.annotations.setter;
+import gama.annotations.skill;
+import gama.annotations.variable;
+import gama.annotations.vars;
+import gama.api.runtime.scope.IScope;
+import gama.api.kernel.skill.Skill;
+import gama.api.gaml.types.IType;
 
 @vars({
 	  @variable(name = IKeyword.FIRST_VARIABLE, type = IType.INT, init = "1"),
