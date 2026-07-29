@@ -7,16 +7,6 @@ A grid is a particular species of agents. Indeed, a grid is a set of agents that
 However, contrary to regular species, **grid agents are created automatically at the beginning of the simulation**. It is thus not necessary to use the `create` statement to create them.
 Moreover, in addition to classic built-in variables, `grid` comes with a set of additional built-in variables.
 
-## Index
-
-* [Declaration](#declaration)
-* [Built-in attributes](#built-in-attributes)
-* [Access to a cell](#access-to-a-cell)
-* [Display grid](#display-grid)
-* [Grid from a matrix](#grid-from-a-matrix)
-* [Example](#example)
-
-
 ## Declaration
 
 Instead of using the `species` keyword, use the keyword `grid` to declare a grid species. The grid species has exactly the same facets as the regular species, plus some others.
@@ -100,7 +90,6 @@ grid my_grid {
 ### `grid_value`
 The **`grid_value`** built-in variable is used when initializing a grid from grid file (see later). It contains the value stored in the data file for the associated cell. It is also used for the 3D representation of DEM. 
 
-
 ### "Missing" attribute
 
 [//]: # (keyword|operator_inside)
@@ -112,7 +101,6 @@ This information is not stored in the agent, but can be computed using the `insi
         list<bug> bugs_inside-> bug inside self;
    }
 ```
-
 
 ## Access to a cell
 
@@ -155,7 +143,6 @@ global {
 
 grid cell width: 10 height: 10 neighbors: 4 { }
 ```
-
 
 ## Display Grid
 

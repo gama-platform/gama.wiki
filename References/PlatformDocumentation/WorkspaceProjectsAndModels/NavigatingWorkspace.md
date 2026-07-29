@@ -4,26 +4,11 @@ All the models that you edit or run using GAMA are accessible from a central loc
 
 ![Overview of GAMA user interface: highlight on the mode Navigator.](resources/images/workspaceProjectsAndModels/navigator_first.png)
 
-## Table of contents 
-
-* [Navigating in the Workspace](#navigating-in-the-workspace)
-  * [Status of projects and models](#status-of-projects-and-models)
-  * [The Different Categories of Models](#the-different-categories-of-models)
-    * [Library models](#library-models)
-    * [Plugin models](#plugin-models)
-    * [Test models](#test-models)
-    * [User models](#user-models)
-  * [Inspect Models](#inspect-models)
-  * [Moving Models Around](#moving-models-around)
-  * [Closing and Deleting Projects](#closing-and-deleting-projects)
-
-
 ## Status of projects and models
 
 All the projects and models have an icon with a red or green circle on it. This eases to locate models containing **compilation errors** (red circle) and projects that have been successfully validated (green circle).
 
 ![Projects with and without errors.](resources/images/workspaceProjectsAndModels/navigator_error.png)
-
 
 ## The Different Categories of Models
 
@@ -53,11 +38,9 @@ It may happen, on some occasions, that the library of models is not synchronized
 
 ![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
-
 To look up for a particular model in the library, users can use the "Find model..." search bar, which allows looking for models by their title (for example, models containing "BDI" in the example below).
 
 ![Search for models containing BDI in their name.](resources/images/workspaceProjectsAndModels/navigator_menu_search.png)
-
 
 ### Plugin models
 
@@ -67,11 +50,9 @@ This category represents the models that are related to a specific plugin (addit
 
 When you [add an additional plugin extending the GAML language](InstallingPlugins) is added, a new project can be added to this category.
 
-
 ## Test models
 
 These models are unit tests for the GAML language: they aim at testing each element of the language to check whether they produce the expected result. The aim is to avoid regression after evolutions of the software. [They can be run](ValidationOfModels) from the validation view.
-
 
 ### User models
 
@@ -80,7 +61,6 @@ This category regroups all the projects that have been [created](GamlEditorGener
 Model files, although it is by no means mandatory, usually reside in a sub-folder of the project called `models`. Similarly, all the test models are located in the `tests` folder.
 
 ![Classical architecture of a project.](resources/images/workspaceProjectsAndModels/navigator_user_expanded.png)
-
 
 ## Inspect Models
 
@@ -107,13 +87,10 @@ Each model is presented as a node in the navigation workspace, including _Experi
 
 ![Experiment buttons that can launch experiments from the Navigator.](resources/images/workspaceProjectsAndModels/navigator_experiments.png)
 
-
-
 ## Moving Models Around
 Model files, as well as resources, or even complete projects, can be moved around between the "Models Library"/"Plugin Models" and "Users Models" categories, or within them, directly in the _Navigator_. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the "Models Library", can perfectly be copied and then pasted in a project in the "Users Model". This local copy in the workspace can then be further edited by the user without altering the original one.
 
 ![Copy and paste a model anywhere in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png)
-
 
 ## Closing and Deleting Projects
 Users can choose to get rid of old projects by either **closing** or **deleting** them. Closing a project means that it will still reside in the workspace (and be still visible, although a bit differently, in the _Navigator_) but its model(s) won't participate to the build process and won't be displayable until the project is opened again.

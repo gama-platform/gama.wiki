@@ -10,19 +10,6 @@ Using a graph in a model enables to easily show and manage interactions between 
 
 A graph is a concept that has several implementations in GAML: (i) it can be a  datatype (`graph`), that can be created from a road shapefile (e.g. using `as_edge_graph`), (ii) it can be implemented as node and edge species,and (iii) it is a `topology`, i.e. an organisation of agents that influences the way distance and neighborhood is computed.
 
-## Index
-
-* [Declaration](#declaration)
-  * [Declare a graph with handmade agents](#declare-a-graph-with-handmade-agents)
-  * [Declare a graph by using an geometry file](#declare-a-graph-by-using-an-geometry-file)
-  * [Declare a graph with nodes and edges](#declare-a-graph-with-nodes-and-edges)
-* [Useful operators with graph](#useful-operators-with-graph)
-  * [Knowing the degree of a node](#knowing-the-degree-of-a-node)
-  * [Get the neighbors of a node](#get-the-neighbors-of-a-node)
-  * [Compute the shortest path](#compute-the-shortest-path)
-  * [Control the weight in graph](#control-the-weight-in-graph)
-* [Example](#example)
-
 ## Declaration
 
 ### Declare a graph with handmade agents

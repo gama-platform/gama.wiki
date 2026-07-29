@@ -28,21 +28,6 @@ GAMA integrates several agent control architectures that can be used in addition
 
 An [exhaustive list of the architectures available with GAMA](BuiltInArchitectures) provides all the variables and additional actions provided by an architecture.
 
-
-## Index
-
-* [Finite State Machine](#finite-state-machine)
-  * [Declaration](#declaration)
-  * [`state` statement](#state-statement)
-* [Task Based](#task-based)
-  * [Declaration](#declaration)
-  * [`task`](#task-statement)
-* [User Control Architecture](#user-control-architectures)
-  * [user_only, user_first, user_last](#user_only-user_first-user_last)
-  * [Additional attribute](#additional-attribute)
-  * [user_panel](#user_panel)
-* [Other Control Architectures](#other-control-architectures)
-
 [//]: # (startConcept|finite_state_machine)
 [//]: # (keyword|architecture_fsm)
 [//]: # (keyword|concept_fsm)
@@ -162,9 +147,7 @@ GAMA integrated several **task-based** control architectures. Species can define
 * `sorted_tasks`: in this architecture, the tasks are all executed in the order specified by their weights (biggest first)
 * `probabilistic_tasks`: this architecture uses the weights as a support for making a weighted probabilistic choice among the different tasks. If all tasks have the same weight, one is randomly chosen each step.
 
-
 ### Declaration
-
 
 Using one of the task architectures for a species requires to use the **control** facet:
 
@@ -174,21 +157,17 @@ species dummy control: weighted_tasks {
 }
 ```
 
-
 ```
 species dummy control: sorted_tasks {
    ...
 }
 ```
 
-
 ```
 species dummy control: probabilistic_tasks {
    ...
 }
 ```
-
-
 
 ### `task` statement
 
@@ -377,8 +356,6 @@ The panel marked with the `initial: true` facet will be the one run first when t
 
 A special panel called `user_init` will be invoked only once when initializing the agent if it is defined.
 If no panel is described or if all panels are empty (i.e. no `user_command`), the control view is never invoked. If the control is said to be `user_only`, the agent will then not run any of its behaviors.
-
-
 
 [//]: # (endConcept|user_control_architecture)
 

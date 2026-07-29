@@ -2,14 +2,6 @@
 
 Running GAMA for the first time requires that you launch the application (`Gama.app` on MacOS X, `Gama.exe` on Windows, `Gama` on Linux, located in the folder called `GAMA_VERSION.NUMBER_YOUR_OS_NAME` once you have unzipped the downloaded archive). In case you are unable to launch the application, or if error messages appear, please refer to the [installation](Installation) or [troubleshooting](Troubleshooting) instructions.
 
-## Table of contents 
-
-* [Launching GAMA](#launching-gama)
-  * [Launching the Application](#launching-the-application)
-  * [Launching the Application from the command line](#launching-the-application-from-the-command-line)
-  * [Choosing a Workspace](#choosing-a-workspace)
-  * [Welcome Page](#welcome-page)
-
 ## Launching the Application
 
 The extraction of the downloaded archive provides:
@@ -18,7 +10,6 @@ The extraction of the downloaded archive provides:
 * on Windows and Linux: a folder named `main_YOUR_OS_NAME` containing, among many other files and folders, the `Gama.exe` file (for Windows) and `Gama` (for Linux).
 
 Running GAMA requires that you launch the application file (`Gama.app` on Mac OS X, `Gama.exe` on Windows, `Gama` on Linux) by double-clicking on them or from a terminal.
-
 
 ## Launching the Application from the command line
 
@@ -31,7 +22,6 @@ Note that GAMA can also be launched in two different other ways:
 * `Gama path_to_a_model_file#experiment_name_or_number` on Linux
 * `Gama.exe path_to_a_model_file#experiment_name_or_number` on Windows
 
-
 ## Choosing a Workspace
 Past the splash screen, GAMA will ask you to choose a workspace in which to store your models and their associated data and settings. The workspace can be any folder in your filesystem on which you have read/write privileges. If you want GAMA to remember your choice next time you run it (it can be handy if you run Gama from the command line), simply check the corresponding option. If this dialog does not show up when launching GAMA, it probably means that you inherit from an older workspace used with a previous GAMA version (and still "remembered"). In that case, a warning will be produced to indicate that the model library is out of date, offering you the possibility to create a new workspace.
 
@@ -43,12 +33,9 @@ When you try to choose a workspace used with a previous of GAMA, the following p
 
 ![Pop-up that appears when the user chooses a folder used as a workspace in a previous version of GAMA.](resources/images/installationAndLaunching/2.workspace_choice3.png)
 
-
 The following pop-up appears when the user wants to create a new workspace in a folder that does not exist. Click on OK to create the folder and set this new folder as the GAMA workspace.
 
 ![Pop-up that appears when the user wants to create a new workspace. Click on OK.](resources/images/installationAndLaunching/2.workspace_choice2.png)
-
-
 
 ## Welcome Page
 As soon as the workspace is created, GAMA will open and you will be presented with its **first window**. GAMA is based on [Eclipse](http://www.eclipse.org) and reuses most of its visual metaphors for organizing the work of the modeler. The main window is then composed of several **parts**, which can be **views** or **editors**, and are organized in a **perspective**. GAMA proposes 2 main perspectives: _Modeling_, dedicated to the creation of models, and _Simulation_, dedicated to their execution and exploration. Other perspectives are available if you use shared models.

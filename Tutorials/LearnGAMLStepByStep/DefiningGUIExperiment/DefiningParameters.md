@@ -5,11 +5,6 @@
 
 When playing a simulation, you have the possibility to define input parameters, in order to change them and replay the simulation. Defining parameters allows to make the value of a global variable definable by the user through the user graphic interface.
 
-## Index
-
-* [Defining parameters](#defining-parameters)
-* [Additional facets](#additional-facets)
-
 ## Defining parameters
 
 You need to define your parameter within the experiment using the `parameter` statement. First, specify the name of your parameter, then indicate the name of the global variable using the `var` facet.

@@ -3,13 +3,6 @@
 
 In this part, we will learn how interactions between agents works. We will also present you a bunch of operators useful for your modelling. 
 
-## Index
-
-* [The ask statement](#the-ask-statement)
-* [Pseudo variables](#pseudo-variables)
-* [Some useful interaction operators](#some-useful-interaction-operators)
-* [Example](#example)
-
 ## The ask statement
 
 [//]: # (keyword|statement_ask)

@@ -2,23 +2,6 @@
 
 GAMA provides you the possibility to represent and simulate the diffusion of a variable through a grid topology. 
 
-## Index
-
-* [Diffuse statement](#diffuse-statement)
-* [Diffusion with matrix](#diffusion-with-matrix)
-  * [Diffusion matrix](#diffusion-matrix)
-  * [Gradient matrix](#gradient-matrix)
-  * [Compute multiple propagations at the same step](#compute-multiple-propagations-at-the-same-step)
-  * [Executing several diffusion matrix](#execution-several-diffusion-matrix)
-* [Diffusion with parameters](#diffusion-with-parameters)
-* [Computation methods](#computation-methods)
-  * [Convolution](#convolution)
-  * [Dot Product](#dot-product)
-* [Use mask](#using-mask)
-  * [Generalities](#generalities)
-  * [Tips](#tips)
-* [Pseudo code](#pseudo-code)
-
 ## Diffuse statement
 
 The statement to use for the diffusion is `diffuse`. It has to be used in a `grid` species. The `diffuse` uses the following facets:
@@ -131,7 +114,6 @@ Here are some matrix examples with gradient propagation:
 ![Examples of gradient diffusions with one and several sources.](resources/images/recipes/uniform_gradient.png)
 
 ![Examples of irregular gradient diffusions.](resources/images/recipes/irregular_gradient.png)
-
 
 ### Compute multiple propagations at the same step
 

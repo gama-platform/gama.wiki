@@ -1,29 +1,5 @@
 # Generation of the documentation
 
-## Table of contents 
-
-* [Requirements](#requirements)
-	* [Configuration](#configuration)
-	* [Generated files location](#generated-files-location)
-* [Workflow to generate wiki files](#workflow-to-generate-wiki-files)
-* [Workflow to generate PDF files](#workflow-to-generate-pdf-files)
-* [Workflow to generate unit tests](#workflow-to-generate-unit-tests)
-* [Main internal steps](#main-internal-steps)
-	* [Generate wiki files](#generate-wiki-files)
-	* [Generate pdf files](#generate-pdf-files)
-	* [Generate unit test files](#generate-unit-test-files)
-* [How to document](#how-to-document)
-	* [The @doc annotation](#the-doc-annotation)
-	* [the @example annotation](#the-example-annotation)
-	* [How to document operators](#how-to-document-operators)
-	* [How to document statements](#how-to-document-statements)
-	* [How to document skills](#how-to-document-skills)
-* [How to change the processor](#how-to-change-the-processor)
-* [General workflow of file generation](#general-workflow-of-file-generation)
-
-
-# Documentation
-
 The GAMA documentation comes in 2 formats: a set of wiki files availaible from the wiki section of the GitHub website and a PDF file. The PDF file is produced from the wiki files.
 
 In the wiki files, some are hand-written by the GAMA community and some others are generated automatically from the Java code and the associated java annotations.
@@ -34,8 +10,6 @@ The section summarizes:
 * how to generate the PDF documentation,
 * how to generate the unit tests from the java annotations, 
 * how to add documentation in the java code.
-
-
 
 ## Requirements
 
@@ -77,13 +51,11 @@ Follow the [Pandoc installation instructions to install it](http://pandoc.org/in
 
 Note that Latex should be installed in order to be able to generate PDF files. Make sure you have already installed [Miktex](http://miktex.org/download) (for OS Windows and Mac). Specify the path to the miktex folder in the file "Constants.java", in the static constant `CMD_PDFLATEX` : "_yourAbsolutePathToMiktex/pdflatex_".
 
-
 ### Configuration
 
 The location where the files are generated (and other constants used by the generator) are defined in the file `gama.documentation/src/gama/documentation/util/Constants.java`.
 
 The PDF generation relies on Pandoc; its input files (LaTeX style, templates) are located in the `files/input/pandocPDF` folder of the `gama.documentation` plug-in.
-
 
 ### Generated files location
 The generated files are (by default) generated in various locations depending on their type:
@@ -91,8 +63,6 @@ The generated files are (by default) generated in various locations depending on
 * wiki files: they are generated in the plugin `gama.wiki`.
 * pdf file: they are generated in the plugin `gama.documentation`, in the folder `files/gen/pdf`.
 * unit test files: they are generated in the plugin `gama.library`, in the folder `models/Tests`.
-
-
 
 ## Workflow to generate wiki files
 
@@ -122,7 +92,6 @@ The typical workflow to generate the wiki files is as follow:
 * Clean and Build all the GAMA projects,
 * Run the `MainGenerateUnitTest.java` file in the `gama.documentation`,
 * The wiki files are generated in the `gama.library` plugin.
-
 
 ## Main internal steps
 
@@ -218,7 +187,6 @@ By default, the `@example` annotation has the following default values:
 * `test` = `true`, meaning that the content of value will be tested to the content of equals,
 * `isPattern` = `false`.
 
-
 ### How to document operators
 
 A GAML operator is defined by a Java method annoted by the `@operator` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the operators are defined in the plugin `gama.core` and in the package `gama.gaml.operators`.
@@ -254,7 +222,6 @@ The documentation generator will use information from:
 * `@vars` annotation (each var can contain a documentation in a `@doc` annotation),
 * `@doc` annotation
 
-
 ## How to change the processor
 
 If you make some modifications in the plugin processor, you have to rebuild the .jar file associated to the processor to take into account the changes.
@@ -270,7 +237,6 @@ In case some projects have errors after the update of the processor:
 * Clean and build the projects
 * Close Eclipse and reopen it and clean and build the projects
 * Check that Eclipse has been launched with the same JVM as GAMA. To this purpose, have a look at `Eclipse  / About Eclipse`, `Installation details` and check the java version (i.e. after the -vm option). If it does not fit with the one used for eclipse  plugin, change it (in  the `eclipse.ini` file.
-
 
 # General workflow of file generation
 

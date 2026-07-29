@@ -2,13 +2,6 @@
 
 It is possible, and actually common, to store different projects/models in different workspaces and to tell GAMA to switch between these workspaces. Doing so involves being able to create one or several new workspace locations (even if GAMA has been told to [remember](Launching#Choosing_a_Workspace) the current one) and being able to easily switch between them.
 
-## Table of contents 
-
-* [Changing Workspace](#changing-workspace)
-  * [Switching to another Workspace](#switching-to-another-workspace)
-  * [Cloning the Current Workspace](#cloning-the-current-workspace)
-
-
 ## Switching to another Workspace
 This process is similar to the [choice of the workspace location](Launching#Choosing_a_Workspace) when GAMA is launched for the first time. The only preliminary step is to invoke the appropriate command ("Switch Workspace") from the "File" menu.
 
@@ -20,7 +13,6 @@ In the dialog that appears, the current workspace location should already be ent
 
 Notice that, when GAMA restarts and that you have not ticked "Remember workspace", GAMA will ask you again the workspace (just as when you launch GAMA).
 
-
 ## Cloning the Current Workspace
 Another possibility, if you have models in your current workspace that you would like to keep in the new one (and that you do not want to [import](ImportingModels) one by one after switching workspace), or if you change workspace because you suspect the current one is corrupted, or outdated, etc. but you still want to keep your models, is to **clone** the current workspace into a new (or existing) one.
 
@@ -30,16 +22,13 @@ This can be done by entering the new workspace location and choosing "Clone curr
 
 ![Dialog box to choose to clone the current workspace in the path specified in the text field GAMA Workspace.](resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png)
 
-
 If the new location does not exist, GAMA will ask you to confirm the creation and cloning using a specific dialog box. Dismissing it will cancel the operation.
 
 ![Dialog box waiting for the user to confirm he/she wants to clone the current workspace in a new workspace.](resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png)
 
-
 If the new location is already the location of an existing workspace, another confirmation dialog is produced. **It is important to note that all projects in the target workspace will be erased and replaced by the projects in the current workspace if you proceed**. Dismissing it will cancel the operation.
 
 ![Dialog box waiting for the user to confirm it want to clone and thus override an existing workspace.](resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png) 
-
 
 There are two cases where cloning is not accepted. The first one is when the user tries to clone the current workspace into itself (i.e. the new location is the same as the current location).
 

@@ -7,16 +7,6 @@ To add these capabilities to the chosen species, the modeler needs to attach the
 The exhaustive list of available Communication Acts and Interaction Protocols is available from the technical description of the [`fipa` skill page](BuiltInSkills#fipa).
 Examples can be found in the model library bundled with GAMA (`Plugin models / FIPA Skill`).
 
-## Table of Contents
-  * [Main steps to create a conversation using FIPA Communication Acts and Interaction Protocols](UsingFIPAACL#main-steps-to-create-a-conversation-using-fipa-communication-acts-and-interaction-protocols)
-  * [Attach the fipa skill to a species](UsingFIPAACL#initiate-a-conversation)
-  * [Initiate a conversation](UsingFIPAACL#initiate-a-conversation)
-  * [Receive messages](UsingFIPAACL#receive-messages)
-  * [Reply to a received message](UsingFIPAACL#reply-to-a-received-message)
-  * [The `message` data type](UsingFIPAACL#the-message-data-type)
-  * [The `conversation` data type](UsingFIPAACL#the-conversation-data-type)
-
-
 ## Main steps to create a conversation using FIPA Communication Acts and Interaction Protocols
 
 1. Attach the skill `fipa` to the agents' species that need to use Communication Acts 
@@ -48,7 +38,6 @@ This skill adds to every agent of the species:
   * `end_conversation` that replies a message with an 'end_conversation' performative message. This message marks the end of a conversation. In a 'no-protocol' conversation, it is the responsibility of the modeler to explicitly send this message to mark the end of a conversation/interaction protocol.
   * `reply` that replies a message. This action should be only used to reply a message in a 'no-protocol' conversation and with a 'user-defined performative'. For performatives supported by GAMA, please use the 'action' with the same name as the 'performative'. For example, to reply a message with a 'request' performative message, the modeler should use the 'request' action.
 
-
 ## Initiate a conversation
 
 An interaction using an Interaction Protocol starts with the creation of a conversation by an agent, using the `start_conversation` action.
@@ -69,7 +58,6 @@ Each agent (with the `fipa` skill) is provided with several "mailbox" attributes
 Receiving a message consists thus in looking at each message from the mailbox, and acting in accordance with its contents, participants...
 
 Important remark: once the `contents` field of a received message has been read, it is removed from all the lists it appears in.
-
 
 ```
 species Initiator skills: [fipa] {	
@@ -119,7 +107,6 @@ In the case of a 'no-protocol conversation', it is the responsibility of the mod
 
 When a conversation ends, it is automatically removed from the list `conversations`.   
 
-
 ## The `message` type
 
 The agents' mailbox is defined as a list of messages. Each message is a GAML object of type `message`. An exhaustive description of this type is provided in the dedicated [GAML Data Types page](DataTypes#message).
@@ -130,7 +117,6 @@ A `message` object is defined by a set of several fields, such as:
 * `unread` (type `bool`): specify whether the message has been read.
 * `emission_timestamp` (type `int`)
 * `recention_timestamp` (type `int`)
-
 
 ## The `conversation` data type
 

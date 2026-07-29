@@ -2,18 +2,6 @@
 
 The GAML Editor provides some tools to make the editing easier, covering a lot of functionalities, such as tools for changes of visualization, tools for navigation through your model, tools to format your code, or also tools to help you to find the correct keywords to use in a given context. Some can be accessed directly from the toolbar on top of the editor, but most of the tools are available in the menu "Model", **that is only available when the GAML editor is active (i.e. when the modeler is editing the model)**.
 
-
-## Table of contents
-
-* [GAML Editor tools](#the-gaml-editor-tool-menu)
-  * [Navigation tools in the editor](#navigation-tools-in-the-editor)
-  * [Visualization tools in the menu](#visualization-tools-in-the-menu)
-  * [Vocabulary tools in the menu](#vocabulary-tools-in-the-menu)
-  * [Vocabulary tools in the toolbar](#vocabulary-tools-in-the-toolbar)
-  * [Formatting tools in the contextual menu](#formatting-tools-in-the-contextual-menu) 
-  * [Mini-map](#mini-map)
-
-
 ## Navigation tools in the editor
 
 ![The Editor toolbar.](resources/images/editingModels/editor_navigation_in_editor.png)
@@ -32,20 +20,17 @@ To search an occurrence of a word (or the part of a word), you can type your sea
 
 With the left/right arrows, you can highlight the previous/next occurrence of the word. If you prefer the eclipse interface for the search engine, you can also access the tool by taping `Ctrl+F`.
 
-
 ### Show outline
 
 This last tool of this section is used to show the global architecture of your model, with explicit icons for each section. A search field is also available if you want to search for a specific section. By double-clicking one line of the outline, you can jump directly to the chosen section. This feature can be useful if you have a big model to manipulate.
 
 ![The quick outline displaying the architecture of the model.](resources/images/editingModels/editor_show_outline.png)
 
-
 ## Visualization Tools in the menu
 
 You can choose to display or not some information in your Editor, from the Model menu. Here are the different features available.
 
 ![The Model menu, with all the tools to ease the model editing.](resources/images/editingModels/general_models_edition_menu.png)
-
 
 ### Display line number
 
@@ -69,13 +54,11 @@ The Default theme of [EditBox](http://sourceforge.net/projects/editbox/) might n
 
 ![Preferences of the EditBox, the plugin for the code section colorization.](resources/images/editingModels/general_editbox_preferences.png)
 
-
 ### Show markers overview
 
 It is possible to add two kinds of marker on the code: _Bookmarks_ (a simple bookmark on a line of code that helps to go back to some lines of interest) and _Tasks_ (in addition to a marker on a line, a Task expresses that something should be done, with a given priority, on the code line). The markers are also visible in the right margin of the editor. An additional view (named Tasks, that can be opened from the Views menu) gathers all the tasks, helping modelers to organize their work.
 
 ![Possible markers that can be added on some code lines.](resources/images/editingModels/general_view_model_with_bookmarks.png)
-
 
 ## Vocabulary tools in the menu
 
@@ -122,8 +105,6 @@ All the information that is available in the "Model" menu can also be accessed, 
 
 ![GAML reference search engine results on the experiment keyword.](resources/images/editingModels/editor_gaml_reference.png) 
 
-
-
 ## Formatting tools in the contextual menu
 
 ![The formatting tools in the editor contextual menu.](resources/images/editingModels/editor_format_the_text_in_contextual_menu.png)
@@ -141,7 +122,6 @@ This command is used to comment a line (or a group of lines).
 ### Source > Format
 
 This useful feature re-indent automatically all your model.
-
 
 ## Mini-map
 

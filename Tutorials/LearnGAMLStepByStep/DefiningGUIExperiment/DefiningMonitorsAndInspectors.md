@@ -3,11 +3,6 @@
 
 Other outputs can be very useful to study better the behavior of your agents.
 
-## Index
-
-* [Define a monitor](#define-a-monitor)
-* [Define an inspector](#define-an-inspector)
-
 [//]: # (keyword|concept_monitor)
 ## Define a monitor
 

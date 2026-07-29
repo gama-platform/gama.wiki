@@ -4,14 +4,6 @@
 
 The multi-level architecture offers the modeler the following possibilities: the declaration of a species as a micro-species of another species, the representation of an entity as different types of agent (i.e., GAML species), the dynamic migration of agents between populations.
 
-## Index
-
-* [Declaration of micro-species](#declaration-of-micro-species)
-* [Access to micro-agents / host agent](#access-to-micro-agents-host-agent)
-* [Representation of an entity as different types of agent](#representation-of-an-entity-as-different-types-of-agent)
-* [Dynamic migration of agents](#dynamic-migration-of-agents)
-* [Example](#example)
-
 ## Declaration of micro-species
 
 A species can have other species as **micro-species**. The micro-species of a species is declared inside the species' declaration.
@@ -47,7 +39,6 @@ experiment my_experiment type: gui { }
 ```
 
 In the above example, we create 5 macro-species agents, and each one creates a random number of inner micro-species agents. We can see that `micro_species_in_group` refers to the list of micro-species agents inside the given macro-species agent.
-
 
 ## Access to micro-agents, host agent
 

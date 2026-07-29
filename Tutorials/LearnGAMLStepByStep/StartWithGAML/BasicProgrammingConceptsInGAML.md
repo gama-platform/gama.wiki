@@ -4,23 +4,6 @@
 In this part, we will focus on the very basic structures in GAML, such as how to declare a variable, how to use loops, or how to manipulate lists. 
 We will overfly quickly all those basic programming concepts, admitting that you already have some basics in coding.
 
-## Index
-	
-* [Variables](#variables)
-  * [Basic types](#basic-types)
-  * [The point type](#the-point-type)
-  * [A word about dimensions](#a-word-about-dimensions)
-* [Declare variables using facet](#declare-variables-using-facet)
-* [Operators in GAMA](#operators-in-gama)
-  * [Logical operators](#logical-operators)
-  * [Comparison operators](#comparison-operators)
-  * [Type casting operators](#type-casting-operators)
-  * [Other operators](#other-operators)
-* [Conditional structures](#conditional-structures)
-* [Loop](#loop)
-* [Manipulate containers](#manipulate-containers)
-* [Random values](#random-values)
-
 ## Variables
 
 Variables are declared very easily in GAML, starting with the keyword for [the type](DataTypes), following by the name you want for your variable. 
@@ -453,7 +436,6 @@ list<int> list_int1 <- [1,5,7,6,7];
 list<int> list_int2 <- [6,9];
 list<int> list_int_result <- list_int1 + list_int2;
 ```
-
 
 **How to browse a list?**
 

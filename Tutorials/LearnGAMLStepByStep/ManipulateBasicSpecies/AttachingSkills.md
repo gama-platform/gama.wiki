@@ -4,12 +4,6 @@
 
 GAMA allows the modeler to increase the capabilities of the GAMA agents by attaching skills to them through the facet `skills`. Skills are built-in modules that provide a set of related built-in attributes and built-in actions (in addition to those already proposed by GAMA) to the species that declare them. The [list of the available skills can be found on the dedicated page](BuiltInSkills).
 
-## Index
-
-* [The moving skill](#the-moving-skill)
-* [Other skills](#other-skills)
-* [Example of implementation](#example-of-implementation)
-
 ## Skills
 
 A declaration of skill is done by filling the `skills` facet in the species definition:

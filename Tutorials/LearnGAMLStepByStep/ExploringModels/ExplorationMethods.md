@@ -4,28 +4,6 @@
 
 Several methods are currently available in GAMA to explore and calibrate your simulation model.
 
-## Table of contents 
-
-* [The `method` statement](#the-method-statement)
-* [Exploration, analysis and calibration methods in a nutshell](#rationals-behind-using-batch-methods)
-* [The exploration method](#exploration-methods)
-> * [Exhaustive sampling: `factorial`](#exhaustive-exploration-of-the-parameter-space-factorial-sampling)
-> * [Random sampling: `uniform`](#random-exploration-of-the-parameter-space-uniform-sampling)
-> * [Latin Hypercube sampling: `latinhypercube`](#latin-hypercube-sampling)
-> * [Othrogonal sampling: `orthogonal`](#orthogonal-sampling)
-* [Analysis methods](#analysis-methods)
-> * [Analysis of stochasticity: `stochanalyse`](#stochastic-analysis-stochanalyse)
-> * [Sobol analysis: `sobol`](#sobol-analysis-sobol)
-> * [Morris analysis: `morris`](#morris-analysis-morris)
-> * [Beta analysis: `betad`](#beta-analysis-betad)
-* [Calibration methods](#calibration-methods)
-> * [Hill Climbing: `hill_climbing`](#hill-climbing-hill-climbing)
-> * [Simulated Annealing: `annealing`](#simulated-annealing-annealing)
-> * [Tabu Search: `tabu`](#tabu-search-tabu)
-> * [Reactive Tabu Search: `reactive_tabu`](#reactive-tabu-search-reactive-tabu)
-> * [Genetic Algorithm: `genetic`](#genetic-algorithm-genetic)
-> * [Particle Swarm Optimization: `pso`](#particle-swarm-optimization-pso)
-
 [//]: # (keyword|concept_algorithm)
 ## The `method` statement
 The optional `method` statement controls the algorithm which drives the batch.
@@ -93,7 +71,6 @@ experiment exploration type: batch keep_seed:true until:( time > 5000 ) repeat:4
 	method exploration sample:100 sampling:"uniform";
 }
 ```
-
 
 In the next sub-sections we detail the various sampling methods modelers can use as exploration strategies.
 
@@ -223,7 +200,6 @@ This is an implementation of the Sobol sensitivity analysis exploration. It is b
 
 Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first and total order sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method). 
 
-
 #### Useful facet:
 * `sample`, the size of the sample N for the sobol sequence. Mandatory.
 
@@ -316,7 +292,6 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
 }
 ```
 
-
 ### Simulated Annealing: `annealing`
 
 This algorithm is an implementation of the Simulated Annealing algorithm. [See the Wikipedia article](https://en.wikipedia.org/wiki/Simulated_annealing) for more details. This is a global search method able to find an approximation of a global optimum. The idea is close to the one of slow cooling: given a solution, the algorithm will look for a better one in its neighborhood. This size of the neighborhood (represented by the temperature) will decrease over the execution of the algorithm.
@@ -366,7 +341,6 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
 }
 ```
 
-
 ### Tabu Search: `tabu`
 
 This algorithm is an implementation of the Tabu Search algorithm. [See the Wikipedia article](https://en.wikipedia.org/wiki/Tabu_search) for more details. This is a local search method. To avoid the issue of local optimum, two additional principals are added: (i) _worsening_, i.e. the algorithm can sometimes choose a worse solution, (ii) _prohibitions_, i.e. solutions that have already been explored will become **tabu** in order to avoid that the algorithm considers them repeatedly.
@@ -394,7 +368,6 @@ This algorithm is an implementation of the Tabu Search algorithm. [See the Wikip
 
 * `iter_max`: number of iterations.
 * `tabu_list_size`: size of the tabu list.
-
 
 #### Example: 
 
@@ -436,7 +409,6 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
         maximize: food_gathered;
 }
 ```
-
 
 ### Genetic Algorithm: `genetic`
 
@@ -483,7 +455,6 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
 ### Particle Swarm Optimization: `pso`
 
 This is an implementation of the Partical Swarm Optimization algorithme (PSO). [See the Wikipedia article](https://en.wikipedia.org/wiki/Particle_swarm_optimization) for more details. It solves a problem by having a population of candidate solutions, here dubbed particles, and moving these particles around in the search-space according to simple mathematical formula over the particle's position and velocity. Each particle's movement is influenced by its local best known position, but is also guided toward the best known positions in the search-space, which are updated as better positions are found by other particles. This is expected to move the swarm toward the best solutions. 
-
 
 #### Method facets (i.e. parameters):
 

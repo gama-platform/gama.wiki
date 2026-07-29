@@ -4,23 +4,6 @@ Various preferences are accessible in GAMA to allow users and modelers to person
 
 Please note that, as **default** behavior the preferences specific to GAMA will be shared, on the same machine, and for the same user, among all the workspaces managed by GAMA. If you want your preferences to be workspace specific you have to turn `use_global_preference_store` preferences to false using [tags](#tags)
 
-
-## Table of contents 
-
-* [Manage preferences](#manage-preferences)
-  * [Preferences panel](#preferences-panel)
-  * [Within model](#within-model)
-  * [Tags](#tags)
-* [Preferences](#preferences)
-  * [Interface](#interface)
-  * [Editors](#editors)
-  * [Execution](#execution)
-  * [Displays](#displays) 
-  * [Data and Operators](#data-and-operators)
-  * [Experimental](#experimental)
-  * [Manage preferences in GAML](#manage-preferences-in-gaml)
-  * [Advanced Preferences](#advanced-preferences)
-
 ## Manage preferences
 
 There is three different way to specify the preferences you want Gama to use. The first, and most intuitive way, is to open preference panel in the user interface of Gama. The second is to specify preferences within your model (global) using gaml syntax, like in this [example model code](https://github.com/gama-platform/gama/blob/main/gama.library/models/GAML%20Syntax/System/Preferences.gaml). Last and least intuitive for modelers, is to use tags when launching Gama either from git or command line. The three methods are exposed below.
@@ -79,7 +62,6 @@ Most of the settings and preferences regarding editors can also be found in the 
 
 ![Editors pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/7afcfcd6-332a-49ac-8c5f-1331527ef391)
 
-
 * **Options**
   * **Show warning markers in the editor**: if false, the warning will only be available from the Validation View.
   * **Show information markers in the editor**: if false, the information will only be available from the Validation View.
@@ -101,7 +83,6 @@ Most of the settings and preferences regarding editors can also be found in the 
   * **Mark occurrences of symbols**: if true, when a symbol is selected, all its other occurrences are also highlighted.
   * **Always display experiments as a menu bar rather than button**: if true, all experiment will be displayed in a single menu bar rather than having a button for each experiment.
   * **Display experiments as a menu bar when the combined width of the buttons exceed the width of the toolbar**: if true, display a menu bar instead of having a button for each experiment when the total width of the buttons exceed the width of the toolbar.
-
 
 ## Execution
 
@@ -146,7 +127,6 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Make species schedule their agents in parallel**
   * **Number under which agents are executed sequentially**
   * **Max. number of threads to use (available processors: 8)**
-
 
 ## Displays
 
@@ -233,12 +213,10 @@ These features have not been fully tested. Enable them at your own risks.
 
 ![The Experimental pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/e83bd9a4-bc49-4e91-9173-3198fe918d67)
 
-
 * **Automatically add the plugins required to compile and run a model when editing it**
 * **Verify that the required plugins are present before compiling a model**
 * **Optimize spatial queries: add agents only when necessary in the quadtree (still experimental)**
 * **Forces the spatial index to synchronize its operations. Useful for interactive models where the users interface or parallel models with concurrency errors. Note that it may slow down simulations with a lot of mobile agents**
-
 
 ## Manage preferences in GAML
 
@@ -284,7 +262,6 @@ The set of preferences described above are specific to GAMA. But there are other
 These "advanced" preferences are accessible by clicking on the "Advanced..." button in the Preferences view.
 
 ![Open the advanced preferences.](resources/images/preferences/pref_open_advanced.png)
-
 
 Depending on what is installed, the second view that appears will contain a tree of options on the left and preference pages on the right. **Contrary to the first set of preferences, please note that these preferences will be saved in the current workspace**, which means that changing workspace will revert them to their default values. It is, however, possible to import them in the new workspace using of the wizards provided in the standard "Import..." command (see [here](ImportingModels)).
 

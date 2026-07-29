@@ -6,14 +6,6 @@
 
 Both actions and behaviors can be seen as methods in OOP. They can be defined in any species.
 
-## Index
-
-* [Action](#action)
-  * [Declare an action](#declare-an-action)
-  * [Call an action](#call-an-action)
-* [Behavior](#behavior)
-* [Example](#example)
-
 ## Action
 
 ### Declare an action

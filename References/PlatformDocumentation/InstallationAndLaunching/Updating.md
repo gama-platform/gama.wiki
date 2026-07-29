@@ -5,14 +5,6 @@ Unless you are using the version of GAMA built from the sources available in the
 
 The update of GAMA will be detailed on this page; to install new additional plugins (from the GAMA community or third-party developers) see the page dedicated to [the installation of new plugins](InstallingPlugins).
 
-## Table of contents 
-
-* [Updating GAMA](#updating-gama)
-  * [Manual Update](#manual-update)
-  * [Automatic Update](#automatic-update)
-
-
-
 ## Manual Update
 To activate this feature, you have to invoke the "Check for Updates" or "Install New Software..." menu commands in the "Help" menu.
 
@@ -43,9 +35,7 @@ A license page will then appear: you have to accept all of them. Click on "Finis
 
 ![Licences of the plugins that will be updated and installed.](resources/images/installationAndLaunching/up4.dialog_install_4_licence.png)
 
-
 GAMA will then proceed to the installation (that can be canceled at any time) of the chosen plugins.
-
 
 During the course of the installation, you might receive the following warning, that you can dismiss by clicking "OK". You can click on the "Details" button to see which plugins contain unsigned contents.
 
@@ -55,8 +45,6 @@ Once the plugins are installed, GAMA will ask you whether you want to restart or
 
 ![After installation, GAMA has to be restarted.](resources/images/installationAndLaunching/up6.install_restart.png)
 
-
-
 ## Automatic Update
 GAMA offers a mechanism to monitor the availability of updates to the plugins already installed. To activate this feature, [open the preferences of GAMA](Preferences) and choose the button "Advanced...", which gives access to additional preferences.
 
@@ -65,6 +53,5 @@ GAMA offers a mechanism to monitor the availability of updates to the plugins al
 In the dialog that appears, navigate to "Install/Update > Automatic Updates". Then, enable the option using the check-box in the top of the dialog and choose the best settings for your workflow. Clicking on "Apply and close" will save these preferences and dismiss the dialog.
 
 ![Check for automatic update.](resources/images/installationAndLaunching/up8.prefs_update.png)
-
 
 From now on, GAMA will continuously support you in having an up-to-date version of the platform, provided you accept the updates.

@@ -1,16 +1,6 @@
 # Contribute
 GAMA is a free opensource software and we take pride in sharing the source code with anyone who wants to contribute to the platform. Note that GAMA is easy to extend by developing additional plugins.
 
-## Table of contents
-
-* [Developer documentation](#developer-documentation)
-* [Sharing models](#sharing-models)
-* [Source code](#source-code)
-* [GAMA Developer mailing list](#gama-dev-mailing-list)
-* [Citing GAMA](#citing-gama)
-
-
-
 You saw an error on the wiki and want to fix it? The first step is to check which page needs updating.
 
 ## Editing `wiki`
@@ -51,16 +41,11 @@ It is, in any case, recommended to follow the instructions on [this page](https:
 
 If you want to contribute to the platform, you can send a request to the developing team to be in the [gama-dev@googlegroups.com mailing list](http://groups.google.com/group/gama-dev).
 
-
-
 ## For Users
 
 ### User-Forum
 
 You may refer to [the GAMA forum](https://gama-platform.org/forum) to get answers to your questions from other users and developers.
-
-
-
 
 User-Forum
 
@@ -69,6 +54,5 @@ User-Forum
 Community-shared models are available in the [GAMA library repository](https://github.com/gama-platform/gama/tree/main/gama.library/models). You can browse and download examples from the model library section or explore the tutorials section for community models.
 
 If you want to share your model to the community, contact the maintainers via the [mailing-list](https://groups.google.com/g/gama-platform) or [GitHub discussions](https://github.com/gama-platform/gama/discussions).
-
 
 ### Online resources from Users & Developers

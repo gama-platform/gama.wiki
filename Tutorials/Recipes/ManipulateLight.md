@@ -35,12 +35,6 @@ experiment my_experiment type:gui{
 }
 ```
 
-## Index
-
-* [Light generalities](#light-generalities)
-* [Default light](#default-light)
-* [Custom lights](#custom-lights)
-
 ## Light generalities
 
 Before going deep into the code, here is a quick explanation about how light works in OpenGL.
@@ -145,7 +139,6 @@ Once you are manipulating a light through the `light` statement, the light is tu
 The light you are declaring through the `light` statement is, in fact, a "diffuse" light. You can specify the color of the diffuse light through the facet `intensity` (by default, the color will be turned to white).
 Another very important facet is the `type` facet. This facet accepts a value among `#direction`, `#point` and `#spot`.
 
-
 ### Ambient light
 
 The ambient light can be set when declaring a light, using the #ambient constant, through the facet `intensity`:
@@ -161,7 +154,6 @@ experiment my_experiment type: gui {
 ```
 
 _Note for developers_: Note that this ambient light is set to the GL_LIGHT0. This GL_LIGHT0 only contains an ambient light, and no either diffuse nor specular light.
-
 
 #### Declaring direction light
 

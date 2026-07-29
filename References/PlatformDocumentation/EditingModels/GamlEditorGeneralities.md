@@ -2,19 +2,6 @@
 
 The GAML Editor is a text editor that proposes several services to support the modeler in writing correct models: an integrated live validation system, a ribbon header that gives access to [experiments](LaunchingExperiments), information, warning and error markers.
 
-## Table of contents 
-
-* [The GAML Editor - Generalities](#the-gaml-editor-generalities)
-  * [Creating a first model](#creating-a-first-model)
-    * [Create a new model or test file](#create-a-new-model-or-test-file)
-    * [Create a new experiment file](#create-a-new-experiment-file)
-  * [Status of models in editors](#status-of-models-in-editors)
-  * [Editor Preferences](#editor-preferences)
-  * [Additional information in the Editor](#additional-information-in-the-editor)
-  * [Multiple editors](#multiple-editors)
-  * [Local history](#local-history)
-
-
 ## Creating a first model
 
 Editing a model requires that at least one **project** is created in _User Models_. If there is none, right-click on _User Models_ and choose "New... > Gama Project..." (if you already have user projects and want to create a model in one of them, skip the next step).
@@ -24,7 +11,6 @@ Editing a model requires that at least one **project** is created in _User Model
 A dialog is then displayed, offering you to enter the name of the project. You can also choose whether you want to create at the same time a first model file and if you want the project contains [test models](Writing_Tests). An error will be displayed if the project name already exists in the workspace, in which case you will have to change it. Two projects with similar names cannot coexist in the workspace (even if they belong to different categories).
 
 ![Choose the name of the new project.](resources/images/editingModels/general_new_project2.png)
-
 
 If you want to create a new model file in your project, navigate to it and right-click on it and on the command "New ...>". You have a choice between three kinds of file:
 
@@ -54,13 +40,11 @@ A new dialog is displayed, which asks for several required or optional informati
  
 ![Dialog box to create a new experiment file.](resources/images/editingModels/general_new_experiment_file.png)
 
-
 ## Status of models in editors
 
 Once this dialog is filled and accepted, GAMA will display the new "empty" model.
 
 ![GAMA after the creation of a first project and empty model. ](resources/images/editingModels/general_view_model.png)
-
 
 Although GAML files are just plain text files, and can, therefore, be produced or modified in any text processor, using the dedicated GAML editor offers many advantages, among which the live display of errors and model statuses. A model can actually be in four different states, which are visually accessible above the editing area: _Functional_ (grey color), _Experimentable_ (green color), _InError_ (red color), _InImportedError_ (red color). See [the section on model compilation](ValidationOfModels) for more precise information about these statuses.
 
@@ -84,7 +68,6 @@ The toolbar on the top of the GAML editor displays, in addition to the green exp
 
 ![Button to create a new experiment.](resources/images/editingModels/general_button_create_experiment.png)
 
-
 ## Editor Preferences
 
 Text editing in general, and especially in Eclipse-based editors, sports several options and preferences. You might want to turn off/on the numbering of the lines, change the fonts used, change the colors used to highlight the code, etc. All of these preferences are accessible from the "Preferences..." item of the editor contextual menu.
@@ -94,7 +77,6 @@ Text editing in general, and especially in Eclipse-based editors, sports several
 Explore the different items present there, keeping in mind that these preferences will apply to all the editors of GAMA and will be stored in your workspace.
 
 ![images/11.editor_preferences.png](resources/images/editingModels/general_editor_preferences.png)
-
 
 ## Additional information in the Editor
 
@@ -120,16 +102,10 @@ The Default theme of [EditBox](http://sourceforge.net/projects/editbox/) might n
 
 ![Preferences of the EditBox (used to highlight the structure of the code).](resources/images/editingModels/general_editbox_preferences.png)
 
-
-
-
 ## Multiple editors
 GAMA inherits from [Eclipse](http://www.eclipse.org) the possibility to entirely configure the placement of the views, editors, etc. This can be done by rearranging their position using the mouse (click and hold on an editor's title and move it around). In particular, you can have several editors side by side, which can be useful for viewing the documentation while coding a model.
 
 ![Example of GAMA organization with multiple editors: one for the code and another one displaying the documentation from the GAMA website.](resources/images/editingModels/general_view_model_side_by_side.png)
-
-
-
 
 ## Local history
 Among the various options present to work with models, which you are invited to try out and test at will, one, called _Local history_ is particularly interesting and worth a small explanation. When you edit models, GAMA keeps in the background all the successive versions you save (the history duration is configurable in the preferences), whether or not you are using a versioning system like SVN or Git. This local history is accessible from the contextual menu on the chosen model.

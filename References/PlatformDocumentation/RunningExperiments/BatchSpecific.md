@@ -2,13 +2,6 @@
 
 When an [experiment of type Batch](BatchExperiments) is run, a dedicated UI is displayed, depending on the parameters to explore and of the exploration methods.
 
-
-## Table of contents 
-
-* [Batch Specific UI](#batch-specific-ui)
-  * [Information bar](#information-bar)
-  * [Batch UI](#batch-ui)
-
 ## Information bar
 
 In batch mode, the top information bar displays 3 distinct information (instead of only the cycle number in the GUI experiment):
@@ -18,7 +11,6 @@ In batch mode, the top information bar displays 3 distinct information (instead 
 * The number of **thread**: the number of threads used for the simulation.
 
 ![images/batch_Information_bar.png](resources/images/runningExperiments/batch_Information_bar.png)
-
 
 ## Batch UI
 
@@ -40,7 +32,6 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
 ```
 
 ![The batch UI for an exhaustive exploration method.](resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png)
-
 
 The interface summarises all model parameters and the parameters given to the exploration method:
 

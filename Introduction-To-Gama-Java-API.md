@@ -2,23 +2,6 @@
 
 This introduction to the Java API is dedicated to programmers that want to participate in the java code of GAMA. The main purpose is to describe the main packages and classes of the API to makes it simple to find such crucial information such as: how GAMA create containers, agent and geometries, how exceptions and log are managed, how java code maintain Type safety, etc. 
 
-## Table of content
-
-[Concepts](#Concepts)
-
-1. [Factories](#Factories)
-2. [Spatial](#Spatial)
-3. [Type](#Type)
-4. [IScope](#IScope)
-5. [Exception](#Exception)
-6. [Debug](#Debug)
-7. [Test](#Test)
-
-[Packages](#Packages)
-
-* 1.[Core](#Core)
-
-
 ***
 # Concepts
 ***
@@ -46,7 +29,6 @@ or only:
 ```
 IList<Object> result = GamaListFactory.create();
 ```
-
 
 2. GamaMapFactory : factory to create map of different type (see [Java class](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/types/map/GamaMapFactory.java)) 
 

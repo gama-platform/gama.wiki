@@ -4,16 +4,6 @@
 
 Regular species are composed of attributes, actions, reflex, aspect, etc... They describe the behavior of our agents. You can instantiate as much as you want agents from a regular species, and you can define as much as you want different regular species. You can see a species as a "class" in OOP.
 
-## Index
-
-* [Declaration](#declaration)
-* [Built-in Attributes](#built-in-attributes)
-* [Species built-in Attributes](#species-built-in-attributes)
-* [Built-in Actions](#built-in-actions)
-* [The init statement](#the-init-statement)
-* [The aspect statement](#the-aspect-statement)
-* [Instantiate an agent](#instantiate-an-agent)
-
 ## Declaration
 
 The regular species declaration starts with the keyword `species` followed by the name (or followed by the facet `name:`) :
@@ -22,7 +12,6 @@ The regular species declaration starts with the keyword `species` followed by th
 species my_specie {
 }
 ```
-
 
 [//]: # (keyword|concept_attribute)
 Directly in the "species" scope, you have to declare all your attributes (or "member" in OOP). You declare them exactly the way you declare basic variables. Those attributes are accessible wherever you want inside the species scope.
@@ -224,7 +213,6 @@ global {
         create my_species number: 1 with: (location:{0,0},vA:8);
     }
 }
-
 
 species my_species {
     int vA;

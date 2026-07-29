@@ -8,16 +8,6 @@ This conceptual structure is respected in the definition of model files, which f
 1. Definition of the different micro-species (either nested inside the _global species_ or at the same level)
 1. Definition of the different _experiment plans_ that target this model
 
-
-## Table of contents 
-
-* [Model Header (model species)](#model-header-model-species)
-* [Import gaml file](#import-gaml-file)
-* [Species declarations](#species-declarations)
-* [Experiment declarations](#experiment-declarations)
-* [Basic skeleton of a model](#basic-skeleton-of_a_model)
-
-
 ## Model Header (_model species_)
 
 The header of a model file begins with the declaration of the name of the model. Contrarily to other statements, this declaration **does not** end with a semi-colon.
@@ -56,7 +46,6 @@ global {
 
 Note that neither the imports nor the definition of `global` is mandatory. Only the `model` statement is.
 
-
 :::info
 
 While importing a model, every file is concatenated. Therefore, every variable will be processed from the gaml file where the experiment is located.
@@ -64,7 +53,6 @@ While importing a model, every file is concatenated. Therefore, every variable w
 This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you're starting and not the file you defined it. 
 
 :::
-
 
 ## Species declarations
 
@@ -102,7 +90,6 @@ global {
     species B {...}
 }
 ```
-
 
 ## Experiment declarations
 

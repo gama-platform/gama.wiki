@@ -3,21 +3,6 @@
 
 To visualize results and make analysis about your model, you will certainly have to use charts. You can define several types of charts in GAML among histograms, pie, series, radar, heatmap... For each type, you will have to determine the data you want to highlight.
 
-## Index
-
-* [Define a chart](#define-a-chart)
-* [Data definition](#data-definition)
-* [Various types of charts](#various-types-of-charts)
-  * [pie](#pie)
-  * [series](#series)
-  * [histogram](#histogram)
-  * [xy](#xy)
-  * [heatmap](#heatmap)
-  * [radar](#radar)
-  * [scatter](#scatter)
-  * [box_whisker](#box_whisker)
-* [Other charts possibilities](#other-charts-possibilities)
-
 ## Define a chart
 
 To define a chart, we have to use [the `chart` statement](Statements#chart). A chart has to be named (with the `name` facet), and the type has to be specified (with the `type` facet). The value of the `type` facet can be `histogram`, `pie`, `series`, `scatter`, `xy`, `radar`, `heatmap` or `box_whisker`. A chart has to be defined inside a display.
@@ -67,7 +52,6 @@ experiment my_experiment type: gui {
 ```
 
 ![Simple example of a simple chart (pie) display.](resources/images/definingGUIExperiment/charts_pie.png)
-
 
 The `datalist` statement is used to write several `data` statements in one statement.  Instead of giving simple values, `datalist` is expecting value lists. The previous chart is thus equivalent to the following one using the `datalist` statement:
 
@@ -122,7 +106,6 @@ experiment my_experiment type: gui {
 
 `datalist` provides you some additional facets you can use. If you want to learn more about them, [please read the documentation](Statements#datalist).
 
-
 ## Various types of charts
 
 As we already said, you can display several types of graphs: the histograms, the pies, the series, the radars, heatmap... 
@@ -156,7 +139,6 @@ experiment my_experiment type: gui {
 ```
 
 ![Illustration of the series charts.](resources/images/definingGUIExperiment/charts_series.png)
-
 
 ### `histogram`
 
@@ -196,7 +178,6 @@ experiment my_experiment type: gui {
 
 Note that the facet `reverse_axes` (with `true` value) can be added to the `chart` statement to display horizontal bars.
 
-
 ### `xy`
 
 The `xy` displays are used when we want to display a value in function of another one (instead of plotting a value in function of the time): in this case, the x-axis does not represent the time in general. It can be used for example to plot a phase portrait, e.g. in the Lotka-Volterra model (prey-predator model) in which we want to plot the number of preys according to the number of predators. The code for the chart is then:
@@ -235,7 +216,6 @@ experiment my_experiment type: gui {
 ```
 
 ![Simple example of a radar representation for 2 data series.](resources/images/definingGUIExperiment/charts_radar.png)
-
 
 ### `heatmap`
 
@@ -291,7 +271,6 @@ We thus displayed the evolution of the age distribution using both a histogram c
 
 ![Distribution of the age in an agent population and its evolution in a heatmap.](resources/images/definingGUIExperiment/charts_heatmap.png)
 
-
 ### `scatter`
 
 The scatter chart allows us to represent in a 2D space the "spatial distribution" of a set of values. As an example, it allows us to plot the `age` of all the `people` agents: the X-axis represents the possible age value and not the time as in a `series` charts.
@@ -311,7 +290,6 @@ experiment my_experiment type: gui {
 ```  
 
 ![Display of the age distribution using a scatter chart.](resources/images/definingGUIExperiment/charts_scatter.png)
-
 
 ### `box_whisker`
 
@@ -365,7 +343,6 @@ experiment my_experiment type: gui {
 
 Note that the facet `series_label_position` (with `yaxis` value) int the `chart` statement is used to display the serie label ("age") on the y axis. With more series, we can display the labels as a legend (with the 'legend' value).
 
-
 ## Other charts possibilities
 
 The `chart`, `data` and `datalist` come with a huge number of additional facets, allowing you to design advanced result display. We can mention here some of them.
@@ -390,6 +367,5 @@ experiment my_experiment type: gui {
 ```
 
  ![Display of the mean of the age distribution with vertical min and max values.](resources/images/definingGUIExperiment/charts_error.png)
-
 
 [//]: # (endConcept|defining_charts)

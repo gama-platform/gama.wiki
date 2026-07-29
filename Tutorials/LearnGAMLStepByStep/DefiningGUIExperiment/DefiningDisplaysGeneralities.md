@@ -4,17 +4,6 @@
 [//]: # (keyword|concept_layer)
 [//]: # (keyword|concept_output)
 
-## Index
-
-* [Displays and layers](#displays-and-layers)
-* [Organize your layers](#organize-your-layers)
-* [Example of layers](#example-of-layers)
-  * [species layer](#species-layer)
-  * [grid layer](#grid-layer)
-  * [agents layer](#agents-layer)
-  * [picture layer](#picture-layer)
-  * [graphics layer](#graphics-layer)
-
 ## Displays and layers
 
 [//]: # (keyword|statement_display)
@@ -63,7 +52,6 @@ display my_display autosave: true type: 2d {}
 The complete list of the display's facets are [available in the documentation](Statements#display)
 
 Each display can be decomposed in one or several layers. Most of the time, all the layers are superimposed and cover all the environment space. In a 3D (OpenGL) display the layers can be split in order to be visualized separately (cf [the page about displays](Displays)).
-
 
 ## Organize your layers
 

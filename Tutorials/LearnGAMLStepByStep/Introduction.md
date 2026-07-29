@@ -9,17 +9,6 @@ This orientation has several conceptual consequences among which at least two ar
 * Since simulations, or experiments, are represented by agents, GAMA is bound to support high-level _model compositionality_, i.e. the definition of models that can use other models as _inner agents_, leveraging multi-modeling or multi-paradigm modeling as particular cases of composition.
 * The _visualization_ of models can be expressed by _models of visualization_, composed of agents entirely dedicated to visually represent other agents, allowing for a clear _separation of concerns_ between a simulation and its representation and, hence, the possibility to play with multiple representations of the same model at once.
 
-
-## Table of contents 
-
-* [Key Concepts (Under construction)](#key-concepts-under-construction)
-  * [Lexical semantics of GAML](#lexical-semantics-of-gaml)
-  * [Translation into a concrete syntax](#translation-into-a-concrete-syntax)
-  * [Vocabulary correspondance with the object-oriented paradigm as in Java](#vocabulary-correspondance-with-the-object-oriented-paradigm-as-in-java)
-  * [Vocabulary correspondance with the agent-based paradigm as in NetLogo](#vocabulary-correspondance-with-the-agent-based-paradigm-as-in-netlogo)
-
-
-
 ## Lexical semantics of GAML
 The vocabulary of GAML is described in the following sentences, in which the meaning and relationships of the important _words_ of the language (in **bold face**) are summarized.
 
@@ -38,7 +27,6 @@ Putting this all together, writing a model in GAML then consists in defining a s
 
 At the operational level, i.e. when _running_ an experiment in GAMA, an _experiment_ agent is created. Its behavior, specified by its _experiment plan_, will create simulations agents (instance of the user _model_) and execute them. Recursively, the initialization of a simulation agent will create the agent population of the species defined in the model. Each of these agents, when they are created, can create the population of their micro-species...
 
-
 ## Translation into a concrete syntax
 
 The concepts presented above are expressed in GAML using a syntax which bears resemblances with mainstream programming languages like Java, while reusing some structures from Smalltalk (namely, the syntax of _facets_ or the infix notation of _operators_). While this syntax is fully described in the subsequent sections of the documentation, we summarize here the meaning of its most prominent structures and their correspondence (when it exists) with the ones used in Java and NetLogo.
@@ -51,8 +39,6 @@ The concepts presented above are expressed in GAML using a syntax which bears re
 1. **declarative statements** support the definition of special constructs of the language: for instance, **species** (including **global** and **experiment** species), **attributes**, **actions**, **behaviors**, **aspects**, **variables**, **parameters** and **outputs** of **experiments**.
 1. **imperative statements** that execute something or control the flow of execution of **actions**, **behaviors** and **aspects** are called **commands**.
 1. A **species** declaration (**global**, **species** or **grid** keywords) can only include 6 types of declarative statements : **attributes**, **actions**, **behaviors**, **aspects**, **equations** and (nested) **species**. In addition, **experiment** species allow to declare **parameters**, **outputs** and batch **methods**.
-
-
 
 ## Vocabulary correspondence with the object-oriented paradigm as in Java
 | GAML | Java |
@@ -72,10 +58,6 @@ The concepts presented above are expressed in GAML using a syntax which bears re
 | statement | statement |
 | type | type |
 | parametric type | generics |
-
-
-
-
 
 ## Vocabulary correspondence with the agent-based paradigm as in NetLogo
 | GAML | NetLogo |

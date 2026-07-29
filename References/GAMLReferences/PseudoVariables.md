@@ -1,20 +1,6 @@
 # Pseudo-variables
 
-
-
 The expressions known as **pseudo-variables** are special read-only variables that are not declared anywhere (at least not in a species), and which represent a value that changes depending on the context of execution.
-
-
-## Table of contents 
-
-* [Pseudo-variables](#pseudo-variables)
-	* [self](#self)
-	* [myself](#myself)
-	* [each](#each)
-	* [super](#super)
-
-
-
 
 ## self
 The pseudo-variable `self` always holds a reference to the agent executing the current statement.
@@ -73,9 +59,6 @@ create species (self) number: 10 {
    }
 }
 ```
-
-
-
 
 ## each
 `each` is available only in the right-hand argument of [iterators](OperatorsSZ#Iterator-operators).  It is a pseudo-variable that represents, in turn, each of the elements of the left-hand container. It can then take any type depending on the context.

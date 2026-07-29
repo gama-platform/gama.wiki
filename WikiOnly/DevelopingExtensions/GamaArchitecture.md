@@ -10,19 +10,6 @@ Each project is either designed as a __plugin__ (containing an xml file `plugin.
 
 To see how to create a plugin and a feature, please read [this page](InstallingDevVersion).
 
-## Table of contents
-
-* [Architecture of GAMA](#architecture-of-gama)
-	* [The minimal configuration](#the-minimal-configuration)
-	* [Optional Plugins](#optional-plugins)
-		* [Plugins present in the release version](#plugins-present-in-the-release-version)
-		* [Plugins not present by default in the release version](#plugins-not-present-by-default-in-the-release-version)
-		* [Plugins not designated to be in the release version](#plugins-not-designated-to-be-in-the-release-version)
-	* [Unmaintained projects](#unmaintained-projects)
-	* [Features](#features)
-	* [Models](#models)
-	* [Plugins overview](#plugins-overview)
-
 ## The minimal configuration
 
 Here is the list of projects which have to be imported in order to run the GAMA platform, and to execute a simple model in GAML:

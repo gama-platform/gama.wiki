@@ -5,14 +5,6 @@
 We will start this chapter by studying a special species: the global species. 
 In the global species, you can define the attributes, actions, and behaviors that describe the world agent. There is one unique world agent per simulation: it is this agent that is created when a user runs an experiment and that initializes the simulation through its **init** scope. The global species is a species like others and can be manipulated like them. In addition, the global species automatically inherits from several built-in variables and actions. Note that a specificity of the global species is that all its attributes and actions can be referred to by all agents of the simulation (prefixed by the `world` agent, e.g. `world.shape` refers to the shape of the `world` agent, which is the shape of the environment in which all the other agents evolve).
 
-## Index
-
-* [Declaration](#declaration)
-* [Environment Size](#environment-size)
-* [Built-in Attributes](#built-in-attributes)
-* [Built-in Actions](#built-in-actions)
-* [The init statement](#the-init-statement)
-
 ## Declaration
 
 A GAMA model contains a unique global section that defines the global species.
@@ -134,7 +126,6 @@ To learn more about time, please read the [recipe about dates](ManipulateDates).
 
 * float, the seed of the random number generator. It will influence the set of random numbers that will be generated all over the simulation. 2 simulations of a model with the same parameter values should behave identically when the seed is set to the same value. If it is not redefined by the modeler, it will be chosen randomly.
 
-
 ### `agents`
 
 * list, read-only, returns a list of all the agents of the model that are considered as "active" (i.e. all the agents with behaviors, excluding the places). Note that obtaining this list can be quite time-consuming, as the world has to go through all the species and get their agents before assembling the result. For instance, instead of writing something like:
@@ -153,9 +144,6 @@ ask my_species {
 }
 ```
 Note that any agent has the `agents` attribute, representing the agents it contains. So to get all the agents of the simulation, we need to access the `agents` of the world using: `world.agents`.
-
-
-
 
 [//]: # (keyword|concept_action)
 ## Built-in Actions
@@ -198,7 +186,6 @@ global {
 ```
 ### Other actions
 Other built-in actions are defined for the model species, just as in [any other regular species](RegularSpecies#built-in-action). 
-
 
 [//]: # (keyword|concept_init)
 ## The `init` statement

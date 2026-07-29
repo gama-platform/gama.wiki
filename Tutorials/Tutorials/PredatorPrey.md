@@ -4,14 +4,11 @@ This tutorial presents the structure of a GAMA model as well as the use of a gri
 
 All the files related to this tutorial (images and models) are available in the Models Library (project Tutorials/Predator Prey).
 
-## Content
-
 ## Model Overview
 In this model, three types of entities are considered: preys, predators and vegetation cells. Preys
 eat grass on the vegetation cells and predators eat preys. At each simulation step, grass grows on the vegetation cells. Concerning the predators and preys, at each simulation step, they move (to a neighbor cell), eat, die if they do not have enough energy, and eventually reproduce.
 
 ![Tutorial models Predator-Prey.](resources/images/tutorials/predator_prey.png)
-
 
 ## Step List
 
