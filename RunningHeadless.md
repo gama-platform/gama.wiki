@@ -83,7 +83,7 @@ java -cp $GAMA_CLASSPATH -Xms512m -Xmx2048m -Djava.awt.headless=true \
 
 ### Option 3: Docker
 
-A Docker image is available at `gama-platform/gama`:
+A Docker image is available at [gamaplatform/gama](https://hub.docker.com/r/gamaplatform/gama):
 
 ```bash
 docker run -v /your/workspace:/working_dir -p 6868:6868 gamaplatform/gama -socket 6868

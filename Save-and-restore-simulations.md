@@ -2,8 +2,9 @@
 
 GAMA provides built-in support for saving and restoring simulation state. This enables two main features:
 
-* Saving the state of a simulation to a file
-* Restoring a simulation from a saved file
+* The possibility to save the state of a simulation
+* The possibility to restore a simulation from this file.
+* The possibility to go backward to an older state of a simulation.
 
 ## Saving a simulation state during a simulation
 

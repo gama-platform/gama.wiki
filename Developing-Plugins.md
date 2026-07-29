@@ -217,7 +217,7 @@ It will fix this compilation error `Project configuration is not up-to-date with
   * `Initialize from the plugin list` -> check all plugins needed: `institution.gama.pluginsName (1.0.0.qualifier)`
 * `Finish`
 * Open `feature.xml`, in the tab `Overview`, in the `General Information` section type in:
-  * `Update Site URL`: `https://updates.gama-platform.org/experimental`
+  * `Update Site URL`: `https://updates.gama-platform.org/plugin`
   * `Update Site Name`: `GAMA Experimental Plugins Update Site`
 
 ####  Add `pom.xml` for feature `institution.gama.feature.pluginsName`:

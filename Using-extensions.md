@@ -8,7 +8,7 @@ For instructions to install these additional plugins, interested readers can ref
 
 ## Selected plugins provided by the GAMA community
 
-The update site located at the address `https://updates.gama-platform.org/experimental` contains new plugins for GAMA mainly developed by the GAMA community. **Many of these plugins have been migrated to separate repositories, primarily under the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), where they are now maintained independently.**.
+The update site located at the address `https://updates.gama-platform.org/plugin` contains new plugins for GAMA mainly developed by the GAMA community. **Many of these plugins have been migrated to separate repositories, primarily under the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), where they are now maintained independently.**.
 In addition, there are a few eclipse plugins that also work with GAMA.
 
 The following plugins have been tested and  are still supported:
