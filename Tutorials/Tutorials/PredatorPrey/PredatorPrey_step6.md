@@ -130,5 +130,5 @@ As done for the `prey` species, we specialize the `predator` species from the `g
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey/models/Model%2006.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Predator%20Prey/models/Model%2006.gaml
 ```

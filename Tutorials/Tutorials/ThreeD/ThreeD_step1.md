@@ -84,5 +84,5 @@ output {
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/3D/models/Model%2001.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/3D/models/Model%2001.gaml
 ```

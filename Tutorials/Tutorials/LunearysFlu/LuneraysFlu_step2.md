@@ -115,5 +115,5 @@ experiment main_experiment type:gui{
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model2.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Luneray%20flu/models/model2.gaml
 ```

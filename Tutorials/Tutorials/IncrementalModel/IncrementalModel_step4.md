@@ -89,5 +89,5 @@ species people skills:[moving]{
 
 ```gaml reference
 
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Incremental%20Model/models/Incremental%20Model%204.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Incremental%20Model/models/Incremental%20Model%204.gaml
 ```

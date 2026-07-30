@@ -48,5 +48,5 @@ init {
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey/models/Model%2012.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Predator%20Prey/models/Model%2012.gaml
 ```
