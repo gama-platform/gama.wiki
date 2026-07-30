@@ -137,7 +137,6 @@
 6. [Documentation generation](Documentation)
 ---
 ## [Tutorials](Tutorials)
----
 1. [Learn GAML step by step](LearnGAMLStepByStep)
 2. [Predator Prey](PredatorPrey)
 3. [Road Traffic](RoadTrafficModel)
@@ -146,6 +145,7 @@
 6. [BDI Agents](BDIAgents)
 7. [Forager RL](ForagerRL)
 8. [SIR Analysis](SIRAnalysis)
+9. [3D Model](ThreeD)
 ---
 ## [Community](Community)
 1. [Team](Team)
