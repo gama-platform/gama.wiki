@@ -7,59 +7,59 @@
 ----
 
 ## Table of Contents
-[.](#.), [=](#=), [101](#101), [104](#104), [abort](#abort), [action](#action), [add](#add), [agents](#agents), [annealing](#annealing), [ask](#ask), [aspect](#aspect), [assert](#assert), [benchmark](#benchmark), [betad](#betad), [break](#break), [browse](#browse), [camera](#camera), [capture](#capture), [catch](#catch), [category](#category), [chart](#chart), [class](#class), [conscious_contagion](#conscious_contagion), [continue](#continue), [coping](#coping), [create](#create), [data](#data), [datalist](#datalist), [default](#default), [diffuse](#diffuse), [display](#display), [display_grid](#display_grid), [do](#do), [do_rule](#do_rule), [draw](#draw), [else](#else), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [enter](#enter), [equation](#equation), [error](#error), [event](#event), [exit](#exit), [experiment](#experiment), [exploration](#exploration), [focus](#focus), [focus_on](#focus_on), [genetic](#genetic), [global](#global), [graphics](#graphics), [grid](#grid), [highlight](#highlight), [hill_climbing](#hill_climbing), [if](#if), [init](#init), [inspect](#inspect), [invoke](#invoke), [law](#law), [layout](#layout), [let](#let), [light](#light), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [mesh](#mesh), [migrate](#migrate), [monitor](#monitor), [morris](#morris), [norm](#norm), [output](#output), [overlay](#overlay), [parameter](#parameter), [pause_sound](#pause_sound), [perceive](#perceive), [permanent](#permanent), [picture](#picture), [plan](#plan), [pso](#pso), [put](#put), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [rotation](#rotation), [rule](#rule), [run](#run), [sanction](#sanction), [save](#save), [set](#set), [setup](#setup), [sobol](#sobol), [socialize](#socialize), [solve](#solve), [species](#species), [species_layer](#species_layer), [start_sound](#start_sound), [state](#state), [status](#status), [stochanalyse](#stochanalyse), [stop_sound](#stop_sound), [switch](#switch), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [user_command](#user_command), [user_init](#user_init), [user_input](#user_input), [user_panel](#user_panel), [using](#using), [warn](#warn), [write](#write), 
+[.](#.), [=](#=), [abort](#abort), [action](#action), [add](#add), [agents](#agents), [annealing](#annealing), [ask](#ask), [aspect](#aspect), [assert](#assert), [benchmark](#benchmark), [betad](#betad), [break](#break), [browse](#browse), [camera](#camera), [capture](#capture), [catch](#catch), [category](#category), [chart](#chart), [class](#class), [conscious_contagion](#conscious_contagion), [continue](#continue), [coping](#coping), [create](#create), [data](#data), [datalist](#datalist), [default](#default), [diffuse](#diffuse), [display](#display), [display_grid](#display_grid), [do](#do), [do_rule](#do_rule), [draw](#draw), [else](#else), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [enter](#enter), [equation](#equation), [error](#error), [event](#event), [exit](#exit), [experiment](#experiment), [exploration](#exploration), [focus](#focus), [focus_on](#focus_on), [genetic](#genetic), [global](#global), [graphics](#graphics), [grid](#grid), [highlight](#highlight), [hill_climbing](#hill_climbing), [if](#if), [init](#init), [inspect](#inspect), [invoke](#invoke), [law](#law), [layout](#layout), [let](#let), [light](#light), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [mesh](#mesh), [migrate](#migrate), [monitor](#monitor), [morris](#morris), [norm](#norm), [output](#output), [overlay](#overlay), [parameter](#parameter), [pause_sound](#pause_sound), [perceive](#perceive), [permanent](#permanent), [picture](#picture), [plan](#plan), [pso](#pso), [put](#put), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [rotation](#rotation), [rule](#rule), [run](#run), [sanction](#sanction), [save](#save), [set](#set), [setup](#setup), [sobol](#sobol), [socialize](#socialize), [solve](#solve), [species](#species), [species_layer](#species_layer), [start_sound](#start_sound), [state](#state), [status](#status), [stochanalyse](#stochanalyse), [stop_sound](#stop_sound), [switch](#switch), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [user_command](#user_command), [user_init](#user_init), [user_input](#user_input), [user_panel](#user_panel), [using](#using), [Variable_number](#variable_number), [Variable_regular](#variable_regular), [warn](#warn), [write](#write), 
 
 
 ## Statements by kinds
 
-* **0**
-  * [global](#global), [grid](#grid), [species](#species), 
-* **101**
-  * [101](#101), 
-* **104**
-  * [104](#104), 
-* **11**
-  * [action](#action), [ask](#ask), [benchmark](#benchmark), [capture](#capture), [catch](#catch), [create](#create), [default](#default), [else](#else), [enter](#enter), [equation](#equation), [exit](#exit), [if](#if), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [migrate](#migrate), [pause_sound](#pause_sound), [release](#release), [resume_sound](#resume_sound), [run](#run), [setup](#setup), [start_sound](#start_sound), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [user_command](#user_command), [using](#using), 
-* **13**
-  * [experiment](#experiment), 
-* **17**
-  * [class](#class), 
-* **2**
-  * [.](#.), [=](#=), [add](#add), [assert](#assert), [break](#break), [category](#category), [conscious_contagion](#conscious_contagion), [continue](#continue), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [invoke](#invoke), [law](#law), [let](#let), [put](#put), [remove](#remove), [restore](#restore), [return](#return), [rule](#rule), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [status](#status), [text](#text), [unconscious_contagion](#unconscious_contagion), [user_input](#user_input), [warn](#warn), [write](#write), 
-* **3**
-  * [abort](#abort), [aspect](#aspect), [coping](#coping), [do_rule](#do_rule), [init](#init), [norm](#norm), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [sanction](#sanction), [state](#state), [task](#task), [test](#test), [user_init](#user_init), [user_panel](#user_panel), 
-* **4**
-  * [parameter](#parameter), 
-* **5**
-  * [browse](#browse), [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), [output](#output), [permanent](#permanent), 
-* **6**
-  * [agents](#agents), [camera](#camera), [chart](#chart), [display_grid](#display_grid), [event](#event), [graphics](#graphics), [light](#light), [mesh](#mesh), [overlay](#overlay), [picture](#picture), [rotation](#rotation), [species_layer](#species_layer), 
-* **9**
+* **Batch method**
   * [annealing](#annealing), [betad](#betad), [exploration](#exploration), [genetic](#genetic), [hill_climbing](#hill_climbing), [morris](#morris), [pso](#pso), [reactive_tabu](#reactive_tabu), [sobol](#sobol), [stochanalyse](#stochanalyse), [tabu](#tabu), 
+* **Behavior**
+  * [abort](#abort), [aspect](#aspect), [coping](#coping), [do_rule](#do_rule), [init](#init), [norm](#norm), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [sanction](#sanction), [state](#state), [task](#task), [test](#test), [user_init](#user_init), [user_panel](#user_panel), 
+* **Class**
+  * [class](#class), 
+* **Experiment**
+  * [experiment](#experiment), 
+* **Layer**
+  * [agents](#agents), [camera](#camera), [chart](#chart), [display_grid](#display_grid), [event](#event), [graphics](#graphics), [light](#light), [mesh](#mesh), [overlay](#overlay), [picture](#picture), [rotation](#rotation), [species_layer](#species_layer), 
+* **Output**
+  * [browse](#browse), [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), [output](#output), [permanent](#permanent), 
+* **Parameter**
+  * [parameter](#parameter), 
+* **Sequence of statements or action**
+  * [action](#action), [ask](#ask), [benchmark](#benchmark), [capture](#capture), [catch](#catch), [create](#create), [default](#default), [else](#else), [enter](#enter), [equation](#equation), [exit](#exit), [if](#if), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [migrate](#migrate), [pause_sound](#pause_sound), [release](#release), [resume_sound](#resume_sound), [run](#run), [setup](#setup), [start_sound](#start_sound), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [user_command](#user_command), [using](#using), 
+* **Single statement**
+  * [.](#.), [=](#=), [add](#add), [assert](#assert), [break](#break), [category](#category), [conscious_contagion](#conscious_contagion), [continue](#continue), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [invoke](#invoke), [law](#law), [let](#let), [put](#put), [remove](#remove), [restore](#restore), [return](#return), [rule](#rule), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [status](#status), [text](#text), [unconscious_contagion](#unconscious_contagion), [user_input](#user_input), [warn](#warn), [write](#write), 
+* **Species**
+  * [global](#global), [grid](#grid), [species](#species), 
+* **Variable (number)**
+  * [Variable_number](#variable_number), 
+* **Variable (regular)**
+  * [Variable_regular](#variable_regular), 
 
 
 ## Statements by embedment
 
-* **0**
-  * [101](#101), [104](#104), [action](#action), [aspect](#aspect), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [law](#law), [norm](#norm), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), 
-* **1**
-  * [101](#101), [104](#104), [action](#action), [aspect](#aspect), [class](#class), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [experiment](#experiment), [law](#law), [norm](#norm), [output](#output), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), 
-* **10**
-  * [species](#species), 
-* **11**
-  * [add](#add), [ask](#ask), [assert](#assert), [assert](#assert), [benchmark](#benchmark), [break](#break), [capture](#capture), [conscious_contagion](#conscious_contagion), [continue](#continue), [create](#create), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [if](#if), [inspect](#inspect), [let](#let), [loop](#loop), [migrate](#migrate), [pause_sound](#pause_sound), [put](#put), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [start_sound](#start_sound), [status](#status), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [using](#using), [warn](#warn), [write](#write), 
-* **13**
-  * [101](#101), [104](#104), [action](#action), [annealing](#annealing), [betad](#betad), [category](#category), [do_rule](#do_rule), [exploration](#exploration), [genetic](#genetic), [hill_climbing](#hill_climbing), [morris](#morris), [output](#output), [parameter](#parameter), [permanent](#permanent), [pso](#pso), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [setup](#setup), [sobol](#sobol), [state](#state), [stochanalyse](#stochanalyse), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), 
-* **17**
-  * [101](#101), [104](#104), [action](#action), 
-* **2**
-  * [run](#run), 
-* **3**
+* **Behavior**
   * [add](#add), [ask](#ask), [assert](#assert), [benchmark](#benchmark), [capture](#capture), [conscious_contagion](#conscious_contagion), [create](#create), [diffuse](#diffuse), [do](#do), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [if](#if), [inspect](#inspect), [let](#let), [loop](#loop), [migrate](#migrate), [pause_sound](#pause_sound), [put](#put), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [run](#run), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [start_sound](#start_sound), [status](#status), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [using](#using), [warn](#warn), [write](#write), 
-* **5**
-  * [ask](#ask), [if](#if), [pause_sound](#pause_sound), [resume_sound](#resume_sound), [start_sound](#start_sound), [stop_sound](#stop_sound), 
-* **6**
+* **Class**
+  * [action](#action), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
+* **Environment**
+  * [species](#species), 
+* **Experiment**
+  * [action](#action), [annealing](#annealing), [betad](#betad), [category](#category), [do_rule](#do_rule), [exploration](#exploration), [genetic](#genetic), [hill_climbing](#hill_climbing), [morris](#morris), [output](#output), [parameter](#parameter), [permanent](#permanent), [pso](#pso), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [setup](#setup), [sobol](#sobol), [state](#state), [stochanalyse](#stochanalyse), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
+* **Layer**
   * [add](#add), [ask](#ask), [benchmark](#benchmark), [do](#do), [draw](#draw), [error](#error), [focus_on](#focus_on), [highlight](#highlight), [if](#if), [let](#let), [loop](#loop), [pause_sound](#pause_sound), [put](#put), [remove](#remove), [resume_sound](#resume_sound), [set](#set), [start_sound](#start_sound), [status](#status), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [try](#try), [using](#using), [warn](#warn), [write](#write), 
+* **Model**
+  * [action](#action), [aspect](#aspect), [class](#class), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [experiment](#experiment), [law](#law), [norm](#norm), [output](#output), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
+* **Output**
+  * [ask](#ask), [if](#if), [pause_sound](#pause_sound), [resume_sound](#resume_sound), [start_sound](#start_sound), [stop_sound](#stop_sound), 
+* **Sequence of statements or action**
+  * [add](#add), [ask](#ask), [assert](#assert), [assert](#assert), [benchmark](#benchmark), [break](#break), [capture](#capture), [conscious_contagion](#conscious_contagion), [continue](#continue), [create](#create), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [if](#if), [inspect](#inspect), [let](#let), [loop](#loop), [migrate](#migrate), [pause_sound](#pause_sound), [put](#put), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [start_sound](#start_sound), [status](#status), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [using](#using), [warn](#warn), [write](#write), 
+* **Single statement**
+  * [run](#run), 
+* **Species**
+  * [action](#action), [aspect](#aspect), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [law](#law), [norm](#norm), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
 * **action**
   * [assert](#assert), [return](#return), 
 * **aspect**
@@ -176,78 +176,9 @@ equation SI {
 
 #### Embedments
 
-* The `=` statement is of type: **2**
+* The `=` statement is of type: **Single statement**
 * The `=` statement can be embedded into: equation, 
 * The `=` statement embeds statements: 
-
-----
-
-
-
-
-### 101 
-#### Facets 
-  
-* **`name`** (a new identifier), (omissible) : The name of the attribute
-* `<-` (any type in [int, float, point, date]): The initial value of the attribute. Same as 'init:'
-* `->` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
-* `among` (list): A list of constant values among which the attribute can take its value
-* `const` (bool): Indicates whether this attribute can be subsequently modified or not
-* `function` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to '->'. This facet is incompatible with both 'init:' and 'update:'
-* `init` (any type in [int, float, point, date]): The initial value of the attribute. Same as '<-'
-* `max` (any type in [int, float, point, date]): The maximum value this attribute can take. The value will be automatically clampled if it is higher.
-* `min` (any type in [int, float, point, date]): The minimum value this attribute can take. The value will be automatically clamped if it is lower.
-* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
-* `step` (any type in [int, float, point, date]): A discrete step (used in conjunction with min and max) that constrains the values this variable can take
-* `type` (a datatype identifier): The type of the attribute, either 'int', 'float', 'point' or 'date'
-* `update` (any type in [int, float, point, date]): An expression that will be evaluated each cycle to compute a new value for the attribute 
- 	
-#### Definition
-
-Declaration of an attribute of a species or an experiment; this type of attributes accepts min:, max: and step: facets, automatically clamping the value if it is lower than min or higher than max.
-
-#### Usages
-
-
-#### Embedments
-
-* The `101` statement is of type: **101**
-* The `101` statement can be embedded into: 0, 13, 1, 17, 
-* The `101` statement embeds statements: 
-
-----
-
-
-
-
-### 104 
-#### Facets 
-  
-* **`name`** (a new identifier), (omissible) : The name of the attribute
-* `<-` (any type): The initial value of the attribute. Same as init:
-* `->` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
-* `among` (list): A list of constant values among which the attribute can take its value
-* `const` (bool): Indicates whether this attribute can be subsequently modified or not
-* `function` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. This facet is incompatible with both 'init:', 'update:' and 'on_change:' (or the equivalent final block)
-* `index` (a datatype identifier): The type of the index used to retrieve elements if the type of the attribute is a container type
-* `init` (any type): The initial value of the attribute. Same as <-
-* `of` (a datatype identifier): The type of the elements contained in the type of this attribute if it is a container type
-* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
-* `type` (a datatype identifier): The type of this attribute. Can be combined with facets 'of' and 'index' to describe container types
-* `update` (any type): An expression that will be evaluated each cycle to compute a new value for the attribute 
- 	
-#### Definition
-
-Declaration of an attribute of a species or an experiment
-
-#### Usages
-
-
-#### Embedments
-
-* The `104` statement is of type: **104**
-* The `104` statement can be embedded into: 0, 13, 1, 17, 
-* The `104` statement embeds statements: 
 
 ----
 
@@ -325,8 +256,8 @@ species children parent: parent_species {
 
 #### Embedments
 
-* The `action` statement is of type: **11**
-* The `action` statement can be embedded into: 0, 13, 1, 17, 
+* The `action` statement is of type: **Sequence of statements or action**
+* The `action` statement can be embedded into: Species, Experiment, Model, Class, 
 * The `action` statement embeds statements: [assert](#assert),  [return](#return),  
 
 ----
@@ -419,8 +350,8 @@ list var <- g.edges; // var equals [polyline({1.0,5.0}::{12.0,45.0}),polyline({1
 
 #### Embedments
 
-* The `add` statement is of type: **2**
-* The `add` statement can be embedded into: chart, 3, 11, 6, 
+* The `add` statement is of type: **Single statement**
+* The `add` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, 
 * The `add` statement embeds statements: 
 
 ----
@@ -472,7 +403,7 @@ display Segregation {
 
 #### Embedments
 
-* The `agents` statement is of type: **6**
+* The `agents` statement is of type: **Layer**
 * The `agents` statement can be embedded into: display, 
 * The `agents` statement embeds statements: 
 
@@ -517,8 +448,8 @@ method annealing temp_init: 100  temp_end: 1 temp_decrease: 0.5 nb_iter_cst_temp
 
 #### Embedments
 
-* The `annealing` statement is of type: **9**
-* The `annealing` statement can be embedded into: 13, 
+* The `annealing` statement is of type: **Batch method**
+* The `annealing` statement can be embedded into: Experiment, 
 * The `annealing` statement embeds statements: 
 
 ----
@@ -598,8 +529,8 @@ species animal {
 
 #### Embedments
 
-* The `ask` statement is of type: **11**
-* The `ask` statement can be embedded into: chart, 3, 11, 6, 5, 
+* The `ask` statement is of type: **Sequence of statements or action**
+* The `ask` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, Output, 
 * The `ask` statement embeds statements: 
 
 ----
@@ -635,8 +566,8 @@ species one_species {
 
 #### Embedments
 
-* The `aspect` statement is of type: **3**
-* The `aspect` statement can be embedded into: 0, 1, 
+* The `aspect` statement is of type: **Behavior**
+* The `aspect` statement can be embedded into: Species, Model, 
 * The `aspect` statement embeds statements: [draw](#draw),  
 
 ----
@@ -678,8 +609,8 @@ assert 'abc' is string warning: true
 
 #### Embedments
 
-* The `assert` statement is of type: **2**
-* The `assert` statement can be embedded into: test, action, 11, 3, 11, 
+* The `assert` statement is of type: **Single statement**
+* The `assert` statement can be embedded into: test, action, Sequence of statements or action, Behavior, Sequence of statements or action, 
 * The `assert` statement embeds statements: 
 
 ----
@@ -705,8 +636,8 @@ Displays in the console the duration in ms of the execution of the statements in
 
 #### Embedments
 
-* The `benchmark` statement is of type: **11**
-* The `benchmark` statement can be embedded into: 3, 11, 6, 
+* The `benchmark` statement is of type: **Sequence of statements or action**
+* The `benchmark` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `benchmark` statement embeds statements: 
 
 ----
@@ -741,8 +672,8 @@ method sobol sample_size:100 outputs:['my_var'] report:'../path/to/report/file.t
 
 #### Embedments
 
-* The `betad` statement is of type: **9**
-* The `betad` statement can be embedded into: 13, 
+* The `betad` statement is of type: **Batch method**
+* The `betad` statement can be embedded into: Experiment, 
 * The `betad` statement embeds statements: 
 
 ----
@@ -763,8 +694,8 @@ method sobol sample_size:100 outputs:['my_var'] report:'../path/to/report/file.t
 
 #### Embedments
 
-* The `break` statement is of type: **2**
-* The `break` statement can be embedded into: 11, 
+* The `break` statement is of type: **Single statement**
+* The `break` statement can be embedded into: Sequence of statements or action, 
 * The `break` statement embeds statements: 
 
 ----
@@ -801,7 +732,7 @@ See: [inspect](#inspect)
 
 #### Embedments
 
-* The `camera` statement is of type: **6**
+* The `camera` statement is of type: **Layer**
 * The `camera` statement can be embedded into: display, 
 * The `camera` statement embeds statements: 
 
@@ -857,8 +788,8 @@ capture target: list (B) as: C;
 
 #### Embedments
 
-* The `capture` statement is of type: **11**
-* The `capture` statement can be embedded into: 3, 11, 
+* The `capture` statement is of type: **Sequence of statements or action**
+* The `capture` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `capture` statement embeds statements: 
 
 ----
@@ -880,7 +811,7 @@ This statement cannot be used alone
 
 #### Embedments
 
-* The `catch` statement is of type: **11**
+* The `catch` statement is of type: **Sequence of statements or action**
 * The `catch` statement can be embedded into: try, 
 * The `catch` statement embeds statements: 
 
@@ -905,8 +836,8 @@ Allows to define a category of parameters that will serve to group parameters in
 
 #### Embedments
 
-* The `category` statement is of type: **2**
-* The `category` statement can be embedded into: 13, 
+* The `category` statement is of type: **Single statement**
+* The `category` statement can be embedded into: Experiment, 
 * The `category` statement embeds statements: 
 
 ----
@@ -987,7 +918,7 @@ display chart_display {
 
 #### Embedments
 
-* The `chart` statement is of type: **6**
+* The `chart` statement is of type: **Layer**
 * The `chart` statement can be embedded into: display, 
 * The `chart` statement embeds statements: [add](#add),  [ask](#ask),  [data](#data),  [datalist](#datalist),  [do](#do),  [put](#put),  [remove](#remove),  [set](#set),  [using](#using),  
 
@@ -1012,8 +943,8 @@ The class statement allows modelers to define new classes in the model. A class 
 
 #### Embedments
 
-* The `class` statement is of type: **17**
-* The `class` statement can be embedded into: 1, 
+* The `class` statement is of type: **Class**
+* The `class` statement can be embedded into: Model, 
 * The `class` statement embeds statements: 
 
 ----
@@ -1049,8 +980,8 @@ conscious_contagion emotion_detected:fear emotion_created:fearConfirmed charisma
 
 #### Embedments
 
-* The `conscious_contagion` statement is of type: **2**
-* The `conscious_contagion` statement can be embedded into: 3, 11, 
+* The `conscious_contagion` statement is of type: **Single statement**
+* The `conscious_contagion` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `conscious_contagion` statement embeds statements: 
 
 ----
@@ -1071,8 +1002,8 @@ conscious_contagion emotion_detected:fear emotion_created:fearConfirmed charisma
 
 #### Embedments
 
-* The `continue` statement is of type: **2**
-* The `continue` statement can be embedded into: 11, 
+* The `continue` statement is of type: **Single statement**
+* The `continue` statement can be embedded into: Sequence of statements or action, 
 * The `continue` statement embeds statements: 
 
 ----
@@ -1139,8 +1070,8 @@ coping emotion: new_emotion("fear") when: flip(0.5) new_desire: new_predicate("t
 
 #### Embedments
 
-* The `coping` statement is of type: **3**
-* The `coping` statement can be embedded into: simple_bdi, parallel_bdi, 0, 1, 
+* The `coping` statement is of type: **Behavior**
+* The `coping` statement can be embedded into: simple_bdi, parallel_bdi, Species, Model, 
 * The `coping` statement embeds statements: 
 
 ----
@@ -1220,8 +1151,8 @@ create species(self) number: rnd(4) returns: children {
 
 #### Embedments
 
-* The `create` statement is of type: **11**
-* The `create` statement can be embedded into: 3, 11, 
+* The `create` statement is of type: **Sequence of statements or action**
+* The `create` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `create` statement embeds statements: 
 
 ----
@@ -1257,8 +1188,8 @@ This statement allows to describe the values that will be displayed on the chart
 
 #### Embedments
 
-* The `data` statement is of type: **2**
-* The `data` statement can be embedded into: chart, 11, 
+* The `data` statement is of type: **Single statement**
+* The `data` statement can be embedded into: chart, Sequence of statements or action, 
 * The `data` statement embeds statements: 
 
 ----
@@ -1294,8 +1225,8 @@ add a list of series to a chart. The number of series can be dynamic (the size o
 
 #### Embedments
 
-* The `datalist` statement is of type: **2**
-* The `datalist` statement can be embedded into: chart, 11, 
+* The `datalist` statement is of type: **Single statement**
+* The `datalist` statement can be embedded into: chart, Sequence of statements or action, 
 * The `datalist` statement embeds statements: 
 
 ----
@@ -1318,7 +1249,7 @@ Used in a switch match structure, the block prefixed by default is executed only
 
 #### Embedments
 
-* The `default` statement is of type: **11**
+* The `default` statement is of type: **Sequence of statements or action**
 * The `default` statement can be embedded into: switch, 
 * The `default` statement embeds statements: 
 
@@ -1374,8 +1305,8 @@ diffuse var: phero on: cells proportion: 1/9 radius: 1;
 
 #### Embedments
 
-* The `diffuse` statement is of type: **2**
-* The `diffuse` statement can be embedded into: 3, 11, 
+* The `diffuse` statement is of type: **Single statement**
+* The `diffuse` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `diffuse` statement embeds statements: 
 
 ----
@@ -1433,7 +1364,7 @@ display gridWithElevationTriangulated type: opengl {
 
 #### Embedments
 
-* The `display` statement is of type: **5**
+* The `display` statement is of type: **Output**
 * The `display` statement can be embedded into: output, permanent, 
 * The `display` statement embeds statements: [agents](#agents),  [camera](#camera),  [chart](#chart),  [display_grid](#display_grid),  [event](#event),  [graphics](#graphics),  [light](#light),  [mesh](#mesh),  [overlay](#overlay),  [picture](#picture),  [rotation](#rotation),  [species_layer](#species_layer),  
 
@@ -1491,7 +1422,7 @@ display my_display {
 
 #### Embedments
 
-* The `display_grid` statement is of type: **6**
+* The `display_grid` statement is of type: **Layer**
 * The `display_grid` statement can be embedded into: display, 
 * The `display_grid` statement embeds statements: 
 
@@ -1552,8 +1483,8 @@ type result <- my_action(self, []);                      // old operator call fo
 
 #### Embedments
 
-* The `do` statement is of type: **2**
-* The `do` statement can be embedded into: chart, 3, 11, 6, 
+* The `do` statement is of type: **Single statement**
+* The `do` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, 
 * The `do` statement embeds statements: 
 
 ----
@@ -1577,8 +1508,8 @@ A simple definition of a rule (set of statements which execution depend on a con
 
 #### Embedments
 
-* The `do_rule` statement is of type: **3**
-* The `do_rule` statement can be embedded into: rules, 0, 13, 1, 
+* The `do_rule` statement is of type: **Behavior**
+* The `do_rule` statement can be embedded into: rules, Species, Experiment, Model, 
 * The `do_rule` statement embeds statements: 
 
 ----
@@ -1646,8 +1577,8 @@ aspect arrowAspect {
 
 #### Embedments
 
-* The `draw` statement is of type: **2**
-* The `draw` statement can be embedded into: aspect, 11, 6, 
+* The `draw` statement is of type: **Single statement**
+* The `draw` statement can be embedded into: aspect, Sequence of statements or action, Layer, 
 * The `draw` statement embeds statements: 
 
 ----
@@ -1669,7 +1600,7 @@ This statement cannot be used alone
 
 #### Embedments
 
-* The `else` statement is of type: **11**
+* The `else` statement is of type: **Sequence of statements or action**
 * The `else` statement can be embedded into: if, 
 * The `else` statement embeds statements: 
 
@@ -1707,8 +1638,8 @@ emotional_contagion emotion_detected:fear emotion_created:fearConfirmed charisma
 
 #### Embedments
 
-* The `emotional_contagion` statement is of type: **2**
-* The `emotional_contagion` statement can be embedded into: 3, 11, 
+* The `emotional_contagion` statement is of type: **Single statement**
+* The `emotional_contagion` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `emotional_contagion` statement embeds statements: 
 
 ----
@@ -1741,8 +1672,8 @@ focus var:speed; //where speed is a variable from a species that is being percei
 
 #### Embedments
 
-* The `enforcement` statement is of type: **2**
-* The `enforcement` statement can be embedded into: 3, 11, 
+* The `enforcement` statement is of type: **Single statement**
+* The `enforcement` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `enforcement` statement embeds statements: 
 
 ----
@@ -1776,7 +1707,7 @@ state s_init {
 
 #### Embedments
 
-* The `enter` statement is of type: **11**
+* The `enter` statement is of type: **Sequence of statements or action**
 * The `enter` statement can be embedded into: state, 
 * The `enter` statement embeds statements: 
 
@@ -1829,8 +1760,8 @@ equation eqLV type: LV vars: [x,y,t] params: [alpha,beta,delta,gamma];
 
 #### Embedments
 
-* The `equation` statement is of type: **11**
-* The `equation` statement can be embedded into: 0, 1, 
+* The `equation` statement is of type: **Sequence of statements or action**
+* The `equation` statement can be embedded into: Species, Model, 
 * The `equation` statement embeds statements: [=](#=),  
 
 ----
@@ -1859,8 +1790,8 @@ error 'This is an error raised by ' + self;
 
 #### Embedments
 
-* The `error` statement is of type: **2**
-* The `error` statement can be embedded into: 3, 11, 6, 
+* The `error` statement is of type: **Single statement**
+* The `error` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `error` statement embeds statements: 
 
 ----
@@ -1913,7 +1844,7 @@ experiment Simple type:gui {
 
 #### Embedments
 
-* The `event` statement is of type: **6**
+* The `event` statement is of type: **Layer**
 * The `event` statement can be embedded into: display, 
 * The `event` statement embeds statements: 
 
@@ -1951,7 +1882,7 @@ state s_init initial: true {
 
 #### Embedments
 
-* The `exit` statement is of type: **11**
+* The `exit` statement is of type: **Sequence of statements or action**
 * The `exit` statement can be embedded into: state, 
 * The `exit` statement embeds statements: 
 
@@ -1989,8 +1920,8 @@ Declaration of a particular type of agent that can manage simulations. If the ex
 
 #### Embedments
 
-* The `experiment` statement is of type: **13**
-* The `experiment` statement can be embedded into: 1, 
+* The `experiment` statement is of type: **Experiment**
+* The `experiment` statement can be embedded into: Model, 
 * The `experiment` statement embeds statements: 
 
 ----
@@ -2058,8 +1989,8 @@ method exploration with:[["a"::0.5, "b"::10],["a"::0.1, "b"::100]];
 
 #### Embedments
 
-* The `exploration` statement is of type: **9**
-* The `exploration` statement can be embedded into: 13, 
+* The `exploration` statement is of type: **Batch method**
+* The `exploration` statement can be embedded into: Experiment, 
 * The `exploration` statement embeds statements: 
 
 ----
@@ -2099,8 +2030,8 @@ focus var:speed /*where speed is a variable from a species that is being perceiv
 
 #### Embedments
 
-* The `focus` statement is of type: **2**
-* The `focus` statement can be embedded into: 3, 11, 
+* The `focus` statement is of type: **Single statement**
+* The `focus` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `focus` statement embeds statements: 
 
 ----
@@ -2129,8 +2060,8 @@ focus_on my_species(0);
 
 #### Embedments
 
-* The `focus_on` statement is of type: **2**
-* The `focus_on` statement can be embedded into: 3, 11, 6, 
+* The `focus_on` statement is of type: **Single statement**
+* The `focus_on` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `focus_on` statement embeds statements: 
 
 ----
@@ -2176,8 +2107,8 @@ method genetic maximize: food_gathered pop_dim: 5 crossover_prob: 0.7 mutation_p
 
 #### Embedments
 
-* The `genetic` statement is of type: **9**
-* The `genetic` statement can be embedded into: 13, 
+* The `genetic` statement is of type: **Batch method**
+* The `genetic` statement can be embedded into: Experiment, 
 * The `genetic` statement embeds statements: 
 
 ----
@@ -2230,7 +2161,7 @@ display my_display {
 
 #### Embedments
 
-* The `graphics` statement is of type: **6**
+* The `graphics` statement is of type: **Layer**
 * The `graphics` statement can be embedded into: display, 
 * The `graphics` statement embeds statements: 
 
@@ -2269,8 +2200,8 @@ highlight my_species(0) color: #blue;
 
 #### Embedments
 
-* The `highlight` statement is of type: **2**
-* The `highlight` statement can be embedded into: 3, 11, 6, 
+* The `highlight` statement is of type: **Single statement**
+* The `highlight` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `highlight` statement embeds statements: 
 
 ----
@@ -2311,8 +2242,8 @@ method hill_climbing iter_max: 50 maximize : food_gathered;
 
 #### Embedments
 
-* The `hill_climbing` statement is of type: **9**
-* The `hill_climbing` statement can be embedded into: 13, 
+* The `hill_climbing` statement is of type: **Batch method**
+* The `hill_climbing` statement can be embedded into: Experiment, 
 * The `hill_climbing` statement embeds statements: 
 
 ----
@@ -2386,8 +2317,8 @@ else {
 
 #### Embedments
 
-* The `if` statement is of type: **11**
-* The `if` statement can be embedded into: 3, 11, 6, 5, 
+* The `if` statement is of type: **Sequence of statements or action**
+* The `if` statement can be embedded into: Behavior, Sequence of statements or action, Layer, Output, 
 * The `if` statement embeds statements: [else](#else),  
 
 ----
@@ -2428,8 +2359,8 @@ inspect "my_inspector" value: ant attributes: ["name", "location"];
 
 #### Embedments
 
-* The `inspect` statement is of type: **5**
-* The `inspect` statement can be embedded into: output, permanent, 3, 11, 
+* The `inspect` statement is of type: **Output**
+* The `inspect` statement can be embedded into: output, permanent, Behavior, Sequence of statements or action, 
 * The `inspect` statement embeds statements: 
 
 ----
@@ -2474,8 +2405,8 @@ rule belief: new_predicate("test") when: flip(0.5) new_desire: new_predicate("te
 
 #### Embedments
 
-* The `law` statement is of type: **2**
-* The `law` statement can be embedded into: 0, 1, 
+* The `law` statement is of type: **Single statement**
+* The `law` statement can be embedded into: Species, Model, 
 * The `law` statement embeds statements: 
 
 ----
@@ -2513,7 +2444,7 @@ layout horizontal([vertical([0::5000,1::5000])::5000,vertical([2::5000,3::5000])
 
 #### Embedments
 
-* The `layout` statement is of type: **5**
+* The `layout` statement is of type: **Output**
 * The `layout` statement can be embedded into: output, 
 * The `layout` statement embeds statements: 
 
@@ -2540,8 +2471,8 @@ Declaration and initialization of a temporary variable.
 
 #### Embedments
 
-* The `let` statement is of type: **2**
-* The `let` statement can be embedded into: 3, 11, 6, 
+* The `let` statement is of type: **Single statement**
+* The `let` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `let` statement embeds statements: 
 
 ----
@@ -2584,7 +2515,7 @@ light 'point2' type: #point direction:{1,1,-1} color:255 draw:true dynamic: fals
 
 #### Embedments
 
-* The `light` statement is of type: **6**
+* The `light` statement is of type: **Layer**
 * The `light` statement can be embedded into: display, 
 * The `light` statement embeds statements: 
 
@@ -2680,8 +2611,8 @@ loop i fromExpression: 0 toExpression: length (the_list) - 1 {
 
 #### Embedments
 
-* The `loop` statement is of type: **11**
-* The `loop` statement can be embedded into: 3, 11, 6, 
+* The `loop` statement is of type: **Sequence of statements or action**
+* The `loop` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `loop` statement embeds statements: 
 
 ----
@@ -2734,7 +2665,7 @@ switch 3 {
 
 #### Embedments
 
-* The `match` statement is of type: **11**
+* The `match` statement is of type: **Sequence of statements or action**
 * The `match` statement can be embedded into: switch, 
 * The `match` statement embeds statements: 
 
@@ -2808,7 +2739,7 @@ display my_display {
 
 #### Embedments
 
-* The `mesh` statement is of type: **6**
+* The `mesh` statement is of type: **Layer**
 * The `mesh` statement can be embedded into: display, 
 * The `mesh` statement embeds statements: 
 
@@ -2841,8 +2772,8 @@ migrate ball_in_group target: ball_in_cloud;
 
 #### Embedments
 
-* The `migrate` statement is of type: **11**
-* The `migrate` statement can be embedded into: 3, 11, 
+* The `migrate` statement is of type: **Sequence of statements or action**
+* The `migrate` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `migrate` statement embeds statements: 
 
 ----
@@ -2874,7 +2805,7 @@ monitor "nb preys" value: length(prey as list) refresh_every: 5;
 
 #### Embedments
 
-* The `monitor` statement is of type: **5**
+* The `monitor` statement is of type: **Output**
 * The `monitor` statement can be embedded into: output, permanent, 
 * The `monitor` statement embeds statements: 
 
@@ -2910,8 +2841,8 @@ method morris nb_levels:4 outputs:['my_var'] report:'../path/to/report.txt;
 
 #### Embedments
 
-* The `morris` statement is of type: **9**
-* The `morris` statement can be embedded into: 13, 
+* The `morris` statement is of type: **Batch method**
+* The `morris` statement can be embedded into: Experiment, 
 * The `morris` statement embeds statements: 
 
 ----
@@ -2941,8 +2872,8 @@ a norm indicates what action the agent has to do in a certain context and with a
 
 #### Embedments
 
-* The `norm` statement is of type: **3**
-* The `norm` statement can be embedded into: 0, 1, 
+* The `norm` statement is of type: **Behavior**
+* The `norm` statement can be embedded into: Species, Model, 
 * The `norm` statement embeds statements: 
 
 ----
@@ -2978,8 +2909,8 @@ experiment exp_name type: gui {
 
 #### Embedments
 
-* The `output` statement is of type: **5**
-* The `output` statement can be embedded into: 1, 13, 
+* The `output` statement is of type: **Output**
+* The `output` statement can be embedded into: Model, Experiment, 
 * The `output` statement embeds statements: [display](#display),  [inspect](#inspect),  [layout](#layout),  [monitor](#monitor),  
 
 ----
@@ -3001,7 +2932,7 @@ experiment exp_name type: gui {
 
 #### Embedments
 
-* The `overlay` statement is of type: **6**
+* The `overlay` statement is of type: **Layer**
 * The `overlay` statement can be embedded into: display, 
 * The `overlay` statement embeds statements: 
 
@@ -3058,8 +2989,8 @@ parameter 'Value of titi:' var: titi min: 1 max: 100 step: 2;
 
 #### Embedments
 
-* The `parameter` statement is of type: **4**
-* The `parameter` statement can be embedded into: 13, 
+* The `parameter` statement is of type: **Parameter**
+* The `parameter` statement can be embedded into: Experiment, 
 * The `parameter` statement embeds statements: 
 
 ----
@@ -3080,8 +3011,8 @@ Allows to pause the sound output
 
 #### Embedments
 
-* The `pause_sound` statement is of type: **11**
-* The `pause_sound` statement can be embedded into: 3, 11, 6, 5, 
+* The `pause_sound` statement is of type: **Sequence of statements or action**
+* The `pause_sound` statement can be embedded into: Behavior, Sequence of statements or action, Layer, Output, 
 * The `pause_sound` statement embeds statements: 
 
 ----
@@ -3120,8 +3051,8 @@ perceive name_of_perception target: the_agents_you_want_to_perceive in: distance
 
 #### Embedments
 
-* The `perceive` statement is of type: **3**
-* The `perceive` statement can be embedded into: 0, 1, 
+* The `perceive` statement is of type: **Behavior**
+* The `perceive` statement can be embedded into: Species, Model, 
 * The `perceive` statement embeds statements: 
 
 ----
@@ -3157,8 +3088,8 @@ permanent {
 
 #### Embedments
 
-* The `permanent` statement is of type: **5**
-* The `permanent` statement can be embedded into: 13, 
+* The `permanent` statement is of type: **Output**
+* The `permanent` statement can be embedded into: Experiment, 
 * The `permanent` statement embeds statements: [display](#display),  [inspect](#inspect),  [monitor](#monitor),  
 
 ----
@@ -3236,7 +3167,7 @@ display my_display {
 
 #### Embedments
 
-* The `picture` statement is of type: **6**
+* The `picture` statement is of type: **Layer**
 * The `picture` statement can be embedded into: display, 
 * The `picture` statement embeds statements: 
 
@@ -3266,8 +3197,8 @@ define an action plan performed by an agent using the BDI engine
 
 #### Embedments
 
-* The `plan` statement is of type: **3**
-* The `plan` statement can be embedded into: 0, 1, 
+* The `plan` statement is of type: **Behavior**
+* The `plan` statement can be embedded into: Species, Model, 
 * The `plan` statement embeds statements: 
 
 ----
@@ -3311,8 +3242,8 @@ method pso iter_max: 50 num_particles: 10 weight_inertia:0.7 weight_cognitive: 1
 
 #### Embedments
 
-* The `pso` statement is of type: **9**
-* The `pso` statement can be embedded into: 13, 
+* The `pso` statement is of type: **Batch method**
+* The `pso` statement can be embedded into: Experiment, 
 * The `pso` statement embeds statements: 
 
 ----
@@ -3376,8 +3307,8 @@ putMap[] <- -30 ; // putMap equals ["x"::-30,"y"::-30, "z"::-30]
 
 #### Embedments
 
-* The `put` statement is of type: **2**
-* The `put` statement can be embedded into: chart, 3, 11, 6, 
+* The `put` statement is of type: **Single statement**
+* The `put` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, 
 * The `put` statement embeds statements: 
 
 ----
@@ -3424,8 +3355,8 @@ method reactive_tabu iter_max: 50 tabu_list_size_init: 5 tabu_list_size_min: 2 t
 
 #### Embedments
 
-* The `reactive_tabu` statement is of type: **9**
-* The `reactive_tabu` statement can be embedded into: 13, 
+* The `reactive_tabu` statement is of type: **Batch method**
+* The `reactive_tabu` statement can be embedded into: Experiment, 
 * The `reactive_tabu` statement embeds statements: 
 
 ----
@@ -3471,8 +3402,8 @@ abort { write "Last actions before being removed "; }
 
 #### Embedments
 
-* The `reflex` statement is of type: **3**
-* The `reflex` statement can be embedded into: 0, 13, 1, 
+* The `reflex` statement is of type: **Behavior**
+* The `reflex` statement can be embedded into: Species, Experiment, Model, 
 * The `reflex` statement embeds statements: 
 
 ----
@@ -3531,8 +3462,8 @@ release list (C) as: new_species in: new host;
 
 #### Embedments
 
-* The `release` statement is of type: **11**
-* The `release` statement can be embedded into: 3, 11, 
+* The `release` statement is of type: **Sequence of statements or action**
+* The `release` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `release` statement embeds statements: 
 
 ----
@@ -3631,8 +3562,8 @@ global {
 
 #### Embedments
 
-* The `remove` statement is of type: **2**
-* The `remove` statement can be embedded into: chart, 3, 11, 6, 
+* The `remove` statement is of type: **Single statement**
+* The `remove` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, 
 * The `remove` statement embeds statements: 
 
 ----
@@ -3655,8 +3586,8 @@ Allows to restore any agent that has been previously serialised or saved to a fi
 
 #### Embedments
 
-* The `restore` statement is of type: **2**
-* The `restore` statement can be embedded into: 3, 11, 
+* The `restore` statement is of type: **Single statement**
+* The `restore` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `restore` statement embeds statements: 
 
 ----
@@ -3677,8 +3608,8 @@ Allows to resume the sound output
 
 #### Embedments
 
-* The `resume_sound` statement is of type: **11**
-* The `resume_sound` statement can be embedded into: 3, 11, 6, 5, 
+* The `resume_sound` statement is of type: **Sequence of statements or action**
+* The `resume_sound` statement can be embedded into: Behavior, Sequence of statements or action, Layer, Output, 
 * The `resume_sound` statement embeds statements: 
 
 ----
@@ -3728,8 +3659,8 @@ reflex writing {
 
 #### Embedments
 
-* The `return` statement is of type: **2**
-* The `return` statement can be embedded into: action, 3, 11, 
+* The `return` statement is of type: **Single statement**
+* The `return` statement can be embedded into: action, Behavior, Sequence of statements or action, 
 * The `return` statement embeds statements: 
 
 ----
@@ -3755,7 +3686,7 @@ reflex writing {
 
 #### Embedments
 
-* The `rotation` statement is of type: **6**
+* The `rotation` statement is of type: **Layer**
 * The `rotation` statement can be embedded into: display, 
 * The `rotation` statement embeds statements: 
 
@@ -3819,8 +3750,8 @@ enables to add a desire or a belief or to remove a belief, a desire or an intent
 
 #### Embedments
 
-* The `rule` statement is of type: **2**
-* The `rule` statement can be embedded into: simple_bdi, parallel_bdi, 0, 1, 
+* The `rule` statement is of type: **Single statement**
+* The `rule` statement can be embedded into: simple_bdi, parallel_bdi, Species, Model, 
 * The `rule` statement embeds statements: 
 
 ----
@@ -3841,8 +3772,8 @@ enables to add a desire or a belief or to remove a belief, a desire or an intent
 
 #### Embedments
 
-* The `run` statement is of type: **11**
-* The `run` statement can be embedded into: 3, 2, 0, 1, 
+* The `run` statement is of type: **Sequence of statements or action**
+* The `run` statement can be embedded into: Behavior, Single statement, Species, Model, 
 * The `run` statement embeds statements: 
 
 ----
@@ -3864,8 +3795,8 @@ declare the actions an agent execute when enforcing norms of others during a per
 
 #### Embedments
 
-* The `sanction` statement is of type: **3**
-* The `sanction` statement can be embedded into: 0, 1, 
+* The `sanction` statement is of type: **Behavior**
+* The `sanction` statement can be embedded into: Species, Model, 
 * The `sanction` statement embeds statements: 
 
 ----
@@ -3961,8 +3892,8 @@ save grid to: "save_grid.png" format: "image";
 
 #### Embedments
 
-* The `save` statement is of type: **2**
-* The `save` statement can be embedded into: 3, 11, 
+* The `save` statement is of type: **Single statement**
+* The `save` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `save` statement embeds statements: 
 
 ----
@@ -3985,8 +3916,8 @@ Allows to assign a value to the variable or attribute specified
 
 #### Embedments
 
-* The `set` statement is of type: **2**
-* The `set` statement can be embedded into: chart, 3, 11, 6, 
+* The `set` statement is of type: **Single statement**
+* The `set` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, 
 * The `set` statement embeds statements: 
 
 ----
@@ -4025,8 +3956,8 @@ species Tester {
 
 #### Embedments
 
-* The `setup` statement is of type: **11**
-* The `setup` statement can be embedded into: 0, 13, 1, 
+* The `setup` statement is of type: **Sequence of statements or action**
+* The `setup` statement can be embedded into: Species, Experiment, Model, 
 * The `setup` statement embeds statements: 
 
 ----
@@ -4060,8 +3991,8 @@ method sobol sample_size:100 outputs:['my_var'] report:'../path/to/report/file.t
 
 #### Embedments
 
-* The `sobol` statement is of type: **9**
-* The `sobol` statement can be embedded into: 13, 
+* The `sobol` statement is of type: **Batch method**
+* The `sobol` statement can be embedded into: Experiment, 
 * The `sobol` statement embeds statements: 
 
 ----
@@ -4095,8 +4026,8 @@ do socialize;
 
 #### Embedments
 
-* The `socialize` statement is of type: **2**
-* The `socialize` statement can be embedded into: 3, 11, 
+* The `socialize` statement is of type: **Single statement**
+* The `socialize` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `socialize` statement embeds statements: 
 
 ----
@@ -4132,8 +4063,8 @@ solve SIR method: #rk4 step_size:0.001;
 
 #### Embedments
 
-* The `solve` statement is of type: **2**
-* The `solve` statement can be embedded into: 3, 11, 
+* The `solve` statement is of type: **Single statement**
+* The `solve` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `solve` statement embeds statements: 
 
 ----
@@ -4207,8 +4138,8 @@ grid ant_grid file: grid_file neighbors: 8 use_regular_agents: false { }
 
 #### Embedments
 
-* The `species` statement is of type: **0**
-* The `species` statement can be embedded into: 1, 10, 0, 
+* The `species` statement is of type: **Species**
+* The `species` statement can be embedded into: Model, Environment, Species, 
 * The `species` statement embeds statements: 
 
 ----
@@ -4272,7 +4203,7 @@ display my_display type: opengl{
 
 #### Embedments
 
-* The `species_layer` statement is of type: **6**
+* The `species_layer` statement is of type: **Layer**
 * The `species_layer` statement can be embedded into: display, species_layer, 
 * The `species_layer` statement embeds statements: [species_layer](#species_layer),  
 
@@ -4297,8 +4228,8 @@ Allows to start the sound output
 
 #### Embedments
 
-* The `start_sound` statement is of type: **11**
-* The `start_sound` statement can be embedded into: 3, 11, 6, 5, 
+* The `start_sound` statement is of type: **Sequence of statements or action**
+* The `start_sound` statement can be embedded into: Behavior, Sequence of statements or action, Layer, Output, 
 * The `start_sound` statement embeds statements: 
 
 ----
@@ -4352,8 +4283,8 @@ state s1 {
 
 #### Embedments
 
-* The `state` statement is of type: **3**
-* The `state` statement can be embedded into: fsm, 0, 13, 1, 
+* The `state` statement is of type: **Behavior**
+* The `state` statement can be embedded into: fsm, Species, Experiment, Model, 
 * The `state` statement embeds statements: [enter](#enter),  [exit](#exit),  
 
 ----
@@ -4383,8 +4314,8 @@ status ("This is my status " + self) color: #yellow;
 
 #### Embedments
 
-* The `status` statement is of type: **2**
-* The `status` statement can be embedded into: 3, 11, 6, 
+* The `status` statement is of type: **Single statement**
+* The `status` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `status` statement embeds statements: 
 
 ----
@@ -4418,8 +4349,8 @@ method stochanalyse SAMPLING:'latinhypercube' outputs:['my_var'] replicat:10 rep
 
 #### Embedments
 
-* The `stochanalyse` statement is of type: **9**
-* The `stochanalyse` statement can be embedded into: 13, 
+* The `stochanalyse` statement is of type: **Batch method**
+* The `stochanalyse` statement can be embedded into: Experiment, 
 * The `stochanalyse` statement embeds statements: 
 
 ----
@@ -4440,8 +4371,8 @@ Allows to stop the sound output
 
 #### Embedments
 
-* The `stop_sound` statement is of type: **11**
-* The `stop_sound` statement can be embedded into: 3, 11, 6, 5, 
+* The `stop_sound` statement is of type: **Sequence of statements or action**
+* The `stop_sound` statement can be embedded into: Behavior, Sequence of statements or action, Layer, Output, 
 * The `stop_sound` statement embeds statements: 
 
 ----
@@ -4490,8 +4421,8 @@ switch 3 {
 
 #### Embedments
 
-* The `switch` statement is of type: **11**
-* The `switch` statement can be embedded into: 3, 11, 6, 
+* The `switch` statement is of type: **Sequence of statements or action**
+* The `switch` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `switch` statement embeds statements: [default](#default),  [match](#match),  
 
 ----
@@ -4533,8 +4464,8 @@ method tabu iter_max: 50 tabu_list_size: 5 maximize: food_gathered;
 
 #### Embedments
 
-* The `tabu` statement is of type: **9**
-* The `tabu` statement can be embedded into: 13, 
+* The `tabu` statement is of type: **Batch method**
+* The `tabu` statement can be embedded into: Experiment, 
 * The `tabu` statement embeds statements: 
 
 ----
@@ -4557,8 +4488,8 @@ As reflex, a task is a sequence of statements that can be executed, at each time
 
 #### Embedments
 
-* The `task` statement is of type: **3**
-* The `task` statement can be embedded into: weighted_tasks, sorted_tasks, probabilistic_tasks, 0, 13, 1, 
+* The `task` statement is of type: **Behavior**
+* The `task` statement can be embedded into: weighted_tasks, sorted_tasks, probabilistic_tasks, Species, Experiment, Model, 
 * The `task` statement embeds statements: 
 
 ----
@@ -4598,8 +4529,8 @@ species Tester {
 
 #### Embedments
 
-* The `test` statement is of type: **3**
-* The `test` statement can be embedded into: 0, 13, 1, 
+* The `test` statement is of type: **Behavior**
+* The `test` statement can be embedded into: Species, Experiment, Model, 
 * The `test` statement embeds statements: [assert](#assert),  
 
 ----
@@ -4627,8 +4558,8 @@ The statement makes an experiment display formatted text in the parameters view.
 
 #### Embedments
 
-* The `text` statement is of type: **2**
-* The `text` statement can be embedded into: 13, 
+* The `text` statement is of type: **Single statement**
+* The `text` statement can be embedded into: Experiment, 
 * The `text` statement embeds statements: 
 
 ----
@@ -4649,8 +4580,8 @@ All the statements executed in the trace statement are displayed in the console.
 
 #### Embedments
 
-* The `trace` statement is of type: **11**
-* The `trace` statement can be embedded into: 3, 11, 6, 
+* The `trace` statement is of type: **Sequence of statements or action**
+* The `trace` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `trace` statement embeds statements: 
 
 ----
@@ -4686,8 +4617,8 @@ state s_init initial: true {
 
 #### Embedments
 
-* The `transition` statement is of type: **11**
-* The `transition` statement can be embedded into: 11, 3, 
+* The `transition` statement is of type: **Sequence of statements or action**
+* The `transition` statement can be embedded into: Sequence of statements or action, Behavior, 
 * The `transition` statement embeds statements: 
 
 ----
@@ -4729,8 +4660,8 @@ catch {
 
 #### Embedments
 
-* The `try` statement is of type: **11**
-* The `try` statement can be embedded into: 3, 11, 6, 
+* The `try` statement is of type: **Sequence of statements or action**
+* The `try` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `try` statement embeds statements: [catch](#catch),  
 
 ----
@@ -4764,8 +4695,8 @@ unconscious_contagion emotion:fearConfirmed charisma: 0.5 receptivity: 0.5;
 
 #### Embedments
 
-* The `unconscious_contagion` statement is of type: **2**
-* The `unconscious_contagion` statement can be embedded into: 3, 11, 
+* The `unconscious_contagion` statement is of type: **Single statement**
+* The `unconscious_contagion` statement can be embedded into: Behavior, Sequence of statements or action, 
 * The `unconscious_contagion` statement embeds statements: 
 
 ----
@@ -4801,8 +4732,8 @@ user_command kill_myself action: some_action with: [arg1::val1, arg2::val2, ...]
 
 #### Embedments
 
-* The `user_command` statement is of type: **11**
-* The `user_command` statement can be embedded into: user_panel, 0, 13, 1, 
+* The `user_command` statement is of type: **Sequence of statements or action**
+* The `user_command` statement can be embedded into: user_panel, Species, Experiment, Model, 
 * The `user_command` statement embeds statements: [user_input](#user_input),  
 
 ----
@@ -4826,8 +4757,8 @@ Used in the user control architecture, user_init is executed only once when the 
 
 #### Embedments
 
-* The `user_init` statement is of type: **3**
-* The `user_init` statement can be embedded into: 0, 13, 1, 
+* The `user_init` statement is of type: **Behavior**
+* The `user_init` statement can be embedded into: Species, Experiment, Model, 
 * The `user_init` statement embeds statements: [user_panel](#user_panel),  
 
 ----
@@ -4865,7 +4796,7 @@ user_panel "Advanced Control" {
 
 #### Embedments
 
-* The `user_input` statement is of type: **2**
+* The `user_input` statement is of type: **Single statement**
 * The `user_input` statement can be embedded into: user_command, 
 * The `user_input` statement embeds statements: 
 
@@ -4906,8 +4837,8 @@ user_panel "Advanced Control" {
 
 #### Embedments
 
-* The `user_panel` statement is of type: **3**
-* The `user_panel` statement can be embedded into: fsm, user_first, user_last, user_init, user_only, 0, 13, 1, 
+* The `user_panel` statement is of type: **Behavior**
+* The `user_panel` statement can be embedded into: fsm, user_first, user_last, user_init, user_only, Species, Experiment, Model, 
 * The `user_panel` statement embeds statements: [user_command](#user_command),  
 
 ----
@@ -4939,9 +4870,78 @@ using topology(grid_ant) {
 
 #### Embedments
 
-* The `using` statement is of type: **11**
-* The `using` statement can be embedded into: chart, 3, 11, 6, 
+* The `using` statement is of type: **Sequence of statements or action**
+* The `using` statement can be embedded into: chart, Behavior, Sequence of statements or action, Layer, 
 * The `using` statement embeds statements: 
+
+----
+
+
+
+
+### Variable_number 
+#### Facets 
+  
+* **`name`** (a new identifier), (omissible) : The name of the attribute
+* `<-` (any type in [int, float, point, date]): The initial value of the attribute. Same as 'init:'
+* `->` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
+* `among` (list): A list of constant values among which the attribute can take its value
+* `const` (bool): Indicates whether this attribute can be subsequently modified or not
+* `function` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to '->'. This facet is incompatible with both 'init:' and 'update:'
+* `init` (any type in [int, float, point, date]): The initial value of the attribute. Same as '<-'
+* `max` (any type in [int, float, point, date]): The maximum value this attribute can take. The value will be automatically clampled if it is higher.
+* `min` (any type in [int, float, point, date]): The minimum value this attribute can take. The value will be automatically clamped if it is lower.
+* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
+* `step` (any type in [int, float, point, date]): A discrete step (used in conjunction with min and max) that constrains the values this variable can take
+* `type` (a datatype identifier): The type of the attribute, either 'int', 'float', 'point' or 'date'
+* `update` (any type in [int, float, point, date]): An expression that will be evaluated each cycle to compute a new value for the attribute 
+ 	
+#### Definition
+
+Declaration of an attribute of a species or an experiment; this type of attributes accepts min:, max: and step: facets, automatically clamping the value if it is lower than min or higher than max.
+
+#### Usages
+
+
+#### Embedments
+
+* The `Variable_number` statement is of type: **Variable (number)**
+* The `Variable_number` statement can be embedded into: Species, Experiment, Model, Class, 
+* The `Variable_number` statement embeds statements: 
+
+----
+
+
+
+
+### Variable_regular 
+#### Facets 
+  
+* **`name`** (a new identifier), (omissible) : The name of the attribute
+* `<-` (any type): The initial value of the attribute. Same as init:
+* `->` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
+* `among` (list): A list of constant values among which the attribute can take its value
+* `const` (bool): Indicates whether this attribute can be subsequently modified or not
+* `function` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. This facet is incompatible with both 'init:', 'update:' and 'on_change:' (or the equivalent final block)
+* `index` (a datatype identifier): The type of the index used to retrieve elements if the type of the attribute is a container type
+* `init` (any type): The initial value of the attribute. Same as <-
+* `of` (a datatype identifier): The type of the elements contained in the type of this attribute if it is a container type
+* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
+* `type` (a datatype identifier): The type of this attribute. Can be combined with facets 'of' and 'index' to describe container types
+* `update` (any type): An expression that will be evaluated each cycle to compute a new value for the attribute 
+ 	
+#### Definition
+
+Declaration of an attribute of a species or an experiment
+
+#### Usages
+
+
+#### Embedments
+
+* The `Variable_regular` statement is of type: **Variable (regular)**
+* The `Variable_regular` statement can be embedded into: Species, Experiment, Model, Class, 
+* The `Variable_regular` statement embeds statements: 
 
 ----
 
@@ -4969,8 +4969,8 @@ warn "This is a warning from " + self;
 
 #### Embedments
 
-* The `warn` statement is of type: **2**
-* The `warn` statement can be embedded into: 3, 11, 6, 
+* The `warn` statement is of type: **Single statement**
+* The `warn` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `warn` statement embeds statements: 
 
 ----
@@ -5002,7 +5002,7 @@ write "This is a message from " + self;
 
 #### Embedments
 
-* The `write` statement is of type: **2**
-* The `write` statement can be embedded into: 3, 11, 6, 
+* The `write` statement is of type: **Single statement**
+* The `write` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
 * The `write` statement embeds statements: 
 	
