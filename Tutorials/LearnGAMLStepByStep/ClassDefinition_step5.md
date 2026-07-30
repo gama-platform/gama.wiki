@@ -1,18 +1,6 @@
-# Advanced Features Step 5
+# Advanced Features
 
-## What You Will Learn
-
-In this step you learn the more advanced aspects of GAML classes:
-1. Objects as agent attributes — an agent that owns objects (composition).
-2. Passing objects between agents — one agent sends an object to another.
-3. Objects as return values of agent actions.
-4. Using class instances in global variables and in experiment parameters.
-5. Polymorphic objects in agent collections.
-6. Object equality and identity.
-7. Using objects as keys inside maps.
-8. Objects combined with species — a species whose agents carry objects.
-
-## 1. Objects as Agent Attributes
+## Objects as Agent Attributes
 
 Objects can be stored in any GAML variable — global, species, local, etc.
 
@@ -35,7 +23,7 @@ global {
 }
 ```
 
-## 2. Passing Objects Between Agents
+## Passing Objects Between Agents
 
 Objects follow GAML value semantics — assigning to a variable copies the reference, not the object. Both agents hold a reference to the same object in memory:
 
@@ -81,7 +69,7 @@ global {
 }
 ```
 
-## 3. Objects as Return Values
+## Objects as Return Values
 
 Actions in any class can return objects — including actions in agents:
 
@@ -97,7 +85,7 @@ vec2 combined <- v1.add(v2).scale(0.5);
 // Creates a sum, then scales it — zero intermediate variables
 ```
 
-## 4. Objects as Experiment Parameters
+## Objects as Experiment Parameters
 
 ```
 experiment Advanced_Features title: "Advanced Features" type: gui {
@@ -115,7 +103,7 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 
 The `nb_nodes` integer parameter can be used in the model to control species population size.
 
-## 5. Polymorphic Objects in Agent Collections
+## Polymorphic Objects in Agent Collections
 
 Objects inside agent collections can be any type — including polymorphic lists:
 
@@ -135,7 +123,7 @@ list<message_object> all_msgs <- node_agent accumulate each.inbox;
 list<message_object> sorted <- all_msgs sort_by (-each.priority);
 ```
 
-## 6. Object Identity
+## Object Identity
 
 The equality operator `=` on objects tests reference identity by default — two objects are the same iff they are the exact same instance:
 
@@ -148,7 +136,7 @@ write "a = b (same reference)? " + (a = b);          // false (different instanc
 write "a = c (same reference)? " + (a = c);          // true (same instance)
 ```
 
-## 7. Objects as Map Keys
+## Objects as Map Keys
 
 Objects can be used as keys in maps since they support identity-based hashing:
 
@@ -162,7 +150,7 @@ write "labels[b] = " + labels[b];       // "copy vector"
 write "labels[c] = " + labels[c];       // "origin vector" — c shares ref with a
 ```
 
-## 8. Objects + Species: Full Integration
+## Objects + Species: Full Integration
 
 The advanced features model shows how objects and species work together in a complete simulation:
 
@@ -270,23 +258,6 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 | Objects as map keys | `map<ClassName, T> m; m[an_object] <- value;` |
 | Experiment parameters | `parameter "Label" var: class_instance_type;` |
 | Aggregating objects | `Species accumulate each.obj_attr` |
-
-## Try It Yourself
-
-1. Open GAMA 2026-06+.
-2. Import the model `Classes - 05 - Advanced Features` from GAMA's model library.
-3. Run the experiment and observe both the console output and the visual display.
-4. Try adding a new action to `message_object` that creates a reply by copying the content with a different sender.
-
-## Complete Series Recap
-
-| Step | Focus | Key Concepts |
-|---|---|---|
-| [Step 1](ClassDefinition_step1) | Definition & Instantiation | Declare class, constructor syntax, dot notation, lists |
-| [Step 2](ClassDefinition_step2) | Attributes & Actions | Read/write attributes, mutate state, chained calls, comparisons |
-| [Step 3](ClassDefinition_step3) | Inheritance | `parent:`, `super`, `invoke`, `is`, polymorphism |
-| [Step 4](ClassDefinition_step4) | Virtual Classes | `virtual: true`, abstract actions, partially abstract, multi-level |
-| [Step 5](ClassDefinition_step5) | Advanced Features | Objects as attributes, inter-agent passing, maps, identity |
 
 ## See Also
 

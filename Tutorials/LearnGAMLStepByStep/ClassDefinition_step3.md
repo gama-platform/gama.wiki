@@ -1,16 +1,4 @@
-# Inheritance Step 3
-
-## What You Will Learn
-
-In this step you learn class inheritance in GAML:
-1. Declaring a parent class with `parent: ClassName`.
-2. Inheriting attributes and actions from the parent.
-3. Overriding (redefining) actions in a child class with the same signature.
-4. Calling the parent implementation using `super.action()`.
-5. Calling an inherited procedure using `invoke action(args)`.
-6. Multi-level inheritance (grandparent → parent → child).
-7. Runtime type testing with the `is` operator.
-8. Storing objects of different sub-types in a single list (polymorphism).
+# Inheritance
 
 ## Declaring a Parent Class
 
@@ -247,14 +235,3 @@ experiment Inheritance title: "Inheritance" type: gui {}
 | Call parent action | `super.method()` returns the parent's return value |
 | Test object type | `obj is ClassName` returns true for the class or any subclass |
 | Polymorphic list | `list<Parent> items <- [child1, child2];` |
-
-## Try It Yourself
-
-1. Open GAMA 2026-06+.
-2. Import the model `Classes - 03 - Inheritance` from GAMA's model library.
-3. Run the experiment and observe the console output.
-4. Try adding a new child class (e.g., `electric_car` that extends `car` but has a `battery` instead of `fuel`).
-
-## Next
-
-Move to [Step 4: Virtual Classes](ClassDefinition_step4) to learn about abstract classes and polymorphism.

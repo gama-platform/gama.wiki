@@ -1,10 +1,4 @@
-# Class Definition and Instantiation Step 1
-
-## What You Will Learn
-
-In this step you will learn the two most fundamental operations of the GAML class system:
-1. Declaring a class with attributes and typed actions (methods).
-2. Instantiating objects using the constructor syntax `ClassName(attr: val, ...)`.
+# Class Definition and Instantiation
 
 ## Declaring a Class
 
@@ -162,14 +156,3 @@ global {
 
 experiment Class_Definition_and_Instantiation title: "Class Definition and Instantiation" type: gui {}
 ```
-
-## Try It Yourself
-
-1. Open GAMA 2026-06+.
-2. Import the model `Classes - 01 - Class Definition and Instantiation` from GAMA's model library.
-3. Run the experiment and observe the console output.
-4. Try adding a new attribute to `point2d` and updating the constructor calls.
-
-## Next
-
-Move to [Step 2: Attributes and Actions](ClassDefinition_step2) to learn about dot notation, mutations, chained calls, and comparing objects.

@@ -1,15 +1,4 @@
-# Virtual Classes Step 4
-
-## What You Will Learn
-
-In this step you learn virtual (abstract) classes and virtual (abstract) actions:
-1. Declaring a virtual class with `virtual: true`.
-2. Declaring virtual (abstract) actions that have no body.
-3. Trying to instantiate a virtual class (returns `nil`).
-4. Implementing all virtual actions in a concrete child class.
-5. Polymorphism: a variable typed as the virtual class holds concrete objects.
-6. Virtual actions in multi-level hierarchies.
-7. Partially abstract classes — a class that implements SOME but not all virtual actions it inherits: it becomes virtual itself.
+# Virtual Classes
 
 ## What Is a Virtual Class?
 
@@ -258,14 +247,3 @@ experiment Virtual_Classes title: "Virtual Classes" type: gui {}
 | Partially abstract intermediate | Implements some virtual actions → becomes virtual itself |
 | Polymorphic list | `list<AbstractClass> items <- [concrete1, concrete2];` |
 | Type check | `obj is ConcreteClass` |
-
-## Try It Yourself
-
-1. Open GAMA 2026-06+.
-2. Import the model `Classes - 04 - Virtual Classes` from GAMA's model library.
-3. Run the experiment and observe the console output.
-4. Try adding a `wind_sensor` that extends `sensor` (not `calibrated_sensor`) with `wind_speed` and unit `"m/s"`.
-
-## Next
-
-Move to [Step 5: Advanced Features](ClassDefinition_step5) to learn about objects as agent attributes, passing objects between agents, and objects in species.

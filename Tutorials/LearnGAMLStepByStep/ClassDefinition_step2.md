@@ -1,14 +1,4 @@
-# Attributes and Actions Step 2
-
-## What You Will Learn
-
-In this step you learn to work with object attributes and actions (methods):
-1. Reading and writing attributes via the dot operator (`obj.attr`, `obj.attr <- value`).
-2. Calling actions on objects (`obj.action()`), including typed and untyped actions.
-3. Actions that modify the state of their object (mutations) vs returning computed values.
-4. Chained action calls and using action results as operands.
-5. Passing objects as arguments to actions.
-6. Comparing object values.
+# Attributes and Actions
 
 ## Dot Notation
 
@@ -161,14 +151,3 @@ global {
 | Chain action results | `bool ok <- obj.action() > threshold` |
 | Pass object as argument | `obj.method(other_object)` |
 | Collect attribute | `list collect each.attr` |
-
-## Try It Yourself
-
-1. Open GAMA 2026-06+.
-2. Import the model `Classes - 02 - Attributes and Actions` from GAMA's model library.
-3. Run the experiment and observe the console output.
-4. Try adding an action that returns a `point2d` object, and use it in the global block.
-
-## Next
-
-Move to [Step 3: Inheritance](ClassDefinition_step3) to learn how classes can extend parent classes, override actions, and call the parent implementation with `super`.
