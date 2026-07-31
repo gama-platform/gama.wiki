@@ -50,7 +50,7 @@ int (234.5) -> 234.
 * **Comments:** this datatype is internally backed up by the Java String class. However, contrary to Java, strings are considered as a primitive type, which means they do not contain character objects. This can be seen when casting a string to a list using the list operator: the result is a list of one-character strings, not a list of characters.
 * **Litteral declaration:** a sequence of characters enclosed in quotes, like 'this is a string' . If one wants to literally declare strings that contain quotes, one has to double these quotes in the declaration. Strings accept escape characters like `\n` (newline), `\r` (carriage return), `\t` (tabulation), as well as any Unicode character (`\uXXXX`).
 * **Other declarations:** see string
-* **Example:** see [string operators](OperatorsAA#strings-related-operators).
+* **Example:** see [string operators](Exhaustive-list-of-GAMA-Keywords#strings-related-operators).
 
 
 ## Complex built-in types
@@ -84,7 +84,7 @@ bool fileTextReadable <- fileText.readable;
 ### container
 * **Definition:** a generic datatype that represents a collection of data.
 * **Comments:**  a container variable can be a list, a matrix, a map... Conversely, each list, matrix, and map is a kind of container. In consequence, every container can be used in container-related operators.
-* **See also:** [Container operators](OperatorsAA#containers-related-operators)
+* **See also:** [Container operators](Exhaustive-list-of-GAMA-Keywords#containers-related-operators)
 * **Declaration:**
 
 ```
@@ -104,7 +104,7 @@ container c  <- list species1;
   * ended (type = bool): whether this conversation has ended or not 
 
 ### dataframe
-* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-06). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Operators#dataframe-related-operators).
+* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-06). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators).
 
 ### date
 * **Definition:** a datatype that represents a date (day, month, year, and time). Any date variable can be created in the model. 2 built-in variables exist in a model: `starting_date` (containing the date at the start of the simulation), `current_date` (the date at the current step of the simulation, it is updated automatically from `starting_date`, `step` and `time`). In addition, the constant `#now` contains the current (real) date. Many operators can be used on dates (such as `+`, `-`, `add_years`...).
@@ -147,7 +147,7 @@ container c  <- list species1;
   my_date3 <- date("01 23 20","HH mm ss");
   ```
 * **Note:** date creation format has been defined in an ISO norm. More examples can be found here: [https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns)
-* **See also**: [Date operators](OperatorsAA#date-related-operators)
+* **See also**: [Date operators](Exhaustive-list-of-GAMA-Keywords#date-related-operators)
 
 
 ### directory
@@ -162,7 +162,7 @@ container c  <- list species1;
   * cell_size (type = point): the dimension of an individual cell as a point (width, height). Setting it will only change the interpretation made by the field of the values it contains, but not the values themselves.
   * bands (type = list of field): The list of bands that are optionally present in the field. The first band is the primary field itself, and each of these bands is a field w/o bands
   * no_data (type = float): the value that indicates the absence of data. Setting it will only change the interpretation made by the field of the values it contains, but not the values themselves.
-* **See also:** [Field operators](OperatorsAA#grid-related-operators)
+* **See also:** [Field operators](Exhaustive-list-of-GAMA-Keywords#grid-related-operators)
 * **Declaration:** a field can be created from a raster datafile (such as .asc of .tif files), a matrix or be specifying its dimensions.
   * a field can be created from a raster datafile
   ```
@@ -214,7 +214,7 @@ container c  <- list species1;
   * properties files: files with the extension .properties. The `content` is by default a map of string::string.
   * folders. The `content` is by default a list of string.
 * **Remark:** Files are also a particular kind of container and can thus be read, written or iterated using the container operators and commands.
-* **See also:** [File operators](OperatorsAA#files-related-operators)
+* **See also:** [File operators](Exhaustive-list-of-GAMA-Keywords#files-related-operators)
 * **Declaration:** a file can be created using the generic `file` (that opens a file in read only mode and tries to determine its contents), `folder` or the `new_folder` (to open an existing folder or create a new one) unary operators. But things can be specialized with the combination of the `read`/`write` and `image`/`text`/`shapefile`/`properties` unary operators.
 
 ```
@@ -250,7 +250,7 @@ write(properties(a_string)) // returns a property file which is available for wr
   * If this Geometry is the empty geometry, it is an empty point.
   * If the Geometry is a point, it is a non-empty point.
   * Otherwise, it is a Polygon whose points are (minx, miny), (maxx, miny), (maxx, maxy), (minx, maxy), (minx, miny).
-* **See also:** [Spatial operators](OperatorsAA#spatial-operators)
+* **See also:** [Spatial operators](Exhaustive-list-of-GAMA-Keywords#spatial-operators)
 * **Declaration:** geometries can be built from a point, a list of points, or by using specific operators (circle, square, triangle...).
 
 ```
@@ -270,7 +270,7 @@ geometry polygonGeom <- polygon([{3,5}, {5,6},{1,4}]);
   * graphs are also a particular kind of container and can thus be manipulated using the container operators and commands.
   * This algorithm used to compute the circuit requires that the graph be complete and the triangle inequality exists (if x,y,z are vertices then d(x,y)+d(y,z)>=d(x,z) for all x,y,z) then this algorithm will guarantee a hamiltonian cycle such that the total weight of the cycle is less than or equal to double the total weight of the optimal hamiltonian cycle.
   * The computation of the spanning tree uses an implementation of the Kruskal's minimum spanning tree algorithm. If the given graph is connected it computes the minimum spanning tree, otherwise it computes the minimum spanning forest.
-* **See also:** [Graph operators](OperatorsAA#graph-related-operators)
+* **See also:** [Graph operators](Exhaustive-list-of-GAMA-Keywords#graph-related-operators)
 * **Declaration:** graphs can be built from a list of vertices (agents or geometries) or from a list of edges (agents or geometries) by using specific operators. They are often used to deal with a road network and are built from a shapefile.
 
 ```
