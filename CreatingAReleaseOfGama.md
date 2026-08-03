@@ -1,4 +1,4 @@
-# Product your own release of GAMA
+# Produce your own release of GAMA
 
 ## Install Maven if not already installed
 Download the latest version of Maven here: <https://maven.apache.org/download.cgi>. Proceed to install it as explained on this page: <https://maven.apache.org/install.html>
