@@ -58,17 +58,17 @@ This page provides cross-links to all GAML constructs organized by category. For
 
 | Operator Category | Documentation |
 |---|---|
-| Arithmetic | [Arithmetic operators](Operators#arithmetic-operators) |
-| Logical | [Logical operators](Operators#logical-operators) |
-| Comparison | [Comparison operators](Operators#comparison-operators) |
-| String | [Strings-related operators](Operators#strings-related-operators) |
-| List / Container | [Containers-related operators](Operators#containers-related-operators) |
-| Map | [Map-related operators](Operators#map-related-operators) |
-| Matrix | [Matrix-related operators](Operators#matrix-related-operators) |
-| Dataframe | [Dataframe-related operators](Operators#dataframe-related-operators) |
-| Spatial / Geometry | [Spatial operators](Operators#spatial-operators) |
-| Point | [Points-related operators](Operators#points-related-operators) |
-| Color | [Color-related operators](Operators#color-related-operators) |
+| Arithmetic | [Arithmetic operators](Exhaustive-list-of-GAMA-Keywords#arithmetic-operators) |
+| Logical | [Logical operators](Exhaustive-list-of-GAMA-Keywords#logical-operators) |
+| Comparison | [Comparison operators](Exhaustive-list-of-GAMA-Keywords#comparison-operators) |
+| String | [Strings-related operators](Exhaustive-list-of-GAMA-Keywords#strings-related-operators) |
+| List / Container | [Containers-related operators](Exhaustive-list-of-GAMA-Keywords#containers-related-operators) |
+| Map | [Map-related operators](Exhaustive-list-of-GAMA-Keywords#map-related-operators) |
+| Matrix | [Matrix-related operators](Exhaustive-list-of-GAMA-Keywords#matrix-related-operators) |
+| Dataframe | [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators) |
+| Spatial / Geometry | [Spatial operators](Exhaustive-list-of-GAMA-Keywords#spatial-operators) |
+| Point | [Points-related operators](Exhaustive-list-of-GAMA-Keywords#points-related-operators) |
+| Color | [Color-related operators](Exhaustive-list-of-GAMA-Keywords#color-related-operators) |
 
 See also [Data Types](DataTypes) for type-specific operators.
 
