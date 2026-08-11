@@ -434,7 +434,7 @@ This command is used to upload a file to the gama-server file system.
 It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
-  "type": "download",
+  "type": "upload",
   "file": "<path_to_file>",
   "content": "<file_content>",
 }
