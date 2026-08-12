@@ -21,7 +21,7 @@ In Part 2 we trained a **single forager** to navigate toward food in a continuou
 | Step input | Single `action` | Dict `{agent_id: action, ...}` |
 | Step output | Single obs / reward | Dict of obs / rewards per agent |
 | Task | Reach food | **Both** foragers reach food |
-| Training | 1 PPO | 1 independent PPO per agent |
+| Training | 1 PPO | 1 parameter-shared PPO for both agents |
 
 ---
 
@@ -71,11 +71,9 @@ species PetzAgent {
     map<string, unknown> actions;                 // populated by Python
     map<string, unknown> data;                    // assembled map
 
-    // Called by gama-pettingzoo: receives JSON '{"forager_0":[dx,dy],...}'
-    action set_actions(string json_str) {
-        actions <- map(from_json(json_str));
-        return "ok";
-    }
+    // gama-pettingzoo assigns this field directly, by sending the statement
+    // `PetzAgent[0].actions <- from_json('{"forager_0":[dx,dy],...}');`
+    // There is no setter action to declare on the GAMA side.
 
     action update_data() {
         data <- [

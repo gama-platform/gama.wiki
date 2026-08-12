@@ -117,7 +117,9 @@ for ep in range(1, NUM_EPISODES + 1):
         obs = next_obs
         step += 1
         total_steps += len(active)
-        done = not env.agents or all(terms.get(a, False) for a in AGENT_IDS)
+        # `env.agents` only refreshes on reset(), so the per-agent flags decide the episode
+        done = (all(terms.get(a, False) for a in AGENT_IDS)
+                or all(truncs.get(a, False) for a in AGENT_IDS))
 
         # PPO update — all agents' data pooled into one gradient step
         if total_steps >= UPDATE_EVERY:
@@ -141,12 +143,12 @@ for ep in range(1, NUM_EPISODES + 1):
 ## What to Expect
 
 ```
-  Ep   10/500 | steps 300 | f0  -4.2  f1  -3.8 | success  0%
-  Ep   50/500 | steps 241 | f0  +8.1  f1  +6.4 | success  5%
-  Ep  100/500 | steps 127 | f0 +42.3  f1 +38.7 | success 30%
-  Ep  200/500 | steps  74 | f0 +81.4  f1 +79.2 | success 72%
-  Ep  300/500 | steps  59 | f0 +88.6  f1 +87.1 | success 85%
-  Ep  500/500 | steps  52 | f0 +91.2  f1 +90.4 | success 92%
+  Ep   10/350 | steps 168 | f0 +136.6  f1 +111.1  | success  50%
+  Ep   50/350 | steps  96 | f0 +318.1  f1 +356.6  | success  90%
+  Ep  100/350 | steps  77 | f0 +315.4  f1 +353.7  | success  95%
+  Ep  200/350 | steps  69 | f0 +316.0  f1 +362.1  | success 100%
+  Ep  300/350 | steps  60 | f0 +317.7  f1 +361.1  | success 100%
+  Ep  350/350 | steps  56 | f0 +316.8  f1 +359.7  | success 100%
 ```
 
 ---

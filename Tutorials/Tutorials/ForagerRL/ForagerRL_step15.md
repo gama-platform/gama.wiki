@@ -40,7 +40,7 @@ while not done:
         actions[agent_id] = action
 
     obs, rewards, terminations, truncations, _ = env.step(actions)
-    done = not env.agents or all(terminations.values()) or all(truncations.values())
+    done = all(terminations.values()) or all(truncations.values())
     time.sleep(0.1)
 ```
 
@@ -71,18 +71,18 @@ Model loaded (shared by both foragers)
 
 Running 1 cooperative test episodes...
 
-  Episode 1/1: ✓ COOPERATIVE SUCCESS! | Steps: 61
-    forager_0: reward = 89.4
-    forager_1: reward = 87.1
+  Episode 1/1: ✓ COOPERATIVE SUCCESS! | Steps: 50
+    forager_0: reward = 309.5
+    forager_1: reward = 322.9
 
 =======================================================
   Test Results Summary
 =======================================================
   Episodes    : 1
   Success Rate: 100%
-  Avg Steps   : 61
-  forager_0 avg reward: 89.4
-  forager_1 avg reward: 87.1
+  Avg Steps   : 50
+  forager_0 avg reward: 309.5
+  forager_1 avg reward: 322.9
 =======================================================
 ```
 

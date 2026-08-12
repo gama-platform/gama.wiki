@@ -30,11 +30,9 @@ species PetzAgent {
     map<string, unknown> actions;   // filled by Python each step
     map<string, unknown> data;      // assembled by update_data
 
-    // Called by gama-pettingzoo: receives JSON '{"forager_0":[dx,dy],...}'
-    action set_actions(string json_str) {
-        actions <- map(from_json(json_str));
-        return "ok";
-    }
+    // gama-pettingzoo assigns this field directly, by sending the statement
+    // `PetzAgent[0].actions <- from_json('{"forager_0":[dx,dy],...}');`
+    // There is no setter action to declare on the GAMA side.
 
     action update_data() {
         data <- [

@@ -475,7 +475,6 @@ species forager {
 
 experiment gym_env {
 	parameter "communication_port" var: gama_server_port;
-	parameter "Random Seed" var: seed <- 0.0;
 	output {
 		display Continuous_World title: "Continuous World" type: 2d {
 			graphics "background" {

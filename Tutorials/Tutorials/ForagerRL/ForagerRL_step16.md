@@ -133,25 +133,25 @@ Model loaded (shared by both foragers)
 
 Running 1 cooperative test episodes...
 
-  Episode 1/1: ✓ COOPERATIVE SUCCESS! | Steps: 134
-    forager_0: reward = 86.3
-    forager_1: reward = 84.7
-    forager_2: reward = 79.1
-    forager_3: reward = 81.4
-    forager_4: reward = 77.8
-    forager_5: reward = 82.2
-    forager_6: reward = 74.5
-    forager_7: reward = 78.9
-    forager_8: reward = 83.6
-    forager_9: reward = 80.1
+  Episode 1/1: ✓ COOPERATIVE SUCCESS! | Steps: 53
+    forager_0: reward = 316.1
+    forager_1: reward = 311.0
+    forager_2: reward = 324.4
+    forager_3: reward = 280.2
+    forager_4: reward = 283.1
+    forager_5: reward = 229.4
+    forager_6: reward = 252.9
+    forager_7: reward = 188.7
+    forager_8: reward = 253.1
+    forager_9: reward = 186.4
 
 =======================================================
   Test Results Summary
 =======================================================
   Episodes    : 1
   Success Rate: 100%
-  Avg Steps   : 134
-  forager_0 avg reward: 86.3
+  Avg Steps   : 53
+  forager_0 avg reward: 316.1
   ...
 =======================================================
 ```

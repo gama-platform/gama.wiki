@@ -43,7 +43,7 @@ global {
 This is the core decision-making function. With probability ε, the agent explores (picks a random action). Otherwise, it exploits (picks the action with the highest Q-value):
 
 ```gaml
-    string choose_action {
+    string choose_action() {
         string s <- get_state();
         // Explore: random action
         if (flip(epsilon)) {

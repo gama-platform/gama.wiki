@@ -40,7 +40,7 @@ species forager {
 We need a way to describe "where the agent is" as a simple string. We concatenate the grid coordinates:
 
 ```gaml
-    string get_state {
+    string get_state() {
         return string(my_cell.grid_x) + "_" + string(my_cell.grid_y);
     }
 ```
