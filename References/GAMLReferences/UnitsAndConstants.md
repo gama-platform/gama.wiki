@@ -99,7 +99,9 @@ float one_cubic_inch <- 1 °sqin * 1 °inch;
 * **`#bottom_right`**, value= No Default Value, Comment: Represents an anchor situated at the bottom right corner of the text to draw
 * **`#camera_location`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current position of the camera as a point
 * **`#camera_orientation`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current orientation of the camera as a point
+* **`#camera_right`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current right axis of the camera as a point
 * **`#camera_target`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current target of the camera as a point
+* **`#camera_up`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current up axis of the camera as a point
 * **`#center`**, value= No Default Value, Comment: Represents an anchor situated at the center of the text to draw
 * **`#display_height`**, value= 1.0, Comment: This constant is only accessible in a graphical context: display, graphics...
 * **`#display_width`**, value= 1.0, Comment: This constant is only accessible in a graphical context: display, graphics...
