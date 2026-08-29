@@ -6569,6 +6569,26 @@ map resMMStepFF <- user_input([enter("Title",5,0.1,10.1,0.5)]);
 
 
 
+### `enumerate`
+
+#### Possible uses: 
+  * **`enumerate`** (`container<unknown,unknown>`) --->  `list<pair<int,unknown>>` 
+
+#### Result:
+Returns a list of pairs in which the keys are indices the original container and the value is the object found at the index in the original container.
+
+#### Examples: 
+``` 
+list<pair<int,unknown>> var0 <- enumerate(['a','b','c']); // var0 equals list(0::'a', 1::'b', 2::'c')
+```
+  
+    	
+----
+
+
+
+
+
 ### `envelope`
 
 #### Possible uses: 
