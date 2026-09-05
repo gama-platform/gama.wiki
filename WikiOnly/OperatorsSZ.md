@@ -289,6 +289,17 @@ mental state set_strength 1.0
 
 
 
+### `set_values`
+
+#### Possible uses: 
+  * **`set_values`** (`unknown`, `string`, `matrix`) --->  `gama.api.kernel.agent.IPopulation.Grid`
+    	
+----
+
+
+
+
+
 ### `set_z`
 
 #### Possible uses: 
@@ -392,6 +403,17 @@ file f <- shape_file("file.shp", "EPSG:32648",true);
 Application of a sharpening filter to the image passed in parameter. This operation can be applied multiple times. The original image is left untouched
 
 Application of a sharpening filter to the image passed in parameter. This operation is applied multiple times if the last argument is > 0. The original image is left untouched
+    	
+----
+
+
+
+
+
+### `shift`
+
+#### Possible uses: 
+  * **`shift`** (`matrix`, `int`, `int`, `bool`) --->  `matrix`
     	
 ----
 
@@ -543,6 +565,7 @@ Constructs a file of type simulation. Allowed extensions are limited to gsim, si
 ### `sin`
 
 #### Possible uses: 
+  * **`sin`** (`matrix`) --->  `matrix`
   * **`sin`** (`float`) --->  `float`
   * **`sin`** (`int`) --->  `float` 
 

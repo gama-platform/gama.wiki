@@ -1559,6 +1559,36 @@ geometry var0 <- convex_hull(self); // var0 equals the convex hull of the geomet
 
 
 
+### `convolution`
+
+#### Possible uses: 
+  * `matrix` **`convolution`** `matrix` --->  `matrix`
+  * **`convolution`** (`matrix` , `matrix`) --->  `matrix` 
+
+#### Result:
+Returns the 2D convolution of the first matrix (e.g. grid values) using the second matrix as the convolution kernel. Useful for fast grid neighborhood computations.
+
+#### Examples: 
+``` 
+matrix var0 <- matrix([[1, 2, 1], [3, 4, 1], [1, 1, 1]]) convolution matrix([[0, 1, 0], [1, -4, 1], [0, 1, 0]]); // var0 equals matrix([[-1, 2, -1], [1, -7, 0], [1, 2, 1]])
+```
+  
+    	
+----
+
+
+
+
+
+### `convolve`
+   Same signification as [convolution](OperatorsBC#convolution)
+    	
+----
+
+
+
+
+
 ### `copy`
 
 #### Possible uses: 
@@ -1569,7 +1599,8 @@ returns a copy of the operand.
 
 #### Special cases:     
   * copy(nil) returns nil.    
-  * The copy is independent of the original; modifying one does not affect the other.
+  * The copy is independent of the original for all operand types except agents; modifying one does not affect the other.    
+  * Agents cannot be copied: copy(agent) returns the agent itself. To duplicate an agent, use the create statement instead (e.g. create species_of(agent) from: agent;).
     	
 ----
 
@@ -1717,6 +1748,7 @@ float var1 <- correlation([13,2,1,4,1,2], [1,2,1,3,1,2]) with_precision(2); // v
 ### `cos`
 
 #### Possible uses: 
+  * **`cos`** (`matrix`) --->  `matrix`
   * **`cos`** (`float`) --->  `float`
   * **`cos`** (`int`) --->  `float` 
 

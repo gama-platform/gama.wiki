@@ -704,41 +704,6 @@ float var0 <- durbin_watson([13,2,1,4,1,2]) with_precision(4); // var0 equals 0.
 
 
 
-### `dxf_file`
-
-#### Possible uses: 
-  * **`dxf_file`** (`string`) --->  `file`
-  * `string` **`dxf_file`** `float` --->  `file`
-  * **`dxf_file`** (`string` , `float`) --->  `file` 
-
-#### Result:
-Constructs a file of type dxf. Allowed extensions are limited to dxf
-
-#### Special cases:     
-  * dxf_file(string): This file constructor allows to read a dxf (.dxf) file 
-  
-``` 
-file f <- dxf_file("file.dxf");
-``` 
-
-    
-  * dxf_file(string,float): This file constructor allows to read a dxf (.dxf) file and specify the unit (meter by default) 
-  
-``` 
-file f <- dxf_file("file.dxf",#m);
-``` 
-
-    
-
-
-**See also:** [is_dxf](OperatorsIM#is_dxf), 
-    	
-----
-
-
-
-
-
 ### `edge`
 
 #### Possible uses: 
@@ -1346,6 +1311,7 @@ int var1 <- evidence_theory_DM([[1.0, 7.0],[4.0,2.0],[3.0, 3.0]], [["name"::"uti
 ### `exp`
 
 #### Possible uses: 
+  * **`exp`** (`matrix`) --->  `matrix`
   * **`exp`** (`float`) --->  `float`
   * **`exp`** (`int`) --->  `float` 
 

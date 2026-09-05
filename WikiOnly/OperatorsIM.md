@@ -35,6 +35,33 @@ map<geometry,float> var0 <- IDW([ag1, ag2, ag3, ag4, ag5],[{10,10}::25.0, {10,80
 
 
 
+### `ifelse`
+
+#### Possible uses: 
+  * **`ifelse`** (`matrix`, `matrix`, `matrix`) --->  `matrix`
+  * **`ifelse`** (`matrix`, `matrix`, `float`) --->  `matrix`
+  * **`ifelse`** (`matrix`, `matrix`, `int`) --->  `matrix` 
+
+#### Result:
+Returns a new matrix where elements are selected from the true_matrix if the condition matrix element is strictly positive (> 0.0), and from the false_matrix otherwise.
+
+Returns a new matrix where elements are selected from the true_matrix if the condition matrix element is strictly positive (> 0.0), and set to the scalar false_value otherwise.
+
+Same as ifelse(matrix, matrix, float) with an integer false_value.
+
+#### Examples: 
+``` 
+matrix var0 <- ifelse(matrix([[1.0, 0.0], [0.0, 1.0]]), matrix([[1, 2], [3, 4]]), matrix([[9, 8], [7, 6]])); // var0 equals matrix([[1.0, 8.0], [7.0, 4.0]]) 
+matrix var1 <- ifelse(matrix([[1.0, 0.0], [0.0, 1.0]]), matrix([[1, 2], [3, 4]]), 0.0); // var1 equals matrix([[1.0, 0.0], [0.0, 4.0]])
+```
+  
+    	
+----
+
+
+
+
+
 ### `iloc`
 
 #### Possible uses: 
@@ -844,23 +871,6 @@ bool var0 <- is_digit("12"); // var0 equals true
 
 
 
-### `is_dxf`
-
-#### Possible uses: 
-  * **`is_dxf`** (`any`) --->  `bool` 
-
-#### Result:
-Tests whether the operand is a dxf file.    
-
-
-**See also:** [dxf_file](OperatorsDH#dxf_file), 
-    	
-----
-
-
-
-
-
 ### `is_error`
 
 #### Possible uses: 
@@ -1443,6 +1453,15 @@ Tests whether the operand is a xml file.
 
 
 **See also:** [xml_file](OperatorsSZ#xml_file), 
+    	
+----
+
+
+
+
+
+### `join`
+   Same signification as [concatenate](OperatorsBC#concatenate)
     	
 ----
 
@@ -2577,6 +2596,18 @@ Note that both components of the right operand point should be positive, otherwi
 
 
 **See also:** [matrix](OperatorsIM#matrix), [as_matrix](OperatorsAA#as_matrix), 
+    	
+----
+
+
+
+
+
+### `matrix_with`
+
+#### Possible uses: 
+  * `unknown` **`matrix_with`** `string` --->  `matrix`
+  * **`matrix_with`** (`unknown` , `string`) --->  `matrix`
     	
 ----
 

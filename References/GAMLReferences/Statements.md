@@ -859,6 +859,7 @@ Allows to define a category of parameters that will serve to group parameters in
 * `label_font` (any type in [string, font]): Label font face. Either the name of a font face or a font
 * `label_text_color` (rgb): Color of the label text (for Pie chart)
 * `legend_font` (any type in [string, font]): Legend font face. Either the name of a font face or a font
+* `legend_orientation` (an identifier), takes values in: {default, horizontal, vertical}: Orientation of the legend: default, horizontal or vertical.
 * `lines` (bool): Whether or not to draw the XY grid lines in the background (even when no tick unit/lines have been defined). Default is true
 * `memorize` (bool): Whether or not to keep the values in memory (in order to produce a csv file, for instance). The default value is true
 * `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer.
@@ -895,7 +896,8 @@ Allows to define a category of parameters that will serve to group parameters in
 * `y2_label` (string): the title for the second Y axis
 * `y2_log_scale` (bool): use Log Scale for second Y axis
 * `y2_range` (any type in [float, int, point, list]): range of the second y-axis. Can be a number (which will set the axis total range) or a point (which will set the min and max of the axis).
-* `y2_tick_unit` (float): the tick unit for the x-axis (distance between vertical lines and values bellow the axis). 
+* `y2_tick_unit` (float): the tick unit for the x-axis (distance between vertical lines and values bellow the axis).
+* `y2_tick_values_visible` (bool): Y2 tick values visible 
  	
 #### Definition
 
@@ -1200,11 +1202,11 @@ This statement allows to describe the values that will be displayed on the chart
 ### datalist 
 #### Facets 
   
-* **`value`** (list): the values to display. Has to be a matrix, a list or a List of List. Each element can be a number (series/histogram) or a list with two values (XY chart)
-* `legend` (list), (omissible) : the name of the series: a list of strings (can be a variable with dynamic names)
+* **`value`** (list), (omissible) : the values to display. Has to be a matrix, a list or a List of List. Each element can be a number (series/histogram) or a list with two values (XY chart)
 * `accumulate_values` (bool): Force to replace values at each step (false) or accumulate with previous steps (true)
-* `color` (list): list of colors, for heatmaps can be a list of [minColor,maxColor] or [minColor,medColor,maxColor]
+* `color` (any type in [list, rgb, container, any type]): a single color or list of colors. If a list of colors smaller than the list of values is provided, colors will cycle. For heatmaps can be a list of [minColor,maxColor] or [minColor,medColor,maxColor]
 * `fill` (bool): Marker filled (true) or not (false), same for all series.
+* `legend` (any type in [list, bool, string, any type]): the name of the series: a list of strings (can be a variable with dynamic names), or false to hide the legend. Use nil/whitespace for individual points to hide them from legend.
 * `line_visible` (bool): Line visible or not (same for all series)
 * `marker` (bool): marker visible or not
 * `marker_shape` (an identifier), takes values in: {marker_empty, marker_square, marker_circle, marker_up_triangle, marker_diamond, marker_hor_rectangle, marker_down_triangle, marker_hor_ellipse, marker_right_triangle, marker_vert_rectangle, marker_left_triangle}: Shape of the marker. Same one for all series.
@@ -1802,7 +1804,7 @@ error 'This is an error raised by ' + self;
 ### event 
 #### Facets 
   
-* **`trigger`** (string), (omissible) : the type of event captured: basic events include #mouse_up, #mouse_down, #mouse_move, #mouse_exit, #mouse_enter, #mouse_menu, #mouse_drag, #arrow_down, #arrow_up, #arrow_left, #arrow_right, #escape, #tab, #enter, #page_up, #page_down or a character
+* **`trigger`** (string), (omissible) : the type of event captured: basic events include #mouse_up, #mouse_down, #mouse_click, #mouse_move, #mouse_exit, #mouse_enter, #mouse_menu, #mouse_drag, #arrow_down, #arrow_up, #arrow_left, #arrow_right, #escape, #tab, #enter, #page_up, #page_down or a character
 * `action` (26): The identifier of the action to be executed in the context of the simulation. This action needs to be defined in 'global' or in the current experiment, without any arguments. The location of the mouse in the world can be retrieved in this action with the pseudo-constant #user_location
 * `type` (string): Type of device used to generate events. Defaults to 'default', which encompasses keyboard and mouse 
  	
