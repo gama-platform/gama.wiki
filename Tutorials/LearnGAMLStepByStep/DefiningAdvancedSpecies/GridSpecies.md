@@ -61,7 +61,7 @@ grid cell width: 10 height: 10 neighbors: 4 {
 
 [//]: # (keyword|concept_color)
 ### `color`
-The **`color`** built-in variable is used by the optimized grid display. Indeed, it is possible to use for grid agents an optimized aspect by using in a display the **`grid`** keyword. In this case, the grid will be displayed using the color defined by the **`color`** variable. The border of the cells can be displayed with a specific color by using the **`lines`** facet.
+The **`color`** built-in variable is used by the optimized grid display. Indeed, it is possible to use for grid agents an optimized aspect by using in a display the **`grid`** keyword. In this case, the grid will be displayed using the color defined by the **`color`** variable. The border of the cells can be displayed with a specific color by using the **`border`** facet.
 
 Here an example of the display of a grid species named **cell** with black border.
 
@@ -69,7 +69,7 @@ Here an example of the display of a grid species named **cell** with black borde
 experiment main_xp type: gui{
     output {
 	display map {
-	    grid cell lines: #black ;
+	    grid cell border: #black ;
 	}
     }
 }
@@ -158,11 +158,11 @@ experiment MyExperiment type: gui {
 }
 ```
 
-The grid will be displayed, using the color you defined for each cell (with the `color` built-in attribute). You can also show the border of each cell by using the facet `lines` and choosing a color:
+The grid will be displayed, using the color you defined for each cell (with the `color` built-in attribute). You can also show the border of each cell by using the facet `border` and choosing a color:
 
 ```
 display MyDisplay type: 3d {
-    grid MyGrid lines: #black;
+    grid MyGrid border: #black;
 }
 ```
 
@@ -329,7 +329,7 @@ grid my_grid width:30 height:30 {
 experiment MyExperiment type: gui {
     output {
         display MyDisplay type: 2d {
-            grid my_grid lines: #black;
+            grid my_grid border: #black;
             species my_species aspect: default; 
         }
     }
