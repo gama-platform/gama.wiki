@@ -695,6 +695,8 @@ do send to:"group name" contents:"I am new in this group";
 * **`n_SFM`** (`float`): Value of n in the SFM model (classic values : mean = 2.0, std = 0.1)   
 * **`obstacle_consideration_distance`** (`float`): Distance of consideration of obstacles (to compute the nearby obstacles, used as distance, the max between this value and (step * speed) - classic value: 3.5m   
 * **`obstacle_species`** (`list`): the list of species that are considered as obstacles   
+* **`path_deviation`** (`float`): Deviation intensity (0.0-1.0) for shortest-path alteration. The value determines a fixed number of intermediate vertices on the shortest path to alter: round(path_deviation * nb_intermediate_vertices). 0.0 means shortest path unchanged.   
+* **`path_deviation_radius`** (`float`): Search radius (in model units) around each selected shortest-path pivot to sample candidate via nodes. Candidates are constrained to avoid shortest-path vertices and to stay reasonably closer to the endpoint.   
 * **`pedestrian_consideration_distance`** (`float`): Distance of consideration of other pedestrians (to compute the nearby obstacles, used as distance, the max between this value and (step * speed) - classic value: 3.5m   
 * **`pedestrian_model`** (`string`): Model use for the movement of agents (Social Force Model). Can be either "simple" or "advanced" (default) for different versions of SFM Helbing model   
 * **`pedestrian_species`** (`list`): the list of species that are considered as pedestrians   
@@ -702,7 +704,7 @@ do send to:"group name" contents:"I am new in this group";
 * **`relaxion_SFM`** (`float`): Value of relaxion in the SFM model - the amount of delay time for an agent to adapt.(classic values : mean = 0.54, std = 0.05)   
 * **`roads_waypoints`** (`map`): for each waypoint, the associated road   
 * **`shoulder_length`** (`float`): The width of the pedestrian (in meters) - classic values: [0.39, 0.515]   
-* **`tolerance_waypoint`** (`float`): distance to a waypoint (in meters) to consider that an agent is arrived at the waypoint   
+* **`tolerance_waypoint`** (`float`): maximum distance from a waypoint (in meters) to consider that an agent is arrived at the waypoint   
 * **`use_geometry_waypoint`** (`bool`): use geometries as waypoint instead of points   
 * **`velocity`** (`point`): The velocity of the pedestrian (in meters)   
 * **`waypoints`** (`list`): the current list of points/shape that the agent has to reach (path) 
