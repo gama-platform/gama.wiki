@@ -118,13 +118,66 @@ statement elsewhere produces a compilation error.
 | `@facet` attribute | Meaning |
 |---|---|
 | `name` (mandatory) | Name of the facet. |
-| `type` (mandatory) | Accepted type(s), as `IType` constants (several types are allowed, e.g. `{ IType.INT, IType.FLOAT }`). `IType.ID` is used for identifiers, `IType.NONE` for any value. |
+| `type` (mandatory) | Accepted expression type(s), as `IType` constants (several allowed, e.g. `{ IType.INT, IType.FLOAT }`), or exactly one type descriptor for a temporary declaration. `IType.ID` is used for identifiers, `IType.NONE` for any value. |
+| `declares_new_temp` | `true` to declare a temporary identifier; its type is described by `type`, `of`, and `index`. Defaults to `false`. |
 | `of`, `index` | Content and key types, for containers. |
 | `values` | For an `IType.ID` facet, the list of accepted values. |
 | `optional` | Whether the facet can be omitted. **Defaults to `false`.** |
 | `remote_context` | `true` if the expression is evaluated in the context of other agents. |
 | `internal` | `true` to hide the facet from the documentation. |
 | `doc` | Its documentation. |
+
+### Declaring temporary variables
+
+Identifier declaration is independent of variable typing. Set `declares_new_temp = true` and
+describe the variable with ordinary type IDs, using `gama.api.gaml.types.IType`:
+
+```java
+// benchmark returns: declares a list<float>.
+@facet(name = IKeyword.RETURNS, declares_new_temp = true,
+       type = IType.LIST, of = IType.FLOAT, optional = true)
+
+// A map<string, float> result.
+@facet(name = IKeyword.RETURNS, declares_new_temp = true,
+       type = IType.MAP, index = IType.STRING, of = IType.FLOAT, optional = true)
+```
+
+Exactly one outer `type` is required. `of` describes contents; it does not turn a scalar
+or unknown outer type into a list. A declaring facet is read as a literal identifier, not
+validated as an expression of the declared variable type.
+
+When the type depends on the statement, import `gama.annotations.support.ITypeProvider`:
+
+```java
+// create/capture/release/migrate: a list of the selected species.
+@facet(name = IKeyword.RETURNS, declares_new_temp = true,
+       type = IType.LIST, of = ITypeProvider.STATEMENT_TYPE, optional = true)
+
+// let/loop/arg/user_input: use the statement's existing declaration/inference rules.
+@facet(name = IKeyword.NAME, declares_new_temp = true,
+       type = ITypeProvider.INFERRED_TYPE)
+```
+
+`STATEMENT_TYPE` resolves the statement's computed type, including species/target facets.
+`INFERRED_TYPE` uses its declared type, or existing value/iteration inference when no type
+is declared. Parameterized types remain intact, including `list<list<int>>` and
+`map<string, list<float>>`. Either provider may be used in `type`, `of`, or `index`;
+other negative providers are not supported here. Do not use `OWNER_TYPE` to mean the
+statement's type: it refers to an owning species/operand.
+
+The annotation supplies **static typing**, not runtime assignment. Read the chosen name with
+`getLiteral(...)` and create/populate the variable in the correct runtime frame. If a sequence's
+result must remain available after its body, initialize the variable in the enclosing frame
+before `super.enterScope(scope)`, as `BenchmarkStatement.enterScope` does, then assign its
+value during execution. Loop variables, by contrast, belong inside the loop's scope.
+
+**Migration:** `IType.NEW_TEMP_ID` has been removed. Replace it with
+`declares_new_temp = true` and explicit type metadata, then rebuild the annotations/processor
+and clean/rebuild dependent bundles to regenerate `GamlAdditions`. Custom
+`IArtefactFactory.createFacetArtefact` callers/implementations must pass the new
+`declaresNewTemp` boolean; custom facet artefacts must expose raw content/key descriptors
+through `getContentTypeProvider()` and `getKeyTypeProvider()`. Existing GAML declaration syntax
+does not change.
 
 ## Documenting: `@doc`
 

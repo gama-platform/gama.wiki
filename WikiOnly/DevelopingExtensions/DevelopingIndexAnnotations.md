@@ -150,14 +150,20 @@ Used inside `@facets(value = {...})`. Describes a facet of a statement. See [Dev
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
 | `name` | `String` | (required) | The name of the facet. It must be unique in the statement. |
-| `type` | `int[]` | (required) | The accepted types (type ids). Several types can be given. `IType.ID` is used for identifiers and `IType.NEW_TEMP_ID`/`IType.NEW_VAR_ID` for names of new variables. |
-| `of` | `int` | `0` | The content type, if the facet is a container. |
-| `index` | `int` | `0` | The index (key) type, if the facet is a container. |
+| `type` | `int[]` | (required) | Accepted expression type IDs (several allowed), or exactly one variable type descriptor when `declares_new_temp = true`. `IType.ID` denotes an identifier; `IType.NEW_VAR_ID` remains available for non-temporary variable declarations. |
+| `declares_new_temp` | `boolean` | `false` | Declares a new temporary identifier instead of accepting an expression. Its variable type is described independently by `type`, `of`, and `index`. Replaces the removed `IType.NEW_TEMP_ID`. |
+| `of` | `int` | `0` | The container content type ID. On a temporary-declaring facet, also accepts `STATEMENT_TYPE` or `INFERRED_TYPE`. Does not imply a container outer type. |
+| `index` | `int` | `0` | The container key type ID. On a temporary-declaring facet, also accepts `STATEMENT_TYPE` or `INFERRED_TYPE`. |
 | `values` | `String[]` | `{}` | The list of accepted values, if the facet only accepts some keywords (e.g. `values = {"line", "point"}`). |
 | `optional` | `boolean` | `false` | `true` if the facet can be omitted. |
 | `remote_context` | `boolean` | `false` | `true` if the expression of the facet is evaluated in the context of the agents of the species denoted by the statement (`self` is then such an agent and `myself` is the caller), as in `create ... with:`. |
 | `internal` | `boolean` | `false` | `true` to hide the facet from the documentation. |
 | `doc` | `doc[]` | `{}` | Doc. |
+
+For example, `@facet(name = IKeyword.RETURNS, declares_new_temp = true, type = IType.LIST,
+of = IType.FLOAT, optional = true)` declares a `list<float>`, as used by `benchmark`.
+See [Declaring temporary variables](DevelopingStatements#declaring-temporary-variables) for contextual
+types, runtime scope handling, and migration from the old marker.
 
 ## @facets
 
@@ -489,6 +495,13 @@ Constants that compute a type from the operands of an operator (or from the owne
 | `OWNER_TYPE`, `OWNER_CONTENT_TYPE`, `OWNER_KEY_TYPE` | For attributes: the type (content type, key type) of the owner. |
 | `MODEL_TYPE`, `EXPERIMENT_TYPE`, `MACRO_TYPE`, `MIRROR_TYPE` | The type of the model, the experiment, the macro-agent, the mirrored agents. |
 | `WRAPPED` (-30) | The type of the contents of a file. |
+| `STATEMENT_TYPE` (-35) | **Temporary-declaring facets only:** the computed type of the statement, including its selected species/target type. |
+| `INFERRED_TYPE` (-36) | **Temporary-declaring facets only:** the statement's declared type or its value/iteration inference, preserving nested container parameters. |
+
+`STATEMENT_TYPE` and `INFERRED_TYPE` are supported in `type`, `of`, and `index` of
+`@facet(declares_new_temp = true)`, not as general operator providers. Other negative provider IDs
+are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it
+describes the owning species/operand, not the statement's computed type.
 
 `FIRST_TYPE`, `SECOND_TYPE`, `FIRST_CONTENT_TYPE`, `SECOND_CONTENT_TYPE`, `FIRST_KEY_TYPE` and `SECOND_KEY_TYPE` are deprecated: use the `..._AT_INDEX + n` constants.
 

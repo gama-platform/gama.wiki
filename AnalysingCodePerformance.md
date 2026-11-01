@@ -62,6 +62,9 @@ global{
 ### Using the `benchmark` statement
 
 In addition to this, GAML provides a statement, [benchmark](Statements#benchmark), **that could be used to execute code a certain number of times and that will print in the console the minimum, maximum, and average duration of those executions**. This could be useful to quickly test different parts of the code or alternative codes one after another.
+Durations are measured in milliseconds. `repeat:` defaults to `1` and must be strictly positive;
+zero or negative values raise a runtime error. Repetitions execute against the same model state:
+changes made by the block are not reset between runs.
 Executing the code multiple times is a common technique in the code optimization world as it is sometimes necessary to eliminate (or assess) the impact of randomness in the given code (as talked about in the section on [randomness](#Randomness)) or on the computer: for example maybe some hidden task starts just at the same moment and impacts the performances of 1 execution.
 Here is an example of the use of the benchmark statement to compare two alternative codes:
 
@@ -89,6 +92,28 @@ and the result in the console would look something like this:
 > concatenation standard (over 10 iteration(s)): min = 687.640833 ms (iteration #0) | max = 1137.205125 ms (iteration #4) | average = 982.2098748999999ms
 
 > concatenation optimized (over 10 iteration(s)): min = 35.088792 ms (iteration #8) | max = 38.443292 ms (iteration #0) | average = 36.3634376ms
+
+#### Collecting individual durations
+
+Use `returns:` to declare a temporary **`list<float>`** with one duration per execution,
+in execution order. The variable is available after the benchmark in the enclosing scope;
+do not predeclare it. Even with the default single execution, the result is a list of one float.
+
+```gaml
+benchmark "List construction" repeat: 5 returns: durations console: false {
+    list<int> values <- [1, 2, 3];
+}
+float first_duration <- durations[0];
+write "Average duration: " + mean(durations) + " ms";
+```
+
+`console:` defaults to `true`. Setting it to `false` suppresses only the benchmark summary:
+timing and result collection remain enabled, and output written inside the block is unaffected.
+Omitting `returns:` retains the normal summary-only usage. The `color:` and `buffering:`
+facets concern the console summary, not the captured durations.
+
+See also the bundled **Recipes > System > Benchmarking** model. This block-level measurement
+is distinct from experiment-wide profiling below.
 
 ### Using the `benchmark` facet of an experiment
 
@@ -158,4 +183,3 @@ Another thing you can try is to register individually all reflex/action calls, a
 7. network code
 8. displays/charts
 9. platform settings
-
