@@ -12,7 +12,7 @@ A new type needs two Java classes:
 1. the **value class**: the Java class of the values of the type (e.g. `GamaKmlExport`);
 2. the **type class**: a subclass of `GamaType` annotated with `@type`, which describes the type to GAML and converts other values into it (e.g. `GamaKmlExportType`).
 
-The annotation processor (`gama.processor`) registers the type in the plugin's generated `gaml/` folder (class `gaml.additions.<shortcut>.GamlAdditions`). Never edit that code by hand. See [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md) for the plugin set-up.
+The annotation processor (`gama.processor`) registers the type in the plugin's generated `gaml/` folder (class `gaml.additions.<shortcut>.GamlAdditions`). Never edit that code by hand. See [Developing Plugins](Developing-Plugins) for the plugin set-up.
 
 ```mermaid
 classDiagram

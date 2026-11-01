@@ -8,8 +8,16 @@ GAML with new plugins, skills, statements, operators, types and species.
 Most of the setup is automated by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md),
 an Eclipse plugin that installs the sources, checks the workspace, launches GAMA, repairs generated
 code and creates extension skeletons. **GAMA > Get started...** is the recommended guided route;
-the installation page also documents the manual route. The short version of the setup is also available in
-[DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md) in the main repository.
+the [installation page](InstallingDevVersion) also documents the manual route. This wiki is the
+single developer guide for setup, architecture, extension development and release builds.
+
+## Where to start
+
+Set up your workspace with [Installing the development version](InstallingDevVersion). Then use
+[Architecture of GAMA](GamaArchitecture) as your codebase map and
+[Introduction to the GAMA Java API](Introduction-To-Gama-Java-API) to explore its main interfaces.
+For a first extension, follow [Developing Plugins](Developing-Plugins); to package a runnable
+application, see [Creating a release of GAMA](CreatingAReleaseOfGama).
 
 ## Requirements at a glance
 

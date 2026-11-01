@@ -5,9 +5,8 @@ version lives in the `main` branch of [gama-platform/gama](https://github.com/ga
 made in other branches only reach a GAMA release through a reviewed pull request.
 
 Most of the setup is automated by the **GAMA Developer Tools**, an Eclipse plugin that clones the sources,
-imports the projects, checks the workspace, launches GAMA and repairs generated code. A shorter version of
-this page is available in [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md); the
-complete reference of the tools is the
+imports the projects, checks the workspace, launches GAMA and repairs generated code. This page covers
+both guided and manual setup. The complete reference of the tools is the
 [GAMA Developer Tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md).
 
 ## 1. Prepare the environment
@@ -51,7 +50,9 @@ When added, replace this comment with: ![The GAMA menu added by the developer to
 ## 3. Recommended: use Get started...
 
 After restarting Eclipse, choose **GAMA > Get started...**, or accept the startup prompt in a workspace
-without a `gama.core` project. The prompt can be disabled for that workspace; the menu remains available.
+without a `gama.core` project. A closed `gama.core` project also suppresses the prompt. Declining it
+without selecting **Do not ask again in this workspace** allows it to appear at the next startup.
+The prompt can be re-enabled in **Preferences > GAMA Developer Tools**; the menu remains available.
 This guided route checks prerequisites, helps register JDK 25, opens the source installers, provides an
 explicit clean-and-build step, and lets you create or use a GUI launch configuration.
 
@@ -210,14 +211,23 @@ installation in section 2, and set up the workspace by hand:
    `gama.processor`, `gaml.grammar` and the projects listed in `gama.parent/pom.xml`, and close `gama.parent`.
 3. Register a full JDK 25 under **Preferences > Java > Installed JREs**, set it as the default,
    and associate it with `JavaSE-25` and `JavaSE-21` under **Execution Environments**. Keep the
-   projects' checked-in compiler settings, then run **Project > Clean...** on all projects.
-4. Build once from the command line with Maven 3.9 running on JDK 25, in this order:
+   projects' checked-in compiler settings, `.classpath`, `.factorypath`, `plugin.xml` and
+   `build.properties`. Enable automatic building and run **Project > Clean...** on all projects.
+   The annotation processor JAR is `gama.processor/gama.processor.jar`; if it needs rebuilding,
+   open `gama.processor/Generate Processor.jardesc` and use **Create JAR**, then clean the projects.
+   Generated sources belong in `gaml/`; never edit them manually.
+4. To build a distribution from the command line, use Maven 3.9 with `JAVA_HOME` pointing to JDK 25.
+   Check that `mvn -version` reports Java 25, then build in this order:
 
    ```sh
    mvn -f gama.annotations/pom.xml clean install
    mvn -f gama.processor/pom.xml clean install
    mvn -f gama.parent/pom.xml clean install
    ```
+
+   The annotations and processor retain Java 21-compatible bytecode; the rest of GAMA targets Java 25.
+   Distributions are written to `gama.product/target/products`. See
+   [Creating a release of GAMA](CreatingAReleaseOfGama) for the developer-tools build alternative.
 
 5. Use the running Eclipse installation as the PDE target and install any missing target bundles.
    Launch GAMA by opening `gama.product/gama.product` and using **Launch an Eclipse application** in its

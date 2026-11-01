@@ -15,7 +15,7 @@ species walker control: fsm {
 
 Without `control:`, a species uses `reflex`: its `reflex` statements are executed in order at each step. GAMA provides several other architectures (see [Built-in architectures](BuiltInArchitectures)). A plugin can add new ones.
 
-Before you start, read [Developing Skills](DevelopingSkills) and [Developing Statements](DevelopingStatements): an architecture is a special skill, and it usually comes with its own behavior statements (like `state` for `fsm` or `task` for `weighted_tasks`). For the plugin set-up, see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md).
+Before you start, read [Developing Skills](DevelopingSkills) and [Developing Statements](DevelopingStatements): an architecture is a special skill, and it usually comes with its own behavior statements (like `state` for `fsm` or `task` for `weighted_tasks`). For the plugin set-up, see [Developing Plugins](Developing-Plugins).
 
 ## Java classes
 

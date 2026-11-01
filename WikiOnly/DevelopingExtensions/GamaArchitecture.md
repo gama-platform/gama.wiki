@@ -73,7 +73,7 @@ Community plugins (R, Weka, Matlab, the graphical editor...) live in separate re
 | `gama.feature.*` | The features (see below) |
 | `gama.product` | The product definitions (`gama.product`, `gama.headless.product`), launcher icons and `plugin_customization.ini` |
 | `gama.p2site` | The p2 update site (`category.xml`) |
-| `gama.parent` | The Maven/Tycho parent POM. Its `<modules>` lists every project of the build. `gama.annotations` and `gama.processor` are built separately, before it (see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md#build-a-local-release)). |
+| `gama.parent` | The Maven/Tycho parent POM. Its `<modules>` lists every project of the build. `gama.annotations` and `gama.processor` are built separately, before it (see [Creating a release of GAMA](CreatingAReleaseOfGama)). |
 
 ## Dependencies between the main plugins
 

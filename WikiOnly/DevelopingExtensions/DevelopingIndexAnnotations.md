@@ -7,7 +7,7 @@ GAMA extensions describe their GAML elements (operators, statements, skills, spe
 - generates GAML test models from `@test` and `@example` (and fuzz tests for operators) in `gaml/models/Tests/Generated From <Plugin>/models/`;
 - collects the documentation used to build the GAML reference.
 
-For the set-up of a plugin, see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md). For tutorials, see [Developing Operators](DevelopingOperators), [Developing Statements](DevelopingStatements), [Developing Skills](DevelopingSkills), [Developing Species](DevelopingSpecies), [Developing Types](DevelopingTypes) and [Developing Control Architectures](DevelopingControlArchitectures).
+For the set-up of a plugin, see [Developing Plugins](Developing-Plugins). For tutorials, see [Developing Operators](DevelopingOperators), [Developing Statements](DevelopingStatements), [Developing Skills](DevelopingSkills), [Developing Species](DevelopingSpecies), [Developing Types](DevelopingTypes) and [Developing Control Architectures](DevelopingControlArchitectures).
 
 In the tables below, "(required)" means that the attribute has no default value. "Type id" means an `int` that is either an `IType` constant (`IType.INT`, `IType.LIST`...) or, where it makes sense, an `ITypeProvider` constant. "Doc" means the documentation of the element, written with [@doc](#doc).
 

@@ -2,7 +2,7 @@
 
 [Operators](Operators) are the functions of GAML. An operator takes one or more operands (expressions) and returns a value: `sqrt(4.0)`, `{1, 2} + 4.5`, `my_matrix row_at 2`, `[1, 2, 3] count (each > 1)`. To add an operator, annotate a Java method with `@operator`. The GAMA annotation processor (`gama.processor`) then registers it in the plugin's generated `gaml/` folder (package `gaml.additions.<shortcut>`, class `GamlAdditions`). Never edit that generated code by hand.
 
-This page shows how to write operators. For the full list of attributes of each annotation, see the [index of annotations](DevelopingIndexAnnotations). For the general set-up of a plugin, see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md) and [Developing Plugins](Developing-Plugins).
+This page shows how to write operators. For the full list of attributes of each annotation, see the [index of annotations](DevelopingIndexAnnotations). For workspace setup, see [Installing the development version](InstallingDevVersion); for plugin setup, see [Developing Plugins](Developing-Plugins).
 
 ## Static and non-static operators
 

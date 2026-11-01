@@ -12,7 +12,7 @@ species node_agent parent: graph_node edge_species: edge_agent {
 
 Before you write a Java species, check whether a [skill](DevelopingSkills) is enough. A skill adds attributes and actions to any species (`species x skills: [my_skill]`) and does not force modelers to choose a parent. Most extensions (`moving`, `network`, `physics`...) use skills. If you only need structured data without agents (no location, no scheduling), use a [GAML class](#gaml-classes-gaml_class) instead.
 
-For the plugin set-up, see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md). The annotation processor (`gama.processor`) registers the species in the plugin's generated `gaml/` folder (class `gaml.additions.<shortcut>.GamlAdditions`). Never edit that code by hand.
+For the plugin set-up, see [Developing Plugins](Developing-Plugins). The annotation processor (`gama.processor`) registers the species in the plugin's generated `gaml/` folder (class `gaml.additions.<shortcut>.GamlAdditions`). Never edit that code by hand.
 
 ## Defining a species
 
