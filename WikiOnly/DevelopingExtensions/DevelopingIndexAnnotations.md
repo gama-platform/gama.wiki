@@ -1,299 +1,537 @@
 # Index of annotations
 
+GAMA extensions describe their GAML elements (operators, statements, skills, species, types, files...) with Java annotations. All the annotations are in the package `gama.annotations` of the plugin `gama.annotations` (`gama.annotations/src/gama/annotations/`). The annotation processor `gama.processor` reads them when the plugin is compiled. It:
 
+- checks them and reports errors and warnings in the Eclipse *Problems* view;
+- generates the class `gaml.additions.<shortcut>.GamlAdditions` in the `gaml/` folder of the plugin, which registers the elements in GAMA when the plugin is loaded. **Never edit the `gaml/` folder by hand**;
+- generates GAML test models from `@test` and `@example` (and fuzz tests for operators) in `gaml/models/Tests/Generated From <Plugin>/models/`;
+- collects the documentation used to build the GAML reference.
 
-Annotations are used to link Java methods and classes to GAML language.
+For the set-up of a plugin, see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md). For tutorials, see [Developing Operators](DevelopingOperators), [Developing Statements](DevelopingStatements), [Developing Skills](DevelopingSkills), [Developing Species](DevelopingSpecies), [Developing Types](DevelopingTypes) and [Developing Control Architectures](DevelopingControlArchitectures).
 
+In the tables below, "(required)" means that the attribute has no default value. "Type id" means an `int` that is either an `IType` constant (`IType.INT`, `IType.LIST`...) or, where it makes sense, an `ITypeProvider` constant. "Doc" means the documentation of the element, written with [@doc](#doc).
 
+**Summary**
 
+| Annotation | Placed on | Declares |
+|---|---|---|
+| [@action](#action) | method | an action of a skill, species or class |
+| [@arg](#arg) | inside `@action` | an argument of an action |
+| [@constant](#constant) | static field | a constant (`#name`) |
+| [@display](#display) | class | a type of display |
+| [@doc](#doc) | class, method, or inside other annotations | documentation |
+| [@example](#example) | inside `@doc` and `@usage` | an example (and a test) |
+| [@experiment](#experiment) | class | a type of experiment |
+| [@facet](#facet) | inside `@facets` | a facet of a statement |
+| [@facets](#facets) | class | the facets of a statement |
+| [@file](#file) | class | a type of file |
+| [@gaml_class](#gaml_class) | class | a GAML class (non-agent objects) |
+| [@getter](#getter) | method | the getter of an attribute |
+| [@inside](#inside) | class | where a statement can be used |
+| [@listener](#listener) | method | a method called when an attribute changes |
+| [@no_fuzz_test](#no_fuzz_test) | method, class | excludes an operator from fuzz tests |
+| [@no_test](#no_test) | method | marks an operator as not needing a test |
+| [@operator](#operator) | method | an operator |
+| [@setter](#setter) | method | the setter of an attribute |
+| [@skill](#skill) | class | a skill, or a control architecture |
+| [@species](#species) | class | a built-in species |
+| [@symbol](#symbol) | class | a statement (or another symbol) |
+| [@test](#test) / [@tests](#tests) | method, class | GAML tests |
+| [@type](#type) | class | a data type |
+| [@usage](#usage) | inside `@doc` | a particular usage of an element |
+| [@variable](#variable) | inside `@vars` | an attribute |
+| [@vars](#vars) | class, interface | the attributes of a skill, species, class or value |
+
+Three more annotations are defined in `gama.api` (package `gama.api.annotations`): [@validator](#validator), [@serializer](#serializer) and [@depends_on](#depends_on).
+
+---
 
 ## @action
-This annotation is used to tag a method that will be considered as an action (or primitive) in GAML.
-The method must have the following signature: ```
-Object methodName(IScope) throws GamaRuntimeException ``` and be contained in a class annotated with [@species](#species) or [@skill](#skill) (or a related class, like a subclass or an interface).
 
-This annotation contains:
+`@Target(METHOD)`. Defines an action of a skill, an architecture, a species (agent class) or a GAML class. The method must take an `IScope` as its only parameter. It reads the arguments from the scope (e.g. `scope.getArg("other", IType.AGENT)`), and its Java return type gives the return type of the action (`void` for actions that return nothing). See [Developing Skills](DevelopingSkills).
 
-  * **name** (String): _the name of the variable as it can be used in GAML_.
-  * **virtual** (boolean, false by default): _if true the action is virtual, i.e. equivalent to abstract method in java_.
-  * **args** (set of [@arg](#arg), empty by default): _the list of arguments passed to this action. Each argument is an instance of arg_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation associated to the action_.
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the action in GAML. |
+| `args` | `arg[]` | `{}` | The arguments of the action (see [@arg](#arg)). |
+| `virtual` | `boolean` | `false` | `true` if the action is abstract: it must be redefined in the GAML species that use it (e.g. `related_to` of `graph_node`). |
+| `internal` | `boolean` | `false` | `true` to hide the action from the documentation and the completion. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
-
-
-
+The processor reports an error if two arguments have the same name, and a warning if an argument is named `name`, `keyword` or `returns` (such an action cannot be called with facets, like `do action arg1: val1`).
 
 ## @arg
-This annotation describes an argument passed to an action.
 
-This annotation contains:
+Used inside `@action(args = {...})`. Describes an argument of an action.
 
-  * **name** (String, "" by default): _the name of the argument as it can be used in GAML_.
-  * **type** (set of ints, empty by default): _An array containing the textual representation of the types that can be taken by the argument (see `IType`)_.
-  * **optional** (boolean, true by default): _whether this argument is optional or not_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation associated to the argument._
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | `""` | The name of the argument. |
+| `type` | `int` | `0` | Type id of the argument. |
+| `optional` | `boolean` | `true` | `false` if the argument is mandatory. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
 ## @constant
-This annotation is used to annotate fields that are used as constants in GAML.
 
-This annotation contains:
+`@Target(FIELD)`. Defines a constant or a unit, used in GAML with `#` (e.g. `#pi`, `#km`). It is placed on a `static` field, whose value is the value of the constant. Constants are not registered by `GamlAdditions`: a class implementing `gama.api.additions.delegates.IConstantsSupplier`, contributed through the extension point `gama.constants`, browses the annotated fields. See `gama.extension.maths/src/gama/extension/maths/ode/MathConstants.java` and `MathConstantSupplier.java`:
 
-  * **category** (set of Strings, empty by default): _an array of strings, each representing a category in which this constant can be classified (for documentation indexes)_.
-  * **value** (String): _a string representing the basic keyword for the constant. Does not need to be unique throughout GAML_.
-  * **altNames** (set of Strings, empty by default): _an Array of strings, each representing a possible alternative name for the constant. Does not need to be unique throughout GAML_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation attached to this constant_.
+```java
+@constant (
+        value = "rk4",
+        category = { IConstantCategory.MATH },
+        concept = { IConcept.EQUATION, IConcept.CONSTANT },
+        doc = @doc ("rk4 solver")) String rk4 = "rk4";
+```
 
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The name of the constant (without `#`). It does not need to be unique. |
+| `altNames` | `String[]` | `{}` | Other names of the constant. |
+| `category` | `String[]` | `{}` | Categories of the documentation. Use the constants of [IConstantCategory](#iconstantcategory). |
+| `concept` | `String[]` | `{}` | Concepts, from [IConcept](#iconcept). |
+| `doc` | `doc[]` | `{}` | Doc. |
 
+## @display
+
+`@Target(TYPE)`, inherited. Defines a type of display (the value of `type:` in `display my_display type: ...`). The class must implement `gama.api.ui.displays.IDisplaySurface` and have a constructor `(IOutput.Display output, Object uiComponent)`. Examples: `Java2DDisplaySurface` (`java2d`, `2d`) in `gama.ui.display.java2d`, `SWTOpenGLDisplaySurface` (`opengl`) in `gama.ui.display.opengl`.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String[]` | (required) | The keyword(s) of the display type. |
+| `viewId` | `String` | `""` | The id of the Eclipse view that hosts the display surface. |
+| `is3D` | `boolean` | `false` | `true` if the display is a 3D display. |
 
 ## @doc
-It provides a unified way of attaching documentation to the various GAML elements tagged by the other annotations. The documentation is automatically assembled at compile time and also used at runtime in GAML editors.
 
-This annotation contains:
+`@Target({TYPE, METHOD})`, and used in the `doc` attribute of most annotations. Documents a GAML element. The documentation of GAML is generated from it, and the processor reports a warning ("documentation missing") for each element without it.
 
-  * **value** (String, "" by default): _a String representing the documentation of a GAML element_.
-  * **masterDoc** (boolean, false by default): _a boolean representing the fact that this instance of the operator is the master one, that is whether its value will subsume the value of all other instances of it_.
-  * **deprecated** (String, "" by default): _a String indicating (if it is not empty) that the element is deprecated and defining, if possible, what to use instead_.
-  * **returns** (String, "" by default): _the documentation concerning the value(s) returned by this element (if any)._.
-  * **comment** (String, "" by default): _an optional comment that will appear differently from the documentation itself_.
-  * **special\_cases** (set of Strings, empty by default): _an array of String representing the documentation of the "special cases" in which the documented element takes part_.
-  * **examples** (set of [@example](#example), empty by default): _an array of String representing some examples or use-cases about how to use this element_.
-  * **usages** (set of [@usage](#usage), empty by default): _An array of usages representing possible usage of the element in GAML_.
-  * **see** (set of Strings, empty by default): _an array of String representing cross-references to other elements in GAML_.
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | `""` | The main description. |
+| `returns` | `String` | `""` | What the element returns (operators, actions). |
+| `comment` | `String` | `""` | An additional comment. |
+| `special_cases` | `String[]` | `{}` | Special cases (e.g. what happens with `nil` or negative values). |
+| `examples` | `example[]` | `{}` | Examples (see [@example](#example)). Examples can become tests. |
+| `usages` | `usage[]` | `{}` | Particular usages of the element (see [@usage](#usage)). |
+| `see` | `String[]` | `{}` | Names of related elements. |
+| `side_effects` | `String` | `""` | Side effects of the element. |
+| `deprecated` | `String` | `""` | If not empty, the element is deprecated, and the text explains what to use instead. |
+| `masterDoc` | `boolean` | `false` | When several Java elements share the same GAML name (overloaded operators, actions defined in several skills...), marks the documentation to use as the main one. |
 
 ## @example
-This facet describes an example, that can be used either in the documentation, as unit test or as pattern.
 
-This annotation contains:
+Can only be used inside `@doc(examples = ...)` and `@usage(examples = ...)`. An example is a line of GAML code. If it has `equals`, `isNot` or `raises`, it is also turned into a test.
 
-  * **value** (String, "" by default): _a String representing the expression as example_.
-  * **var** (String, "" by default): _The variable that will be tested in the equals, if it is omitted a default variable will be used_.
-  * **equals** (String, "" by default): _The value to which the value will be compared_.
-  * **returnType** (String, "" by default): _The type of the value that should be tested_.
-  * **isNot** (String, "" by default): _The value to which the value will be compared_.
-  * **raises** (String, "" by default): _The exception or warning that the expression could raise_.
-  * **isTestOnly** (boolean, false by default): _specifies that the example should not be included in the documentation_.
-  * **isExecutable** (boolean, true by default): _specifies that the example is correct GAML code that can be executed_.
-  * **test** (boolean, true by default): _specifies that the example is will be tested with the equals_.
-  * **isPattern** (boolean, false by default): _whether or not this example should be treated as part of a pattern (see @usage). If true, the developers might want to consider writing the example line (and its associated lines) using template variables (e.g. ${my_agent})_.
-		
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | `""` | The GAML code of the example. |
+| `equals` | `String` | `""` | The expected result. Generates a test checking `value = equals`. |
+| `isNot` | `String` | `""` | A value that the result must be different from. |
+| `raises` | `String` | `""` | The error or warning that the code is expected to raise. |
+| `var` | `String` | `""` | The name of the variable that holds the result in the generated test. |
+| `returnType` | `String` | `""` | The type of the result (used in the generated test). |
+| `isExecutable` | `boolean` | `true` | `false` if the code cannot be run alone (e.g. it uses variables defined elsewhere). |
+| `test` | `boolean` | `true` | `false` to show the result in the documentation without testing it. |
+| `isTestOnly` | `boolean` | `false` | `true` if the example is only a test, and must not appear in the documentation. |
+| `isPattern` | `boolean` | `false` | `true` if the code is a pattern with placeholders such as `${action_name}`. |
+
+## @experiment
+
+`@Target(TYPE)`, inherited. Defines a type of experiment (the value of `type:` in `experiment my_exp type: ...`). The class must implement `gama.api.kernel.simulation.IExperimentAgent` (usually by extending `gama.core.experiment.ExperimentAgent`) and have a constructor `(IPopulation<? extends IAgent>, int)`. Examples: `ExperimentAgent` (`gui`), `TestAgent` (`test`) in `gama.core`, `BatchAgent` (`batch`) in `gama.extension.batch`.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The keyword identifying the experiment type in GAML. |
 
 ## @facet
-This facet describes a facet in a list of facets.
 
-This annotation contains:
+Used inside `@facets(value = {...})`. Describes a facet of a statement. See [Developing Statements](DevelopingStatements).
 
-  * **name** (String): _the name of the facet. Must be unique within a symbol_.
-  * **type** (set of int): _the string values of the different types that can be taken by this facet_.
-  * **values** (set of Strings, empty by default): _the values that can be taken by this facet. The value of the facet expression will be chosen among the values described here_.
-  * **optional** (boolean, false by default): _whether or not this facet is optional or mandatory_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation associated to the facet_.
-
-
-
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the facet. It must be unique in the statement. |
+| `type` | `int[]` | (required) | The accepted types (type ids). Several types can be given. `IType.ID` is used for identifiers and `IType.NEW_TEMP_ID`/`IType.NEW_VAR_ID` for names of new variables. |
+| `of` | `int` | `0` | The content type, if the facet is a container. |
+| `index` | `int` | `0` | The index (key) type, if the facet is a container. |
+| `values` | `String[]` | `{}` | The list of accepted values, if the facet only accepts some keywords (e.g. `values = {"line", "point"}`). |
+| `optional` | `boolean` | `false` | `true` if the facet can be omitted. |
+| `remote_context` | `boolean` | `false` | `true` if the expression of the facet is evaluated in the context of the agents of the species denoted by the statement (`self` is then such an agent and `myself` is the caller), as in `create ... with:`. |
+| `internal` | `boolean` | `false` | `true` to hide the facet from the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
 ## @facets
-This annotation describes a list of facets used by a statement in GAML.
 
-This annotation contains:
+`@Target(TYPE)`, inherited. Lists the facets of a statement (a class annotated with [@symbol](#symbol)).
 
-  * **value** (set of [@facet](#facet)): array of @facet, each representing a facet name, type..
-  * **ommissible** (string): _the facet that can be safely omitted by the modeler (provided its value is the first following the keyword of the statement)_.
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `facet[]` | (required) | The facets. |
+| `omissible` | `String` | `IKeyword.NAME` (`"name"`) | The facet whose name can be omitted: its value then directly follows the keyword (e.g. `state s1` instead of `state name: s1`). |
 
 ## @file
-This annotation is used to define a type of file.
 
-This annotation contains:
+`@Target(TYPE)`, inherited. Defines a type of file. The class must implement `gama.api.types.file.IGamaFile` and have at least one constructor `(IScope, String)`. The processor generates:
 
-  * **name** (String): _a (human-understandable) string describing this type of files, suitable for use in composed operator names (e.g. "shape", "image"...). This name will be used to generate two operators: name+"_file" and "is_"+name. The first operator may have variants taking one or several arguments, depending on the @builder annotations present on the class_.
-  * **extensions** (set of Strings): _an array of extensions (without the '.' delimiter) or an empty array if no specific extensions are associated to this type of files (e.g. ["png","jpg","jpeg"...]). The list of file extensions allowed for this type of file. These extensions will be used to check the validity of the file path, but also to generate the correct type of file when a path is passed to the generic "file" operator_.
-  * **buffer\_content** (int, ITypeProvider.NONE by default): _the type of the content of the buffer. Can be directly a type in IType or one of the constants declared in ITypeProvider (in which case, the content type is searched using this provider)_.
-  * **buffer\_index** (int, ITypeProvider.NONE by default): _the type of the index of the buffer. Can be directly a type in IType or one of the constants declared in ITypeProvider (in which case, the index type is searched using this provider)_.
-  * **buffer\_type** (int, ITypeProvider.NONE by default): _the type of the buffer. Can be directly a type in IType or one of the constants declared in ITypeProvider (in which case, the type is searched using this provider)_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation attached to this operator_.
+- the operator `<name>_file`, with one variant for each public constructor whose first parameter is an `IScope` (e.g. `dxf_file(path)` and `dxf_file(path, unit)`);
+- the operator `is_<name>`, which tests if a file is of this type.
 
+Example: `gama.extension.dxf/src/gama/extension/dxf/GamaDXFFile.java`:
+
+```java
+@file (
+        name = "dxf",
+        extensions = { "dxf" },
+        buffer_type = IType.LIST,
+        buffer_content = IType.GEOMETRY,
+        buffer_index = IType.INT,
+        concept = { "dxf", IConcept.FILE },
+        doc = @doc ("DXF files are 2D geometrical files. The internal representation is a list of geometries"))
+```
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the file type. It is used to build the names of the operators. |
+| `extensions` | `String[]` | (required) | The file extensions recognized (without the dot). |
+| `buffer_type` | `int` | `ITypeProvider.NONE` | Type id of the contents of the file once read (e.g. `IType.LIST`, `IType.MATRIX`). |
+| `buffer_content` | `int` | `ITypeProvider.NONE` | Type id of the elements of the contents. |
+| `buffer_index` | `int` | `ITypeProvider.NONE` | Type id of the index of the contents. |
+| `concept` | `String[]` | `{}` | Concepts. |
+| `category` | `String[]` | `{}` | Categories of the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
+
+## @gaml_class
+
+`@Target(TYPE)`. Defines a built-in GAML class: a type of structured objects that are not agents (see [Developing Species](DevelopingSpecies#gaml-classes-gaml_class) and the [migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md)). The class must be public (top-level or `static` nested), implement `gama.api.kernel.object.IObject` (usually by extending `gama.core.object.GamlObject`), and have a public constructor `(IScope, IClass)`. Agents cannot use this annotation (use [@species](#species)). The GAML parent is the nearest Java superclass that is also annotated with `@gaml_class`, otherwise `object`. Example: `gama.core/src/gama/core/util/CommandContext.java` (class `context`).
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the class in GAML. It must not be empty. |
+| `concept` | `String[]` | `{}` | Concepts. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
 ## @getter
-This annotation is used to indicate that a method is to be used as a getter for a variable defined in the class. The variable must be defined on its own (in vars).
 
-This annotation contains:
+`@Target(METHOD)`. Marks the method that returns the value of an attribute declared with [@variable](#variable).
 
-  * **value** (String): the name of the variable for which the annotated method is to be considered as a getter.
-  * **initializer** (boolean, false by default): returns whether or not this getter should also be used as an initializer
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The name of the attribute. |
+| `initializer` | `boolean` | `false` | `true` if the getter also gives the initial value of the attribute (when no `init` is given). |
 
+The parameters of the method depend on the class that declares the attribute:
 
-
-
+- in a skill or an architecture (one instance for all the agents): `(IAgent agent)`, optionally preceded by an `IScope`;
+- in an agent class, a GAML class or a value class: no parameter, or only an `IScope`.
 
 ## @inside
-This annotation is used in conjunction with `@symbol`. It provides a way to tell where this symbol should be located in a model (i.e. what its parents should be). Either direct symbol names (in symbols) or generic symbol kinds can be used.
 
-This annotation contains:
+`@Target(TYPE)`, inherited. Placed on a statement (a class annotated with [@symbol](#symbol)), it says where the statement can be used. The processor warns if a `@symbol` has no `@inside`.
 
-  * **symbols** (set of Strings, empty by default): _symbol names of the parents_.
-  * **kinds** (set of int, empty by default): _generic symbol kinds of the parents (see [ISymbolKind.java](https://github.com/gama-platform/gama/blob/main/gama.annotations/src/gama/annotations/support/ISymbolKind.java) for more details)_.
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `symbols` | `String[]` | `{}` | The keywords of the statements in which this statement can be used (e.g. `IKeyword.DRAW`). For behaviors of a control architecture, the name of the architecture (e.g. `IKeyword.FSM`). |
+| `kinds` | `ISymbolKind[]` | `{}` | The kinds of statements in which this statement can be used (e.g. `ISymbolKind.SPECIES`, `ISymbolKind.SEQUENCE_STATEMENT`). See [ISymbolKind](#isymbolkind). |
 
+## @listener
 
+`@Target(METHOD)`. Marks a method that is called each time the value of an attribute changes. The attribute can be defined elsewhere, for example in another skill (e.g. `@listener(IKeyword.LOCATION)` in `gama.extension.physics/src/gama/extension/physics/gaml/StaticBodySkill.java`). If the attribute does not exist, the listener has no effect. The method receives the new value as last parameter, optionally preceded by an `IScope` and, in a skill, by the `IAgent`.
 
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The name of the attribute to listen to. |
 
+## @no_fuzz_test
+
+`@Target({METHOD, TYPE})`, source retention. **Fuzz tests** call every operator at compile time with extreme values (0, -1, infinities, NaN, empty containers, `nil`) and check that they do not crash GAMA. This annotation excludes an operator (or all the operators of a class) from these tests: use it for operators that act on the outside world (files, network, user interface) or that can hang or use all the memory. Operators annotated with [@no_test](#no_test) are not fuzz tested either.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The reason, e.g. `"acts on the outside world (files, network, clipboard, user interface, shell...)"`. |
+
+## @no_test
+
+Source retention. Marks an operator that does not need a test: the warning "operator '...' is not tested" is not reported.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `Reason` | `Reason.NONE` | Why there is no test. See [Reason](#reason). |
 
 ## @operator
-This annotation represents an "operator" in GAML and is used to define its name(s) as well as some meta-data that will be used during the validation process.
 
-This annotation contains:
+`@Target({METHOD, TYPE})`. Defines an operator. See [Developing Operators](DevelopingOperators).
 
-  * **value** (set of Strings, empty by default): _names of the operator_.
-  * **category** (set of string, empty by default): _categories to which the operator belongs (for documentation purpose)_.
-  * **iterator** (boolean, false by default): _true if this operator should be treated as an iterator (i.e.requires initializing the special variable "each" of WorldSkill within the method)_.
-  * **can\_be\_const** (boolean, false by default): _if true: if the operands are constant, returns a constant value_.
-  * **content\_type** (int, ITypeProvider.NONE by default): _the type of the content if the returned value is a container. Can be directly a type in IType or one of the constants declared in ITypeProvider (in which case, the content type is searched using this provider)_.
-  * **index\_type** (int, ITypeProvider.NONE by default): _the type of the index if the returned value is a container. Can be directly a type in IType or one of the constants declared in ITypeProvider (in which case, the index type is searched using this provider)_.
-  * **expected\_content\_type** (set of int, empty by default): _if the argument is a container, returns the types expected for its contents. Should be an array of IType.XXX_.
-  * **type** (int, ITypeProvider.NONE by default): _the type of the expression if it cannot be determined at compile time (i.e. when the return type is "Object"). Can be directly a type in IType or one of the constants declared in ITypeProvider (in which case, the type is searched using this provider)._.
-  * **internal** (boolean, false by default): _returns whether this operator is for internal use only_. 
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation attached to this operator._
+- With a `static` method, the operands are the parameters of the method.
+- With an instance method, the object that declares the method is the first operand, and the parameters are the next operands.
+- In both cases, if the first parameter is an `IScope`, it is given by GAMA and is not an operand.
 
+The processor reports errors if the method is not public, returns `void`, uses Java arrays, or (static methods) has no operand.
 
-
-
-
-
-## @serializer
-It allows to declare a custom serializer for Symbols (statements, var declarations, species, experiments, etc.). This serializer will be called instead of the standard serializer, superseding this last one. Serializers must be subclasses of the SymbolSerializer class.
-
-  * **value** (Class): _the serializer class_.
-
-
-
-
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String[]` | (required) | The name(s) of the operator. |
+| `category` | `String[]` | `{}` | Categories of the documentation, from [IOperatorCategory](#ioperatorcategory). |
+| `concept` | `String[]` | `{}` | Concepts, from [IConcept](#iconcept). |
+| `can_be_const` | `boolean` | `false` | `true` if the result only depends on the operands: if they are all constant, the operator is computed at compile time. |
+| `iterator` | `boolean` | `false` | `true` if the operator is an iterator: its right operand is evaluated for each element of the left one, with the pseudo-variable `each`. |
+| `type` | `int` | `ITypeProvider.NONE` | The return type (type id or `ITypeProvider` constant), when the Java return type is not precise enough (e.g. `Object`). |
+| `content_type` | `int` | `ITypeProvider.NONE` | The content type of the result, if it is a container. |
+| `index_type` | `int` | `ITypeProvider.NONE` | The index type of the result, if it is a container. |
+| `content_type_content_type` | `int` | `ITypeProvider.NONE` | The content type of the contents of the result, for containers of containers. |
+| `expected_content_type` | `int[]` | `{}` | The content types accepted for the operands (e.g. `IType.BOOL` for the filter of `count`). |
+| `internal` | `boolean` | `false` | `true` to hide the operator from the documentation. Internal operators are not checked for tests. |
+| `doc` | `doc[]` | `{}` | Doc (it is more usual to put `@doc` on the method). |
 
 ## @setter
-This annotation is used to indicate that a method is to be used as a setter for a variable defined in the class. The variable must be defined on its own (in vars).
 
-This annotation contains:
+`@Target(METHOD)`. Marks the method that changes the value of an attribute declared with [@variable](#variable). The method must have at least one parameter: the new value, as last parameter. It can be preceded by an `IScope` and, in a skill or an architecture, by the `IAgent`.
 
-  * **value** (String): the name of the variable for which the annotated method is to be considered as a setter.
-
-
-
-
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The name of the attribute. |
 
 ## @skill
-This annotation allows to define a new skill (class grouping variables and actions that can be used by agents).
 
-This annotation contains:
+`@Target(TYPE)`. Defines a skill. The class must implement `gama.api.kernel.skill.ISkill` (usually by extending `gama.api.kernel.skill.Skill`). A class that also implements `IArchitecture` defines a control architecture (see [Developing Control Architectures](DevelopingControlArchitectures)). See [Developing Skills](DevelopingSkills).
 
-  * **name** (String): _a String representing the skill name in GAML (must be unique throughout GAML)_.
-  * **attach\_to** (set of strings): _an array of species names to which the skill will be automatically added (complements the "skills" parameter of species)_.
-  * **internal** (boolean, false by default): _return whether this skill is for internal use only_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation associated to the skill_.
-
-
-
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the skill (or of the architecture). |
+| `attach_to` | `String[]` | `{}` | Names of species to which the skill is attached automatically. |
+| `concept` | `String[]` | `{}` | Concepts. |
+| `category` | `String[]` | `{}` | Categories of the documentation. |
+| `internal` | `boolean` | `false` | `true` to hide the skill from the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
 ## @species
-This annotation represents a "species" in GAML. The class annotated with this annotation will be the support of a species of agents.
 
-This annotation contains:
+`@Target(TYPE)`. Defines a built-in species. The class must implement `gama.api.kernel.agent.IAgent` (usually by extending `gama.core.agent.GamlAgent`) and have a constructor `(IPopulation<? extends IAgent>, int)`. See [Developing Species](DevelopingSpecies).
 
-  * **name** (string): _the name of the species that will be created with this class as base. Must be unique throughout GAML_.
-  * **skills** (set of strings, empty by default): _An array of skill names that will be automatically attached to this species._ Example: ```
- @species(value="animal" skills={"moving"}) ```
-  * **internal** (boolean, false by default): _whether this species is for internal use only_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation attached to this operator._
-
-
-
-
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the species. |
+| `skills` | `String[]` | `{}` | The skills of the species. |
+| `concept` | `String[]` | `{}` | Concepts. |
+| `category` | `String[]` | `{}` | Categories of the documentation. |
+| `internal` | `boolean` | `false` | `true` to hide the species from the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
 ## @symbol
-This annotation represents a "statement" in GAML and is used to define its name(s) as well as some meta-data that will be used during the validation process.
 
-This annotation contains:
+`@Target(TYPE)`. Defines a statement, or another kind of symbol (layer, output, batch method...). The class must implement `gama.api.gaml.symbols.ISymbol` (usually through a statement base class) and have a constructor taking an `IDescription`. See [Developing Statements](DevelopingStatements).
 
-  * **name** (set of string, empty by default): _names of the statement_.
-  * **kind** (int): _the kind of the annotated symbol (see [ISymbolKind.java](https://github.com/gama-platform/gama/blob/main/gama.annotations/src/gama/annotations/support/ISymbolKind.java) for more details)_.
-  * **with\_scope** (boolean, true by default): _indicates if the statement (usually a sequence) defines its own scope. Otherwise, all the temporary variables defined in it are actually defined in the super-scope_.
-  * **with\_sequence** (boolean): _indicates whether or not a sequence can or should follow the symbol denoted by this class_.
-  * **with\_args** (boolean, false by default): _indicates whether or not the symbol denoted by this class will accept arguments_.
-  * **remote\_context** (boolean, false by default): _indicates that the context of this statement is actually a hybrid context: although it will be executed in a remote context, any temporary variables declared in the enclosing scopes should be passed on as if the statement was executed in the current context_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation attached to this symbol_.
-  * **internal** (boolean, false by default): _returns whether this symbol is for internal use only_.
-  * **unique\_in\_context** (boolean, false by default): _Indicates that this statement must be unique in its super context (for example, only one return is allowed in the body of an action)._.
-  * **unique\_name** (boolean, false by default): _Indicates that only one statement with the same name should be allowed in the same super context_.
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String[]` | `{}` | The keyword(s) of the symbol. |
+| `kind` | `ISymbolKind` | (required) | The kind of symbol. See [ISymbolKind](#isymbolkind). |
+| `with_sequence` | `boolean` | (required) | `true` if the symbol can (or must) be followed by a block `{...}` of statements. |
+| `with_scope` | `boolean` | `true` | `true` if the block defines its own scope. Otherwise, its temporary variables are defined in the enclosing scope. |
+| `with_args` | `boolean` | `false` | `true` if the symbol accepts arguments (like `do` or `create`). |
+| `remote_context` | `boolean` | `false` | `true` if the block is executed in the context of other agents, while the temporary variables of the enclosing scopes stay accessible (like `ask`). |
+| `breakable` | `boolean` | `false` | `true` if the statement can be interrupted by `break`. |
+| `continuable` | `boolean` | `false` | `true` if the statement can be interrupted by `continue`. |
+| `unique_in_context` | `boolean` | `false` | `true` if the statement can only appear once in its enclosing statement (e.g. `return`). |
+| `unique_name` | `boolean` | `false` | `true` if two statements with the same name cannot appear in the same enclosing statement (e.g. `state`, `reflex`). |
+| `concept` | `String[]` | `{}` | Concepts. |
+| `category` | `String[]` | `{}` | Categories of the documentation. |
+| `internal` | `boolean` | `false` | `true` to hide the symbol from the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
+## @test
+
+Repeatable (grouped in [@tests](#tests)). Placed on an element (usually an operator), it defines a GAML test. The tests of a plugin are written in one test experiment in `gaml/models/Tests/Generated From <Plugin>/models/<Plugin> Tests.gaml`.
+
+```java
+@tests ({ @test ("sqrt(4.0) = 2.0"), @test ("is_error(sqrt(-1.0))") })
+```
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The GAML code of the test. It becomes `assert <value>;`. Several statements can be separated by `;`: the last one becomes the assertion. If the string ends with `;`, no `assert` is added, so you can write your own assertions. Variables are local to each test. |
+| `name` | `String` | `""` | The name of the test. By default it is built from the element (e.g. `Operator +`), and numbered if needed (`Operator + (1)`). |
+| `warning` | `boolean` | `false` | `true` if a failure must only be reported as a warning. |
+
+## @tests
+
+The container of repeated [@test](#test) annotations. You can write `@tests({...})`, or repeat `@test`.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `test[]` | `{}` | The tests. |
 
 ## @type
-It provides information necessary to the processor to identify a type.
 
-This annotation contains:
+`@Target(TYPE)`, inherited. Defines a data type. The class must implement `IType` (usually by extending `gama.api.gaml.types.GamaType`) and have a constructor `(ITypesManager)`. Every type gets a casting operator with its name. See [Developing Types](DevelopingTypes).
 
-  * **name** (String, "" by default): _a String representing the type name in GAML_.
-  * **id** (int, 0 by default): _the unique identifier for this type. User-added types can be chosen between IType.AVAILABLE\_TYPES and IType.SPECIES\_TYPES (exclusive) (cf. [IType.java](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/gaml/types/IType.java))_.
-  * **wraps** (tab of Class, null by default): _the list of Java Classes this type is "wrapping" (i.e. representing). The first one is the one that will be used preferentially throughout GAMA. The other ones are to ensure compatibility, in operators, with compatible Java classes (for instance, List and GamaList)_.
-  * **kind** (int, ISymbolKind.Variable.REGULAR by default): _the kind of Variable used to store this type. See [ISymbolKind.Variable](https://github.com/gama-platform/gama/blob/main/gama.annotations/src/gama/annotations/support/ISymbolKind.java)_.
-  * **internal** (boolean, false by default): _whether this type is for internal use only_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation associated to the facet_.
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The keyword of the type. |
+| `id` | `int` | (required) | A unique id. For types defined in plugins, use a free value starting at `IType.BEGINNING_OF_CUSTOM_TYPES` (5000) and below `IType.BEGINNING_OF_SPECIES_TYPES` (10000). |
+| `wraps` | `Class[]` | (required) | The Java classes of the values. The first one is the preferred class. |
+| `kind` | `ISymbolKind` | `ISymbolKind.REGULAR` | `REGULAR`, or `NUMBER` for numeric types. |
+| `concept` | `String[]` | `{}` | Concepts. |
+| `category` | `String[]` | `{}` | Categories of the documentation. |
+| `internal` | `boolean` | `false` | `true` to hide the type from the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
 ## @usage
-This replaces @special_cases and `@examples`, and unifies the doc for operators, statements, and others.
-An @usage can also be used for defining a template for a GAML structure, and in that case, requires the following to be defined:
 
-  * A name (attribute "name"), optional, but better
-  * A description (attribute "value"), optional
-  * A menu name (attribute "menu"), optional
-  * A hierarchical path within this menu (attribute "path"), optional
-  * A pattern (attribute "pattern" or concatenation of the @example present in "examples" that define "isPattern" as true)
+`@Target({TYPE, METHOD})`, and used in `@doc(usages = ...)`. Describes a particular way of using an element (e.g. one variant of an overloaded operator). A usage can also be used as a code template in the GAML editor.
 
-This annotation contains:
-
-  * **value** (String): _a String representing one usage of the keyword. Note that for usages aiming at defining templates, the description is displayed on a tooltip in the editor. The use of the path allows to remove unnecessary explanations. For instance, instead of writing: description="This template illustrates the use of a complex form of the "create" statement, which reads agents from a shape file and uses the tabular data of the file to initialize their attributes", choose: name="Create agents from shapefile" menu=STATEMENT; path={"Create", "Complex forms"} description="Read agents from a shape file and initialize their attributes". If no description is provided, GAMA will try to grab it from the context where the template is defined (in the documentation, for example)_.
-  * **menu** (String, "" by default): _Define the top-level menu where this template should appear. Users are free to use other names than the provided constants if necessary (i.e. "My templates"). When no menu is defined, GAMA tries to guess it from the context where the template is defined_.
-  * **path** (set of Strings, empty by default): The path indicates where to put this template in the menu. For instance, the following annotation: " menu = STATEMENT; path = {"Control", "If"} will put the template in a menu called "If", within "Control", within the top menu "Statement". When no path is defined, GAMA will try to guess it from the context where the template is defined (i.e. keyword of the statement, etc.)
-  * **name** (String, "" by default): _The name of the template should be both concise (as it will appear in a menu) and precise (to remove ambiguities between templates)_.
-  * **examples** (set of [@example](#example), empty by default): _An array of String representing some examples or use-cases about how to use this element, related to the particular usage above_.
-  * **pattern** (String, "" by default): _Alternatively, the contents of the usage can be described using a @pattern (rather than an array of [@example](#example)). The formatting of this string depends entirely on the user (e.g. including `\n` and `\t` for indentation, for instance)_.
-
-
-## @validator
-It allows to declare a custom validator for Symbols (statements, var declarations, species, experiments, etc.). This validator, if declared on subclasses of Symbol, will be called after the standard validation is done. The validator must be a subclass of IDescriptionValidator.
-
-  * **value** (Class): _the validator class_.
-
-
-
-
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String` | (required) | The description of the usage. For templates, it is shown as a tooltip. |
+| `examples` | `example[]` | `{}` | Examples of the usage (they can become tests). |
+| `pattern` | `String` | `""` | Instead of examples, the content of the usage as one string (with `\n` and `\t` for the layout). |
+| `name` | `String` | `""` | The name of the template in the menu. |
+| `menu` | `String` | `""` | The top-level menu of the template. Use the constants of `usage`: `GENERAL`, `STATEMENT`, `OPERATOR`, `MODEL`, `SPECIES`, `EXPERIMENT`, `DEFINITION` ("Attribute"), `CUSTOM`, or any other name. If empty, GAMA guesses it. |
+| `path` | `String[]` | `{}` | The sub-menus of the template, e.g. `{"Control", "If"}`. If empty, GAMA guesses it. |
 
 ## @variable
-This annotation is used to describe a single variable or field.
 
-This annotation contains:
+Can only be used inside `@vars(...)`. Declares an attribute.
 
-  * **name** (String): _the name of the variable as it can be used in GAML_.
-  * **type** (int): _The textual representation of the type of the variable (see IType)_.
-  * **of** (int, 0 by default): _The textual representation of the content type of the variable (see IType#defaultContentType())_.
-  * **index** (int, 0 by default): _The textual representation of the index type of the variable (see IType#defaultKeyType())_.
-  * **constant** (boolean, false by default): _returns whether or not this variable should be considered as non modifiable_.
-  * **init** (String, "" by default): _the initial value of this variable as a String that will be interpreted by GAML_.
-  * **depend\_on** (set of Strings, empty by default): _an array of String representing the names of the variables on which this variable depends (so that they are computed before)_.
-  * **internal** (boolean, false by default): _return whether this var is for internal use only_.
-  * **doc** (set of [@doc](#doc), empty by default): _the documentation associated to the variable_.
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `name` | `String` | (required) | The name of the attribute. |
+| `type` | `int` | (required) | Type id of the attribute. |
+| `of` | `int` | `0` | The content type, if the attribute is a container. |
+| `index` | `int` | `0` | The index type, if the attribute is a container. |
+| `constant` | `boolean` | `false` | `true` if the attribute cannot be modified. |
+| `init` | `String` | `""` | A GAML expression giving the initial value. |
+| `depends_on` | `String[]` | `{}` | Attributes that must be initialized before this one. |
+| `internal` | `boolean` | `false` | `true` to hide the attribute from the documentation. |
+| `doc` | `doc[]` | `{}` | Doc. |
 
-
-
-
-
+The value is read and written by the methods annotated with [@getter](#getter) and [@setter](#setter). The processor reports an error if an attribute is declared twice in the same class.
 
 ## @vars
-This annotation is used to describe a set of variables or fields.
 
-This annotation contains:
+Placed on a skill, an agent class, a GAML class, or a value class (or interface) of a type. Lists its attributes. On a value class, the attributes are read with the `.` operator (e.g. `my_color.red`, declared in `gama.api/src/gama/api/types/color/IColor.java`).
 
-  * **value** (set of @var): _an Array of var instances, each representing a variable_.
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `variable[]` | (required) | The attributes (see [@variable](#variable)). |
+
+---
+
+## Annotations defined in gama.api
+
+These annotations are in the package `gama.api.annotations` of the plugin `gama.api`, because they refer to classes of this plugin.
+
+### @validator
+
+`@Target({METHOD, TYPE})`, inherited. Gives a class that checks a statement (or an operator) at compile time, in addition to the checks made from the annotations. Example: `@validator(StateValidator.class)` on `FsmStateStatement`.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `Class<? extends IValidator>` | (required) | The validator class. |
+
+### @serializer
+
+`@Target(TYPE)`, inherited. Gives a class that writes a statement back as GAML code.
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `Class<? extends ISymbolSerializer>` | (required) | The serializer class. |
+
+### @depends_on
+
+`@Target(METHOD)`. Placed on an operator, lists the attributes of the model that must be initialized before the operator is used (for example, the shape of the world).
+
+| Attribute | Type | Default | Meaning |
+|---|---|---|---|
+| `value` | `String[]` | `{}` | The names of the attributes. |
+
+---
+
+## Support classes
+
+The package `gama.annotations.support` contains the constants used as values of the annotations.
+
+### ISymbolKind
+
+An enum giving the kinds of symbols, used in `@symbol(kind = ...)`, `@inside(kinds = ...)` and `@type(kind = ...)`. Each value has a code:
+
+| Value | Code | Value | Code |
+|---|---|---|---|
+| `SPECIES` | 0 | `BATCH_METHOD` | 9 |
+| `MODEL` | 1 | `ENVIRONMENT` | 10 |
+| `SINGLE_STATEMENT` | 2 | `SEQUENCE_STATEMENT` | 11 |
+| `BEHAVIOR` | 3 | `ACTION` | 11 (same as `SEQUENCE_STATEMENT`) |
+| `PARAMETER` | 4 | `EXPERIMENT` | 13 |
+| `OUTPUT` | 5 | `ABSTRACT_SECTION` | 14 |
+| `LAYER` | 6 | `OPERATOR` | 15 |
+| `SKILL` | 7 | `PLATFORM` | 16 |
+| `BATCH_SECTION` | 8 | `CLASS` | 17 |
+| `NUMBER` | 101 | `REGULAR` | 104 |
+| `FACET` | 9999 | | |
+
+`NUMBER` and `REGULAR` are the kinds of variables and types. (Older documentation used constants such as `ISymbolKind.Variable.NUMBER`; they no longer exist.)
+
+### ITypeProvider
+
+Constants that compute a type from the operands of an operator (or from the owner of an attribute). They are used in `type`, `content_type`, `index_type` and similar attributes. For the `..._AT_INDEX` constants, add the 1-based index of the operand (e.g. `ITypeProvider.CONTENT_TYPE_AT_INDEX + 1`).
+
+| Constant | Meaning |
+|---|---|
+| `NONE` (-13) | The type is not computed (default). |
+| `TYPE` (-14) | The type of the expression itself. |
+| `BOTH` / `ALL` (-21) | The common supertype of the operands. |
+| `TYPE_AT_INDEX` (-200) + n | The type of operand n. |
+| `CONTENT_TYPE_AT_INDEX` (-300) + n | The content type of operand n. |
+| `DENOTED_TYPE_AT_INDEX` (-350) + n | The type denoted by operand n (e.g. a species or a type name). |
+| `KEY_TYPE_AT_INDEX` (-400) + n | The key type of operand n. |
+| `KEY_AND_CONTENT_TYPE_AT_INDEX` (-450) + n | A pair of the key type and content type of operand n. |
+| `FLOAT_IN_CASE_OF_INT` (-1000) | `float` if the computed type is `int`. |
+| `FIRST_ELEMENT_CONTENT_TYPE` (-22) | The content type of the first element of the operand (experimental). |
+| `FIRST_CONTENT_TYPE_OR_TYPE`, `SECOND_CONTENT_TYPE_OR_TYPE`, `THIRD_CONTENT_TYPE_OR_TYPE` | The content type of the operand if it is a container, otherwise its type. |
+| `SECOND_DENOTED_TYPE` (-32) | The type denoted by the second operand. |
+| `OWNER_TYPE`, `OWNER_CONTENT_TYPE`, `OWNER_KEY_TYPE` | For attributes: the type (content type, key type) of the owner. |
+| `MODEL_TYPE`, `EXPERIMENT_TYPE`, `MACRO_TYPE`, `MIRROR_TYPE` | The type of the model, the experiment, the macro-agent, the mirrored agents. |
+| `WRAPPED` (-30) | The type of the contents of a file. |
+
+`FIRST_TYPE`, `SECOND_TYPE`, `FIRST_CONTENT_TYPE`, `SECOND_CONTENT_TYPE`, `FIRST_KEY_TYPE` and `SECOND_KEY_TYPE` are deprecated: use the `..._AT_INDEX + n` constants.
+
+### IOperatorCategory
+
+String constants for `@operator(category = ...)`. They are the sections of the [operators documentation](Operators): `ARITHMETIC`, `LOGIC`, `RANDOM`, `STATISTICAL`, `COMPARISON`, `CASTING`, `COLOR`, `SYSTEM`, `EDP`, `SPATIAL`, `SHAPE`, `THREED`, `SP_STATISTICAL`, `SP_QUERIES`, `SP_PROPERTIES`, `SP_RELATIONS`, `SP_TRANSFORMATIONS`, `ITERATOR`, `CONTAINER`, `MATRIX`, `STRING`, `LIST`, `MAP`, `GRAPH`, `FILE`, `SPECIES`, `GRID`, `PATH`, `DATE`, `TYPE`, `POINT`, `WATER`, `FIPA`, `MAP_COMPARAISON`, `USER_CONTROL`, `TIME`, `DEPRECATED`, `DRIVING`, `GENSTAR`, `SPARQL`.
+
+### IConcept
+
+About 140 String constants for the `concept` attributes (`IConcept.ACTION`, `IConcept.ARCHITECTURE`, `IConcept.GRAPH`, `IConcept.MATH`, `IConcept.TYPE`...). They are keywords used by the search of the documentation website. Use the existing constants when possible.
+
+### IConstantCategory
+
+String constants for `@constant(category = ...)`: `LENGTH`, `TIME`, `VOLUME`, `WEIGHT`, `SURFACE`, `GRAPHIC`, `CONSTANT`, `MATH`, `COLOR_CSS`, and `PREFIX_CONSTANT` (`"#"`).
+
+### Reason
+
+An enum used by [@no_test](#no_test):
+
+| Value | Meaning |
+|---|---|
+| `ALREADY_TESTED` | The element is tested elsewhere, usually in GAML test models written by hand. |
+| `IMPOSSIBLE_TO_TEST` | A test makes no sense or is impossible to write. |
+| `DEPRECATED` | The element is deprecated. |
+| `INTERNAL` | The element is internal. |
+| `NONE` | No reason given (default). |
+
+## Constants classes
+
+The package `gama.annotations.constants` contains:
+
+- `IKeyword`: the GAML keywords as String constants (`IKeyword.NAME`, `IKeyword.REFLEX`, `IKeyword.FSM`, `IKeyword.LOCATION`, `IKeyword.CONTROL`, `IKeyword.CLASS`...). Use them in annotations instead of literal strings;
+- `XMLElements`: the names of the elements of the XML documentation generated by the processor;
+- `ColorCSS`: the CSS colours available in GAML (`#red`, `#aliceblue`...).
+
+## Checking annotations with the developer tools
+
+The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) help you find and complete missing annotations:
+
+- **GAMA > Report > Missing annotations** (or **GAMA > Report missing annotations...** in the context menu of a plugin) builds a Markdown report from the warnings of the processor. It lists the undocumented GAML elements and the untested operators of each plugin.
+- **GAMA > Repair GAMA plugins > Generate missing tests** writes `models/Tests/Untested Operators.gaml` in each selected plugin (or in all of them). The file contains one `test` stub for each operator reported as not tested, with its Java signature. Stubs already in the file are kept.
+- **Quick fixes** (Ctrl+1 / Cmd+1, in the Java editor or the Problems view):
+  - on "GAML: documentation missing for ...": add a `@doc` skeleton (for attributes, arguments and facets, the doc goes into the `@variable`, `@arg` or `@facet`);
+  - on "GAML: operator '...' is not tested": add a failing `@test("false /* TODO ... */")`, mark the operator with `@no_test(Reason.ALREADY_TESTED)` or `@no_test(Reason.IMPOSSIBLE_TO_TEST)`, or generate a GAML test stub.
+- **GAMA > Search GAML keyword...** (Ctrl+Shift+Alt+K / Cmd+Shift+Alt+K) finds the Java annotation that defines a GAML keyword. Prefix the pattern to restrict the search: `op:`, `facet:`, `action:`, `attr:`, `statement:`.
+- **GAMA > Repair GAMA plugins > Rebuild annotation processor** regenerates `gama.processor/gama.processor.jar`. Use it after you modify `gama.annotations` or `gama.processor`.

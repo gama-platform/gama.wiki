@@ -1,198 +1,177 @@
-# Introduction to GAMA Java API
+# Introduction to the GAMA Java API
 
-This introduction to the Java API is dedicated to programmers that want to participate in the java code of GAMA. The main purpose is to describe the main packages and classes of the API to makes it simple to find such crucial information such as: how GAMA create containers, agent and geometries, how exceptions and log are managed, how java code maintain Type safety, etc. 
+This page is a practical tour of the Java API of GAMA for developers who write plugins or contribute to the platform: where the interfaces are, how to create GAMA values (lists, maps, points, geometries...), how to cast between types, how to manipulate agents and populations, and how to find the Java code behind a GAML keyword.
 
-***
-# Concepts
-***
+The API was deeply reorganized in GAMA 2026. If you are porting code written for an earlier version, read the [GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md), which lists every renamed or moved class. The overall organization of the plugins is described in [Architecture of GAMA](GamaArchitecture).
 
-##  Factories
+## `gama.api` and `gama.core`
 
-### Container factories
+| Plugin | Contains | Depend on it when... |
+|---|---|---|
+| `gama.api` | The public contracts: interfaces (`IAgent`, `IShape`, `IList`, `IScope`, `IType`...), the static factories, `Types` and `Cast`, the `GAMA` entry point, exceptions, the loader of extensions | Always. Most plugins only need `gama.api` (plus `gama.annotations` and `gama.dependencies`). |
+| `gama.core` | The implementations: agents, populations, simulations and experiments, topologies, outputs and displays, most built-in operators, statements and skills | You extend an implementation class (e.g. `gama.core.population.AbstractPopulation`, `gama.core.object.GamlObject`) or call a built-in operator class directly. |
 
-GAMA provides 2 factories for containers: `GamaListFactory` and `GamaMapFactory`. Each of them has `create` methods to create objects of type `IList` and `IMap`. The types of elements in the container can be specified at creation using one of the elements defined in [`Types`](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/gaml/types/Types.java). 
+Write your code against the interfaces of `gama.api` and create values with its factories: implementation classes can change without notice. The factories of `gama.api` delegate to builders installed by `gama.core` at startup (`gama.core.CoreActivator.initializeFactories()`).
 
-Warning: the `create` method is used to create the container, with elements of a given type, **but it also converts elements added in this type**. To avoid conversion (not recommended), use the method `createWithoutCasting`.
+The main packages of `gama.api` are:
 
-1. GamaListFactory : factory to create list of different type (see [Java class](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/types/list/GamaListFactory.java)) 
+| Package | Contents |
+|---|---|
+| `gama.api` | `GAMA`, the static entry point of the platform |
+| `gama.api.types.*` | Data structures and their factories: `list`, `map`, `matrix`, `pair`, `geometry` (`IShape`, `IPoint`), `color`, `date`, `font`, `file`, `graph`, `topology`, `message`, `misc` (`IContainer`, `IValue`) |
+| `gama.api.gaml.types` | `IType`, `Types`, `Cast` and all the `Gama*Type` classes |
+| `gama.api.gaml.expressions`, `.statements`, `.symbols`, `.variables` | `IExpression`, `IStatement`, `AbstractStatement`... |
+| `gama.api.kernel.*` | The meta-model: `agent` (`IAgent`, `IPopulation`, `IMacroAgent`), `species` (`ISpecies`, `IModelSpecies`), `simulation` (`ISimulationAgent`, `IExperimentAgent`, `IClock`), `skill` (`Skill`), `object` (`IObject`, `IClass`) |
+| `gama.api.runtime.scope` | `IScope`, `ExecutionScope`, `InScope`, `IExecutionResult` |
+| `gama.api.compilation.*` | Descriptions, validation, compilation errors |
+| `gama.api.exceptions` | `GamaRuntimeException` and its subclasses |
+| `gama.api.ui.*` | `IGui`, outputs, displays and layers interfaces |
+| `gama.api.utils.*` | `prefs` (`GamaPreferences`), `random` (`IRandom`), `json`, `files`, `geometry`, `StringUtils`, `MathUtils`... |
+| `gama.api.additions` | `GamaBundleLoader` and the registries filled by the generated `GamlAdditions` |
 
-As an example:
-```
+The annotations used to declare GAML elements (`@operator`, `@skill`, `@action`, `@doc`...) are in `gama.annotations`, and the GAML keywords constants in `gama.annotations.constants.IKeyword`.
+
+## Factories instead of constructors
+
+Do not instantiate GAMA values with `new`: use the static factories of `gama.api`. They attach the right GAML type to the value and work whatever the implementation.
+
+| To create | Use | Examples of methods |
+|---|---|---|
+| `IList` | `GamaListFactory` | `create()`, `create(Types.FLOAT)`, `create(scope, Types.STRING, "a", "b")`, `createWithoutCasting(type, ...)`, `wrap(type, javaList)`, `toGamaList()` (collector) |
+| `IMap` | `GamaMapFactory` | `create()`, `create(Types.STRING, Types.INT)`, `create(keyType, valueType, ordered)`, `createOrdered()`, `createUnordered()`, `wrap(...)` |
+| `IPoint` | `GamaPointFactory` | `create(x, y)`, `create(x, y, z)`, `create(otherPoint)`, `createImmutable(...)`, `castToPoint(scope, obj)` |
+| `IShape` | `GamaShapeFactory` | `buildCircle(radius, location)`, `buildRectangle(w, h, location)`, `buildSquare(...)`, `buildLine(p1, p2)`, `buildPolyline(points)`, `buildPolygon(points)`, `createFrom(jtsGeometry)` |
+| `IColor` | `GamaColorFactory` | `get(r, g, b)`, `get(rgba)`, `createWithRGBA(r, g, b, a)`, `createWithAlpha(...)` |
+| `IDate` | `GamaDateFactory` | `now()`, `createFromISOString(s)`, `createWith(scope, value, pattern)` |
+| `IPair` | `GamaPairFactory` | `createWith(key, value)`, `createWith(key, value, keyType, valueType)` |
+| `IMatrix`, `IField` | `GamaMatrixFactory` | `createIntMatrix(...)`, `createFloatMatrix(...)`, `createObjectMatrix(...)`, `createField(...)` |
+| `IGraph`, `IPath` | `GamaGraphFactory`, `GamaPathFactory` | `createFromList(scope, list, spatial)`, `createFromMap(scope, map, spatial)` |
+| `ITopology` | `GamaTopologyFactory` | `createContinuous(...)`, `createGrid(...)`, `createGraph(...)` |
+
+Check the exact signatures in the factory classes (`gama.api/src/gama/api/types/...`).
+
+Containers are typed: the content type (one of the constants of `Types`) is given at creation, and the `create(...)` methods **convert the elements** to this type. Use `createWithoutCasting` when the elements are known to have the right type already.
+
+```java
 IList<Double> distribution = GamaListFactory.create(Types.FLOAT);
+IMap<String, IList<?>> data = GamaMapFactory.create(Types.STRING, Types.LIST);
+IPoint p = GamaPointFactory.create(10.0, 20.0);
+IShape disk = GamaShapeFactory.buildCircle(5.0, p);
 ```
 
-To create `List` object without specifying the type, use `Types.NO_TYPE`:
-```
-IList<Object> result = GamaListFactory.create(Types.NO_TYPE);
-```
-or only:
-```
-IList<Object> result = GamaListFactory.create();
-```
+Maps created by `GamaMapFactory.create()` are ordered (insertion order), which keeps simulations reproducible: avoid unordered Java hash sets and maps whenever their iteration order can influence the results.
 
-2. GamaMapFactory : factory to create map of different type (see [Java class](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/types/map/GamaMapFactory.java)) 
+GAMA containers can be streamed with [StreamEx](https://github.com/amaembo/streamex) (`IContainer.stream(scope)`), and collected back into a GAMA list:
 
-As an example:
-```
-final IMap<String, IList<?>> ncdata = GamaMapFactory.create(Types.STRING, Types.LIST);
+```java
+IList<IAgent> alive = agents.stream(scope).filter(a -> !a.dead()).collect(GamaListFactory.toGamaList());
 ```
 
-To create `Map` object without specifying the type, use `Types.NO_TYPE`:
-```
-IMap<Object, Object> result = GamaMapFactory.create(Types.NO_TYPE, Types.NO_TYPE);
-```
-or only:
-```
-IMap<Object, Object> result = GamaMapFactory.create();
-```
+## Types and casting
 
-If you want to use map or set, try to the best to rely on collection that ensure order, so to avoid unconsistency in container access. Try the most to avoid returning high order hash based collection, e.g. Set or Map; in this case, rely on standard definition in Gama:  
+Every GAML type is represented by an `IType` (`gama.api.gaml.types`). The built-in ones are available as constants of `Types` (`Types.INT`, `Types.FLOAT`, `Types.BOOL`, `Types.STRING`, `Types.POINT`, `Types.GEOMETRY`, `Types.COLOR`, `Types.LIST`, `Types.MAP`, `Types.MATRIX`, `Types.PAIR`, `Types.GRAPH`, `Types.FILE`, `Types.AGENT`, `Types.NO_TYPE`...), or by id or Java class with `Types.get(IType.FLOAT)`, `Types.get("float")`, `Types.get(Double.class)`.
 
-3. TOrderedHashMap : see [trove api](https://bitbucket.org/trove4j/trove/src/master/core/src/main/java/gnu/trove/map/).
-4. TLinkedHashSet : see [trove api](https://bitbucket.org/trove4j/trove/src/master/core/src/main/java/gnu/trove/set/hash/)
+Casting is done by the types themselves, with `IType.cast(scope, object, param, copy)`:
 
-5. Stream : you can use java build-in streams but there is a special version in Gama taken from [StreamEx](https://github.com/amaembo/streamex) that should be preferred.
-
-```
-my_container.stream(my_scope)
+```java
+IPoint pt = Types.POINT.cast(scope, value, null, false);
+IList list = Types.LIST.cast(scope, value, null, false);
+IList<IColor> colors = Types.LIST.cast(scope, value, null, Types.INT, Types.COLOR, false); // with key and content types
 ```
 
-If you want to get a stream back to a Gama container, you can use the collector in Factories:
+`param` is an optional parameter (usually `null`); `copy` asks for a copy even if `value` already has the right type. The `Cast` class only keeps the conversions to Java primitive types and a few helpers: `Cast.asInt`, `Cast.asFloat`, `Cast.asBool`, `Cast.asString`, `Cast.asAgent`, `Cast.asSpecies`, `Cast.as(scope, value, type)`.
 
-```
-my_container.stream(my_scope).collect(GamaListFactory.toGamaList())
-```
+Use `type.createDefaultValue(scope)` to initialize a variable that has no initial value (a new empty container for lists and maps), and `type.getDefault()` for the fallback value of the type (which is `null` for containers).
 
-### Geometry factory
-Gama geometry is based on the well established Jstor geometric library, while geographic aspect are handle using GeoTools library
+## Agents, species and populations
 
-1. Spatial.Creation : provide several static method to initialize geometries
-2.
+| Interface | Package | Role |
+|---|---|---|
+| `IAgent` | `gama.api.kernel.agent` | An agent. Also a shape (`IDelegatingShape`): `getLocation(scope)`, `setLocation(scope, point)`, `getGeometry()`. `getSpecies()`, `getPopulation()`, `getHost()`, `dead()`, `getDirectVarValue(scope, name)`, `setDirectVarValue(scope, name, value)` |
+| `IMacroAgent` | `gama.api.kernel.agent` | An agent that hosts micro-populations: `getMicroPopulation(species or name)` |
+| `IPopulation` | `gama.api.kernel.agent` | The agents of a species in a host. A list of agents with `createAgents(...)`, `createOneAgent(scope, initialValues)`, `createAgentAtIndex(...)`, `getAgent(...)`, `getSpecies()`, `getHost()` |
+| `ISpecies` | `gama.api.kernel.species` | The description of a species: `getPopulation(scope)`, `getVar(name)`, `getAction(name)` |
+| `ISimulationAgent`, `IExperimentAgent` | `gama.api.kernel.simulation` | The top-level agents |
+| `IObject`, `IClass` | `gama.api.kernel.object` | Instances of GAML `class`es (non-agent objects) and their descriptions |
 
-## Spatial
+Typical code (adapted from `gama.core/src/gama/core/util/graph/GamaGraph.java` and `gama.api/src/gama/api/kernel/serialization/SerialisedAgent.java`):
 
-The Spatial class provide several static access to the main methods to create, query, manipulate and transform geometries
-
-### Operators 
-
-Use as `Spatial.Operators` follow by the operator, usually one of Gaml language:
-
-[union](OperatorsSZ#union), intersection, minus, and other cross geometry operations
-
-### Queries 
-
-closest, distance, overlapping, and other relative spatial relationship
-
-### Transpositions 
-
-enlarge, transpose, rotate, reduce and other specific transposition (like triangulation, squarification, etc.)
-
-### Punctal 
-
-operations relative to points
-
-## Type
-
-`IType`: The main class to manipulate GamaType (main implementation of IType) is [Types](https://github.com/gama-platform/gama/blob/main/gama.api/src/gama/api/gaml/types/Types.java), that provides access to most common type manipulated in Gama
-
-Cast operator: 
-```
-Types.get(IType.class)
+```java
+IPopulation<? extends IAgent> pop = scope.getSimulation().getPopulationFor(species);
+IList<? extends IAgent> created = pop.createAgents(scope, 1, initialValues, false, true, null);
 ```
 
-## IScope interface
+Agents must not be modified through their container interface: read and write their attributes with `getDirectVarValue` / `setDirectVarValue` or by evaluating expressions in their context (`scope.evaluate(expression, agent)`). New population implementations should extend `gama.core.population.AbstractPopulation`.
 
-An object of type IScope represents the context of execution of an agent (including experiments, simulations, and "regular" agents). Everywhere it is accessible (either passed as a parameter or available as an instance variable in some objects), it provides an easy access to a number of features: the current active agent, the shared random number generator, the global clock, the current simulation and experiment agents, the local variables declared in the current block, etc.
+## The scope
 
-It also allows modifying this context, like changing values of local variables, adding new variables, although these functions should be reserved to very specific usages. Ordinarily, the scope is simply passed to core methods that allow to evaluate expressions, cast values, and so on.
+Almost every method of the API takes an `IScope` (`gama.api.runtime.scope.IScope`) as first argument. It represents the current execution context (current agent, local variables, random generator, clock...) and must be passed along, never replaced by `null`. Its use, and the rules for copying it, are described in [IScope](DevelopingIScope).
 
-### Use of an IScope
-
-A variable `scope` of type `IScope` can be used to:
-  * get the current agent with: `scope.getAgentScope()`
-```
-IAgent agent = scope.getAgentScope();
-```
-  * evaluate an expression in the current scope:
-```
-String mes = Cast.asString(scope, message.value(scope));
-```
-  * know whether the scope has been interrupted:
-```
-boolean b = scope.interrupted();
+```java
+IAgent agent = scope.getAgent();
+double r = scope.getRandom().between(0.0, 1.0);
+int cycle = scope.getClock().getCycle();
 ```
 
-## Exception
+## The `GAMA` class
 
-[Exceptions](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/exceptions) in GAMA
+`gama.api.GAMA` gives static access to the platform. The most useful methods are:
 
-An exception that can appear in the GAMA platform can be run using the `GamaRuntimeException` class. This class allows throwing an error (using `error(String,IScope)` method) or a warning (using `warning(String,IScope)` method). 
+| Method | Purpose |
+|---|---|
+| `GAMA.getRuntimeScope()` | The scope of the current simulation (or experiment, or platform) when you have none |
+| `GAMA.run(InScope<T>)` | Runs a function in a temporary copy of the runtime scope, closed afterwards |
+| `GAMA.releaseScope(scope)` | Releases a scope copy |
+| `GAMA.getSimulation()`, `GAMA.getExperiment()`, `GAMA.getExperimentAgent()`, `GAMA.getModel()` | The frontmost simulation, experiment and model |
+| `GAMA.getPlatformAgent()` | The platform agent (top-level agent of the platform) |
+| `GAMA.getGui()` | The current `IGui` (desktop or headless) |
+| `GAMA.isInHeadLessMode()`, `GAMA.isInServerMode()` | The running mode |
+| `GAMA.getCurrentRandom()` | The random generator of the current experiment, or of the platform |
+| `GAMA.reportError(scope, exception, stop)`, `GAMA.reportAndThrowIfNeeded(...)` | Error reporting |
+| `GAMA.getPreferenceStore()`, `GAMA.getWorkspaceManager()`, `GAMA.getJsonEncoder()` | Platform services |
+| `GAMA.getFrontmostController()`, `GAMA.closeAllExperiments(...)`, `GAMA.pauseFrontmostExperiment(...)`... | Control of experiments |
 
-In particular, it can be useful to catch the Java Exception and to throw a GAMA exception.
+## Exceptions
 
-```
-try {
-        ...
-} catch(Exception e) {
-	throw GamaRuntimeException.error("informative message", scope);
+Runtime errors are `GamaRuntimeException`s (`gama.api.exceptions`), always created with the scope:
+
+```java
+if (data == null) throw GamaRuntimeException.error("auto_correlation requires non-nil data", scope);
+...
+} catch (final Exception e) {
+    throw GamaRuntimeException.create(e, scope);
 }
 ```
 
-## Debug
+`GamaRuntimeException.warning(message, scope)` creates a warning. See [IScope](DevelopingIScope#errors) for how errors are reported.
 
-Main class for debug is in `gama.dev` : [DEBUG](https://github.com/gama-platform/gama/tree/main/gama.dev/src/gama/dev/DEBUG.java) 
+## Logging and debugging
 
-- To turn GAMA Git version to debug mode change variable of the Debug class like: `GLOBAL_OFF = false`
+`gama.dev.DEBUG` (plugin `gama.dev`) replaces `System.out`:
 
-- Turn on or off the debug for one class: `DEBUG.ON()` or `DEBUG.OFF()`
+* `DEBUG.LOG(message)` always prints; `DEBUG.OUT(object)` and `DEBUG.ERR(message)` only print when debugging is turned on for the calling class. Turn it on or off for a class with `DEBUG.ON()` / `DEBUG.OFF()`, usually in a static initializer: `static { DEBUG.OFF(); }`.
+* `DEBUG.TIMER(...)` measures and logs the duration of an operation.
+* Debug messages can be globally disabled with the `enable_debug` system property, and logging with `enable_logging` (see `gama.dev.FLAGS` and [Using GAMA flags](UsingGamaFlags)).
 
-- You can benchmark a method call using : `DEBUG.TIME("Title to log", () -> methodToBenchmark(...))`
+## Documentation and tests
 
-- You can use different built-in level to print: `DEBUG.ERR(string s)` `DEBUG.LOG(string s)` `DEBUG.OUT(Object message)`
+Java elements are documented and tested through their annotations, e.g. in `gama.extension.stats/src/gama/extension/stats/Stats.java`:
 
-## Test
-
-There are Gaml primitives and statement to define test:
-
-```
-test "Operator + (1)" {
-	assert (circle(5) + 5).height with_precision 1 = 20.0;
-	assert (circle(5) + 5).location with_precision 9 = (circle(10)).location with_precision 9;
-}
+```java
+@doc (value = "Returns the auto-correlation of a data sequence given some lag",
+      examples = { @example (value = "auto_correlation([1,0,1,0,1,0],2)", equals = "1") })
+@tests ({ @test ("list<float> series <- [1.0, 2.0, 3.0, 4.0, 5.0]; auto_correlation(series, 1) = 0.5") })
+public static Double opAutoCorrelation(final IScope scope, final IContainer data, final Integer lag) { ... }
 ```
 
-Everything can be made using Java Annotation (translated to Gaml test) : 
+The annotation processor turns them into the GAML documentation and test models, and warns about undocumented elements and untested operators. See [Index of annotations](DevelopingIndexAnnotations) and [Writing tests](Writing_Tests).
 
-```
-examples = { @example (value="...",equals="..." )  }
-test = { "..." } // don't forget to turn test arg of examples to false
-```
+## Finding the Java implementation of a GAML keyword
 
-***
-# Packages
-***
+The built-in vocabulary is spread over many classes: most operators are in `gama.core/src/gama/gaml/operators` (`Maths`, `Strings`, `Containers`, `Graphs`, `spatial/Spatial*`...), statements in `gama.core/src/gama/gaml/statements`, skills in `gama.core/src/gama/gaml/skills`, some operators are declared directly on the interfaces of `gama.api` (`IContainer`, `IMap`, `IPoint`...), and the rest is in the extensions.
 
-## Core
+The quickest way to find one is the developer tools command **GAMA > Search GAML keyword...** (`Ctrl/Cmd+Shift+Alt+K`). It lists the GAML keywords declared in the Java sources of the workspace (operators, statements, skills, species, types, actions and their arguments, attributes with their getters and setters, facets, constants...) and opens the Java element that implements the selected one. The pattern matches the beginning of the names; prefix it with a kind to restrict the search (`op:+`, `statement:draw`, `facet:speed`, `action:go`, `attr:location`). Invoked with the caret on a word, in the GAML editor or any other editor, it searches for that word. See the [developer tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#finding-the-java-implementation-of-a-gaml-keyword).
 
-The main plugin of the GAMA Platform that defines the core functionalities: most Gaml operators, statements, skills, types, etc.
-
-### Metamodel
-***
-`IAgent`, `IPopulation`, `IShape`, `ITopology`, 
-
-### Ouputs
-***
-
-### Util
-***
-
-1. Randomness in Gama: [gama.api.utils.random](https://github.com/gama-platform/gama/tree/main/gama.api/src/gama/api/utils/random)
-
-GamaRND is the main class that implements Random java class. It has several implementations and is mainly used with RandomUtils that define all the Gaml random operators
-
-2. Graph in Gama:
-
-3. File in Gama:
-
-### Operators
-The packages where you can find all the operators defined in the core of Gama 
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/java-api-search-gaml-keyword.png
+Shows: the "Search GAML keyword..." dialog opened from the GAMA menu (or with Ctrl/Cmd+Shift+Alt+K on the word "draw" in a GAML editor), with the pattern typed and the list of matching keywords and their Java implementations visible
+When added, replace this comment with: ![Search GAML keyword dialog](resources/images/developingGAMA/java-api-search-gaml-keyword.png) -->

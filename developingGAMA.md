@@ -1,21 +1,46 @@
-# Get into the GAMA Java API
+# Developing GAMA
 
-GAMA is written in Java and made of tens of Eclipse plugins and projects, thousand of classes, methods and annotations. This section of the wiki should help you have a general idea on how to manipulate GAMA Java API and where to find the proper classes and methods. A general introduction to the [GAMA architecture](GamaArchitecture) gives a general overview of the organization of Java packages and Eclipse plugins, and should be read first. In the following sub-sections we give a more practical introduction. 
+GAMA is written in Java and assembled from Eclipse/OSGi plugins: the GAML language (Xtext), a runtime
+API and its implementation, a desktop application, a headless runtime, and many extensions. This
+section explains how to set up a development environment, how the code is organized, and how to extend
+GAML with new plugins, skills, statements, operators, types and species.
 
-1. [Introduction to GAMA Java API](Introduction-To-Gama-Java-API)
-    1. [Installing the GIT version](InstallingDevVersion)
+Most of the setup is automated by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md),
+an Eclipse plugin that installs the sources, checks the workspace, launches GAMA, repairs generated
+code and creates extension skeletons. **GAMA > Get started...** is the recommended guided route;
+the installation page also documents the manual route. The short version of the setup is also available in
+[DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md) in the main repository.
+
+## Requirements at a glance
+
+| Component | Version |
+|---|---|
+| IDE | Eclipse IDE for Java and DSL Developers **2026-03 or newer**, with JDT, PDE and Xtext/MWE2, running on Java 21 or newer |
+| JDK used to compile and launch GAMA | **JDK 25** (a full JDK, not a JRE) |
+| Developer tools | Update site `https://gama-platform.org/gama.devtools/` |
+| Command-line build (optional) | Maven 3.9 with Tycho, running on JDK 25 |
+
+## Contents
+
+1. [Installing the development version](InstallingDevVersion)
+2. [Introduction to the GAMA Java API](Introduction-To-Gama-Java-API)
     1. [Architecture of GAMA](GamaArchitecture)
-    1. [IScope](DevelopingIScope)
-1. [Developing Extensions](DevelopingExtensions)
+    2. [IScope](DevelopingIScope)
+3. [Developing Extensions](DevelopingExtensions)
     1. [Developing Plugins](Developing-Plugins)
-    1. [Developing Skills](DevelopingSkills)
-    1. [Developing Statements](DevelopingStatements)
-    1. [Developing Operators](DevelopingOperators)
-    1. [Developing Types](DevelopingTypes)
-    1. [Developing Species](DevelopingSpecies)
-    1. [Developing Control Architectures](DevelopingControlArchitectures)
-    1. [Index of annotations](DevelopingIndexAnnotations)
-1. [Create a release of Gama](CreatingAReleaseOfGama)
-1. [Generation of the documentation](Documentation)
+    2. [Developing Skills](DevelopingSkills)
+    3. [Developing Statements](DevelopingStatements)
+    4. [Developing Operators](DevelopingOperators)
+    5. [Developing Types](DevelopingTypes)
+    6. [Developing Species](DevelopingSpecies)
+    7. [Developing Control Architectures](DevelopingControlArchitectures)
+    8. [Index of annotations](DevelopingIndexAnnotations)
+4. [Creating a release of GAMA](CreatingAReleaseOfGama)
+5. [Generation of the documentation](Documentation)
 
-
+New contributors should start with [Installing the development version](InstallingDevVersion), choose
+the guided **Get started...** path or the manual instructions, then read
+the [architecture](GamaArchitecture) overview. Plugin developers migrating code written for earlier
+versions should also read the
+[GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md).
+Before contributing, see the [contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md).

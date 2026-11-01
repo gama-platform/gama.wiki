@@ -1,104 +1,205 @@
 # Architecture of GAMA
 
-GAMA is made of a number of Eclipse Java projects, some representing the core projects without which the platform cannot be run, others additional plugins adding functionalities or concepts to the platform.
+GAMA is an Eclipse RCP application made of OSGi bundles (Eclipse *plugins*), grouped into *features* that are assembled into two *products* (desktop and headless). All the projects live at the root of the [gama repository](https://github.com/gama-platform/gama) and are built by Maven/Tycho from `gama.parent`.
 
-__Vocabulary:__
-Each project is either designed as a __plugin__ (containing an xml file `plugin.xml`) or as a __feature__ (containing an xml file `feature.xml`).
+**Vocabulary**
 
-  * A __plugin__ can be seen as a module (or bundle in the OSGI architecture), which can be necessary (the GAMA platform can't run without it) or optional (providing new functionalities to the platform). This decomposition between several plugins ensures the cohesion between functional blocks, each plugin has to be as independent as possible.
-  * A __feature__ is a group of one or several modules (or plugins), which can be loaded. NB: Unlike a plugin, a feature does not include source code, but only metadata files such as `build.properties` and `feature.xml`.
+* A **plugin** (bundle) is a Java project with a `META-INF/MANIFEST.MF` (and often a `plugin.xml`). Its dependencies are declared in the `Require-Bundle` header of the manifest.
+* A **feature** is a project containing only a `feature.xml` that lists plugins (and other features). Features are the units installed by the update site.
+* A **product** (`gama.product/gama.product`, `gama.product/gama.headless.product`) lists the features that make up a runnable application.
 
-To see how to create a plugin and a feature, please read [this page](InstallingDevVersion).
+To create a new plugin, use the **New GAMA Plugin** wizard of the developer tools (see [Developing Plugins](Developing-Plugins)).
 
-## The minimal configuration
+## The projects
 
-Here is the list of projects which have to be imported in order to run the GAMA platform, and to execute a simple model in GAML:
+### Language and core
 
-  * `gama.core` : Encapsulates the core of the modeling and simulation facilities offered by the platform: runtime, simulation, meta-model, data structures, simulation kernel, scheduling, etc. It contains the core runtime and many built-in GAML concepts.
-  * `gama.ui.application` : Describes the graphical user interface entry point. The UI is now split into several plugins instead of being concentrated in a single monolithic UI bundle. The main UI-related plugins are:
-    * `gama.ui.shared`
-    * `gama.ui.navigator`
-    * `gama.ui.editor`
-    * `gama.ui.viewers`
-    * `gama.ui.experiment`
-    * `gama.ui.display.java2d`
-    * `gama.ui.display.opengl`
-  * `gama.dependencies` : Gathers all the external libraries upon which GAMA relies upon.
-    * `gaml.compiler` : Contains the GAML compiler and language integration layer.
-    * `gama.ui.editor` : Contains the current GAML Editor (syntax highlighting, code completion, editing support).
-  * `gama.annotations` : Contains the annotations used in the Java source code to declare operators, statements, skills, species, types and documentation entries.
-  * `gama.processor` : Is responsible for processing the annotations made in the Java source code and producing additions to GAML (Java, properties and documentation files), which are added into generated sources. These additions are loaded automatically when GAMA launches, allowing extensions made by developers in other plugins to be recognized when their plugin is added to the platform.
-  * `gama.headless` : Enables running simulations in console mode, without the graphical user interface.
-  * `gama.library` : Contains the distributed models, examples and tests shipped with GAMA.
+| Project | Role |
+|---|---|
+| `gama.annotations` | The Java annotations (`@operator`, `@skill`, `@species`, `@symbol`, `@type`, `@doc`, ...) used to declare GAML elements, and `gama.annotations.constants.IKeyword`. Has no dependency and targets JavaSE-21, as it is also loaded by the annotation processor inside Eclipse. |
+| `gama.processor` | The annotation processor. It reads the annotations of each GAMA plugin at compile time and generates `gaml/gaml/additions/<shortcut>/GamlAdditions.java` (plus documentation and tests). It is used through the prebuilt `gama.processor.jar`, referenced by the `.factorypath` of each plugin. |
+| `gama.dev` | Low-level developer utilities used everywhere: `gama.dev.DEBUG` (logging, timers) and `gama.dev.FLAGS` (system properties). |
+| `gama.dependencies` | Bundles the external Java libraries used by GAMA (JTS, GeoTools, JGraphT, StreamEx, Fory, JFreeChart, ... in `libs/`). Plugins must reuse them rather than embed their own copies. |
+| `gaml.grammar` | The Xtext grammar of GAML (`src/gaml/grammar/Gaml.xtext`) and its MWE2 generator (`Generate_GAML_Artefacts.mwe2`). It is only needed to regenerate the parser, which is written into `gaml.compiler/src-gen` and `gama.ui.editor/src-gen` (**GAMA > Repair GAMA plugins > Regenerate Xtext grammar**). It is not part of the runtime. |
+| `gama.api` | The public API: interfaces (`IAgent`, `IScope`, `IShape`, `IList`, `IType`...), the static factories (`GamaListFactory`, `GamaPointFactory`...), the types (`Types`), the runtime entry point `gama.api.GAMA`, and the loader of language extensions (`gama.api.additions.GamaBundleLoader`). It also declares the extension points used by the other plugins. See [Introduction to the GAMA Java API](Introduction-To-Gama-Java-API). |
+| `gaml.compiler` | The GAML compiler (parser, validation, scoping, descriptions, expressions), built on Xtext. Depends on `gama.api`. |
+| `gama.core` | The implementation: agents, populations, simulations and experiments, topologies, outputs, and most of the built-in GAML operators (`gama.gaml.operators`), statements (`gama.gaml.statements`), skills (`gama.gaml.skills`) and architectures. Its activator (`gama.core.CoreActivator`) installs the concrete factories into `gama.api` and loads all the language additions. |
+| `gama.workspace` | Integration with the Eclipse workspace: GAMA project natures, models manager, status messages. |
+| `gama.headless` | The runtime without user interface (batch, server mode, tests). Defines the `gama.headless.product` application. |
+| `gama.library` | The models library (examples, tutorials) and model tests shipped with GAMA. |
+| `gama.documentation` | Tools that generate the GAML reference documentation. Not part of the products. |
 
-Minimal configuration projects dependencies:
+### Extensions
 
-![Minimal configuration projects dependencies](resources/images/developpingExtension/minimal_configuration.png)
+`gama.extension.*` plugins add GAML vocabulary (operators, skills, species, types, file formats...) on top of the core. They usually depend on `gama.core`, `gama.api` and `gama.dependencies`:
 
-## Optional Plugins
+| Plugin | Contents |
+|---|---|
+| `gama.extension.batch` | Exploration and calibration methods for batch experiments |
+| `gama.extension.bdi` | The BDI (Belief-Desire-Intention) architecture |
+| `gama.extension.database` | SQL databases access |
+| `gama.extension.dataframe`, `gama.extension.rds` | Data frames and R data files |
+| `gama.extension.fipa` | FIPA communication between agents |
+| `gama.extension.image` | The `image` type and image manipulation |
+| `gama.extension.maths` | Differential equations and solvers |
+| `gama.extension.network` | Network communication (TCP, UDP, MQTT, WebSockets, HTTP, serial) |
+| `gama.extension.osm`, `gama.extension.gml`, `gama.extension.kml`, `gama.extension.dxf`, `gama.extension.geopackage` | Geographic file formats |
+| `gama.extension.pedestrian`, `gama.extension.traffic` | Pedestrian and traffic skills |
+| `gama.extension.physics` | Physics engine |
+| `gama.extension.serialize` | Saving and restoring agents and simulations |
+| `gama.extension.sound` | Sound |
+| `gama.extension.stats` | Advanced statistics |
 
-### Extension plugins present in the release version
-From this minimal configuration, it is possible to add some features. Here is the list of the extension plugins installed by default in the release version:
+Community plugins (R, Weka, Matlab, the graphical editor...) live in separate repositories, mostly in the [gama-platform-plugins](https://github.com/gama-platform-plugins) organization. They can be imported with **GAMA > Install GAMA sources > Install community plugins...** (see [Installing the development version](InstallingDevVersion)) or installed in a release (see [Using extensions](Using-extensions)).
 
-  * `gama.extension.batch` : Exploration and calibration methods for batch experiments
-  * `gama.extension.bdi` : Architecture for using the Belief-Desire-Intention software model
-  * `gama.extension.database` : Provides database manipulation tools, using SQL requests
-  * `gama.extension.fipa` : Provides some operators for communication between agents, using the FIPA standards
-  * `gama.extension.image` : Image type and image manipulation operators
-  * `gama.extension.maths` : Solving differential equations, using Euler methods and Runge Kutta
-  * `gama.extension.network` : Network communication between simulations and external programs
-  * `gama.extension.pedestrian` : Skills for pedestrian movement modeling
-  * `gama.extension.physics` : Physics engine, collision modelling
-  * `gama.extension.serialize` : Serialization, save and restore of agents and simulations
-  * `gama.extension.sound` : Use of sound in simulations
-  * `gama.extension.stats` : Advanced statistics operators
-  * `gama.extension.traffic` : Provides operators and skills for traffic simulation
+### User interface
 
-The display back-ends are provided by dedicated UI plugins:
+| Plugin | Role |
+|---|---|
+| `gama.ui.application` | The Eclipse application (`gama.ui.application.Application`), workbench setup |
+| `gama.ui.shared` | Shared UI components, preferences, dialogs, the `IGui` implementation (`gama.ui.shared.utils.SwtGui`) |
+| `gama.ui.editor` | The GAML editor (Xtext UI) |
+| `gama.ui.navigator` | The models navigator |
+| `gama.ui.viewers` | Viewers for files (images, shapefiles, CSV, ...) |
+| `gama.ui.experiment` | Experiment views: parameters, inspectors, consoles, monitors |
+| `gama.ui.display.java2d` | 2D displays |
+| `gama.ui.display.opengl`, `gama.ui.display.opengl4` | 3D displays (`opengl4` is the OpenGL 4.1 shader-based renderer) |
 
-  * `gama.ui.display.java2d` : 2D visualization using Java2D
-  * `gama.ui.display.opengl` : 3D visualization using OpenGL
-  * `gama.ui.display.opengl4` : The new 3D rendering engine based on the OpenGL 4.1 Core Profile (shader-based)
+### Export, features and build
 
-### Community plugins not present in the release version
-Community-maintained plugins (R connector, Weka, Matlab, etc.) are developed in separate repositories, primarily under the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), and can be installed separately. See [Using extensions](Using-extensions).
+| Project | Role |
+|---|---|
+| `gama.export`, `gama.ui.export` | Exporting models as stand-alone simulation launchers (see [Exporting projects](ExportingProjectsAsSimulationLaunchers)). `gama.export.DocumentApplication` is the application started by the desktop product: it opens documents and delegates to `gama.ui.application`. |
+| `gama.feature.*` | The features (see below) |
+| `gama.product` | The product definitions (`gama.product`, `gama.headless.product`), launcher icons and `plugin_customization.ini` |
+| `gama.p2site` | The p2 update site (`category.xml`) |
+| `gama.parent` | The Maven/Tycho parent POM. Its `<modules>` lists every project of the build. `gama.annotations` and `gama.processor` are built separately, before it (see [DEVELOPING.md](https://github.com/gama-platform/gama/blob/main/DEVELOPING.md#build-a-local-release)). |
 
-### Plugins not designated to be in the release version
-Other plugins will never be on the released version, and will never be loaded during the GAMA execution. They are just used in the developer version:
+## Dependencies between the main plugins
 
-  * `gama.documentation` : Generates the documentation automatically in wiki form (and also a PDF file)
-  * `gama.dev` : Development utilities (debugging, benchmarking helpers)
+The graph below is simplified from the `Require-Bundle` headers (Eclipse and third-party bundles are omitted, as well as most transitive edges).
 
-## Features
+```mermaid
+graph BT
+    annotations[gama.annotations]
+    processor[gama.processor] --> annotations
+    dev[gama.dev]
+    dependencies[gama.dependencies] --> dev
+    dependencies --> annotations
+    api[gama.api] --> dependencies
+    api --> processor
+    compiler[gaml.compiler] --> api
+    core[gama.core] --> api
+    core --> compiler
+    workspace[gama.workspace] --> api
+    ext["gama.extension.*"] --> core
+    headless[gama.headless] --> core
+    headless -.-> ext
+    uiapp[gama.ui.application] --> core
+    uiapp --> workspace
+    uishared[gama.ui.shared] --> uiapp
+    editor[gama.ui.editor] --> uishared
+    editor --> compiler
+    navigator[gama.ui.navigator] --> uishared
+    experiment[gama.ui.experiment] --> uishared
+    displays["gama.ui.display.*"] --> experiment
+    grammar[gaml.grammar] -. generates .-> compiler
+```
 
-Below is the same section rewritten with the current feature names:
+Notes:
 
-  * `gama.feature.extension.sound` : sound plugin
-  * `gama.feature.extension.stats` : stats plugin
-  * `gama.feature.ui.experiment` : gathers the experiment UI and display plugins (`gama.ui.experiment`, `gama.ui.display.java2d`, `gama.ui.display.opengl`)
-  * `simtools.graphlayout.feature` : gathers core, dependencies, processor and graphanalysis plugins
-  * `gama.feature.core` : gathers the core runtime plugins such as `gama.core`, `gama.annotations`, `gama.processor`, `gaml.compiler`, `gama.headless`, and the main base runtime modules
-  * `gama.feature.dependencies` : a bundle of libraries and dependency plugins centered on `gama.dependencies`
-  * `gama.feature.extensions` : gathers the main extension plugins such as database, fipa, maths, network, pedestrian, physics, serialize, stats and traffic
-  * `gama.feature.library` : model library feature
-  * `idees.gama.features.weka` : weka plugin
-  * `gama.product` : gathers the current core, dependencies, library, UI and extension features
+* `gama.api` does not depend on `gama.core`. Plugins that only use interfaces and factories can depend on `gama.api` alone; plugins that subclass implementation classes (e.g. `gama.core.population.AbstractPopulation`, `gama.core.object.GamlObject`) also need `gama.core`.
+* `gama.headless` requires some extensions directly (`gama.extension.traffic`, `maths`, `database`, `network`).
+* Some UI plugins require extensions for their viewers (e.g. `gama.ui.navigator` requires `gama.extension.osm` and `gama.extension.gml`; `gama.ui.display.java2d` requires `gama.extension.image`).
 
-You may also want to mention the current UI-oriented features explicitly:
+## Features and products
 
-  * `gama.feature.ui` : gathers the base UI plugins (`gama.ui.application`, `gama.ui.shared`)
-  * `gama.feature.ui.dependencies` : gathers the UI dependency layer
-  * `gama.feature.ui.editor` : gathers the editor-oriented UI plugins (`gama.ui.editor`, `gama.ui.navigator`, `gama.ui.viewers`)
-  * `gama.feature.extension.image` : image extension feature
+```mermaid
+graph LR
+    subgraph gui[gama.product]
+        fcore[gama.feature.core]
+        fdeps[gama.feature.dependencies]
+        flib[gama.feature.library]
+        fext[gama.feature.extensions]
+        fimg[gama.feature.extension.image]
+        fsnd[gama.feature.extension.sound]
+        fstats[gama.feature.extension.stats]
+        fui[gama.feature.ui]
+        fuideps[gama.feature.ui.dependencies]
+        fedit[gama.feature.ui.editor]
+        fexp[gama.feature.ui.experiment]
+        fexport[gama.feature.export]
+    end
+    subgraph headlessp[gama.headless.product]
+        hcore[gama.feature.core]
+        hdeps[gama.feature.dependencies]
+        hlib[gama.feature.library]
+        hext[gama.feature.extensions]
+        himg[gama.feature.extension.image]
+    end
+```
 
-## Models
+| Feature | Plugins |
+|---|---|
+| `gama.feature.core` | `gama.annotations`, `gama.processor`, `gama.dev`, `gama.dependencies`, `gama.api`, `gaml.compiler`, `gama.core`, `gama.workspace`, `gama.headless`, and the extensions `batch`, `maths`, `stats`, `traffic`, `network`, `database`, `osm`, `gml`, `kml`, `geopackage`, `dataframe`, `rds` |
+| `gama.feature.dependencies` | `gama.dependencies` and the third-party bundles it needs |
+| `gama.feature.extensions` | Standard extensions: `bdi`, `fipa`, `physics`, `pedestrian`, `serialize`, ... |
+| `gama.feature.extension.image` / `.sound` / `.stats` | One extension each |
+| `gama.feature.library` | `gama.library` |
+| `gama.feature.ui` | `gama.ui.application`, `gama.ui.shared` |
+| `gama.feature.ui.dependencies` | Eclipse UI bundles needed by GAMA |
+| `gama.feature.ui.editor` | `gama.ui.editor`, `gama.ui.navigator`, `gama.ui.viewers` |
+| `gama.feature.ui.experiment` | `gama.ui.experiment`, `gama.ui.display.java2d`, `gama.ui.display.opengl`, `gama.ui.display.opengl4` |
+| `gama.feature.export` | `gama.export`, `gama.ui.export` |
+| `gama.feature.copilot` | GitHub Copilot for Eclipse (published on the update site, not included in the product) |
 
-Beside those plugins and features, a project dedicated to gather a bunch of examples is also in the git repository. It contains GAML code:
+The feature files are the reference: check `gama.feature.*/feature.xml` for the exact current lists.
 
-  * `gama.library`
+## Minimal configuration
 
-## Plugins overview
+What is needed to run GAMA follows from the products:
 
-Global architecture of GAMA (NB: the historical graph is kept below, but it reflects the older architecture and naming scheme, not the exact current `gama.*` / `gama.feature.*` structure)
+* **Headless** (`gama.headless.product`): the plugins of `gama.feature.core`, `gama.feature.dependencies`, `gama.feature.extensions`, `gama.feature.extension.image` and `gama.feature.library`. The strict minimum to compile and run a simple model is `gama.dev`, `gama.annotations`, `gama.dependencies`, `gama.api`, `gaml.compiler`, `gama.core`, `gama.workspace` and `gama.headless` together with the extensions it requires.
+* **Desktop** (`gama.product`): all the features listed above.
 
-![Global architecture of GAMA](resources/images/developpingExtension/plugin_architecture.png)
+In a development workspace, start with **GAMA > Get started...** to check the environment, register JDK 25, install sources, build and configure a launch. The individual **GAMA > Install GAMA sources > Install core plugins...** command is also available. It imports the projects of `gama.parent/pom.xml` plus `gama.annotations`, `gama.processor` and `gaml.grammar` (required when missing). **GAMA > Check workspace...** reports projects or target-platform bundles missing for the desktop product. See [Installing the development version](InstallingDevVersion).
+
+## How language extensions are loaded
+
+A plugin contributes to GAML by declaring the `gaml.extension` extension point (defined in `gama.api/plugin.xml`) in its `plugin.xml`, e.g. `gama.extension.stats/plugin.xml`:
+
+```xml
+<plugin>
+   <extension point="gama.standard.distribution">
+   </extension>
+   <extension point="gaml.extension">
+   </extension>
+</plugin>
+```
+
+(`gama.standard.distribution` marks plugins that are part of the standard GAMA distribution.)
+
+At compile time, `gama.processor` generates, for a plugin whose symbolic name ends with `<shortcut>` (the last segment of the name), the class `gaml.additions.<shortcut>.GamlAdditions` in the `gaml/` source folder (e.g. `gama.extension.stats/gaml/gaml/additions/stats/GamlAdditions.java`). This code registers every annotated operator, skill, species, type, statement... **Never edit it**: it is regenerated at each build (**GAMA > Clean GAMA plugins** deletes and regenerates all the `gaml/` folders).
+
+At startup, `gama.core.CoreActivator` initializes the factories, then calls `GamaBundleLoader.buildContributions()` (`gama.api/src/gama/api/additions/GamaBundleLoader.java`):
+
+```mermaid
+sequenceDiagram
+    participant C as CoreActivator (gama.core)
+    participant L as GamaBundleLoader (gama.api)
+    participant R as Extension registry
+    participant G as GamlAdditions
+    C->>C: initializeFactories()
+    C->>L: buildContributions()
+    L->>R: plugins contributing to "gaml.extension"
+    L->>G: loadGamlExtensions(gama.api), then (gama.core)
+    loop other plugins, ordered by their dependencies
+        L->>G: loadGamlExtensions(bundle): new gaml.additions.{shortcut}.GamlAdditions().initialize()
+    end
+    L->>R: delegates: gama.create, gama.save, gama.draw,<br/>gama.event_layer, gama.metadata, gama.server_command, ...
+```
+
+* `gama.api` and `gama.core` are loaded first; if they fail, GAMA exits. A failing additional plugin is reported and skipped.
+* In headless mode, the display plugins are not loaded.
+* Other extension points declared by `gama.api` let plugins provide implementations of delegates: `gama.create` (`create` from new data sources), `gama.save` (new file formats for `save`), `gama.draw`, `gama.event_layer`, `gama.display` (display surfaces), `gama.experiment`, `gama.constants`, `gama.metadata` and `gama.server_command`.
+* Models placed in the `models/` folder of a plugin are added to the library; tests in `models/Tests` are added to the tests.

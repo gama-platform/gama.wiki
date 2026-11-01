@@ -1,387 +1,217 @@
 # Developing Skills
 
-## Defining the class as a skill
+A **skill** adds attributes and actions to the species that declare it, e.g.
+`species robot skills: [moving, messaging] { ... }`. In Java, a skill is a class extending
+`gama.api.kernel.skill.Skill`, annotated with `@skill`, that declares its attributes with `@vars`/`@variable`
+(implemented by `@getter`/`@setter` methods) and its actions with `@action` methods.
 
-In this section we will be creating a class "FirstClass", that is included in a package named "skill". 
+The skill must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). All the annotations used
+below are in the package `gama.annotations`; their full list of attributes is given in the
+[Index of annotations](DevelopingIndexAnnotations).
 
-1. Create Package
+## Create a skill with the wizard
 
-   1. From the Project Explorer pane, go to your plugin's folder, and then go to the src folder. 
+Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other... > GAMA Development*), then
+select the **GAMA plugin**, the **Package**, the **Class name** (e.g. `GreetingSkill`) and the **Skill name**
+used in GAML (computed from the class name, e.g. `greeting`).
 
-   ![Annotation 2023-04-14 062743_srcFolder](https://user-images.githubusercontent.com/4437331/231942371-9a97121c-b351-40de-a165-6d6ffc5ac8d7.png)
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingskills-new-skill-wizard.png
+Shows: the "New GAMA Skill" wizard page with the GAMA plugin, Package, Class name and Skill name fields filled in
+When added, replace this comment with: ![The New GAMA Skill wizard](resources/images/developingGAMA/developingskills-new-skill-wizard.png) -->
 
-   2. Right click on the src folder. Click on New > Package.
+The generated class contains a documented skill with one attribute (`greetings_count`, with its getter and
+setter) and one action (`greet`, with an optional argument `to`). Rename and adapt them. **New GAMA Action**
+generates a skill with a single action, which can also be copied into an existing skill.
 
-   ![Annotation 2023-04-14 063846_createNewPackage](https://user-images.githubusercontent.com/4437331/231943146-e04f9802-26e6-4c1c-919a-e80c9783e1fa.png)
-  
-   3. In the New Java Package dialog, set the Name to "skills".  
-       
-   ![Annotation 2023-04-14 192946_skillsAnnotate](https://user-images.githubusercontent.com/4437331/232116038-ba5d71de-bbb9-49fd-bec7-c2e2acb064c6.png)
+To write a skill by hand, create a class extending `Skill` in the `src/` folder of the plugin and add the
+annotations described below. In both cases, saving the file rebuilds the plugin and regenerates its
+`GamlAdditions`; the skill is then available in GAML when GAMA is launched from the workspace.
 
-   4. Click on Finish. This will create the package "skills".
-   
-   ![Annotation 2023-04-14 193406_annotationSkillspackage](https://user-images.githubusercontent.com/4437331/232117116-a132c3ab-bd4b-461c-81d4-61bcb1d09d65.png)
+## Example: the `messaging` skill
 
-2. Create class in the Package
-
-   1. In the Project Explorer, go to the folder of the Plugin. We create the Java class in this package. To do this, right click on the package, then click on New, select Class.
-
-   ![Annotation 2023-04-14 193910_annotaClass](https://user-images.githubusercontent.com/4437331/232118107-19dba383-b6ab-428c-b425-6b61625a3063.png)
-
-   2. On the New Java class dialog, set the Name to 'FirstSkill'. Click on Finish.
-
-   ![Annotation 2023-04-14 194703_firqstSkill](https://user-images.githubusercontent.com/4437331/232119595-95cc1f38-8e5b-4f24-91f3-55ccc70a0ca9.png)
-
-   3. Now we have an empty Java class named FirstSkill. Note as well that the GamlAdditions.java file was also automatically added into the gaml/gaml.additions.myFirstPlugin folder.
-
-   ![Annotation 2023-04-14 195443_annotationskillsfirstskill](https://user-images.githubusercontent.com/4437331/232121164-f77195ca-287a-45f0-adfd-137cfbe95e44.png)
-
-      
-## Using Annotations to define class as a skill
-
-Annotations are used to link Java methods and classes to GAML language. Note that GAMA annotations are top-level annotation types defined in the `gama.annotations` package (of the `gama.annotations` plug-in).
-
-We need to tell GAMA that our class "FirstSkill" will be used as skill. To do that we will use Annotation in writing the code of the class. The annotations for skill is described as follows:
-
-### @skill
-This annotations Allows to define a new skill (class grouping variables and actions that can be used by agents).
-
-This annotation contains:
-* **name** (String): _a String representing the skill name in GAML (must be unique throughout GAML)_.
-* **attach\_to** (set of strings): _an array of species names to which the skill will be automatically added (complements the "skills" parameter of species)_.
-* **internal** (boolean, false by default): _return whether this skill is for internal use only_.
-* **doc** (set of @doc, empty by default): _the documentation associated to the skill_.
-
-    1. Just before the class declaration, add this line to indicate that this class is a skill named "FirstSkill"
- 
- `@skill(name = "FirstSkill")`
-
-![Annotation 2023-04-21 073852_myfirstSkillModif](https://user-images.githubusercontent.com/4437331/233549582-a911fc91-b5ae-4edb-b200-c019fcb15d1d.png)
-
-
-
-
-In line 3, a red broken line under the skill word can be seen. This is an error since at this point in the code. Hover your mouse over the error, and the message box would indicate that the skill cannot be resolved to a type.
-
-![Annotation 2023-04-21 074530_errorModif](https://user-images.githubusercontent.com/4437331/233550370-9481ff4f-8bf2-4ed6-aaf8-205b8a91d001.png)
-
-
-
-To correct this error, we take the suggestion of importing 'skill' (`gama.annotations.skill`). Click on this option.
-
-![Annotation 2023-04-21 074953_importskill](https://user-images.githubusercontent.com/4437331/233551037-ab339f1c-be52-42d9-8f33-f2b11f21cc3b.png)
-
-
-
-
-It is a good practice to define all the names of plugins/actions/variables in the IKeyword class, which is located at `gama.annotations.constants.IKeyword` (in the `gama.annotations` plug-in).
-
-In this class you can define a string variable which contain the name of your plugin.
-
-`String FIRST_SKILL = "FirstSkill";`
-
-
-Now that we have defined a global string containing the name of the plugin, we can use it in the annotation and in the code of the class.
-
-`@skill(name = IKeyword.FIRST_SKILL)`
-
-We have now defined that our current class is a skill that can be used in GAMA.
-
-To use our plugin in gaml model, we have to create a species using the skill:
-
-```gaml
-species tutorialSpecies skills:[FirstSkill]
-{
-}
-```
-
-## Defining new attributes for the skill
-
-Now we have a skill that is empty. So we need to add some variable for the plugin to have a purpose.
-
-To add new attributes to the species that declares this skill, we have to define them before the class using annotation like we did before.
-
-### @variable
-This annotations is used to describe a single variable or field.
-
-This annotation contains:
-  * **name** (String): _the name of the variable as it can be used in GAML_.
-  * **type** (int): _The textual representation of the type of the variable (see IType)_.
-  * **of** (int, 0 by default): _The textual representation of the content type of the variable (see IType#defaultContentType())_.
-  * **index** (int, 0 by default): _The textual representation of the index type of the variable (see IType#defaultKeyType())_.
-  * **constant** (int, false by default): _returns whether or not this variable should be considered as non modifiable_.
-  * **init** (String, "" by default): _the initial value of this variable as a String that will be interpreted by GAML_.
-  * **depend\_on** (set of Strings, empty by default): _an array of String representing the names of the variables on which this variable depends (so that they are computed before)_.
-  * **internal** (boolean, false by default): _return whether this var is for internal use only_.
-  * **doc** (set of @doc, empty by default): _the documentation associated to the variable_.
-
-The `@vars` annotation contains a set of `@variable` elements.
-
-Just like we did before with the declaration of the name of our skill, we can declare globally the name of our incomming new variables, in the IKeyword class.
-
-
-`String FIRST_VARIABLE = "FirstVariable";`
-`String SECOND_VARIABLE = "SecondVariable";`
-
-Now that we have defined the names of our variables, we need to declare them in our skill class.
-
-Here is how to declare the variables:
+The following class, simplified from `gama.core/src/gama/core/util/messaging/MessagingSkill.java`, gives agents
+a `mailbox` attribute and a `send` action:
 
 ```java
-@vars({
-  @variable(name = IKeyword.FIRST_VARIABLE, type = IType.INT, init = "1"),
-  @variable(name = IKeyword.SECOND_VARIABLE, type = IType.FLOAT, init = "1.0")
-})
-```
-
-In order to access these new attributes, in the GAMA application, you need to define `@getter` and  `@setter` methods:
-
-### @getter
-This annotations is used to indicate that a method is to be used as a getter for a variable defined in the class. The variable must be defined on its own (in vars).
-
-This annotation contains:
-  * **value** (String): the name of the variable for which the annotated method is to be considered as a getter.
-  * **initializer** (boolean, false by default): returns whether or not this getter should also be used as an initializer
-
-### @setter
-This annotations is used to indicate that a method is to be used as a setter for a variable defined in the class. The variable must be defined on its own (in vars).
-
-This annotation contains:
-  * **value** (String): the name of the variable for which the annotated method is to be considered as a setter.
-
-
-```java
-@getter(IKeyword.FIRST_VARIABLE)
-public int getFirstVariable(final IAgent agent) {
-    return (int) agent.getAttribute(IKeyword.FIRST_VARIABLE);
-}
-
-@setter(IKeyword.FIRST_VARIABLE)
-public void setFirstVariable(final IAgent agent, final int value) {
-    agent.setAttribute(IKeyword.FIRST_VARIABLE, value);
-}
-
-@getter(IKeyword.SECOND_VARIABLE)
-public double getFirstVariable(final IAgent agent) {
-    return (double) agent.getAttribute(IKeyword.SECOND_VARIABLE);
-}
-
-@setter(IKeyword.SECOND_VARIABLE)
-public void setFirstVariable(final IAgent agent, final double value) {
-    agent.setAttribute(IKeyword.SECOND_VARIABLE, value);
-}
-
-```
-
-At this point we can use the variable defined directly in our agent :
-```gaml
-species tutorialSpecies skills:[FirstSkill]
-{
-	init
-	{
-		write(firstVariable);
-		write(SecondVariable);
-	}
-}
-```
-
-
-## Defining new actions
-
-An action (also called `primitive`) is basically a Java method that can be called from the GAML language using the same syntax as the one used for calling actions defined in a model. The method should be annotated with `@action`, supplying the name of the action as it will be available in GAML.
-
-
-### @action
-This annotations is used to tag a method that will be considered as an action (or primitive) in GAML.
-The method must have the following signature: ```
-Object methodName(IScope) throws GamaRuntimeException ``` and be contained in a class annotated with @species or @skill (or a related class, like a subclass or an interface).
-
-This annotation contains:
-  * **name** (String): _the name of the variable as it can be used in GAML_.
-  * **virtual** (boolean, false by default): _if true the action is virtual, i.e. equivalent to abstract method in java_.
-  * **args** (set of arg, empty by default): _the list of arguments passed to this action. Each argument is an instance of arg_.
-  * **doc** (set of @doc, empty by default): _the documentation associated to the action_.
-
-We can also define parameters for this action using the annotation `@arg` will a set of parameters names. 
-
-### @arg
-This annotations describes an argument passed to an action.
-
-This annotation contains:
-  * **name** (String, "" by default): _the name of the argument as it can be used in GAML_.
-  * **type** (set of ints, empty by default): _An array containing the textual representation of the types that can be taken by the argument (see IType)_.
-  * **optional** (boolean, true by default): _whether this argument is optional or not_.
-  * **doc** (set of @doc, empty by default): _the documentation associated to the argument._
-
-
-Here is an example of an empty action for our skill (dont forget to define every keywords like ```IKeyword.NUMBER_TO_ADD``` in the IKeyword class):
-
-
-```java
-@action(name = "add", 
-		args = {
-			@arg(name = IKeyword.NUMBER_TO_ADD, type = IType.INT, optional = false)})
-@doc("Function to add a number to FirstVariable")
-public int add(final IScope scope){
-	return 0;
-}
-
-```
-
-Now that we have defined the action we can access the parameter ```IKeyword.NUMBER_TO_ADD``` and use it as we want.
-
-### Access to parameters in actions
-To get the value of the arguments passed in GAML to the Java code, two methods can be useful:
-  * `scope.hasArg("name_of_argument")` returns a boolean value testing whether the argument "name\_of\_argument" has been defined by the modeler, since all the arguments to actions should be considered as optional.
-  * `getArg(name_arg,IType)`, `getFloatArg(name_param_of_float)`, `getIntArg(name_param_of_int)` and their variants return the value of the given parameter using a given (or predefined) type to cast it.
-
-
-### Warnings
-Developers should notice that:
-  * the method should have only one parameter: the scope (type IScope).
-  * the method can only throw `GamaRuntimeExceptions`. Other exceptions should be caught in the method and wrapped in a `GamaRuntimeException` before being thrown.
-
-Here is the complete action code :
-
-```java
-@action(name = "add", 
-		args = {
-			@arg(name = IKeyword.NUMBER_TO_ADD, type = IType.INT, optional = false)})
-@doc("Function to add a number to FirstVariable")
-public int add(final IScope scope)
-{
-	int firstVariable = getVariable(scope.getAgent());
-	int numberToAdd = (Integer) scope.getArg(IKeyword.NUMBER_TO_ADD);
-
-	setVariable(scope.getAgent(), firstVariable + numberToAdd);
-
-	return firstVariable + numberToAdd;
-}
-```
-
-It is called in GAMA models with:
-
-```gaml
-species tutorialSpecies skills:[FirstSkill]
-{
-	init
-	{
-		do add(5);
-		int result <- add(10);
-		
-		write(firstVariable);
-		write(secondVariable);
-	}
-}
-```
-
-For our action we used the annotation `@doc` to give a description of what the purpose of the action.
-
-### @doc
-It provides a unified way of attaching documentation to the various GAML elements tagged by the other annotations. The documentation is automatically assembled at compile time and also used at runtime in GAML editors.
-  * **value** (String, "" by default): _a String representing the documentation of a GAML element_.
-  * **deprecated** (String, "" by default): _a String indicating (if it is not empty) that the element is deprecated and defining, if possible, what to use instead_.
-  * **returns** (String, "" by default): _the documentation concerning the value(s) returned by this element (if any)._.
-  * **comment** (String, "" by default): _an optional comment that will appear differently from the documentation itself_.
-  * **special\_cases** (set of Strings, empty by default): _an array of String representing the documentation of the "special cases" in which the documented element takes part_.
-  * **examples** (set of Strings, empty by default): _an array of String representing some examples or use-cases about how to use this element_.
-  * **see** (set of Strings, empty by default): _an array of String representing cross-references to other elements in GAML_.
-
-All these annotations are defined as top-level annotation types in the `gama.annotations` package of the `gama.annotations` plug-in.
-
-
-
-## Complete java class
-
-```java
-package skills;
-
-import gama.annotations.constants.IKeyword;
-import gama.api.kernel.agent.IAgent;
 import gama.annotations.action;
 import gama.annotations.arg;
 import gama.annotations.doc;
+import gama.annotations.example;
 import gama.annotations.getter;
 import gama.annotations.setter;
 import gama.annotations.skill;
 import gama.annotations.variable;
 import gama.annotations.vars;
-import gama.api.runtime.scope.IScope;
-import gama.api.kernel.skill.Skill;
+import gama.annotations.constants.IKeyword;
+import gama.annotations.support.IConcept;
+import gama.api.exceptions.GamaRuntimeException;
 import gama.api.gaml.types.IType;
+import gama.api.kernel.agent.IAgent;
+import gama.api.kernel.skill.Skill;
+import gama.api.runtime.scope.IScope;
+import gama.api.types.message.GamaMessageFactory;
+import gama.api.types.message.IMessage;
 
-@vars({
-	  @variable(name = IKeyword.FIRST_VARIABLE, type = IType.INT, init = "1"),
-	  @variable(name = IKeyword.SECOND_VARIABLE, type = IType.FLOAT, init = "1.0")
-	})
-@skill(name = "FirstSkill")
-public class FirstSkill extends Skill
-{
-	
-	@getter(IKeyword.FIRST_VARIABLE)
-	public int getFirstVariable(final IAgent agent) {
-	    return (Integer) agent.getAttribute(IKeyword.FIRST_VARIABLE);
-	}
+@skill (
+        name = MessagingSkill.SKILL_NAME,
+        concept = { IConcept.COMMUNICATION, IConcept.SKILL })
+@doc ("A simple skill that provides agents with a mailbox than can be filled with messages")
+@vars ({ @variable (
+        name = "mailbox",
+        type = IType.LIST,
+        of = IType.MESSAGE,
+        doc = @doc ("The list of messages that can be consulted by the agent")) })
+public class MessagingSkill extends Skill {
 
-	@setter(IKeyword.FIRST_VARIABLE)
-	public void setFirstVariable(final IAgent agent, final int value) {
-		agent.setAttribute(IKeyword.FIRST_VARIABLE, value);
-	}
+    public static final String SKILL_NAME = "messaging";
+    public static final String MAILBOX = "mailbox";
+    public static final String MAILBOX_ATTRIBUTE = "messaging_skill_mailbox";
 
-	@getter(IKeyword.SECOND_VARIABLE)
-	public double getSecondVariable(final IAgent agent) {
-	    return (double) agent.getAttribute(IKeyword.SECOND_VARIABLE);
-	}
-	
-	@setter(IKeyword.SECOND_VARIABLE)
-	public void setSecondVariable(final IAgent agent, final double value) {
-	    agent.setAttribute(IKeyword.SECOND_VARIABLE, value);
-	}
-	
-	@action(name = "add", 
-			args = {
-					@arg(name = IKeyword.NUMBER_TO_ADD, type = IType.INT, optional = false)})
-	@doc("Function to add a number to FirstVariable")
-	public int add(final IScope scope)
-	{
-		int firstVariable = getFirstVariable(scope.getAgent());
-		int numberToAdd = (Integer) scope.getArg(IKeyword.NUMBER_TO_ADD);
-		
-		setFirstVariable(scope.getAgent(), firstVariable + numberToAdd);
-		
-		return firstVariable + numberToAdd;
-	}
+    @getter (value = MAILBOX, initializer = true)
+    public GamaMailbox getMailbox(final IScope scope, final IAgent agent) {
+        GamaMailbox mailbox = (GamaMailbox) agent.getAttribute(MAILBOX_ATTRIBUTE);
+        if (mailbox == null) {
+            mailbox = createNewMailbox();
+            agent.setAttribute(MAILBOX_ATTRIBUTE, mailbox);
+        }
+        return mailbox;
+    }
+
+    @setter (MAILBOX)
+    public void setMailbox(final IAgent agent, final GamaMailbox mailbox) {
+        // not allowed
+    }
+
+    @action (
+            name = "send",
+            args = { @arg (
+                    name = IKeyword.TO,
+                    type = IType.NONE,
+                    optional = true,
+                    doc = @doc ("The agent, or server, to which this message will be sent to")),
+                    @arg (
+                            name = IMessage.CONTENTS,
+                            type = IType.NONE,
+                            optional = false,
+                            doc = @doc ("The contents of the message, an arbitrary object")) },
+            doc = @doc (
+                    value = "Action used to send a message (that can be of any kind of object) to an agent or a server.",
+                    examples = { @example ("do send to:dest contents:\"This message is sent by \" + name + \" to \" + dest;") }))
+    public IMessage primSendMessage(final IScope scope) throws GamaRuntimeException {
+        final IAgent sender = scope.getAgent();
+        Object receiver = scope.getArg("to", IType.NONE);
+        if (receiver == null) { receiver = sender; }
+        final Object contents = effectiveContents(scope, scope.getArg(IMessage.CONTENTS, IType.NONE));
+        if (contents == null) return null;
+        final IMessage message = GamaMessageFactory.create(scope, sender, receiver, contents);
+        effectiveSend(scope, message, receiver);
+        return message;
+    }
+
+    // createNewMailbox(), effectiveContents(...) and effectiveSend(...) omitted
 }
 ```
 
-## Complete gaml model
-
+It is used in GAML as follows:
 
 ```gaml
-/**
-* Name: FirstSkill
-* First skill tutorial. 
-* Author: Lucas Grosjean, Julius Bangate
-* Tags: tutorial, skill
-*/
-
-model FirstSkill
-
-global{
-	init {
-		create tutorial;
-	}
+species speaker skills: [messaging] {
+    reflex talk {
+        do send to: one_of(speaker) contents: "Hello from " + name;
+        write length(mailbox);
+    }
 }
-
-species tutorial skills:[FirstSkill] {
-	init {
-		do add(5);
-		int result <- add(10);
-		
-		write(firstVariable);
-		write(secondVariable);
-	}
-}
-
-experiment main{}
 ```
+
+## Declaring the skill: `@skill`
+
+| Attribute | Meaning |
+|---|---|
+| `name` (mandatory) | Name of the skill in GAML; must be unique. Declaring it as a constant of the class (`SKILL_NAME`) lets Java code refer to it. |
+| `concept` | Concepts (constants of `gama.annotations.support.IConcept`) used to index the documentation. |
+| `attach_to` | Names of species to which the skill is automatically added. |
+| `internal` | `true` to hide the skill from the documentation and the modelers. |
+| `category` | Categories used to organize the documentation. |
+| `doc` | The documentation (an `@doc`; it can also be placed directly on the class, as above). |
+
+A single instance of the skill class is shared by all the agents using it: do not store the state of an
+agent in fields of the skill, but in the agent itself (`agent.getAttribute(...)` / `agent.setAttribute(...)`),
+as `MAILBOX_ATTRIBUTE` above.
+
+## Declaring attributes: `@vars`, `@variable`, `@getter`, `@setter`
+
+`@vars` (on the class) contains one `@variable` per attribute added to the agents:
+
+| Attribute | Meaning |
+|---|---|
+| `name` (mandatory) | Name of the attribute in GAML. |
+| `type` (mandatory) | Its type, as an `IType` constant (`IType.INT`, `IType.FLOAT`, `IType.LIST`, `IType.AGENT`...). |
+| `of`, `index` | Content type and key/index type for containers (e.g. `type = IType.LIST, of = IType.MESSAGE`). |
+| `init` | Initial value, as a GAML expression in a string (e.g. `init = "0"`). |
+| `constant` | `true` if the attribute cannot be modified. |
+| `depends_on` | Names of the attributes that must be initialized before this one. |
+| `internal` | `true` for an attribute not meant to be used by modelers. |
+| `doc` | Its documentation, as `@doc`. |
+
+Without getter or setter, the value is simply stored in the agent. To compute or control it, annotate methods of
+the skill:
+
+- `@getter("name")` marks the method returning the value. It may take an `IScope` and/or the `IAgent`
+  (`get(IAgent)`, `get(IScope, IAgent)`). With `initializer = true`, the getter is also used to compute the
+  initial value of the attribute (as `getMailbox` above).
+- `@setter("name")` marks the method changing the value. It takes the agent and the new value, optionally
+  preceded by an `IScope` (`set(IAgent, T)`, `set(IScope, IAgent, T)`). An empty setter makes the attribute
+  read-only in practice (as `setMailbox`).
+
+The value passed to `@getter`/`@setter` must be exactly the name of a `@variable` of the class.
+
+## Declaring actions: `@action`, `@arg`
+
+An action is a public method taking a single `IScope` parameter, annotated with `@action`. Its return value
+is the result of the action in GAML (`void` for actions that return nothing).
+
+| `@action` attribute | Meaning |
+|---|---|
+| `name` (mandatory) | Name of the action in GAML. |
+| `args` | Its arguments, as `@arg` annotations. |
+| `virtual` | `true` for an abstract action, which species must redefine. |
+| `internal` | `true` to hide the action from the documentation. |
+| `doc` | Its documentation (`value`, `returns`, `examples`...). |
+
+| `@arg` attribute | Meaning |
+|---|---|
+| `name` | Name of the argument. Avoid `name`, `keyword` and `returns`: the processor warns that they prevent calling the action with facets (`do action arg1: val1;`). |
+| `type` | Its type, as an `IType` constant (`IType.NONE` accepts any value). |
+| `optional` | Whether the argument can be omitted. **Defaults to `true`.** |
+| `doc` | Its documentation. |
+
+## Accessing the agent and the arguments
+
+Everything is obtained from the `IScope` passed to the action (see [IScope](DevelopingIScope)):
+
+- `scope.getAgent()` returns the agent executing the action (also available as `getCurrentAgent(scope)` in
+  `Skill`).
+- `scope.hasArg("to")` tells whether an argument has been passed. Always test optional arguments.
+- `scope.getArg("to", IType.NONE)` returns the value of the argument, converted to the given type.
+  Typed variants are available: `getIntArg`, `getFloatArg`, `getStringArg`, `getBoolArg`,
+  `getArgIfExists(name, type)`, `getTypedArg(name, type)`, `getTypedArgIfExists(name, type, defaultValue)`,
+  `getBoolArgIfExists(name, defaultValue)`.
+
+Errors must be reported by throwing a `GamaRuntimeException` (e.g. `throw GamaRuntimeException.error("...", scope)`);
+wrap other exceptions in it.
+
+## Documenting: `@doc`
+
+`@doc` can be attached to the skill, to each `@variable`, `@action` and `@arg`. Its main attributes are `value`
+(the description), `returns`, `examples` (`@example`), `see`, `comment`, `special_cases`, `usages` (`@usage`) and
+`deprecated`. Missing documentation is reported by a processor warning, with a quick fix (`Ctrl/Cmd+1`) adding
+a `@doc` skeleton; **GAMA > Report > Missing annotations** lists all of them.
+
+## Checking the result
+
+- After a build, the skill appears in `gaml/gaml/additions/<shortcut>/GamlAdditions.java` (as a `_skill(...)`
+  registration). If not, run **GAMA > Clean GAMA plugins**.
+- **GAMA > Search GAML keyword...** finds the Java code of a skill, an attribute (`attr:mailbox`) or an action
+  (`action:send`): use it to study existing skills such as `moving` (`gama.core/src/gama/gaml/skills/MovingSkill.java`)
+  or `intersection_skill` (`gama.extension.traffic/src/gama/extension/traffic/driving/RoadNodeSkill.java`).
+- Add a test model in `models/Tests` of the plugin (**GAMA > Create GAMA artefacts > New GAML Test Model**).

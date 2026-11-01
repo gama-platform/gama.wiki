@@ -1,240 +1,249 @@
 # Developing Statements
 
-Statements are a fundamental part of GAML, as they represent both commands (imperative programming style) or declarations (declarative programming style). Developing a new statement allows, then, to add a new instruction to GAML.
+A **statement** is a GAML keyword that performs an action when it is executed, such as `write`, `ask`,
+`create` or `draw`. It is defined by a Java class extending `gama.api.gaml.statements.AbstractStatement` (or
+`AbstractStatementSequence` when it has a body), annotated with `@symbol`, `@inside`, `@facets` and `@doc`.
 
-Statements can be used in any context unlike action that need to be used from an agent context.
+The class must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). There is no wizard for
+statements: create the class by hand in the `src/` folder. To study the implementation of an existing
+statement, use **GAMA > Search GAML keyword...** (e.g. `statement:warn`).
 
+## Example: the `warn` statement
 
-## Defining the class
+`gama.core/src/gama/gaml/statements/WarnStatement.java` defines `warn "message";`, which displays a warning in
+the error view:
 
-A new statement must be a Java class that:
+```java
+import gama.annotations.doc;
+import gama.annotations.example;
+import gama.annotations.facet;
+import gama.annotations.facets;
+import gama.annotations.inside;
+import gama.annotations.symbol;
+import gama.annotations.usage;
+import gama.annotations.constants.IKeyword;
+import gama.annotations.support.IConcept;
+import gama.annotations.support.ISymbolKind;
+import gama.api.GAMA;
+import gama.api.compilation.descriptions.IDescription;
+import gama.api.exceptions.GamaRuntimeException;
+import gama.api.gaml.expressions.IExpression;
+import gama.api.gaml.statements.AbstractStatement;
+import gama.api.gaml.types.Cast;
+import gama.api.gaml.types.IType;
+import gama.api.kernel.agent.IAgent;
+import gama.api.runtime.scope.IScope;
 
-  * either implements the interface `IStatement` or extends an existing implementation of this interface (like `AbstractStatement` or `AbstractSequenceStatement`).
-  * begins by the 2 following mandatory annotations:
-    * [@symbol](DevelopingIndexAnnotations#@symbol): `@symbol(name = "name_of_the_statement_gaml", kind = "kind_of_statement", with_sequence = true/false)`,
-    * [@inside](DevelopingIndexAnnotations#@inside): `@symbol(kinds = {"kind_of_statement_1","kind_of_statement_2","..."}`
+@symbol (
+        name = IKeyword.WARN,
+        kind = ISymbolKind.SINGLE_STATEMENT,
+        with_sequence = false,
+        concept = { IConcept.SYSTEM })
+@inside (
+        kinds = { ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT, ISymbolKind.LAYER })
+@facets (
+        value = { @facet (
+                name = IKeyword.MESSAGE,
+                type = IType.STRING,
+                optional = false,
+                doc = @doc ("the message to display as a warning.")) },
+        omissible = IKeyword.MESSAGE)
+@doc (
+        value = "The statement makes the agent output an arbitrary message in the error view as a warning.",
+        usages = { @usage (
+                value = "Emmitting a warning",
+                examples = { @example ("warn \"This is a warning from \" + self;") }) })
+public class WarnStatement extends AbstractStatement {
 
-In addition the 4 following optional annotations can be added:
+    final IExpression message;
 
-  * [@facets](DevelopingIndexAnnotations#@facets): to describe the set of [@facet](DevelopingIndexAnnotations#@facet) annotations,
-  * [@doc](DevelopingIndexAnnotations#@doc): to document the statement.
-  * [@serializer](DevelopingIndexAnnotations#@serializer): in addition, statements can benefit from a custom serializer, by declaring `@serializer(CustomSerializer.class)`, with a class extending `SymbolSerializer`.
-  * [@validator](DevelopingIndexAnnotations#@validator): in addition, statements can benefit from a custom validation during the validation process, by declaring `@validator(CustomValidator.class)` with a class implementing `IDescriptionValidator` as value. This class will receive the `IDescription` of the statement and be able to execute further validations on the type of expressions, etc. or even to change the `IDescription`  (by adding new information, changing the value of facets, etc.).
+    public WarnStatement(final IDescription desc) {
+        super(desc);
+        message = getFacet(IKeyword.MESSAGE);
+    }
 
-Note: GAMA annotations are top-level annotation types defined in the `gama.annotations` package.
-
-
-
-
-
-## Examples
-
-### The `write` statement
-
-The `write` statement is an example of a SINGLE\_STATEMENT (i.e. statement that does not embed a sequence of statements).
-It can used inside a BEHAVIOR statement (i.e. `reflex`, `init`...), a SEQUENCE\_STATEMENT (e.g. `loop`, `ask`, `if`...) or a LAYER statement.
-It defines a single facet ("message") mandatory and omissible.
-```
-@symbol(name = IKeyword.WRITE, kind = ISymbolKind.SINGLE_STATEMENT, with_sequence = false)
-@inside(kinds = { ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT, ISymbolKind.LAYER })
-@facets(value = { 
-        @facet(name = IKeyword.MESSAGE, type = IType.NONE, optional = false) 
-   }, omissible = IKeyword.MESSAGE)
-public class WriteStatement extends AbstractStatement {
-```
-
-### The `aspect` statement
-
-The `aspect` statement defines an example of BEHAVIOR statement (i.e. a statement that can written at the same level as `init`, `reflex`...), containing a sequence of embedded statements. It can only be used inside a `species` statement (i.e. the definition of a new species) and the `global` block. It defines a single facet `name` mandatory and omissible.
-```
-@symbol(name = { IKeyword.ASPECT }, kind = ISymbolKind.BEHAVIOR, with_sequence = true, unique_name = true)
-@inside(kinds = { ISymbolKind.SPECIES, ISymbolKind.MODEL })
-@facets(value = { @facet(name = IKeyword.NAME, type = IType.ID, optional = true) 
-   }, omissible = IKeyword.NAME)
-public class AspectStatement extends AbstractStatementSequence {
-```
-
-### The `action` statement
-
-The `action` statement defines an example of ACTION statement containing a sequence of embedded statements and that can have arguments.
-It can be used (to define an action) in any species, experiment or global statement. It defines several facets and uses a custom validator and a custom serializer.
-```
-@symbol(name = IKeyword.ACTION, kind = ISymbolKind.ACTION, with_sequence = true, with_args = true, unique_name = true)
-@inside(kinds = { ISymbolKind.SPECIES, ISymbolKind.EXPERIMENT, ISymbolKind.MODEL })
-@facets(value = {
-	@facet(name = IKeyword.NAME, type = IType.ID, optional = false),
-	@facet(name = IKeyword.TYPE, type = IType.TYPE_ID, optional = true, internal = true),
-	@facet(name = IKeyword.OF, type = IType.TYPE_ID, optional = true, internal = true),
-	@facet(name = IKeyword.INDEX, type = IType.TYPE_ID, optional = true, internal = true),
-	@facet(name = IKeyword.VIRTUAL, type = IType.BOOL, optional = true) 
-    }, omissible = IKeyword.NAME)
-@validator(ActionValidator.class)
-@serializer(ActionSerializer.class)
-public class ActionStatement extends AbstractStatementSequenceWithArgs {
-```
-
-
-
-
-
-
-## Implementation
-
-All the statements inherit from the abstract class `AbstractStatement`. Statements with a sequence of embedded statements inherit from the class `AbstractStatementSequence` (which extends `AbstractStatement`).
-
-The main methods of a statement class are:
-
-  * its constructor, that is executed at the compilation of the model.
-  * `executeOn(final IScope scope)`, it executes the statement on a given scope. **This method is executed at each call of the statement in the model**,
-  * `privateExecuteIn(IScope scope)`: the `executeOn(final IScope scope)` method implemented in `AbstractStatement` does some verification and call the `privateExecuteIn(IScope scope)` method to perform the statement. **The execution of any statement should be redefined in this method.**
-
-
-### Define a SINGLE\_STATEMENT statement
-
-To define a SINGLE\_STATEMENT statement that can be executed in any behavior and sequence of statements and with 2 facets, we first define a new Java class that extends `AbstractStatement` such as:
-```
-@symbol(name = "testStatement", kind = ISymbolKind.SINGLE_STATEMENT, with_sequence = false)
-@inside(kinds = { ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT})
-@facets(value = { 
-        @facet(name = IKeyword.NAME, type = IType.NONE, optional = false),
-        @facet(name = "test_facet", type = IType.NONE, optional = true)     
-   }, omissible = IKeyword.NAME)
-public class SingleStatementExample extends AbstractStatement {
-```
-
-The class should at least implement:
-
-  * a **constructor**: the constructor is called at the compilation. It is usually used to get the expressions given to the facets (using the `getFacet(String)` method) and to store it into an attribute of the class.
-```
-final IExpression name;
-
-public SingleStatementExample(final IDescription desc) {
-	super(desc);
-	name = getFacet(IKeyword.NAME);
+    @Override
+    public Object privateExecuteIn(final IScope scope) throws GamaRuntimeException {
+        IAgent agent = scope.getAgent();
+        String mes = null;
+        if (agent != null && !agent.dead()) {
+            mes = Cast.asString(scope, message.value(scope));
+            GAMA.reportAndThrowIfNeeded(scope, GamaRuntimeException.warning(mes, scope), false);
+        }
+        return mes;
+    }
 }
 ```
-  * the **method privateExecuteIn**: this method is executed each time the statement is called in the model.
+
+`IKeyword` (in `gama.annotations.constants`) holds the keywords of the core; in a plugin, declare your own
+`String` constants for the names of your statement and facets.
+
+## Declaring the statement: `@symbol`
+
+| Attribute | Meaning |
+|---|---|
+| `name` (mandatory) | The keyword(s) of the statement (several names define synonyms). |
+| `kind` (mandatory) | Its kind, a value of the enum `gama.annotations.support.ISymbolKind` (see below). |
+| `with_sequence` (mandatory) | `true` if the statement has a body (`{ ... }`) containing other statements. |
+| `with_scope` | Whether the body defines a new scope for temporary variables (default `true`). |
+| `with_args` | `true` if the statement accepts arguments (like `do` or `create ... with: [...]`). |
+| `remote_context` | `true` if the body is executed in the context of other agents (like `ask` or `create`), so that `myself` is available. |
+| `breakable`, `continuable` | Whether `break` / `continue` can be used in its body (loops). |
+| `unique_in_context` | `true` if it can appear only once in its enclosing statement. |
+| `unique_name` | `true` if its name must be unique in its context. |
+| `concept`, `category` | Concepts (`IConcept` constants) and categories used for the documentation. |
+| `internal` | `true` to hide the statement from the documentation. |
+| `doc` | Its documentation (it can also be an `@doc` placed on the class, as above). |
+
+The main kinds used by statements are:
+
+- `SINGLE_STATEMENT`: a statement without body (`write`, `warn`, `do`...);
+- `SEQUENCE_STATEMENT`: a statement with a body of statements (`if`, `loop`, `ask`...);
+- `BEHAVIOR`: a behavior of a species (`reflex`, `init`, `state`...);
+- `LAYER`, `OUTPUT`: elements of the `output` section of experiments (`display`, layers...);
+- `ACTION`, `PARAMETER`, `BATCH_METHOD`, `EXPERIMENT`, `SPECIES`, `MODEL`...: other kinds of GAML elements.
+
+## Where it can be used: `@inside`
+
+`@inside` restricts the places where the statement can appear: `kinds` lists the kinds of the enclosing
+elements (e.g. `ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT` for a statement usable in any reflex,
+action or block), and `symbols` lists explicit keywords (e.g. `symbols = { IKeyword.CHART }`). Using the
+statement elsewhere produces a compilation error.
+
+## Its facets: `@facets` and `@facet`
+
+`@facets` contains one `@facet` per facet. Its attribute `omissible` gives the facet whose name can be omitted
+(`warn "..."` instead of `warn message: "..."`); it defaults to `name`.
+
+| `@facet` attribute | Meaning |
+|---|---|
+| `name` (mandatory) | Name of the facet. |
+| `type` (mandatory) | Accepted type(s), as `IType` constants (several types are allowed, e.g. `{ IType.INT, IType.FLOAT }`). `IType.ID` is used for identifiers, `IType.NONE` for any value. |
+| `of`, `index` | Content and key types, for containers. |
+| `values` | For an `IType.ID` facet, the list of accepted values. |
+| `optional` | Whether the facet can be omitted. **Defaults to `false`.** |
+| `remote_context` | `true` if the expression is evaluated in the context of other agents. |
+| `internal` | `true` to hide the facet from the documentation. |
+| `doc` | Its documentation. |
+
+## Documenting: `@doc`
+
+The `@doc` of the class describes the statement (`value`) and gives its `usages`: each `@usage` explains one
+way of using it and gives `@example`s of GAML code. These texts are used by the GAML editor (hover,
+completion) and the online documentation. Missing documentation is reported by a processor warning.
+
+## Implementing the behavior
+
+One instance of the class is created for each occurrence of the statement in a model:
+
+- The **constructor** (`public MyStatement(final IDescription desc)`, mandatory) is called once, when the model
+  is compiled. It usually stores the facets as expressions with `getFacet("name")`, which returns an
+  `IExpression` or `null`. Literal facets (identifiers) can be read with `getLiteral("name")`.
+- **`privateExecuteIn(IScope scope)`** is called each time the statement is executed. It is called by
+  `executeOn(IScope)` (inherited from `AbstractStatement`), which also records the current statement in the
+  scope and adds the context of any `GamaRuntimeException` thrown. The value returned is the result of the
+  statement (used for instance by `return`), usually `null`.
+
+Inside `privateExecuteIn`:
+
+- `scope.getAgent()` returns the agent executing the statement;
+- `expression.value(scope)` evaluates a facet in the current context; the result can be converted with the
+  `Cast` methods (`Cast.asString`, `Cast.asInt`, `Cast.asFloat`...) or with `getFacetValue(scope, "name", defaultValue)`;
+- errors are reported by throwing `GamaRuntimeException.error("...", scope)`; warnings by
+  `GAMA.reportAndThrowIfNeeded(scope, GamaRuntimeException.warning("...", scope), false)`;
+- `getTrace(scope)` returns a textual description of the statement (used by the debugger and error messages).
+
+Do not store per-execution state in fields of the statement: the same instance is executed by all the agents.
+
+## Statements with a body
+
+For a statement declared with `with_sequence = true`, extend `AbstractStatementSequence`, which executes its
+children in order (in a new scope if `with_scope` is `true`). Override `setChildren(...)` to keep the child
+statements, and `privateExecuteIn(...)` to decide when to run them. `gama.extension.sound/src/gama/extension/sound/StartSoundStatement.java`
+(`start_sound source: "file.mp3" { ... }`) runs its body after starting the sound:
+
+```java
+@symbol (
+        name = IKeyword.START_SOUND,
+        kind = ISymbolKind.SEQUENCE_STATEMENT,
+        concept = { IConcept.SOUND },
+        with_sequence = true,
+        doc = @doc ("Starts playing a music file. The supported formats are aif, au, mp3, wav. One agent"))
+@inside (
+        kinds = { ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT, ISymbolKind.LAYER, ISymbolKind.OUTPUT })
+@facets (
+        value = { @facet (name = IKeyword.SOURCE, type = IType.STRING, optional = false,
+                        doc = @doc ("The path to music file. This path is relative to the path of the model.")),
+                @facet (name = IKeyword.MODE, type = IType.ID, values = { IKeyword.OVERWRITE, IKeyword.IGNORE },
+                        optional = true, doc = @doc ("Mode of playing the sound")),
+                @facet (name = IKeyword.REPEAT, type = IType.BOOL, optional = true,
+                        doc = @doc ("Should the sound be repeated or not ?")) })
+@validator (StartSoundValidator.class)
+@doc ("Allows to start the sound output")
+public class StartSoundStatement extends AbstractStatementSequence {
+
+    private AbstractStatementSequence sequence = null;
+
+    @Override
+    public void setChildren(final Iterable<? extends ISymbol> com) {
+        sequence = new AbstractStatementSequence(description);
+        sequence.setName("commands of " + getName());
+        sequence.setChildren(com);
+    }
+
+    @Override
+    public Object privateExecuteIn(final IScope scope) throws GamaRuntimeException {
+        final IAgent currentAgent = scope.getAgent();
+        // ... starts playing the file given by the source facet ...
+        if (sequence != null) { scope.execute(sequence, currentAgent, null); }
+        return null;
+    }
+}
 ```
-protected Object privateExecuteIn(IScope scope) throws GamaRuntimeException { 
-	IAgent agent = scope.getAgent();
-	String nameStr = null;
-	if (agent != null && !agent.dead()) {
-		nameStr = Cast.asString(scope, name.value(scope));
-		if (nameStr == null) {
-			nameStr = "nil";
-		}
-		scope.getGui().getConsole().informConsole(nameStr, scope.getRoot());
-	}
-	return nameStr;
-}  
+
+`scope.execute(statement, agent, arguments)` runs a statement (or sequence) on behalf of an agent and returns
+an `IExecutionResult`.
+
+## Validating at compile time: `@validator`
+
+Errors that can be detected before running the model (incompatible facets, invalid constant values...) should
+be reported in the GAML editor. Annotate the statement with `@validator(MyValidator.class)` (in
+`gama.api.annotations`), where `MyValidator` implements
+`gama.api.compilation.descriptions.IDescriptionValidator` and its method `validate(IDescription description)`.
+The description gives access to the facets as expressions (`getFacetExpr(...)`, `hasFacet(...)`) and reports
+problems with `error(message, code)` and `warning(message, code)` (codes are constants of
+`gama.api.constants.IGamlIssue`, e.g. `IGamlIssue.GENERAL`). For example, the validator of the `solve` statement
+(`gama.extension.maths/src/gama/extension/maths/ode/statements/SolveStatement.java`):
+
+```java
+public static class SolveValidator implements IDescriptionValidator<IDescription> {
+
+    @Override
+    public void validate(final IDescription desc) {
+        final IExpression method = desc.getFacetExpr(IKeyword.METHOD);
+        if (method != null && method.isConst() && method.isContextIndependant()) {
+            final String methodName = method.literalValue();
+            if (Adaptive_Stepsize_Integrators.contains(methodName)) {
+                if (!desc.hasFacet("min_step") || !desc.hasFacet("max_step") /* ... */) {
+                    desc.error("For Adaptive Stepsize Integrators, the facets min_step, max_step, ... have to be defined.",
+                            IGamlIssue.GENERAL);
+                }
+            } // ...
+        }
+    }
+}
 ```
-The variable `scope` of type `IScope` can be used to:
 
-  * get the current agent with: `scope.getAgent()`
-  * evaluate an expression in the current scope: `Cast.asString(scope, message.value(scope))`
+Similarly, `@serializer(MySerializer.class)` (in `gama.api.annotations`) can provide a class implementing
+`gama.api.compilation.serialization.ISymbolSerializer` to customize how the statement is written back as GAML
+text (see `GridLayerStatement.GridLayerSerializer` in `gama.core`). It is rarely needed.
 
+## Checking the result
 
-### Define a statement with sequence
+After saving, the plugin is rebuilt and the statement is registered in its `GamlAdditions` (run **GAMA > Clean
+GAMA plugins** if it is not). Launch GAMA with **GAMA > Run GAMA > Run UI**, then check that the keyword is
+proposed by completion and documented by the hover in the GAML editor, and add a test model in the `models/Tests`
+folder of the plugin (**GAMA > Create GAMA artefacts > New GAML Test Model**).
 
-This kind of statements includes SEQUENCE\_STATEMENT (e.g. `if`, `loop`,...), BEHAVIOR (e.g. `reflex`,...)...
-
-Such a statement is defined in a class extending the `AbstractStatementSequence` class, e.g.:
-```
-@symbol(name = { IKeyword.REFLEX, IKeyword.INIT }, kind = ISymbolKind.BEHAVIOR, with_sequence = true, unique_name = true)
-@inside(kinds = { ISymbolKind.SPECIES, ISymbolKind.EXPERIMENT, ISymbolKind.MODEL })
-@facets(value = { @facet(name = IKeyword.WHEN, type = IType.BOOL, optional = true),
-	@facet(name = IKeyword.NAME, type = IType.ID, optional = true) }, omissible = IKeyword.NAME)
-@validator(ValidNameValidator.class)
-
-public class ReflexStatement extends AbstractStatementSequence {
-```
-
-This class should only implement a constructor. The class `AbstractStatementSequence` provides a generic implementation for:
-
-  * `privateExecuteIn(IScope scope)`: it executes each embedded statement with the scope.
-  * `executeOn(final IScope scope)`: it executes the statement with a given scope.
-
-
-### Additional methods that can be implemented
-
-The following methods have a default implementation, but can be overridden if necessary:
-
-  * the **`String getTrace(final IScope scope)` method** is called to trace the execution of statements using [trace statement](Statements#trace).
-```
-public String getTrace(final IScope scope) {
-	// We dont trace write statements
-	return "";
-} 
-```
-  * the `setChildren(final List<? extends ISymbol> commands)` is used to define which are the statement children to the sequence statement. By default, all the embedded statements are taken as children
-
-
-
-
-
-## Annotations
-
-### @symbol
-
-This annotation represents a "statement" in GAML, and is used to define its name(s) as well as some meta-data that will be used during the validation process.
-
-This annotation contains:
-
-  * **name** (set of string, empty by default): _names of the statement_.
-  * **kind** (int): _the kind of the annotated symbol (see [ISymbolKind.java](https://github.com/gama-platform/gama/blob/main/gama.annotations/src/gama/annotations/support/ISymbolKind.java) for more details)_.
-  * **with\_scope** (boolean, true by default): _indicates if the statement (usually a sequence) defines its own scope. Otherwise, all the temporary variables defined in it are actually defined in the super-scope_.
-  * **with\_sequence** (boolean): _indicates wether or not a sequence can or should follow the symbol denoted by this class_.
-  * **with\_args** (boolean, false by default): _indicates wether or not the symbol denoted by this class will accept arguments_.
-  * **remote\_context** (boolean, false by default): _indicates that the context of this statement is actually an hybrid context: although it will be executed in a remote context, any temporary variables declared in the enclosing scopes should be passed on as if the statement was executed in the current context_.
-  * **doc** (set of @doc, empty by default): _the documentation attached to this symbol_.
-
-### @inside
-This annotation is used in conjunction with symbol. Provides a way to tell where this symbol should be located in a model (i.e. what its parents should be). Either direct symbol names (in symbols) or generic symbol kinds can be used.
-
-This annotation contains:
-
-  * **symbols** (set of Strings, empty by default): _symbol names of the parents_.
-  * **kinds** (set of int, empty by default): _generic symbol kinds of the parents (see [ISymbolKind.java](https://github.com/gama-platform/gama/blob/main/gama.annotations/src/gama/annotations/support/ISymbolKind.java) for more details)_.
-
-### @facets
-This annotation describes a list of facets used by a statement in GAML.
-
-This annotation contains:
-
-  * **value** (set of @facet): array of @facet, each representing a facet name, type..
-  * **ommissible** (string): _the facet that can be safely omitted by the modeler (provided its value is the first following the keyword of the statement)_.
-
-### @facet
-This facet describes a facet in a list of facets.
-
-This annotation contains:
-
-  * **name** (String): _the name of the facet. Must be unique within a symbol_.
-  * **type** (set of Strings): _the string values of the different types that can be taken by this facet_.
-  * **values** (set of Strings): _the values that can be taken by this facet. The value of the facet expression will be chosen among the values described here_.
-  * **optional** (boolean, false by default): _whether or not this facet is optional or mandatory_.
-  * **doc** (set of @doc, empty by default): _the documentation associated to the facet_.
-
-### @doc
-
-It provides a unified way of attaching documentation to the various GAML elements tagged by the other annotations. The documentation is automatically assembled at compile time and also used at runtime in GAML editors.
-
-  * **value** (String, "" by default): _a String representing the documentation of a GAML element_.
-  * **deprecated** (String, "" by default): _a String indicating (if it is not empty) that the element is deprecated and defining, if possible, what to use instead_.
-  * **returns** (String, "" by default): _the documentation concerning the value(s) returned by this element (if any)._.
-  * **comment** (String, "" by default): _an optional comment that will appear differently from the documentation itself_.
-  * **special\_cases** (set of Strings, empty by default): _an array of String representing the documentation of the "special cases" in which the documented element takes part_.
-  * **examples** (set of Strings, empty by default): _an array of String representing some examples or use-cases about how to use this element_.
-  * **see** (set of Strings, empty by default): _an array of String representing cross-references to other elements in GAML_.
-
-### @serializer
-It allows to declare a custom serializer for Symbols (statements, var declarations, species, experiments, etc.). This serializer will be called instead of the standard serializer, superseding this last one. Serializers must be subclasses of the SymbolSerializer class.
-
-  * **value** (Class): _the serializer class_.
-
-### @validator
-It allows to declare a custom validator for Symbols (statements, var declarations, species, experiments, etc.). This validator, if declared on subclasses of Symbol, will be called after the standard validation is done. The validator must be a subclass of IDescriptionValidator.
-
-  * **value** (Class): _the validator class_.
-
-All these annotations are defined as top-level annotation types in the `gama.annotations` package of the `gama.annotations` plug-in.
+See also: [Developing Skills](DevelopingSkills), [Developing Operators](DevelopingOperators),
+[IScope](DevelopingIScope), [Index of annotations](DevelopingIndexAnnotations).

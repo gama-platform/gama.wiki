@@ -1,244 +1,229 @@
 # Generation of the documentation
 
-The GAMA documentation comes in 2 formats: a set of wiki files availaible from the wiki section of the GitHub website and a PDF file. The PDF file is produced from the wiki files.
+The GAMA documentation is made of the pages of the [GAMA wiki](https://github.com/gama-platform/gama.wiki),
+which are also published on the [GAMA website](https://gama-platform.org/wiki/Home). Most pages are written
+by hand, but the **GAML reference** (operators, statements, skills, architectures, built-in species,
+constants and units, index of keywords, extensions) is generated from the Java sources and their
+annotations. This page explains how this generation works, and how to document Java code so that it
+appears correctly in the reference.
 
-In the wiki files, some are hand-written by the GAMA community and some others are generated automatically from the Java code and the associated java annotations.
+## Overview
 
-The section summarizes:
+```mermaid
+flowchart TD
+    J["Java sources + annotations<br/>(@operator, @symbol, @skill, @doc, @example, @test...)"]
+    P["gama.processor<br/>(annotation processor, at compile time)"]
+    X["docGAMA.xml per plugin<br/>gaml/ (Eclipse) or target/ (Maven)"]
+    T["Generated test models<br/>gaml/models/Tests/Generated From ..."]
+    U["gama.documentation: MainGenerateWiki<br/>merge into files/gen/java2xml/docGAMAglobal.xml"]
+    W["gama.wiki clone<br/>References/GAMLReferences/*.md, WikiOnly/Operators*.md,<br/>Exhaustive-list-of-GAMA-Keywords.md, References/PluginDocumentation/*.md"]
+    R["files/gen/prism/prism-gaml.js"]
+    S["GAMA website<br/>(gama-platform.github.io)"]
+    G["prism-gaml repository"]
+    J --> P
+    P --> X
+    P --> T
+    X --> U
+    U -->|XSLT| W
+    U -->|XSLT| R
+    W --> S
+    R --> G
+```
 
-* how to generate this wiki files,
-* how to generate the PDF documentation,
-* how to generate the unit tests from the java annotations, 
-* how to add documentation in the java code.
+1. **At compile time**, the annotation processor `gama.processor` (class `gama.processor.doc.DocProcessor`)
+   reads the GAML annotations of each plugin and writes a `docGAMA.xml` file describing its operators,
+   statements, skills, architectures, species, types, files and constants. In Eclipse, it is written in the
+   generated folder `gaml/` of the plugin (next to `gaml/additions/<shortcut>/GamlAdditions.java`); in a
+   Maven build, in the `target/` folder of the plugin.
+2. The processor also emits warnings for undocumented elements (`GAML: documentation missing for ...`) and
+   untested operators (`GAML: operator '...' is not tested`), and generates test models from the `@test`
+   annotations (and fuzz tests) in `gaml/models/Tests/Generated From <Plugin>/models/`.
+3. **The generator** of the `gama.documentation` project merges the `docGAMA.xml` files and transforms them
+   into wiki pages with XSL stylesheets.
 
-## Requirements
+## The `gama.documentation` project
 
-To generate automatically the documentation, the GAMA Git version is required. See [Install Git version](InstallingDevVersion) for more details. 
+| Path | Content |
+|---|---|
+| `src/gama/documentation/MainGenerateWiki.java` | Main class generating the wiki pages (see below). |
+| `src/gama/documentation/MainGenerateLLM.java` | Variant that only produces `files/gen/gen-LLM-gaml.md`, a condensed description of the operators for language models. |
+| `src/gama/documentation/util/Constants.java` | All the paths used by the generator (input, output, wiki location). |
+| `src/gama/documentation/util/UnifyDoc.java`, `WorkspaceManager.java` | Selection and merge of the `docGAMA.xml` files. |
+| `src/gama/documentation/transform/XmlToWiki.java` | Transformation into markdown pages. |
+| `files/input/xsl/` | XSL stylesheets: `xml2md` (wiki pages), `xml2prism` (syntax highlighting), `xml2keywordsXml`, `xml2test`, `xml2json`, `xml2docLLM`. |
+| `files/gen/` | Intermediate and generated files (ignored by Git). |
 
-Among all the GAMA plugins, the following ones are related to documentation generation:
+`MainGenerateWiki` performs the following steps:
 
-* `gama.processor`: the java preprocessor is called during java compilation of the various plugins and extract information from the java code and the java annotations. For each plugin it produces the `docGAMA.xml` file in the `gaml` directory.
-* `gama.documentation`: it contains all the java classes needed to gather all the `docGAMA.xml` files and generate wiki, pdf or unit test files.
+1. **Prepare the folders**: deletes and recreates `files/gen/`, and creates the output folders in the wiki
+   clone. Note that it also deletes `gama.library/models/Tests` if it exists.
+2. **Merge the documentation**: only the plugins reachable from the features of
+   `gama.product/gama.product` are taken into account. Their `docGAMA.xml` files are merged into
+   `files/gen/java2xml/docGAMAglobal.xml`. Without argument, the files are read from the `gaml/` folders
+   (Eclipse build); with the `-online` argument, from the `target/` folders (Maven build).
+3. **Generate the wiki pages** in the wiki clone:
+   - `References/GAMLReferences/`: `Operators.md`, `OperatorsSplitted.md`, `Statements.md`,
+     `BuiltInSkills.md`, `BuiltInArchitectures.md`, `BuiltInSpecies.md`, `UnitsAndConstants.md`,
+     `UnitsAndConstantsPDF.md`;
+   - `WikiOnly/`: `OperatorsAA.md`, `OperatorsBC.md`, `OperatorsDH.md`, `OperatorsIM.md`, `OperatorsNR.md`,
+     `OperatorsSZ.md`;
+   - `Exhaustive-list-of-GAMA-Keywords.md` at the root of the wiki;
+   - for the plugins that have a `target/docGAMA.xml` but are **not** part of the product (extensions),
+     `References/Extension.md` and one `References/PluginDocumentation/Extension_<plugin>.md` per plugin.
+4. **Generate `files/gen/prism/prism-gaml.js`**, the GAML grammar for the [Prism](https://prismjs.com)
+   syntax highlighter used by the website.
+5. **Update the LaTeX style** `files/input/pandocPDF/gama_style.sty` from the `keywords.xml` file of the
+   wiki, if present. The generation of `keywords.xml` itself (`XmlToCategoryXML`) is currently disabled in
+   `MainGenerateWiki`.
 
-In addition, the folder containing the wiki files is required. In the GitHub architecture, the wiki documentation is stored in a separate Git repository `https://github.com/gama-platform/gama.wiki.git`. A local clone of this repository should thus be created:
+The generated pages start with a warning saying that they are generated: **never edit them by hand**,
+modify the Java documentation instead.
 
-1. Open the Git perspective:
-  * Windows > Open Perspective > Other...
-  * Choose `Git`
-2. Click on "Clone a Git repository"
-  * In **Source Git repository** window: 
-    * Fill in the URI label with: `https://github.com/gama-platform/gama.wiki.git`
-    * Other fields will be automatically filled in.
-  * In **Branch Selection** windows, 
-    * check the master branch 
-    * Next
-  * In **Local Destination** windows,
-    * Choose the directory in which the gama Git repository has been cloned
-    * Everything else should be unchecked 
-    * Finish
-3. In the **Git perspective** and the **Git Repositories** view, Right-Click on "Working Directory" inside the `gama.wiki` repository, and choose "Import projects"
-  * In the **Select a wizard to use for importing projects** window:
-    * "Import existing projects" should be checked
-    * "Working Directory" should be selected
-  * In **Import Projects** window:
-    * **Uncheck "Search for nested project" **
-    * Check the project `gama.wiki`
-    * Finish
-2. Go back to the Java perspective: a `gama.wiki` plugin should have been added.
+## Automatic regeneration
 
-In order to generate the PDF file from the wiki files, we use an external application named [Pandoc](http://pandoc.org/).
-Follow the [Pandoc installation instructions to install it](http://pandoc.org/installing.html). Specify the path to the pandoc folder in the file "Constants.java", in the static constant `CMD_PANDOC` : "_yourAbsolutePathToPandoc/pandoc_".
+The documentation is regenerated by the GitHub Actions workflow **"Documentation Auto Refresh"**
+([`.github/workflows/trigger-doc-regeneration.yaml`](https://github.com/gama-platform/gama/blob/main/.github/workflows/trigger-doc-regeneration.yaml)),
+every Saturday or on manual dispatch. It:
 
-Note that Latex should be installed in order to be able to generate PDF files. Make sure you have already installed [Miktex](http://miktex.org/download) (for OS Windows and Mac). Specify the path to the miktex folder in the file "Constants.java", in the static constant `CMD_PDFLATEX` : "_yourAbsolutePathToMiktex/pdflatex_".
+1. builds GAMA with Maven (`travis/build.sh`) on JDK 25;
+2. clones the wiki next to the GAMA clone and runs, from `gama.documentation`:
 
-### Configuration
+   ```sh
+   java -cp ".:libs/jdom-2.0.1.jar:target/classes:../gama.annotations/target/classes" gama.documentation.MainGenerateWiki -online
+   ```
 
-The location where the files are generated (and other constants used by the generator) are defined in the file `gama.documentation/src/gama/documentation/util/Constants.java`.
+3. commits and pushes the modified wiki pages (as *GAMA Bot*), if any;
+4. triggers the rebuild of the website ([gama-platform.github.io](https://github.com/gama-platform/gama-platform.github.io));
+5. pushes the new `prism-gaml.js` to the [prism-gaml](https://github.com/gama-platform/prism-gaml) repository.
 
-The PDF generation relies on Pandoc; its input files (LaTeX style, templates) are located in the `files/input/pandocPDF` folder of the `gama.documentation` plug-in.
+## Generating the documentation locally
 
-### Generated files location
-The generated files are (by default) generated in various locations depending on their type:
+To check how your documentation will look before it is published:
 
-* wiki files: they are generated in the plugin `gama.wiki`.
-* pdf file: they are generated in the plugin `gama.documentation`, in the folder `files/gen/pdf`.
-* unit test files: they are generated in the plugin `gama.library`, in the folder `models/Tests`.
+1. Clone the wiki **next to** your GAMA clone (the generator writes into `../gama.wiki` relative to the
+   root of the GAMA repository, see `WIKI_FOLDER` in `Constants.java`):
 
-## Workflow to generate wiki files
+   ```sh
+   git clone https://github.com/gama-platform/gama.wiki.git
+   ```
 
-The typical workflow to generate the wiki files is as follow:
+2. Build GAMA, either in Eclipse (**GAMA > Clean GAMA plugins**, which produces the `gaml/docGAMA.xml`
+   files) or with Maven (which produces the `target/docGAMA.xml` files, see
+   [Creating a release of GAMA](CreatingAReleaseOfGama)).
+3. Run `gama.documentation.MainGenerateWiki` as a Java application, **with `gama.documentation` as working
+   directory** (all paths are relative to it). Pass `-online` if you built with Maven. Note that the
+   extension pages are always produced from the `target/docGAMA.xml` files.
+4. Review the changes in the wiki clone with `git diff`. The official pages are regenerated by the workflow
+   above: do not push generated pages by hand unless asked to.
 
-* Clean and Build all the GAMA projects,
-* Run the `MainGenerateWiki.java` file in the `gama.documentation`,
-* The wiki files are generated in the `gama.wiki` plugin.
+## How to document the Java code
 
-## Workflow to generate PDF files
-
-The typical workflow to generate the wiki files is as follow:
-
-* Clean and Build all the GAMA projects,
-* In the file mytemplate.tex, specify the absolute path to your "gama_style.tex" (it should be just next to this file)
-* Run the `MainGeneratePDF.java` file in the `gama.documentation`, accepting all the packages install of latex,
-* The wiki files are generated in the `gama.documentation` plugin.
-
-Note that generating the PDF takes a lot of time. Please be patient!
-
-If you want to update the file "gama_style.sty" (for syntax coloration), you have to turn the flag "generateGamaStyle" to "true" (and make sure the file "keywords.xml" is already generated).
-
-## Workflow to generate unit tests
-
-The typical workflow to generate the wiki files is as follow:
-
-* Clean and Build all the GAMA projects,
-* Run the `MainGenerateUnitTest.java` file in the `gama.documentation`,
-* The wiki files are generated in the `gama.library` plugin.
-
-## Main internal steps
-
-* Clean and Build all the GAMA projects will create a `docGAMA.xml` file in the `gaml` directory of each plugin,
-* The `MainGenerateXXX.java` files then perform the following preparatory tasks:
-  * they *prepare the gen folder* by deleting the existing folders and create all the folders that may contain intermediary generated folders
-  * they merge all the `docGAMA.xml` files in a `docGAMAglobal.xml` file, created in the `files/gen/java2xml` folder. **Only the plugins that are referred in the product files are merged.**
-  
-After these common main first steps, each generator (wiki, pdf or unit test) performs specific tasks.
-  
-### Generate wiki files
-
-* The `docGamaglobal.xml` is parsed in order to generate 1 wiki file per kind of keyword: 
-  * operators,
-  * statements,
-  * skills,
-  * architectures,
-  * built-in species,
-  * constants and units.
-  * in addition an index wiki file containing all the GAML keywords is generated.
-* One wiki file is generated for each *extension* plugin, i.e. plugin existing in the Eclipse workspace but not referred in the product.
-
-### Generate pdf files
-
-The pdf generator uses the table of content (toc) file located in the `files/input/toc` folder (`gama.documentation` plugin) to organize the wiki files in a pdf file.
-
-* `MainGeneratePDF.java` file parsers the toc file and create the associated PDF file using the wiki files associated to each element of the toc. The generation is tuned using files located in the `files/input/pandocPDF` folder.
-
-### Generate unit test files
-
-* `MainGenerateUnitTest.java` creates GAMA model files for each kind of keyword from the `docGAMAglobal.xml` file.
-
-## How to document
-
-The documentation is generated from the Java code thanks to the Java additional processor, using mainly information from Java classes or methods and from the Java annotations. (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations).
+The generator only uses the information produced by the processor: the GAML annotations and, for
+operators, the signature of the Java methods. See the [index of annotations](DevelopingIndexAnnotations)
+for the complete list.
 
 ### The `@doc` annotation
 
-Most of the annotations can contain a [`@doc`](DevelopingIndexAnnotations#doc) annotation, that can contain the main part of the documentation.
+Most annotations (`@operator`, `@symbol`, `@skill`, `@facet`, `@variable`, `@action`, `@arg`, `@species`,
+`@type`, `@file`, `@constant`...) are accompanied by, or contain, a `@doc` annotation. For example, the
+[`inter`](Operators#inter) operator is documented in `gama.core/src/gama/gaml/operators/Containers.java`:
 
-For example, the `inter` ([inter](Operators#inter)) operator is commented using: 
 ```java
-@doc(
-  value = "the intersection of the two operands",
-  comment = "both containers are transformed into sets (so without duplicated element, cf. remove_deplicates operator) before the set intersection is computed.",
-  usages = {
-    @usage(value = "if an operand is a graph, it will be transformed into the set of its nodes"),
-    @usage(value = "if an operand is a map, it will be transformed into the set of its values", examples = {
-      @example(value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]"),
-      @example(value = "[1::2, 3::4, 5::6] inter [1,3]", equals = "[]") }),
-    @usage(value = "if an operand is a matrix, it will be transformed into the set of the lines", examples =
-      @example(value = "matrix([[1,2,3],[4,5,4]]) inter [3,4]", equals = "[3,4]")) },
-  examples = { 
-    @example(value = "[1,2,3,4,5,6] inter [2,4]", equals = "[2,4]"),
-    @example(value = "[1,2,3,4,5,6] inter [0,8]", equals = "[]") },
-  see = { "remove_duplicates" })
+@operator (
+		value = "inter",
+		can_be_const = true,
+		content_type = ITypeProvider.CONTENT_TYPE_AT_INDEX + 1,
+		category = IOperatorCategory.CONTAINER,
+		concept = { IConcept.CONTAINER })
+@doc (
+		value = "the intersection of the two operands",
+		comment = "both containers are transformed into sets (so without duplicated element, cf. remove_deplicates operator) before the set intersection is computed.",
+		usages = { @usage (
+				value = "if an operand is a graph, it will be transformed into the set of its nodes"),
+				@usage (
+						value = "if an operand is a map, it will be transformed into the set of its values",
+						examples = { @example (
+								value = "[1::2, 3::4, 5::6] inter [2,4]",
+								equals = "[2,4]"),
+								@example (
+										value = "[1::2, 3::4, 5::6] inter [1,3]",
+										equals = "[]") }),
+				@usage (
+						value = "if an operand is a matrix, it will be transformed into the set of the lines",
+						examples = @example (
+								value = "matrix([[3,2,1],[4,5,4]]) inter [3,4]",
+								equals = "[3,4]")) },
+		examples = { @example (
+				value = "[1,2,3,4,5,6] inter [2,4]",
+				equals = "[2,4]"),
+				@example (
+						value = "[1,2,3,4,5,6] inter [0,8]",
+						equals = "[]") },
+		see = { "remove_duplicates" })
+@tests ({ @test ("[1,2,3,4,5,6] inter [0,8] = []"), @test ("[1, 2, 3] inter [2, 3, 4] = [2, 3]") /* ... */ })
 ```
 
-This `@doc`annotation contains 5 parts: 
+The attributes of `@doc` are:
 
-* value: describes the documented element,  
-* comment: a general comment about the documented element,
-* usages: a set of ways to use the documented element, each of them being in a `@usage` annotation. The usage contains mainly a description and set of examples,
-* examples: a set of examples that are not related to a particular usage, 
-* see: other related keywords.
+| Attribute | Use |
+|---|---|
+| `value` | Main description of the element. |
+| `comment` | Additional comment. |
+| `usages` | Particular ways of using the element, each one a `@usage` with a description (`value`) and `examples`. |
+| `examples` | Examples not related to a particular usage (`@example`). |
+| `see` | Related GAML keywords. |
+| `returns`, `special_cases`, `side_effects` | Return value, special cases and side effects. |
+| `deprecated` | Marks the element as deprecated, with an explanation. |
+| `masterDoc` | When an operator has several Java implementations, designates the one carrying the main documentation. |
 
-### the `@example` annotation
+### The `@example` annotation
 
-This annotation contains a particular use example of the documented element. It is also used to generate unit test and patterns.
+An `@example` contains an expression (`value`) and, optionally, its expected result (`equals`, or `isNot`,
+or `raises` for an expected error/warning), for example
+`@example (value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]")`. In the documentation, the example
+is shown as GAML code assigning the expression to a variable (named by `var`, or generated), together with
+its expected value; `returnType` gives the type of this variable when it cannot be inferred. Other
+attributes:
 
-The simplest way to use it:
-```
-@example(value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]")
-```
+| Attribute | Default | Meaning |
+|---|---|---|
+| `isExecutable` | `true` | `false` if `value` cannot be compiled on its own (for instance when it refers to species that are not defined). |
+| `test` | `true` | Whether the result is compared to `equals`. |
+| `isTestOnly` | `false` | `true` to use the example for testing only, without showing it in the documentation. |
+| `isPattern` | `false` | Marks the example as a pattern. |
 
-In this example:
+### Tests
 
-* `value` contains an example of use of the operator,
-* `equals` contains the expected results of expression in value.
+Operators should also be tested with `@test` (or `@tests` for several), which contain GAML boolean
+expressions, as in the example above. If an operator cannot or need not be tested, annotate it with
+`@no_test` (with a `Reason`, for instance `Reason.ALREADY_TESTED` or `Reason.IMPOSSIBLE_TO_TEST`).
 
-This will become in the documentation:
-```
-list var3 <- [1::2, 3::4, 5::6] inter [2,4];    // var3 equals [2,4]
-```
-When no variable is given in the annotation, an automatic name is generated. The type of the variable is determined thanks to the return type of the operator with these parameters.
+### What is used for each kind of element
 
-This example can also generate a unit test model. In this case, the value in the variable will be compared to the `equals` part.
+- **Operators** (Java methods annotated with `@operator`, mostly in `gama.core/src/gama/gaml/operators`):
+  the names (`value`, the first one being the main name, the others alternative names), `category` and
+  `concept` of `@operator`; the `@doc`; the return type and the parameter types of the method (the
+  `IScope` parameter is ignored).
+- **Statements** (classes annotated with `@symbol`, mostly in `gama.core/src/gama/gaml/statements`): the
+  `@symbol`, the `@facets` (each `@facet` having its own `doc`), the `@inside` annotation (where the
+  statement can be used) and the `@doc`.
+- **Skills** (classes annotated with `@skill`, mostly in `gama.core/src/gama/gaml/skills`): the `@skill`,
+  the `@vars` (each `@variable` having its own `doc`), the `@action`s (with their `@arg`s) and the `@doc`.
 
-By default, the `@example` annotation has the following default values:
+### Tools to complete the documentation
 
-* `isTestOnly` = `false`, meaning that the example will be added to the documentation too,
-* `isExecutable` = `true`, meaning that content of `value` can be added in a model and can be compiled (it can be useful to switch it to false, in a documentation example containing name of species that have not been defined),
-* `test` = `true`, meaning that the content of value will be tested to the content of equals,
-* `isPattern` = `false`.
+The [GAMA Developer Tools](InstallingDevVersion) help to find undocumented elements:
 
-### How to document operators
+- the processor warnings get quick fixes (`Ctrl/Cmd+1` in the Java editor or the Problems view): **Add a
+  @doc skeleton**, **Add a @test skeleton (to complete)**, **Mark as @no_test(...)**, or **Generate a GAML test stub**;
+- **GAMA > Report > Missing annotations** builds a Markdown report of the undocumented elements and
+  untested operators, per plugin;
+- **GAMA > Repair GAMA plugins > Generate missing tests** writes `models/Tests/Untested Operators.gaml` in
+  the selected plugins.
 
-A GAML operator is defined by a Java method annoted by the `@operator` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the operators are defined in the plugin `gama.core` and in the package `gama.gaml.operators`.
+## Modifying the processor
 
-The documentation generator will use information from:
-
-* the `@operator` annotation:
-  * `value`: it provides the name(s) of the operator (if an operator has several names, the other names will be considered as alternative names)
-  * `category`: it is used to classified the operators in categories
-* the `@doc` annotation,
-* the method definition:
-  * the return value type
-  * parameters and their type (if the method is static, the IScope attribute is not taken into account)
-
-### How to document statements
-
-A GAML statement is defined by a Java class annoted by the `@symbol` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the statements are defined in the plugin `gama.core` and in the package `gama.gaml.statements`.
-
-The documentation generator will use information from:
-
-* `@symbol` annotation,
-* `@facets` annotation (each facet can contain a documentation in a `@doc` annotation),
-* `@inside` annotation (where the statement can be used),
-* `@doc` annotation
-
-### How to document skills
-
-A GAML skill is defined by a Java class annoted by the `@skill` annotation (see [the list of all annotations](DevelopingIndexAnnotations) for more details about annotations). In the core of GAMA, most of the skills are defined in the plugin `gama.core` and in the package `gama.gaml.skills`.
-
-The documentation generator will use information from:
-
-* `@skill` annotation,
-* `@vars` annotation (each var can contain a documentation in a `@doc` annotation),
-* `@doc` annotation
-
-## How to change the processor
-
-If you make some modifications in the plugin processor, you have to rebuild the .jar file associated to the processor to take into account the changes.
-Here are the several steps you have to do:
-
-* In the `gama.processor` plugin, click on `Generate Processor.jardesc` (in `processor`)
-* Click on Finish (you can check that `gama.processor` and `gama.annotations` are checked).
-Accept the warning popup.
-* It should have changed the `gama.processor/gama.processor.jar` file.
-* Right-click on the folder `processor` to refresh.
-
-In case some projects have errors after the update of the processor:
-* Clean and build the projects
-* Close Eclipse and reopen it and clean and build the projects
-* Check that Eclipse has been launched with the same JVM as GAMA. To this purpose, have a look at `Eclipse  / About Eclipse`, `Installation details` and check the java version (i.e. after the -vm option). If it does not fit with the one used for eclipse  plugin, change it (in  the `eclipse.ini` file.
-
-# General workflow of file generation
-
-This following diagram explains roughly the workflow for the generation of the different files: 
-![resources/images/developpingExtension/generationFilesWorkflow.png](resources/images/developpingExtension/generationFilesWorkflow.png)
+If you modify `gama.processor` or `gama.annotations`, regenerate the processor JAR used by Eclipse
+(`gama.processor/gama.processor.jar`) with **GAMA > Repair GAMA plugins > Rebuild annotation processor**,
+then run **GAMA > Clean GAMA plugins** to regenerate all the `gaml/` folders. Maven builds compile the processor
+from its sources (it is a module of `gama.parent`).
