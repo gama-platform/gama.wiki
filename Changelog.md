@@ -1,6 +1,34 @@
 # Changelog
 # Changelog
 
+## Unreleased 2026 development changes
+
+### Experiment execution controls and pause-state migration
+
+The experiment agent exposes `play`, `pause`, `step_once`, `step_back`, `synchronize`,
+`desynchronize` and `reload`, using the existing GUI/server controller paths.
+Execution affects all simulations scheduled by the receiving experiment. Stepping,
+rewinding and reload requests are deferred to the current experiment-cycle boundary
+and processed asynchronously. `step_back` requires recording (`record: true`) and an
+available recorder; reload replaces experiment/simulation agents. `die` still closes
+the experiment, not GAMA. Non-interactive headless controllers reject unsupported
+execution controls. Display synchronization is currently platform-wide.
+
+Read-only `experiment.status` matches the server query (`RUNNING`, `PAUSED`, `NONE`).
+`experiment.is_paused` reports scheduler pause; `experiment.is_synchronized` reports
+the shared rendering synchronization flag. Read-only `simulation.is_on_user_hold`
+reports only the simulation's user-interaction hold. Such a hold can coexist with
+`RUNNING`; `play` does not release a user panel.
+
+**Migration:** model-species/simulation `pause` and `resume` are deprecated delegates
+to experiment `pause` and `play`. Simulation `paused` is deprecated and read-only,
+retaining its combined-state getter; its former setter silently did nothing.
+Assignments now fail validation. Replace scheduler-state reads with
+`experiment.is_paused`, user-hold reads with `simulation.is_on_user_hold`, and
+pause/resume assignments with experiment actions. Neither new flag is assignable.
+See the [complete experiment-agent guide](ExperimentAgent) and
+[migration instructions](Migrating-from-2025-06#experiment-execution-controls-and-pause-state).
+
 ## Major changes from 1.9.3 to 2025-06
 
 This is a major release, bringing numerous bug fixes, performance improvements, and new features across the platform. Key highlights include a more robust gama-server, significant UI/UX enhancements, expanded data type operations, and important updates to the physics engine and agent control architectures. This version is built on Eclipse 2025-03 and requires JDK21.

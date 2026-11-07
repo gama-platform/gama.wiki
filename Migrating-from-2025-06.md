@@ -12,6 +12,49 @@ For a complete list of all changes, see the [Changelog](Changelog).
 
 ## GAML Language Changes
 
+### Experiment execution controls and pause state
+
+**Unreleased 2026 development version:** execution control now belongs to the
+experiment agent. Simulation/model-species `pause` and `resume` remain compatible
+but are deprecated delegates; both keep their legacy `nil` return.
+
+| Before | Replacement |
+|---|---|
+| `do pause();` in `global` or on a simulation | `ask experiment { do pause(); }` |
+| `do resume();` in `global` or on a simulation | `ask experiment { do play(); }` |
+| Reading simulation `paused` for scheduler pause | `experiment.is_paused` |
+| Reading simulation `paused` for user hold | `simulation.is_on_user_hold` |
+| `paused <- true;` (formerly ineffective) | `ask experiment { do pause(); }` |
+| `paused <- false;` (formerly ineffective) | `ask experiment { do play(); }` |
+
+Simulation `paused` is now **read-only and deprecated**. Its getter keeps the
+combined controller-pause/user-hold meaning. With an active controller, use
+`experiment.is_paused or simulation.is_on_user_hold` to retain that meaning.
+Assignments now fail validation instead of silently doing nothing. Both new
+attributes are read-only; `is_on_user_hold` is not a new independent simulation
+pause switch.
+
+`experiment.status` returns the same strings as the server status query:
+`RUNNING`, `PAUSED`, `NONE`. `is_paused` is equivalent to `status = "PAUSED"`;
+`false` does not imply an active/running experiment when status is `NONE`.
+A user panel can hold a simulation within its current cycle while the controller
+still reports `RUNNING`. `play` does not dismiss the panel; release its user
+control separately.
+
+The experiment also exposes `step_once`, `step_back`, `synchronize`,
+`desynchronize` and `reload`. Stepping, rewind and reload are asynchronous and
+deferred until the current experiment cycle finishes. `step_back` requires
+recording and an available recorder. Reload replaces agents: reacquire
+`experiment` and `simulation` afterwards. Synchronization affects the shared
+platform-wide display-rendering flag, not synchronization between simulations
+or clients. Non-interactive headless controllers reject unsupported execution
+commands; headless server controllers support interactive control.
+
+See [ExperimentAgent](ExperimentAgent) for complete signatures, examples,
+return values, controller limitations and existing maintenance commands.
+The syntax translator is not a substitute for choosing whether an old
+`paused` read meant scheduler pause or user hold.
+
 ### `diffuse` statement
 
 The `diffuse` statement no longer accepts the `var:` facet.
