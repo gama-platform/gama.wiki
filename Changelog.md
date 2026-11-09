@@ -165,7 +165,7 @@ global {
 }
 ```
 
-See the full tutorial on [Class Definition](Tutorials/LearnGAMLStepByStep/ClassDefinition) for a step-by-step guide, and the [example models in the library](https://github.com/gama-platform/gama/tree/260f9b0584/gama.library/models/Recipes/Define%20Classes) (Classes 01 to 05 + Showcase).
+See the full tutorial on [Class Definition](ClassDefinition) for a step-by-step guide, and the [example models in the library](https://github.com/gama-platform/gama/tree/260f9b0584/gama.library/models/Recipes/Define%20Classes) (Classes 01 to 05 + Showcase).
 
 ***
 
@@ -246,149 +246,21 @@ Both libraries communicate over the same WebSocket protocol as `gama-server` and
 
 ### Changes that can impact models
 
-#### [!] Errors: concepts that cannot be used anymore
+The GAML syntax has been modernized in this release. Several long-deprecated constructs are **no longer valid** and will cause compilation errors, and a number of skills, statements, operators and facets have been renamed or reworked. The most common changes:
 
-The GAML syntax has been modernized. The following constructs are **no longer valid** and will cause compilation errors:
+- `with:` pairs now use parentheses and single colons: `with: [size::2]` -> `with: (size: 2)`
+- Parameter-less action calls require an explicit argument list: `do my_action;` -> `do my_action();` (the `action:` and `returns:` facets are removed)
+- Arrow expressions no longer use braces: `int x -> { cycle * 2 };` -> `int x -> cycle * 2;`
+- `display` / `experiment` names must be valid identifiers, with the label moved to `title:`
+- `let` / `set`, `list of: T`, `arg` statements and the `value:` facet are replaced by plain typed declarations, `list<T>` and the `update:` facet
+- `save_simulation()` is removed; `save` now uses `format:` and `attributes:`
+- The `image` layer is renamed to `picture`
+- Skill renames: `advanced_driving` -> `driving`, `skill_road` -> `road_skill`, `skill_road_node` -> `intersection`, `communicating` -> `fipa`
+- Operator renames: `as_json_string` -> `to_json`, `user_input` -> `user_input_dialog`, `with_optimizer_type` -> `with_shortestpath_algorithm`
+- Experiment execution controls: simulation `pause` / `resume` / `paused` are deprecated in favor of the experiment agent (`experiment.is_paused`, `simulation.is_on_user_hold`)
 
-<details>
- <summary>View detailed changes</summary>
+**The complete list of breaking changes, with before/after examples and a migration checklist, is available in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships an auto-upgrade tool that fixes most syntax changes automatically (see the guide for usage).
 
-##### GAML Syntax
-
-###### **`diffuse` statement**
-- `var:` facet removed: `diffuse var: my_variable` -> `diffuse my_variable`
-
-###### **`transition` statement**
-- `to:` and `from:` keywords removed: `transition to: my_action` -> `transition my_action`
-
-###### **`with:` pairs**
-- Square brackets `[]` and double colons `::` no longer valid: `with: [size::2, color::red]` -> `with: (size: 2, color: red)`
-
-###### **`do` and `invoke` statements**
-- Parameter-less action calls now require an explicit (empty) argument list: `do my_action;` -> `do my_action();`
-- `action:` keyword removed: `do action: my_action;` -> `do my_action();`
-- `returns:` facet removed: `do some_action returns: result;` -> `result <- some_action();`
-
-###### **Arrow (`->`) expressions**
-- Outer curly braces around the body are no longer valid: `int my_var -> { cycle * 2 };` -> `int my_var -> cycle * 2;`
-
-###### **Display and experiment names**
-- Name right after `display` or `experiment` must now be a valid identifier (no spaces or special characters):
-  - `display "3 Simulations" { ... }` -> `display _3_Simulations title: "3 Simulations" { ... }`
-  - `experiment "Hello World!" { ... }` -> `experiment Hello_World title: "Hello World!" { ... }`
-
-###### **`action` declaration**
-- Actions no longer use the deprecated declaration syntax. Actions are always declared at the top of the species block.
-
-###### **`let` and `set` statements**
-- `let x type: int value: 5;` -> `int x <- 5;`
-- `set x value: 5;` -> `x <- 5;`
-
-###### **`list of:` type syntax**
-- `list of: int` -> `list<int>`
-- `list of: my_species` -> `list<my_species>`
-
-###### **`arg` statements in action bodies**
-- Arguments are no longer declared with `arg` statements inside the action body:
-  - `int my_action { arg x type: int default: 1; ... }` -> `int my_action (int x <- 1) { ... }`
-
-###### **`value` facet**
-- The `value` facet on variable declarations is now `update`: `int my_var value: 10` -> `int my_var update: 10`
-
-###### **`save` and `restore`**
-- `save_simulation()` removed: use `save format: "json"`
-- `save to: "file.sim" type: "json"` -> `save to: "file.sim" format: "json"`
-- `save to: "file.sim" with: [a, b]` -> `save to: "file.sim" attributes: [a, b]`
-
-###### **`image` layer**
-- The `image` layer has been renamed to `picture`: `layer image` -> `layer picture`
-
-###### **`BatchOutput` method**
-- The `BatchOutput` method in batch experiment has been removed ([#731](https://github.com/gama-platform/gama/pull/731))
-
-##### In skills
-
-###### **Driving Skill**
-- **Names:**
-  - `advanced_driving` / `skill_advanced_driving` -> `driving`
-  - `skill_road` -> `road_skill`
-  - `skill_road_node` -> `intersection`
-- **Variables:**
-  - `max_speed` -> `speed_max`
-  - `actual_speed` -> `current_speed`
-  - `acceleration` -> `speed_acceleration`
-
-###### **Moving Skill**
-- `destination` variable removed. Use `destination:` facet on `goto` or `wander` actions.
-
-###### **Communicating/FIPA Skill**
-- `communicating` -> `fipa`
-- `send` in `fipa` -> `start_conversation`
-
-##### In statements
-
-###### **Display Statement**
-- `refresh_every` -> use `refresh: every(n)`
-- `focus` -> insert `camera default target: the_agent;` in layer definitions
-- `synchronized` -> now a property of `output`, not per-view
-- `scale` -> always displayed, facet removed
-- `draw_env` -> use `axes`
-- `ambient_light`, `diffuse_light`, `draw_diffuse_light` -> use `light` statement
-- Camera facets (`camera_pos`, `camera_location`, etc.) -> use `camera` statement
-- `rotate` -> removed
-- `draw_as_dem`, `dem` -> use `elevation`
-- `lines` -> use `border`
-
-###### **Chart layer font facets**
-- `tick_font_size`, `tick_font_style` -> `tick_font: "12px Bold"`
-- `label_font_size`, `label_font_style` -> `label_font: "12px Bold"`
-- `legend_font_size`, `legend_font_style` -> `legend_font: "12px Bold"`
-- `title_font_size`, `title_font_style` -> `title_font: "12px Bold"`
-
-###### **Light statement**
-- `position` -> `location`
-- `spot_angle` -> `angle`
-- `color` -> `intensity`
-- `draw_light` -> `show`
-- `update` -> `dynamic`
-
-###### **Draw statement**
-- `rounded` -> use `squircle` operator
-- `bitmap` -> use `perspective`
-- `empty` -> use `wireframe`
-
-###### **Do statement**
-- `returns` -> assign result directly to variable
-
-###### **Save statement**
-- `type` -> use `format`
-- `with` -> use `attributes`
-
-###### **Permanent statement**
-- `layout`, `toolbars`, `tabs` -> use `layout` statement
-
-##### In operators
-
-| Old operator | New operator |
-|---|---|
-| `with_optimizer_type` (graph, string) | `with_shortestpath_algorithm` (graph, string) |
-| `as_json_string` | `to_json` |
-| `is_clockwise`, `change_clockwise` (geometry) | removed (all geometries now clockwise) |
-| `user_input` | `user_input_dialog` |
-
-##### Grid operator changes
-
-- `buffer(shape, map)` -> `buffer(shape, distance, number_of_segments)`
-- `enlarged_by(shape, map)` -> `enlarged_by(shape, distance, number_of_segments, end_cap)`
-
-##### Experiment execution controls
-
-- Simulation `pause` and `resume` are deprecated; use experiment `pause` and `play`
-- Simulation `paused` is deprecated and read-only
-- Use `experiment.is_paused` for scheduler pause, `simulation.is_on_user_hold` for user hold
-- See [migration instructions](Migrating-from-2025-06#experiment-execution-controls-and-pause-state)
-
-</details>
 
 ***
 
@@ -486,7 +358,7 @@ All new preferences can be read and set from GAML via the `platform` species.
 
 ### Plugins
 
-Plugins extend GAMA with additional skills, operators, UI views, or example models. See the [plugin installation guide](Installing-plugins) for details on how to install and manage them. In this release, four new plugins are introduced (ONNX, Solvers/MILP, ROS, Gamepad) and four existing ones have been updated (LLM, Graphical Modeling, PMML, Flooding).
+Plugins extend GAMA with additional skills, operators, UI views, or example models. See the [plugin installation guide](InstallingPlugins) for details on how to install and manage them. In this release, four new plugins are introduced (ONNX, Solvers/MILP, ROS, Gamepad) and four existing ones have been updated (LLM, Graphical Modeling, PMML, Flooding).
 
 #### LLM (updated)
 
