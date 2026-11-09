@@ -182,9 +182,9 @@ The **Install GAMA sources** submenu provides two other variants of the same wiz
 
 - **Install graphical editor...** uses
   [gama-platform-plugins/gama.graphical.modeling](https://github.com/gama-platform-plugins/gama.graphical.modeling),
-  branch `GAMA_2026-06`, with all its projects preselected.
+  branch `GAMA_2026-11`, with all its projects preselected.
 - **Install community plugins...** lists the repositories of the
-  [gama-platform-plugins](https://github.com/gama-platform-plugins) organization that have a `GAMA_2026-06`
+  [gama-platform-plugins](https://github.com/gama-platform-plugins) organization that have a `GAMA_2026-11`
   branch with Eclipse projects. Load the list and select the projects explicitly: only the repositories
   containing selected projects are cloned (one subdirectory per repository), and the projects are added to
   the **COMMUNITY** working set. Repositories without that branch are shown as unavailable.

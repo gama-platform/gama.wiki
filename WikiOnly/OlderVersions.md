@@ -1,7 +1,11 @@
 # Versions of GAMA
 
 
-GAMA exists since 2007 and has undergone a number of changes since its first release, materialized by different versions of the platform. The current version is GAMA 2026-06. For older versions, see below.
+GAMA exists since 2007 and has undergone a number of changes since its first release, materialized by different versions of the platform. The current version is GAMA 2026-11. For older versions, see below.
+
+## GAMA 2026-11 (November 2026)
+
+GAMA 2026-11 is the current recommended version. This major release brings significantly faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, a full object-oriented class system for defining custom data structures, a cleaner and less ambiguous GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), greatly improved chart customization, and a set of new plugins (neural network inference, optimization solvers, ROS robotics, gamepad input). See the [Changelog](Changelog) for the complete list of changes, and the [Migration Guide](Migrating-from-2025-06) if you are upgrading from GAMA 2025-06.
 
 ## GAMA 2025-06 (June 2025)
 

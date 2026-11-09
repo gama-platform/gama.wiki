@@ -46,7 +46,7 @@ global {
 grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
 ```
 
-> With 1 million grid cells, 1 step lasts in average **0.3 ms without scheduling my_grid agents vs 250 ms with scheduling** (GAMA 2026-06).
+> With 1 million grid cells, 1 step lasts in average **0.3 ms without scheduling my_grid agents vs 250 ms with scheduling** (GAMA 2026-11).
 
 ## Grid
 
@@ -89,7 +89,7 @@ grid my_grid height: nb_cells width: nb_cells
 }
 ```
 
-> With 4 million grid cells, the memory used by the creation of the grid is displayed below, depending on the values of the 2 facets of `grid` (GAMA 2026-06). On this simple example, **the memory use is then reduced by 35%.**
+> With 4 million grid cells, the memory used by the creation of the grid is displayed below, depending on the values of the 2 facets of `grid` (GAMA 2026-11). On this simple example, **the memory use is then reduced by 35%.**
 
 | use_individual_shapes | use_regular_agents | Memory used (MB) |
 |-----------------------|--------------------|------------------|

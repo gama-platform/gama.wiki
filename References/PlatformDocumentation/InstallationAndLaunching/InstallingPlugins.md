@@ -31,7 +31,7 @@ https://updates.gama-platform.org/plugin/<GAMA-VERSION>
 > [!NOTE]  
 > The `<GAMA-VERSION>` should be replaced by the version of GAMA you are using. 
 > 
-> For example, if your version is _GAMA **2026-06**_, then the address is this : `https://updates.gama-platform.org/plugin/2026-06`
+> For example, if your version is _GAMA **2026-11**_, then the address is this : `https://updates.gama-platform.org/plugin/2026-11`
 
 Among all the plugins, select `RJava` in the category "Optional components of GAMA" and click on "Next >" button.
 

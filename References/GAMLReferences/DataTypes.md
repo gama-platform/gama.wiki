@@ -104,7 +104,7 @@ container c  <- list species1;
   * ended (type = bool): whether this conversation has ended or not 
 
 ### dataframe
-* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-06). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators).
+* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-11). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators).
 
 ### date
 * **Definition:** a datatype that represents a date (day, month, year, and time). Any date variable can be created in the model. 2 built-in variables exist in a model: `starting_date` (containing the date at the start of the simulation), `current_date` (the date at the current step of the simulation, it is updated automatically from `starting_date`, `step` and `time`). In addition, the constant `#now` contains the current (real) date. Many operators can be used on dates (such as `+`, `-`, `add_years`...).
@@ -354,7 +354,7 @@ matrix mat3 <- matrix([["c11","c12","c13"],["c21","c22","c23"]]);
 
 
 ### object
-* **Definition:** an instance of a GAML `class` (introduced in GAMA 2026-06). Contrary to agents, objects are pure data structures: they have no location, no shape and are not scheduled. Objects are created by calling the class constructor: `MyClass my_obj <- MyClass(attr1: value1, attr2: value2);`. See [Classes and Objects](ClassDefinition).
+* **Definition:** an instance of a GAML `class` (introduced in GAMA 2026-11). Contrary to agents, objects are pure data structures: they have no location, no shape and are not scheduled. Objects are created by calling the class constructor: `MyClass my_obj <- MyClass(attr1: value1, attr2: value2);`. See [Classes and Objects](ClassDefinition).
 
 ### pair
 * **Definition:** a datatype holding a key and its associated value.

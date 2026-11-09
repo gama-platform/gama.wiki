@@ -4844,7 +4844,7 @@ Anywhere in the global block, in a species or in an (GUI) experiment, user_comma
 * The general syntax is for example:
 
 ``` 
-user_command kill_myself action: some_action with: [arg1::val1, arg2::val2, ...];
+user_command kill_myself action: some_action with: (arg1: val1, arg2: val2, ...);
 ```
 
     

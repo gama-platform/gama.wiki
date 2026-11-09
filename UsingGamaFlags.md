@@ -22,7 +22,7 @@ GAMA flags are flags that are build directly by GAMA developers, they have to be
 
 ## Using Eclipse and SWT flags
 
-GAMA 2026-06 uses Eclipse 2026-03 as the based component for the IDE. 
+GAMA 2026-11 uses Eclipse 2026-03 as the based component for the IDE. 
 
 More precisely, GAMA uses the **Eclipse Runtime** which provides the foundational support for plug-ins, extension points and extensions (among other facilities), it's the application structure and is built on top of the [OSGi framework](http://osgi.org/osgi_technology). 
 

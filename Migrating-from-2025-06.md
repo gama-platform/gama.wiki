@@ -1,20 +1,20 @@
-# Migrating from GAMA 2025-06 to 2026-06
+# Migrating from GAMA 2025-06 to 2026-11
 
-This page lists all breaking changes and deprecations between GAMA 2025-06 and 2026-06, with guidance on how to update your models.
+This page lists all breaking changes and deprecations between GAMA 2025-06 and 2026-11, with guidance on how to update your models.
 
 For a complete list of all changes, see the [Changelog](Changelog).
 
 ## Before You Start
 
 1. **Back up your models** before applying any changes.
-2. **Use the auto-upgrade tool** included in GAMA 2026-06 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, `do` parentheses, display/experiment names, etc.). It ships in the `gaml.grammar` plugin and can be run from the command line on a directory of models: `java gaml.grammar.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
-3. **Read the full Changelog** — [Major changes from 1.9.3 to 2026-0](Changelog) covers everything listed here plus additional improvements.
+2. **Use the auto-upgrade tool** included in GAMA 2026-11 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, `do` parentheses, display/experiment names, etc.). It ships in the `gaml.grammar` plugin and can be run from the command line on a directory of models: `java gaml.grammar.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
+3. **Read the full Changelog** — [Major changes from 2025-06 to 2026-11](Changelog) covers everything listed here plus all new features and improvements.
 
 ## GAML Language Changes
 
 ### Experiment execution controls and pause state
 
-**Unreleased 2026 development version:** execution control now belongs to the
+**GAMA 2026-11:** execution control now belongs to the
 experiment agent. Simulation/model-species `pause` and `resume` remain compatible
 but are deprecated delegates; both keep their legacy `nil` return.
 
@@ -59,7 +59,7 @@ The syntax translator is not a substitute for choosing whether an old
 
 The `diffuse` statement no longer accepts the `var:` facet.
 
-| Before (2025-06) | After (2026-06) |
+| Before (2025-06) | After (2026-11) |
 |---|---|
 | `diffuse var: my_variable amount: 0.1` | `diffuse my_variable amount: 0.1` |
 
@@ -117,7 +117,7 @@ The name right after `display` or `experiment` must now be a valid identifier (n
 
 ### `action` declaration
 
-Actions no longer use the deprecated declaration syntax. Actions are always declared at the top of the species block in GAML 2026-06.
+Actions no longer use the deprecated declaration syntax. Actions are always declared at the top of the species block in GAML 2026-11.
 
 ### `let` and `set` statements
 
@@ -368,6 +368,6 @@ See [Save and restore Simulations](Save-and-restore-simulations).
 
 ## Notes
 
-- Models created in GAMA 2026-06 are **not** compatible with GAMA 2025-06.
+- Models created in GAMA 2026-11 are **not** compatible with GAMA 2025-06.
 - The auto-upgrade tool can fix most syntax changes but may not handle semantic changes (e.g., skill renames, operator name changes).
-- For the full list of changes from GAMA 1.9.3 → 2026-06 and beyond, see the [Changelog](Changelog).
+- For the full list of changes from GAMA 2025-06 to 2026-11, see the [Changelog](Changelog).

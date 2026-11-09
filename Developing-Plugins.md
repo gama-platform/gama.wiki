@@ -183,4 +183,4 @@ Contributing a plugin to the GAMA repository follows the usual pull request proc
 [contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md)).
 Community plugins are maintained in their own repositories in
 [gama-platform-plugins](https://github.com/gama-platform-plugins), on a branch per GAMA version (e.g.
-`GAMA_2026-06`); contact the GAMA team to have them published.
+`GAMA_2026-11`); contact the GAMA team to have them published.

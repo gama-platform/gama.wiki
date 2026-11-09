@@ -185,7 +185,7 @@ Finally, it is possible to check whether a file is a csv file:
 
 ## Dataframe File
 ### Extensions
-Here the list of possible extensions for dataframe files (introduced in GAMA 2026-06):
+Here the list of possible extensions for dataframe files (introduced in GAMA 2026-11):
 
   * "csv"
   * "tsv"

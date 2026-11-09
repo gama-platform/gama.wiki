@@ -2,7 +2,7 @@
 
 ## Introduction
 
-GAMA 2026-06 introduces the `dataframe` type: a tabular data structure with named columns, similar to a dataframe in R or pandas. It is designed for loading, transforming, and saving tabular data — CSV or Excel files, SQL query results, or data built directly in GAML — without having to juggle lists of lists.
+GAMA 2026-11 introduces the `dataframe` type: a tabular data structure with named columns, similar to a dataframe in R or pandas. It is designed for loading, transforming, and saving tabular data — CSV or Excel files, SQL query results, or data built directly in GAML — without having to juggle lists of lists.
 
 A dataframe is a value like any other: it can be stored in an attribute, passed to actions, and displayed with `write`.
 
