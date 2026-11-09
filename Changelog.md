@@ -256,7 +256,7 @@ The GAML syntax has been modernized in this release. Several long-deprecated con
 - Operator renames: `as_json_string` -> `to_json`, `user_input` -> `user_input_dialog`, `with_optimizer_type` -> `with_shortestpath_algorithm`
 - Experiment execution controls: simulation `pause` / `resume` / `paused` are deprecated in favor of the experiment agent (`experiment.is_paused`, `simulation.is_on_user_hold`)
 
-**The complete list of breaking changes, with before/after examples and a migration checklist, is available in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships an auto-upgrade tool that fixes most syntax changes automatically (see the guide for usage).
+**The complete list of breaking changes, with before/after examples and a migration checklist, is available in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships a converter that fixes most of these syntax changes automatically: select the models in the navigator and choose "Convert to GAMA 2026 syntax..." in the contextual menu (see the guide for usage and for the command-line form).
 
 ***
 

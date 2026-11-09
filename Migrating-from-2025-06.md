@@ -7,7 +7,7 @@ For a complete list of all changes, see the [Changelog](Changelog).
 ## Before You Start
 
 1. **Back up your models** before applying any changes.
-2. **Use the auto-upgrade tool** included in GAMA 2026-11 - it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, `do` parentheses, display/experiment names, etc.). It ships in the `gaml.grammar` plugin and can be run from the command line on a directory of models: `java gaml.grammar.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
+2. **Run the auto-upgrade tool** on your models. Selecting projects, folders or `.gaml` files in the navigator and choosing **"Convert to GAMA 2026 syntax..."** in the contextual menu rewrites every `.gaml` and `.experiment` file below the selection to the new syntax (`diffuse`, `transition`, `with:` pairs, arrow braces, `do` parentheses, display and experiment names, etc.). Files are modified in place, so commit or back up first. The same converter can be run from the command line on a directory of models: `java gaml.compiler.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
 3. **Read the full Changelog** - [Major changes from 2025-06 to 2026-11](Changelog) covers everything listed here plus all new features and improvements.
 
 ## GAML Language Changes
