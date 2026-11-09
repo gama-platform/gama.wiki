@@ -49,5 +49,5 @@ We chose to display the 2 charts on the same display. As a consequence, we speci
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Road%20Traffic/models/Model%2006.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Road%20Traffic/models/Model%2006.gaml
 ```

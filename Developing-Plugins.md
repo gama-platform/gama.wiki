@@ -16,7 +16,7 @@ Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Othe
 | **Name**, **Vendor**, **Description** | Bundle name, vendor and README/feature description. |
 | **Base package** | Package of the Java sources (defaults to the plugin id). |
 | **Location** | Parent folder of the project. Defaults to the folder containing `gama.processor`, i.e. next to the other GAMA projects in the git checkout. Choose your own repository for a plugin developed outside the GAMA repository. |
-| **Layout** | Optional `libs/` folder for third-party jars, `models/Tests`, `models/Recipes`, `models/Library models`, `models/Data`, and an example operator with its test model (checked by default). |
+| **Layout** | Optional `libs/` folder for third-party jars, and any of the `models/<Category>` folders that are recognised by the navigator (`Data`, `Demos`, `Recipes`, `Tests`, `Tutorials`; other folder names are collected under _Library_), plus an example operator with its test model (checked by default). |
 | **Integration in the GAMA build** | Either add the plugin to `gama.feature.extensions`, or create a dedicated feature `gama.feature.extension.<shortcut>` referenced in the update site (`gama.p2site/category.xml`). The **Register...** checkbox also adds the module(s) to `gama.parent/pom.xml`. |
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible When added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png) -->

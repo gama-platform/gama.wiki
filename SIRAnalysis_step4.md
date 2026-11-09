@@ -11,7 +11,7 @@ In particular, this step presents:
 - How the result informs the `repeat:` value to use in subsequent batch experiments
 
 The model file for this step can be found in:
-`Library models/Tutorials/SIRAnalysis/models/SIR_Stochanalysis.gaml`
+`Tutorials/SIRAnalysis/models/SIR_Stochanalysis.gaml`
 
 ---
 

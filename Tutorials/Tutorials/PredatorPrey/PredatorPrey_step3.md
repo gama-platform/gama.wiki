@@ -141,5 +141,5 @@ my_var <- self action_name (arg1:v1, arg2:v2);
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Predator%20Prey/models/Model%2003.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey%20Tutorial/models/Model%2003.gaml
 ```

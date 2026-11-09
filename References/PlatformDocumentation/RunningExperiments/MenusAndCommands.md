@@ -34,11 +34,11 @@ These are the 4 actions that will be there most of the time:
 * **Highlight**: makes this agent the current "highlighted" agent, forcing it to appear "highlighted" in all the displays that might have been defined.
 * **Kill**: destroys the selected agent and disposes of it. **Use this command with caution**, as it can have undesirable effects if the agent is currently executing its behavior.
 
-If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily (e.g. in the model `Library models/Modeling/Multi-Level Usage/Corridor.gaml`): 
+If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily (e.g. in the model `Demos/Multi-Level Usage/Corridor.gaml`): 
 
 ![Display of random species, when it contains micro-species.](resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png)
 
-If [user commands](DefiningUserInteraction#define-user-command) are defined for a species (for example in the existing model `Library models/Visualization and User Interaction/User Interaction/User Command.gaml`), their individuals' menu will look like the following. Notice that in this model two species have user command:
+If [user commands](DefiningUserInteraction#define-user-command) are defined for a species (for example in the existing model `Recipes/User Interaction/models/User Command.gaml`), their individuals' menu will look like the following. Notice that in this model two species have user command:
 
 1. the simulation agent (2 user commands are defined in the `global` section of the model),
 2. the ants agents (2 user commands defined in the `species` definition section).

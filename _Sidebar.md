@@ -147,7 +147,6 @@
 5. [BDI Agents](BDIAgents)
 6. [Forager RL](ForagerRL)
 7. [SIR Analysis](SIRAnalysis)
-8. [3D Model](ThreeD)
 ---
 ## [Community](Community)
 1. [Team](Team)

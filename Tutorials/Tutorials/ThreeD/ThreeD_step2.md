@@ -93,6 +93,6 @@ output {
 
 ## Complete Model
 
-```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/3D/models/Model%2002.gaml
-```
+The model files of this tutorial are no longer distributed with the GAMA library.
+
+The complete source of each step is given inline above. For ready-to-run 3D examples, see the [Recipes > Visualization](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Visualization) and [Demos > Moving 3D Object](https://github.com/gama-platform/gama/tree/main/gama.library/models/Demos/Moving%203D%20Object) projects of the model library.

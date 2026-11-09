@@ -37,7 +37,7 @@ experiment maths type: gui {
 ```
 Click on Edit button in case of list or map parameters or the color or matrix will open an additional window to modify the parameter value.
 
-The model `Library models > Visualization and User Interaction > GUI Design > Interactive Elements.gaml` exemplifies all the possible way of displaying parameters (and other interactive elements). Even interactive elements (buttons or parameters will a behavior associated with a value change) can be added to the Parameter View.
+The model `Recipes > User Interaction > models > Parameters and Commands.gaml` exemplifies all the possible way of displaying parameters (and other interactive elements). Even interactive elements (buttons or parameters will a behavior associated with a value change) can be added to the Parameter View.
 
 ![All the graphical way of viewing parameters in the simulation perspective.](resources/images/runningExperiments/parameters_all_graphical_elements.png)
 

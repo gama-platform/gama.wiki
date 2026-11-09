@@ -179,5 +179,5 @@ display chart {
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/BDI%20Architecture/models/Tutorial/BDI%20tutorial%205.gaml
+https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%205.gaml
 ```

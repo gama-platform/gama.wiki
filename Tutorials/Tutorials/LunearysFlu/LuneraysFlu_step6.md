@@ -78,5 +78,5 @@ experiment calibration_model type: batch until: time > 2#h repeat: 3 {
 
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Luneray%20flu/models/model6.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model6.gaml
 ```

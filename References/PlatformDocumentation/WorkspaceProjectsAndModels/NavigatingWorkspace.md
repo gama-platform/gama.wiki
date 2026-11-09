@@ -12,27 +12,27 @@ All the projects and models have an icon with a red or green circle on it. This 
 
 ## The Different Categories of Models
 
-In the _Navigator_, models are organized in four different categories: _Models library_, _Plugin models_, _Test models_, and _User models_. This organization is purely logical and does not reflect where the models are actually stored in the workspace (or elsewhere). Whatever their actual location, **model files** need to be stored in **projects**, which may contain also other files (called _resources_) needed for the models to function (such as data files). A project may, of course, contain several model files, especially if they are importing each other, if they represent different models on the same topic, or if they share the same resources.
+In the _Navigator_, projects are organised in seven top-level categories: _Data_, _Demos_, _Library_, _Recipes_, _Tutorials_, _Tests_, and _User_. This organisation is purely logical and does not reflect where the models are actually stored in the workspace (or elsewhere). Whatever their actual location, **model files** need to be stored in **projects**, which may contain also other files (called _resources_) needed for the models to function (such as data files). A project may, of course, contain several model files, especially if they are importing each other, if they represent different models on the same topic, or if they share the same resources.
 
-![The 4 categories of model projects.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
+![The seven categories of model projects.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
 
-### Library models
+The category of a project is derived from the folder that contains it: a plugin that ships models in a `models/<Category>` folder contributes them to the matching category, and any other folder is collected under _Library_. These projects are not copied into the workspace but _linked_ from it: the link is established every time a new workspace is created, and the actual files reside in the plugins of the GAMA application (`gama.library`, `gama.core`, and each plugin that ships examples).
 
-This category represents the models that are shipped with each version of GAMA. They do not reside in the workspace but are considered as _linked_ from it. This link is established every time a new workspace is created. Their actual location is within a plugin (gama.library) of the GAMA application. This category contains 7 main projects in GAMA 1.9, which are further refined in folders and sub-folders that contain model files and resources.
+The content of each category is: 
 
-![Library models expanded.](resources/images/workspaceProjectsAndModels/navigator_library_2_folders_expanded.png)
-
-The 7 main projects on the Library models are:
-
-* **Data**: all these plugins illustrate how to manage data in GAML. This includes how to **import** data (in all the supported formats) into a model, **export** (i.e. save) agents or data in the simulations in files, **clean** data (e.g. clean a road network), get and save data in **databases**, and use **data analysis** operators.
-* **GAML Syntax**: these models have the only goal to illustrate the syntax of the GAML language. This includes how to use the various data structures (list, map, matrix...), architectures, loop, interactions, and conditional structures, or how to schedule agents... 
-* **Model Exploration**: all these models illustrate the various ways to explore models and in particular the various possible experiment (batch, multi-simulations...).
-* **Modeling**: these models provide implementations of various classical difficulties encountered by modelers: how to make agents move (on a graph, a grid...), how to implement decision-making process...
-* **Toy Models**: these models are replications of classical models from the literature, including Sugarscape, Schelling, ants, boids...
-* **Tutorials**: this project contains all the files of the various tutorials (available from the website).
-* **Visualization and User Interaction**: these models illustrate most of the GAMA features in terms of visualization and interactions with the simulation, e.g. the 3D visualization... 
+* **Data**: models about data management. This includes how to **import** data (in all the supported formats) into a model, **export** (i.e. save) agents or data from a simulation to files, **clean** data (e.g. clean a road network), read and write **databases**, and use **data analysis** operators.
+* **Demos**: complete simulations, from classical replications found in the literature (Sugarscape, Schelling, ants, boids, game of life) to more elaborate models, which can be used as a starting point for your own work.
+* **Library**: the projects that are not classified in any of the other categories.
+* **Recipes**: "how to" models. Each one illustrates a single feature of GAML or of the platform in isolation: the various data structures (lists, maps, matrices), statements, loops, interactions and conditional structures, agent scheduling, charts, displays, user interaction. This is where to look when you need to write a specific construct.
+* **Tutorials**: the models that accompany the step-by-step [tutorials](Tutorials) of this wiki.
+* **Tests**: unit tests of the GAML language. They aim at testing each element of the language to check whether it produces the expected result, so as to avoid regressions when the software evolves. [They can be run](ValidationOfModels) from the validation view. Besides the tests shipped with each plugin, this category contains the test projects of the workspace, which are stored in its `Tests` directory. For this reason, no user project can be named `Tests`.
+* **User**: all the projects that have been [created](GamlEditorGeneralities) or [imported](ImportingModels) in the workspace by the user. Each project is either a folder residing in the folder of the workspace (so that it can be located easily from the file system) or a link to a folder located anywhere in the file system (in the case of an import). Any modification (addition or removal of files) made to them in the file system, or using another application, is reflected immediately in the _Navigator_, and vice-versa.
 
 ![Main projects in the Library models.](resources/images/workspaceProjectsAndModels/navigator_models_library_expanded.png)
+
+Model files, although it is by no means mandatory, usually reside in a sub-folder of the project called `models`. Similarly, all the test models are located in the `tests` folder.
+
+![Classical architecture of a project.](resources/images/workspaceProjectsAndModels/navigator_user_expanded.png)
 
 It may happen, on some occasions, that the library of models is not synchronized with the version of GAMA that uses your workspace. This is the case if you use different versions of GAMA to work with the same workspace. In that case, it is required that the library be manually updated. This can be done using the "Update library" item in the contextual menu.
 
@@ -41,26 +41,6 @@ It may happen, on some occasions, that the library of models is not synchronized
 To look up for a particular model in the library, users can use the "Find model..." search bar, which allows looking for models by their title (for example, models containing "BDI" in the example below).
 
 ![Search for models containing BDI in their name.](resources/images/workspaceProjectsAndModels/navigator_menu_search.png)
-
-### Plugin models
-
-This category represents the models that are related to a specific plugin (additional or integrated by default). The corresponding plugin is shown between parenthesis.
-
-![List of the projects available in the Plugin models category](resources/images/workspaceProjectsAndModels/navigator_plugin_models.png)
-
-When you [add an additional plugin extending the GAML language](InstallingPlugins) is added, a new project can be added to this category.
-
-## Test models
-
-These models are unit tests for the GAML language: they aim at testing each element of the language to check whether they produce the expected result. The aim is to avoid regression after evolutions of the software. [They can be run](ValidationOfModels) from the validation view.
-
-### User models
-
-This category regroups all the projects that have been [created](GamlEditorGeneralities) or [imported](ImportingModels) in the workspace by the user. Each project can be actually a folder that resides in the folder of the workspace (so they can be easily located from within the filesystem) or a link to a folder located anywhere in the filesystem (in case of a project importation). Any modification (addition, removal of files...) made to them in the file system (or using another application) is immediately reflected in the _Navigator_ and vice-versa.
-
-Model files, although it is by no means mandatory, usually reside in a sub-folder of the project called `models`. Similarly, all the test models are located in the `tests` folder.
-
-![Classical architecture of a project.](resources/images/workspaceProjectsAndModels/navigator_user_expanded.png)
 
 ## Inspect Models
 

@@ -9,7 +9,7 @@ In particular, this step presents:
 - How to read the report and combine results across all three methods
 
 The model file for this step can be found in:
-`Library models/Tutorials/SIRAnalysis/models/SIR_Betad.gaml`
+`Tutorials/SIRAnalysis/models/SIR_Betad.gaml`
 
 ---
 

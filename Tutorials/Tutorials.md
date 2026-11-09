@@ -10,6 +10,7 @@ We propose some tutorials that are designed to allow modelers to become progress
 * Luneray's flu
 * Incremental Model
 * BDI architecture
+* Forager RL (reinforcement learning)
 * SIR analysis
 
 ## [Predator Prey tutorial](PredatorPrey)

@@ -110,11 +110,11 @@ The following illustrations are taken from the model library provided with the G
 
 The aim of this model is to couple the two existing models: Flood Simulation and Evacuation.
 
-Toy Models/Evacuation/models/continuous_move.gaml
+[Demos/Evacuation/models/Continuous Move.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Evacuation/models/Continuous%20Move.gaml)
 
 ![Co-modeling example: the evacuation model.](resources/images/comodel/continuous_move_model_display.png)
 
-Toy Models/Flood Simulation/models/Hydrological Model.gaml
+[Demos/Flood Simulation/models/Hydrological Model.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Flood%20Simulation/models/Hydrological%20Model.gaml)
 
 ![Co-modeling example: the flood model.](resources/images/comodel/hydro_model_display.png)
 

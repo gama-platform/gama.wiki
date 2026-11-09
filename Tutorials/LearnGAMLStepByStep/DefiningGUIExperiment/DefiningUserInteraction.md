@@ -106,7 +106,7 @@ When running this model, you will first have to input a number:
 
 ![images/input_cmd.png](resources/images/definingGUIExperiment/input_cmd.png)
 
-A working example has also been given in the models library under **Library models -> Visualization and User Interaction -> User Interaction -> models -> User input.gaml**
+A working example has also been given in the models library under **Recipes -> User Interaction -> models -> User input.gaml**
 
 ## User Control Architecture
 

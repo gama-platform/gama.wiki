@@ -528,9 +528,9 @@ A new top-level `recipes/` folder has been introduced alongside the existing `mo
 
 | Model | Description |
 |---|---|
-| [Classes - 01 to 05 + Showcase](https://github.com/gama-platform/gama/tree/260f9b0584/gama.library/recipes/Define%20Classes) | Class system examples (same series as in models/Recipes). |
-| [Experiment and simulation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/recipes/Define%20Experiments/Experiment%20and%20simulation.gaml) | Relationship between experiments and simulations. |
-| [Multi-simulation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/recipes/Define%20Multiple%20Simulations/Multi-simulation.gaml) | Run multiple independent simulations in one model. |
-| [Attribute access](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/recipes/Define%20Species/Attribute%20access.gaml) | Accessing attributes across species. |
-| [Mirror species](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/recipes/Define%20Species/Mirror%20species.gaml) | Basic mirror species usage. |
-| [Mirror species - creation and death](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/recipes/Define%20Species/Mirror%20species%20-%20creation%20and%20death%20of%20agents.gaml) | Mirror species tracking agent lifecycle. |
+| [Classes - 01 to 05 + Showcase](https://github.com/gama-platform/gama/tree/260f9b0584/gama.library/models/Recipes/Define%20Classes) | Class system examples (same series as in models/Recipes). |
+| [Experiment and simulation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Experiments/Experiment%20and%20simulation.gaml) | Relationship between experiments and simulations. |
+| [Multi-simulation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Simulations/Multi-simulation.gaml) | Run multiple independent simulations in one model. |
+| [Attribute access](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Species/Attribute%20access.gaml) | Accessing attributes across species. |
+| [Mirror species](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Species/Mirror%20species.gaml) | Basic mirror species usage. |
+| [Mirror species - creation and death](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Species/Mirror%20species%20-%20creation%20and%20death%20of%20agents.gaml) | Mirror species tracking agent lifecycle. |

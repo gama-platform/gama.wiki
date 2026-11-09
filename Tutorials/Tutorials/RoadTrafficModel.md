@@ -1,6 +1,6 @@
 # Road Traffic
 
-This tutorial has for goal to present the use of GIS data and complex geometries. In particular, this tutorial shows how to load gis data, to agentify them and to use a network of polylines to constraint the movement of agents. All the files related to this tutorial (shapefiles and models) are available in the Library models (`Tutorials`, `Road Traffic`).
+This tutorial has for goal to present the use of GIS data and complex geometries. In particular, this tutorial shows how to load gis data, to agentify them and to use a network of polylines to constraint the movement of agents. All the files related to this tutorial (shapefiles and models) are available in the model library (`Tutorials` > `Road Traffic`).
 
 If you are not familiar with agent-based models or GAMA, we advise you to have a look at the [prey-predator](PredatorPrey) model first.
 

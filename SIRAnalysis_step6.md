@@ -10,7 +10,7 @@ In particular, this step presents:
 - How to read and interpret the report file produced by GAMA
 
 The model file for this step can be found in:
-`Library models/Tutorials/SIRAnalysis/models/SIR_Sobol.gaml`
+`Tutorials/SIRAnalysis/models/SIR_sobol.gaml`
 
 ---
 

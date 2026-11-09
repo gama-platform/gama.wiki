@@ -43,5 +43,5 @@ global {
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Road%20Traffic/models/Model%2007.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Road%20Traffic/models/Model%2007.gaml
 ```

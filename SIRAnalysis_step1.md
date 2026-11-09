@@ -10,7 +10,7 @@ In particular, this step presents:
 - How to track global output metrics
 
 The model file for this step can be found in:
-`Library models/Tutorials/SIRAnalysis/models/SIR.gaml`
+`Tutorials/SIRAnalysis/models/SIR.gaml`
 
 ---
 
