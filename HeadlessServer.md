@@ -100,6 +100,7 @@ It is triggered by sending a json object formatted as follows to the server:
     "runtime": "<runtime: boolean>",  //optional, boolean, defaults to true
     "parameters": "<params[]>",       //optional, used to initialize experiment variable
     "until": "<end_condition>",       //optional
+    "seed": <experiment_seed>,      //optional
   }
 ```
 The `model` parameter indicates the path of the experiment file on the server's file-system, and `experiment` is the actual name of the experiment to run.
@@ -123,6 +124,8 @@ The value of `parameters` should be formatted as follows:
 ```
 
 You can also add an ending condition to your simulation with the parameter `until`, the condition must be expressed in gaml.
+
+To generically set the simulation seed, it is advised to use the `seed` parameter instead of using an `expression` command after loading, as some operations relying on randomness may be present in the code executed at load time. If the model sets its own seed in the declarations/init code, then this later value will be applied, so this doesn't guaranty the seed value once load is done.
 
 #### Answer from gama-server
 If the loading process went well (the `type` field in the answer has a value of `CommandExecutedSuccessfully`), the `content` field of the response json sent by gama-server after processing this command will directly contain the `experiment_id` value stored as a string.
@@ -246,9 +249,10 @@ It is triggered by sending a json object formatted as follows to the server
   "exp_id": "<experiment_id>",
   "parameters": "<params>", //optional
   "until": "<end_condition>", //optional
+  "seed": "<experiment_seed>", //optional
 }
 ```
-Just like for the `load` command, the `parameters` and the `until` parameters are optional and must follow the same formatting.
+Just like for the `load` command, the `parameters`, `until` and `seed` parameters are optional and must follow the same formatting.
 
 #### Answer from gama-server
 
