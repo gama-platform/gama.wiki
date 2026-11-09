@@ -31,34 +31,29 @@ Each display provides several buttons to manipulate the display (from left to ri
 * **Toggle fullscreen ESC**: when pressed, the current view will be displayed in fullscreen. To exit this mode, press `ESC` key.
 * **Browse through all displayed agents**: when pressed [a browse view will be open](InspectorsAndMonitors#agent-browser). Only the species displayed can be browsed.
 
-
 ![Java2D display.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
 In addition to these commands, the contextual menu on the display provides three more commands (in "Presentation"):
-
 
 * **Toggle overlay**: display/hide a semi-transparent toolbar on the bottom of the display, showing the coordinates of the mouse, the zoom, the number of fps (frame per second) of the simulation, and a scale (taking into account the zoom level).
 * **Toggle toolbar**: display/hide the toolbar on the top of the display.
 * **Background**: Change the background color.
 
-
 When the View is displayed in **fullscreen mode**, the toolbar is now located in the bottom of the View and contain in addition to the previously detailed toolbar, the toggle side-control, and overlay controls and [controls of the experiment (run, pause, step...)](MenusAndCommands).
 
 ![Toolbar in a fullscreen mode display.](resources/images/runningExperiments/displays_fullscreen_toolbar.png)
-
 
 ## 3D displays
 
 The 3D displays offer all the features provided by 2D displays, but in a 3D environment:
   * same behaviors with left-click, right-click and wheel than in the 2D displays.
-  * `command` pressed (on Mac OS) or `Ctrl` (on Windows and Linux) + `Left-Click` pressed + mouse move: it controls the camera and modify its location/target/orientation.  
+  * `command` pressed (on Mac OS) or `Ctrl` (on Windows and Linux) + `Left-Click` pressed + mouse move: it controls the camera and modify its location/target/orientation.
 
 It opens many ways to visualize and understand your simulation(s) with most of the classical features provided by a 3D environment. More details and illustrations of those features can be found [here](Defining3DDisplays)
 
 Any 3D display has the same menu and buttons as the classical 2D displays. Nevertheless, the sidebar provides more options to manage camera and other options related to 3D displays management.
 
 ![Opengl display.](resources/images/runningExperiments/displays_opengl.png)
-
 
 ### Camera commands
 

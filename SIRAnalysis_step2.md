@@ -40,8 +40,8 @@ global {
 }
 ```
 
-> **Note:** `nb_infected` is already updated each step by the `update_counts` reflex 
-> defined in step 1. The two reflexes are independent - GAMA executes all reflexes whose 
+> **Note:** `nb_infected` is already updated each step by the `update_counts` reflex
+> defined in step 1. The two reflexes are independent - GAMA executes all reflexes whose
 > `when:` condition is true at each step, in the order they are declared.
 
 ---
@@ -142,5 +142,5 @@ experiment SIR_gui type: gui {
 
 ## What's next?
 
-In [Step 3](SIRAnalysis_step3), we add a **batch experiment** to the model and use 
+In [Step 3](SIRAnalysis_step3), we add a **batch experiment** to the model and use
 **Latin Hypercube Sampling** to systematically explore the five-dimensional parameter space and save the results to a CSV file.

@@ -34,47 +34,47 @@ Once your species has the moving skill, it earns automatically the following att
 #### **`follow`**
 moves the agent along a given path passed in the arguments.
 
-* returns: path 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`path`** (path): a path to be followed. 			
-* **`move_weights`** (map): Weights used for the moving. 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false)  
-	 
+* returns: path
+* **`speed`** (float): the speed to use for this move (replaces the current value of speed)
+* **`path`** (path): a path to be followed.
+* **`move_weights`** (map): Weights used for the moving.
+* **`return_path`** (boolean): if true, return the path followed (by default: false)
+
 #### **`goto`**
 moves the agent towards the target passed in the arguments.
 
-* returns: path 			
-* **`target`** (agent,point,geometry): the location or entity towards which to move. 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`on`** (graph): graph that restrains this move 			
-* **`recompute_path`** (boolean): if false, the path is not recompute even if the graph is modified (by default: true) 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false) 			
-* **`move_weights`** (map): Weights used for the moving.  
-	 
+* returns: path
+* **`target`** (agent,point,geometry): the location or entity towards which to move.
+* **`speed`** (float): the speed to use for this move (replaces the current value of speed)
+* **`on`** (graph): graph that restrains this move
+* **`recompute_path`** (boolean): if false, the path is not recompute even if the graph is modified (by default: true)
+* **`return_path`** (boolean): if true, return the path followed (by default: false)
+* **`move_weights`** (map): Weights used for the moving.
+
 #### **`move`**
 moves the agent forward, the distance being computed with respect to its speed and heading. The value of the corresponding variables are used unless arguments are passed.
 
-* returns: path 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`heading`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2) 			
-* **`bounds`** (geometry,agent): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry  
-	 
+* returns: path
+* **`speed`** (float): the speed to use for this move (replaces the current value of speed)
+* **`heading`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2)
+* **`bounds`** (geometry,agent): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry
+
 #### **`wander`**
 Moves the agent towards a random location at the maximum distance (with respect to its speed). The heading of the agent is chosen randomly if no amplitude is specified. This action changes the value of heading.
 
-* returns: void 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`amplitude`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2) 			
-* **`bounds`** (agent,geometry): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry  
-	 
+* returns: void
+* **`speed`** (float): the speed to use for this move (replaces the current value of speed)
+* **`amplitude`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2)
+* **`bounds`** (agent,geometry): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry
+
 #### **`wander_3D`**
 Moves the agent towards a random location (3D point) at the maximum distance (with respect to its speed). The heading of the agent is chosen randomly if no amplitude is specified. This action changes the value of heading.
 
-* returns: path 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`amplitude`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2) 			
-* **`z_max`** (int): the maximum altitude (z) the geometry can reach 			
-* **`bounds`** (agent,geometry): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry	
+* returns: path
+* **`speed`** (float): the speed to use for this move (replaces the current value of speed)
+* **`amplitude`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2)
+* **`z_max`** (int): the maximum altitude (z) the geometry can reach
+* **`bounds`** (agent,geometry): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry
 
 ### Other skills
 
@@ -85,11 +85,11 @@ This is the list of built-in skills:
 
 ### Example
 
-We can now build a model using the skill moving. Let's design 2 species, one is "species_red", the other is "species_green". 
+We can now build a model using the skill moving. Let's design 2 species, one is "species_red", the other is "species_green".
 Species_green agents are moving randomly with a certain speed and a certain heading.
 Species_red agents wait for a species_green agent to be in a certain range of distance. Once it is the case, the agent move toward the species_green agent. A line link the red_species agent and its target.
 
-![images/green_and_red_species.png](resources/images/manipulateBasicSpecies/green_and_red_species.png) 
+![images/green_and_red_species.png](resources/images/manipulateBasicSpecies/green_and_red_species.png)
 
 Here is an example of implementation:
 

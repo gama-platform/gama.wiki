@@ -14,7 +14,7 @@ In batch mode, the top information bar displays 3 distinct information (instead 
 
 ## Batch UI
 
-The parameters view is also a bit different in the case of a Batch UI: 
+The parameters view is also a bit different in the case of a Batch UI:
 
 * it shows both the parameters of the experiment, with a distinction between the ones that will be explored and the ones that will not.
 * it also shows the state of the exploration. The provided information will depend on [the exploration method](ExplorationMethods#exhaustive-exploration-of-the-parameter-space).
@@ -49,4 +49,3 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
 ```
 
 ![The batch UI for a genetic exploration method.](resources/images/runningExperiments/batch_Parameters_pane_genetic.png)
-

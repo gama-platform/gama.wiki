@@ -1,10 +1,8 @@
 # Luneray's flu
 
-
-This tutorial has for goal to introduce how to build a model with GAMA and to use GIS data and graphs. In particular, this tutorial shows how to write a simple GAMA model (the structure of a model, the notion of species...) load gis data, to agentify them and to use a network of polylines to constraint the movement of agents. All the files related to this tutorial (shapefiles and models) are available [here](resources/other/models/Luneray_flu.zip). 
+This tutorial has for goal to introduce how to build a model with GAMA and to use GIS data and graphs. In particular, this tutorial shows how to write a simple GAMA model (the structure of a model, the notion of species...) load gis data, to agentify them and to use a network of polylines to constraint the movement of agents. All the files related to this tutorial (shapefiles and models) are available [here](resources/other/models/Luneray_flu.zip).
 
 The importation of models is described [here](ImportingModels).
-
 
 ## Model Overview
 The model built in this tutorial concerns the flu spreading in the city of Luneray (Normandie, France).
@@ -25,10 +23,10 @@ Some data collected concerning Luneray and the disease:
 From the data collected, we made some modeling choice:
 
 * Simulation step: 5 minutes
-* People are moving on the roads from building to building 
+* People are moving on the roads from building to building
 * People use the shortest path to move between buildings
 * All people move at a constant speed
-* Each time, people arrived at a building they are staying a certain time 
+* Each time, people arrived at a building they are staying a certain time
 * Infected people are never cured
 
 ## Step List
@@ -41,4 +39,3 @@ This tutorial is composed of 6 steps corresponding to 6 models which are increme
 1. [Use of a graph to constraint the movements of people](LuneraysFlu_step4)
 1. [Definition of 3D displays](LuneraysFlu_step5)
 1. [Exploration of the model](LuneraysFlu_step6)
-

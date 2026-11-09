@@ -2,14 +2,12 @@
 
 This 11th step illustrates how to save data in a text file.
 
-
 ## Formulation
 
 * At each simulation step, write in a text file:
   * The time step
   * The number of prey and predator agents
   * The min and max energy of the prey and predator agents
-
 
 ## Model Definition
 
@@ -35,7 +33,7 @@ We use this statement (in a global reflex called **`save_result`**) to write:
 
 * The cycle step: use of the **`cycle`** keyword that returns the current simulation step.
 * The number of prey and predator agents: use of `nb_preys` and `nb_predators` variables.
-* The min and max energy of the prey and predator agents: use of **`list min_of expression`** and **`list max_of expression`** keywords. 
+* The min and max energy of the prey and predator agents: use of **`list min_of expression`** and **`list max_of expression`** keywords.
 
 ```
 reflex save_result when: (nb_preys > 0) and (nb_predators > 0){
@@ -48,7 +46,6 @@ reflex save_result when: (nb_preys > 0) and (nb_predators > 0){
 	  to: "results.txt" type: "text" rewrite: (cycle = 0) ? true : false;
 }
 ```
-
 
 ## Complete Model
 

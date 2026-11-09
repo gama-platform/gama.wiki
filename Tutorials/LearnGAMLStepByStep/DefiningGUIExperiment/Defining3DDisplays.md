@@ -15,7 +15,7 @@ The 3D display shares most of the features that the 2D display offers and that a
 
 Most of the 3D features offered by GAMA are illustrated by example models in the model library, under [Recipes > Visualization](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Visualization):
 
-- 3D Model: Creating a simple model with building in 3D from a GIS file extruded in [Building Elevation.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Visualization/models/Building%20Elevation.gaml) 
+- 3D Model: Creating a simple model with building in 3D from a GIS file extruded in [Building Elevation.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Visualization/models/Building%20Elevation.gaml)
 
 ![Building_Elevation.](resources/images/runningExperiments/building_elevation.png)
 
@@ -27,7 +27,7 @@ Most of the 3D features offered by GAMA are illustrated by example models in the
 
 ![camera_definition](resources/images/runningExperiments/camera_definition.png)
 
-- Different point of view can be described on the same simulation and shared by different displays in [Camera Shared Zoom.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Visualization/models/Camera%20Shared%20Zoom.gaml) 
+- Different point of view can be described on the same simulation and shared by different displays in [Camera Shared Zoom.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Visualization/models/Camera%20Shared%20Zoom.gaml)
 
 ![shared_zoom](resources/images/runningExperiments/shared_zoom.png)
 
@@ -39,7 +39,7 @@ Most of the 3D features offered by GAMA are illustrated by example models in the
 
 ![light_vizu](resources/images/runningExperiments/light_vizu.png)
 
-- [Moving 3D Object.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Moving%203D%20Object/models/Moving%203D%20Object.gaml) which shows how to draw a moving object from an OBJ file and how to apply a 3D rotation on it 
+- [Moving 3D Object.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Moving%203D%20Object/models/Moving%203D%20Object.gaml) which shows how to draw a moving object from an OBJ file and how to apply a 3D rotation on it
 
 ![moving_object_vizu](resources/images/runningExperiments/moving_object_vizu.png)
 

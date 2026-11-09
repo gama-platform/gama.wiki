@@ -11,37 +11,30 @@ The "agent_group_follower" goal is to monitor and analyze a group of agent durin
 
 ## Built-in Variable
 
-
-
-
 * **varmap**: All variable that can be analyzed or displayed in a graph.
 
-* **numvarmap**: Numerical variable (on this variable all the aggregator numeric are computed). 
+* **numvarmap**: Numerical variable (on this variable all the aggregator numeric are computed).
 
 * **qualivarmap**: All non numerical variable. Could be used for BDI to analyze beliefs.
 
 * **metadatahistory**: See updateMetaDataHistory. This matrice store all the metadata like getSimulationScope(), getClock().getCycle(), getUniqueSimName(scope), rule, scope.getAgentScope().getName(), this.getName(), this.agentsCourants.copy(scope), this.agentsCourants.size(), this.getGeometry().
 
-
 * **lastdetailedvarvalues**: store all the value (in varmap) for all the followed agent for the last iteration.
 
-
-
-* **averagehistory**: Average value for each of the numvar 
-* **stdevhistory**: Std deviation value for each of the numvar 
-* **minhistory**: Min deviation value for each of the numvar 
+* **averagehistory**: Average value for each of the numvar
+* **stdevhistory**: Std deviation value for each of the numvar
+* **minhistory**: Min deviation value for each of the numvar
 * **maxhistory**: Max deviation value for each of the numvar
 * **distribhistoryparams**: Gives the interval of the distribution described in distribhistory
 * **distribhistory**: Distribution of numvarmap
 
-* **multi_metadatahistory**: Aggregate each metadatahistory for each experiment 
+* **multi_metadatahistory**: Aggregate each metadatahistory for each experiment
 
+## Example
 
-## Example 
+This example is based on a toy model which is only composed of wandering people. In this example we will use GamAnalyzer to follow the agent people.
 
-This example is based on a toy model which is only composed of wandering people. In this example we will use GamAnalyzer to follow the agent people. 
-
-### 
+###
 ```
 agent_group_follower peoplefollower;
 ```
@@ -63,8 +56,8 @@ aspect base {
 }
 ```
 
-### expSimGlobalNone 
-The agent_group_follower corresponding to the current iteration and all the already launch experiments are displayed. 
+### expSimGlobalNone
+The agent_group_follower corresponding to the current iteration and all the already launch experiments are displayed.
 ```
 aspect simglobal{
   display_mode <-"simglobal";
@@ -87,7 +80,7 @@ aspect cluster {
 }
 ```
 ### expClusterSimGlobal
-The agent_group_follower (made of different cluster) corresponding to the current iteration and all the already launch experiments are displayed. 
+The agent_group_follower (made of different cluster) corresponding to the current iteration and all the already launch experiments are displayed.
 
 ```
 aspect clusterSimGlobal {

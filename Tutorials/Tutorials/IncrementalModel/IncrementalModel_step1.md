@@ -11,7 +11,6 @@ This first step Illustrates how to write a model in GAMA. In particular, it desc
 
 ![Incremental model 1: display of people agents taking into account the infectious state of the agents.](resources/images/tutorials/Incremental_model1.jpg)
 
-
 ## Model Definition
 
 ### model structure
@@ -27,7 +26,7 @@ More details about the different sections of a GAMA model can be found [here](Mo
 A [species](RegularSpecies) represents a «prototype» of agents: it defines their common properties.
 
 A species definition requires the definition of three different elements:
- 
+
 * the internal state of its agents (attributes)
 * their behavior
 * how they are displayed (aspects)
@@ -42,7 +41,6 @@ In addition to the attributes the modeler explicitly defines, species "inherits"
 * A name (`name`): the identifier of the species.
 * A shape (`shape`): the default shape of the agents to be constructed after the species. It can be _a point, a polygon, etc._.
 * A location (`location`): the centroid of its shape.
-
 
 We will give a variable to `people` agents: `is_infected` (bool):
 ```
@@ -120,7 +118,6 @@ species people skills:[moving]{
 ```
 
 Note that we used the **`ask`** statement. This statement allows to make a remote agent executes a list of statements. We used as well the **`flip`** operator that allows to test a probability.
-
 
 ### global section
 
@@ -230,8 +227,6 @@ experiment main_experiment type: gui{
     }
 }
 ```
-
-
 
 ## Complete Model
 

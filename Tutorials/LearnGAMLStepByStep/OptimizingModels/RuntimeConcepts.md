@@ -29,7 +29,7 @@ The initialization of an attribute can be located at several places in the code;
 
 When an agent is asked to _step_, it means that it is expected to:
 
-1. update its variables (facet `update` in the variable declaration), 
+1. update its variables (facet `update` in the variable declaration),
 2. run its behaviors (reflex, state...),
 3. _step_ its micro-agents (if any).
 
@@ -54,7 +54,6 @@ Notice that using architecture to manage the behavior of agents is only a possib
 
 * redefine the `_step_` action of the species, in order to explicit how the agents will behave,
 * implement no behavior in the species (but only `action`). The execution of agents can thus be controlled from a reflex of the `global` that can control the execution of each of them.
-
 
 ## Schedule Agents
 

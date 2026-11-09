@@ -1,14 +1,12 @@
 # 3. Prey Agent Behavior
 This third step illustrates how to define the behaviors of prey agents and the concept of spatial topology.
 
-
 ## Formulation
 
 * Random movement of the prey agents to a distance of 2 cells (Von Neumann neighborhood).
 * At each step, the prey agents loss energy.
 * At each step, the prey agents eat food if there is food on the cell on which they are localized (with a max of `max_transfer`) and gain energy.
 * If a prey agent has no more energy, it dies.
-
 
 ## Model Definition
 
@@ -136,7 +134,6 @@ do action_name arg1: v1 arg2: v2;
 ```
 my_var <- self action_name (arg1:v1, arg2:v2);
 ```
-
 
 ## Complete Model
 

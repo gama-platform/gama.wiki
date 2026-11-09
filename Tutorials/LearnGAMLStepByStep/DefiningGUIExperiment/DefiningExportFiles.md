@@ -4,15 +4,15 @@
 
 Allows to save data in a file. The type of file can be "shp", "json" and "kml" for vector spatial data (agents and geometries), "asc" and "geotiff" for raster spatial data (grid), "image" for image, "dimacs", "dot", "gexf", "graphml", "gml" and "graph6" for graphs, "text" and "csv". The **`save`** statement can be use in an init block, a reflex, an action or in a user command.
 
-### Facets 
-  * `attributes`, optional, expects any type in [map, list] - Allows to specify the attributes of a shape file or GeoJson file where agents are saved. Can be expressed as a list of string or as a literal map. When expressed as a list, each value should represent the name of an attribute of the shape or agent. The keys of the map are the names of the attributes that will be present in the file, the values are whatever expressions needed to define their value. 
+### Facets
+  * `attributes`, optional, expects any type in [map, list] - Allows to specify the attributes of a shape file or GeoJson file where agents are saved. Can be expressed as a list of string or as a literal map. When expressed as a list, each value should represent the name of an attribute of the shape or agent. The keys of the map are the names of the attributes that will be present in the file, the values are whatever expressions needed to define their value.
   * `crs`, optional, expects any type - the name of the projection, e.g. crs:"EPSG:4326" or its EPSG id, e.g. crs:4326. [Here](http://spatialreference.org) a list of the CRS codes (and EPSG id)
   * `data`, optional, expects any type - the data that will be saved to the file
   * `header`, optional, expects bool - an expression that evaluates to a boolean, specifying whether the save will write a header if the file does not exist
   * `rewrite`, optional, expects bool - a boolean expression specifying whether to erase the file if it exists or append data at the end of it. Only applicable to "text" or "csv" files. Default is true
   * `to`, mandatory, expects string - an expression that evaluates to an string, the path to the file, or directly to a file
-  * `format`, optional, a string representing the format of the output file (e.g. `shp`, `asc`, `geotiff`, `png`, `text`, `csv`). If the file extension is non ambiguous in facet 'to:', this format does not need to be specified. However, in many cases, it can be useful to do it (for instance, when saving a string to a .pgw file, it is always better to clearly indicate that the expected format is 'text'). 
- 
+  * `format`, optional, a string representing the format of the output file (e.g. `shp`, `asc`, `geotiff`, `png`, `text`, `csv`). If the file extension is non ambiguous in facet 'to:', this format does not need to be specified. However, in many cases, it can be useful to do it (for instance, when saving a string to a .pgw file, it is always better to clearly indicate that the expected format is 'text').
+
 ### Usages
 
 * Its simple syntax is:
@@ -47,12 +47,11 @@ save cell to:"../results/grid.asc" format:"asc";
 save cell to:"../results/grid.png" format:"image";
 ```
 
-
 :::info
 
-Relative path are processed from the gaml file where the experiment is located. 
+Relative path are processed from the gaml file where the experiment is located.
 
-This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you are running and not the file you defined it. 
+This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you are running and not the file you defined it.
 
 :::
 
@@ -65,4 +64,3 @@ The use of `save` in `experiment` is mandatory when we want to save a value rela
 ## Autosave
 
 Image files can be exported also through the `autosave` facet of the display, as explained in [this previous part](DefiningDisplaysGeneralities#displays-and-layers).
-

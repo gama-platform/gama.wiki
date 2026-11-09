@@ -6,13 +6,12 @@ We made efforts to make the latest releases of GAMA as easy as possible to insta
 
 GAMA comes in a version for each 3 environments Windows, macOS and Linux packaged in easy to use installers. You simply have to go on the [downloads page](https://gama-platform.org/download) and pick the one for your system.
 
-> For advanced users : 
+> For advanced users :
 > * GAMA provide also some versions without embedded JDK allowing you to download a lighter archive
 >   * This version requires **Java 25 JDK** to be installed on your computer
 > * It's also possible to download these 2 kinds of releases in simple zip archive (i.e. without installers), if you do so, please refer to the [post-installation procedure](#windows-post-installation-setting-only-for-zip-install) at the end of this page
-> 
+>
 > You'll find them on the [Github Release page](https://github.com/gama-platform/gama/releases/latest)
-
 
 ## Install procedure
 
@@ -44,8 +43,6 @@ winget.exe install GamaPlatform.Gama
 ```
 That's it, GAMA is installed on your computer!
 
-
-
 ### Step-by-step macOS
 
 In macOS we have two ways of installing gama: either the regular and user friendly `.dmg` installer, or the command line way with the `homebrew` package manager.
@@ -71,7 +68,6 @@ In macOS we have two ways of installing gama: either the regular and user friend
 1. Install brew on your computer: just follow the instruction from the [website](https://brew.sh/).
 2. Open a terminal
 3. Run the command `brew install gama` or `brew install gama-jdk` for the JDK version
-
 
 ### Step-by-step Linux
 
@@ -105,7 +101,7 @@ echo "deb [trusted=yes] https://ppa.gama-platform.org ./" | tee -a /etc/apt/sour
 ![install in app store](resources/images/Installation/ubuntuinstall.png)
 
 4. You could be asked for your password
-5. Done, you can start GAMA from your computer now 
+5. Done, you can start GAMA from your computer now
 
 > Note: If you need to launch [GAMA Headless](RunningHeadless), GAMA is always installed under `/opt/gama-platform`
 
@@ -129,7 +125,7 @@ You can found all the tags and more detailed documentation on the [Docker Hub](h
 
 ## System Requirements
 
-GAMA requires approximately 540MB of disk space and a minimum of 2GB of RAM (to increase the portion of memory usable by GAMA, please refer to [these instructions](Troubleshooting#Memory_problems)). 
+GAMA requires approximately 540MB of disk space and a minimum of 2GB of RAM (to increase the portion of memory usable by GAMA, please refer to [these instructions](Troubleshooting#Memory_problems)).
 
 ## Windows post-installation setting (only for `zip` install)
 
@@ -138,7 +134,7 @@ To do so, go to your `Gama.exe` file, right click and it and select `properties`
 
 ![image](https://user-images.githubusercontent.com/6374469/226245626-d9e0652d-82e3-445f-839f-a0892dbc4a62.png)
 
-In the new window, check the `Override high DPI scaling behavior` option and select the `System` value. 
+In the new window, check the `Override high DPI scaling behavior` option and select the `System` value.
 
 ![image](https://user-images.githubusercontent.com/6374469/226247023-d233cd47-919b-48cc-804d-000c3d72c8ef.png)
 

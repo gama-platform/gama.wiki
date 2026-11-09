@@ -1,14 +1,11 @@
 # 5. Dynamic weights
 This 5th step illustrates how to obtain the shortest path from a point to another one and to update the weights of an existing graph.
 
-
 ## Formulation
 
 * At initialization, the value of the `destruction_coeff` of the `road` agents will be equal to 1.
 * Add a new parameter: the **`destroy`** parameter that represents the value of destruction when a people agent takes a road. By default, it is equal to 0.02.
 * When a people agent arrive at its destination (home or work), it updates the `destruction_coeff` of the `road` agents it took to reach its destination:  "destruction\_coeff = destruction\_coeff - destroy". Then, the graph is updated.
-
-
 
 ## Model Definition
 
@@ -60,8 +57,6 @@ species people skills: [moving]{
     ...
 }	
 ```
-
-
 
 ## Complete Model
 

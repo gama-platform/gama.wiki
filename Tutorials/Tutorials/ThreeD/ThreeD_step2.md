@@ -1,8 +1,6 @@
 # 2. Moving Cells
 
-
 This second step model adds the **`moving3D`** skill to the `cell` agents and simply makes the `cell` agents move by defining a reflex that will call the action **`move`**. We will also add additional visual information to the display.
-
 
 ## Formulation
 
@@ -11,9 +9,7 @@ This second step model adds the **`moving3D`** skill to the `cell` agents and si
 * Modify **cell** aspect.
 * Add a graphics layer.
 
-
 [![3D tutorial: moving cells in a 3D space.](resources/images/tutorials/3D_model1.png)](http://www.youtube.com/watch?feature=player_embedded&v=_QqUbC0MWRU)
-
 
 ## Model Definition
 
@@ -67,7 +63,6 @@ aspect default {
 }
 ```
 
-
 ### Experiment
 The experiment is the same as the previous one except that we will display the bounds of the environment by using a `graphics` layer.
 
@@ -88,8 +83,6 @@ output {
     }
 }
 ```
-
-
 
 ## Complete Model
 

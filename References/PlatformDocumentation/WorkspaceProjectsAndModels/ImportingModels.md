@@ -69,4 +69,3 @@ This limitation might be removed sometime in the future, however, allowing users
 ## Import from GitHub repository
 
 In the case where the [Git plugin is installed in GAMA](InstallingPlugins#git), projects can be imported from a Git repository, as detailed in [the recipes related to the use of Git in GAMA](Using_Git).
-

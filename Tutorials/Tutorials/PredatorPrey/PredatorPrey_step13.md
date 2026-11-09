@@ -2,13 +2,11 @@
 
 This 13th step illustrates how to explore the model using a batch experiment.
 
-
 ## Formulation
 
 * Addition of a new experiment of type batch.
 * Definition of the parameters to be explored.
 * Definition of the exploration method.
-
 
 ## Model Definition
 
@@ -53,7 +51,7 @@ method tabu maximize: nb_preys + nb_predators iter_max: 10 tabu_list_size: 3;
 
 In a previous step, we introduced the save of results at each step of a simulation. When exploring a model, it could be interesting to save results after each simulation.
 
-To this purpose, we will use again the `save` statement but in a `reflex` of the `experiment` and not a reflex of the model. In **a batch experiment**, the reflexes are executed after all the replications for a single parameter configuration. The built-in `simulations` variable contains all the simulations; we can thus ask them the results we want to save. In addition, we save the parameter values to keep track. 
+To this purpose, we will use again the `save` statement but in a `reflex` of the `experiment` and not a reflex of the model. In **a batch experiment**, the reflexes are executed after all the replications for a single parameter configuration. The built-in `simulations` variable contains all the simulations; we can thus ask them the results we want to save. In addition, we save the parameter values to keep track.
 
 We will use the `save` statement to save the results as a `csv` file (as it is easier to manipulate by analysis software, such as R). We can thus save a list of values:
 
@@ -66,7 +64,6 @@ reflex save_results_explo {
 }
 ```
 This saved for each simulation its `self.nb_predators` and `self.nb_preys`. Note that `self` here is mandatory!
-
 
 ### Deal with the simulation stop
 
@@ -93,12 +90,9 @@ experiment Optimization type: batch repeat: 2 keep_seed: true until: ( time > 20
 }
 ```
 
-
 ## Conclusion
 
 Congratulations, you have completed your first GAMA models! Now, you have enough knowledge to create many models that includes: dynamic grid-based environment, moving and interacting agents and the needed visualization to make good use of your simulation. Feel free to use this knowledge to create your very own models! Or perhaps you want to continue your study with the more advanced [tutorials](Tutorials)?
-
-
 
 ## Complete Model
 

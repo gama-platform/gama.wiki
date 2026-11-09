@@ -29,7 +29,7 @@ The Interface pane gathers all the preferences related to the appearance and beh
   * **Display welcome page**: if true, and if no editors are opened, the [welcome page](Launching#Welcome_Page) is displayed when opening GAMA.
   * **Remember GAMA windows size and position**: if true, the windows size and position will be saved.
   * **Maximize GAMA window**: if true, the GAMA window is open with the maximal dimensions at startup.
-  * **Ask before rebuilding a corrupted workspace**: if true, GAMA will ask if the user want to rebuild a detected corrupted workspace. 
+  * **Ask before rebuilding a corrupted workspace**: if true, GAMA will ask if the user want to rebuild a detected corrupted workspace.
   * **Ask before using a workspace created by another version**: if true, GAMA will ask if the user want to use the workspace detected as generated from another version of GAMA.
    * **Open a model or an experiment at startup**: if true, GAMA display a model or an experiment at startup.
         * **Choose the model to open at startup**: Model to open at startup.
@@ -38,7 +38,7 @@ The Interface pane gathers all the preferences related to the appearance and beh
   * **Break down agents in menu every**: when [inspecting](InspectorsAndMonitors) a large number of agents, this preference sets how many should be displayed before the decision is made to separate the population in sub-menus.
   * **Sort operators menu by**: among [category, name], this preference sets how the operators should be displayed in the menu `"Model" > "Operators"` ([available only in Modeling perspective](GamlEditorToolbar#vocabulary-tools-in-the-menu), when a model editor is active).
   * **Sort colors menu by**: among [RGB value, Name, Brightness, Luminescence], this sets how are sorted the colors in the menu `"Model" > "Colors"` ([available only in Modeling perspective](GamlEditorToolbar#vocabulary-tools-in-the-menu), when a model editor is active).
-  * **Reverse order**: if true, reverse the sort order of colors sets above. 
+  * **Reverse order**: if true, reverse the sort order of colors sets above.
   * **Group colors**: if true, the colors in the previous menu are displays in several sub-menus.
 * **Console**
   * **Max. number of characters to display in the console (-1 means no limit)**
@@ -69,7 +69,7 @@ Most of the settings and preferences regarding editors can also be found in the 
   * **Hide editors when switching to simulation perspectives (can be overridden in the 'layout' statement)**
   * **Applying formatting on save**: if true, every time a model file is saved, its code is formatted.
   * **Save all model files before launching an experiment**
-  * **Drag files and resources as references in GAML files**: a GAML model file is dropped in another file as an import and other resources as the definition of a variable accessing to this resource. 
+  * **Drag files and resources as references in GAML files**: a GAML model file is dropped in another file as an import and other resources as the definition of a variable accessing to this resource.
   * **Ask before saving each file**
 * **Edition**
   * **Automatically close single quotes '..'**
@@ -104,7 +104,7 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Run tests at each start of the platform**
   * **Include user-defined tests in the tests suite**
   * **Only display (in the UI and in headless runs) failed and aborted tests**
-* **Memory**: a given amount of memory (RAM) is allocated to the execution of GAMA (it has to be set in the `Gama.ini` file). The allocated memory size should be chosen in accordance with the requirements of the model that is developed and the other applications running in your OS. 
+* **Memory**: a given amount of memory (RAM) is allocated to the execution of GAMA (it has to be set in the `Gama.ini` file). The allocated memory size should be chosen in accordance with the requirements of the model that is developed and the other applications running in your OS.
   * **Monitor memory and emit a warning if it is low**: a warning will appear during an experiment run when the memory is low.
   * **Trigger warnings when the percentage of available memory is below**
   * **Interval (in seconds) at which memory should be monitored**
@@ -149,7 +149,7 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Apply antialiasing**: if true, displays are drawn using antialiasing, which is slower but renders a better quality of image and text (this setting can be changed on an individual basis dynamically [here](Displays)).
   * **Default background color**: indicates which color to use when none is specified in the [declaration of a display](DefiningDisplaysGeneralities).
   * **Default highlight color**: indicates which color to use for highlighting agents in the displays.
-  * **Default shape of agents**: a choice between `shape` (which represents the actual geometrical shape of the agent) and geometrical operators (`circle`, `square`, `triangle`, `point`, `cube`, `sphere` etc.) as default shape to display agents when no `aspect` is defined. 
+  * **Default shape of agents**: a choice between `shape` (which represents the actual geometrical shape of the agent) and geometrical operators (`circle`, `square`, `triangle`, `point`, `cube`, `sphere` etc.) as default shape to display agents when no `aspect` is defined.
   * **Default size of agents**: what size to use. This expression must be constant.
   * **Default color of agents**: what color to use.
   * **Default font to use in 'draw'**
@@ -188,12 +188,12 @@ These preferences pertain to the use of external libraries or data with GAMA.
   * **Default seed value (0 is undefined)**: the value of this default seed
 * **Optimizations**
   * **Optimize the 'at_distance' operator**: an optimisation that considers the number of elements on each side and changes the loop to consider the fastest case.
-  * **Optimize the path computation operators and goto action (but with possible 'jump' issues)**: when an agent is not already on a path, simplifies its choice of the closest segment to choose and makes it jump directly on it rather than letting it move towards the segment. 
-  * **Tolerance for the comparison of points**: depending on the way they are computed, 2 points who should be the same, could not be equal. This preference allows to be more tolerant in the way points are compared.   
-  * **In-memory shapefile mapping (optimizes access to shapefile data in exchange for increased memory usage)** 
+  * **Optimize the path computation operators and goto action (but with possible 'jump' issues)**: when an agent is not already on a path, simplifies its choice of the closest segment to choose and makes it jump directly on it rather than letting it move towards the segment.
+  * **Tolerance for the comparison of points**: depending on the way they are computed, 2 points who should be the same, could not be equal. This preference allows to be more tolerant in the way points are compared.
+  * **In-memory shapefile mapping (optimizes access to shapefile data in exchange for increased memory usage)**
 * **GIS Coordinate Reference Systems (http://spatialreference.org/ref/epsg/ for EPSG codes)**: settings about CRS to use when loading or saving GIS files
   * **Let GAMA decide which CRS to use to project GIS data**: if true, GAMA will decide which CRS, based on input, should be used to project GIS data. Default is `true` (i.e. GAMA will always try to find the relevant CRS, and, if none can be found, will fall back one the one provided below)
-  * **...or use the following CRS (EPSG code)**: choose a CRS that will be applied to all GIS data when projected in the models. Please refer to http://spatialreference.org/ref/epsg/ for a list of EPSG codes. If the option above is `false`, then the use of this CRS will be enforced in all models.Otherwise, GAMA will first try to find the most relevant CRS and then fall back on this one. 
+  * **...or use the following CRS (EPSG code)**: choose a CRS that will be applied to all GIS data when projected in the models. Please refer to http://spatialreference.org/ref/epsg/ for a list of EPSG codes. If the option above is `false`, then the use of this CRS will be enforced in all models.Otherwise, GAMA will first try to find the most relevant CRS and then fall back on this one.
   * **When no .prj file or CRS is supplied, consider GIS data to be already projected in the CRS**: if true, GIS data that is not accompanied by a CRS information will be considered as projected using the above code.
   * **...or use the following CRS (EPSG code)**: choose a CRS that will represent the default code for loading uninformed GIS data.
   * **When no CRS is provided, save the GIS data with the current CRS**: if true, saving GIS data will use the projected CRS unless a CRS is provided.
@@ -207,7 +207,7 @@ These preferences pertain to the use of external libraries or data with GAMA.
   * **Default starting date of models**: set the default value of the [global variable `starting_date`](ManipulateDates#the-date-variable-type-and-the-use-of-a-real-calendar).
   * **Default time step of models**: define the default duration of a simulation step, i.e. the value of the variable `step` ([by default, it is set to 1s](ManipulateDates#definition-of-the-step-and-use-of-temporal-unity-values)).
 
-## Experimental 
+## Experimental
 
 These features have not been fully tested. Enable them at your own risks.
 

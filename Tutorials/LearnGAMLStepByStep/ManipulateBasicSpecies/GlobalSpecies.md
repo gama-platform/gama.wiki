@@ -2,7 +2,7 @@
 # The global species
 [//]: # (keyword|concept_global)
 
-We will start this chapter by studying a special species: the global species. 
+We will start this chapter by studying a special species: the global species.
 In the global species, you can define the attributes, actions, and behaviors that describe the world agent. There is one unique world agent per simulation: it is this agent that is created when a user runs an experiment and that initializes the simulation through its **init** scope. The global species is a species like others and can be manipulated like them. In addition, the global species automatically inherits from several built-in variables and actions. Note that a specificity of the global species is that all its attributes and actions can be referred to by all agents of the simulation (prefixed by the `world` agent, e.g. `world.shape` refers to the shape of the `world` agent, which is the shape of the environment in which all the other agents evolve).
 
 ## Declaration
@@ -18,7 +18,7 @@ global {
 [//]: # (keyword|concept_torus)
 `global` can use facets, such as the `torus` facet, to make the environment a torus or not (if it is a torus, all the agents going out of the environment will appear on the other side. If it's not, the agents won't be able to go out of the environment). By default, the environment is not a torus.
 
-![images/torus.png](resources/images/manipulateBasicSpecies/torus.png) 
+![images/torus.png](resources/images/manipulateBasicSpecies/torus.png)
 
 ```
 global torus: true {
@@ -44,7 +44,7 @@ geometry shape <- rectangle(10#m,20#m);
 geometry shape <- polygon([{1°m,2°m},{3°m,50°cm},{3.4°m,60°dm}]);
 ```
 
-Note that the final shape of the world will always be a rectangle equal to the envelope of the geometry provided. 
+Note that the final shape of the world will always be a rectangle equal to the envelope of the geometry provided.
 
 nb: There are just examples. Try to avoid mixing dimensions! If no dimensions are specified, it will be meter by default.
 
@@ -164,7 +164,7 @@ global {
 
 [//]: # (keyword|concept_die)
 ### `die`
-* stops the simulation (in fact, it kills the simulation). 
+* stops the simulation (in fact, it kills the simulation).
 ```
 global {
     ...
@@ -185,11 +185,11 @@ global {
 }
 ```
 ### Other actions
-Other built-in actions are defined for the model species, just as in [any other regular species](RegularSpecies#built-in-action). 
+Other built-in actions are defined for the model species, just as in [any other regular species](RegularSpecies#built-in-action).
 
 [//]: # (keyword|concept_init)
 ## The `init` statement
 
-After declaring all the global attributes and defining your environment size, you can define an initial state (before launching the simulation). Here, you normally initialize your global variables, and you instantiate your species. We will see in the next session how to initialize a regular species. 
+After declaring all the global attributes and defining your environment size, you can define an initial state (before launching the simulation). Here, you normally initialize your global variables, and you instantiate your species. We will see in the next session how to initialize a regular species.
 
 [//]: # (endConcept|global_species)

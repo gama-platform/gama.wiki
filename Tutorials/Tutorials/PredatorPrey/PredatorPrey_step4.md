@@ -2,11 +2,9 @@
 
 This fourth step illustrates how to monitor more precisely the simulation. Practically, we will define monitors to follow the evolution of specific variables (or expressions) whereas inspectors allow the user to follow the state of a given agent (or a species).
 
-
 ## Formulation
 
 * Adding of a monitor to follow the evolution of the number of prey agents
-
 
 ## Model Definition
 
@@ -50,8 +48,6 @@ Inspectors allow to obtain information about a species or an agent. There are tw
 * **Agent inspector**: provides information about one specific agent. Also allows to change the values of its variables during the simulation. Available from the Agents menu, by right\_clicking on a display, in the species inspector, or when inspecting another agent. It provides also the possibility to «highlight» the inspected agent.
 
 ![images/inspector.png](resources/images/tutorials/predator_prey_inspector.png)
-
-
 
 ## Complete Model
 

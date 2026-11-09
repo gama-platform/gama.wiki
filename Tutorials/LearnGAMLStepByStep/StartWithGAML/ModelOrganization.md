@@ -50,7 +50,7 @@ Note that neither the imports nor the definition of `global` is mandatory. Only 
 
 While importing a model, every file is concatenated. Therefore, every variable will be processed from the gaml file where the experiment is located.
 
-This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you're starting and not the file you defined it. 
+This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you're starting and not the file you defined it.
 
 :::
 

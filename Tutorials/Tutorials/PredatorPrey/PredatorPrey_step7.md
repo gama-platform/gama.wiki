@@ -1,14 +1,12 @@
 # 7. Agent Aspect
 In this seventh step, we will focus on the display and more specifically the aspects of the agents: how they are represented. It can be a simple shape (circle, square, etc.), an icon, a polygon (see later GIS support).
 
-
 ## Formulation
 
 * Definition of two new aspects for the prey and predator agents:
   * A icon
   * A square with information about the agent energy
 * Use of the **`icon`** aspect as default aspect for the prey and predator agents.
-
 
 ## Model Definition
 
@@ -93,9 +91,6 @@ output {
     }
 }
 ```
-
-
-
 
 ## Complete Model
 

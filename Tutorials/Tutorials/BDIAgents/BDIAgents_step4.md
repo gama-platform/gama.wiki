@@ -15,7 +15,7 @@ The BDI architecture of GAMA gives the possibility to generate emotions and to u
 * _I_: the intensity of the emotion.
 * _D_: the decay of the emotion's intensity.
 
-The BDI architecture of GAMA integrates a dynamic creation of emotions process that will create emotions according to the mental states of the agent. More precisely, twenty emotions can be created: eight emotions related to events, four emotions related to other agents and eight emotions related to actions. 
+The BDI architecture of GAMA integrates a dynamic creation of emotions process that will create emotions according to the mental states of the agent. More precisely, twenty emotions can be created: eight emotions related to events, four emotions related to other agents and eight emotions related to actions.
 
 The complete description of these emotions and their creation rules can be found in [(Bourgais et al., 2017)](https://hal.archives-ouvertes.fr/hal-01573384/document).
 
@@ -45,7 +45,7 @@ global {
 
 ### Emotions and personality
 
-To use emotions (and to activate the automatic emotion generation process), we just have to set the value of the built-in variable `use_emotions_architecture` to true (false by default). In our case, one of the possible desires concerns the predicate `has_gold`, and when an agent fulfill this desire and find a gold nugget (plan `get_gold`), it gets the belief `has_gold`, and the emotion engine automatically creates a `joy` emotion. 
+To use emotions (and to activate the automatic emotion generation process), we just have to set the value of the built-in variable `use_emotions_architecture` to true (false by default). In our case, one of the possible desires concerns the predicate `has_gold`, and when an agent fulfill this desire and find a gold nugget (plan `get_gold`), it gets the belief `has_gold`, and the emotion engine automatically creates a `joy` emotion.
 
 To be able to define the parameter of a BDI agent through the OCEAN model, we have to set the value of the built-in variable `use_personality` to true (false by default). In this model, we chose to use the default value of the _O_, _C_, _E_, _A_ and _N_ variables (default value: 0.5). The interest of using the personality in our case is to allow the emotion engine to give a lifetime to the created emotions (otherwise, the emotions would have an infinite lifetime).
 
@@ -75,4 +75,3 @@ species miner skills: [moving] control: simple_bdi {
 ```gaml reference
 https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%204.gaml
 ```
-

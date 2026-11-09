@@ -4,14 +4,14 @@ This page is an attempt to keep track of all the videos made about/around the GA
 
 ## Introduction to Agent-based modeling
 1. [Modélisation à base d'agents, explorer les futurs possibles](https://www.youtube.com/watch?v=AkCc7XGE-SQ)
-2. [Supporting Climate Change Adaptation Planning and Disaster Risk Reduction with Models: the case of the Vietnamese Mekong Delta - by Alexis Drogoul](https://videos.univ-grenoble-alpes.fr/video/18506-supporting-climate-change-adaptation-planning-and-disaster-risk-reduction-with-models-the-case-of-the-vietnamese-mekong-delta/) 
-3. [Table ronde: Développement urbain & Nouveaux risques (2022) by Phápfrvn](https://www.youtube.com/watch?v=JCxf2AJOJtA) 
+2. [Supporting Climate Change Adaptation Planning and Disaster Risk Reduction with Models: the case of the Vietnamese Mekong Delta - by Alexis Drogoul](https://videos.univ-grenoble-alpes.fr/video/18506-supporting-climate-change-adaptation-planning-and-disaster-risk-reduction-with-models-the-case-of-the-vietnamese-mekong-delta/)
+3. [Table ronde: Développement urbain & Nouveaux risques (2022) by Phápfrvn](https://www.youtube.com/watch?v=JCxf2AJOJtA)
 
 ## Projects using GAMA
 For more details about some of those projects and their scope, visit the [Projects](Projects) page.
 
 1. [Covid19, COMOKIT](https://www.youtube.com/playlist?list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen)
-2. [WANASEA - AWP 2019 - Using Simulations to Design Evacuation Strategies in Case of Flooding (Alexis Drogoul)](https://www.youtube.com/watch?v=JtmKBYPLsUs) 
+2. [WANASEA - AWP 2019 - Using Simulations to Design Evacuation Strategies in Case of Flooding (Alexis Drogoul)](https://www.youtube.com/watch?v=JtmKBYPLsUs)
 3. [WANASEA - AWP 2018 - Some Examples about Environmental and Social Challenges - Alexis Drogoul, IRD](https://www.youtube.com/watch?v=hIYVjPU9VXg)- WANASEA Official
 4. [ANR i-Nondations - Preventing flood risk with decision algorithms](https://www.irit.fr/en/preventing-flood-risk-with-decision-algorithms/)
 5. [LittoSIM : Plateforme de simulation participative](https://www.youtube.com/watch?v=Vlw4dYSy_Kk) - La Rochelle Université
@@ -54,10 +54,9 @@ For more details about some of those projects and their scope, visit the [Projec
 
 ## Videos from users
 ### Tutorial videos
-1. [Introduction to GAMA tutorial series - by ZEnMo Simulations](https://www.youtube.com/watch?v=Tjnx4nndwhg&list=PLdJRSvmO16YVv22Pki7bLnyRe_xsHJVWZ) 
-2. [GAMA Platform Simulation Multi agent - by TutorielGeo, GIS Center](https://www.youtube.com/watch?v=7Sypddu9RBE) 
+1. [Introduction to GAMA tutorial series - by ZEnMo Simulations](https://www.youtube.com/watch?v=Tjnx4nndwhg&list=PLdJRSvmO16YVv22Pki7bLnyRe_xsHJVWZ)
+2. [GAMA Platform Simulation Multi agent - by TutorielGeo, GIS Center](https://www.youtube.com/watch?v=7Sypddu9RBE)
 3. [10 Minute tutorial GAMA Platform  - by GAMA Platform](https://www.youtube.com/watch?v=YGHw1LSzd-E)
-
 
 ### [Srirama Bhamidipati](https://www.youtube.com/@SriramaBhamidipati/featured)
 1. [Agent-Based Modeling with GAMA Platform](https://www.youtube.com/watch?v=MFjS1vO3PJc)
@@ -72,13 +71,13 @@ For more details about some of those projects and their scope, visit the [Projec
 10. [Agent Based Modeling with GAMA Platform, Schelling, GIS](https://www.youtube.com/watch?v=e0lcJffis2Y)
 11. [Srirama Bhamidipati GAMA Live Stream 1/2](https://www.youtube.com/watch?v=iiDz7C9KI2s)
 
-#### GAMA Interface 
+#### GAMA Interface
 1. [Interactive Console in GAMA, GAMA Platform for Agent Based Modeling](https://www.youtube.com/watch?v=GAPFCKCT1q8&list=PLzq1o4btoEVhHdgETfmpYZCKm6VnKSCIp&index=1)
 2. [Search Options inside GAMA Editor - GAMA Platform for Agent Based Modeling](https://www.youtube.com/watch?v=ufaFbuP_Bh4&list=PLzq1o4btoEVhHdgETfmpYZCKm6VnKSCIp&index=2)
 3. [Version Control in GAMA for non-git users: GAMA Platform](https://www.youtube.com/watch?v=kXNQJImSwBQ&list=PLzq1o4btoEVhHdgETfmpYZCKm6VnKSCIp&index=3)
 4. [20 Chart facets in GAMA platform for Agent Based Modeling](https://www.youtube.com/watch?v=jza3JTdQ5ew)
 
-#### GAMA + R 
+#### GAMA + R
 1. [Instructions to Connect R to GAMA on a windows 10 machine, GAMA Platform](https://www.youtube.com/watch?v=w1BYwEgPhzw&list=PLzq1o4btoEVitQZB92A7VmT0bmue2dk2n&index=1)
 2. [Interacting with R in GAMA - gama-platform for Agent Based Modeling](https://www.youtube.com/watch?v=xHXaf0Nrp-4&list=PLzq1o4btoEVitQZB92A7VmT0bmue2dk2n&index=2)
 3. [R examples in GAMA -- gama-platform for Agent Based Modeling](https://www.youtube.com/watch?v=bdOieChOj8I&list=PLzq1o4btoEVitQZB92A7VmT0bmue2dk2n&index=3)
@@ -109,7 +108,7 @@ For more details about some of those projects and their scope, visit the [Projec
 14. [Diffusion Agent Man](https://www.youtube.com/watch?v=W3IU3__ldFg)
 
 ### [Arnaud Grignard](https://www.youtube.com/@arnaudgrignard3785/videos)
-1. [Arnaud Grignard, City Science, Overview](https://www.media.mit.edu/people/agrignar/overview/) 
+1. [Arnaud Grignard, City Science, Overview](https://www.media.mit.edu/people/agrignar/overview/)
 2. [#6 Conférence d’Arnaud Grignard « Simulation participative tangible by Labex IMU (Septembre 2021)](https://www.youtube.com/watch?v=dNhn0YAqu30)
 3. [CityScope Champs Elysées - Pavillon de l'Arsenal - PCA-Stream - MIT Media Lab - CityScience](https://www.youtube.com/watch?v=aRjzyOHHgyY)
 4. [A tangible city simulator: CityScope Lyon - MIT Media Lab - CityScience - EUL - Labex IMU - UdL](https://www.youtube.com/watch?v=V5sqsNWRgEI)
@@ -118,7 +117,7 @@ For more details about some of those projects and their scope, visit the [Projec
 7. [Andorra CityScope Data Observatory - MIT Media Lab - CityScience](https://www.youtube.com/watch?v=fLikAuFvVyg)
 8. [Andorra CityScope Deployment - June 2017 - MIT Media Lab - Changing Places](https://www.youtube.com/watch?v=42hfpzJXhhU)
 9. [Andorra CityScope RNC data visualization - MIT Media Lab](https://www.youtube.com/watch?v=aX6OHyIe8XI)
-10. [CityScope Andorra: A multi-level interactive and tangible agent-based visualization - MIT Media Lab](https://www.youtube.com/watch?v=hdL0aundHL4)1. 
+10. [CityScope Andorra: A multi-level interactive and tangible agent-based visualization - MIT Media Lab](https://www.youtube.com/watch?v=hdL0aundHL4)1.
 11. [CityScope Volpe ABM model - MIT Media Lab CityScience](https://www.youtube.com/watch?v=Xk7u78TTiW8)
 12. [THE ROAD AHEAD: REIMAGINING MOBILITY - The making of CityScope Cooper Hewitt](https://www.youtube.com/watch?v=uk0yfYPgnAM)
 13. [URBAMobility - Gama 1.8 Platform Cooper Hewitt Prototype](https://www.youtube.com/watch?v=6L6TCuCNaSw)
@@ -128,7 +127,6 @@ For more details about some of those projects and their scope, visit the [Projec
 17. [An agent based approach to a multi Employer Housing Market Simulation](https://www.youtube.com/watch?v=Ms6lh36FtK4)
 18. [URBAMobility (Long Version)](https://www.youtube.com/watch?v=iqvK5LcDXwo)
 19. [Radiohead - Agent Based Visualization - Gama 1.8 - MIT Media Lab](https://www.youtube.com/watch?v=Uzzradxx0qU)
-
 
 ### [Pierrick Tranouez](https://www.youtube.com/@PierrickTranouez/featured)
 1. [Saumur: Levee break](https://www.youtube.com/watch?v=PJEwziD5nK4)
@@ -140,9 +138,9 @@ For more details about some of those projects and their scope, visit the [Projec
 
 1. [Séminaire de Carole ADAM - Simulation interactive pour la gestion de crise](https://www.youtube.com/watch?v=t3wOSQ6s6MM)
 2. [GAMA Simulations, SWIFT Project](https://www.youtube.com/playlist?list=PLnXA4ZJHxfMqKhIgzwvXZ995LaRMCYDlR)
-3. [SMART Infrastructure Facility](https://www.youtube.com/watch?v=cblw6XyQ334) 
+3. [SMART Infrastructure Facility](https://www.youtube.com/watch?v=cblw6XyQ334)
 
-### [Rouba Iskandar](https://www.youtube.com/@roubaiskandar4620) 
+### [Rouba Iskandar](https://www.youtube.com/@roubaiskandar4620)
 1. [Agent based simulation in GAMA- Earthquake pedestrian evacuation in a city](https://www.youtube.com/watch?v=mxMCUtgn2Oc)
 2. [Simulation of seismic crisis](https://www.youtube.com/watch?v=CqTyuoY80dE)
 
@@ -164,13 +162,10 @@ For more details about some of those projects and their scope, visit the [Projec
 3. [Effect of Port Attractivity on Goods traffic Thanks to the Simulation of a Logistic System](https://www.youtube.com/watch?v=X8Ooum8n1m8)
 4. [Comparing the effects of two restock strategies on stock shortages](https://www.youtube.com/watch?v=EbeiGwlko5c)
 
-
 ## [Jonatan Almagor](https://www.youtube.com/@jonatanalmagor8535)
 1. [Agent-based model of children's physical activity in an urban environment](https://www.youtube.com/watch?v=RRvnboWudFk)
 2. [Agent-based model of the spread of infectious disease in a hospital](https://www.youtube.com/watch?v=7P9FYbpRGTE)
 
-
 ### Other users' videos
 1. [GAMAVI demo - Edouard A. (july 1, 2010)](https://www.youtube.com/watch?v=htKb5jsUJVg)
 2. [Agent-based model of multi-drone, multi-operator surveillance system in GAMA](https://www.youtube.com/watch?v=IxSaexuccbI)
-

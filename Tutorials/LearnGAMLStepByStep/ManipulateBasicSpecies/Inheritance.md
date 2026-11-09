@@ -104,7 +104,7 @@ species child_species parent: virtual_mother_species {
 
 ## Get all the subspecies from a species
 
-If you declare a `mother` species, you create a `child` agent, then `mother` will return the population of agents `mother` and **not** the population of agents `child`, as it is shown in the following example: 
+If you declare a `mother` species, you create a `child` agent, then `mother` will return the population of agents `mother` and **not** the population of agents `child`, as it is shown in the following example:
 ```
 global {
     init {
@@ -121,7 +121,7 @@ species mother {}
 species child parent: mother {}
 ```
 
-We remind you that `subspecies` is a built-in attribute of the agent. Using this attribute, you can easily get all the subspecies agents of the mother species by writing the following GAML function: 
+We remind you that `subspecies` is a built-in attribute of the agent. Using this attribute, you can easily get all the subspecies agents of the mother species by writing the following GAML function:
 
 ```
 global

@@ -1,7 +1,6 @@
 # 7. Differential Equations
 This step illustrates how to use differential equations.
 
-
 ## Formulation
 We are interested in the spreading of the disease inside the buildings. In order to model it, we will use [differential equations](DifferentialEquations). So, we will need to:
 
@@ -11,8 +10,6 @@ We are interested in the spreading of the disease inside the buildings. In order
 * Add one behavior for buildings for the spreading of the disease.
 
 ![Incremental model 7: final step introducing a mathematical model for disease spread in buildings.](resources/images/tutorials/incremental_model.jpg)
-
-
 
 ## Model Definition
 
@@ -84,10 +81,6 @@ species building {
     ...
 }
 ```
-
-
-
-
 
 ## Complete Model
 

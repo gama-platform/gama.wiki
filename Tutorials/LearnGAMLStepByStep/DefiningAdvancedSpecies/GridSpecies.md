@@ -88,12 +88,12 @@ grid my_grid {
 ```
 
 ### `grid_value`
-The **`grid_value`** built-in variable is used when initializing a grid from grid file (see later). It contains the value stored in the data file for the associated cell. It is also used for the 3D representation of DEM. 
+The **`grid_value`** built-in variable is used when initializing a grid from grid file (see later). It contains the value stored in the data file for the associated cell. It is also used for the 3D representation of DEM.
 
 ### "Missing" attribute
 
 [//]: # (keyword|operator_inside)
-Information that is commonly asked a cell agent is the set of agents located inside it. 
+Information that is commonly asked a cell agent is the set of agents located inside it.
 This information is not stored in the agent, but can be computed using the `inside` operator:
 
 ```
@@ -166,7 +166,7 @@ display MyDisplay type: 3d {
 }
 ```
 
-Another way to display a grid will be to define an aspect in your grid agent (the same way as for a [regular species](RegularSpecies)), and add your grid as a regular species in the display of in your experiment and thus by specifying its aspect: 
+Another way to display a grid will be to define an aspect in your grid agent (the same way as for a [regular species](RegularSpecies)), and add your grid as a regular species in the display of in your experiment and thus by specifying its aspect:
 
 ```
 grid MyGrid {

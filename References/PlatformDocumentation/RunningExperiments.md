@@ -1,9 +1,7 @@
 # Running Experiments
 
-
-
 _Running an experiment_ is the only way, in GAMA, to execute simulations on a model. Experiments can be run in different ways.
-  
+
 1. The first, and most common way, consists in [launching an experiment](LaunchingExperiments) from the Modeling perspective, using the [user interface](ExperimentsUserInterface) proposed by the simulation perspective to run simulations.
 1. The second way, detailed on this [page](Launching), allows to automatically launch an experiment when opening GAMA, subsequently using the same [user interface](ExperimentsUserInterface).
 1. The last way, known as running [headless experiments](RunningHeadless), does not make use of the user interface and allows to manipulate GAMA entirely from the command line.
@@ -14,11 +12,9 @@ All three ways are strictly equivalent in terms of computations (with the except
 1. The second is intended to be used when demonstrating or experimenting a single model.
 1. The last one is useful when running large sets of simulations, especially over networks or grids of computers.
 
-
 ## Generic knowledge to start GAMA Headless
 
-There are two ways to run a GAMA experiment in headless mode: using a dedicated bash wrapper (recommended) or directly from the command line. 
-
+There are two ways to run a GAMA experiment in headless mode: using a dedicated bash wrapper (recommended) or directly from the command line.
 
 ### Bash Wrapper
 The file can be found in the `headless` directory located inside the [GAMA's installed folder](Installation). It is named `gama-headless.sh` on macOS and Linux, or `gama-headless.bat` on Windows.
@@ -35,8 +31,7 @@ The file can be found in the `headless` directory located inside the [GAMA's ins
 		* -c : console mode, the simulation description could be written with the stdin
 		* -t : tunneling mode, simulation description are read from the stdin, simulation results are printed out in stdout
 		* -hpc nb_of_cores : allocate a specific number of cores for the experiment plan
-		* -v : verbose mode. trace are displayed in the console 
-
+		* -v : verbose mode. trace are displayed in the console
 
 * For example (using the provided sample), navigate in your terminal to the `headless` folder inside your GAMA root folder and type:
 
@@ -45,7 +40,6 @@ bash gama-headless.sh samples/predatorPrey.xml outputHeadLess
 ```
 
 As specified in **predatorPrey.xml**, this command runs the prey - predator model for 1000 steps and record a screenshot of the main display every 5 steps. The screenshots are recorded in the directory `outputHeadLess` (under the GAMA root folder).
-
 
 Note that the current directory to run gama-headless command must be $GAMA\_PATH/headless
 

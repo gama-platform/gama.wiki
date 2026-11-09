@@ -12,8 +12,6 @@ The hierarchy of types in GAML (only primitive and complex types are displayed h
 
 ![images/types_hierarchy.png](resources/images/gamlReferences/types_hierarchy.png)
 
-
-
 ## Primitive built-in types
 
 ### bool
@@ -52,7 +50,6 @@ int (234.5) -> 234.
 * **Other declarations:** see string
 * **Example:** see [string operators](Exhaustive-list-of-GAMA-Keywords#strings-related-operators).
 
-
 ## Complex built-in types
 
 Contrarily to primitive built-in types, complex types have often various attributes. They can be accessed in the same way as attributes of agents:
@@ -80,7 +77,6 @@ bool fileTextReadable <- fileText.readable;
 * **Comments:** This datatype is barely used since species name can be directly used as datatypes themselves.
 * **Declaration:** the agent casting operator can be applied to any unknown object to cast it as an agent.
 
-
 ### container
 * **Definition:** a generic datatype that represents a collection of data.
 * **Comments:**  a container variable can be a list, a matrix, a map... Conversely, each list, matrix, and map is a kind of container. In consequence, every container can be used in container-related operators.
@@ -101,7 +97,7 @@ container c  <- list species1;
   * protocol (type = string): the name of the protocol followed by the conversation
   * initiator (type = agent): the agent that has initiated this conversation
   * participants (type = list of agents): the list of agents that participate to this conversation
-  * ended (type = bool): whether this conversation has ended or not 
+  * ended (type = bool): whether this conversation has ended or not
 
 ### dataframe
 * **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-11). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators).
@@ -113,14 +109,14 @@ container c  <- list species1;
   * month (type = int): the month component of the date (1-12)
   * day (type = int): the day component of the date (1-31)
   * hour (type = int): the number of hours in the current day of this date (0-23)
-  * minute (type = int): the number of minutes in the current hour of this date (0-59) 
-  * second (type = int): the number of seconds in the current minute of this date (0-59) 
+  * minute (type = int): the number of minutes in the current hour of this date (0-59)
+  * second (type = int): the number of seconds in the current minute of this date (0-59)
   * day_of_year (type = int): the current day number in the year of this date (1-366)
   * day_of_week (type = int): the index of the day in the current week (with Monday being 1)
   * second_of_day (type = int): the index of seconds in the day of this date (0-86399)
   * minute_of_day (type = int): the index of the minute in the day of this date  (0-1439)
   * week_of_year (type = int): the index of the week in the current year (1-52)
-  * days_in_month (type = int): the number of days in the current month of this date (28-31) 
+  * days_in_month (type = int): the number of days in the current month of this date (28-31)
   * days_in_year (type = int): the number of days in the current year of this date (365-366)
   * leap (type = bool): returns true if the year is a leap year
   * date (type = date): returns a new date object with only the year-month-day components of this date
@@ -148,7 +144,6 @@ container c  <- list species1;
   ```
 * **Note:** date creation format has been defined in an ISO norm. More examples can be found here: [https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns)
 * **See also**: [Date operators](Exhaustive-list-of-GAMA-Keywords#date-related-operators)
-
 
 ### directory
 * **Definition:** a specific file type for directories (folders). Its contents is the list of the file names contained in the directory.
@@ -351,7 +346,6 @@ matrix mat3 <- matrix([["c11","c12","c13"],["c21","c22","c23"]]);
   * unread (type = bool): whether this message is unread or not
   * emission_timestamp (type = int): the emission time stamp of this message (I.e. at what cycle it has been emitted)
   * recention_timestamp (type = int): the reception time stamp of this message (I.e. at what cycle it has been received)
-
 
 ### object
 * **Definition:** an instance of a GAML `class` (introduced in GAMA 2026-11). Contrary to agents, objects are pure data structures: they have no location, no shape and are not scheduled. Objects are created by calling the class constructor: `MyClass my_obj <- MyClass(attr1: value1, attr2: value2);`. See [Classes and Objects](ClassDefinition).
@@ -566,4 +560,3 @@ species drinker {
     }
 }
 ```
-

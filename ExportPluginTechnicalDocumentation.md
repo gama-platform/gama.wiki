@@ -2,14 +2,14 @@
 
 ## Available features
 
-The list of available features contains: 
+The list of available features contains:
 
 - Exporting as a zip file
 - Exporting as a single file native executable using a self extracted archive (except for MacOS)
-- Include the user’s JDK to the export (optional)  
+- Include the user’s JDK to the export (optional)
 - Export one or more experiments
 - Export one or more models
-- Accessed data files through the file("../includes/building.shp") syntax are automatically included in the export if located outside of the GAMA project of the target models 
+- Accessed data files through the file("../includes/building.shp") syntax are automatically included in the export if located outside of the GAMA project of the target models
 - GAMA linked files are handled
 - The exported application has an embedded workspace
 - If exported, user projects are copied in the embedded workspace
@@ -24,10 +24,10 @@ The list of available features contains:
 The entry point of the GAMA platform reads the flag `SIMULATION_ONLY`.
 If it is set to true, the class `StartupModelHelper` is instantiated.
 
-The flags `CORE_DEFAULT_MODEL` and `CORE_DEFAULT_EXPERIMENT` are read to retrieve the default model and experiments stored in the preferences. 
+The flags `CORE_DEFAULT_MODEL` and `CORE_DEFAULT_EXPERIMENT` are read to retrieve the default model and experiments stored in the preferences.
 If multiple experiments are detected, the instantiation triggers a selection menu by calling the method `pickExperiment`.
 
-If experiments are from multiple models, the `CORE_DEFAULT_MODEL` flag is the empty string, and the string value of `CORE_DEFAULT_EXPERIMENT` has the following form : 
+If experiments are from multiple models, the `CORE_DEFAULT_MODEL` flag is the empty string, and the string value of `CORE_DEFAULT_EXPERIMENT` has the following form :
 
 first_experiment@/projectA/models/first_model.gaml#second_experiment@/projectB/models/second_model.gaml
 
@@ -35,7 +35,7 @@ These flags are defined in the preference file located in `/configuration/.setti
 
 `ExportActivator` resolves the path of the active eclipse distribution, and resolves the project in the directory `Embedded_Workspace/`, by searching for `.project` files, and opens them to make sure they are registered in eclipse's resource system.
 
-`StartupModelHelper` handles: 
+`StartupModelHelper` handles:
 - retrieval of the available models and experiments through the flags set by the preferences.
 - experiment selection/switching
 - model compiling
@@ -47,9 +47,9 @@ The same instance of `StartupModelHelper` is accessed throughout the program thr
 
 User interfaces handling export configuration are calling the class `GamaZipBuilder` to create the exported application. `GamaZipBuilder` is the entry point of the export logic. Each export must be bound to a new instance. Every configuration option of the export is an argument passed to its constructor. The configuration happens in the class `ExportProjectAsSimulation` located in the plugin gama.ui.navigator.
 
-`GamaZipBuilder` is : 
+`GamaZipBuilder` is :
 1. resolving the minimal set of needed plugins from the subset of plugins passed as constructor arguments (determined by the dynamic analysis), through static manifest based dependency analysis.
-2. Embedding GAMA’s app files in an archive file, and filtering useless plugins, and directories that are generated on startup (for example configuration/org.eclipse.osgi/ is not included) 
+2. Embedding GAMA’s app files in an archive file, and filtering useless plugins, and directories that are generated on startup (for example configuration/org.eclipse.osgi/ is not included)
 3. The file Gama.ini is edited to set the flags use_global_preference_store and simulation_only to true, and the argument persistState is set to false. If the zipWithJdk field is true, the correct “-vm ./jdk/bin/java” variant (depending on the target OS) is appended to the Gama.ini file.
 4. the following preferences are edited in the export : workspace_path, workspace_remember, startup_model, default_experiment, errors_in_editor, ask_rebuild and ask_outdated
 5. External data files dependencies are resolved
@@ -63,7 +63,7 @@ User interfaces handling export configuration are calling the class `GamaZipBuil
 	*beginning of the file* → `binaries/runner` → `binaries/zipextractor` → `archive.zip` → *end of the file* <br/>
 	Then the binaries/runner file is patched to update elf64 headers and custom metadata.
 
-	b. If the OS is **Windows**, the archive is a **7z** file and is appended to the file `gama.plugin/export/binaries/7zS2.sfx` is such a way : <br/> 
+	b. If the OS is **Windows**, the archive is a **7z** file and is appended to the file `gama.plugin/export/binaries/7zS2.sfx` is such a way : <br/>
 	*beginning of the file* → `binaries/7zS2.sfx` → `archive.zip` → *end of the file*
 
 The class `BundleDependencyAnalyzer` is in charge of the static manifest based dependency analysis, from the jar plugins.
@@ -72,7 +72,7 @@ The class `ArchiveBuilder` exposes high-level methods to manipulate **zip** or *
 
 ## Building a single file executable
 
-On **Windows** and **Linux**, a self extracting archive is built out of the archive made by `GamaZipBuilder`. It consists of a program to which is appended the archive, and which extracts the archive in a temporary directory before launching the entrypoint by itself.  
+On **Windows** and **Linux**, a self extracting archive is built out of the archive made by `GamaZipBuilder`. It consists of a program to which is appended the archive, and which extracts the archive in a temporary directory before launching the entrypoint by itself.
 
 On **Windows**, the solution from **7z** is used, where appending a 7z archive to the `7zS2.sfx` runner is enough, to extract the archive and automatically find the executable <br/>
 https://7-zip.opensource.jp/chm/cmdline/switches/sfx.html
@@ -80,7 +80,7 @@ https://7-zip.opensource.jp/chm/cmdline/switches/sfx.html
 On **Linux**, the solution works the same, but is custom. The executable produced contains 3 components :
 - `binaries/runner`, the entrypoint of the program. It's written in **assembly x64**, assembled with **nasm**.
 	Assembly allows the program to be smaller and reduces the amount of patching required after the concatenation with other components.
-- `binaries/zipextractor`, a small program for extracting the content of a zip archive, written in **golang**. 
+- `binaries/zipextractor`, a small program for extracting the content of a zip archive, written in **golang**.
 	Its only purpose is to be called by `binaries/runner`, because writing the unzip function in assembly would be unnecessarily difficult, and using libraries would complexify the layout of the executable file and memory.
 	```bash
 	usage: zipextractor [-v] <source_file> <destination_dir>
@@ -88,7 +88,7 @@ On **Linux**, the solution works the same, but is custom. The executable produce
 
 The class `ElfPacker` is in charge of patching the native executable produced for **Linux**, by updating the **elf64** headers to correct the new total size of the file, and fill a custom metadata table located at the end of `gama.plugin/export/binaries/runner` and containing **5 strings of 1024 bytes** and **3 integers of 8 bytes**.
 
-These are appended to the file in the following order : 
+These are appended to the file in the following order :
 - String 1 : path to the temporary directory where the zip archive will be extracted
 - String 2: path where `zipextractor` will be written on the file system
 - String 3: path where the archive payload will be written on the file system
@@ -98,7 +98,7 @@ These are appended to the file in the following order :
 - Int 2 : offset to archive in memory (also the zip extractor size)
 - Int 3 : size of the archive
 
-`binaries/runner` : 
+`binaries/runner` :
 1. Creates the directory pointed by the path in *String 1*
 2. Writes the `zipextractor` on the file system at the path pointed by *String 2*
 3. Writes the archive on the file system at the path pointed by *String 3*

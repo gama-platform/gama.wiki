@@ -6,7 +6,6 @@ This third step consists in adding social relation between agents and the possib
 * Definition of the gold miner perceptions with socialization
 * Definition of a new gold miner plan to share information
 
-
 ## Social relationships
 
 The BDI architecture of GAMA allows the modeler to define explicit social relations between agents. Based on the work of [(Svennevig, 2000)](http://www.jbe-platform.com/content/books/9789027299055), a social link with another agent is defined as a tuple <agent, liking, dominance, solidarity, familiarity, trust> with the following elements:
@@ -15,7 +14,7 @@ The BDI architecture of GAMA allows the modeler to define explicit social relati
 * Liking: a real value between -1 and 1 representing the degree of liking with the agent concerned by the link. A value of -1 indicates that the concerned agent is hated, a value of 1 indicates that the concerned agent is liked.
 * Dominance: a real value between -1 and 1 representing the degree of power exerted on the agent concerned by the link. A value of -1 indicates that the concerned agent is dominating, a value of 1 indicates that the concerned agent is dominated.
 * Solidarity: a real value between 0 and 1 representing the degree of solidarity with the agent concerned by the link. A value of 0 indicates no solidarity with the concerned agent, a value of 1 indicates a complete solidarity with the concerned agent.
-* Familiarity: a real value between 0 and 1 representing the degree of familiarity with the agent concerned by the link. A value of 0 indicates no familiarity with the concerned agent, a value of 1 indicates a complete familiarity with the concerned agent. 
+* Familiarity: a real value between 0 and 1 representing the degree of familiarity with the agent concerned by the link. A value of 0 indicates no familiarity with the concerned agent, a value of 1 indicates a complete familiarity with the concerned agent.
 * Trust: a real value between -1 and +1 representing the degree of trust with the agent concerned by th link. A value of -1 indicates a doubt about the agent concerned, a value of 1 indicates a complete trust with the concerned agent.
 
 With this definition, a social relation is not necessarily symmetric. For example, let's take two agents, Alice and Bob, with a social link towards each other. The agent Bob may have a social link <Alice,1,-0.5,0.6,0.8,-0.2> (Bob likes Alice with a value of 1, he thinks he is dominated by Alice, he is solidary with Alice with a value of 0.6, he is familiar with Alice with a value of 0.8 and he doubts about her with a value 0.2) and Alice may have a social link <Bob,-0.2,0.2,0.4,0.5,0.8> (Alice dislikes Bob with a value of 0.2, she thinks she is dominating Bob, she is solidary with Bob with a value of 0.4, she is familiar with Bob with a value of 0.5 and she trusts Bob with a value of 0.5).
@@ -34,7 +33,7 @@ global {
 ```
 
 ### perception
-We add a new perceive statement for the miner agents. This perceive will allow creating a social relation with the miners that are located at a distance lower or equal to `view_dist` to the agent. 
+We add a new perceive statement for the miner agents. This perceive will allow creating a social relation with the miners that are located at a distance lower or equal to `view_dist` to the agent.
 For each of these miner agents, the agents create a new social relation using the **`socialize`** statement with a liking value that depends on the color of the agents: more the agents are close, higher will be the liking value.
 
 ```
@@ -46,7 +45,7 @@ species miner skills: [moving] control: simple_bdi {
 }
 ```
 
-We also modify the perceive statement previously defined in order to add the desire to share information with a strength of 5 if the agent finds a gold mine.	
+We also modify the perceive statement previously defined in order to add the desire to share information with a strength of 5 if the agent finds a gold mine.
 ```
 species miner skills: [moving] control:simple_bdi {
     ...
@@ -86,7 +85,7 @@ species miner skills: [moving] control: simple_bdi {
 ```
 
 ### display
-To show the new social link, we propose to create a new agent used to display these links (the display is done in the global section): 
+To show the new social link, we propose to create a new agent used to display these links (the display is done in the global section):
 ```
 global{
 ...
@@ -140,10 +139,6 @@ experiment{
 
 ## Complete Model
 
-
 ```gaml reference
 https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%203.gaml
 ```
-
-
-  

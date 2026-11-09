@@ -4,13 +4,11 @@
 
 This first step Illustrates how to write a model in GAMA. In particular, it describes how to structure a model and how to define species - that are the key components of GAMA models.
 
-
 ## Formulation
 
 * Definition of the **`prey`** species
 * Definition of a **`nb_preys_init`** parameter
 * Creation of `nb_preys_init` `prey` agents randomly located in the environment (size: 100x100)
-
 
 ## Model Definition
 
@@ -21,15 +19,13 @@ A GAMA model is composed of three types of sections:
 * **`species`** and **`grid`**: these sections define the species of agents composing the model. Grid is defined in the following model step "vegetation dynamic";
 * **`experiment`**: these sections define the execution context of the simulations. In particular, it defines the input (parameters) and output (displays, files...) of a model.
 
-
 More details about the different sections of a GAMA model can be found [here](ModelOrganization).
-
 
 ### Species
 A [species](RegularSpecies) represents a "prototype" of agents: it defines their common properties.
 
 A species definition requires the definition of three different elements:
- 
+
 * the internal state of its agents (attributes)
 * their behavior
 * how they are displayed (aspects)
@@ -75,7 +71,6 @@ species prey {
     }
 } 
 ```
-
 
 ### global section
 
@@ -162,7 +157,6 @@ output {
     }
 }
 ```
-
 
 ## Complete Model
 

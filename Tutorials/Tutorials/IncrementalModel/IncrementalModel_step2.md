@@ -1,7 +1,6 @@
 # 2. Charts
 This step Illustrates how to define monitors and charts in GAMA. In addition, it illustrates how to define a stopping condition for the simulation.
 
-
 ## Formulation
 
 * Definition of new global variables: current\_hour, nb\_people\_infected, nb\_people\_not\_infected, infected\_rate.
@@ -10,10 +9,6 @@ This step Illustrates how to define monitors and charts in GAMA. In addition, it
 * Definition of a stopping condition (when infected rate = 1).
 
 ![Incremental model 2: plot of the disease spread.](resources/images/tutorials/Incremental_model2.png)
-
-
-
-
 
 ## Model Definition
 
@@ -25,7 +20,7 @@ We add 3 new global variables:
 
 * **`nb_people_infected`** (int): nb of people with `is_infected` is `true` (use of the **`list count condition`** operator that count the number of elements of the list for which the condition is true)
 * **`nb_people_not_infected`** (int): `nb_people - nb_people_infected`
-* **`infected_rate`** (float): `nb_people_infected / nb_people` 
+* **`infected_rate`** (float): `nb_people_infected / nb_people`
 
 ```
 global{
@@ -61,7 +56,7 @@ With:
 * `value`: mandatory, its value that will be displayed in the monitor.
 * `refresh`: bool, optional: if the expression is true, compute (default is true).
 
-In this model, we define 2 monitors to follow: (i) the value of the variable `infected_rate`, and (ii) to follow the time in the simulation (we will display the hour day). 
+In this model, we define 2 monitors to follow: (i) the value of the variable `infected_rate`, and (ii) to follow the time in the simulation (we will display the hour day).
 
 As [detailed in the dedicated page](ManipulateDates), GAML language provides a datatype to manage `date` (with second, minute, hour, day, month and year), and compute automatically the date in the simulation from the global variable `starting_date` of the simulation and the `step` value: this value is stored in the `current_date` global variable. To monitor the current hour, we can access to the `hour` attribute of this variable (`current_date.hour`).
 
@@ -120,9 +115,6 @@ experiment main_experiment type: gui{
     }
 }
 ```
-
-
-
 
 ## Complete Model
 

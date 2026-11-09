@@ -1,19 +1,16 @@
 # 8. Complex Behavior
 This eighth step illustrates how to define more complex actions, how to use conditional statements and iterator operators over containers.
 
-
 ## Formulation
 
 * Definition of more complex behaviors for prey and predator agents:
   * The preys agents are moving to the cell containing the highest quantity of food.
   * The predator agents are moving if possible to a cell that contains preys, otherwise to a random cell.
 
-
-
 ## Model Definition
 
 ### parent species
-We modify the `basic_move` reflex of the `generic_species` in order to give the `prey` and `predator` more complex behaviors: instead of choosing a random vegetation cell in the neighborhood, the agents will choose a vegetation cell (still in the neighborhood) thanks to a **`choose_cell`** action. This action will return an empty (`nil`) value in the parent species and will be specialized for each species. 
+We modify the `basic_move` reflex of the `generic_species` in order to give the `prey` and `predator` more complex behaviors: instead of choosing a random vegetation cell in the neighborhood, the agents will choose a vegetation cell (still in the neighborhood) thanks to a **`choose_cell`** action. This action will return an empty (`nil`) value in the parent species and will be specialized for each species.
 
 ```
 species generic_species {
@@ -40,7 +37,7 @@ Note that GAMA offers numerous operators to manipulate lists and containers:
   * `where`: returns a sub-list where all the elements verify the condition defined in the right operand.
   * `first_with`: returns the first element of the list that verifies the condition defined in the right operand.
   * ...
-  
+
 In the case of binary operators, each element (of the first operand list) can be accessed with the pseudo-variable **`each`**.
 
 Thus the `choose_cell` action of the `prey` species is defined by:
@@ -92,7 +89,6 @@ Note there is ternary operator allowing to directly use a conditioned structure 
 condition ? value1 : value2
 ```
 if condition is true, then returns value1; otherwise, returns value2.
-
 
 ## Complete Model
 

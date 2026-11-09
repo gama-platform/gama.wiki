@@ -1,7 +1,6 @@
 # 6. Exploration of the model
 This final step illustrates how to explore the model through the introduction of batch experiments.
 
-
 ## Formulation
 
 * Add an experiment to launch 10 simulations to analyze the sensitivity toward stochasticity.
@@ -33,7 +32,6 @@ experiment test_robustness type: batch until: time > 2#h repeat: 10 {
 
 Experiments are also a kind of species. They can thus have variables and behaviors. Here we use the `simulations` variable that is the list of the 10 simulations (for the 10 replications). In addition, in batch mode, a reflex is executed at the end of all the replication simulations. We can thus create the list of all the `infected_rate` values (with the `collect` operator) and compute the `mean` and `standard_deviation`.
 
-
 ### Exploration
 
 The aim here is to explore the impact of one parameter over the simulations' results. We keep the same indicator. We add the `parameter` to explore the `experiment` and specify the possibility it can take with either the `among` facet or the combination of `min`, `max`, and `step` facets.
@@ -52,7 +50,6 @@ experiment explore_model type: batch until: time > 2#h repeat: 2 {
 ```
 
 In order to do a deeper investigation, in particular with an external tool, it could be useful to save the values in a file. For this purpose, we use the [`save` statement](Statements#save). In our example, we save a list of values in the csv file (`format: "csv"`) specified in the `to` facet.
-
 
 ### Calibration
 
@@ -73,9 +70,7 @@ experiment calibration_model type: batch until: time > 2#h repeat: 3 {
 }
 ```
 
-
 ## Complete Model
-
 
 ```gaml reference
 https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model6.gaml

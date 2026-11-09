@@ -14,7 +14,7 @@ With these restrictions in mind, it is, however, possible to install interesting
 
 ### GUI Installation (Standard Method)
 
-Installing new plugins is a process identical to the one described when [updating GAMA](Updating), with one exception: the _update site_ to enter is normally provided by the vendor of the additional plugin and must be entered instead of GAMA's one in the dialog. 
+Installing new plugins is a process identical to the one described when [updating GAMA](Updating), with one exception: the _update site_ to enter is normally provided by the vendor of the additional plugin and must be entered instead of GAMA's one in the dialog.
 
 Let suppose that we want to install a GAMA plugin developed in order to allow GAMA to ask [R](https://www.r-project.org/) to do some computations. This plugin is developed by the GAMA community, but the installation of any plugin will be similar, **only the address of the update site will change**. To install this plugin, [open the pane to install new plugins](Updating#manual-update): "Help > Install new plugins ... ".
 
@@ -28,9 +28,9 @@ If it is not available, you can simply type the address of the update site in th
 https://updates.gama-platform.org/plugin/<GAMA-VERSION>
 ```
 
-> [!NOTE]  
-> The `<GAMA-VERSION>` should be replaced by the version of GAMA you are using. 
-> 
+> [!NOTE]
+> The `<GAMA-VERSION>` should be replaced by the version of GAMA you are using.
+>
 > For example, if your version is _GAMA **2026-11**_, then the address is this : `https://updates.gama-platform.org/plugin/2026-11`
 
 Among all the plugins, select `RJava` in the category "Optional components of GAMA" and click on "Next >" button.
@@ -60,39 +60,37 @@ For automated deployments, CI/CD pipelines, or when you need to install plugins 
 #### Installation Steps
 
 1. **Locate the dropins folder**
-   
+
    The `dropins` folder is located in your GAMA installation directory:
    - **Windows**: `C:\Program Files\Gama\dropins\` or `<GAMA_INSTALLATION_PATH>\dropins\`
    - **macOS**: `/Applications/GAMA.app/Contents/Eclipse/dropins/`
    - **Linux**: `/opt/gama-platform/dropins/` or `<GAMA_INSTALLATION_PATH>/dropins/`
-   
+
    If the `dropins` folder doesn't exist, create it in the root of your GAMA installation.
 
 2. **Prepare the plugin files**
-   
+
    Eclipse plugins typically consist of two types of JAR files:
    - **Feature JARs**: These files usually have names like `com.example.plugin.feature_1.0.0.jar`
    - **Plugin JARs**: These files usually have names like `com.example.plugin_1.0.0.jar`
-   
-  > [!WARNING]  
+
+  > [!WARNING]
   > You must include **BOTH** the feature JAR and all associated plugin JARs for the plugin to load correctly. Missing either type will result in the plugin not being recognized.
 
 3. **Copy the files to dropins**
-   
+
    Simply place all your jar files in the dropins folder. You should have them like so:
-   
+
    ```
    dropins/
    ├── com.example.plugin.feature_1.0.0.jar
    └── com.example.plugin_1.0.0.jar
    ```
-   
-4. **Restart GAMA**
-   
-   After placing the files, restart GAMA. The platform will automatically scan the dropins folder during startup and load any valid plugins found.
 
+4. **Restart GAMA**
+
+   After placing the files, restart GAMA. The platform will automatically scan the dropins folder during startup and load any valid plugins found.
 
 ## Selected plugins provided by the GAMA community
 
 The update site located at the address `https://updates.gama-platform.org/plugin` contains new plugins for GAMA mainly developed by the GAMA community. **Many of these plugins have been migrated to the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), where the plugins are now maintained as separate repositories.**
-

@@ -18,12 +18,10 @@ These features are implemented in two kinds of components: skill (`SQLSKILL`) an
 
 With an inheritance agent of species `AgentDB` or an agent of a species using `SQLSKILL`, we can query data from relational database to create agents, define the environment, or analyze or store simulation results in RDBMS. The database features help us to have more flexibility in the management of simulation models and analysis of simulation results.
 
-
 ## Description
 
 * **Plug-in**: _irit.gaml.extensions.database_
 * **Author**: TRUONG Minh Thai, Frederic AMBLARD, Benoit GAUDOU, Christophe SIBERTIN-BLANC
-
 
 ## Supported DBMS
 
@@ -41,7 +39,6 @@ We chose to implement 3 main query actions:
 * `select`: that will execute the SELECT SQL queries. It will return a result dataset.
 * `insert`: that will execute the INSERT SQL queries. It will return the number of records that are affected by the SQL query.
 * `executeUpdate`: that can execute any CREATE/INSERT/DROP/DELETE SQL queries (basically all the queries that do not return a dataset. It generalizes the `insert` action.
-
 
 ## SQLSKILL skill
 
@@ -64,10 +61,10 @@ In the actions defined in the `SQLSKILL`, a parameter containing the connection 
   * `dbtype` (mandatory): DBMS type value. Its value is a string. We must use "mysql" when we want to connect to a MySQL. That is the same for "postgres", "sqlite" (ignore case sensitive)
   * `host` (optional): Host name or IP address of data server. It is absent when we work with SQlite.
   * `port` (optional): Port of connection. It is not required when we work with SQLite.
-  * `database`  (mandatory): Name of database. It is the file name including the path when we work with SQLite. 
+  * `database`  (mandatory): Name of database. It is the file name including the path when we work with SQLite.
   * `user` (optional): Username. It is not required when we work with SQLite.
   * `passwd`  (optional): Password. It is not required when we work with SQLite.
-  * `srid` (optional): srid (Spatial Reference Identifier) corresponds to a spatial reference system. This value is specified when GAMA connects to spatial database. If it is absent then GAMA uses spatial reference system defined in _Preferences->External_ configuration. 
+  * `srid` (optional): srid (Spatial Reference Identifier) corresponds to a spatial reference system. This value is specified when GAMA connects to spatial database. If it is absent then GAMA uses spatial reference system defined in _Preferences->External_ configuration.
 
 **Example**: Definitions of connection parameters
 
@@ -159,7 +156,7 @@ list<list> t <- select(params: PARAMS,
 
 **Syntax**:
 
-> _**insert** (params: map<string,string>, into: string, data: any)_ 
+> _**insert** (params: map<string,string>, into: string, data: any)_
 The action creates a connection to a DBMS and executes the insert statement. If the connection or insertion fails then it throws a _GamaRuntimeException_.
 
 * **Return**: int
@@ -242,8 +239,6 @@ int n <- executeUpdate (params: PARAMS,
 // Drop table
 do executeUpdate (params: PARAMS, updateComm: "DROP TABLE registration");
 ```
-
-
 
 ## AgentDB
 
@@ -415,20 +410,18 @@ In GAMA, it is possible to initialize the simulations from data stored in a data
 
 Note that GAMA only supports PostGIS and MySQL as spatial DBMS.
 
-
 ### Define the boundary of the environment from the database
 
 * **Step 1**: specify the SELECT query by declaring a map object with keys as below:
 
   * `dbtype` (mandatory): DBMS type value. Its value is a string. We must use "mysql" when we want to connect to a MySQL. That is the same for "postgres", "sqlite" (ignore case sensitive)
   * `host` (optional): Host name or IP address of data server.
-  * `port` (optional): Port of connection. 
-  * `database`  (mandatory): Name of database.  
-  * `user` (optional): Username. 
-  * `passwd`  (optional): Password. 
-  * `srid` (optional): srid (Spatial Reference Identifier) corresponds to a spatial reference system. This value is specified when GAMA connects to spatial database. If it is absent then GAMA uses spatial reference system defined in _Preferences->External_ configuration. 
+  * `port` (optional): Port of connection.
+  * `database`  (mandatory): Name of database.
+  * `user` (optional): Username.
+  * `passwd`  (optional): Password.
+  * `srid` (optional): srid (Spatial Reference Identifier) corresponds to a spatial reference system. This value is specified when GAMA connects to spatial database. If it is absent then GAMA uses spatial reference system defined in _Preferences->External_ configuration.
   * `select` (mandatory): selection query.
-
 
 **Example**:
 
@@ -451,7 +444,6 @@ geometry shape <- envelope(BOUNDS);
 ```
 
 Note: We can do the same way if we work with MySQL and we must convert Geometry format in GIS database to binary format.
-
 
 ### Create agents from the result of a `select` action
 

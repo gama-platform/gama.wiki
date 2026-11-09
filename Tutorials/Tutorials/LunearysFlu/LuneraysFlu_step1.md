@@ -11,15 +11,12 @@ This first step illustrates how to create simple agents and make them move in th
 * Define the aspect of the people species
 * Add the people species to a display
 
-
-
 ## Model Definition
 
 ### Project and model
-The first step of this tutorial consists of launching GAMA and choosing a workspace, then to define a new project or to import the existing one. For people that do not want to re-write all the models but just to follow the model construction, they can just download the model project here and the follow this [procedure](ImportingModels) to import it into GAMA. For the other, the project and model creation procedures are detailed [here](GamlEditorGeneralities). 
+The first step of this tutorial consists of launching GAMA and choosing a workspace, then to define a new project or to import the existing one. For people that do not want to re-write all the models but just to follow the model construction, they can just download the model project here and the follow this [procedure](ImportingModels) to import it into GAMA. For the other, the project and model creation procedures are detailed [here](GamlEditorGeneralities).
 
 Note that the concepts of workspace and projects are explained [here](WorkspaceProjectsAndModels).
-
 
 ### model structure
 A GAMA model is composed of three types of sections:
@@ -46,14 +43,13 @@ species people {
 }
 ```
 
-In addition, we want to add a new capability to our agent: the possibility to move randomly. For that, we add a specific skill to our people agents. A [skill](AttachingSkills) is a built-in module that provides the modeler a self-contain and relevant set of actions and variables. The [moving](BuiltInSkills#moving) provides the agents with several attributes and actions related to movement. 
+In addition, we want to add a new capability to our agent: the possibility to move randomly. For that, we add a specific skill to our people agents. A [skill](AttachingSkills) is a built-in module that provides the modeler a self-contain and relevant set of actions and variables. The [moving](BuiltInSkills#moving) provides the agents with several attributes and actions related to movement.
 
 ```
 species people skills: [moving]{
     ...
 }
 ```
-
 
 #### Internal state
 An [attribute](RegularSpecies#declaration) is defined as follows: type of the attribute and name. Numerous types of attributes are available: _int (integer), float (floating-point number), string, bool (boolean, true or false), point (coordinates), list, pair, map, file, matrix, agents species, rgb (color), graph, path..._
@@ -66,7 +62,7 @@ In addition to the attributes the modeler explicitly defines, species "inherits"
 * A shape (_shape_): the default shape of the agents to be constructed after the species. It can be _a point, a polygon, etc._
 * A location (_location_): the centroid of its shape.
 
-In our model, we define 2 new attributes to our people agents: 
+In our model, we define 2 new attributes to our people agents:
 
 * **speed** of type float, with for initial value: a random value between 2 and 5 km/h
 * **is_infected** of type bool, with for initial value: false
@@ -147,7 +143,7 @@ In the current model, we define 4 global attributes:
 * nb_people: the number of people that we want to create (init value: 2147)
 * nb_infected_init: the number of people infected at the initialization of the simulation (init value: 5)
 * step: redefine in order to set the duration of a simulation step to 5 minutes.
-* shape: redefine in order to set the geometry of the world to a square of 1500 meters side size. 
+* shape: redefine in order to set the geometry of the world to a square of 1500 meters side size.
 ```
 global {
     int nb_people <- 2147;
@@ -236,7 +232,6 @@ output {
     }
 }
 ```
-
 
 ## Complete Model
 

@@ -13,7 +13,6 @@ experiment exp_title type: batch until: condition {
 }
 ```
 
-
 ## The batch experiment facets
 
 Batch experiments have the following three facets:
@@ -28,7 +27,6 @@ experiment my_batch_experiment type: batch repeat: 5 keep_seed: true until: (cyc
    [exploration method]
 }
 ```
-
 
 ## Action `_step_` and reflexes
 
@@ -233,9 +231,6 @@ experiment explo type:batch until:cycle>50 repeat:10 parallel:10{
 ```
 Which gives us a result that looks something like this:
 ![image](https://user-images.githubusercontent.com/6374469/224968198-bec9c2df-7799-4e0b-ad20-a4b49d819549.png)
-
-
-
 
 ## Parameter sets in parallel
 There is an option in the `Preferences...` menu of Gama to allow multiple replications to be executed in parallel, that is to fully use assigned cores to computation. In that case, `permanent` and `reflex` blocks in the `experiment` will only be triggered once at the end of the whole set of simulations, rather than after each set of replications. Therefor, this option should only be used when doing none GUI batch experiment

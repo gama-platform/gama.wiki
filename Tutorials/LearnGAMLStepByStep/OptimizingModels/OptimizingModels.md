@@ -98,7 +98,6 @@ grid my_grid height: nb_cells width: nb_cells
 | true                  | false              | 5097.77          |
 | true  (default)       | true   (default)   | 5073.43          |
 
-
 ### Parallel execution
 
 The `grid` statement can also specify whether the agents of the grid are computed in parallel, using the facet `parallel`. This could increase (depending on the computation) the execution time.
@@ -125,8 +124,7 @@ A simple test of time performance consists of executing a simple update of an at
 
 | Filed (ms) | Grid with parallel: false (ms) | Grid with parallel: true (ms) |
 |------------|--------------------------------|-------------------------------|
-| 0.015      | 1920                           | 670                           | 
-
+| 0.015      | 1920                           | 670                           |
 
 ## Operators
 
@@ -158,7 +156,6 @@ Below are some performance data. The second method (shuffle and first_with) prov
 | `one_of`       | 450.61             |
 | `first_with`   | 128.48             |
 
-
 #### where / count
 
 It is quite common to want to count the number of elements of a list or a container that verify a condition.
@@ -174,7 +171,7 @@ or using the dedicated `count` operator:
 int n <- my_container count (each.size > 10);
 ```
 
-##### Performance 
+##### Performance
 
 Below are some performance data. We can notice that **both methods have similar results** (showing that `length` operator execution time is very small). The execution is approximately linear with the number of elements of the list.
 
@@ -185,7 +182,6 @@ Below are some performance data. We can notice that **both methods have similar 
 | 10,000             | 4.4532                  | 4.9113         |
 | 100,000            | 53.6059                 | 54.8167        |
 | 1,000,000          | 614.4510                | 602.4465       |
-
 
 ### Spatial operators
 
@@ -203,7 +199,7 @@ This expression is formally equivalent to :
 agent closest_agent <- a_container_containing_agent with_min_of (each distance_to self);
 ```
 
-But `closest_to` is much faster **if the container is large**, as it will query the agents using a spatial index (instead of browsing the whole container). Note that sometimes, when you have a small number of agents, the first syntax will be faster. The same applies to the other operators. 
+But `closest_to` is much faster **if the container is large**, as it will query the agents using a spatial index (instead of browsing the whole container). Note that sometimes, when you have a small number of agents, the first syntax will be faster. The same applies to the other operators.
 
 Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the container. The model creates 1,000,001 agents, chooses 1 randomly, and creates sublists of various sizes among all the other agents.
 
@@ -216,7 +212,7 @@ Below are the results of the execution of the 2 examples above (in average of 10
 | 1,000,000          | 202.15              | 1125.64                             |
 
 In the previous example, we focused on getting the closest agent over a set of agents. But it is common to want to get the closest agent among all the agents of a species. In that case, we can use the species name instead of a container. The species name is, in fact, the population of all the agents of a species. Note that, even if predator and list(predator) are very similar, they are not of the same datatype.
- 
+
 ```gaml
 predator closest_predator <- predator with_min_of (each distance_to self);
 ```
@@ -236,7 +232,6 @@ predator closest_ predator <- predator closest_to self;
 Not only is the syntax clearer, but the speed gain can be phenomenal because, in that case, the list of instances is not used (we just check if the agent is an instance of the left species).
 
 Below are the results of the execution of the 3 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N agents of a species and 1 agent of another species. **We can see that species closest_to is definitely highly more performant than the 2 other approaches.**
-
 
 | Number of Elements | with_min_of / distance_to (avg ms)  | list closest_to (avg ms)  | species closest_to (avg ms)  |
 |--------------------|-------------------------------------|---------------------------|------------------------------|
@@ -489,7 +484,6 @@ Which gives results similar to this:
 
 ![image](https://github.com/user-attachments/assets/6baa35bb-0dc6-4957-bcc8-b59827c3545c)
 
-
 ## Big string manipulation
 
 String manipulation, and especially concatenation (adding two strings together) is harmless for performances in normal condition, but once strings become big enough (thousands of characters), every operation becomes extremely costly. Moreover, the execution time of concatenation seem to be an exponential function of the size of the string.
@@ -611,4 +605,4 @@ Since GAMA 1.9.1, a new skill has been added to implement [threads](BuiltInSkill
 GAMA simulation running mostly on one thread, having some heavy asynchronous operation running in a separate thread could greatly improve the simulation time, for example you can use threads to push the state of your simulation to an external web API every 10 minutes.
 
 > [!Note]
-> Using threads to interact with your simulation could completely break its reproducibility in a similar way as it is explained in [the parallel section](#parallel). 
+> Using threads to interact with your simulation could completely break its reproducibility in a similar way as it is explained in [the parallel section](#parallel).

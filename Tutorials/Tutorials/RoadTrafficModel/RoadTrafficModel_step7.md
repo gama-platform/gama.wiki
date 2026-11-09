@@ -2,12 +2,10 @@
 
 This 7th step illustrates how to select in a list of elements that optimizes a given function.
 
-
 ## Formulation
 
 * Add a new parameter, **`repair_time`**, that is equal to 2.
 * Every **`repair_time`**, the `road` with the highest `destruction_coeff` value is repaired (set its `destruction_coeff` to 1).
-
 
 ## Model Definition
 

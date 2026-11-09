@@ -1,7 +1,7 @@
 [//]: # (startConcept|interaction_between_agents)
 # Interaction between agents
 
-In this part, we will learn how interactions between agents works. We will also present you a bunch of operators useful for your modelling. 
+In this part, we will learn how interactions between agents works. We will also present you a bunch of operators useful for your modelling.
 
 ## The ask statement
 
@@ -85,7 +85,7 @@ species my_specie {
 ## Pseudo-variables
 
 [//]: # (keyword|concept_pseudo_variable)
-Once you are in the `ask` scope, you can use some pseudo-variables to refer to the receiver agent (the one specified just after the ask statement) or the transmitter agent (the agent which is asking). 
+Once you are in the `ask` scope, you can use some pseudo-variables to refer to the receiver agent (the one specified just after the ask statement) or the transmitter agent (the agent which is asking).
 We use the pseudo-variable `self` to refer to the receiver agent, and the pseudo-variable `myself` to refer to the transmitter agent. The pseudo variable `self` can be omitted when calling actions or attributes.
 
 ```
@@ -110,7 +110,7 @@ species speciesB {
 }
 ```
 
-Now, if we introduce a third species, we can write an `ask` statement inside another. 
+Now, if we introduce a third species, we can write an `ask` statement inside another.
 
 ```
 species speciesA {
@@ -182,7 +182,7 @@ To practice those notions, here is a short basic example. Let's build a model wi
 
 Hint: use the operator `polyline` to construct a line. List the points between angle brackets `[` and `]`.
 
-![images/connect_the_neighbors.png](resources/images/manipulateBasicSpecies/connect_the_neighbors.png) 
+![images/connect_the_neighbors.png](resources/images/manipulateBasicSpecies/connect_the_neighbors.png)
 
 Here is one example of implementation:
 

@@ -2,12 +2,10 @@
 
 This second step illustrates how to obtain a random point inside a geometry. We will also define some moving agent called `people`.
 
-
 ## Formulation
 
 * Define a new species of agents: the **`people`** agents. The `people` agents have a point for geometry and are represented by a yellow circle of radius 10m.
 * At initialization, 100 `people` agents are created. Each `people` agent is placed inside a building of type 'Residential' (randomly selected).
-
 
 ## Model Definition
 

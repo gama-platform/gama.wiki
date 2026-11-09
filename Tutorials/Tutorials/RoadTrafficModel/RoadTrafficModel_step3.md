@@ -2,7 +2,6 @@
 
 This third step presents how to create a road system from GIS data. More precisely, it shows how to build a graph from a list of polylines and to constrain the movement of an agent according to this graph.
 
-
 ## Formulation
 
 * For each `people` agent, definition of 2 new attributes: `living_place` (building of type 'Residential') and `working_place` (building of type 'Industrial').
@@ -11,8 +10,6 @@ This third step presents how to create a road system from GIS data. More precise
 * For each `people` agent: define a speed. The speed will be randomly defined between 1 km/h (`min_speed`) and 5 km/h (`max_speed`).
 * The `people` agents move along the road, taking the shortest path.
 * All the previously introduced values will be defined in global attributes.
-
-
 
 ## Model Definition
 
@@ -42,7 +39,7 @@ species people skills: [moving]{
 }
 ```
 
-We define two reflexes that allow to change the `objective` (and `the_target`) of the agent at the `start_work` and `end_work` hours. Concerning `the_target` value, we choose a random point in the objective building (`working_place` or `living_place`) by using the **`any_location_in`** operator. The attribute `current_date` is a built-in global attribute of type `date` that is automatically incremented from the `starting_date` of the simulation by `step` value. 
+We define two reflexes that allow to change the `objective` (and `the_target`) of the agent at the `start_work` and `end_work` hours. Concerning `the_target` value, we choose a random point in the objective building (`working_place` or `living_place`) by using the **`any_location_in`** operator. The attribute `current_date` is a built-in global attribute of type `date` that is automatically incremented from the `starting_date` of the simulation by `step` value.
 
 ```
 species people skills: [moving]{  
@@ -141,10 +138,6 @@ We randomly assign one working place and one house to each `people` agent. To si
     ...
     }
 ```
-
-
-
-
 
 ## Complete Model
 

@@ -46,7 +46,7 @@ species my_species {
 }
 ```
 
-All those built-in attributes are attributes of an agent (an instance of a species). 
+All those built-in attributes are attributes of an agent (an instance of a species).
 
 Notice that the `world` agent is also an agent! It has all the built-in attributes declared above. The world agent is defined inside the `global` scope. From the `global` scope then, you can for example access to the center of the envelope of the world shape:
 
@@ -184,7 +184,7 @@ species my_species {
 }
 ```
 
-In the experiment block, you have to tell the program [to display a particular species with a particular aspect](DefiningDisplaysGeneralities) (nb: you can also choose to display your species with several aspects in the same display). 
+In the experiment block, you have to tell the program [to display a particular species with a particular aspect](DefiningDisplaysGeneralities) (nb: you can also choose to display your species with several aspects in the same display).
 
 ```
 experiment my_experiment type: gui {
@@ -203,8 +203,8 @@ Now there is only one thing missing to display our agent: we have to instantiate
 [//]: # (keyword|statement_create)
 As already said quickly in the last session, the instantiation of the agents is most often in the `init` scope of the `global` species (this is not mandatory of course. You can instantiate your agents from an action/behavior of any species). Use the statement [`create`](Statements#create) to instantiate an agent:
 
-* The first element given to the `create` statement (i.e. the facet `species`) is used to specify which species you want to instantiate. 
-* The facet `number` is used to tell how many agents you want to create. 
+* The first element given to the `create` statement (i.e. the facet `species`) is used to specify which species you want to instantiate.
+* The facet `number` is used to tell how many agents you want to create.
 * The facet `with` is used to specify some default values for some attributes of your instance. For example, you can specify the location.
 
 ```

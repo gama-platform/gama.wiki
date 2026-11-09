@@ -1,7 +1,6 @@
 # 1. Skeleton model
 This first step consists in defining the skeleton model with the gold mines and the gold market.
 
-
 ## Formulation
 
 * Definition of the gold mine species
@@ -13,7 +12,7 @@ This first step consists in defining the skeleton model with the gold mines and 
 
 ### species
 In this first model, we have to define two species of agents: the **`gold_mine`** agents and the **`market`** ones. These agents will not have a particular behavior, they will just be displayed.
-For the gold mine species, we define a new attribute: **`quantity`** of type `int`, with for initial value a random integer between 1 and 20. We also define an `aspect` named **`default`** that displays the gold mine as a triangle with a gray color if the gold mine is empty, yellow otherwise. The size of the triangle depends on the quantity of gold nuggets in the mine. 
+For the gold mine species, we define a new attribute: **`quantity`** of type `int`, with for initial value a random integer between 1 and 20. We also define an `aspect` named **`default`** that displays the gold mine as a triangle with a gray color if the gold mine is empty, yellow otherwise. The size of the triangle depends on the quantity of gold nuggets in the mine.
 Concerning the market species, we define a new attribute: **`golds`** of type `int`. We define as well an aspect named **`default`** that displays the market as a blue square.
 
 ```
@@ -33,7 +32,7 @@ species market {
 ```
 
 ### global variables
-We define two global variables for the model: one called **`nb_mines`** that will be used to define the number of mines and that will be set to 10. One call **`the_market`** that will represent the market agent (that will be unique). 
+We define two global variables for the model: one called **`nb_mines`** that will be used to define the number of mines and that will be set to 10. One call **`the_market`** that will represent the market agent (that will be unique).
 
 In addition, we define the duration of a simulation step to 10 minutes, and we define the shape of the environment by a square with a side size of 20 kilometers.
 
@@ -47,7 +46,7 @@ global {
 ```
 
 ### global init
-At the initialization of the model, we create a market agent and `nb_mines` gold mine agents. For the market agent, we set the value of the `the_market` agent with the created agent. 
+At the initialization of the model, we create a market agent and `nb_mines` gold mine agents. For the market agent, we set the value of the `the_market` agent with the created agent.
 
 ```
 global {
@@ -75,7 +74,6 @@ output {
 ```
 
 ## Complete Model
-
 
 ```gaml reference
 https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%201.gaml

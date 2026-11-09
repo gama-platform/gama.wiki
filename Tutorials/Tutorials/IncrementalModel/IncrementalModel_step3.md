@@ -2,15 +2,12 @@
 
 This step illustrates how to load and agentry GIS data.
 
-
 ## Formulation
 
 * Load, agentify and display two layers of GIS data (building and road).
 * Modify the initialization of the people agents to put them inside buildings.
 
 ![Incremental model 3: integration of shapefile data inside the model.](resources/images/tutorials/Incremental_model3.png)
-
-
 
 ## Model Definition
 
@@ -31,7 +28,6 @@ species road {
     }
 }
 ```
-
 
 ### Global variables
 
@@ -94,9 +90,6 @@ output {
     ...
 }
 ```
-
-
-
 
 ## Complete Model
 

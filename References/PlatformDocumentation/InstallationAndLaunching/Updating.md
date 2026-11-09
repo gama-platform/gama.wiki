@@ -1,7 +1,7 @@
 
 # Updating GAMA
 
-Unless you are using the version of GAMA built from the sources available in the GIT repository of the project (see [here](InstallingDevVersion)), you are normally running a specific **release** of GAMA that sports a given **version number** (e.g. GAMA 1.8.1, GAMA 1.7, GAMA 1.6.1, etc.). When new features were developed, or when serious issues were fixed, the release you had on your disk, prior to GAMA 1.6.1, could not benefit from them. Since the version 1.6.1, however, GAMA has been enhanced to support a _self\_update_ mechanism, which allows you to import from the GAMA update site additional plugins (offering new features) or updated versions of the plugins that constitute the core of GAMA. 
+Unless you are using the version of GAMA built from the sources available in the GIT repository of the project (see [here](InstallingDevVersion)), you are normally running a specific **release** of GAMA that sports a given **version number** (e.g. GAMA 1.8.1, GAMA 1.7, GAMA 1.6.1, etc.). When new features were developed, or when serious issues were fixed, the release you had on your disk, prior to GAMA 1.6.1, could not benefit from them. Since the version 1.6.1, however, GAMA has been enhanced to support a _self\_update_ mechanism, which allows you to import from the GAMA update site additional plugins (offering new features) or updated versions of the plugins that constitute the core of GAMA.
 
 The update of GAMA will be detailed on this page; to install new additional plugins (from the GAMA community or third-party developers) see the page dedicated to [the installation of new plugins](InstallingPlugins).
 
@@ -21,7 +21,7 @@ GAMA expects the user to enter a so-called _update site_. You can copy and paste
 https://updates.gama-platform.org
 ```
 
-GAMA will then scan the entire update site, looking both for new plugins of the GAMA kernel and updates to existing plugins. The list available in your installation will, of course, be different from the one displayed here.  
+GAMA will then scan the entire update site, looking both for new plugins of the GAMA kernel and updates to existing plugins. The list available in your installation will, of course, be different from the one displayed here.
 
 **In order to make the plugins appear, you need to uncheck the option "Group items by category".** Choose the ones you want to update (or install) and click "Next >".
 

@@ -4,7 +4,7 @@ When editing a model, GAMA will continuously validate (i.e. _compile_) what the 
 
 ## Syntactic errors
 
-**These errors are produced when the modeler enters a sentence that has no meaning in the grammar of GAML** (see [the documentation of the language](GamlLanguage)). It can either be a non-existing symbol (like "globals" (instead of _global_) in the example below), a wrong punctuation scheme, or any other construct that puts the parser in the incapacity of producing a correct syntax tree. These errors are extremely common when editing models (since incomplete keywords or sentences are continuously validated). GAMA will report them using several indicators: the icon of the file in the title of the editor will sport an error icon and the gutter of the editor (i.e. the vertical space beside the line numbers) will use error **markers** to report two or more errors: one on the statement defining the model, and one (or more) in the various places where the parser has failed to produce the syntax tree. In addition, the toolbar over the editor will turn red and indicate that errors have been detected. Finally, the validation view gathers all the errors of the workspace. 
+**These errors are produced when the modeler enters a sentence that has no meaning in the grammar of GAML** (see [the documentation of the language](GamlLanguage)). It can either be a non-existing symbol (like "globals" (instead of _global_) in the example below), a wrong punctuation scheme, or any other construct that puts the parser in the incapacity of producing a correct syntax tree. These errors are extremely common when editing models (since incomplete keywords or sentences are continuously validated). GAMA will report them using several indicators: the icon of the file in the title of the editor will sport an error icon and the gutter of the editor (i.e. the vertical space beside the line numbers) will use error **markers** to report two or more errors: one on the statement defining the model, and one (or more) in the various places where the parser has failed to produce the syntax tree. In addition, the toolbar over the editor will turn red and indicate that errors have been detected. Finally, the validation view gathers all the errors of the workspace.
 
 ![Errors are reported in many places in the GAMA interface.](resources/images/editingModels/validation_model_with_syntactic_errors.png)
 
@@ -29,7 +29,7 @@ Semantic errors are reported in a way similar to syntactic errors, except that n
 
 ## Semantic warnings
 
-The semantic validation phase does not only report errors. It also outputs various indicators that can help the modeler in verifying the correctness of his/her model. Among them are **warnings**. A warning is an indication that something is not completely right in the way the model is written, although it can _probably_ be worked around by GAMA when the model will be executed. For instance, in the example below, we pass a string argument to the facet "number:" of the "create" statement. 
+The semantic validation phase does not only report errors. It also outputs various indicators that can help the modeler in verifying the correctness of his/her model. Among them are **warnings**. A warning is an indication that something is not completely right in the way the model is written, although it can _probably_ be worked around by GAMA when the model will be executed. For instance, in the example below, we pass a string argument to the facet "number:" of the "create" statement.
 ```gaml
 create people number: "10";
 ```
@@ -71,7 +71,7 @@ Finally, even if your model has been cleansed of all errors, it may happen that 
 
 ![A model without error, can refuse to compile when they are errors in imported models.](resources/images/editingModels/validation_model_with_imported_errors.png)
 
-In such a case, the importing model refuses to compile (although it is itself valid), showing an error in the `import` statement of the model with errors. There are cases, however, where the same importation can work. Consider the previous example, where `Imported Model.gaml` sports **a semantic error** in the definition of the global 'shape' attribute. 
+In such a case, the importing model refuses to compile (although it is itself valid), showing an error in the `import` statement of the model with errors. There are cases, however, where the same importation can work. Consider the previous example, where `Imported Model.gaml` sports **a semantic error** in the definition of the global 'shape' attribute.
 
 ![Example of an imported model with a semantic error.](resources/images/editingModels/validation_model_with_imported_semantic_error.png)
 

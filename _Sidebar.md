@@ -29,7 +29,7 @@
     1. [Getting Started](HeadlessServer)
     2. [Headless Legacy](HeadlessLegacy)
     3. [Headless Batch](HeadlessBatch)
-6. [Exporting Projects As Simulation Launchers](ExportingProjectsAsSimulationLaunchers) 
+6. [Exporting Projects As Simulation Launchers](ExportingProjectsAsSimulationLaunchers)
 7. [Preferences](Preferences)
 8. [`gama` platform agent](PlatformAgent)
 9. [Troubleshooting](Troubleshooting)
@@ -155,6 +155,6 @@
 4. [Training Sessions](TrainingSession)
 ## [Versions of GAMA](OlderVersions)
 ## Resources
-1. [Videos](Resources_TrainingVideos) 
+1. [Videos](Resources_TrainingVideos)
 2. [Conferences](PreviousConferences)
 3. [Pedagogical materials](Pedagogical-Materials)

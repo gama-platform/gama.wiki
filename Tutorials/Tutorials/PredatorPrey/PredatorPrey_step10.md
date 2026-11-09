@@ -2,14 +2,11 @@
 
 This 10th step illustrates how to define charts.
 
-
-
 ## Formulation
 
 * Addition of a new display to visualize:
   * One chart representing the evolution of the quantity of prey and predator agents over time.
   * Two histograms representing the energy distribution of the prey and predator agents.
-
 
 ## Model Definition
 
@@ -78,7 +75,6 @@ display Population_information refresh:every(5#cycles) {
     }
 }
 ```
-
 
 ## Complete Model
 

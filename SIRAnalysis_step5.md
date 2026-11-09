@@ -51,7 +51,7 @@ The facets are:
 - `outputs:` - list of global variables to use as sensitivity targets. Mandatory.
 - `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
 - `results:` - path to the raw CSV with one row per run. Optional but recommended.
-- `levels:` - number of grid levels for the OAT design. The default value of 4 is 
+- `levels:` - number of grid levels for the OAT design. The default value of 4 is
   appropriate for most models. Must be even.
 - `sample:` - number of trajectories r. More trajectories give more stable estimates.
 
@@ -59,11 +59,10 @@ The facets are:
 
 ## Reading the report
 
-After the run, `morris_report.txt` contains one block per output variable listing μ, 
+After the run, `morris_report.txt` contains one block per output variable listing μ,
 μ\* and σ for each parameter. Here is an example obtained on our SIR model:
 
 ![Morris Report](https://github.com/user-attachments/assets/7354deaa-2d26-49d5-8768-3ef0bc538e73)
-
 
 Reading by μ\* rank: `nb_agents` and `infection_rate` dominate, followed at a distance by `infection_distance` and `recovery_rate`. `nb_infected_init` has negligible direct influence. The high σ of `infection_rate` relative to its μ\* suggests it acts mainly through interactions rather than as a direct driver.
 

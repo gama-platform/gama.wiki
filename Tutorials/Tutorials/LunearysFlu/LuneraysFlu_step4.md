@@ -3,7 +3,6 @@ This fourth step illustrates how to use a graph to constraint the movements of a
 
 ![Result of the Luneray Flu model 4.](resources/images/tutorials/luneray4.png)
 
-
 ## Formulation
 
 * Define a new global variable: the road network (graph).
@@ -31,7 +30,7 @@ global{
 }
 ```
 
-In order to compute the graph from the road network, we use, just after having created the road agents, the [as_edge_graph](OperatorsAA#as_edge_graph) operator. This operator automatically built a graph from a set of polylines. Each extremity point of the lines will become a node in the graph, and each polyline an edge. By default, the graph is not oriented and the weights of the edges are the perimeters of the polylines. It is of course possible to change through the use of some operators.  
+In order to compute the graph from the road network, we use, just after having created the road agents, the [as_edge_graph](OperatorsAA#as_edge_graph) operator. This operator automatically built a graph from a set of polylines. Each extremity point of the lines will become a node in the graph, and each polyline an edge. By default, the graph is not oriented and the weights of the edges are the perimeters of the polylines. It is of course possible to change through the use of some operators.
 
 ```
 global {
@@ -53,7 +52,7 @@ global {
 
 ### people species
 
-We want to modify the behavior of the people agents in order to make them move from buildings to buildings by using the shortest path in the road network. 
+We want to modify the behavior of the people agents in order to make them move from buildings to buildings by using the shortest path in the road network.
 
 #### Variables
 
@@ -71,7 +70,7 @@ species people skills:[moving]{
 
 #### Behavior
 
-First, we add a new reflex called `stay` that will be activated when the agent is in a house (i.e. its target is null) and that will define with a probability of 0.05 if the agent has to go or not. If the agent has to go, it will randomly choose a new target (a random location inside one of the building). 
+First, we add a new reflex called `stay` that will be activated when the agent is in a house (i.e. its target is null) and that will define with a probability of 0.05 if the agent has to go or not. If the agent has to go, it will randomly choose a new target (a random location inside one of the building).
 
 ```
 reflex stay when: target = nil {
@@ -94,7 +93,6 @@ reflex move when: target != nil{
 ```
 
 ## Complete Model
-
 
 ```gaml reference
 https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model4.gaml

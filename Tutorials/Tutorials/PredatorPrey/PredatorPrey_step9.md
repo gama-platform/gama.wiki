@@ -2,11 +2,9 @@
 
 This 9th step illustrates how to use the `pause` action to stop a simulation.
 
-
 ## Formulation
 
 * Addition of a stopping condition for the simulation: when there is no more prey or predator agents, the simulation stops
-
 
 ## Model Definition
 
@@ -20,7 +18,6 @@ global {
     } 
 }
 ```
-
 
 ## Complete Model
 

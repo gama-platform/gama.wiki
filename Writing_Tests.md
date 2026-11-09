@@ -1,6 +1,6 @@
 # Writing Unit Tests in GAML
 
-[Unit testing](https://en.wikipedia.org/wiki/Unit_testing) is an essential instrument to ensure the quality of any software and it has been implemented in GAMA: this allows in particular that parts of the model are behaving as expected and that evolutions in the model do not introduce unexpected changes. To these purposes, the modeler can define a set of assertions that will be tested. Before the execution of the embedded set of instructions, if a setup is defined in the species, model or experiment, it is executed. In a test, if one assertion fails, the evaluation of other assertions continue. 
+[Unit testing](https://en.wikipedia.org/wiki/Unit_testing) is an essential instrument to ensure the quality of any software and it has been implemented in GAMA: this allows in particular that parts of the model are behaving as expected and that evolutions in the model do not introduce unexpected changes. To these purposes, the modeler can define a set of assertions that will be tested. Before the execution of the embedded set of instructions, if a setup is defined in the species, model or experiment, it is executed. In a test, if one assertion fails, the evaluation of other assertions continue.
 
 Writing tests in GAML involves the use of 4 keywords:
 
@@ -9,20 +9,19 @@ Writing tests in GAML involves the use of 4 keywords:
 * [`setup` statement](Statements#setup),
 * [`type: test` facet of `experiment`](ModelOrganization#experiment-declarations).
 
-In this unit testing tutorial, we intend to show how to write unit tests in GAML using the statement `test`. 
-
+In this unit testing tutorial, we intend to show how to write unit tests in GAML using the statement `test`.
 
 ## What is `test` in GAML?
 
-In GAML, the statement `test` allows the modeler to write a part of code lines to verify if portions of our GAML model are doing exactly what they are expected to do: this is done through the use of several assertions (using `assert` statements). This is done independently from other parts of the model. 
+In GAML, the statement `test` allows the modeler to write a part of code lines to verify if portions of our GAML model are doing exactly what they are expected to do: this is done through the use of several assertions (using `assert` statements). This is done independently from other parts of the model.
 
-To write a typical GAML unit test, we can follow three steps: 
+To write a typical GAML unit test, we can follow three steps:
 
 1. Define a set of attributes to use within the test,
 2. Write initialization instructions,
-3. Write assertions. 
+3. Write assertions.
 
-The aim of using unit testing is to observe the resulting behavior of some parts of our model. If the observed behavior is consistent with the expectations, the unit test passes, otherwise, it fails, indicating that there is a problem concerning the tested part of the model. 
+The aim of using unit testing is to observe the resulting behavior of some parts of our model. If the observed behavior is consistent with the expectations, the unit test passes, otherwise, it fails, indicating that there is a problem concerning the tested part of the model.
 
 ## Introduction to assertions
 
@@ -52,8 +51,7 @@ global {
 experiment NewModel type: gui {}
 ```
 
-To be able to have a dashboard of the state of your model w.r.t. the unit tests, they need to be written in a `test` and the model launched with an experiment of type `test`. 
-
+To be able to have a dashboard of the state of your model w.r.t. the unit tests, they need to be written in a `test` and the model launched with an experiment of type `test`.
 
 ## How to write a GAML `test`?
 
@@ -99,7 +97,7 @@ species test_agent {
 experiment MyTest type: test autorun: true { }
 ````
 
-In this example, the defined action, `isGreater`, returns `true` if a parameter `p1` is greater than a parameter `p2` and `false` if not. So to test it, we declare a unit test using `test` and add inside several `assert` statements. For instance, `assert isGreater(5, 6) = false;` will return `true` if the result of `isGreater(5, 6)` is really false and `false` if not. So, if the action `isGreater` is well-defined, it should return `false`. Considering that "greater" and "greater and equal" should be two different functions, we add a test to check that `isGreater` does not return true in case of equality of its 2 operands. In this case, as the action is not-well implemented the test fails. 
+In this example, the defined action, `isGreater`, returns `true` if a parameter `p1` is greater than a parameter `p2` and `false` if not. So to test it, we declare a unit test using `test` and add inside several `assert` statements. For instance, `assert isGreater(5, 6) = false;` will return `true` if the result of `isGreater(5, 6)` is really false and `false` if not. So, if the action `isGreater` is well-defined, it should return `false`. Considering that "greater" and "greater and equal" should be two different functions, we add a test to check that `isGreater` does not return true in case of equality of its 2 operands. In this case, as the action is not-well implemented the test fails.
 
 The following picture illustrates the GUI dashboard for unit tests, showing for each test and even each assert whether it passes or fails. Clicking on the button will display in the GAML editor the code line.
 
@@ -137,10 +135,9 @@ global {
 experiment MyTest type: test autorun: true { }
 ```
 
-
 ## The test experiment
 
-It is also possible to write tests in the `experiment`. The main idea is here to totally separate the model and its tests. 
+It is also possible to write tests in the `experiment`. The main idea is here to totally separate the model and its tests.
 As an example let's consider the following GAML code, which aims to test several GAML operators, related to the graph datatype:
 
 ````

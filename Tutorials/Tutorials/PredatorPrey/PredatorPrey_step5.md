@@ -2,15 +2,12 @@
 
 This fifth step illustrates how to use parent species. Indeed, prey and predators share a few common features thus we will define a generic species that will regroup all the common elements (variables, behaviors, and aspects) between the prey and the predator species.
 
-
-
 ## Formulation
 
 * Definition of a new generic species: `generic_species`.
 * Definition of a new species: `predator`.
 * `predator` agents move randomly.
 * At each simulation step, a `predator` agent can eat a `prey` that is localized at its grid cell.
-
 
 ## Model Definition
 
@@ -51,7 +48,7 @@ We define a species called **`generic_species`** that is the parent of the speci
 ![Relationship between `generic_species`, `prey` and `predator` species.](resources/images/tutorials/parent_species.png)
 
 This species integrates all of the common feature between the `prey` and `predator` species:
-  
+
 * the variables:
   * `size`
   * `color`
@@ -69,7 +66,7 @@ This species integrates all of the common feature between the `prey` and `predat
 * the aspect:
   * `base` aspect
 
-As the `eat` behavior depends on the species (prey eats on `vegetation_cell`, whereas `predator` agents eat `prey` agents), we introduce an action `energy_from_eat` that will be redefined in each child species. Each species will implement its own eating behavior, returning the amount of energy it gets from this action.  
+As the `eat` behavior depends on the species (prey eats on `vegetation_cell`, whereas `predator` agents eat `prey` agents), we introduce an action `energy_from_eat` that will be redefined in each child species. Each species will implement its own eating behavior, returning the amount of energy it gets from this action.
 
 We remind that an action is a capability available to the agents (what they can do). It is a block of statements that can be used and reused whenever needed.
 
@@ -223,7 +220,6 @@ Definition of the corresponding monitor:
 monitor "number of predators" value: nb_predators ;
 ```
 
-
 ### display
 Also, do not forget to add the line to display predators in your simulation
 ```
@@ -232,7 +228,6 @@ display main_display {
     species predator aspect: base ;
 }
 ```
-
 
 ## Complete Model
 

@@ -2,7 +2,6 @@
 
 In this first step, we will see how to define a 3D environment and populate it.
 
-
 ## Formulation
 Initialize a 3D world with a population of cells placed randomly in a 3D 100x100x100 cube.
 
@@ -10,12 +9,7 @@ Initialize a 3D world with a population of cells placed randomly in a 3D 100x100
 * Definition of the **`nb_cells`** parameter.
 * Creation of **`nb_cells`** **cell** agents randomly located in the 3D environment, that is defined as a cub of dimensions: 100x100x100.
 
-
 ![images/3D_model_LQ.png](resources/images/tutorials/3D_model_LQ.png)
-
-
-
-
 
 ## Model Definition
 
@@ -51,8 +45,6 @@ create cell number: nb_cells {
 }
 ```
 
-
-
 ### Experiment
 
 In our model, we define a basic gui experiment called _Tuto3D_ :
@@ -79,7 +71,6 @@ output {
     }
 }
 ```
-
 
 ## Complete Model
 

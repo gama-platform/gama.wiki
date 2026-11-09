@@ -1,9 +1,7 @@
 # 2. Definition of monitors and chart outputs
 This second step illustrates how to create monitors and charts to follows the evolution of variables and to add an ending condition to the simulation.
 
-
 ![Result of the Luneray Flu model 2.](resources/images/tutorials/luneray2.png)
-
 
 ## Formulation
 
@@ -12,10 +10,7 @@ This second step illustrates how to create monitors and charts to follows the ev
 * Define a monitor to follow the rate of infected people agents
 * Define a chart to follow the rate of infected people agents
 
-
-
 ## Model Definition
-
 
 ### global section
 
@@ -45,7 +40,7 @@ We used the [count](OperatorsBC#count) operator that allows to count the number 
 
 The simplest way to add an ending condition to a model is to add a global reflex that is activated at the end of the simulation that will pause the simulation (use of the `pause` global action).
 
-In our model, we add a new reflex called `end_simulation` that will be activated when the infected rate is 1.0 (i.e. all the people agents are infected) and that will apply the `pause` action. 
+In our model, we add a new reflex called `end_simulation` that will be activated when the infected rate is 1.0 (i.e. all the people agents are infected) and that will apply the `pause` action.
 ```
 global {
     //.. variable and init definition
@@ -59,7 +54,7 @@ global {
 ### experiment
 
 #### monitor
-GAMA provides modelers with the possibility to define [monitors](DefiningMonitorsAndInspectors#monitors). A monitor allows to follow the value of an arbitrary expression in GAML. It will appear, in the User Interface, in a small window on its own and be recomputed every time step (or according to its `refresh` facet). 
+GAMA provides modelers with the possibility to define [monitors](DefiningMonitorsAndInspectors#monitors). A monitor allows to follow the value of an arbitrary expression in GAML. It will appear, in the User Interface, in a small window on its own and be recomputed every time step (or according to its `refresh` facet).
 
 Definition of a monitor:
 
@@ -78,10 +73,9 @@ experiment main_experiment type:gui{
 }
 ```
 
-
 #### Chart
 
-In GAMA, [charts](DefiningCharts) are considered as a display layer. 
+In GAMA, [charts](DefiningCharts) are considered as a display layer.
 GAMA can display 3 main types of charts using the `type` facet:
 
 * `histogram`

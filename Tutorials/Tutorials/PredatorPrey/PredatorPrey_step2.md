@@ -2,14 +2,12 @@
 # 2. Vegetation Dynamic
 This second step presents the idea of environment or topological space. Defining a "vegetation" environment allows to define the movement of the preys through dynamic variables (use of the _update_ facet). We will also discover more about displays.
 
-
 ## Formulation
 
 * Definition of a grid (for the vegetation)
 * Definition of a dynamic for each cell (food production)
 * Display of the cell color according to the quantity of food
 * Localization of the prey agents on the cells (at its center)
-
 
 ## Model Definition
 
@@ -54,8 +52,6 @@ There are several ways to define colors in GAML:
 * the simplest way consists in using the symbol `#` + the color name (for a limited set of  [colors](UnitsAndConstants#colors)): `#blue`, `#red`...
 * Another way consists in defining the 3 RGB integer values: rgb(red, green, blue) with red, green and blue between 0 and 255 (as we used in the current model): `rgb(0,0,0)`  for black, `rgb(255,255,255)` for white, `rgb(255,0,0)` for red, `rgb(0,255,0)` for green, or  `rgb(0,0,255)` for blue.
 
-
-
 ### prey agents
 In order to relate our prey agents to the vegetation cell grid, we add them with one new attribute: `my_cell` of type `vegetation_cell` and for init value one of the `vegetation_cell` (chosen randomly).
 
@@ -90,9 +86,6 @@ In order to visualize the vegetation, we need to add it to the display. We use f
 ```
 
 Note that the layers in a display work like layers in a GIS; the drawing order will be respected. In our model, the prey agents will be drawn above the vegetation\_cell grid thus they need to be declared afterward.
-
-
-
 
 ## Complete Model
 

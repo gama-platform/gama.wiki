@@ -3,20 +3,18 @@ This fifth step illustrates how to define 3D displays.
 
 ![Result of the Luneray Flu model 5.](resources/images/tutorials/luneray5.png)
 
-
 ## Formulation
 
 * Define a new 3D aspect for roads.
 * Define a new 3D aspect for buildings
 * Define a new 3D aspect for people
-* Define a new 3D display 
-
+* Define a new 3D display
 
 ## Model Definition
 
 ### species
 
-We define a new aspect for the road species called `geom3D` that draw the road agent that as a black tube of 2m radius built from its geometry. Note that it is possible to get the list of points composing a geometry by using the `points` variable of the geometry. 
+We define a new aspect for the road species called `geom3D` that draw the road agent that as a black tube of 2m radius built from its geometry. Note that it is possible to get the list of points composing a geometry by using the `points` variable of the geometry.
 
 ![Road image for Luneray's Flu model.](resources/images/tutorials/roads_display.png)
 
@@ -62,7 +60,6 @@ species people skills:[moving]{
 
 We define a new display called `view3D` of type `3d` with the facet `antialias` set to false. Inside this display, we first set a `light` of type `ambient` and with an intensity of 80. We then draw a background image representing the satellite image of the Luneray. Note that GAMA is able to manage world files to georeferenced images. In our case, as a PGW file exists in the includes folder, the satellite image will be well localized in the display. After drawing the background image, we display first the building species with their geom3D aspect, then the road species with their geom3D aspect and finally the people species with their geom3D aspect. Only the people agents will be redrawn at each simulation step.
 
-
 ```
 experiment main_experiment type: gui {
     output {
@@ -79,7 +76,6 @@ experiment main_experiment type: gui {
 ```
 
 ## Complete Model
-
 
 ```gaml reference
 https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model5.gaml

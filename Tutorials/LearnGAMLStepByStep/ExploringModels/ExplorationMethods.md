@@ -41,7 +41,7 @@ Exploration is the simplest and the most intuitive way to get a better understan
 * `with`: the explicit list of points (map) to explore. Optional, when omitted no default value, when used the two previous facet are bypassed.
 * `from`: the explicit list of points to explore, encoded in a csv file where the line corresponds to one point in the parameter space, each column a parameter value. Optional, when omitted no default value, when used the two previous facet are bypassed.
 * [Upcoming feature - available in Git version] `outputs`: the list of global model variable names that will automatically be recorded for each simulation run
-* [Upcoming feature - available in Git version] `results`: the (relative) path to the file where global model variables specified in facet `outputs` will be saved 
+* [Upcoming feature - available in Git version] `results`: the (relative) path to the file where global model variables specified in facet `outputs` will be saved
 
 #### Examples:
 
@@ -54,7 +54,7 @@ method exploration with: (
 		["parameter1"::1.0, "parameter2":: 0.05],
 	];
 ```
-In the previous example, the explicit map defines 3 points to explore, each being made of parameter 1 and 2 values. There is no specific constraints about the content of each point (list in the map): it is possible to define first point with "parameter1" and "parameter2", while the second point is defined using "parameter3" and "parameter10".  
+In the previous example, the explicit map defines 3 points to explore, each being made of parameter 1 and 2 values. There is no specific constraints about the content of each point (list in the map): it is possible to define first point with "parameter1" and "parameter2", while the second point is defined using "parameter3" and "parameter10".
 
 An alternative is to put the list of points in a csv file, where each lines will stands for a point in the parameter space, each column defining a parameter.
 
@@ -104,7 +104,7 @@ experiment exploration_with_explicit_factorial  type: batch repeat: 3 until: (fo
 }
 ```
 
-In the example above, each parameter will have 4 values, taken uniformly from `min` and `max` or within the `among`. 
+In the example above, each parameter will have 4 values, taken uniformly from `min` and `max` or within the `among`.
 When the `sample` facet is used, Gama scattered the parameters to obtain a given number of point.
 
 ```
@@ -116,7 +116,7 @@ In the example above, Parameters are spliced into _n_ values in order to get clo
 
 ### random exploration of the parameter space: `uniform` sampling
 
-Provides a quick and simple way to explore the parameter space, drawing uniformly each points. The drawing algorithm treat parameters in two distinctive ways: when `min` and `max` facet of the parameter is used, the value is drawn uniformly within the boundaries (included); when a list/set of values is defined, the value is drawn uniformly within this list/set. Each parameter value is treated independently. The algorithm select as many points as defined by the `sample` facet.   
+Provides a quick and simple way to explore the parameter space, drawing uniformly each points. The drawing algorithm treat parameters in two distinctive ways: when `min` and `max` facet of the parameter is used, the value is drawn uniformly within the boundaries (included); when a list/set of values is defined, the value is drawn uniformly within this list/set. Each parameter value is treated independently. The algorithm select as many points as defined by the `sample` facet.
 
 Example:
 
@@ -128,7 +128,7 @@ experiment exploration type: batch until:( time > 5000 ) repeat:40 {
 
 ### latin hypercube sampling
 
-The procedure of Latin Hypercube Sampling (LHS) works upon a grid view of the parameter space: each parameter is divided into _n_ slices, with _n_ based on `sample` facet, making up a matrix with _d_ dimensions, with _d_ the number of parameters. At first iteration, the procedure select one slice per parameter, draw a value for each ones (within the boundaries of the slice) and exclude each selected slice; then procedure continue until no more slices remains. For a simple yet more precise definition, see the [wikipedia](https://en.wikipedia.org/wiki/Latin_hypercube_sampling) page.  
+The procedure of Latin Hypercube Sampling (LHS) works upon a grid view of the parameter space: each parameter is divided into _n_ slices, with _n_ based on `sample` facet, making up a matrix with _d_ dimensions, with _d_ the number of parameters. At first iteration, the procedure select one slice per parameter, draw a value for each ones (within the boundaries of the slice) and exclude each selected slice; then procedure continue until no more slices remains. For a simple yet more precise definition, see the [wikipedia](https://en.wikipedia.org/wiki/Latin_hypercube_sampling) page.
 
 Example:
 
@@ -140,7 +140,7 @@ experiment exploration type: batch until:( time > 5000 ) repeat:40 {
 
 ### orthogonal sampling
 
-The procedure behind orthogonal sampling is an extension of LHS optimizing the density of points over the parameter space. It means that, based on the a grid view constraint, it will try to minimize the distance between each points. see the [wikipedia](https://en.wikipedia.org/wiki/Latin_hypercube_sampling) page of LHS. 
+The procedure behind orthogonal sampling is an extension of LHS optimizing the density of points over the parameter space. It means that, based on the a grid view constraint, it will try to minimize the distance between each points. see the [wikipedia](https://en.wikipedia.org/wiki/Latin_hypercube_sampling) page of LHS.
 
 Example:
 
@@ -152,9 +152,9 @@ experiment exploration type: batch until:( time > 5000 ) repeat:40 {
 
 ## Analysis Methods
 
-Analysis methods provide statistical insights into the understanding of simulation model behavior. Contrary to mere exploration procedure, analysis methods refer in Gama to as statistical analysis of outputs based on input parameters; that is, sensitivity analysis. Gama embeds two types of such analysis : one to gauge the [impact of stochasticity](#stochastic-analysis-stochanalyse) and three other options to evaluate the contribution of parameters, i.e. [Sobol](#sobol-analysis-sobol), [Morris](#morris-analysis-morris) and [Beta_d](#beta-analysis-betad). 
+Analysis methods provide statistical insights into the understanding of simulation model behavior. Contrary to mere exploration procedure, analysis methods refer in Gama to as statistical analysis of outputs based on input parameters; that is, sensitivity analysis. Gama embeds two types of such analysis : one to gauge the [impact of stochasticity](#stochastic-analysis-stochanalyse) and three other options to evaluate the contribution of parameters, i.e. [Sobol](#sobol-analysis-sobol), [Morris](#morris-analysis-morris) and [Beta_d](#beta-analysis-betad).
 
-The first method relies on statistical tests to evaluate how much simulations output generated with the exact same input parameter values are correlated. Consequently modelers can decide, based on a correlation threshold of their choice, how many simulation replications they need in order to build coherent aggregated outputs (i.e. one that do not rely on stochastically determined results). More explanation is provided in the corresponding section. The other set of methods focuses on contribution of parameters over outputs variability, usually called local sensitivity analysis. 
+The first method relies on statistical tests to evaluate how much simulations output generated with the exact same input parameter values are correlated. Consequently modelers can decide, based on a correlation threshold of their choice, how many simulation replications they need in order to build coherent aggregated outputs (i.e. one that do not rely on stochastically determined results). More explanation is provided in the corresponding section. The other set of methods focuses on contribution of parameters over outputs variability, usually called local sensitivity analysis.
 
 Gama provides three different measurements of inputs contribution to outputs variability : the Sobol, Morris and Beta indexes. Each cover different aspect of output variability and provide various insight on parameters contribution. For instance Sobol depicts weights, whereas Morris proposes valence (i.e. positive or negative impacts) on parameters contributions. Beta index gains insight based on the general distribution of results, while the two other look at variance of results. More information to be found on corresponding sub-sections.
 
@@ -172,17 +172,17 @@ This method embedded three different index to measure the impact of stochastic p
 * standard error (see [Bobachev and Morris, 2010](https://ieeexplore.ieee.org/abstract/document/5601895/))
 * coefficient of variation (see this [blog post](https://eracons.com/resources/mcs-post-processing) for neat concise explanation)
 
-Each measure is made _n_ times, one for each simulation point, with _n_ the value of facet `sample`, and _m_ replicates for each point, with _m_ the value of facet experiment `repeat`. It means that, we provide _n_ statistical tests, for which we have _m_ instances. The tests are conducted with 2 replicates, then 3, 4, etc. up to _m_; repeated _n_ times. Tests gives you correlation and error indexes, for 2 to _m_ replicates, with various build-in thresholds to decide if test is successful on not. Tests are repeated _n_ times to ensure that they are not processed on a particular configuration of the simulation, that is a point in the parameter space that do not over or under estimate the contribution of stochastic processes. 
+Each measure is made _n_ times, one for each simulation point, with _n_ the value of facet `sample`, and _m_ replicates for each point, with _m_ the value of facet experiment `repeat`. It means that, we provide _n_ statistical tests, for which we have _m_ instances. The tests are conducted with 2 replicates, then 3, 4, etc. up to _m_; repeated _n_ times. Tests gives you correlation and error indexes, for 2 to _m_ replicates, with various build-in thresholds to decide if test is successful on not. Tests are repeated _n_ times to ensure that they are not processed on a particular configuration of the simulation, that is a point in the parameter space that do not over or under estimate the contribution of stochastic processes.
 
-* power test (see [Seri and Secchi, 2017](https://doi.org/10.1007/978-3-319-66948-9_11)). 
+* power test (see [Seri and Secchi, 2017](https://doi.org/10.1007/978-3-319-66948-9_11)).
 
-This procedure estimates the number of replicates based on identification of false-positive (Type I error) and false-negative (Type II error) in a Neyman-Pearson test. The statistical constraints are alpha=0.01 (aka p-value) and beta=0.05 (aka power test). According to the aforementioned publication, the results of such test is given according to a range of acceptable effect size (EF), which is a threshold of significant variation of the simulation output values. 
+This procedure estimates the number of replicates based on identification of false-positive (Type I error) and false-negative (Type II error) in a Neyman-Pearson test. The statistical constraints are alpha=0.01 (aka p-value) and beta=0.05 (aka power test). According to the aforementioned publication, the results of such test is given according to a range of acceptable effect size (EF), which is a threshold of significant variation of the simulation output values.
 
 #### Useful facets:
 * `sample`: the number of point of the parameter space to build. Optional, when omitted default value is 1.
 * `sampling`: the sampling algorithm used to draw `sample` number of points
 * `from`: a file with corresponding points of scenarios that might have higher stochastic impact. Optional.
-* `with`: a given list of points (map). Optional. 
+* `with`: a given list of points (map). Optional.
 
 #### Exemple
 
@@ -198,7 +198,7 @@ In this example, 40 x 3 simulations will be run; stochastic indexes will be comp
 
 This is an implementation of the Sobol sensitivity analysis exploration. It is based on the implementation of the algorithm provided by http://moeaframework.org under the GPL GNU licence.
 
-Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first and total order sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method). 
+Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first and total order sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method).
 
 #### Useful facet:
 * `sample`, the size of the sample N for the sobol sequence. Mandatory.
@@ -215,7 +215,7 @@ experiment Sobol type: batch keep_seed:true until:( time > 5000 ) {
 
 The corresponding method is an implementation of the Morris sensitivity analysis exploration. It is a Java re-implementation of the R package [sensitivity](https://cran.r-project.org/web/packages/sensitivity/index.html) and proposes two main feature: the sampling method and a sensitivity analysis, both attached to the statement `morris` (both as the name of an analysis method and a keyword to define a sampling method).
 
-Rational behind the Morris sensitivity analysis can be found in the [Morris's seminal article](https://www.tandfonline.com/doi/abs/10.1080/00401706.1991.10484804); more resources (including open access ones) can be found [here](https://www.sciencedirect.com/topics/engineering/morris-method). Compared to Sobol analysis, Morris does not include interaction effect between parameters but provide a positive/negative valence to the impact of parameters in addition to the magnitude of the contribution. In short, Morris analysis the contribution of parameter one factor at a time (OFAT), making it possible to elicit most impactful parameters, also giving insight on the direction of contribution of parameters, that is increasing the value of one parameter with a negative Morris index, will impact negatively the value of the outputs of interest.  
+Rational behind the Morris sensitivity analysis can be found in the [Morris's seminal article](https://www.tandfonline.com/doi/abs/10.1080/00401706.1991.10484804); more resources (including open access ones) can be found [here](https://www.sciencedirect.com/topics/engineering/morris-method). Compared to Sobol analysis, Morris does not include interaction effect between parameters but provide a positive/negative valence to the impact of parameters in addition to the magnitude of the contribution. In short, Morris analysis the contribution of parameter one factor at a time (OFAT), making it possible to elicit most impactful parameters, also giving insight on the direction of contribution of parameters, that is increasing the value of one parameter with a negative Morris index, will impact negatively the value of the outputs of interest.
 
 #### Useful facet:
 * `sample`: the size of the sample for the sobol sequence. Mandatory.
@@ -259,7 +259,7 @@ Specific facets dedicated to calibration methods are:
 
 ### Hill Climbing: `hill_climbing`
 
-This algorithm is an implementation of the Hill Climbing algorithm. [See the Wikipedia article for a more detailed explanation](https://en.wikipedia.org/wiki/Hill_climbing). This is a local search method that tries at each step, given a solution `s`, to find a solution `s'` in the neighborhood of `s` that increases (or decreases depending on the aim of the exploration) the fitness. This method is more efficient than the global exploration to find an optimum, but with the risk of finding a local optimum, whereas a global optimum could exist. 
+This algorithm is an implementation of the Hill Climbing algorithm. [See the Wikipedia article for a more detailed explanation](https://en.wikipedia.org/wiki/Hill_climbing). This is a local search method that tries at each step, given a solution `s`, to find a solution `s'` in the neighborhood of `s` that increases (or decreases depending on the aim of the exploration) the fitness. This method is more efficient than the global exploration to find an optimum, but with the risk of finding a local optimum, whereas a global optimum could exist.
 
 #### Algorithm:
 
@@ -369,7 +369,7 @@ This algorithm is an implementation of the Tabu Search algorithm. [See the Wikip
 * `iter_max`: number of iterations.
 * `tabu_list_size`: size of the tabu list.
 
-#### Example: 
+#### Example:
 
 ```
 experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
@@ -396,7 +396,7 @@ This algorithm is a simple implementation of the Reactive Tabu Search algorithm 
 * `cycle_size_min`: minimal size of the considered cycles.
 * `cycle_size_max`: maximal size of the considered cycles.
 
-#### Example: 
+#### Example:
 
 ```
 experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
@@ -454,7 +454,7 @@ experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = f
 
 ### Particle Swarm Optimization: `pso`
 
-This is an implementation of the Partical Swarm Optimization algorithme (PSO). [See the Wikipedia article](https://en.wikipedia.org/wiki/Particle_swarm_optimization) for more details. It solves a problem by having a population of candidate solutions, here dubbed particles, and moving these particles around in the search-space according to simple mathematical formula over the particle's position and velocity. Each particle's movement is influenced by its local best known position, but is also guided toward the best known positions in the search-space, which are updated as better positions are found by other particles. This is expected to move the swarm toward the best solutions. 
+This is an implementation of the Partical Swarm Optimization algorithme (PSO). [See the Wikipedia article](https://en.wikipedia.org/wiki/Particle_swarm_optimization) for more details. It solves a problem by having a population of candidate solutions, here dubbed particles, and moving these particles around in the search-space according to simple mathematical formula over the particle's position and velocity. Each particle's movement is influenced by its local best known position, but is also guided toward the best known positions in the search-space, which are updated as better positions are found by other particles. This is expected to move the swarm toward the best solutions.
 
 #### Method facets (i.e. parameters):
 

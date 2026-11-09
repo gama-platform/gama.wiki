@@ -18,7 +18,7 @@ In the _Navigator_, projects are organised in seven top-level categories: _Data_
 
 The category of a project is derived from the folder that contains it: a plugin that ships models in a `models/<Category>` folder contributes them to the matching category, and any other folder is collected under _Library_. These projects are not copied into the workspace but _linked_ from it: the link is established every time a new workspace is created, and the actual files reside in the plugins of the GAMA application (`gama.library`, `gama.core`, and each plugin that ships examples).
 
-The content of each category is: 
+The content of each category is:
 
 * **Data**: models about data management. This includes how to **import** data (in all the supported formats) into a model, **export** (i.e. save) agents or data from a simulation to files, **clean** data (e.g. clean a road network), read and write **databases**, and use **data analysis** operators.
 * **Demos**: complete simulations, from classical replications found in the literature (Sugarscape, Schelling, ants, boids, game of life) to more elaborate models, which can be used as a starting point for your own work.

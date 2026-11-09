@@ -1,14 +1,12 @@
 # 6. Breeding
 So far we have created agents only during the initialization of the simulation. In this sixth step, we illustrate how to create new agents during a simulation of a dynamic species.
 
-
 ## Formulation
 
 * Adding of a `reproduce` behavior for the `prey` and `predator` species:
   * When an agent has enough energy, it has a certain probability to have a certain number of offspring.
   * The energy of the offspring is equal to the parent energy divided by the number of offspring.
   * The parent gets the same energy as its offspring.
-
 
 ## Model Definition
 
@@ -58,7 +56,7 @@ We add three new variables for the `generic_species`:
 * `energy_reproduce`
 
 We add as well a new reflex called **`reproduce`**:
-  
+
 * this reflex is activated only when:
   * The energy of the agent is greater or equals to `energy_reproduce`
   * AND according to the probability `proba_reproduce`: for this second condition, we use the **`flip(proba)`** operator that returns `true` according to the probability proba (`false` otherwise).
@@ -124,8 +122,6 @@ As done for the `prey` species, we specialize the `predator` species from the `g
       ...
    }
 ```
-
-
 
 ## Complete Model
 

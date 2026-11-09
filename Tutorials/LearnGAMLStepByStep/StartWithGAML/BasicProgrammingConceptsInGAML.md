@@ -1,12 +1,12 @@
 [//]: # (startConcept|programming_basis)
 # Basic programming concepts in GAML
 
-In this part, we will focus on the very basic structures in GAML, such as how to declare a variable, how to use loops, or how to manipulate lists. 
+In this part, we will focus on the very basic structures in GAML, such as how to declare a variable, how to use loops, or how to manipulate lists.
 We will overfly quickly all those basic programming concepts, admitting that you already have some basics in coding.
 
 ## Variables
 
-Variables are declared very easily in GAML, starting with the keyword for [the type](DataTypes), following by the name you want for your variable. 
+Variables are declared very easily in GAML, starting with the keyword for [the type](DataTypes), following by the name you want for your variable.
 NB: The declaration has to be inside the `global`, the `experiment`, or the `species` scope.
 
 ```
@@ -119,7 +119,7 @@ float c <- a + b; // c is equal to 5.0399999 (it's not equal to 5.04 because it 
 [//]: # (keyword|concept_facet)
 ## Declare variables using facet
 
-Facets are used to describe the behavior of a variable during its declaration, by adding the keyword `facet` just after the variable name, followed by the value you want for the facet (or also just after the initial value). See [the page related to the variable declaration for all the facets](Statements#variable_number). 
+Facets are used to describe the behavior of a variable during its declaration, by adding the keyword `facet` just after the variable name, followed by the value you want for the facet (or also just after the initial value). See [the page related to the variable declaration for all the facets](Statements#variable_number).
 
 ```
 type variableName <- initialValue facet1:valueForFacet1 facet2:valueForFacet2;
@@ -162,7 +162,7 @@ In GAML language, you can use a lot of different operators. **An operator is a f
 [//]: # (keyword|operator_^)
 ### Mathematical operators
 
-The basic arithmetical operators, such as `+`(add), `-`(substract), `*`(multiply), `/`(divide), `^`(power) are used this way: 
+The basic arithmetical operators, such as `+`(add), `-`(substract), `*`(multiply), `/`(divide), `^`(power) are used this way:
 
 ```
 // FirstOperand BinaryOperator SecondOperand 
@@ -221,7 +221,7 @@ bool cmp <- 5 < 3;
 ### Type casting operators
 
 You can cast an operand to a special type using casting operator:
-	
+
 ```
 // Operator(Operand); 
 //  --> ex: int(2.1); // return 2
@@ -429,7 +429,7 @@ write list_int;  // the output is : [1,5,7,6,8]
 
 **How to add 2 lists?**
 
-You can add 2 lists by creating a third one and browsing the 2 first one, but you can do it much easily by using the operator `+` : 
+You can add 2 lists by creating a third one and browsing the 2 first one, but you can do it much easily by using the operator `+` :
 
 ```
 list<int> list_int1 <- [1,5,7,6,7];
@@ -467,7 +467,7 @@ Here are some other operators which can be useful to manipulate lists: `sort`, `
 [//]: # (keyword|concept_probability)
 ## Random values
 
-When you will implement your model, you will have to manipulate some random values quite often. 
+When you will implement your model, you will have to manipulate some random values quite often.
 
 [//]: # (keyword|operator_rnd)
 To get a random value in a range of value, use the operator [`rnd`](OperatorsNR#rnd). You can use this operator in many ways:

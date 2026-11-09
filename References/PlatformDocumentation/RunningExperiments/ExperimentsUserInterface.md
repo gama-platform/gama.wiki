@@ -4,5 +4,4 @@ As soon as an experiment is [launched](LaunchingExperiments), the modeler is fac
 
 ![Button switching between perspectives.](resources/images/runningExperiments/launch_button_switch.png)
 
-
 The actual contents of the simulation perspective will depend on the experiment being run and the [outputs it defines](DefiningDisplaysGeneralities). The next sections will present the most common ones ([inspectors, monitors](InspectorsAndMonitors) and [displays](Displays)), as well as the views that are not defined in outputs, like the [Parameters](ParametersView) or [Errors view](ErrorsView). An overview of the [menus and commands](MenusAndCommands) specific to the simulation perspective is also available.

@@ -7,9 +7,9 @@ Other outputs can be very useful to study better the behavior of your agents.
 ## Define a monitor
 
 [//]: # (keyword|statement_monitor)
-A [monitor](InspectorsAndMonitors#monitor) allows to follow the value of an arbitrary expression in GAML. It will appear, in the User Interface, in a small window on its own and be recomputed every time step (or according to its `refresh` facet). 
+A [monitor](InspectorsAndMonitors#monitor) allows to follow the value of an arbitrary expression in GAML. It will appear, in the User Interface, in a small window on its own and be recomputed every time step (or according to its `refresh` facet).
 
-Definition of a monitor: 
+Definition of a monitor:
 
 ```
 monitor monitor_name value: an_expression refresh: boolean_statement;
@@ -46,7 +46,7 @@ inspect "inspector_name" value: the_value_you_want_to_display;
 
 Note that you can inspect any type of species (regular species, grid species, even the world...) or agent.
 
-The optional facet `type` is used to specify the type of your inspector. 2 values are possible: 
+The optional facet `type` is used to specify the type of your inspector. 2 values are possible:
 
 * `agent` (default value) if you want to display the information as a regular [agent inspector](InspectorsAndMonitors#agent-inspector). Note that if you want to inspect a large number of agents, this can take a lot of time. In this case, prefer the other type `table`
 * `table` if you want to display the information as an [agent browser](InspectorsAndMonitors#agent-browser).

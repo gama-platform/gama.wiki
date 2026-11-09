@@ -1,6 +1,5 @@
 # File Types
 
-
 GAMA provides modelers with a generic type for files called **file**. It is possible to load a file using the _file_ operator:
 
 ```
@@ -111,9 +110,6 @@ List of operators related to text files:
   * **text\_file(string path, list content)**: load a file (with an authorized extension) as a text file and fill it with the given content.
   * **is\_text(op)**: tests whether the operand is a text file
 
-
-
-
 ## CSV File
 ### Extensions
 Here the list of possible extensions for csv file:
@@ -167,7 +163,7 @@ There are many operators available to load a csv_file.
 ```
 file my_file <- csv_file("../includes/data.csv", ";");
 ```
-  * **csv\_file(string path, string separator, bool header)**: load a file (with an authorized extension) as a csv file, specifying (1) the separator used; (2) if the model has a header or not, without making any assumption on the type of data. 
+  * **csv\_file(string path, string separator, bool header)**: load a file (with an authorized extension) as a csv file, specifying (1) the separator used; (2) if the model has a header or not, without making any assumption on the type of data.
   * **csv\_file(string path, string separator, string text_qualifier, bool header)**: load a file as a csv file	specifying (1) the separator used; (2) the text qualifier used; (3) if the model has a header or not, without making any assumption on the type of data",
   * **csv\_file(string path, string separator, type datatype)**: load a file as a csv file specifying a given separator, no header, and the type of data. No text qualifier will be used.
 ```
@@ -180,8 +176,6 @@ file my_file <- csv_file("../includes/data.csv", ";", int);
 
 Finally, it is possible to check whether a file is a csv file:
 * **is\_csv(op)**: tests whether the operand is a csv file
-
-
 
 ## Dataframe File
 ### Extensions
@@ -276,7 +270,6 @@ loop el over: my_file {
 }
 ```
 
-
 ### Operators
 List of operators related to shapefiles:
 
@@ -288,7 +281,6 @@ file my_file <- shape_file("../includes/data.shp", "EPSG:32601");
 ```
   * **shape\_file(string path, list content)**: load a file (with an authorized extension) as a shapefile and fill it with the given content.
   * **is\_shape(op)**: tests whether the operand is a shapefile
-
 
 ## OSM File
 OSM (Open Street Map) is a collaborative project to create a free editable map of the world. The data produced in this project (OSM File)  represent physical features on the ground (e.g., roads or buildings) using tags attached to its basic data structures (its nodes, ways, and relations). Each tag describes a geographic attribute of the feature being shown by that specific node, way or relation (source: openstreetmap.org).
@@ -334,7 +326,6 @@ Polygon
 
 Note that like for shapefiles, the attributes of each object of the osm file is stored in their corresponding GAMA geometry. The operator "get" (or "read") allows to get the value of corresponding attributes.
 
-
 ### Operators
 List of operators related to osm file:
 
@@ -355,10 +346,6 @@ file<geometry> osmfile <-  file<geometry (osm_file("../includes/rouen.gz", filte
   * **osm\_file(string path, map filter, string code)**: load a file (with an authorized extension) as a osm file with the given projection (GAMA will automatically decode the code. For a list of the possible projections see: http://spatialreference.org/ref/). In this case, only the elements with the defined values are loaded from the file.
   * **osm\_file(string path, map filter, int EPSG\_ID)**: load a file (with an authorized extension) as a osm file with the given projection (GAMA will automatically decode the epsg code. For a list of the possible projections see: http://spatialreference.org/ref/). In this case, only the elements with the defined values are loaded from the file.
   * **is\_osm(op)**: tests whether the operand is a osm file
-
-
-
-
 
 ## Grid File
 Esri ASCII Grid files are classic text raster GIS data.
@@ -413,7 +400,6 @@ loop el over: my_file {
 }
 ```
 
-
 ### Operators
 List of operators related to shapefiles:
   * **grid\_file(string path)**: load a file (with an authorized extension) as a grid file with default projection (if a prj file is defined, use it, otherwise use the default projection defined in the preference).
@@ -424,11 +410,6 @@ file my_file <- grid_file("../includes/data.shp", "EPSG:32601");
 ```
 
   * **is\_grid(op)**: tests whether the operand is a grid file.
-
-
-
-
-
 
 ## Image File
 ### Extensions
@@ -478,10 +459,6 @@ List of operators related to csv files:
   * **image\_file(string path, matrix content)**: load a file (with an authorized extension) as an image file and fill it with the given content.
   * **is\_image(op)**: tests whether the operand is an image file
 
-
-
-
-
 ## SVG File
 
 Scalable Vector Graphics (SVG) is an XML-based vector image format for two-dimensional graphics with support for interactivity and animation. Note that interactivity and animation features are not supported in GAMA.
@@ -521,10 +498,6 @@ file my_file <- svg_file("../includes/data.svg", {5.0,5.0});
 ```
 
   * **is\_svg(op)**: tests whether the operand is a SVG file
-
-
-
-
 
 ## Property File
 ### Extensions
@@ -567,10 +540,6 @@ List of operators related to text files:
   * **property\_file(string path)**: load a file (with an authorized extension) as a property file.
   * **is\_property(op)**: tests whether the operand is a property file
 
-
-
-
-
 ## R File
 R is a free software environment for statistical computing and graphics. GAMA allows to execute R script (if R is installed on the computer).
 
@@ -609,9 +578,6 @@ List of operators related to R files:
   * **R\_file(string path)**: load a file (with an authorized extension) as a R file.
   * **is\_R(op)**: tests whether the operand is a R file.
 
-
-
-
 ## 3DS File
 
 3DS is one of the file formats used by the Autodesk 3ds Max 3D modeling, animation and rendering software. 3DS files can be used in GAMA to load 3D geometries.
@@ -646,10 +612,6 @@ Polygon
 List of operators related to 3ds files:
   * **threeds\_file(string path)**: load a file (with an authorized extension) as a 3ds file.
   * **is\_threeds(op)**: tests whether the operand is a 3DS file
-
-
-
-
 
 ## OBJ File
 OBJ file is a geometry definition file format first developed by Wavefront Technologies for its Advanced Visualizer animation package. The file format is open and has been adopted by other 3D graphics application vendors.

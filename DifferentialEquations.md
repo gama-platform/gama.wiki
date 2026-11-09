@@ -10,7 +10,7 @@ Compartmental models are widely used to represent the spread of a disease in a p
 
 In SIR class models, the population is split into 3 (or more) compartments: S (Susceptible), I (Infected), R (Recovered). It is not usually possible to find an analytical solution of the ODE system, and an approximate solution has to be found, using various numerical schemes (such as Euler, Runge-Kutta, Dormand-Prince...)
 
-## Example of a SIR model 
+## Example of a SIR model
 
 In the SIR model, the population is split into 3 compartments: S (Susceptible), I (Infected), R (Recovered). Susceptible individuals become infected (move from compartment S to I) at a rate proportional to the size of both S and I populations. People recover (are removed from compartment I) at a constant rate. This can be represented by the following Forrester diagram: boxes represent compartments and arrows are flows. Arrows hold the rate of a compartment population flowing to another compartment.
 
@@ -26,13 +26,12 @@ Given an initial condition (initial values) at time t=0, such as
 * I = 1
 * R = 0
 * beta = 0.4
-* gamma = 0.1 
+* gamma = 0.1
 * h = 0.1
 
 one can obtain the evolution of the evolution of S, I and R over time, by integrating the ODE system using a numerical scheme.
 
 ![Plot of SIR system integration.](resources/images/multiParadigmModeling/SIR-result.png)
-
 
 ## Why and when can we use ODE in agent-based models?
 
@@ -59,11 +58,11 @@ As a consequence, the GAML language has been increased by two main concepts (as 
 
 Additionnally, Gama provides an intuitive, flexible and natural framework to build ODE models, since an ODE system may be split among several entities. For example, if there are three species (resp. agent) involved in a common dynamics, it is possible to declare each equation inside the corresponding species (resp. agent) definition. An example is shown [below](#Split-a-system-into-several-agents).
 
-## Defining and solving an ODE system 
+## Defining and solving an ODE system
 
 ### Defining an ODE system with `equation`
 
-Defining a new ODE system needs to define a new `equation` block in a species. As an example, the following `eqSI` system describes the evolution of a population with 2 compartments (S and I) and the flow from S to I compartments: 
+Defining a new ODE system needs to define a new `equation` block in a species. As an example, the following `eqSI` system describes the evolution of a population with 2 compartments (S and I) and the flow from S to I compartments:
 
 ``` 
 species userSI {
@@ -84,7 +83,6 @@ species userSI {
 This equation has to be defined in a species with `t`, `S` and `I` attributes. `beta` (and other similar parameters) can be defined either in the specific species (if it is specific to each agent) or in the `global` if it is a constant.
 
 Note: it is mandatory to declare a differenciation variable (here `t`) as an attribute in the species. It is automatically updated using the `solve` statement and contains the time elapsed in the equation integration.
-
 
 ## `solve` an ODE system
 
@@ -158,11 +156,11 @@ global {
 
 The results are computed using the RK4 (Runge-Kutta 4) method with:
 
-* number_S = 495 
-* number_I = 5  
+* number_S = 495
+* number_I = 5
 * nb_I = 2
-* gbeta = 0.3 
-* hKR4 = 0.1 
+* gbeta = 0.3
+* hKR4 = 0.1
 
 ![SI-split-results.png](resources/images/multiParadigmModeling/SI-split-results.png)
 
@@ -195,11 +193,10 @@ Several integration methods can be used in the `method` facet. GAMA relies on th
 * Adaptive Stepsize Integrators
   * `#HighamHall54` for [Higham and Hall](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/HighamHall54Integrator.html)
   * `#DormandPrince54` for [Dormand-Prince 5(4)](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/DormandPrince54Integrator.html) It implements [the Dorman-Prince 5(4) integration method](https://en.wikipedia.org/wiki/Dormand%E2%80%93Prince_method). It is similar to the `ode45`in Matlab. This method is based on the Runge-Kutta solvers family. It evaluates the error between the numerical solution and the analytic solution, and adapt the integration step in order to minimize it. It is recommended to try this method first, even it may not the best one in case of [stiff problems](https://en.wikipedia.org/wiki/Stiff_equation).
-  * `#dp853` for [Dormand-Prince 8(5,3)](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/DormandPrince853Integrator.html). 
+  * `#dp853` for [Dormand-Prince 8(5,3)](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/DormandPrince853Integrator.html).
   * `#GraggBulirschStoer` for [Gragg-Bulirsch-Stoer](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/GraggBulirschStoerIntegrator.html)
   * `#AdamsBashforth` for [Adams-Bashforth](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/AdamsBashforthIntegrator.html)
   * `#AdamsMoulton` for [Adams-Moulton](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/AdamsMoultonIntegrator.html)
-
 
 #### Integration steps
 
@@ -213,15 +210,13 @@ Some of them also use different integration steps all over the computation, sinc
 * `min_step`, `max_step` (float): these 2 values define the range of variation for the integration step. As an example, we can use: `min_step:0.01 max_step:0.1`.
 * `scalAbsoluteTolerance` and `scalRelativeTolerance` (float): they defined the allowed absolute (resp. relative) error. As an example, we can use: `scalAbsoluteTolerance:0.0001 scalRelativeTolerance:0.0001`.
 
-
 #### Synchronization between simulation and integration
 
-**The simulation and the integration are synchronized**: if one simulation step represents 1 second, then one call of the `solve` statement will integrate over 1s in the ODE system. This means that the `step` attribute of the `global` has an impact on the integration. See below to observe this influence. 
+**The simulation and the integration are synchronized**: if one simulation step represents 1 second, then one call of the `solve` statement will integrate over 1s in the ODE system. This means that the `step` attribute of the `global` has an impact on the integration. See below to observe this influence.
 
 It is thus important to specify the unit of the parameters used in the ODE system (in particular relatively to time).
 
 It is also important to notice that the integration step `step_size` will only control the precision of the integration. If `step` (of the `global`) is `1#s`, then after 1 call of `solve`, `1#s` has flowed in the equation system. If `step_size` is set to `1#s` or to `0.01#s` will not impact this fact. The only difference is that in the latter case, the solver made 100x more computations than in the former one (increasing the precision of the final result).
-
 
 #### Additional facets
 
@@ -266,7 +261,7 @@ species agent_with_SIR_dynamic {
 }
 ``` 
 
-We can use `S[]`, `I[]`, `R[]` and `t[]` to access the list of intermediate variables of these 4 variables. Since`S[]` is a list the first element can be accessed with `S[][0]`. 
+We can use `S[]`, `I[]`, `R[]` and `t[]` to access the list of intermediate variables of these 4 variables. Since`S[]` is a list the first element can be accessed with `S[][0]`.
 
 Note that the current value of a variable, i.e. `S`, equals to the last value of the list `S[]`: `S` = `last(S[])`.
 
@@ -288,8 +283,6 @@ experiment continuous_display type: gui {
 The following picture illustrates the result: the top subfigure shows the dynamics with discrete visualization and the bottom one the continuous curves.
 
 ![image](https://user-images.githubusercontent.com/18676913/167254903-a4f439f2-7474-4759-84f6-40381e900ccb.png)
-
-
 
 ### Example of the influence of the integration step
 

@@ -2,14 +2,11 @@
 
 The present model will introduce how to design a road system, or graph, based on the road GIS data and provide each edge a `weight` representing the destruction level of the road.
 
-
 ## Formulation
 
 * Add a **`destruction_coeff`** variable to the `road` agent. The value of this variable is higher or equal to 1 or lower or equal to 2. At initialization, the value of this variable is randomly defined between 1 and 2.
 * In the road network graph, more a road is worn out (`destruction_coeff` high), more a `people` agent takes time to go all over it. Then the value of the arc representing the road in the graph is equal to "length of the road `*` destruction\_coeff".
 * The color of the road depends on the `destruction_coeff`. If "destruction\_coeff = 1", the road is green, if "destruction\_coeff = 2", the road is red.
-
-
 
 ## Model Definition
 
@@ -25,7 +22,6 @@ species road  {
 }
 ```
 
-
 ### weighted road network
 
 In GAMA, adding a weight for a graph is very simple, we use the **`with_weights`** operator with the graph for left-operand and a weight map for the right-operand. The weight map contains the weight of each edge: [edge1::weight1, edge2:: weight2,...]. In this model, the weight will be equal to the length of the road (perimeter of the polyline) **its destruction coefficient**.
@@ -38,8 +34,6 @@ In GAMA, adding a weight for a graph is very simple, we use the **`with_weights`
         ...
     }
 ```
-
-
 
 ## Complete Model
 

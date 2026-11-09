@@ -48,13 +48,11 @@ Trainers: Alexis Drogoul, Patrick Taillandier, Julius Millano Bañgate
 
 Trainers: Kevin Chapuis, Loïc Sadou
 
-
 ## SEARCA Philippines 2021 (Online)
 
 **_22-26 March, 2021_**
 
 Trainers: Alexis Drogoul, Arthur Brugière, Patrick Taillandier, Nguyen Ngoc Doanh
-
 
 ## AWP 2021(Online)
 
@@ -180,8 +178,6 @@ The training session was divided into 2 parts:
 
 Trainers: Drogoul Alexis, Gaudou Benoit, Trung Quang, Philippon Damien, Mazars Julien.
 
-
-
 ## Epidemiological risks and the integration of regional health policies (JTD 2015)
 
 **_19-24 July 2015_**
@@ -276,8 +272,8 @@ Trainers: Alexis Drogoul, Patrick Taillandier, Benoit Gaudou, Vo Duc An, Jean-Da
 **_Octorber 2010 - Bondy (France)_**
 
 This training session was held at IRD Bondy. The topic of this session was about the future of GAMA and a glance at agent-based models were built based on the GAMA platform.
- 
-Trainers: Alexis Drogould, Patrick Taillandier, Edouard Amouroux 
+
+Trainers: Alexis Drogould, Patrick Taillandier, Edouard Amouroux
 
 ## Introduction to the GAMA and PAMS platforms (IFI 2009)
 

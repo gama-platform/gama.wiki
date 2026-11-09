@@ -24,8 +24,8 @@ If you want to create a new model file in your project, navigate to it and right
 
 A new dialog is displayed, which asks for several required or optional information:
 
-1. The _Container_ is normally the name of the project you have selected, but you can choose to place the file elsewhere. An error will be displayed if the container does not exist (yet) in the workspace. 
-2. You can then choose whether you want to create an _empty_ file, a file with already a _skeleton_ of model (with [the main needed elements of a model file](ModelOrganization)) or simply a test model. 
+1. The _Container_ is normally the name of the project you have selected, but you can choose to place the file elsewhere. An error will be displayed if the container does not exist (yet) in the workspace.
+2. You can then choose whether you want to create an _empty_ file, a file with already a _skeleton_ of model (with [the main needed elements of a model file](ModelOrganization)) or simply a test model.
 3. Finally, you are invited to give this file a name. An error is displayed if this name already exists in this project. The name of the model, which is by default computed with respect to the name of the file, can be actually completely different (but it may not contain white spaces or punctuation characters). The name of the author, as well as the textual description of the model and the creation of an HTML documentation, are optional.
 
 ![Dialog box to create a new model file (similar for a new test file.](resources/images/editingModels/general_new_model_file.png)
@@ -34,10 +34,10 @@ A new dialog is displayed, which asks for several required or optional informati
 
 A new dialog is displayed, which asks for several required or optional information:
 
-1. The _Container_ is normally the name of the project you have selected, but you can choose to place the file elsewhere. An error will be displayed if the container does not exist (yet) in the workspace. 
+1. The _Container_ is normally the name of the project you have selected, but you can choose to place the file elsewhere. An error will be displayed if the container does not exist (yet) in the workspace.
 2. You can then choose the model you want to experiment on. Just type the path toward this gaml model, or browse and select one among all the models existing in the workspace.
 3. Finally, you are invited to give this file a name. An error is displayed if this name already exists in this project. The name of the model, which is by default computed with respect to the name of the file, can be actually completely different (but it may not contain white spaces or punctuation characters). The name of the author, as well as the textual description of the model and the creation of an HTML documentation, are optional.
- 
+
 ![Dialog box to create a new experiment file.](resources/images/editingModels/general_new_experiment_file.png)
 
 ## Status of models in editors
@@ -90,7 +90,7 @@ In particular, this menu allows the user to activate/deactivate the additional i
 * "Fold code sections": the `-` and `+` icons on the left of each code section can fold/unfold the associated code section.
 * "Mark occurrence of symbols": when the name of a variable or species is selected in the code, all its other occurrences will be also marked.
 * "Colorize code sections": the code section can be colorized, improving the visualization of the model organization (see below).
-* "Show markers overview": a right-click on the left margin of the editor allows the user to add either bookmarks or tasks to the editor (with a mark on the right margin. 
+* "Show markers overview": a right-click on the left margin of the editor allows the user to add either bookmarks or tasks to the editor (with a mark on the right margin.
 
 ![Addition of a bookmark or a task on a given code element. The markers are also reminded on the right of the editor.](resources/images/editingModels/general_view_model_with_bookmarks.png)
 

@@ -2,12 +2,10 @@
 
 This 6th step illustrates how to display charts.
 
-
 ## Formulation
 
 * Add a chart to display the evolution of the road destruction: the mean value of the `destruction_coeff` of the `road` agents, and its max value (refreshed every 10 simulation steps).
 * Add a chart to display the activity of the `people` agent (working or staying home, refreshed every 10 simulation steps).
-
 
 ## Model Definition
 
@@ -43,8 +41,6 @@ Second, we add a chart of type **`pie`** to display the activity of the `people`
 ```
 
 We chose to display the 2 charts on the same display. As a consequence, we specified the `size` and `position` of each of them to define the layout of this display.
-
-
 
 ## Complete Model
 

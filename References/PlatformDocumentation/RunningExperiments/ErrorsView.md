@@ -10,5 +10,4 @@ When we unfold the error, to have an idea of its location in the code. In additi
 
 One of the most current (and sometimes the most mysterious) error is linked to an empty agent (with the value `nil`) on which we want to access to one of its attributes. It is expressed by `Cannot evaluate ATTRIBUTE_NAME as the target agent is nil` or `Java nil`. In this case, modelers have to check carefully their codes to be sure that all the agent variables have a not nil value.
 
-
 ![Error view in the case of access to an attribute value of a nil agent.](resources/images/runningExperiments/errors_view_nilagent.png)

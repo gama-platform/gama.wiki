@@ -164,4 +164,3 @@ experiment smart_forager type: gui {
 ```
 
 ---
-

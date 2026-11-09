@@ -26,7 +26,6 @@ In the GAMA network, 6 kinds of protocol can be used. Each of them has a particu
 **In all the models using any network communication, the server should be launched before the clients.**
 As a consequence, when TCP, Websocket or UDP protocols are used, a model creating a server agent should always be run first. Using MQTT protocol, the external software server should be launched before running any model using it.
 
-
 ## Declaring a network species
 
 To create agents able to communicate through a network, their species should have the skill `network`:
@@ -37,7 +36,6 @@ species Networking_Client skills: [network] {
 ```
 
 An exhaustive list of the additional attributes and actions provided by this skill is available in the [network skill preference page](https://github.com/gama-platform/gama/wiki/BuiltInSkills#network).
-
 
 ## Creation of a network agent
 
@@ -51,22 +49,22 @@ create Networking_Client {
 
 Each protocol has its specificities regarding the connection:
 
-* **TCP**: 
+* **TCP**:
   * **`protocol`**: the 2 possibles keywords are `tcp_server` or `tcp_client`, depending on the wanted role of the agent in the communication.
   * **`port`**: traditionally the port `3001` is used.
-  * **`raw`**: false by default for compatibility purposes, however it is highly recommended to turn it to `true` when communicating with external applications as it will remove all the wrapper information used for communication inside gama and prevent some bugs when communicating inside gama. 
-* **Websocket**: 
+  * **`raw`**: false by default for compatibility purposes, however it is highly recommended to turn it to `true` when communicating with external applications as it will remove all the wrapper information used for communication inside gama and prevent some bugs when communicating inside gama.
+* **Websocket**:
   * **`protocol`**: the 2 possibles keywords are `websocket_server` or `websocket_client`, depending on the wanted role of the agent in the communication.
   * **`port`**: traditionally the port `3001` is used.
   * **`raw`**: false by default, it is better to turn it to `true` when communicating with external applications as it will remove all the wrapper informations used for communication inside gama.
-* **UDP**: 
+* **UDP**:
   * **`protocol`**: the 2 possibles keywords are `udp_server` or `udp_emitter`, depending on the wanted role of the agent in the communication.
   * **`port`**: traditionally the port `9876` is used.
-* **MQTT**: 
+* **MQTT**:
   * **`protocol`**: MQTT is the default protocol value (if no value is given, MQTT will be used)
   * **`port`**: traditionally the port `1883` is used (when ActiveMQ is used as the server application)
   * **`admin`** and **`password`**: traditionally the default login and password are "admin" (when ActiveMQ is used as the server application)
-* **HTTP requests**: 
+* **HTTP requests**:
   * **`protocol`**: the only keyword to use is `http`.
   * **`port`**: traditionally the port `80` is used for http connections and `443` for https.
 
@@ -126,11 +124,10 @@ reflex fetch {
 }
 ```
 
-
 ## Broadcasting a message to all the agents' members of a given group
 
-Each time an agent creates a connection to another agent as a client, a way to communicate with it is stored in the `network_groups` attribute. 
-So an agent can use this attribute to broadcast messages to all the agents with whose it can communicate: 
+Each time an agent creates a connection to another agent as a client, a way to communicate with it is stored in the `network_groups` attribute.
+So an agent can use this attribute to broadcast messages to all the agents with whose it can communicate:
 ```
 reflex broad {
     loop id over: network_groups {
@@ -143,4 +140,3 @@ To go further:
 
 * [network skill reference page](BuiltInSkills#network).
 * example models can be found in the GAMA model library, in: `Plugin models > Network`.
-

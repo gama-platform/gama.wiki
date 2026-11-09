@@ -145,7 +145,7 @@ Similarly to `species`, `grid` allows the modeler to display all the agents of a
 Please read the documentation about [`grid` agents](GridSpecies) if you are interested.
 
 ### agents layer
-`agents` allows the modeler to display only the agents that fulfill a given condition. 
+`agents` allows the modeler to display only the agents that fulfill a given condition.
 
 Please read the documentation about [`agents` statement](Statements#agents) if you are interested.
 

@@ -21,18 +21,18 @@ gama-headless.sh -socket 6868
 
 ### From the command-line tool
 
-The users who installed gama through a `.deb` file or `aur` have access to the command `gama-headless` and thus only need to open a terminal and run 
+The users who installed gama through a `.deb` file or `aur` have access to the command `gama-headless` and thus only need to open a terminal and run
 ```bash
 gama-headless -socket 6868
 ``` 
-to run a Gama server on the port `6868`. 
+to run a Gama server on the port `6868`.
 
 ### From the source code
 In Eclipse, instantiate a headless server by running ```gama.headless.product``` in the `gama.product` project: open the product file, and in the `Launching` section add `-socket 6868` (you can specify any other port) in the `Program Arguments` field. Then go back to `Overview`, click on `Synchronize` and then `Launch an Eclipse application`.
 
 ### From docker
 
-First ensure to pull the official docker image 
+First ensure to pull the official docker image
 
 ```bash
 docker pull gamaplatform/gama:<version>
@@ -58,17 +58,17 @@ Once a client is connected, gama-server will send a json object of type `Connect
 
 ## General description of interactions
 
-Once connected, you can ask gama-server to execute different commands to control the execution of different simulations. 
+Once connected, you can ask gama-server to execute different commands to control the execution of different simulations.
 
-If you close your client application (or just close the socket on client-side) **gama-server will destroy all running simulations** of that client, so you have to keep your client alive. 
+If you close your client application (or just close the socket on client-side) **gama-server will destroy all running simulations** of that client, so you have to keep your client alive.
 
-For every command treated by gama-server, it will send back a json object describing if the command has been executed correctly or if there was a problem. If an unexpected exception is raised in gama-server, it will try to send the connected clients a json-object describing it. The same goes if a simulation throws an exception/error while running, the client that asked for it to run will receive it as a json-object. 
+For every command treated by gama-server, it will send back a json object describing if the command has been executed correctly or if there was a problem. If an unexpected exception is raised in gama-server, it will try to send the connected clients a json-object describing it. The same goes if a simulation throws an exception/error while running, the client that asked for it to run will receive it as a json-object.
 
 In addition, the client can ask gama-server to receive (or not) the different outputs of a simulation: `write` statements, dialogs, status-bar changes etc. they will be sent as they come, in a specific json wrapper.
 
 ## Available commands
 
-All the commands sent to gama-server must be formatted as a `json` object. 
+All the commands sent to gama-server must be formatted as a `json` object.
 
 The available commands are:
 
@@ -162,7 +162,6 @@ The `experiment_id` is used to identify the experiment to play, and the optional
 
 This command has an empty `content` field in the response json sent by gama-server after processing it. In case where the end condition is reached, a message of type `SimulationEnded` is sent to the client with an empty `content`.
 
-
 ### The `pause` command
 
 This command is used to pause a running experiment. It is triggered by sending a json object formatted as follows to the server
@@ -188,7 +187,7 @@ This command is used to process one (or a defined number of) step(s) of a simula
   "sync": "<synchronized>", // optional
 }
 ```
-As usual `exp_id` refers to the experiment you want to apply the command to. The `nb_step` parameter indicates how many steps you want to execute, if you do not give that parameter gama-server will execute one step. The `sync` parameter indicates whether gama-server must wait for the end of the step(s) to send back a success message (when its value is true), or just plan the step(s) and send one directly after (when its value is false), this parameter can be ignored and will be interpreted as if it were `false`. 
+As usual `exp_id` refers to the experiment you want to apply the command to. The `nb_step` parameter indicates how many steps you want to execute, if you do not give that parameter gama-server will execute one step. The `sync` parameter indicates whether gama-server must wait for the end of the step(s) to send back a success message (when its value is true), or just plan the step(s) and send one directly after (when its value is false), this parameter can be ignored and will be interpreted as if it were `false`.
 
 #### Answer from gama-server
 
@@ -243,11 +242,9 @@ Just like for the `load` command, the `parameters`, `until` and `seed` parameter
 
 This command has an empty `content` field in the response json sent by gama-server after processing it.
 
-
-
 ### The `expression` command
 
-This command is used to ask the server to evaluate a `gaml` expression having an experiment as context.  
+This command is used to ask the server to evaluate a `gaml` expression having an experiment as context.
 It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
@@ -269,10 +266,9 @@ For example if you want to know the number of agents of species `people` current
 #### Answer from gama-server
 If the command is executed successfully by gama-server the `content` field of the response json will directly contain the result of the evaluated expression as a string.
 
-
 ### The `ask` command
 
-This command is used to execute an action defined in an agent inside of an experiment.  
+This command is used to execute an action defined in an agent inside of an experiment.
 It is triggered by sending a json object formatted as follows to the server:
 ```yaml
 {
@@ -286,14 +282,12 @@ It is triggered by sending a json object formatted as follows to the server:
 }
 ```
 
-
 #### Answer from gama-server
 If the action has been executed without any problem, gama-server will return a `CommandExecutedSuccessfully` message, else if errors occur it will be a `UnableToExecuteRequest` type of message.
 
-
 ### The `validate` command
 
-This command is used to ask the server to validate (compile and check for errors) a set of `gaml` expressions.  
+This command is used to ask the server to validate (compile and check for errors) a set of `gaml` expressions.
 It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
@@ -304,15 +298,14 @@ It is triggered by sending a json object formatted as follows to the server
 }
 ```
 
-The `syntax` parameter is a boolean and can be used to ask for a syntactical check only (`true`) or syntactical + semantic check (`false`) if not provided it will be considered `false`. 
+The `syntax` parameter is a boolean and can be used to ask for a syntactical check only (`true`) or syntactical + semantic check (`false`) if not provided it will be considered `false`.
 
 #### Answer from gama-server
 If no error has been found, the server will return a `CommandExecutedSuccessfully` message, else it will be a `UnableToExecuteRequest` where the content will be the list of errors.
 
-
 ### The `describe` command
 
-This command is used to ask the server more information on a given model. When received, the server will compile the model and return the different components found, depending on the option picked by the client.  
+This command is used to ask the server more information on a given model. When received, the server will compile the model and return the different components found, depending on the option picked by the client.
 It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
@@ -398,7 +391,6 @@ In case of compilation error, wrong file path or exception during the reading of
 
 If certain information is requested to be ignored via a parameter (as explained above), the corresponding field(s) will be omitted from the response.
 
-
 ### The `download` command
 
 This command is used to download a file from the gama-server file system. It is triggered by sending a json object formatted as follows to the server
@@ -413,7 +405,6 @@ The `file` parameter is mandatory, it represents the path of the file to downloa
 #### Answer from gama-server
 
 On success, this command will trigger a json response message which `content` field will be filled with the file's content.
-
 
 ### The `upload` command
 
@@ -430,7 +421,6 @@ The `file` and `content` parameters are mandatory, they represent respectively t
 #### Answer from gama-server
 
 This command has an empty `content` field in the response json sent by gama-server after processing it.
-
 
 ## Gama-server messages
 
@@ -463,8 +453,6 @@ All messages have in common a `type` field that informs the client of the type o
 * `SimulationEnded`: Signals that a running simulation **reached its end condition** and stopped. Beware if the simulation stops for another reason, this message won't be send.
 * `UnableToExecuteRequest`: Signals that a command cannot be executed, though it may be formatted correctly. It mainly occurs when trying to execute a command on a simulation that is not currently running.
 
-
-
 ### Connection related answers
 
 When your client is connected correctly to gama-server, a message is sent. Its **type** is `ConnectionSuccessful` with an empty content. In case of problem, the client may receive a message of **type** `GamaServerError` or just get a timeout/broken connection message at the socket level.
@@ -493,8 +481,8 @@ So for example if you send an expression command to gama, with an `experiment_id
 }
 ```
 
-The `command` field is very useful for clients that run multiple simulations and commands at the same time, as it can be used to retrace which command the message responds to. 
-**Note**: The `command` field contains all the parameters of the command sent by the client, including those that are not useful for GAMA to execute the command, you can thus use it to store more data, like an internal id used by the client, some kind of counter etc.. 
+The `command` field is very useful for clients that run multiple simulations and commands at the same time, as it can be used to retrace which command the message responds to.
+**Note**: The `command` field contains all the parameters of the command sent by the client, including those that are not useful for GAMA to execute the command, you can thus use it to store more data, like an internal id used by the client, some kind of counter etc..
 
 In case there is an error resulting from the processing of your command, you may receive an error message of type:
 * **MalformedRequest** if you forgot a mandatory parameter to execute the command or gave objects that couldn't be de-serialized. The list of required parameters will be sent as a string in the `content` field.
@@ -529,7 +517,7 @@ The output messages are sent directly to the client as soon as they are asked by
 
 The `content` field will be formatted as follows:
 * for dialog messages, it's directly a string containing the message
-* for status messages: 
+* for status messages:
 ```yaml
 {
   "message": "the status message",

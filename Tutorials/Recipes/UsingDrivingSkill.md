@@ -3,7 +3,6 @@
 [//]: # (keyword|concept_skill)
 [//]: # (keyword|skill_driving)
 
-
 This page aims at presenting how to use the driving skill in models.
 
 The use of the driving skill requires to use 3 skills:
@@ -12,18 +11,15 @@ The use of the driving skill requires to use 3 skills:
 * **road skill**: dedicated to the definition of roads. It provides the road agents with variables and actions allowing to registers agents on the road.
 * **intersection skill**: dedicated to the definition of nodes. It provides the node agents with variables allowing to take into account the intersection of roads and the traffic signals.
 
-
 ## Structure of the network: road and road_node skills
 
 The driving skill is versatile enough to be usable with most of classic road GIS data, in particular, OSM data. We use a classic format for the roads and intersections. Each road is a polyline composed of road sections (segments). Each road has a target intersection and a source intersection. Each intersection knows all its input and output roads. A road is considered as directed. For bidirectional roads, 2 roads have to be defined corresponding to both directions. Each road will be the **`linked_road`** of the other. Note that for some GIS data, only one road is defined for bidirectional roads, and the intersections are not explicitly defined. In this case, it is very easy, using the GAML language, to create the reverse roads and the corresponding intersections (it only requires a few lines of GAML).
 
-
-![Road structure in the Driving Skill](resources/images/recipes/roads_structure.PNG) 
+![Road structure in the Driving Skill](resources/images/recipes/roads_structure.PNG)
 
 A road can be composed of several lanes and the vehicles will be able to change at any time its lane. What a lane represents will depend a lot on the context of application. Typically, if in developed countries, the lanes are most of times well defined, in many other countries this notion is much more abstract. For example in Vietnam where the main means of locomotion is the motorcycle, a lane can designate a "place" for a motorcycle and thus be much narrower than classical lanes. Another property of the road that will be taken into account is the maximal authorized speed on it. Note that even if the user of the plug-in has no information about these values for some of the roads (the OSM data are often incomplete), it is very easy using the GAML language to fill the missing value by a default value. It is also possible to change these values dynamically during the simulation (for example, to take into account that after an accident, a lane of a road is closed or that the speed of a road is decreased by the authorities).
 
-
-![Roads representation in the driving skill.](resources/images/recipes/roads.PNG) 
+![Roads representation in the driving skill.](resources/images/recipes/roads.PNG)
 
 The **road skill** (`road_skill`) provides the road agents with several variables that will define the road properties:
 
@@ -33,12 +29,10 @@ The **road skill** (`road_skill`) provides the road agents with several variable
 * **`source_node`**: intersection agent; source intersection of the road.
 * **`target_node`**: intersection agent; target intersection of the road.
 
-
 It provides as well the road agents with read-only variables:
 
 * **`agents_on`**: list of list (of driver agents); for each lane, the list of driver agents on the road.
 * **`all_agents`**: list (of driver agents): the list of agents on the road.
-
 
 The **intersection skill** (`intersection_skill`) provides the road node agents with several variables that will define the road node properties:
 
@@ -50,7 +44,6 @@ The **intersection skill** (`intersection_skill`) provides the road node agents 
 It provides as well the road agents with one read-only variable:
 
 * **`block`**: map: key: driver agent, value: list of road agents; the list of driver agents blocking the node, and for each agent, the list of concerned roads.
-
 
 ## Driving skill
 
@@ -76,7 +69,7 @@ The **driving skill** (`driving`) provides the driver agents with several variab
 * **`proba_block_node`**: float; probability to accept to block the intersecting roads to enter a new road.
 * **`lane_change_cooldown`**: float;  the duration that a vehicle must wait before changing lanes again
 * **`max_safe_deceleration`**: float;  the maximum deceleration that the vehicle is willing to induce on its back vehicle when changing lanes. Known as the parameter 'b_save' in the MOBIL lane changing model
-* **`min_safety_distance`**: float; the minimum distance of the vehicle's front bumper to the leading vehicle's rear bumper, known as the parameter 
+* **`min_safety_distance`**: float; the minimum distance of the vehicle's front bumper to the leading vehicle's rear bumper, known as the parameter
 s0 in the Intelligent Driver Model
 * **`lane_change_limit`**: int; the maximum number of lanes that the vehicle can change during a simulation step
 * **`acc_gain_threshold`**: float; the minimum acceleration gain for the vehicle to switch to another lane, introduced to prevent frantic lane changing. Known as the parameter 'a_th' in the MOBIL lane changing model
@@ -89,7 +82,6 @@ s0 in the Intelligent Driver Model
 * **`delta_idm`**: float; the exponent used in the computation of free-road acceleration in the Intelligent Driver Model
 * **`max_deceleration`**: float; the maximum deceleration of the vehicle. Known as the parameter 'b' in the Intelligent Driver Model
 * **`politeness_factor`**: float; determines the politeness level of the vehicle when changing lanes. Known as the parameter 'p' in the MOBIL lane changing model
-
 
 It provides as well the driver agents with several read-only variables:
 
@@ -109,7 +101,6 @@ In addition, the driving skill provides driver agents with several actions:
 
 * **`compute_path`**: arguments: a graph and a target node. This action computes from a graph the shortest path to reach a given node.
 * **`drive`**: no argument. This action moves the driver on its current path according to the traffic condition and the driver properties (vehicle properties and driver personality). The **`drive_random`** make the agent drives on a road and chooses randomly a new road at each intersection.
-
 
 The `drive` action works as follow: while the agent has the time to move (`remaining_time > 0`), it first defines the speed expected. This speed is computed from the `max_speed` of the road, the current `real_speed`, the `max_speed`, the `max_acceleration` and the `speed_coef` of the driver.
 

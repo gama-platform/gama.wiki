@@ -3,7 +3,7 @@
 ## Ask questions about a model or GAMA
 
 There are currently two main platforms for users to interact with the GAMA community:
- * the user [mailing-list](https://groups.google.com/g/gama-platform) 
+ * the user [mailing-list](https://groups.google.com/g/gama-platform)
  * the GitHub [discussion page](https://github.com/gama-platform/gama/discussions)
 
 You can use those to ask questions about your model, GAMA in general or even ask for improvements if you find that something is lacking. Gama developers check those platform on a regular basis and try to answer people the best they can.

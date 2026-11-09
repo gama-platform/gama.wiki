@@ -26,7 +26,7 @@ list<geometry> road_geometries <- road_shapefile.contents;
 
 ### 2. tolerance (float)
 - What it is: Maximum distance between points to be considered for merging
-- Recommended values: 
+- Recommended values:
   - Small networks: 0.1 to 1.0 (e.g., urban network)
   - Large networks: 1.0 to 5.0 (e.g., rural network, highway network)
 - Effects:
@@ -105,4 +105,3 @@ global {
     }
 }
 ```
-

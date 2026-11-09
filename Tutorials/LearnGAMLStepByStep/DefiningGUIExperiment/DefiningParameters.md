@@ -52,7 +52,7 @@ experiment MyExperiment type: gui {
 
 ![The Parameter view with several categories.](resources/images/definingGUIExperiment/parameters_3_category.png)
 
-You also can add some facets such as `min`, `max`, `step` or `among` to improve the declaration of the parameter (and define the possible values the parameter can take). 
+You also can add some facets such as `min`, `max`, `step` or `among` to improve the declaration of the parameter (and define the possible values the parameter can take).
 
 ```
 global {

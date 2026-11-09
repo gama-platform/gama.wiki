@@ -43,7 +43,7 @@ The model `Recipes > User Interaction > models > Parameters and Commands.gaml` e
 
 ## Modification of parameters values
 
-The modeler can modify the parameter values. After modifying the parameter values, you can reload the simulation by clicking on the top-right circular arrow button. 
+The modeler can modify the parameter values. After modifying the parameter values, you can reload the simulation by clicking on the top-right circular arrow button.
 
 It is important to understand that modification of a parameter value is immediately taken into account in the simulation: **the value of the variable in the model is modified**. **BUT** the effect on the simulation will depend on the use of this variable in the model:
 
@@ -55,4 +55,3 @@ You can also add a new simulation to the old one, using those new parameters, by
 If he wants to come back to the initial value of parameters, he can click on the top-right red curved arrow of the parameters view.
 
 ![Buttons in the Parameter View.](resources/images/runningExperiments/parameters_parameter_view_buttons.png)
-

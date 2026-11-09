@@ -29,10 +29,9 @@ You can define fours types of experiments (through the facet `type`):
 * **`test`** experiments are used to [write unit tests](Writing_Tests) on a model (used to ensure its quality).
 * **`memorize`** experiments are GUI experiments in which [the simulation state is kept in memory and the user can backtrack to any previous step](Save-and-restore-simulations).
 
-
 ## Experiment attributes
 
-Inside experiment scope, you can access to some built-in attributes which can be useful, such as `minimum_cycle_duration`, to force the duration of one cycle. 
+Inside experiment scope, you can access to some built-in attributes which can be useful, such as `minimum_cycle_duration`, to force the duration of one cycle.
 
 ```
 experiment my_experiment type: gui {
@@ -41,7 +40,6 @@ experiment my_experiment type: gui {
 ```
 
 In addition, the attribute `simulations` contain the list of all the simulation agents that are running in the current experiment. Whereas the attribute `simulation` represents a single simulation, the last element of the simulation list.
-
 
 ## Experiment facets
 
@@ -52,7 +50,6 @@ experiment name type: gui autorun: true benchmark: true { }
 When `autorun` is set to `true` the launch of the experiment will be followed automatically by its run. When `benchmark` is set to true, GAMA records the number of invocations and running time of the statements and operators of the simulations launched in this experiment. The results are automatically saved in a csv file in a folder called 'benchmarks' when the experiment is closed.
 
 Other built-ins are available, to learn more about, go to the page **[experiment built-in](Statements#experiment)**.
-
 
 ## Defining displays layout
 

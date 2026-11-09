@@ -1,7 +1,7 @@
 [//]: # (keyword|concept_date)
 # Manipulate Dates
 
-[//]: # (keyword|type_date) 
+[//]: # (keyword|type_date)
 [//]: # (keyword|concept_time)
 ## Managing Time in Models
 
@@ -15,7 +15,7 @@ GAMA provides three important [global variables to manage time](GlobalSpecies#cy
 
 * `cycle` (int - not modifiable): the current simulation step - this variable is incremented by 1 at each simulation step
 * `step` (float - can be modified): the duration of a simulation step (in seconds). By default, the duration is one second.
-* `time` (float - not modifiable): the current time spent since the beginning of the simulation - this variable is computed at each simulation step by: time = cycle * step. 
+* `time` (float - not modifiable): the current time spent since the beginning of the simulation - this variable is computed at each simulation step by: time = cycle * step.
 
 The value of the cycle and time variables are shown in the top left (green rectangle) of the simulation interface. Clicking on the green rectangle allows to display either the number cycles or the time variable. Concerning this variable, it is presented following a years - months - days - hours - minutes - seconds format. In this presentation, every month is considered as being composed of 30 days (the different number of days of months are not taken into account).
 
@@ -29,7 +29,7 @@ global {
 
 In this example, each simulation step will represent 1 hour. This time will be taken into account for all actions based on time (e.g. moving actions).
 
-Note that the value of the `step` variable should be given in seconds. To facilitate the definition of the step value and of all expressions based on time, GAMA provides [different built-in constant variables accessible with the "`#`" symbol](UnitsAndConstants#time-units): 
+Note that the value of the `step` variable should be given in seconds. To facilitate the definition of the step value and of all expressions based on time, GAMA provides [different built-in constant variables accessible with the "`#`" symbol](UnitsAndConstants#time-units):
 
 * `#s` : second - 1 second
 * `#mn` : minute - 60 seconds
@@ -38,10 +38,9 @@ Note that the value of the `step` variable should be given in seconds. To facili
 * `#week`: week - 7 days - 604800 seconds
 * `#month` : month - 30 days - 2592000 seconds
 * `#year` : year - 12 month - 3.1104E7 seconds
-	
 
 ## The date variable type and the use of a real calendar
-Since GAMA 1.7, it is possible to use a real calendar to manage the time. For that, the modeler has only to define the starting date of the simulation. This variable is of type `date` which allows him/her to represent a date and time. 
+Since GAMA 1.7, it is possible to use a real calendar to manage the time. For that, the modeler has only to define the starting date of the simulation. This variable is of type `date` which allows him/her to represent a date and time.
 A date variable has several attributes:
 
 * `year` (int): the year component of the date
@@ -85,7 +84,7 @@ It is also possible to add or subtract a duration (in seconds) to a date:
 write "my_date + 10: " + (my_date + 10);
 write "my_date - 10: " + (my_date - 10);
 ```
-		 
+
 At last, it is possible to add or subtract a duration (in years, months, weeks, days, hours, minutes,  seconds) to a date:
 ```
 write "my_date add_years 1: " + (my_date add_years 1);
@@ -112,7 +111,7 @@ For the modelers, two global date variables are available:
 * `starting_date`: date considered as the beginning of the simulation (by default the starting date is `1970-01-01 07:00:00`.
 * `current_date`: current date of the simulation.
 
-Defining a value of the starting_date allows to change the normal time management of the simulation by a more realistic one (using a calendar): 
+Defining a value of the starting_date allows to change the normal time management of the simulation by a more realistic one (using a calendar):
 ```
 global {
     date starting_date <- date([1979,12,17,19,45,10]);

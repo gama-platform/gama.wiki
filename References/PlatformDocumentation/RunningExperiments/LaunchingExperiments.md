@@ -23,7 +23,7 @@ It is, however, possible to make experiments run directly once launched, without
 
 ![Preferences to activate the auto-run of experiments.](resources/images/runningExperiments/launch_prefs_auto_run.png)
 
-When the autorun is set in the Preferences, all the experiments in the workspace will be in autorun mode. If you want to activate this option only for a single experiment, it can be done programmatically by adding the `autorun:` to the `experiment` statement [as detailed in this page](DefiningGUIExperiment). 
+When the autorun is set in the Preferences, all the experiments in the workspace will be in autorun mode. If you want to activate this option only for a single experiment, it can be done programmatically by adding the `autorun:` to the `experiment` statement [as detailed in this page](DefiningGUIExperiment).
 
 ## Running Several Simulations
 

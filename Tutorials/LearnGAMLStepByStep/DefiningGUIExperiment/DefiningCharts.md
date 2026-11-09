@@ -29,7 +29,7 @@ Data can be specified with:
 
 * several [`data` statements](Statements#data) to specify each series.
 * one [`datalist` statement](Statements#datalist) to give a list of series. It can be useful if the number of series is unknown, variable or too high.
- 
+
 The `data` statement is used to specify which expression will be displayed. You have to give your data a name (that will be displayed in your chart), the value of the expression you want to follow (using the `value` facet). You can add some optional facets such as `color` to specify the color of your data.
 
 ``` 
@@ -108,7 +108,7 @@ experiment my_experiment type: gui {
 
 ## Various types of charts
 
-As we already said, you can display several types of graphs: the histograms, the pies, the series, the radars, heatmap... 
+As we already said, you can display several types of graphs: the histograms, the pies, the series, the radars, heatmap...
 
 ### `pie`
 
@@ -146,7 +146,7 @@ The `histogram` charts represent with bars the value of several data series. The
 
 ![Illustration of the histogram charts.](resources/images/definingGUIExperiment/charts_histogram.png)
 
-Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100. 
+Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100.
 
 ```
 model NewModel
@@ -219,7 +219,7 @@ experiment my_experiment type: gui {
 
 ### `heatmap`
 
-The heatmap in GAMA is close to a stack of histograms charts (allowing to keep a view of the evolution of values over time), representing the height of the bars by color in a gradient. 
+The heatmap in GAMA is close to a stack of histograms charts (allowing to keep a view of the evolution of values over time), representing the height of the bars by color in a gradient.
 
 Let consider the model of a human population characterized by their age. We had a population dynamic: at each step, their age is incremented by 1. They also have a probability to die at each step (that increases with their age). When an agent dies, it creates a new agent with an age equals to 0.
 
@@ -295,7 +295,7 @@ experiment my_experiment type: gui {
 
 The `box_whisker` charts represent the distribution of a value. A circle for the average, a horizontal line for the median, a filled bar (the "box") for the top 75% and the bottom 25% and a line (the "whisker") for the maximum and minimum values.
 
-For example, let consider again a population of agents representing human beings with an `age` attribute (with an aging mechanism). The following model illustrates the plot of the age distribution over the population.  
+For example, let consider again a population of agents representing human beings with an `age` attribute (with an aging mechanism). The following model illustrates the plot of the age distribution over the population.
 
 ```
 model NewModel
@@ -347,9 +347,9 @@ Note that the facet `series_label_position` (with `yaxis` value) int the `chart`
 
 The `chart`, `data` and `datalist` come with a huge number of additional facets, allowing you to design advanced result display. We can mention here some of them.
 
-### Error values 
+### Error values
 
-Just as a box plot, drawing error values around a value, allows the user to visually identify a value (e.g. a mean value) and the distribution of this value around it. The `y_err_values` facet of `data` can be used to show in the data plot and a range around it (e.g. the min and max value of an expression in the agent population). 
+Just as a box plot, drawing error values around a value, allows the user to visually identify a value (e.g. a mean value) and the distribution of this value around it. The `y_err_values` facet of `data` can be used to show in the data plot and a range around it (e.g. the min and max value of an expression in the agent population).
 
 In this example, we plot the average age of agents in the population, with the minimum and maximum value. Here is only the experiment code related to the model shown in [the previous parts](#heatmap).
 ```

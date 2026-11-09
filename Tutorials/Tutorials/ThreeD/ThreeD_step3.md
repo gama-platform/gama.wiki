@@ -1,13 +1,10 @@
 # 3. Connections
 
-
 ## Formulation
 
 * Mapping the network of connection
 
 [![3D tutorial: creation of a 3D distance graph amon cells.](resources/images/tutorials/3D_model_3.png)](http://www.youtube.com/watch?feature=player_embedded&v=6ZlBU6xTcfw)
-
-
 
 ## Model Definition
 In this final step, we will display edges between cells that are within a given distance.
@@ -34,7 +31,6 @@ aspect default {
     }	
 }
 ```
-
 
 ## Complete Model
 

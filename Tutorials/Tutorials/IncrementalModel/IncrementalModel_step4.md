@@ -1,7 +1,6 @@
 # 4. Movement on Graph
 This step illustrates how to load a graph and use it for the displacement of our agents.
 
-
 ## Formulation
 
 * Definition of a global graph to represent the road network.
@@ -11,8 +10,6 @@ This step illustrates how to load a graph and use it for the displacement of our
 * Modification of the `move` reflex of the people agents.
 
 ![Incremental tutorial 4: make people move on the roads.](resources/images/tutorials/Incremental_model4.png)
-
-
 
 ## Model Definition
 
@@ -82,8 +79,6 @@ species people skills:[moving]{
     }
 }
 ```
-
-
 
 ## Complete Model
 

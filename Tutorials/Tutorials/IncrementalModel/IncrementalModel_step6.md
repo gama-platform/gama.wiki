@@ -1,7 +1,6 @@
 # 6. Multi-Level
 This step illustrates how to define a multi-level model.
 
-
 ## Formulation
 
 We propose to let the buildings manage what happens when the people are inside buildings. In this context, we will use the multi-level properties of GAMA: when a people agent will be inside a building, it will be captured by it and its species will be modified. It will be not anymore the people agent that will decide when to leave the building, but the building itself that will release it.
@@ -14,7 +13,6 @@ We will need to:
 * Modify some global variables for counting the number of infected people.
 
 ![Incremental model 6: application of multi-level modeling.](resources/images/tutorials/Incremental_model6.jpg)
-
 
 ## Model Definition
 
@@ -32,7 +30,6 @@ species building {
     ...
 }
 ```
-
 
 We define a first `reflex` for the buildings that will be activated at each simulation step and that will allow the building to capture all the people that are inside its geometry and that are not moving (`target = nil`). Capturing agents means putting them inside its **`members`** list and changing their species: here the `people` agents become `people_in_building` agents.
 ```
@@ -89,10 +86,6 @@ global  {
     ...
 }
 ```
-
-
-
-
 
 ## Complete Model
 

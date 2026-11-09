@@ -34,7 +34,7 @@ These are the 4 actions that will be there most of the time:
 * **Highlight**: makes this agent the current "highlighted" agent, forcing it to appear "highlighted" in all the displays that might have been defined.
 * **Kill**: destroys the selected agent and disposes of it. **Use this command with caution**, as it can have undesirable effects if the agent is currently executing its behavior.
 
-If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily (e.g. in the model `Demos/Multi-Level Usage/Corridor.gaml`): 
+If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily (e.g. in the model `Demos/Multi-Level Usage/Corridor.gaml`):
 
 ![Display of random species, when it contains micro-species.](resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png)
 
@@ -70,8 +70,8 @@ Hovering over the status produces more accurate information about the internal c
 When we launch an experiment, an experiment agent is created with its own internal clock. It will then create 1 (or more) simulation agent(s). The toolbar provides thus information about both the experiment agent and the simulation(s), from top to bottom:
 
 * the number of cycles elapsed,
-* the simulated time already elapsed (in the example above, one cycle lasts one second of _simulated time_) for the simulation agents only, 
-* the duration of cycle in milliseconds, 
+* the simulated time already elapsed (in the example above, one cycle lasts one second of _simulated time_) for the simulation agents only,
+* the duration of cycle in milliseconds,
 * the average duration of one cycle (computed over the number of cycles elapsed),
 * the total duration, so far, of the simulation (still in milliseconds).
 

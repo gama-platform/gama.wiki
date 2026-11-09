@@ -13,7 +13,7 @@ GAMA have trouble managing custom GTK theme (specially dark ones, see [this issu
 
 #### Change desktop application
 
-Simply edit the file at `/usr/share/applications/gama-platform.desktop` and add `GTK_THEME=Adwaita` on the line starting by `Exec=`. You should have something like this : 
+Simply edit the file at `/usr/share/applications/gama-platform.desktop` and add `GTK_THEME=Adwaita` on the line starting by `Exec=`. You should have something like this :
 
 ```
 Exec=env GTK_THEME=Adwaita GDK_BACKEND=x11 /opt/gama-platform/Gama
@@ -25,20 +25,19 @@ Note, if you want to force the dark mode, add this instead `GTK_THEME=Adwaita:da
 
 #### From command line (hard)
 
-If you are starting GAMA from the command line, use this command : 
+If you are starting GAMA from the command line, use this command :
 
 ```
 GTK_THEME=Adwaita /path/to/Gama
 ```
 
-or this one to use the dark theme variant :  
+or this one to use the dark theme variant :
 
 ```
 GTK_THEME=Adwaita:dark /path/to/Gama
 ```
 
-
-## On macOS 
+## On macOS
 
 ### First launch of GAMA should be in GUI mode
 
@@ -47,16 +46,15 @@ If it is first launched in the headless mode, GAMA will be damaged and the insta
 
 ### Detached displays "vanish" when moved to a secondary monitor (see #3670)
 
-This is a know bug in Eclipse as well, only on macOS. The only workaround consists in (1) detaching the display as usual on the same monitor than GAMA; (2) pressing F3 to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual. 
+This is a know bug in Eclipse as well, only on macOS. The only workaround consists in (1) detaching the display as usual on the same monitor than GAMA; (2) pressing F3 to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
 
 ## On Windows
 
 ### Problem with some Radeon graphics cards and Opengl display
 
-Some Radeon graphics cards may cause GAMA to crash when using Opengl displays. The best solutions in this case are either to switch to a 2D display or, if the computer is equipped with two graphics cards, to specify that the other graphics card should be used for GAMA (see [here](https://pureinfotech.com/set-gpu-app-windows-10/)). 
+Some Radeon graphics cards may cause GAMA to crash when using Opengl displays. The best solutions in this case are either to switch to a 2D display or, if the computer is equipped with two graphics cards, to specify that the other graphics card should be used for GAMA (see [here](https://pureinfotech.com/set-gpu-app-windows-10/)).
 Sometimes just setting the second GPU as recommended for GAMA won't be enough and Windows will still try to run it from the Radeon chipset, you can try setting the second GPU as the default GPU for everything, for example with NVIDIA cards, in NVidia control panel you can set it as `prefered graphics processor` in the `Global settings` tab.
 Alternatively, it has been reported that installing the latest version of `AMD Software: Adrenalin edition` (last tried successfully with 22.10.1) solved the problem but at the cost of very slower rendering.
-
 
 ### Problem with 2D displays
 
@@ -68,26 +66,23 @@ In some computer we noticed numerous display problems those are hard to reproduc
 If you ever encounter that kind of issue, there are two ways for you to try and act on them: the high DPI settings and the Windows scaling ratio.
 
 #### High DPI settings
-Most of those problems can be solved by setting the right high DPI settings in Windows. 
+Most of those problems can be solved by setting the right high DPI settings in Windows.
 To do so, go to your `Gama.exe` file and right click on it. There chose `Properties` and then click on the `Compatibility` tab. Finally click on the `Change high DPI settings` button:
 
 ![image](https://user-images.githubusercontent.com/6374469/226245626-d9e0652d-82e3-445f-839f-a0892dbc4a62.png)
 
-A new window opens, if you installed gama through the installer you should see the `High DPI scaling override` option checked and the `System` value selected. 
+A new window opens, if you installed gama through the installer you should see the `High DPI scaling override` option checked and the `System` value selected.
 
 ![image](https://user-images.githubusercontent.com/6374469/226247023-d233cd47-919b-48cc-804d-000c3d72c8ef.png)
 
 If it's not the case, you can try to set it and then in the properties window click on `Apply` and try to run gama again to see if there's some improvement. If not you can try with different values or to play with the `Program DPI` setting too.
 
-
 #### Scaling ratio
 Many of those issues are related to the the scaling ratio you are using in your windows. If the previous tip didn't work, you can try to play a bit with your scaling ratios to see if there's any improvement. In general, if you have problems we recommend that you stick to the 100% or 200% as those are the values that works the best from our experience. If you have multiple displays and experience problems when  moving gama from one to another, we also recommend that you use the same scaling ratio for the two displays. If not possible, setting as you main monitor the one were gama is going to run could also solve some issues.
-
 
 ## Memory problems
 The most common causes of problems when running GAMA are memory problems. Depending on your activities, on the size of the models you are editing, on the size of the experiments you are running, etc., you have a chance to require more memory than what is currently allocated to GAMA. A typical GAMA installation will need between 2 and 4GB of memory to run "normally" and launch small models.
 Memory problems are easy to detect: in the bottom-right corner of its window, GAMA will always display the status of the current memory. The first number represents the memory currently used (in MB), the second (always larger) the memory currently allocated by the JVM. And the little trash icon allows to "garbage collect" the memory still used by agents that are not used anymore (if any). If GAMA appears to hang or crash and if you can see that the two numbers are very close, it means that the memory required by GAMA exceeds the memory allocated.
-
 
 ![Memory bar status in GAMA.](resources/images/installationAndLaunching/trouble_memory_status.png)
 
@@ -97,13 +92,10 @@ This file typically looks like the following (some options/keywords may vary dep
 
 ![Gama.ini file: the place to allocate more memory to GAMA to deal with big projects.](resources/images/installationAndLaunching/trouble_gama_ini.png)
 
-
 `-Xms` supplies the minimal amount of memory the JVM should allocate to GAMA, `-Xmx` the maximal amount. By changing these values (esp. the second one, of course, for example to 4096M, or 4g, or more!), saving the file and relaunching GAMA, you can probably solve your problem. Note that 32 bits versions of GAMA will not accept to run with a value of `-Xmx` greater than 1500M. See [here](http://stackoverflow.com/questions/14763079/what-are-the-xms-and-xmx-parameters-when-starting-jvms) for additional information on these two options.
-
 
 ## Charting problems
 By default the charts of a running experiment are only updated when you are in the experiment view. Therefore if you want to be able to run an experiment and plot its results while still working on the code of a model, you should make sure that the option `Continue to draw displays when in Modeling perspective` is set to true in the `Presentation and Behavior of Graphical Display Views` section of the `Display` tab in the settings.
-
 
 ## Installation is broken
 
@@ -130,27 +122,20 @@ If you think you have found a new bug/issue in GAMA, it is time to create an iss
 
 Two files may be particularly interesting to attach to your issue: the **configuration details** and the **error log**. Both can be obtained quite easily from within GAMA itself in a few steps. First, click the "About GAMA..." menu item (under the "Gama Platform" menu on Mac OS X, "Help" menu on Linux & Windows)
 
-
 ![Open information about GAMA windows.](resources/images/installationAndLaunching/trouble_menu_about_gama.png)
-
 
 In the dialog that appears, you will find a button called "Installation Details".
 
-
 ![images/dialog_about_gama.png](resources/images/installationAndLaunching/trouble_dialog_about_gama.png)
-
 
 Click this button and a new dialog appears with several tabs.
 
-
 ![images/dialog_configuration.png](resources/images/installationAndLaunching/trouble_dialog_configuration.png)
-
 
 To provide complete information about the status of your system at the time of the error, you can
 
 (1) copy and paste the text found in the tab "Configuration" into your issue. Although, it is preferable to attach it as a text file (using TextEdit, Notepad or Emacs e.g.) as it may be too long for the comment section of the issue form.
 
 (2) click the "View error log" button, which will bring you to the location, in your file system, of a file called "log", which you can then attach to your issue as well.
-
 
 ![images/log_file.png](resources/images/installationAndLaunching/trouble_log_file.png)

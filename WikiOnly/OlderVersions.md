@@ -1,6 +1,5 @@
 # Versions of GAMA
 
-
 GAMA exists since 2007 and has undergone a number of changes since its first release, materialized by different versions of the platform. The current version is GAMA 2026-11. For older versions, see below.
 
 ## GAMA 2026-11 (November 2026)
@@ -41,7 +40,7 @@ Starting with this version, GAMA 1.X.X won't have any major new update but moved
 
 ## GAMA 1.8.2 (May 2022)
 
-Version 1.8.2 was originally built to bring the compatibility with Windows 11, macOS Monterey, Apple Silicon processors, and JDK 17 (the latest long-term support version of Java). It also provides several new features, bug fixes and enhancements of existing features, which are listed on the [release description](https://github.com/gama-platform/gama.old/releases/tag/1.8.2-RC2). 
+Version 1.8.2 was originally built to bring the compatibility with Windows 11, macOS Monterey, Apple Silicon processors, and JDK 17 (the latest long-term support version of Java). It also provides several new features, bug fixes and enhancements of existing features, which are listed on the [release description](https://github.com/gama-platform/gama.old/releases/tag/1.8.2-RC2).
 
 * Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv1.8.2.pdf)
 
@@ -53,7 +52,6 @@ Version 1.8.1 improved many features over version 1.8. You can check the related
 
 * Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv1.8.1.pdf)
 
-
 ![images/splash_1_8_1.png](resources/images/splashscreens/splash_1_8_1.png)
 
 ## GAMA 1.8 (July 2019)
@@ -62,13 +60,11 @@ Version 1.8 improved many features over version 1.7.
 
 * Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv1.8.0.pdf)
 
-
 ![images/splash_1_8.png](resources/images/splashscreens/splash_1_8.png)
 
 ## GAMA 1.7 RC 2 (April 2017)
 
 This version introduced many features over 1.6.1:
-
 
 ![images/splash_1_7.png](resources/images/splashscreens/splash_1_7.png)
 
@@ -99,10 +95,7 @@ Documentation:
 
 * [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv17.pdf)
 
-
 ![images/splash_1_61.png](resources/images/splashscreens/splash_1_61.png)
-
-
 
 ## GAMA 1.6 (July 2013)
 This version introduced many features over 1.5.1:
@@ -119,10 +112,7 @@ Documentation:
 
 * [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv161.pdf)
 
-
 ![images/splash_1_6.png](resources/images/splashscreens/splash_1_6.png)
-
-
 
 ## GAMA 1.5 / 1.5.1 (July & November 2012)
 Key points:
@@ -145,12 +135,7 @@ Documentation:
 
 * [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/GAMAv151.pdf)
 
-
 ![images/splash_1_5.png](resources/images/splashscreens/splash_1_5.png)
-
-
-
-
 
 ## GAMA 1.4 (December 2011)
 This versions introduced the new integrated development environment based on XText, as well as a completely revamped modeling language, not based on XML anymore, and much easier to read and write. It also introduced new important types such as geometry, graph, path, and topology in order to ease the spatial manipulation of agents.
@@ -170,11 +155,7 @@ Documentation:
 
 * [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/GAMAv14.pdf)
 
-
 ![images/splash_1_4.png](resources/images/splashscreens/splash_1_4.png)
-
-
-
 
 ## GAMA 1.3 (August 2010)
 Version 1.3 added numerous operators to manipulate GIS data. Moreover, it integrated new features like the possibility to define custom displays and to define multi-level models. It allowed to use clustering and decision-making methods. And it greatly improved the performances of the platform.
@@ -192,11 +173,7 @@ Documentation:
 
 * [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/GAMAv13.pdf)
 
-
 ![images/splash_1_3.png](resources/images/splashscreens/splash_1_3.png)
-
-
-
 
 ## GAMA 1.1 (October 2009)
 The first "real" release of GAMA, which incorporated several changes, including an XML editor coupled with the simulator, the possibility to take snapshots of every graphical window, save parameters and monitors for future reuse, save charts as CSV files, and definitely fixed the memory leaks observed in previous internal versions.
@@ -212,7 +189,6 @@ Documentation:
 
 * [Guidebook of GAMA 1.1](https://github.com/gama-platform/gama/wiki/resources/pdf/GAMAv11.pdf)
 * [Training session on GAMA 1.1 (Hanoi)](https://github.com/gama-platform/gama/wiki/TrainingSession#introduction-to-the-gama-and-pams-platforms-ifi-2009)
-
 
 ![images/splash_1_1.png](resources/images/splashscreens/splash_1_1.png)
 
