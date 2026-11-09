@@ -2,11 +2,10 @@
 
 ## Major changes from 2025-06 to 2026-11
 
-**The GAMA development team is pleased to announce the release of GAMA 2026-11**
 
-This major release represents over a year of continuous development since the 2025-06 stable release. The most visible improvements for modelers are: significantly faster simulations (spatial queries, matrix operations, and data serialization are all much quicker), a new `dataframe` type for manipulating tabular data directly in GAML, a full object-oriented class system for defining custom data structures, a cleaner and less ambiguous GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), greatly improved chart customization, and a set of new plugins (neural network inference, optimization solvers, ROS robotics, gamepad input).
+This major release follows the 2025-06 stable release. For modelers, the main changes are: faster simulations (spatial queries, matrix operations, and data serialization), a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, a cleaner GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), extended chart customization, and a set of new plugins (neural network inference, optimization solvers, ROS robotics, gamepad input).
 
-For developers and power users, this release also brings reworked external client libraries (Python and TypeScript/JavaScript) to drive GAMA programmatically from outside the platform, a more robust headless server with command-queue management, and a reworked batch experiment architecture.
+For developers, this release also brings reworked external client libraries (Python and TypeScript/JavaScript) to drive GAMA programmatically from outside the platform, a headless server with command-queue management, and a reworked batch experiment architecture.
 
 ### Highlights
 
@@ -126,7 +125,7 @@ For developers and power users, this release also brings reworked external clien
 
 GAMA 2026-11 introduces a full object-oriented class system. You can now define your own data types with attributes, methods, inheritance, and composition - without creating agents. Objects are ordinary GAML values: they can be stored in variables, put in lists or maps, passed as arguments, and returned from actions.
 
-**Why use objects instead of agents?** In agent-based modeling, you often need entities that exist purely to represent data (a point, a segment, a configuration, a set of related parameters) or to group functions together. These are not real simulation entities: they do not move, do not interact spatially, and do not need to be scheduled cycle by cycle. Modeling them as agents is possible but wasteful - every agent carries the overhead of spatial indexing, scheduling, and lifecycle management. The new class system lets you represent such entities as lightweight objects: no spatialization by default, no scheduling, no agent overhead. This makes models cleaner (you only create agents for things that truly behave) and faster (less memory, fewer spatial queries, lighter scheduling).
+In agent-based modeling, you often need entities that exist purely to represent data (a point, a segment, a configuration, a set of related parameters) or to group functions together. These are not real simulation entities: they do not move, do not interact spatially, and do not need to be scheduled cycle by cycle. Modeling them as agents is possible but wasteful - every agent carries the overhead of spatial indexing, scheduling, and lifecycle management. The new class system lets you represent such entities as lightweight objects: no spatialization by default, no scheduling, no agent overhead. This makes models cleaner (you only create agents for things that truly behave) and faster (less memory, fewer spatial queries, lighter scheduling).
 
 **Key features:**
 - `class` block defines a pure data/logic type (no agent, no population)
@@ -238,7 +237,7 @@ console.log(result.content);
 Two companion libraries bridge GAMA with the Python reinforcement learning ecosystem:
 
 - **gama-gymnasium** ([repository](https://github.com/gama-platform/gama-gymnasium)) - exposes a GAMA model as a [Gymnasium](https://www.gymnasium.dev/) environment so you can plug any RL algorithm (PPO, SAC, DQN, ...) from Stable-Baselines3 or RLlib directly into your simulation. This release brings performance optimizations and improved stability for long training runs.
-- **gama-pettingzoo** ([repository](https://github.com/gama-platform/gama-pettingzoo)) - **first stable release.** Exposes a GAMA model as a [PettingZoo](https://pettingzoo.farama.org/) multi-agent environment, enabling multi-agent reinforcement learning (MARL) where multiple learners interact with the same GAMA world.
+- **gama-pettingzoo** ([repository](https://github.com/gama-platform/gama-pettingzoo)) - first stable release. Exposes a GAMA model as a [PettingZoo](https://pettingzoo.farama.org/) multi-agent environment, enabling multi-agent reinforcement learning (MARL) where multiple learners interact with the same GAMA world.
 
 Both libraries communicate over the same WebSocket protocol as `gama-server` and require no additional GAMA-side setup beyond running a model in server mode.
 
@@ -362,35 +361,35 @@ Plugins extend GAMA with additional skills, operators, UI views, or example mode
 
 #### LLM (updated)
 
-**What it does:** Integrates Large Language Models into GAMA simulations. Agents can send prompts to an LLM, receive structured responses, and use them to drive their behavior. Useful for building social simulations where agents make "intelligent" decisions, or for natural-language interaction with the model.
+Integrates Large Language Models into GAMA simulations. Agents can send prompts to an LLM, receive structured responses, and use them to drive their behavior. Useful for building social simulations where agents make "intelligent" decisions, or for natural-language interaction with the model.
 
 **Changes in this release:** Thread-synchronized memory operations (safe multi-agent access to shared LLM context), improved error handling when the LLM service is unavailable, and enhanced 3D visualization in the SE (Societal Evolution) use-case model.
 
-**Examples included:** SE use-case model with 3D display.
+Examples: SE use-case model with 3D display.
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.llm)
 
 #### ONNX (new)
 
-**What it does:** Allows agents to load and run pre-trained neural network models (in ONNX format) directly inside the simulation, without any external service. You define a skill that wraps an ONNX model, then call it from GAML like any other action - pass input tensors, get output tensors back. This is useful for perception tasks (image classification, object detection), prediction, or any ML inference that needs to run at agent speed.
+Allows agents to load and run pre-trained neural network models (in ONNX format) directly inside the simulation, without any external service. You define a skill that wraps an ONNX model, then call it from GAML like any other action - pass input tensors, get output tensors back. This is useful for perception tasks (image classification, object detection), prediction, or any ML inference that needs to run at agent speed.
 
-**What it provides:** A `skill` + a set of operators to load models, feed inputs, and read outputs. No Python or external runtime needed - inference happens natively in the JVM via the ONNX Runtime.
+A `skill` + a set of operators to load models, feed inputs, and read outputs. No Python or external runtime needed - inference happens natively in the JVM via the ONNX Runtime.
 
-**Examples included:** Example models demonstrating model loading and inference within a simulation.
+Examples: Example models demonstrating model loading and inference within a simulation.
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.onnx)
 
 #### Solvers / MILP (new)
 
-**What it does:** Provides Mixed Integer Linear Programming (MILP) solving capabilities inside GAMA. Agents or the global block can formulate optimization problems (maximize/minimize a linear objective subject to linear constraints, with some integer variables) and solve them directly in the simulation. Useful for resource allocation, scheduling, routing, and any combinatorial optimization that needs to be embedded in an agent-based model.
+Provides Mixed Integer Linear Programming (MILP) solving capabilities inside GAMA. Agents or the global block can formulate optimization problems (maximize/minimize a linear objective subject to linear constraints, with some integer variables) and solve them directly in the simulation. Useful for resource allocation, scheduling, routing, and any combinatorial optimization that needs to be embedded in an agent-based model.
 
-**What it provides:** Operators to build constraint programs, set objective functions, and retrieve optimal solutions. Integrates a MILP solver accessible from GAML.
+Operators to build constraint programs, set objective functions, and retrieve optimal solutions. Integrates a MILP solver accessible from GAML.
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.solvers)
 
 #### Graphical Modeling (updated)
 
-**What it does:** Provides a live one-way diagram view of your GAML model in the editor. As you write or modify code, the diagram updates to show the structure: species, their attributes, actions, and how display layers are organized. It is read-only (you cannot edit the model from the diagram), but it helps understand complex models at a glance.
+Provides a live one-way diagram view of your GAML model in the editor. As you write or modify code, the diagram updates to show the structure: species, their attributes, actions, and how display layers are organized. It is read-only (you cannot edit the model from the diagram), but it helps understand complex models at a glance.
 
 **Changes in this release:** Editable snapshots (save and restore diagram states), refined palette for better readability, and color-coded display layer bodies to distinguish different views.
 
@@ -398,7 +397,7 @@ Plugins extend GAMA with additional skills, operators, UI views, or example mode
 
 #### PMML (updated)
 
-**What it does:** Allows agents to load and apply PMML (Predictive Model Markup Language) models - a standard XML format for machine learning models produced by tools like R, Python (scikit-learn, H2O), or commercial platforms. Agents can make predictions using these models without any external service.
+Allows agents to load and apply PMML (Predictive Model Markup Language) models - a standard XML format for machine learning models produced by tools like R, Python (scikit-learn, H2O), or commercial platforms. Agents can make predictions using these models without any external service.
 
 **Changes in this release:** Syntax reworked to use variables instead of getter operators (the old skill-based approach is removed). Example models updated for GAMA 2026 syntax.
 
@@ -406,7 +405,7 @@ Plugins extend GAMA with additional skills, operators, UI views, or example mode
 
 #### Flooding (updated)
 
-**What it does:** Provides a ready-to-use flooding simulation model. Agents represent water cells that spread based on terrain elevation, simulating flood dynamics over a digital elevation model. Useful for disaster planning, hydrology studies, and education.
+Provides a ready-to-use flooding simulation model. Agents represent water cells that spread based on terrain elevation, simulating flood dynamics over a digital elevation model. Useful for disaster planning, hydrology studies, and education.
 
 **Changes in this release:** Updated for GAMA 2026 syntax compatibility.
 
@@ -414,19 +413,19 @@ Plugins extend GAMA with additional skills, operators, UI views, or example mode
 
 #### ROS (new)
 
-**What it does:** Integrates the Robot Operating System (ROS) with GAMA. Agents can communicate with ROS nodes, receive sensor data, and send control commands. This enables co-simulation between GAMA (for high-level planning, multi-agent coordination) and ROS/Gazebo (for low-level robot control and physics).
+Integrates the Robot Operating System (ROS) with GAMA. Agents can communicate with ROS nodes, receive sensor data, and send control commands. This enables co-simulation between GAMA (for high-level planning, multi-agent coordination) and ROS/Gazebo (for low-level robot control and physics).
 
-**What it provides:** A skill for ROS communication, operators to publish/subscribe on ROS topics, and example models demonstrating Gazebo/RViz interaction.
+A skill for ROS communication, operators to publish/subscribe on ROS topics, and example models demonstrating Gazebo/RViz interaction.
 
-**Examples included:** Ground-truth location tracking model, loop model with full path display, Gazebo/RViz interaction examples.
+Examples: Ground-truth location tracking model, loop model with full path display, Gazebo/RViz interaction examples.
 
 [Repository](https://github.com/projet-tango/gama.plugin.ros)
 
 #### Gamepad (new)
 
-**What it does:** Allows you to control GAMA simulations using a game controller (Xbox, PlayStation, or any standard gamepad). Map buttons and axes to simulation actions: pause/resume, step forward/backward, change parameters, trigger agent behaviors. Useful for presentations, interactive demos, or hands-on teaching sessions where a mouse/keyboard is less convenient.
+Allows you to control GAMA simulations using a game controller (Xbox, PlayStation, or any standard gamepad). Map buttons and axes to simulation actions: pause/resume, step forward/backward, change parameters, trigger agent behaviors. Useful for presentations, interactive demos, or hands-on teaching sessions where a mouse/keyboard is less convenient.
 
-**What it provides:** A skill + operators to read gamepad state (buttons, axes, triggers) from within GAML, and to map inputs to simulation actions.
+A skill + operators to read gamepad state (buttons, axes, triggers) from within GAML, and to map inputs to simulation actions.
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.gamepad)
 
@@ -444,7 +443,7 @@ The GAMA model library has been **restructured** in this release to provide a cl
 | **Tutorials** | Step-by-step guided models for learning GAMA | Incremental Model (build a model from scratch in 7 steps), Predator Prey Tutorial, Road Traffic (7 progressive models), Luneray flu (6 progressive models), SIR Analysis (sensitivity analysis with LHS, Morris, Sobol, stochastic methods). |
 | **recipes/** (new top-level) | Streamlined quick-start examples | A lighter-weight set of examples for the most common tasks: Define Classes, Define Experiments, Define Multiple Simulations, Define Species. Designed as a first entry point for new users. |
 
-**Why this change?** The old structure mixed concerns: "Toy Models" contained both simple demos and complex comodels, "GAML Syntax" was a catch-all for language features, and "Visualization and User Interaction" mixed display examples with interaction patterns. The new structure separates by **intent**: do you want to see a complete simulation (Demos), learn one specific feature (Recipes), work with data (Data), or follow a guided tutorial (Tutorials)?
+The old structure mixed concerns: "Toy Models" contained both simple demos and complex comodels, "GAML Syntax" was a catch-all for language features, and "Visualization and User Interaction" mixed display examples with interaction patterns. The new structure separates by **intent**: do you want to see a complete simulation (Demos), learn one specific feature (Recipes), work with data (Data), or follow a guided tutorial (Tutorials)?
 
 Many existing models were simply **moved** to their new location and updated for the new syntax - they are not new content. The list below contains only the **truly new models** (66 files) that did not exist in 2025-06, with direct links to the source at commit [260f9b0](https://github.com/gama-platform/gama/commit/260f9b0584):
 

@@ -1,9 +1,6 @@
 # 3. Batch Experiment and Latin Hypercube Sampling
 
-This third step introduces the batch experiment and the first exploration method: Latin 
-Hypercube Sampling (LHS). Rather than running the simulation once with a fixed set of 
-parameters, we now launch hundreds of runs across the parameter space automatically and 
-save the results to a CSV file for further analysis.
+This third step introduces the batch experiment and the first exploration method: Latin Hypercube Sampling (LHS). Rather than running the simulation once with a fixed set of parameters, we now launch hundreds of runs across the parameter space automatically and save the results to a CSV file for further analysis.
 
 In particular, this step presents:
 - How to define a `type: batch` experiment alongside the existing GUI experiment
@@ -19,11 +16,7 @@ The model file for this step can be found in:
 
 ## Why not a full factorial design?
 
-With 5 parameters, even a coarse grid of 10 values per parameter produces 10⁵ = 100,000 
-combinations. Latin Hypercube Sampling draws N points from the parameter space such that 
-each parameter's range is divided into N equal-probability slices and each slice is 
-sampled exactly once. This guarantees uniform marginal coverage with far fewer runs than 
-a factorial design.
+With 5 parameters, even a coarse grid of 10 values per parameter produces 10⁵ = 100,000 combinations. Latin Hypercube Sampling draws N points from the parameter space such that each parameter's range is divided into N equal-probability slices and each slice is sampled exactly once. This guarantees uniform marginal coverage with far fewer runs than a factorial design.
 
 | Method | Runs for N=100, k=5 |
 |---|---|
@@ -31,17 +24,13 @@ a factorial design.
 | Random uniform | 100 |
 | **Latin Hypercube** | **100** |
 
-The advantage of LHS over pure random sampling is that the runs are guaranteed to cover 
-the full range of each parameter without clustering — making it the standard first 
-exploration strategy for computationally cheap models.
+The advantage of LHS over pure random sampling is that the runs are guaranteed to cover the full range of each parameter without clustering - making it the standard first exploration strategy for computationally cheap models.
 
 ---
 
 ## The `until:` facet
 
-In a batch experiment, the `until:` facet on the experiment itself defines when each 
-individual simulation run stops. It mirrors the `do halt` condition in the model and is 
-mandatory — if omitted, the first run never ends and the batch scheduler is blocked.
+In a batch experiment, the `until:` facet on the experiment itself defines when each individual simulation run stops. It mirrors the `do halt` condition in the model and is mandatory - if omitted, the first run never ends and the batch scheduler is blocked.
 
 ```gaml
 experiment SIR_LHS type: batch repeat: 1 keep_seed: false
@@ -49,23 +38,20 @@ experiment SIR_LHS type: batch repeat: 1 keep_seed: false
 ```
 
 > **Note:** Both the `do halt` reflex in the model and the `until:` condition on the 
-> experiment must agree. In practice it is safe to have both — `do halt` terminates the 
+> experiment must agree. In practice it is safe to have both - `do halt` terminates the 
 > simulation from within, and `until:` acts as a safeguard at the scheduler level.
 
 ---
 
 ## The `method` statement
 
-The exploration method is declared inside the experiment block. The `sampling:` facet 
-selects LHS and `sample:` sets the number of parameter points to draw — here 50 runs.
+The exploration method is declared inside the experiment block. The `sampling:` facet selects LHS and `sample:` sets the number of parameter points to draw - here 50 runs.
 
 ```gaml
 method exploration sampling: latinhypercube sample: 50;
 ```
 
-Parameters passed to a batch experiment use the same `min:` and `max:` facets as GUI 
-parameters but without a `step:` — the sampling algorithm handles discretisation 
-internally.
+Parameters passed to a batch experiment use the same `min:` and `max:` facets as GUI parameters but without a `step:` - the sampling algorithm handles discretisation internally.
 
 ```gaml
 parameter "Number of agents"    var: nb_agents          min: 50  max: 500;
@@ -79,10 +65,7 @@ parameter "Recovery time"       var: recovery_time      min: 10  max: 200;
 
 ## Saving results
 
-A `reflex` defined inside the batch experiment executes once at the end of each bunch of 
-replications for a given parameter configuration. The built-in `simulations` variable 
-gives access to all simulation instances. Using `ask simulations`, we save one CSV row 
-per run containing the input values and the output metric.
+A `reflex` defined inside the batch experiment executes once at the end of each bunch of replications for a given parameter configuration. The built-in `simulations` variable gives access to all simulation instances. Using `ask simulations`, we save one CSV row per run containing the input values and the output metric.
 
 ```gaml
 reflex save_results {
@@ -104,9 +87,7 @@ reflex save_results {
 }
 ```
 
-The `rewrite: false` facet appends rows to the file rather than overwriting it on each 
-call, so all 50 runs end up in the same file. The `header: true` facet writes column 
-names on the first write only.
+The `rewrite: false` facet appends rows to the file rather than overwriting it on each call, so all 50 runs end up in the same file. The `header: true` facet writes column names on the first write only.
 
 > **Warning:** If you run the experiment several times without deleting the CSV file, 
 > rows from previous runs will accumulate. Delete or rename the file between runs to 
@@ -118,10 +99,10 @@ names on the first write only.
 
 The CSV file contains one row per simulation run. Each row records:
 
-- **`int(self)`** — the run index, from 0 to sample−1
-- **`self.nb_agents`** to **`self.recovery_time`** — the five input parameter values drawn by the LHS algorithm for that run
-- **`self.nb_recovered`** — the output metric recorded at the end of the run
-- **`self.cycle`** — the cycle at which the simulation stopped, either because no infected agents remained or because `max_steps` was reached
+- **`int(self)`** - the run index, from 0 to sample−1
+- **`self.nb_agents`** to **`self.recovery_time`** - the five input parameter values drawn by the LHS algorithm for that run
+- **`self.nb_recovered`** - the output metric recorded at the end of the run
+- **`self.cycle`** - the cycle at which the simulation stopped, either because no infected agents remained or because `max_steps` was reached
 
 With `sample: 50`, the file will contain 50 rows. Each row is an independent simulation with a different combination of parameter values, guaranteed by LHS to cover the full range of each parameter without clustering.
 
@@ -253,7 +234,4 @@ experiment SIR_LHS type: batch repeat: 1 keep_seed: false
 
 ## What's next?
 
-Before running Morris or Sobol, it is important to know how much stochasticity 
-contributes to output variability — and therefore how many replications are needed to 
-get robust results. [Step 4](SIRAnalysis_step4) introduces the `stochanalyse` method 
-to answer exactly that question.
+Before running Morris or Sobol, it is important to know how much stochasticity contributes to output variability - and therefore how many replications are needed to get robust results. [Step 4](SIRAnalysis_step4) introduces the `stochanalyse` method to answer exactly that question.

@@ -34,22 +34,16 @@ What the build does:
 - Only the current OS and architecture are built (macOS Intel / Apple Silicon, Windows x86-64 or Linux
   x86-64). Tests, signing, deployment and version bumping are disabled.
 
-The result is `Gama.app` on macOS, or a `Gama` folder containing the launcher (`Gama.exe` or `Gama`) on
-Windows and Linux, with `build.log` and `launch.log` inside. Existing releases are never overwritten. This
-is an unsigned local build: macOS may require explicitly allowing the application.
+The result is `Gama.app` on macOS, or a `Gama` folder containing the launcher (`Gama.exe` or `Gama`) on Windows and Linux, with `build.log` and `launch.log` inside. Existing releases are never overwritten. This is an unsigned local build: macOS may require explicitly allowing the application.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png
-Shows: the success dialog of GAMA > Run GAMA > Build local release... ("GAMA produced in [folder path]" with the Close / Run buttons), with the "GAMA Local Release" console visible behind it.
-When added, replace this comment with: ![A local release successfully built from Eclipse](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png) -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png Shows: the success dialog of GAMA > Run GAMA > Build local release... ("GAMA produced in [folder path]" with the Close / Run buttons), with the "GAMA Local Release" console visible behind it. When added, replace this comment with: ![A local release successfully built from Eclipse](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png) -->
 
 See the [tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#building-a-local-gama-release)
 for all the details.
 
 ## Building from the command line
 
-Requirements: a clone of the repository, [Maven](https://maven.apache.org/) 3.9 and a JDK 25.
-Set `JAVA_HOME` to the JDK 25 and check that `mvn -version` reports Java 25. From the root of the
-repository, build the two prerequisite projects, then the parent:
+Requirements: a clone of the repository, [Maven](https://maven.apache.org/) 3.9 and a JDK 25. Set `JAVA_HOME` to the JDK 25 and check that `mvn -version` reports Java 25. From the root of the repository, build the two prerequisite projects, then the parent:
 
 ```sh
 mvn -f gama.annotations/pom.xml clean install
@@ -57,8 +51,7 @@ mvn -f gama.processor/pom.xml clean install
 mvn -f gama.parent/pom.xml clean install
 ```
 
-The script `travis/build.sh` runs the same three steps (additional arguments are passed to Maven). It is the
-one used by the CI; note that it is written for Linux runners and removes the optional
+The script `travis/build.sh` runs the same three steps (additional arguments are passed to Maven). It is the one used by the CI; note that it is written for Linux runners and removes the optional
 `gama.feature.copilot` from `gama.product/gama.product` before building.
 
 The results are in `gama.product/target/products`:
@@ -74,9 +67,7 @@ These archives do not contain a JDK and are not signed.
 ## Official releases and pre-releases (CI)
 
 Releases are produced by the GitHub Actions workflows of
-[`.github/workflows`](https://github.com/gama-platform/gama/tree/main/.github/workflows), using the scripts
-of the [`travis`](https://github.com/gama-platform/gama/tree/main/travis) folder (the historical name has
-been kept; Travis CI itself is no longer used).
+[`.github/workflows`](https://github.com/gama-platform/gama/tree/main/.github/workflows), using the scripts of the [`travis`](https://github.com/gama-platform/gama/tree/main/travis) folder (the historical name has been kept; Travis CI itself is no longer used).
 
 ### Continuous validation
 
@@ -88,8 +79,7 @@ been kept; Travis CI itself is no longer used).
 
 ### Creating a release
 
-A release is created by running the workflow **"Create & Publish new GAMA release"**
-(`trigger-gama-release.yaml`) manually from the *Actions* tab. Its inputs are:
+A release is created by running the workflow **"Create & Publish new GAMA release"** (`trigger-gama-release.yaml`) manually from the *Actions* tab. Its inputs are:
 
 | Input | Meaning |
 |---|---|
@@ -99,9 +89,7 @@ A release is created by running the workflow **"Create & Publish new GAMA releas
 | `releaseGithub`, `releaseDocker`, `releaseMicrosoft`, `releaseLinuxPpa`, `releaseNpmGaml` | where to publish (all unchecked by default) |
 | `skipTests`, `USE_BUILD_CACHE`, `USE_DEPENDENCY_CACHE` | debugging options |
 
-A pre-release can also be requested by pushing a commit whose message contains `ci release`: the
-validation workflow then dispatches the release workflow on that branch with `IS_STABLE_RELEASE=false` and
-the tag `<current year>.<current month>.0`, the other inputs keeping their default values.
+A pre-release can also be requested by pushing a commit whose message contains `ci release`: the validation workflow then dispatches the release workflow on that branch with `IS_STABLE_RELEASE=false` and the tag `<current year>.<current month>.0`, the other inputs keeping their default values.
 
 ```mermaid
 flowchart LR
@@ -152,5 +140,4 @@ The main steps are:
    (by triggering [gama.ppa](https://github.com/gama-platform/gama.ppa)), and a new version of the
    [prism-gaml](https://github.com/gama-platform/prism-gaml) syntax-highlighting package.
 
-The signing keys, certificates, notarization credentials, server credentials and bot token are stored as
-secrets of the repository: only maintainers can run the release workflow.
+The signing keys, certificates, notarization credentials, server credentials and bot token are stored as secrets of the repository: only maintainers can run the release workflow.

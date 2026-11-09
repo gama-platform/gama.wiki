@@ -1,9 +1,7 @@
 # 6. Sobol Sensitivity Analysis
 
 Morris told us which parameters matter and which do not. Sobol goes further by 
-**quantifying** exactly how much of the output variance each parameter explains — 
-both on its own and through interactions with other parameters. It is the reference 
-method for variance-based global sensitivity analysis.
+**quantifying** exactly how much of the output variance each parameter explains - both on its own and through interactions with other parameters. It is the reference method for variance-based global sensitivity analysis.
 
 In particular, this step presents:
 - The principle of the Sobol method and its three indices S1 and ST (GAMA doesn't compute S2 in its current state)
@@ -18,9 +16,7 @@ The model file for this step can be found in:
 
 ## How Sobol works
 
-Sobol is a **variance-based** global sensitivity analysis method. It decomposes the 
-total variance of the output into contributions from each parameter and their 
-interactions:
+Sobol is a **variance-based** global sensitivity analysis method. It decomposes the total variance of the output into contributions from each parameter and their interactions:
 
 | Index | Meaning |
 |---|---|
@@ -39,9 +35,7 @@ Three diagnostic rules:
 
 ## The Saltelli sampling scheme
 
-Sobol uses a specific sampling design due to Saltelli (2002). Two independent base 
-matrices **A** and **B** of shape `(sample × k)` are drawn, and k+2 derived matrices 
-are constructed from them. This gives a total run count of:
+Sobol uses a specific sampling design due to Saltelli (2002). Two independent base matrices **A** and **B** of shape `(sample × k)` are drawn, and k+2 derived matrices are constructed from them. This gives a total run count of:
 
 **total runs = sample × (2k + 2)**
 
@@ -49,8 +43,7 @@ With `sample: 100` and k = 5 parameters:
 
 100 × (2 × 5 + 2) = 100 × 12 = **1200 runs**
 
-This is significantly more expensive than Morris. For a first analysis, `sample: 100` 
-is sufficient to detect dominant parameters. For publication-quality estimates, 
+This is significantly more expensive than Morris. For a first analysis, `sample: 100` is sufficient to detect dominant parameters. For publication-quality estimates, 
 `sample: 500` or more is recommended.
 
 ---
@@ -62,10 +55,9 @@ is sufficient to detect dominant parameters. For publication-quality estimates,
 | **Cost** | r × (k+1) | N × (2k+2) |
 | **Indices** | μ, μ\*, σ | S1, ST |
 | **Interactions** | Detected via σ (qualitative) | Quantified via ST |
-| **Best for** | Screening — many parameters | Quantification — fewer parameters |
+| **Best for** | Screening - many parameters | Quantification - fewer parameters |
 
-The recommended workflow is to run Morris first to eliminate negligible parameters, 
-then run Sobol on the reduced set.
+The recommended workflow is to run Morris first to eliminate negligible parameters, then run Sobol on the reduced set.
 
 ---
 
@@ -73,10 +65,10 @@ then run Sobol on the reduced set.
 
 The facets are:
 
-- `outputs:` — list of global variables to analyse. Mandatory.
-- `sample:` — N in the Saltelli scheme. Total runs = N × (2k+2). Mandatory.
-- `report:` — path to the output file. Use `.txt` for a human-readable report. Mandatory.
-- `results:` — path to the raw CSV with one row per run. Optional but recommended.
+- `outputs:` - list of global variables to analyse. Mandatory.
+- `sample:` - N in the Saltelli scheme. Total runs = N × (2k+2). Mandatory.
+- `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
+- `results:` - path to the raw CSV with one row per run. Optional but recommended.
 
 ```gaml
 method sobol
@@ -95,11 +87,7 @@ Our experiment reulted in the following report :
 ![Sobol report](https://github.com/user-attachments/assets/dcf2005b-387e-4c12-94f1-e9c8ed0d5b76)
 
 
-After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result 
-on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, 
-confirming the Morris ranking. Parameters with ST close to 0 — here `recovery_time` — 
-can be fixed without loss of output variability. A large ST − S1 gap for a parameter 
-indicates it contributes substantially through interactions.
+After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, confirming the Morris ranking. Parameters with ST close to 0 - here `recovery_time` - can be fixed without loss of output variability. A large ST − S1 gap for a parameter indicates it contributes substantially through interactions.
 
 
 ---
@@ -217,7 +205,4 @@ experiment SIR_Sobol type: batch
 
 ## What's next?
 
-[Step 7](SIRAnalysis_step7) introduces **Beta^d**, the third and final sensitivity 
-analysis method available in GAMA. Unlike Sobol, it does not rely on variance — it 
-measures how much fixing a parameter shifts the entire output distribution, making it 
-complementary to both Morris and Sobol.
+[Step 7](SIRAnalysis_step7) introduces **Beta^d**, the third and final sensitivity analysis method available in GAMA. Unlike Sobol, it does not rely on variance - it measures how much fixing a parameter shifts the entire output distribution, making it complementary to both Morris and Sobol.

@@ -6,7 +6,7 @@ The BDI (Belief-Desire-Intention) extension provides operators for reasoning and
 
 ## Basic Constructs
 
-### `new_predicate(name)` — New Predicate
+### `new_predicate(name)` - New Predicate
 
 Creates a new predicate with a given name and additional properties (values, agent causing the predicate, whether it is true).
 
@@ -20,7 +20,7 @@ Creates a new predicate with a given name and additional properties (values, age
 | `new_predicate(name, values, cause_agent)` | Adds values and cause agent |
 | `new_predicate(name, values, is_true, cause_agent)` | Adds all properties |
 
-### `new_emotion(name)` — New Emotion
+### `new_emotion(name)` - New Emotion
 
 Creates a new emotion with various combinations.
 
@@ -35,7 +35,7 @@ Creates a new emotion with various combinations.
 | `new_emotion(name, intensity, about, cause_agent)` | Name, intensity, about, and cause agent |
 | `new_emotion(name, intensity, about, decay, cause_agent)` | All properties |
 
-### `new_mental_state(modality)` — New Mental State
+### `new_mental_state(modality)` - New Mental State
 
 Creates a new mental state with a given modality (bel, bel_em, des, int) and various properties.
 
@@ -61,7 +61,7 @@ Creates a new mental state with a given modality (bel, bel_em, des, int) and var
 | `new_mental_state(modality, mental_state, cause_agent)` | Adds mental state and cause agent |
 | `new_mental_state(modality, mental_state, strength, lifetime, cause_agent)` | All properties |
 
-### `new_social_link(agent)` — New Social Link
+### `new_social_link(agent)` - New Social Link
 
 Creates a new social link with another agent with optional parameters (appreciation/dominance/solidarity/familiarity values).
 

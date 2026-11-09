@@ -1,18 +1,14 @@
 # Developing Plugins
 
-A GAMA plugin is an Eclipse/OSGi bundle that contributes new elements to GAML (skills, statements,
-operators, types, species...) and, optionally, models. This page explains how to create one with the
-[GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md),
-what the generated configuration contains, and how to run, test and repair it.
+A GAMA plugin is an Eclipse/OSGi bundle that contributes new elements to GAML (skills, statements, operators, types, species...) and, optionally, models. This page explains how to create one with the
+[GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md), what the generated configuration contains, and how to run, test and repair it.
 
 We assume that the development environment is installed as described in
-[Installing the development version](InstallingDevVersion) (Eclipse 2026-03 with PDE, JDK 25, GAMA core
-sources imported with **GAMA > Install GAMA sources > Install core plugins...**).
+[Installing the development version](InstallingDevVersion) (Eclipse 2026-03 with PDE, JDK 25, GAMA core sources imported with **GAMA > Install GAMA sources > Install core plugins...**).
 
 ## 1. Create the plugin
 
-Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Other... > GAMA Development >
-New GAMA Plugin*). The wizard has a single page:
+Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Other... > GAMA Development > New GAMA Plugin*). The wizard has a single page:
 
 | Field | Meaning |
 |---|---|
@@ -23,9 +19,7 @@ New GAMA Plugin*). The wizard has a single page:
 | **Layout** | Optional `libs/` folder for third-party jars, `models/Tests`, `models/Recipes`, `models/Library models`, `models/Data`, and an example operator with its test model (checked by default). |
 | **Integration in the GAMA build** | Either add the plugin to `gama.feature.extensions`, or create a dedicated feature `gama.feature.extension.<shortcut>` referenced in the update site (`gama.p2site/category.xml`). The **Register...** checkbox also adds the module(s) to `gama.parent/pom.xml`. |
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png
-Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible
-When added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png) -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible When added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png) -->
 
 On **Finish**, the wizard creates the project(s), applies the registration (missing `gama.parent`,
 `gama.feature.extensions` or `gama.p2site` projects are reported in a notification instead), opens the
@@ -44,12 +38,9 @@ gama.extension.foo/
   .classpath  .factorypath  .settings/ (APT, JDT, encoding)
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-layout.png
-Shows: the Package Explorer (or Project Explorer) with a freshly created plugin expanded: src with the example operator class, gaml with gaml.additions.<shortcut>/GamlAdditions.java, models/Tests with the test model, and the configuration files
-When added, replace this comment with: ![Layout of a new GAMA plugin](resources/images/developingGAMA/developing-plugins-new-plugin-layout.png) -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-layout.png Shows: the Package Explorer (or Project Explorer) with a freshly created plugin expanded: src with the example operator class, gaml with gaml.additions.<shortcut>/GamlAdditions.java, models/Tests with the test model, and the configuration files When added, replace this comment with: ![Layout of a new GAMA plugin](resources/images/developingGAMA/developing-plugins-new-plugin-layout.png) -->
 
-What the wizard configures, for reference (and as a checklist for plugins created by hand or by older
-versions):
+What the wizard configures, for reference (and as a checklist for plugins created by hand or by older versions):
 
 | File | Content |
 |---|---|
@@ -62,8 +53,7 @@ versions):
 | `pom.xml` | Parent `org.gama:gama.parent:0.0.0-SNAPSHOT` (`relativePath` `../gama.parent/`), packaging `eclipse-plugin`, for the Maven/Tycho build. |
 | `.gitignore` | Ignores `bin/`, `target/` and `gaml/`. |
 
-The annotation processor writes `gaml/gaml/additions/<shortcut>/GamlAdditions.java`. If the `gaml/` folder
-is empty or outdated, do not edit it: run **GAMA > Clean GAMA plugins** (see [section 7](#7-repair-a-plugin)).
+The annotation processor writes `gaml/gaml/additions/<shortcut>/GamlAdditions.java`. If the `gaml/` folder is empty or outdated, do not edit it: run **GAMA > Clean GAMA plugins** (see [section 7](#7-repair-a-plugin)).
 
 ## 3. Add GAML elements
 
@@ -77,14 +67,11 @@ Write the Java classes in `src/`, using the annotations of `gama.annotations`, o
 - [Developing Species](DevelopingSpecies)
 - [Developing Control Architectures](DevelopingControlArchitectures)
 
-Each build regenerates `GamlAdditions`. The processor reports errors (e.g. a setter without argument) and
-warnings (missing documentation, untested operators) in the Problems view.
+Each build regenerates `GamlAdditions`. The processor reports errors (e.g. a setter without argument) and warnings (missing documentation, untested operators) in the Problems view.
 
 ## 4. Add third-party libraries
 
-First check whether the library is already provided: `gama.dependencies` bundles most common libraries
-(GeoTools, Apache Commons, Jackson, EJML, Apache Fory...), and many others are available as OSGi bundles in the target platform
-(for instance `gama.extension.image` requires the `com.github.weisj.jsvg` bundle). Prefer a `Require-Bundle`
+First check whether the library is already provided: `gama.dependencies` bundles most common libraries (GeoTools, Apache Commons, Jackson, EJML, Apache Fory...), and many others are available as OSGi bundles in the target platform (for instance `gama.extension.image` requires the `com.github.weisj.jsvg` bundle). Prefer a `Require-Bundle`
 on such a bundle to a private copy; never embed a second copy of a library already supplied by GAMA.
 
 Otherwise, put the jars in `libs/` (check the `libs/` option in the wizard or create the folder) and declare
@@ -94,29 +81,21 @@ Otherwise, put the jars in `libs/` (check the `libs/` option in the wizard or cr
 - `bin.includes` of `build.properties`;
 - `.classpath` (`<classpathentry exported="true" kind="lib" path="libs/..."/>`).
 
-Source and Javadoc archives must be attached to their library in the build path, not added to the runtime
-classpath (exclude them with `bin.excludes` if they are in `libs/`). The configuration checks and
+Source and Javadoc archives must be attached to their library in the build path, not added to the runtime classpath (exclude them with `bin.excludes` if they are in `libs/`). The configuration checks and
 **Clean GAMA plugins** never register jars found in `libs/` automatically.
 
 To see which packages and modules a library actually needs (and whether some are missing or duplicated), use
-**GAMA > Report > Native library dependencies**: it runs `jdeps` on the compiled bundles and libraries and
-opens an interactive dependency explorer.
+**GAMA > Report > Native library dependencies**: it runs `jdeps` on the compiled bundles and libraries and opens an interactive dependency explorer.
 
 ## 5. Models and tests
 
-The sub-folders of `models/` are scanned by GAMA and their projects appear in the navigator of GAMA. Folders
-named `Data`, `Demos`, `Library`, `Recipes`, `Tutorials` and `Tests` are mapped to the corresponding
-categories; the other folders (such as `Library models`) go to the *Library* category. Provide example
-models that show modelers how to use the new keywords, and put GAML test models (experiments of type `test`)
+The sub-folders of `models/` are scanned by GAMA and their projects appear in the navigator of GAMA. Folders named `Data`, `Demos`, `Library`, `Recipes`, `Tutorials` and `Tests` are mapped to the corresponding categories; the other folders (such as `Library models`) go to the *Library* category. Provide example models that show modelers how to use the new keywords, and put GAML test models (experiments of type `test`)
 in `models/Tests`. Make sure `models/` is in `bin.includes` (the wizard and the configuration checks do it).
 
-The example created by the wizard contains `models/Tests/<shortcut>_doubleTests.gaml`, which tests the example
-operator. Tests can also be written in Java annotations (`@example`, `@test`): the processor generates
-the corresponding test models in `gaml/models`. **GAMA > Repair GAMA plugins > Generate missing tests** writes
+The example created by the wizard contains `models/Tests/<shortcut>_doubleTests.gaml`, which tests the example operator. Tests can also be written in Java annotations (`@example`, `@test`): the processor generates the corresponding test models in `gaml/models`. **GAMA > Repair GAMA plugins > Generate missing tests** writes
 `models/Tests/Untested Operators.gaml` with one stub per untested operator. See [Writing Tests](Writing_Tests).
 
-Run all the tests with **GAMA > Run GAMA > Run tests** (headless, results in the Eclipse console), or open the
-test models in the GAMA UI.
+Run all the tests with **GAMA > Run GAMA > Run tests** (headless, results in the Eclipse console), or open the test models in the GAMA UI.
 
 ## 6. Run the plugin in GAMA
 
@@ -132,12 +111,9 @@ to a feature reachable from the product.
 
 To check that the plugin has been loaded, look in the console for the line
 `> GAML  : Extensions in <plugin id> ... loaded in <n>ms` (printed when GAMA logging is enabled), then use the new keywords in a model: they are proposed by
-completion and documented in the GAML editor. If a mandatory GAML initialization fails, GAMA exits with
-status 42 and the developer tools offer **Clean and Relaunch**.
+completion and documented in the GAML editor. If a mandatory GAML initialization fails, GAMA exits with status 42 and the developer tools offer **Clean and Relaunch**.
 
-The same integration (Maven module, feature, product) is used by **GAMA > Run GAMA > Build local release...**
-and by the official build: a plugin added with the wizard registration or **Add to GAMA build...** is
-included in local releases.
+The same integration (Maven module, feature, product) is used by **GAMA > Run GAMA > Build local release...** and by the official build: a plugin added with the wizard registration or **Add to GAMA build...** is included in local releases.
 
 ### Using an existing plugin
 
@@ -166,8 +142,7 @@ Then run **GAMA > Check workspace...** and use **Add to GAMA build...** on the p
 
 The configuration checks apply to every project whose `.factorypath` references `gama.processor` or whose
 `plugin.xml` declares `gaml.extension`. They verify that APT is enabled with `gaml` as generated source
-directory and reconcile disabled, that the factory path contains `/gama.processor/gama.processor.jar` (up to
-date), that `gaml` is a source folder in `.classpath` and `build.properties`, that `plugin.xml` declares
+directory and reconcile disabled, that the factory path contains `/gama.processor/gama.processor.jar` (up to date), that `gaml` is a source folder in `.classpath` and `build.properties`, that `plugin.xml` declares
 `gaml.extension` and the bundle is a singleton, that `models/` is exported, that the encoding is UTF-8, that
 the bundle name matches the project name, and that no two plugins share the same last segment.
 
@@ -180,7 +155,6 @@ Plugins integrated in the GAMA build are packaged with GAMA:
   they are also published, as a separate installable feature, on the update site built from `gama.p2site`.
 
 Contributing a plugin to the GAMA repository follows the usual pull request process (see the
-[contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md)).
-Community plugins are maintained in their own repositories in
+[contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md)). Community plugins are maintained in their own repositories in
 [gama-platform-plugins](https://github.com/gama-platform-plugins), on a branch per GAMA version (e.g.
 `GAMA_2026-11`); contact the GAMA team to have them published.

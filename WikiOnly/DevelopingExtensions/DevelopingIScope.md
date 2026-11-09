@@ -61,7 +61,7 @@ A scope belongs to the thread that executes it. To execute code in another threa
 | `copy(name)` | Locals and agent stack if called by the thread executing the scope, otherwise only the root agent and services | **Short-lived** copies. Must be closed. |
 | `fork(name)` | Locals and agent stack, whatever the thread | Parallel execution of agents, while the original thread waits. Must be cleared when the fork and its tasks are finished. |
 | `detachedCopy(name)` | Only the root agent and services | **Long-lived** copies (outputs, monitors, executers...) |
-| `copyForGraphics(name)` | — (returns an `IGraphicsScope`) | Long-lived scopes of displays and layers |
+| `copyForGraphics(name)` | - (returns an `IGraphicsScope`) | Long-lived scopes of displays and layers |
 
 `IScope` implements `Closeable` (`close()` calls `clear()`), so a short-lived copy is best used with try-with-resources (`gama.core/src/gama/gaml/skills/ThreadSkill.java`):
 

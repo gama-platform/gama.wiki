@@ -61,7 +61,7 @@ You can find the proceedings of the conference on [HAL](https://ird.hal.science/
 *   [**Metabolic modelling of the human gut microbiome: framing the problem to use GAMA**](https://ird.hal.science/ird-04890204) - **Eugenio Belda-Cuesta**, Jean-Daniel Zucker, Edi Prifti
 *   [**Probabilistic tsunami evacuation modelling for City of Catania, Eastern Sicily"**](https://hal.science/hal-04889135) - **Saeed Soltani**, Fatemeh Jalayer
 *   [**Playground Wars -Territorial conflict simulation model**](https://hal.science/hal-04926397) - **Ewa Tokarska-Gołębiewska**, Maciej Szarejko
-*   [**Proxemic stress as a hidden driver of physical inactivity in urban green areas – modelling and simulation of environmental interactions with a focus on the physiology of adrenaline-cortisol response**](https://hal.science/hal-04926309) - Maciej Szarejko, Przemysław Nowakowski, **Szymon Dziedzic**
+*   [**Proxemic stress as a hidden driver of physical inactivity in urban green areas  -  modelling and simulation of environmental interactions with a focus on the physiology of adrenaline-cortisol response**](https://hal.science/hal-04926309) - Maciej Szarejko, Przemysław Nowakowski, **Szymon Dziedzic**
 *   [**Simulation of Talent Retention and IT Professionals Turnover Using GAMA**](https://hal.science/hal-04888184) - **Eduardo Ferreira**, Oscar Rete
 *   [**Social force model simulation of non-urgent egress from mass events in open public spaces with social group behavior**](https://hal.science/hal-04889098) - **Duarte Sampaio Almeida**, Fernando Brito e Abreu, Inês Boavida
 *   [**Strolling Activity Simulator (SAS) for Recreational Audit: measuring the health impact of the built environment**](https://hal.science/hal-04926360) - Maciej Szarejko, **Mikołaj Szurlej**
@@ -81,7 +81,7 @@ You can find the proceedings of the conference on [HAL](https://hal.ird.fr/ird-0
 1. [GamaDays 2021](https://www.youtube.com/playlist?list=PLIf4h7zpeBeHrK7GY7HeWojXniBU_6nN-)
 2. [GamaDays 2021 - Keynote 1 - Alexis Drogoul: GAMA: 14 years and counting](https://www.youtube.com/watch?v=X4gCl23SvrQ)
 3. [GamaDays 2021 - Keynote 2 - Can we trust models?](https://www.youtube.com/watch?v=PukPjbNgumM)
-4. [Agent-based simulation challenges – A. Crooks, A. Drogoul, A. Grignard – moderator: P. Taillandier](https://www.youtube.com/watch?v=MEyAV1QTpBs)
+4. [Agent-based simulation challenges  -  A. Crooks, A. Drogoul, A. Grignard  -  moderator: P. Taillandier](https://www.youtube.com/watch?v=MEyAV1QTpBs)
 5. [GamaDays 2021 - Session 1, 2, 3](https://www.youtube.com/watch?v=jpWxk1hcTTkx)
 6. [GamaDays 2021 - Sessions 4, 5, 6, 7](https://www.youtube.com/watch?v=jLPo0YYLH2g)
 7. [GamaDays 2021 - Session 8, 9, 10](https://www.youtube.com/watch?v=vt7pK9oJcww)

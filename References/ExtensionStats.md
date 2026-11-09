@@ -138,7 +138,7 @@ The Stats extension provides a comprehensive collection of statistical operators
 
 | Operator | Description |
 |---|---|
-| `hsic(x, y)` | Computes the normalized Hilbert-Schmidt Independence Criterion between two variables (returns 0–1) |
+| `hsic(x, y)` | Computes the normalized Hilbert-Schmidt Independence Criterion between two variables (returns 0-1) |
 | `hsic_p_value(x, y, n_permutations)` | Computes the p-value for the HSIC independence test using permutation testing |
 
 ### Sampling

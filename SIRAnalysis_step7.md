@@ -1,9 +1,6 @@
 # 7. Beta^d Sensitivity Analysis
 
-This final step introduces **Beta^d**, the third sensitivity analysis method available 
-in GAMA. It complements Morris and Sobol by taking a fundamentally different perspective: 
-instead of measuring how much a parameter contributes to output **variance**, it measures 
-how much fixing a parameter shifts the entire output **distribution**.
+This final step introduces **Beta^d**, the third sensitivity analysis method available in GAMA. It complements Morris and Sobol by taking a fundamentally different perspective: instead of measuring how much a parameter contributes to output **variance**, it measures how much fixing a parameter shifts the entire output **distribution**.
 
 In particular, this step presents:
 - The principle of the Beta^d method and what distinguishes it from Morris and Sobol
@@ -18,16 +15,11 @@ The model file for this step can be found in:
 
 ## How Beta^d works
 
-Beta^d is a **distribution-based** sensitivity analysis method, proposed by Baucells 
-and Borgonovo (2013). For each parameter Xi, it computes the expected maximum absolute 
-difference between the unconditional output distribution F(Y) and the conditional 
-distribution F(Y|Xi):
+Beta^d is a **distribution-based** sensitivity analysis method, proposed by Baucells and Borgonovo (2013). For each parameter Xi, it computes the expected maximum absolute difference between the unconditional output distribution F(Y) and the conditional distribution F(Y|Xi):
 
 **β^d_i = E[ max | F(Y) − F(Y|Xi) | ]**
 
-Intuitively, a parameter with a high Beta^d index is one where knowing its value 
-substantially changes what we expect the output distribution to look like — regardless 
-of whether it shifts the mean, the variance, or the tails.
+Intuitively, a parameter with a high Beta^d index is one where knowing its value substantially changes what we expect the output distribution to look like - regardless of whether it shifts the mean, the variance, or the tails.
 
 This makes Beta^d sensitive to effects that Morris and Sobol can miss:
 
@@ -49,27 +41,21 @@ This makes Beta^d sensitive to effects that Morris and Sobol can miss:
 | **Cost** | r × (k+1) | N × (2k+2) | sample |
 | **Best for** | Screening | Quantification | Distribution-aware screening |
 
-Used together, the three methods provide a comprehensive picture of parameter 
-sensitivity. A parameter that ranks high across all three can be considered robustly 
-influential. A parameter that ranks high only in Beta^d is worth investigating for 
-distributional effects.
+Used together, the three methods provide a comprehensive picture of parameter sensitivity. A parameter that ranks high across all three can be considered robustly influential. A parameter that ranks high only in Beta^d is worth investigating for distributional effects.
 
 ---
 
 ## Sampling strategy
 
-Unlike Morris and Sobol, Beta^d has no dedicated sampling algorithm. The `sampling:` 
-facet accepts any of the standard strategies: `latinhypercube`, `orthogonal`, `uniform`, 
+Unlike Morris and Sobol, Beta^d has no dedicated sampling algorithm. The `sampling:` facet accepts any of the standard strategies: `latinhypercube`, `orthogonal`, `uniform`, 
 `factorial`. Orthogonal sampling is recommended because it guarantees uniform marginal 
-coverage across all parameters simultaneously, which is important for accurately 
-estimating conditional distributions.
+coverage across all parameters simultaneously, which is important for accurately estimating conditional distributions.
 
 Total runs = `sample`. With `sample: 200`:
 
 **200 runs**
 
-This is the cheapest of the three methods in terms of run count, though the quality of 
-the Beta^d estimates improves with larger samples.
+This is the cheapest of the three methods in terms of run count, though the quality of the Beta^d estimates improves with larger samples.
 
 ---
 
@@ -77,12 +63,12 @@ the Beta^d estimates improves with larger samples.
 
 The facets are:
 
-- `outputs:` — list of global variables to analyse. Mandatory.
-- `sample:` — number of parameter points to draw. Mandatory.
-- `sampling:` — sampling algorithm. `orthogonal` is recommended.
-- `report:` — path to the output file. Use `.txt` for a human-readable report. Mandatory.
-- `results:` — path to the raw CSV with one row per run. Optional but recommended.
-- `bootstrap:` — number of resamples for confidence interval estimation. Optional.
+- `outputs:` - list of global variables to analyse. Mandatory.
+- `sample:` - number of parameter points to draw. Mandatory.
+- `sampling:` - sampling algorithm. `orthogonal` is recommended.
+- `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
+- `results:` - path to the raw CSV with one row per run. Optional but recommended.
+- `bootstrap:` - number of resamples for confidence interval estimation. Optional.
 
 ```gaml
 method betad
@@ -102,12 +88,8 @@ Our experiment resulted in the following report :
 ![Beta^d report](https://github.com/user-attachments/assets/ac0f93ed-59b2-4208-92e0-4cb73c0365f0)
 
 
-After the run, `betad_report.txt` lists one Beta^d index per parameter. Higher values 
-indicate parameters whose variation causes larger shifts in the output distribution. 
-The ranking should be broadly consistent with the Morris μ\* and Sobol ST rankings for 
-parameters with strong direct effects. Divergences between the rankings are informative 
-— they suggest that some parameters influence the distribution in ways that go beyond 
-their variance contribution.
+After the run, `betad_report.txt` lists one Beta^d index per parameter. Higher values indicate parameters whose variation causes larger shifts in the output distribution. The ranking should be broadly consistent with the Morris μ\* and Sobol ST rankings for parameters with strong direct effects. Divergences between the rankings are informative 
+- they suggest that some parameters influence the distribution in ways that go beyond their variance contribution.
 
 ---
 
@@ -225,20 +207,15 @@ experiment SIR_Betad type: batch
 
 ## Conclusion
 
-This tutorial has walked through the full exploration and sensitivity analysis workflow 
-available in GAMA, from a simple GUI experiment to three complementary sensitivity 
-analysis methods:
+This tutorial has walked through the full exploration and sensitivity analysis workflow available in GAMA, from a simple GUI experiment to three complementary sensitivity analysis methods:
 
-1. **LHS exploration** — covers the parameter space efficiently and saves raw results
-2. **Stochastic analysis** — determines how many replications are needed before 
+1. **LHS exploration** - covers the parameter space efficiently and saves raw results
+2. **Stochastic analysis** - determines how many replications are needed before 
    interpreting any sensitivity index
-3. **Morris** — screens parameters cheaply and ranks them by μ\*
-4. **Sobol** — quantifies variance contributions via S1 and ST
-5. **Beta^d** — detects distributional sensitivity invisible to variance-based methods
+3. **Morris** - screens parameters cheaply and ranks them by μ\*
+4. **Sobol** - quantifies variance contributions via S1 and ST
+5. **Beta^d** - detects distributional sensitivity invisible to variance-based methods
 
-The recommended workflow is always to run them in this order: stochanalyse first to 
-calibrate the replication count, Morris next to screen and reduce the parameter space, 
-then Sobol and Beta^d on the reduced set for quantification and cross-validation.
+The recommended workflow is always to run them in this order: stochanalyse first to calibrate the replication count, Morris next to screen and reduce the parameter space, then Sobol and Beta^d on the reduced set for quantification and cross-validation.
 
-For further reading, refer to the [Exploration Methods](ExplorationMethods) reference 
-page and the [Batch Experiments](BatchExperiments) documentation.
+For further reading, refer to the [Exploration Methods](ExplorationMethods) reference page and the [Batch Experiments](BatchExperiments) documentation.

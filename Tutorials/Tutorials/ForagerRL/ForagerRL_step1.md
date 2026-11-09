@@ -80,7 +80,7 @@ grid world_cell width: 10 height: 10 neighbors: 4 {
 ```
 
 - `width: 10 height: 10`: Creates a 10×10 grid of cells.
-- `neighbors: 4`: Uses Von Neumann neighborhood (up, down, left, right only — no diagonals).
+- `neighbors: 4`: Uses Von Neumann neighborhood (up, down, left, right only - no diagonals).
 - `update:` facet: Used here to color obstacles only. The food will be drawn separately.
 
 ### Experiment

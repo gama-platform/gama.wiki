@@ -153,7 +153,7 @@ This companion modeling is an opportunity to provide testimony on the learning e
 The LittoSIM project has been extended on several other case studies in France (through the LittoGEN project) and in Vietnam (through the LittoKONG project).
 
 **Publication:** 
-* [Becu, N., Amalric, M., Anselme, B., Beck, E., Bertin, X., Delay, E., Long, N., Marilleau, N., Pignon-Mussaud, C., Rousseaux, F., 2017. Participatory simulation to foster social learning on coastal flooding prevention. Environ. Model. Softw. 98, 1–11. https://doi.org/10.1016/j.envsoft.2017.09.003](https://www.sciencedirect.com/science/article/pii/S1364815216310477)
+* [Becu, N., Amalric, M., Anselme, B., Beck, E., Bertin, X., Delay, E., Long, N., Marilleau, N., Pignon-Mussaud, C., Rousseaux, F., 2017. Participatory simulation to foster social learning on coastal flooding prevention. Environ. Model. Softw. 98, 1-11. https://doi.org/10.1016/j.envsoft.2017.09.003](https://www.sciencedirect.com/science/article/pii/S1364815216310477)
 
 **Website:** [https://littosim.hypotheses.org/](https://littosim.hypotheses.org/)
 

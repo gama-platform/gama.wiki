@@ -28,8 +28,7 @@ gama-headless -socket 6868
 to run a Gama server on the port `6868`. 
 
 ### From the source code
-In Eclipse, instantiate a headless server by running ```gama.headless.product``` in the `gama.product` project: open the product file, and in the `Launching` section add `-socket 6868` (you can specify any other port) in the `Program Arguments` field.
-Then go back to `Overview`, click on `Synchronize` and then `Launch an Eclipse application`.
+In Eclipse, instantiate a headless server by running ```gama.headless.product``` in the `gama.product` project: open the product file, and in the `Launching` section add `-socket 6868` (you can specify any other port) in the `Program Arguments` field. Then go back to `Overview`, click on `Synchronize` and then `Launch an Eclipse application`.
 
 ### From docker
 
@@ -63,8 +62,7 @@ Once connected, you can ask gama-server to execute different commands to control
 
 If you close your client application (or just close the socket on client-side) **gama-server will destroy all running simulations** of that client, so you have to keep your client alive. 
 
-For every command treated by gama-server, it will send back a json object describing if the command has been executed correctly or if there was a problem. If an unexpected exception is raised in gama-server, it will try to send the connected clients a json-object describing it. 
-The same goes if a simulation throws an exception/error while running, the client that asked for it to run will receive it as a json-object. 
+For every command treated by gama-server, it will send back a json object describing if the command has been executed correctly or if there was a problem. If an unexpected exception is raised in gama-server, it will try to send the connected clients a json-object describing it. The same goes if a simulation throws an exception/error while running, the client that asked for it to run will receive it as a json-object. 
 
 In addition, the client can ask gama-server to receive (or not) the different outputs of a simulation: `write` statements, dialogs, status-bar changes etc. they will be sent as they come, in a specific json wrapper.
 
@@ -76,8 +74,7 @@ The available commands are:
 
 ### The `exit` command
 
-This command is used to kill gama-server. 
-It is triggered by sending a json object formatted as follows to the server
+This command is used to kill gama-server. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "exit"
@@ -87,8 +84,7 @@ It is triggered by sending a json object formatted as follows to the server
 It is the only command that won't send back a json object.
 
 ### The `load` command
-This command is used to ask the server to initialize a specific experiment in a gaml file on the server's file-system.
-It is triggered by sending a json object formatted as follows to the server:
+This command is used to ask the server to initialize a specific experiment in a gaml file on the server's file-system. It is triggered by sending a json object formatted as follows to the server:
 ```yaml
 {
     "type": "load",
@@ -103,10 +99,7 @@ It is triggered by sending a json object formatted as follows to the server:
     "seed": <experiment_seed>,      //optional
   }
 ```
-The `model` parameter indicates the path of the experiment file on the server's file-system, and `experiment` is the actual name of the experiment to run.
-The four parameters `console`, `status`, `dialog` and `runtime` are booleans used to determine if the messages from respectively the console, the status-bar, the dialogs and the runtime errors should be redirected to the client. They are optional as per default `console` and `runtime` are set to `true` and the two others to `false`. 
-You can add an array of parameters that will be used to initialize the experiment's variables with the values you picked.
-The value of `parameters` should be formatted as follows:
+The `model` parameter indicates the path of the experiment file on the server's file-system, and `experiment` is the actual name of the experiment to run. The four parameters `console`, `status`, `dialog` and `runtime` are booleans used to determine if the messages from respectively the console, the status-bar, the dialogs and the runtime errors should be redirected to the client. They are optional as per default `console` and `runtime` are set to `true` and the two others to `false`. You can add an array of parameters that will be used to initialize the experiment's variables with the values you picked. The value of `parameters` should be formatted as follows:
 ```yaml
 [
   {
@@ -128,8 +121,7 @@ You can also add an ending condition to your simulation with the parameter `unti
 To generically set the simulation seed, it is advised to use the `seed` parameter instead of using an `expression` command after loading, as some operations relying on randomness may be present in the code executed at load time. If the model sets its own seed in the declarations/init code, then this later value will be applied, so this doesn't guaranty the seed value once load is done.
 
 #### Answer from gama-server
-If the loading process went well (the `type` field in the answer has a value of `CommandExecutedSuccessfully`), the `content` field of the response json sent by gama-server after processing this command will directly contain the `experiment_id` value stored as a string.
-The experiment id should be used in all the other commands to refer to that specific experiment in order to control it.
+If the loading process went well (the `type` field in the answer has a value of `CommandExecutedSuccessfully`), the `content` field of the response json sent by gama-server after processing this command will directly contain the `experiment_id` value stored as a string. The experiment id should be used in all the other commands to refer to that specific experiment in order to control it.
 
 In case the model could be compiled, you will receive an answer of type `UnableToExecuteRequest` and the `content` field will contain a json object describing the problems encountered. The field would be looking like this:
 ```json
@@ -155,8 +147,7 @@ The list of `errors` is a list of json objects that look like this:
 
 ### The `play` command
 
-This command is used to actually run an experimented already initialized.
-It is triggered by sending a json object formatted as follows to the server
+This command is used to actually run an experimented already initialized. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "play",
@@ -169,14 +160,12 @@ The `experiment_id` is used to identify the experiment to play, and the optional
 
 #### Answer from gama-server
 
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-In case where the end condition is reached, a message of type `SimulationEnded` is sent to the client with an empty `content`.
+This command has an empty `content` field in the response json sent by gama-server after processing it. In case where the end condition is reached, a message of type `SimulationEnded` is sent to the client with an empty `content`.
 
 
 ### The `pause` command
 
-This command is used to pause a running experiment.
-It is triggered by sending a json object formatted as follows to the server
+This command is used to pause a running experiment. It is triggered by sending a json object formatted as follows to the server
 ```json
 {
   "type": "pause",
@@ -190,8 +179,7 @@ This command has an empty `content` field in the response json sent by gama-serv
 
 ### The `step` command
 
-This command is used to process one (or a defined number of) step(s) of a simulation that has already been loaded.
-It is triggered by sending a json object formatted as follows to the server
+This command is used to process one (or a defined number of) step(s) of a simulation that has already been loaded. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "step",
@@ -208,8 +196,7 @@ This command has an empty `content` field in the response json sent by gama-serv
 
 ### The `stepBack` command
 
-This command is used to rollback the simulation one (or a defined number of) step(s) back. This command only works on experiments of type `memorize`.
-It is triggered by sending a json object formatted as follows to the server
+This command is used to rollback the simulation one (or a defined number of) step(s) back. This command only works on experiments of type `memorize`. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "stepBack",
@@ -227,8 +214,7 @@ This command has an empty `content` field in the response json sent by gama-serv
 
 ### The `stop` command
 
-This command is used to stop (kill) a running experiment.
-It is triggered by sending a json object formatted as follows to the server
+This command is used to stop (kill) a running experiment. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "stop",
@@ -241,8 +227,7 @@ This command has an empty `content` field in the response json sent by gama-serv
 
 ### The `reload` command
 
-This command is used to reload an experiment. The experiment will be stop and the initialization process run again. You can use this command to change the simulation parameters or the ending condition. 
-It is triggered by sending a json object formatted as follows to the server
+This command is used to reload an experiment. The experiment will be stop and the initialization process run again. You can use this command to change the simulation parameters or the ending condition. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "reload",
@@ -343,8 +328,7 @@ It is triggered by sending a json object formatted as follows to the server
 The `experiments`, `speciesNames`, `speciesVariables` and `speciesActions` parameters are optional booleans that can be used to include or not experiment names, species names, variables declared in species and actions declared in species. Their default value if ignored is `true`, and if `speciesNames` is set to `false` but `speciesVariables` or `speciesActions` are set to `true`, it will be considered `true` anyway.
 
 #### Answer from gama-server
-In case of compilation error, wrong file path or exception during the reading of files, a `UnableToExecuteRequest` message will be sent back to the client with more detail on what happened.
-In case everything worked as expected, the client will receive a `CommandExecutedSuccessfully` message formatted as following:
+In case of compilation error, wrong file path or exception during the reading of files, a `UnableToExecuteRequest` message will be sent back to the client with more detail on what happened. In case everything worked as expected, the client will receive a `CommandExecutedSuccessfully` message formatted as following:
 ```yaml
 {
   "type": "CommandExecutedSuccessfully",
@@ -417,8 +401,7 @@ If certain information is requested to be ignored via a parameter (as explained 
 
 ### The `download` command
 
-This command is used to download a file from the gama-server file system. 
-It is triggered by sending a json object formatted as follows to the server
+This command is used to download a file from the gama-server file system. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "download",
@@ -434,8 +417,7 @@ On success, this command will trigger a json response message which `content` fi
 
 ### The `upload` command
 
-This command is used to upload a file to the gama-server file system. 
-It is triggered by sending a json object formatted as follows to the server
+This command is used to upload a file to the gama-server file system. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "upload",
@@ -463,8 +445,7 @@ All messages send by gama-server follow a json architecture that is formatted as
 ```
 
 ### Messages types
-All messages have in common a `type` field that informs the client of the type of message sent.
-The different types possibles are:
+All messages have in common a `type` field that informs the client of the type of message sent. The different types possibles are:
 * `ConnectionSuccessful`: Used when a client connected without any problem to gama-server
 * `SimulationStatus`: Signals a message representing a simulation status
 * `SimulationStatusInform`: Signals a message representing a simulation inform status
@@ -486,8 +467,7 @@ The different types possibles are:
 
 ### Connection related answers
 
-When your client is connected correctly to gama-server, a message is sent. Its **type** is `ConnectionSuccessful` with an empty content.
-In case of problem, the client may receive a message of **type** `GamaServerError` or just get a timeout/broken connection message at the socket level.
+When your client is connected correctly to gama-server, a message is sent. Its **type** is `ConnectionSuccessful` with an empty content. In case of problem, the client may receive a message of **type** `GamaServerError` or just get a timeout/broken connection message at the socket level.
 
 ### Command answers
 
@@ -540,11 +520,9 @@ the `exp_id` and `command` fields would be present if possible, depending on whe
 As mentioned in the [introduction](#general-description-of-interactions) and the description of the [load command](#the-load-command). You can ask gama-server to redirect the simulation's outputs. There are 3 different types of output produced by a simulation that you can chose to redirect or not:
 * the messages in the dialogs
 * the messages in the status-bar
-* the messages in the gama console
-Each has an associated boolean that you have to set to `true` in the [load command](#the-load-command) in order to have it redirected to the client.
+* the messages in the gama console Each has an associated boolean that you have to set to `true` in the [load command](#the-load-command) in order to have it redirected to the client.
 
-The output messages are sent directly to the client as soon as they are asked by the simulation. The format of the output messages follows the usual [message format](#gama-server-messages). The `exp_id` will always be filled with the current experiment id, the 'command' field won't be present.
-The different types of messages possible are:
+The output messages are sent directly to the client as soon as they are asked by the simulation. The format of the output messages follows the usual [message format](#gama-server-messages). The `exp_id` will always be filled with the current experiment id, the 'command' field won't be present. The different types of messages possible are:
 * for dialog messages: `SimulationDialog` and `SimulationErrorDialog` respectively for normal dialogs and error dialogs
 * for status messages: `SimulationStatusNeutral`, `SimulationStatusError`, `SimulationStatusInform`, `SimulationStatus`
 * for console messages: `SimulationOutput` for the messages written with the `write` statement and `SimulationDebug` for the ones written with the `debug` statement.
@@ -611,7 +589,7 @@ All client commands are sent as JSON objects. The server replies with JSON respo
 1. Start the server: `gama-headless.sh -socket 6868`
 2. Connect: `ws://localhost:6868`
 3. Send commands (`load`, `play`, `step`, `pause`, `expression`, `stop`)
-4. Close — server destroys all experiments for that client
+4. Close - server destroys all experiments for that client
 
 ### Command Format
 

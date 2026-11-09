@@ -33,7 +33,7 @@ species my_species skills: [fipa] {
 
 ## Actions
 
-### `cfp` — Call for Proposal
+### `cfp` - Call for Proposal
 
 Send a call for proposal to a list of agents.
 
@@ -43,7 +43,7 @@ Send a call for proposal to a list of agents.
 | **`content`** | `list<any>` | The content of the message (required, no facet name) |
 | `protocol` | `string` | A string representing the name of the interaction protocol (default: `"no_protocol"`) |
 
-### `request` — Request
+### `request` - Request
 
 Send a request to another agent.
 
@@ -53,7 +53,7 @@ Send a request to another agent.
 | **`content`** | `list<any>` | The content of the message (required, no facet name) |
 | `protocol` | `string` | A string representing the name of the interaction protocol (default: `"no_protocol"`) |
 
-### `request_when` — Request-When
+### `request_when` - Request-When
 
 Send a request-when to another agent.
 
@@ -63,7 +63,7 @@ Send a request-when to another agent.
 | **`content`** | `list<any>` | The content of the message (required, no facet name) |
 | `protocol` | `string` | A string representing the name of the interaction protocol (default: `"no_protocol"`) |
 
-### `subscribe` — Subscribe
+### `subscribe` - Subscribe
 
 Subscribe to receive messages of a given type.
 
@@ -73,7 +73,7 @@ Subscribe to receive messages of a given type.
 | **`content`** | `list<any>` | The content of the message (required, no facet name) |
 | `protocol` | `string` | A string representing the name of the interaction protocol (default: `"no_protocol"`) |
 
-### `inform` — Inform
+### `inform` - Inform
 
 Inform another agent about something.
 
@@ -83,7 +83,7 @@ Inform another agent about something.
 | **`content`** | `list<any>` | The content of the message (required, no facet name) |
 | `protocol` | `string` | A string representing the name of the interaction protocol (default: `"no_protocol"`) |
 
-### `query` — Query
+### `query` - Query
 
 Query another agent for information.
 
@@ -93,7 +93,7 @@ Query another agent for information.
 | **`content`** | `list<any>` | The content of the message (required, no facet name) |
 | `protocol` | `string` | A string representing the name of the interaction protocol (default: `"no_protocol"`) |
 
-### `reply` — Reply
+### `reply` - Reply
 
 Reply to a message. This action should only be used to reply a message in a 'no-protocol' conversation and with a 'user-defined performative'. For performatives supported by GAMA (i.e., standard FIPA performatives), please use the action with the same name as the performative. For example, to reply with a 'request' performative, use `request`.
 
@@ -103,7 +103,7 @@ Reply to a message. This action should only be used to reply a message in a 'no-
 | `performative` | `string` | The performative of the replying message (required, no facet name) |
 | **`content`** | `list<any>` | The content of the replying message (optional) |
 
-### `start_conversation` — Start Conversation
+### `start_conversation` - Start Conversation
 
 Starts a conversation/interaction protocol.
 
@@ -114,7 +114,7 @@ Starts a conversation/interaction protocol.
 | `performative` | `string` | A string representing the message performative |
 | `protocol` | `string` | A string representing the name of the interaction protocol |
 
-### `end_conversation` — End Conversation
+### `end_conversation` - End Conversation
 
 Ends an existing conversation.
 

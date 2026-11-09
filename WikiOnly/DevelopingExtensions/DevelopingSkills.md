@@ -5,32 +5,23 @@ A **skill** adds attributes and actions to the species that declare it, e.g.
 `gama.api.kernel.skill.Skill`, annotated with `@skill`, that declares its attributes with `@vars`/`@variable`
 (implemented by `@getter`/`@setter` methods) and its actions with `@action` methods.
 
-The skill must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). All the annotations used
-below are in the package `gama.annotations`; their full list of attributes is given in the
+The skill must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). All the annotations used below are in the package `gama.annotations`; their full list of attributes is given in the
 [Index of annotations](DevelopingIndexAnnotations).
 
 ## Create a skill with the wizard
 
-Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other... > GAMA Development*), then
-select the **GAMA plugin**, the **Package**, the **Class name** (e.g. `GreetingSkill`) and the **Skill name**
-used in GAML (computed from the class name, e.g. `greeting`).
+Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other... > GAMA Development*), then select the **GAMA plugin**, the **Package**, the **Class name** (e.g. `GreetingSkill`) and the **Skill name** used in GAML (computed from the class name, e.g. `greeting`).
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingskills-new-skill-wizard.png
-Shows: the "New GAMA Skill" wizard page with the GAMA plugin, Package, Class name and Skill name fields filled in
-When added, replace this comment with: ![The New GAMA Skill wizard](resources/images/developingGAMA/developingskills-new-skill-wizard.png) -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingskills-new-skill-wizard.png Shows: the "New GAMA Skill" wizard page with the GAMA plugin, Package, Class name and Skill name fields filled in When added, replace this comment with: ![The New GAMA Skill wizard](resources/images/developingGAMA/developingskills-new-skill-wizard.png) -->
 
-The generated class contains a documented skill with one attribute (`greetings_count`, with its getter and
-setter) and one action (`greet`, with an optional argument `to`). Rename and adapt them. **New GAMA Action**
-generates a skill with a single action, which can also be copied into an existing skill.
+The generated class contains a documented skill with one attribute (`greetings_count`, with its getter and setter) and one action (`greet`, with an optional argument `to`). Rename and adapt them. **New GAMA Action** generates a skill with a single action, which can also be copied into an existing skill.
 
-To write a skill by hand, create a class extending `Skill` in the `src/` folder of the plugin and add the
-annotations described below. In both cases, saving the file rebuilds the plugin and regenerates its
+To write a skill by hand, create a class extending `Skill` in the `src/` folder of the plugin and add the annotations described below. In both cases, saving the file rebuilds the plugin and regenerates its
 `GamlAdditions`; the skill is then available in GAML when GAMA is launched from the workspace.
 
 ## Example: the `messaging` skill
 
-The following class, simplified from `gama.core/src/gama/core/util/messaging/MessagingSkill.java`, gives agents
-a `mailbox` attribute and a `send` action:
+The following class, simplified from `gama.core/src/gama/core/util/messaging/MessagingSkill.java`, gives agents a `mailbox` attribute and a `send` action:
 
 ```java
 import gama.annotations.action;
@@ -134,9 +125,7 @@ species speaker skills: [messaging] {
 | `category` | Categories used to organize the documentation. |
 | `doc` | The documentation (an `@doc`; it can also be placed directly on the class, as above). |
 
-A single instance of the skill class is shared by all the agents using it: do not store the state of an
-agent in fields of the skill, but in the agent itself (`agent.getAttribute(...)` / `agent.setAttribute(...)`),
-as `MAILBOX_ATTRIBUTE` above.
+A single instance of the skill class is shared by all the agents using it: do not store the state of an agent in fields of the skill, but in the agent itself (`agent.getAttribute(...)` / `agent.setAttribute(...)`), as `MAILBOX_ATTRIBUTE` above.
 
 ## Declaring attributes: `@vars`, `@variable`, `@getter`, `@setter`
 
@@ -153,8 +142,7 @@ as `MAILBOX_ATTRIBUTE` above.
 | `internal` | `true` for an attribute not meant to be used by modelers. |
 | `doc` | Its documentation, as `@doc`. |
 
-Without getter or setter, the value is simply stored in the agent. To compute or control it, annotate methods of
-the skill:
+Without getter or setter, the value is simply stored in the agent. To compute or control it, annotate methods of the skill:
 
 - `@getter("name")` marks the method returning the value. It may take an `IScope` and/or the `IAgent`
   (`get(IAgent)`, `get(IScope, IAgent)`). With `initializer = true`, the getter is also used to compute the
@@ -167,8 +155,7 @@ The value passed to `@getter`/`@setter` must be exactly the name of a `@variable
 
 ## Declaring actions: `@action`, `@arg`
 
-An action is a public method taking a single `IScope` parameter, annotated with `@action`. Its return value
-is the result of the action in GAML (`void` for actions that return nothing).
+An action is a public method taking a single `IScope` parameter, annotated with `@action`. Its return value is the result of the action in GAML (`void` for actions that return nothing).
 
 | `@action` attribute | Meaning |
 |---|---|

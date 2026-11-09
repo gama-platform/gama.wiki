@@ -27,7 +27,7 @@ In Part 2 we trained a **single forager** to navigate toward food in a continuou
 
 ## The PettingZoo Parallel API
 
-`gama-pettingzoo` implements PettingZoo's **Parallel API**, where **all agents act simultaneously** each step — opposed to RoboArena-style sequential (AEC) environments.
+`gama-pettingzoo` implements PettingZoo's **Parallel API**, where **all agents act simultaneously** each step - opposed to RoboArena-style sequential (AEC) environments.
 
 ```
 Python                                    GAMA
@@ -47,7 +47,7 @@ Python                                    GAMA
   │  (repeat until env.agents is empty)      │
 ```
 
-> **End-of-episode signal**: When all agents are done (terminated or truncated), GAMA sets `PetzAgent[0].agents <- []` — which makes `env.agents` empty in Python. This is the PettingZoo convention for episode end.
+> **End-of-episode signal**: When all agents are done (terminated or truncated), GAMA sets `PetzAgent[0].agents <- []` - which makes `env.agents` empty in Python. This is the PettingZoo convention for episode end.
 
 ---
 
@@ -96,7 +96,7 @@ species PetzAgent {
 | Termination | `terminated` (bool) | `terminations` (map<string, bool>) |
 | Action | `next_action` | `actions` (map) |
 | End signal | `terminated = true` | Set `agents <- []` |
-| Update | `update_data` — sends `data` | Same, but dict structure differs |
+| Update | `update_data` - sends `data` | Same, but dict structure differs |
 
 ---
 
@@ -154,7 +154,7 @@ GAMA 2024.09+ with headless server support.
 
 ## Complete Model
 
-`forager_petz.gaml` — the full cooperative multi-agent GAMA model:
+`forager_petz.gaml` - the full cooperative multi-agent GAMA model:
 
 ```gaml
 /**

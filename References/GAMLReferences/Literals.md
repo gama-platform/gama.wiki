@@ -2,7 +2,7 @@
 
 _(some literal expressions are also described in [data types](DataTypes))_
 
-A literal is a way to specify an unnamed constant value corresponding to a given data type. GAML supports various types of literals for often — or less often — used data types.
+A literal is a way to specify an unnamed constant value corresponding to a given data type. GAML supports various types of literals for often - or less often - used data types.
 
 ## Simple Types
 Values of simple (i.e. not composed) types can all be expressed using literal expressions. Namely:

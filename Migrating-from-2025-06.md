@@ -7,16 +7,14 @@ For a complete list of all changes, see the [Changelog](Changelog).
 ## Before You Start
 
 1. **Back up your models** before applying any changes.
-2. **Use the auto-upgrade tool** included in GAMA 2026-11 — it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, `do` parentheses, display/experiment names, etc.). It ships in the `gaml.grammar` plugin and can be run from the command line on a directory of models: `java gaml.grammar.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
-3. **Read the full Changelog** — [Major changes from 2025-06 to 2026-11](Changelog) covers everything listed here plus all new features and improvements.
+2. **Use the auto-upgrade tool** included in GAMA 2026-11 - it will automatically fix most syntax changes (diffuse, transition, `with:` pairs, arrow braces, `do` parentheses, display/experiment names, etc.). It ships in the `gaml.grammar` plugin and can be run from the command line on a directory of models: `java gaml.grammar.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
+3. **Read the full Changelog** - [Major changes from 2025-06 to 2026-11](Changelog) covers everything listed here plus all new features and improvements.
 
 ## GAML Language Changes
 
 ### Experiment execution controls and pause state
 
-**GAMA 2026-11:** execution control now belongs to the
-experiment agent. Simulation/model-species `pause` and `resume` remain compatible
-but are deprecated delegates; both keep their legacy `nil` return.
+**GAMA 2026-11:** execution control now belongs to the experiment agent. Simulation/model-species `pause` and `resume` remain compatible but are deprecated delegates; both keep their legacy `nil` return.
 
 | Before | Replacement |
 |---|---|
@@ -27,32 +25,22 @@ but are deprecated delegates; both keep their legacy `nil` return.
 | `paused <- true;` (formerly ineffective) | `ask experiment { do pause(); }` |
 | `paused <- false;` (formerly ineffective) | `ask experiment { do play(); }` |
 
-Simulation `paused` is now **read-only and deprecated**. Its getter keeps the
-combined controller-pause/user-hold meaning. With an active controller, use
+Simulation `paused` is now **read-only and deprecated**. Its getter keeps the combined controller-pause/user-hold meaning. With an active controller, use
 `experiment.is_paused or simulation.is_on_user_hold` to retain that meaning.
-Assignments now fail validation instead of silently doing nothing. Both new
-attributes are read-only; `is_on_user_hold` is not a new independent simulation
-pause switch.
+Assignments now fail validation instead of silently doing nothing. Both new attributes are read-only; `is_on_user_hold` is not a new independent simulation pause switch.
 
 `experiment.status` returns the same strings as the server status query:
 `RUNNING`, `PAUSED`, `NONE`. `is_paused` is equivalent to `status = "PAUSED"`;
 `false` does not imply an active/running experiment when status is `NONE`.
-A user panel can hold a simulation within its current cycle while the controller
-still reports `RUNNING`. `play` does not dismiss the panel; release its user
-control separately.
+A user panel can hold a simulation within its current cycle while the controller still reports `RUNNING`. `play` does not dismiss the panel; release its user control separately.
 
 The experiment also exposes `step_once`, `step_back`, `synchronize`,
 `desynchronize` and `reload`. Stepping, rewind and reload are asynchronous and
-deferred until the current experiment cycle finishes. `step_back` requires
-recording and an available recorder. Reload replaces agents: reacquire
+deferred until the current experiment cycle finishes. `step_back` requires recording and an available recorder. Reload replaces agents: reacquire
 `experiment` and `simulation` afterwards. Synchronization affects the shared
-platform-wide display-rendering flag, not synchronization between simulations
-or clients. Non-interactive headless controllers reject unsupported execution
-commands; headless server controllers support interactive control.
+platform-wide display-rendering flag, not synchronization between simulations or clients. Non-interactive headless controllers reject unsupported execution commands; headless server controllers support interactive control.
 
-See [ExperimentAgent](ExperimentAgent) for complete signatures, examples,
-return values, controller limitations and existing maintenance commands.
-The syntax translator is not a substitute for choosing whether an old
+See [ExperimentAgent](ExperimentAgent) for complete signatures, examples, return values, controller limitations and existing maintenance commands. The syntax translator is not a substitute for choosing whether an old
 `paused` read meant scheduler pause or user hold.
 
 ### `diffuse` statement
@@ -98,7 +86,7 @@ The `returns` facet of `do` is removed. Call the action as an expression and ass
 |---|---|
 | `do some_action returns: result;` | `result <- some_action();` |
 
-### Arrow (`->`) expressions — braces removed
+### Arrow (`->`) expressions - braces removed
 
 The outer curly braces around the body of `->` expressions are no longer valid.
 
@@ -106,7 +94,7 @@ The outer curly braces around the body of `->` expressions are no longer valid.
 |---|---|
 | `int my_var -> { cycle * 2 };` | `int my_var -> cycle * 2;` |
 
-### Display and experiment names — explicit `title:`
+### Display and experiment names - explicit `title:`
 
 The name right after `display` or `experiment` must now be a valid identifier (no spaces or special characters); the human-readable label goes in the `title:` facet.
 

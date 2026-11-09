@@ -1,13 +1,8 @@
 # 4. Stochastic Analysis
 
-Before applying any sensitivity analysis method, there is a fundamental question to 
-answer: **how much of the variability in `nb_recovered` is due to the random seed, and 
-how many replications are needed to produce robust results?**
+Before applying any sensitivity analysis method, there is a fundamental question to answer: **how much of the variability in `nb_recovered` is due to the random seed, and how many replications are needed to produce robust results?**
 
-If stochasticity dominates, then a single run per parameter configuration is 
-meaningless — the output reflects the seed more than the parameters. The `stochanalyse` 
-method answers this question systematically before committing to the more expensive 
-Morris or Sobol analyses.
+If stochasticity dominates, then a single run per parameter configuration is meaningless - the output reflects the seed more than the parameters. The `stochanalyse` method answers this question systematically before committing to the more expensive Morris or Sobol analyses.
 
 In particular, this step presents:
 - What the `stochanalyse` method measures and how to interpret its report
@@ -22,18 +17,15 @@ The model file for this step can be found in:
 
 ## How `stochanalyse` works
 
-For each of the `sample` randomly drawn parameter points in the space, the method runs 
-the simulation `repeat` times with different seeds. It then computes three indices by 
-progressively increasing the number of replications from 2 up to `repeat`:
+For each of the `sample` randomly drawn parameter points in the space, the method runs the simulation `repeat` times with different seeds. It then computes three indices by progressively increasing the number of replications from 2 up to `repeat`:
 
 | Index | Meaning |
 |---|---|
-| **Correlation** | Average Pearson correlation between pairs of replicate outputs. Close to 1 means replicas agree — few replications needed. |
+| **Correlation** | Average Pearson correlation between pairs of replicate outputs. Close to 1 means replicas agree - few replications needed. |
 | **CV** | Coefficient of variation across replicas. Close to 0 means low stochastic variability. |
 | **Neyman-Pearson** | Estimated minimum number of replications needed to avoid Type I and Type II errors at standard confidence levels. |
 
-The key quantity is the **Neyman-Pearson estimate** — it directly tells you what value 
-to use for `repeat:` in the Morris, Sobol and Beta^d experiments that follow.
+The key quantity is the **Neyman-Pearson estimate** - it directly tells you what value to use for `repeat:` in the Morris, Sobol and Beta^d experiments that follow.
 
 Total runs = `sample` × `repeat` = 100 × 25 = **2500 runs**.
 
@@ -41,9 +33,7 @@ Total runs = `sample` × `repeat` = 100 × 25 = **2500 runs**.
 
 ## The `method stochanalyse` statement
 
-The method is declared exactly like the others. The `outputs:` facet lists the global 
-variables to analyse. The `report:` facet writes the human-readable indices to a `.txt` 
-file. The `sample:` facet controls how many distinct parameter points are probed.
+The method is declared exactly like the others. The `outputs:` facet lists the global variables to analyse. The `report:` facet writes the human-readable indices to a `.txt` file. The `sample:` facet controls how many distinct parameter points are probed.
 
 ```gaml
 method stochanalyse
@@ -65,39 +55,26 @@ Below is the report generated after our experiment :
 ![Stochanalysis report](https://github.com/user-attachments/assets/4347e4ab-dda1-45bc-9b48-7c48033f08e6)
 
 
-The report is structured around three complementary measures, each giving a recommended
-minimum number of replications for the output `nb_recovered`:
+The report is structured around three complementary measures, each giving a recommended minimum number of replications for the output `nb_recovered`:
 
-**Coefficient of variation and Standard error** — both report the minimum, maximum and
-average number of replications needed across the 100 sampled parameter points, for three
-decreasing thresholds (0.05, 0.01, 0.001). In our case both measures agree: an average
-of 5–7 replications is sufficient at the 0.05 threshold, rising to 10 at the stricter
-0.001 threshold. The spread (min = 2, max = 24) shows that some parameter configurations
-are considerably more stochastic than others.
+**Coefficient of variation and Standard error** - both report the minimum, maximum and average number of replications needed across the 100 sampled parameter points, for three decreasing thresholds (0.05, 0.01, 0.001). In our case both measures agree: an average of 5-7 replications is sufficient at the 0.05 threshold, rising to 10 at the stricter
+0.001 threshold. The spread (min = 2, max = 24) shows that some parameter configurations are considerably more stochastic than others.
 
-**Critical effect size** — this test estimates the number of replications needed to
-reliably detect an effect of a given standardised size, controlling for both Type I
-(false positive, α = 0.01) and Type II (false negative, β = 0.05) errors. The results
-are reported for six conventional effect sizes:
+**Critical effect size** - this test estimates the number of replications needed to reliably detect an effect of a given standardised size, controlling for both Type I (false positive, α = 0.01) and Type II (false negative, β = 0.05) errors. The results are reported for six conventional effect sizes:
 
 | Effect size | Label | Replications needed (average) |
 |---|---|---|
-| 0.01 | ultra-micro | 25 — requires more than current `repeat` |
+| 0.01 | ultra-micro | 25 - requires more than current `repeat` |
 | 0.05 | micro | 23 |
 | 0.1  | small | 23 |
 | 0.2  | medium | 22 |
 | 0.4  | large | 22 |
 | 0.8  | huge | 21 |
 
-The theoretical minimum for ultra-micro effects is 173 replications — far beyond what is
-practical. For effects of small size or larger, around 22–23 replications are needed,
-which exceeds the current `repeat: 25` budget by a small margin for the most demanding
-configurations.
+The theoretical minimum for ultra-micro effects is 173 replications - far beyond what is practical. For effects of small size or larger, around 22-23 replications are needed, which exceeds the current `repeat: 25` budget by a small margin for the most demanding configurations.
 
 **Practical conclusion for this model:** the CV and standard error tests suggest that
-10 replications provide robust aggregated outputs at strict thresholds. The critical
-effect size analysis confirms that 22–25 replications are needed to reliably detect
-even small effects. For the Morris, Sobol and Beta^d experiments that follow, setting
+10 replications provide robust aggregated outputs at strict thresholds. The critical effect size analysis confirms that 22-25 replications are needed to reliably detect even small effects. For the Morris, Sobol and Beta^d experiments that follow, setting
 `repeat: 10` is a reasonable compromise between robustness and computational cost for
 medium to large effects.
 
@@ -219,7 +196,4 @@ experiment SIR_Stochanalyse type: batch
 
 ## What's next?
 
-Now that we know the stochastic contribution of the model, we can move on to 
-sensitivity analysis. [Step 5](SIRAnalysis_step5) introduces the **Morris method**, 
-which screens parameters by their influence on `nb_recovered` at a low computational 
-cost.
+Now that we know the stochastic contribution of the model, we can move on to sensitivity analysis. [Step 5](SIRAnalysis_step5) introduces the **Morris method**, which screens parameters by their influence on `nb_recovered` at a low computational cost.

@@ -68,7 +68,7 @@ User interfaces handling export configuration are calling the class `GamaZipBuil
 
 The class `BundleDependencyAnalyzer` is in charge of the static manifest based dependency analysis, from the jar plugins.
 
-The class `ArchiveBuilder` exposes high abstraction methods to manipulate **zip** or **7z** archives seamlessly. This is important because if the `isOneFileExport` field is true, the archive must be a **zip** on **Linux**, and a **7z** archive on **Windows**.
+The class `ArchiveBuilder` exposes high-level methods to manipulate **zip** or **7z** archives. This is important because if the `isOneFileExport` field is true, the archive must be a **zip** on **Linux**, and a **7z** archive on **Windows**.
 
 ## Building a single file executable
 

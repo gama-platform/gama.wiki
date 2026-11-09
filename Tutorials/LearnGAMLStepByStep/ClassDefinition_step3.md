@@ -37,7 +37,7 @@ class car parent: vehicle {
 	float move() {
 		if fuel <= 0.0 {
 			speed <- 0.0;
-			return 0.0;   // out of fuel — can't move
+			return 0.0;   // out of fuel - can't move
 		}
 		float d <- super.move();                       // parent handles distance
 		fuel <- max(0.0, fuel - d * consumption_per_km);  // consume fuel
@@ -73,7 +73,7 @@ class bicycle parent: vehicle {
 	float max_speed <- 30.0;                       // override parent max
 	string rider <- "nobody";                       // new attribute
 	
-	// Does NOT override move() — the parent implementation is used as-is.
+	// Does NOT override move() - the parent implementation is used as-is.
 	// Only overrides summary().
 	string summary() {
 		return super.summary() + "  rider=" + rider;
@@ -86,7 +86,7 @@ class bicycle parent: vehicle {
 A child can extend another child, creating a hierarchy:
 
 ```
-class sports_car parent: car {     // car extends vehicle — so sports_car extends both
+class sports_car parent: car {     // car extends vehicle - so sports_car extends both
 	
 	string name <- "sports_car";
 	float max_speed <- 250.0;         // override car's max_speed
@@ -131,7 +131,7 @@ c  is vehicle;     // true (parent)
 sc is sports_car;  // true
 sc is car;         // true (sc extends car, which extends vehicle)
 sc is vehicle;     // true (transitive)
-b  is car;         // false (sibling — both extend vehicle but are unrelated)
+b  is car;         // false (sibling - both extend vehicle but are unrelated)
 ```
 
 ## Polymorphic Lists
@@ -143,7 +143,7 @@ list<vehicle> fleet <- [c, b, sc];
 
 loop v over: fleet {
 	v.move();            // dispatches to the actual object's overridden move()
-	v.accelerate(20.0);  // shared inherited action — same for all
+	v.accelerate(20.0);  // shared inherited action - same for all
 	write v.summary();   // dispatches to each class's overridden summary()
 }
 ```

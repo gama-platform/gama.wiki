@@ -1,9 +1,6 @@
 # 5. Morris Sensitivity Analysis
 
-Now that we know how much stochasticity contributes to output variability, we can apply 
-the first sensitivity analysis method: **Morris**. This method screens parameters by 
-their influence on `nb_recovered` and is the recommended starting point before the more 
-expensive Sobol analysis — it gives qualitative rankings at a fraction of the cost.
+Now that we know how much stochasticity contributes to output variability, we can apply the first sensitivity analysis method: **Morris**. This method screens parameters by their influence on `nb_recovered` and is the recommended starting point before the more expensive Sobol analysis - it gives qualitative rankings at a fraction of the cost.
 
 In particular, this step presents:
 - The principle of the Morris method and its three indices μ, μ\* and σ
@@ -18,17 +15,13 @@ The model file for this step can be found in:
 
 ## How Morris works
 
-Morris is a **One-At-a-Time (OAT)** screening method. It samples `r` random starting 
-points (trajectories) in the parameter space and, from each, changes one parameter at a 
-time while holding all others fixed. The change in output caused by each step is called 
-an **elementary effect**. After `r` trajectories, three summary statistics are computed 
-for each parameter:
+Morris is a **One-At-a-Time (OAT)** screening method. It samples `r` random starting points (trajectories) in the parameter space and, from each, changes one parameter at a time while holding all others fixed. The change in output caused by each step is called an **elementary effect**. After `r` trajectories, three summary statistics are computed for each parameter:
 
 | Index | Meaning |
 |---|---|
-| **μ (mu)** | Mean of elementary effects — signed average influence. Can cancel if effects are of opposite sign across the space. |
-| **μ\* (mu\_star)** | Mean of **absolute** elementary effects — the main ranking index, robust to non-monotonic models. |
-| **σ (sigma)** | Standard deviation of elementary effects — captures non-linearity and interactions with other parameters. |
+| **μ (mu)** | Mean of elementary effects - signed average influence. Can cancel if effects are of opposite sign across the space. |
+| **μ\* (mu\_star)** | Mean of **absolute** elementary effects - the main ranking index, robust to non-monotonic models. |
+| **σ (sigma)** | Standard deviation of elementary effects - captures non-linearity and interactions with other parameters. |
 
 The μ\* vs σ plane is the standard diagnostic plot for Morris results:
 
@@ -36,20 +29,18 @@ The μ\* vs σ plane is the standard diagnostic plot for Morris results:
 |---|---|---|
 | High | Low  | Strong, approximately linear effect |
 | High | High | Strong effect with interactions or non-linearities |
-| Low  | Low  | Negligible parameter — can be fixed |
+| Low  | Low  | Negligible parameter - can be fixed |
 | Low  | High | Influential only through interactions |
 
 ---
 
 ## Total run count
 
-For `r` trajectories and `k` parameters, Morris requires exactly **r × (k + 1)** 
-simulation runs. With `sample: 10` and k = 5 parameters:
+For `r` trajectories and `k` parameters, Morris requires exactly **r × (k + 1)** simulation runs. With `sample: 10` and k = 5 parameters:
 
 10 × (5 + 1) = **60 runs**
 
-Increasing `sample` improves the robustness of the indices but scales linearly with 
-cost. A value of 10–20 trajectories is standard for a first screening.
+Increasing `sample` improves the robustness of the indices but scales linearly with cost. A value of 10-20 trajectories is standard for a first screening.
 
 ---
 
@@ -57,12 +48,12 @@ cost. A value of 10–20 trajectories is standard for a first screening.
 
 The facets are:
 
-- `outputs:` — list of global variables to use as sensitivity targets. Mandatory.
-- `report:` — path to the output file. Use `.txt` for a human-readable report. Mandatory.
-- `results:` — path to the raw CSV with one row per run. Optional but recommended.
-- `levels:` — number of grid levels for the OAT design. The default value of 4 is 
+- `outputs:` - list of global variables to use as sensitivity targets. Mandatory.
+- `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
+- `results:` - path to the raw CSV with one row per run. Optional but recommended.
+- `levels:` - number of grid levels for the OAT design. The default value of 4 is 
   appropriate for most models. Must be even.
-- `sample:` — number of trajectories r. More trajectories give more stable estimates.
+- `sample:` - number of trajectories r. More trajectories give more stable estimates.
 
 ---
 
@@ -74,10 +65,7 @@ After the run, `morris_report.txt` contains one block per output variable listin
 ![Morris Report](https://github.com/user-attachments/assets/7354deaa-2d26-49d5-8768-3ef0bc538e73)
 
 
-Reading by μ\* rank: `nb_agents` and `infection_rate` dominate, followed at a 
-distance by `infection_distance` and `recovery_rate`. `nb_infected_init` has negligible 
-direct influence. The high σ of `infection_rate` relative to its μ\* suggests it acts 
-mainly through interactions rather than as a direct driver.
+Reading by μ\* rank: `nb_agents` and `infection_rate` dominate, followed at a distance by `infection_distance` and `recovery_rate`. `nb_infected_init` has negligible direct influence. The high σ of `infection_rate` relative to its μ\* suggests it acts mainly through interactions rather than as a direct driver.
 
 The morris_rax.csv contains the sampling strategy used by the experiment.
 
@@ -198,6 +186,4 @@ experiment SIR_Morris type: batch
 
 ## What's next?
 
-Morris gives qualitative rankings. [Step 6](SIRAnalysis_step6) introduces **Sobol**, 
-which goes further by quantifying exactly how much of the output variance each parameter 
-explains — both directly (S1) and through interactions (ST).
+Morris gives qualitative rankings. [Step 6](SIRAnalysis_step6) introduces **Sobol**, which goes further by quantifying exactly how much of the output variance each parameter explains - both directly (S1) and through interactions (ST).

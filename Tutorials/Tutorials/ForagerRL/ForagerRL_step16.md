@@ -1,4 +1,4 @@
-# 16. Stress Test — 10 Random Agents
+# 16. Stress Test - 10 Random Agents
 
 By **Killian Trouillet**
 
@@ -8,7 +8,7 @@ By **Killian Trouillet**
 
 ## Content
 
-In Steps 12–15 we trained and tested a cooperative policy with **2 foragers**. Because we used **parameter sharing**, the single trained network generalises to any number of agents — each one independently runs its own forward pass through the same weights.
+In Steps 12-15 we trained and tested a cooperative policy with **2 foragers**. Because we used **parameter sharing**, the single trained network generalises to any number of agents - each one independently runs its own forward pass through the same weights.
 
 In this last step, we evaluate that claim without any re-training: we create a new GAML model with **10 foragers placed across the map** and run the trained model by flipping one flag in the test script.
 
@@ -21,7 +21,7 @@ In this last step, we evaluate that claim without any re-training: we create a n
 | Agents | 2 (fixed positions) | 10 (spread across the map) |
 | GAML model | `forager_petz.gaml` | `forager_petz_stress.gaml` |
 | Experiment | `petz_env` | `petz_stress_env` |
-| Python script | `test_forager_petz.py` | same script — `STRESS_TEST = True` |
+| Python script | `test_forager_petz.py` | same script - `STRESS_TEST = True` |
 | Model | Shared PPO | Same shared PPO |
 | `max_steps` | 300 | 500 (extra time for 10 agents) |
 
@@ -83,7 +83,7 @@ if (nearest != nil) {
 }
 ```
 
-This is a zero-shot adaptation — the trained weights are unchanged.
+This is a zero-shot adaptation - the trained weights are unchanged.
 
 ### Aspect: 10 Distinct Colours
 
@@ -102,11 +102,11 @@ Each forager gets a distinct colour. When it reaches the food it turns **orange*
 
 ## Running the Stress Test
 
-### Step 1 – Open GAMA GUI
+### Step 1  -  Open GAMA GUI
 
 Open GAMA normally (port 1000).
 
-### Step 2 – Enable STRESS_TEST
+### Step 2  -  Enable STRESS_TEST
 
 Open `test_forager_petz.py` and change the one flag at the top:
 
@@ -114,7 +114,7 @@ Open `test_forager_petz.py` and change the one flag at the top:
 STRESS_TEST = True   # ← was False
 ```
 
-### Step 3 – Run
+### Step 3  -  Run
 
 ```bash
 cd models/petz
@@ -125,7 +125,7 @@ python test_forager_petz.py
 
 ```
 =======================================================
-  Smart Forager — MARL Test (gama-pettingzoo GUI)
+  Smart Forager - MARL Test (gama-pettingzoo GUI)
 =======================================================
 Model loaded (shared by both foragers)
   Connecting to GAMA (attempt 1/8)...
@@ -156,7 +156,7 @@ Running 1 cooperative test episodes...
 =======================================================
 ```
 
-> **Note**: with 10 agents all needing to reach the food, success requires the most distant agent to navigate the full map. Episodes that hit the 500-step timeout show a lower success rate — this is expected and does not mean the network failed to learn.
+> **Note**: with 10 agents all needing to reach the food, success requires the most distant agent to navigate the full map. Episodes that hit the 500-step timeout show a lower success rate - this is expected and does not mean the network failed to learn.
 
 ---
 
@@ -165,5 +165,5 @@ Running 1 cooperative test episodes...
 | File | Description |
 |------|-------------|
 | `models/petz/forager_petz_stress.gaml` | 10-agent stress model |
-| `models/petz/test_forager_petz.py` | Test script — set `STRESS_TEST = True` |
+| `models/petz/test_forager_petz.py` | Test script - set `STRESS_TEST = True` |
 | `models/petz/train_forager_petz.py` | Training script (unchanged, 2 agents) |

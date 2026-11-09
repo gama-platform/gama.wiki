@@ -1,8 +1,6 @@
 # Developing Extensions
 
-GAML can be extended without modifying GAMA itself: new skills, statements, operators, types, species,
-control architectures, file types, displays... are written in Java, in an Eclipse/OSGi **plugin**, and
-loaded by GAMA at startup. Two mechanisms work together:
+GAML can be extended without modifying GAMA itself: new skills, statements, operators, types, species, control architectures, file types, displays... are written in Java, in an Eclipse/OSGi **plugin**, and loaded by GAMA at startup. Two mechanisms work together:
 
 1. **The plugin** declares that it contributes to GAML through the `gaml.extension` extension point (in its
    `plugin.xml`) and depends on `gama.core` (which re-exports `gama.api`, `gama.annotations` and
@@ -22,15 +20,12 @@ flowchart LR
 
 ## Prerequisites
 
-You need the development environment described in [Installing the development version](InstallingDevVersion),
-including the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md).
-Code written for GAMA 2025 or earlier must be migrated (new annotation packages, `gama.api` module...): see the
+You need the development environment described in [Installing the development version](InstallingDevVersion), including the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md). Code written for GAMA 2025 or earlier must be migrated (new annotation packages, `gama.api` module...): see the
 [GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md).
 
 ## Creating artefacts with the developer tools
 
-The **GAMA > Create GAMA artefacts** menu (also in *File > New > Other... > GAMA Development*) provides
-wizards that generate correct, documented skeletons:
+The **GAMA > Create GAMA artefacts** menu (also in *File > New > Other... > GAMA Development*) provides wizards that generate correct, documented skeletons:
 
 | Wizard | Creates |
 |---|---|
@@ -41,12 +36,10 @@ wizards that generate correct, documented skeletons:
 | **New GAMA Type** | A GAML type and the Java class of its values. |
 | **New GAML Test Model** | A GAML model with a `test` experiment. |
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingextensions-create-artefacts-menu.png
-Shows: the Eclipse menu bar with GAMA > Create GAMA artefacts expanded, listing the six wizards (New GAMA Plugin, Skill, Operator, Action, Type, GAML Test Model)
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingextensions-create-artefacts-menu.png Shows: the Eclipse menu bar with GAMA > Create GAMA artefacts expanded, listing the six wizards (New GAMA Plugin, Skill, Operator, Action, Type, GAML Test Model)
 When added, replace this comment with: ![The Create GAMA artefacts menu](resources/images/developingGAMA/developingextensions-create-artefacts-menu.png) -->
 
-The class wizards ask for the target GAMA plugin, the package, the class name and the GAML name. Other useful
-commands while developing an extension:
+The class wizards ask for the target GAMA plugin, the package, the class name and the GAML name. Other useful commands while developing an extension:
 
 - **GAMA > Search GAML keyword...** (`Ctrl/Cmd+Shift+Alt+K`) finds the Java code implementing a GAML keyword:
   the best way to find real examples in the GAMA sources.
@@ -59,7 +52,7 @@ commands while developing an extension:
 
 | What | Java element | Main annotations | Page |
 |---|---|---|---|
-| Plugin | OSGi bundle declaring `gaml.extension` | – | [Developing Plugins](Developing-Plugins) |
+| Plugin | OSGi bundle declaring `gaml.extension` |  -  | [Developing Plugins](Developing-Plugins) |
 | Skill (attributes and actions added to species with `skills: [...]`) | Subclass of `gama.api.kernel.skill.Skill` | `@skill`, `@vars`/`@variable`, `@getter`, `@setter`, `@action`/`@arg` | [Developing Skills](DevelopingSkills) |
 | Statement | Subclass of `gama.api.gaml.statements.AbstractStatement` (or `AbstractStatementSequence`) | `@symbol`, `@inside`, `@facets`/`@facet`, `@validator` | [Developing Statements](DevelopingStatements) |
 | Operator | `static` Java method | `@operator`, `@test`, `@no_test` | [Developing Operators](DevelopingOperators) |
@@ -69,9 +62,7 @@ commands while developing an extension:
 | Non-agent class | Class implementing `IObject` | `@gaml_class` | [Migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#java-backed-built-in-classes) |
 | File type, display, experiment type, constants, listeners | Various | `@file`, `@display`, `@experiment`, `@constant`, `@listener` | [Index of annotations](DevelopingIndexAnnotations) |
 
-Every GAML element should be documented with `@doc` (and operators tested with `@example`/`@test`): this
-documentation is shown in the GAML editor and used to generate the [reference documentation](Documentation).
-All annotations are described in the [Index of annotations](DevelopingIndexAnnotations).
+Every GAML element should be documented with `@doc` (and operators tested with `@example`/`@test`): this documentation is shown in the GAML editor and used to generate the [reference documentation](Documentation). All annotations are described in the [Index of annotations](DevelopingIndexAnnotations).
 
 Some extensions do not use annotations but Eclipse extension points declared by `gama.api`, for instance
 `gama.display` (display surfaces), `gama.create`, `gama.save` and `gama.draw` (delegates of the `create`,

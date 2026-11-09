@@ -12,7 +12,7 @@ This step breaks down every section of `forager_petz.gaml`, explaining how the s
 
 ## The `PetzAgent` Bridge Species
 
-The entire exchange between GAMA and Python goes through one `PetzAgent` instance. Define it exactly as follows — the field names are read by the library:
+The entire exchange between GAMA and Python goes through one `PetzAgent` instance. Define it exactly as follows - the field names are read by the library:
 
 ```gaml
 species PetzAgent {
@@ -46,7 +46,7 @@ species PetzAgent {
 }
 ```
 
-> **Important**: The `data` keys must be exactly `"Observations"`, `"Rewards"`, `"Terminations"`, `"Truncations"`, `"Infos"` — those are what `GamaParallelEnv.step()` reads on the Python side.
+> **Important**: The `data` keys must be exactly `"Observations"`, `"Rewards"`, `"Terminations"`, `"Truncations"`, `"Infos"` - those are what `GamaParallelEnv.step()` reads on the Python side.
 
 ---
 
@@ -59,7 +59,7 @@ create PetzAgent {
     agents          <- copy(agent_ids);
     possible_agents <- copy(agent_ids);
 
-    // Action: Box[-1,1)² (dx, dy) — same for each agent
+    // Action: Box[-1,1)² (dx, dy) - same for each agent
     action_spaces <- agent_ids as_map (each::[
         "type"::"Box", "low"::[-1.0, -1.0], "high"::[1.0, 1.0], "dtype"::"float"
     ]);
@@ -73,7 +73,7 @@ create PetzAgent {
 }
 ```
 
-The `as_map` pattern (`list as_map (each::value)`) builds a `map<string, unknown>` from the list of agent IDs — clean and scalable to any number of agents.
+The `as_map` pattern (`list as_map (each::value)`) builds a `map<string, unknown>` from the list of agent IDs - clean and scalable to any number of agents.
 
 ---
 
@@ -83,15 +83,15 @@ Each forager still uses the 13-value observation from Part 2, **plus 2 values fo
 
 | Index | Value | Description |
 |-------|-------|-------------|
-| 0–1 | own `(x, y)` | Normalized position |
+| 0-1 | own `(x, y)` | Normalized position |
 | 2 | `dist / max_dist` | Distance to food |
-| 3–4 | `(cos, sin)` | Food direction, normalized to [0,1] |
-| 5–12 | 8 LIDAR sensors | Obstacle distances at 45° intervals |
-| 13–14 | other `(x, y)` | Teammate's normalized position |
+| 3-4 | `(cos, sin)` | Food direction, normalized to [0,1] |
+| 5-12 | 8 LIDAR sensors | Obstacle distances at 45° intervals |
+| 13-14 | other `(x, y)` | Teammate's normalized position |
 
-The 8 LIDAR sensors are unchanged from Part 2. Adding the teammate's position (indices 13–14) allows each agent to develop implicit coordination strategies.
+The 8 LIDAR sensors are unchanged from Part 2. Adding the teammate's position (indices 13-14) allows each agent to develop implicit coordination strategies.
 
-Observations are written directly into `bridge.observations[agent_id]` — a map entry:
+Observations are written directly into `bridge.observations[agent_id]` - a map entry:
 
 ```gaml
 bridge.observations[agent_id] <- [
@@ -208,7 +208,7 @@ aspect default {
 
 ## Complete Model
 
-Full `forager_petz.gaml` — everything introduced across steps 12 and 13:
+Full `forager_petz.gaml` - everything introduced across steps 12 and 13:
 
 ```gaml
 /**

@@ -8,7 +8,7 @@ By **Killian Trouillet**
 
 ## Starting GAMA Headless
 
-Training uses GAMA in **headless mode** — no GUI, just a WebSocket server. This is much faster than running with the display.
+Training uses GAMA in **headless mode** - no GUI, just a WebSocket server. This is much faster than running with the display.
 
 ### Windows
 
@@ -30,7 +30,7 @@ Wait for the message indicating the server is ready before running the Python sc
 
 ## Understanding PPO
 
-**PPO (Proximal Policy Optimization)** is a policy gradient algorithm. Unlike Q-Learning which learns *values* for state-action pairs, PPO directly learns a **policy** — a neural network that maps observations to actions.
+**PPO (Proximal Policy Optimization)** is a policy gradient algorithm. Unlike Q-Learning which learns *values* for state-action pairs, PPO directly learns a **policy** - a neural network that maps observations to actions.
 
 ### PPO vs Q-Learning
 
@@ -51,7 +51,7 @@ Wait for the message indicating the server is ready before running the Python sc
 | `gamma` | `0.99` | Discount factor (same concept as Part 1) |
 | `K_epochs` | `10` | Iterate 10 times over the collected data |
 | `eps_clip` | `0.2` | PPO's key innovation: limits how much the policy can change per update |
-| `ent_coef` | `0.01` | Entropy bonus — encourages exploration |
+| `ent_coef` | `0.01` | Entropy bonus - encourages exploration |
 
 ---
 
@@ -71,7 +71,7 @@ class ActorCritic(nn.Module):
         self.actor_log_std = nn.Parameter(torch.full((action_dim,), -0.5))
         self.critic = nn.Linear(hidden, 1)
 
-        # Small init — prevents tanh saturation early in training
+        # Small init - prevents tanh saturation early in training
         nn.init.orthogonal_(self.actor_mean.weight, gain=0.01)
         nn.init.zeros_(self.actor_mean.bias)
 
@@ -105,7 +105,7 @@ surr2 = clamp(ratio, 1 - eps, 1 + eps) * advantages
 loss = -min(surr1, surr2) + vf_coef * value_loss - ent_coef * entropy
 ```
 
-The **clipping** prevents the policy from changing too much in one update — that's what makes PPO stable.
+The **clipping** prevents the policy from changing too much in one update - that's what makes PPO stable.
 
 ---
 

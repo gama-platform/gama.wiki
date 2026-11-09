@@ -23,7 +23,7 @@ agent = PPOAgent(state_dim=15, action_dim=2)
 agent.load("saved_models/ppo_forager.pth")
 ```
 
-One model, shared by both foragers — just like training.
+One model, shared by both foragers - just like training.
 
 ### Running a Cooperative Episode
 
@@ -65,7 +65,7 @@ python test_forager_petz.py
 
 ```
 =======================================================
-  Smart Forager — MARL Test (gama-pettingzoo GUI)
+  Smart Forager - MARL Test (gama-pettingzoo GUI)
 =======================================================
 Model loaded (shared by both foragers)
 
@@ -90,7 +90,7 @@ Running 1 cooperative test episodes...
 
 ## Full Tutorial Summary
 
-### Part 1 – Internal RL (GAML only)
+### Part 1  -  Internal RL (GAML only)
 
 | Step | Concept introduced |
 |------|------|
@@ -101,7 +101,7 @@ Running 1 cooperative test episodes...
 | 5 | Q-Learning / Bellman equation |
 | 6 | Charts, heatmap, test mode |
 
-### Part 2 – Deep RL with Gymnasium
+### Part 2  -  Deep RL with Gymnasium
 
 | Step | Concept introduced |
 |------|------|
@@ -111,7 +111,7 @@ Running 1 cooperative test episodes...
 | 10 | Headless training with custom PyTorch PPO |
 | 11 | GUI testing, deterministic evaluation |
 
-### Part 3 – Multi-Agent RL with PettingZoo
+### Part 3  -  Multi-Agent RL with PettingZoo
 
 | Step | Concept introduced |
 |------|------|

@@ -55,17 +55,17 @@ gama-headless.sh [options] <launchMode> [arguments]
 ./gama-headless.sh -help
 ```
 
-**Quick example — run a batch experiment:**
+**Quick example - run a batch experiment:**
 ```bash
 ./gama-headless.sh -batch MyBatchExperiment /path/to/model.gaml
 ```
 
-**Quick example — run legacy mode with explicit XML plan:**
+**Quick example - run legacy mode with explicit XML plan:**
 ```bash
 ./gama-headless.sh /path/to/plan.xml /path/to/results/
 ```
 
-**Quick example — launch headless server:**
+**Quick example - launch headless server:**
 ```bash
 ./gama-headless.sh -socket 6868
 ```
@@ -97,9 +97,9 @@ See [gama.docker](https://github.com/gama-platform/gama.docker) for full documen
 
 Choose your headless mode based on your use case:
 
-- [**Headless Legacy**](HeadlessLegacy) — XML-based experiment plans, good for simple scripted runs
-- [**Headless Batch**](HeadlessBatch) — batch experiments defined in your GAML model (most natural for GAMA users)
-- [**Headless Server**](HeadlessServer) — interactive WebSocket API for full programmatic control
+- [**Headless Legacy**](HeadlessLegacy) - XML-based experiment plans, good for simple scripted runs
+- [**Headless Batch**](HeadlessBatch) - batch experiments defined in your GAML model (most natural for GAMA users)
+- [**Headless Server**](HeadlessServer) - interactive WebSocket API for full programmatic control
 
 ---
 

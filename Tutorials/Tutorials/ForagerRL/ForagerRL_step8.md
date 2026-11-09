@@ -169,7 +169,7 @@ Each simulation cycle:
 
 ## Complete Model
 
-The model at the end of this step adds `GymAgent`, the spaces, and the `main_loop` reflex to the Step 7 skeleton. The `forager` species actions (`apply_action`, `compute_observation`, `compute_reward`) are stubs — they will be fully implemented in Step 9.
+The model at the end of this step adds `GymAgent`, the spaces, and the `main_loop` reflex to the Step 7 skeleton. The `forager` species actions (`apply_action`, `compute_observation`, `compute_reward`) are stubs - they will be fully implemented in Step 9.
 
 ```gaml
 /**

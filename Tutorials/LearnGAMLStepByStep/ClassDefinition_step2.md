@@ -16,7 +16,7 @@ c.value <- 42;    // direct write
 c.step <- 5;      // change the step size
 ```
 
-> **Note:** Objects are NOT agents. They have no reflex, no schedule, no population. All state changes must be driven by explicit calls from the outside — either direct attribute assignment or via actions.
+> **Note:** Objects are NOT agents. They have no reflex, no schedule, no population. All state changes must be driven by explicit calls from the outside - either direct attribute assignment or via actions.
 
 ## Calling Actions
 
@@ -41,12 +41,12 @@ Use the return value directly as an operand:
 ```
 bool big <- c.increment() > 50;
 // This calls increment() which returns the new value,
-// then compares it to 50 — all in one expression.
+// then compares it to 50 - all in one expression.
 ```
 
 ## Passing Objects as Arguments
 
-Actions can take object arguments — the type is declared in the signature:
+Actions can take object arguments - the type is declared in the signature:
 
 ```
 class counter {

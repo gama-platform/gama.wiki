@@ -37,7 +37,7 @@ species forager {
 
 ### Action Format
 
-Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** — this creates smooth, natural trajectories instead of instant direction changes.
+Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** - this creates smooth, natural trajectories instead of instant direction changes.
 
 ```gaml
 // Velocity variables on the forager species

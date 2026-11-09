@@ -4,9 +4,7 @@ A **statement** is a GAML keyword that performs an action when it is executed, s
 `create` or `draw`. It is defined by a Java class extending `gama.api.gaml.statements.AbstractStatement` (or
 `AbstractStatementSequence` when it has a body), annotated with `@symbol`, `@inside`, `@facets` and `@doc`.
 
-The class must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). There is no wizard for
-statements: create the class by hand in the `src/` folder. To study the implementation of an existing
-statement, use **GAMA > Search GAML keyword...** (e.g. `statement:warn`).
+The class must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). There is no wizard for statements: create the class by hand in the `src/` folder. To study the implementation of an existing statement, use **GAMA > Search GAML keyword...** (e.g. `statement:warn`).
 
 ## Example: the `warn` statement
 
@@ -106,9 +104,7 @@ The main kinds used by statements are:
 ## Where it can be used: `@inside`
 
 `@inside` restricts the places where the statement can appear: `kinds` lists the kinds of the enclosing
-elements (e.g. `ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT` for a statement usable in any reflex,
-action or block), and `symbols` lists explicit keywords (e.g. `symbols = { IKeyword.CHART }`). Using the
-statement elsewhere produces a compilation error.
+elements (e.g. `ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT` for a statement usable in any reflex, action or block), and `symbols` lists explicit keywords (e.g. `symbols = { IKeyword.CHART }`). Using the statement elsewhere produces a compilation error.
 
 ## Its facets: `@facets` and `@facet`
 
@@ -129,8 +125,7 @@ statement elsewhere produces a compilation error.
 
 ### Declaring temporary variables
 
-Identifier declaration is independent of variable typing. Set `declares_new_temp = true` and
-describe the variable with ordinary type IDs, using `gama.api.gaml.types.IType`:
+Identifier declaration is independent of variable typing. Set `declares_new_temp = true` and describe the variable with ordinary type IDs, using `gama.api.gaml.types.IType`:
 
 ```java
 // benchmark returns: declares a list<float>.
@@ -142,9 +137,7 @@ describe the variable with ordinary type IDs, using `gama.api.gaml.types.IType`:
        type = IType.MAP, index = IType.STRING, of = IType.FLOAT, optional = true)
 ```
 
-Exactly one outer `type` is required. `of` describes contents; it does not turn a scalar
-or unknown outer type into a list. A declaring facet is read as a literal identifier, not
-validated as an expression of the declared variable type.
+Exactly one outer `type` is required. `of` describes contents; it does not turn a scalar or unknown outer type into a list. A declaring facet is read as a literal identifier, not validated as an expression of the declared variable type.
 
 When the type depends on the statement, import `gama.annotations.support.ITypeProvider`:
 
@@ -162,28 +155,22 @@ When the type depends on the statement, import `gama.annotations.support.ITypePr
 `INFERRED_TYPE` uses its declared type, or existing value/iteration inference when no type
 is declared. Parameterized types remain intact, including `list<list<int>>` and
 `map<string, list<float>>`. Either provider may be used in `type`, `of`, or `index`;
-other negative providers are not supported here. Do not use `OWNER_TYPE` to mean the
-statement's type: it refers to an owning species/operand.
+other negative providers are not supported here. Do not use `OWNER_TYPE` to mean the statement's type: it refers to an owning species/operand.
 
 The annotation supplies **static typing**, not runtime assignment. Read the chosen name with
 `getLiteral(...)` and create/populate the variable in the correct runtime frame. If a sequence's
-result must remain available after its body, initialize the variable in the enclosing frame
-before `super.enterScope(scope)`, as `BenchmarkStatement.enterScope` does, then assign its
-value during execution. Loop variables, by contrast, belong inside the loop's scope.
+result must remain available after its body, initialize the variable in the enclosing frame before `super.enterScope(scope)`, as `BenchmarkStatement.enterScope` does, then assign its value during execution. Loop variables, by contrast, belong inside the loop's scope.
 
 **Migration:** `IType.NEW_TEMP_ID` has been removed. Replace it with
 `declares_new_temp = true` and explicit type metadata, then rebuild the annotations/processor
 and clean/rebuild dependent bundles to regenerate `GamlAdditions`. Custom
 `IArtefactFactory.createFacetArtefact` callers/implementations must pass the new
 `declaresNewTemp` boolean; custom facet artefacts must expose raw content/key descriptors
-through `getContentTypeProvider()` and `getKeyTypeProvider()`. Existing GAML declaration syntax
-does not change.
+through `getContentTypeProvider()` and `getKeyTypeProvider()`. Existing GAML declaration syntax does not change.
 
 ## Documenting: `@doc`
 
-The `@doc` of the class describes the statement (`value`) and gives its `usages`: each `@usage` explains one
-way of using it and gives `@example`s of GAML code. These texts are used by the GAML editor (hover,
-completion) and the online documentation. Missing documentation is reported by a processor warning.
+The `@doc` of the class describes the statement (`value`) and gives its `usages`: each `@usage` explains one way of using it and gives `@example`s of GAML code. These texts are used by the GAML editor (hover, completion) and the online documentation. Missing documentation is reported by a processor warning.
 
 ## Implementing the behavior
 
@@ -210,9 +197,7 @@ Do not store per-execution state in fields of the statement: the same instance i
 
 ## Statements with a body
 
-For a statement declared with `with_sequence = true`, extend `AbstractStatementSequence`, which executes its
-children in order (in a new scope if `with_scope` is `true`). Override `setChildren(...)` to keep the child
-statements, and `privateExecuteIn(...)` to decide when to run them. `gama.extension.sound/src/gama/extension/sound/StartSoundStatement.java`
+For a statement declared with `with_sequence = true`, extend `AbstractStatementSequence`, which executes its children in order (in a new scope if `with_scope` is `true`). Override `setChildren(...)` to keep the child statements, and `privateExecuteIn(...)` to decide when to run them. `gama.extension.sound/src/gama/extension/sound/StartSoundStatement.java`
 (`start_sound source: "file.mp3" { ... }`) runs its body after starting the sound:
 
 ```java
@@ -259,12 +244,10 @@ an `IExecutionResult`.
 
 ## Validating at compile time: `@validator`
 
-Errors that can be detected before running the model (incompatible facets, invalid constant values...) should
-be reported in the GAML editor. Annotate the statement with `@validator(MyValidator.class)` (in
+Errors that can be detected before running the model (incompatible facets, invalid constant values...) should be reported in the GAML editor. Annotate the statement with `@validator(MyValidator.class)` (in
 `gama.api.annotations`), where `MyValidator` implements
 `gama.api.compilation.descriptions.IDescriptionValidator` and its method `validate(IDescription description)`.
-The description gives access to the facets as expressions (`getFacetExpr(...)`, `hasFacet(...)`) and reports
-problems with `error(message, code)` and `warning(message, code)` (codes are constants of
+The description gives access to the facets as expressions (`getFacetExpr(...)`, `hasFacet(...)`) and reports problems with `error(message, code)` and `warning(message, code)` (codes are constants of
 `gama.api.constants.IGamlIssue`, e.g. `IGamlIssue.GENERAL`). For example, the validator of the `solve` statement
 (`gama.extension.maths/src/gama/extension/maths/ode/statements/SolveStatement.java`):
 
@@ -293,9 +276,7 @@ text (see `GridLayerStatement.GridLayerSerializer` in `gama.core`). It is rarely
 
 ## Checking the result
 
-After saving, the plugin is rebuilt and the statement is registered in its `GamlAdditions` (run **GAMA > Clean
-GAMA plugins** if it is not). Launch GAMA with **GAMA > Run GAMA > Run UI**, then check that the keyword is
-proposed by completion and documented by the hover in the GAML editor, and add a test model in the `models/Tests`
+After saving, the plugin is rebuilt and the statement is registered in its `GamlAdditions` (run **GAMA > Clean GAMA plugins** if it is not). Launch GAMA with **GAMA > Run GAMA > Run UI**, then check that the keyword is proposed by completion and documented by the hover in the GAML editor, and add a test model in the `models/Tests`
 folder of the plugin (**GAMA > Create GAMA artefacts > New GAML Test Model**).
 
 See also: [Developing Skills](DevelopingSkills), [Developing Operators](DevelopingOperators),

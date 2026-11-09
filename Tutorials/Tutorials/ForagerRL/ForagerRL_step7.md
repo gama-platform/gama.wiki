@@ -10,7 +10,7 @@ By **Killian Trouillet**
 
 In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAML. While it worked on a 10×10 grid, it has two fundamental limitations:
 
-1. **Discrete only**: The Q-Table requires a finite set of states. A forager that moves freely in continuous space has *infinite* states — the table would be infinitely large.
+1. **Discrete only**: The Q-Table requires a finite set of states. A forager that moves freely in continuous space has *infinite* states - the table would be infinitely large.
 2. **No generalization**: The agent learns nothing about positions it has never visited. If it learned that `(3, 5)` is good, it knows nothing about `(3.1, 5.2)`.
 
 **Deep RL** solves both problems by replacing the Q-Table with a **neural network** that can generalize across similar states and handle continuous spaces.
@@ -25,7 +25,7 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 | Learning | GAML `map<string, float>` Q-Table | Python neural network |
 | Algorithm | Q-Learning (Bellman equation) | PPO (Proximal Policy Optimization) |
 | Training | Inside GAMA | Headless GAMA + Python |
-| Testing | Press ▶️ in GAMA | Python script → GAMA GUI |
+| Testing | Press **Play** in GAMA | Python script → GAMA GUI |
 
 ### Architecture Overview
 
@@ -132,7 +132,7 @@ experiment gym_env {
 }
 ```
 
-> **Note**: The `parameter "communication_port" var: gama_server_port;` line is **mandatory** — it tells `gama-gymnasium` which port to use for the WebSocket bridge.
+> **Note**: The `parameter "communication_port" var: gama_server_port;` line is **mandatory** - it tells `gama-gymnasium` which port to use for the WebSocket bridge.
 
 ---
 
@@ -145,7 +145,7 @@ The model at the end of this step is the skeleton of `forager_gym.gaml`: the con
  * Name: SmartForagerGym - Step 7: The Continuous World
  * Author: Killian Trouillet
  * Description: Continuous 100x100 world matching the Part 1 layout.
- *              Scaffold for the GymAgent bridge (Steps 8–9).
+ *              Scaffold for the GymAgent bridge (Steps 8-9).
  * Tags: reinforcement-learning, gymnasium, continuous, tutorial
  */
 

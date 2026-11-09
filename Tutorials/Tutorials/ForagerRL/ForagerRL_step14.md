@@ -33,7 +33,7 @@ In Part 2, we trained a single forager with PPO. Here we have **two foragers**, 
 | Criterion | Parameter Sharing (ours) | Independent PPO | MADDPG |
 |-----------|--------------------------|-----------------|--------|
 | # Networks | 1 (shared) | 1 per agent | Complex |
-| Data efficiency | Best — 2× data per update | Standard | Standard |
+| Data efficiency | Best - 2× data per update | Standard | Standard |
 | Cooperation | Emerges naturally | Must emerge independently | Explicit |
 | Implementation | Simple | Simple | Complex |
 
@@ -43,7 +43,7 @@ Each agent feeds its own observation (15 values, including teammate position) in
 
 ## Using GamaParallelEnv Directly
 
-Unlike Part 2 where we used `gym.make()`, here we use `GamaParallelEnv` directly — the PettingZoo Parallel API:
+Unlike Part 2 where we used `gym.make()`, here we use `GamaParallelEnv` directly - the PettingZoo Parallel API:
 
 ```python
 from gama_pettingzoo.gama_parallel_env import GamaParallelEnv
@@ -121,7 +121,7 @@ for ep in range(1, NUM_EPISODES + 1):
         done = (all(terms.get(a, False) for a in AGENT_IDS)
                 or all(truncs.get(a, False) for a in AGENT_IDS))
 
-        # PPO update — all agents' data pooled into one gradient step
+        # PPO update - all agents' data pooled into one gradient step
         if total_steps >= UPDATE_EVERY:
             agent.update(agent_buffers)
             agent_buffers = {a: RolloutBuffer() for a in AGENT_IDS}
@@ -136,7 +136,7 @@ for ep in range(1, NUM_EPISODES + 1):
 | Observations | Single array | Dict `{agent_id: array}` |
 | Actions | Single array | Dict `{agent_id: array}` |
 | Rollout buffers | One buffer | One buffer per agent |
-| PPO update | `agent.update(buffer)` | `agent.update(agent_buffers)` — pools all agents' data |
+| PPO update | `agent.update(buffer)` | `agent.update(agent_buffers)` - pools all agents' data |
 
 ---
 

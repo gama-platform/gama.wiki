@@ -2,7 +2,7 @@
 
 ## Overview
 
-Headless Batch runs batch experiments defined directly in your `.gaml` model. This is the most natural way to use GAMA headless—it works exactly like batch experimentation in the GUI.
+Headless Batch runs batch experiments defined directly in your `.gaml` model. This is the most natural way to use GAMA headless-it works exactly like batch experimentation in the GUI.
 
 For XML-based scripted runs, see [Headless Legacy](HeadlessLegacy). For interactive remote control, see [Headless Server](HeadlessServer).
 

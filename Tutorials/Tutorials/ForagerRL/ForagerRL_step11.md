@@ -22,7 +22,7 @@ During training, we used GAMA in headless mode for **speed**. Now that the model
 ## Starting GAMA GUI
 
 1. Open **GAMA** normally (double-click the application)
-2. The GUI server runs on port **1000** by default — no extra setup needed
+2. The GUI server runs on port **1000** by default - no extra setup needed
 
 ---
 
@@ -59,7 +59,7 @@ env = gym.make(
 action, _, _ = agent.select_action(obs, test=True)
 ```
 
-During training, the policy samples actions from a Normal distribution (adding noise for exploration). During testing, we set `test=True` to use the **mean action** — no randomness, just the best action the network has learned.
+During training, the policy samples actions from a Normal distribution (adding noise for exploration). During testing, we set `test=True` to use the **mean action** - no randomness, just the best action the network has learned.
 
 ### Slow Motion
 
@@ -78,7 +78,7 @@ cd models/gym
 python test_forager.py
 ```
 
-Watch the GAMA display — the blue forager should navigate smoothly around obstacles to reach the green food!
+Watch the GAMA display - the blue forager should navigate smoothly around obstacles to reach the green food!
 
 ---
 
@@ -107,8 +107,8 @@ Done.
 | Neural network policy | Custom `ActorCritic` with PyTorch `Normal` distribution |
 | Headless training | `gama-headless.bat -socket 1001` → fast, no GUI |
 | GUI testing | Load `.pth` + connect to GAMA GUI (port `1000`) |
-| Action space | `Box([-1,-1], [1,1])` — continuous velocity (dx, dy) |
-| Observation space | `Box([0]×13, [1]×13)` — position + food direction + 8 sensors |
+| Action space | `Box([-1,-1], [1,1])` - continuous velocity (dx, dy) |
+| Observation space | `Box([0]×13, [1]×13)` - position + food direction + 8 sensors |
 | Reward shaping | Distance delta bonus + food reward + living penalty |
 
 ### Key GAML Concepts Used

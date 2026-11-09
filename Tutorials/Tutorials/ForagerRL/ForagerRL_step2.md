@@ -32,7 +32,7 @@ species forager {
 
 ### Random movement reflex
 
-A `reflex` is a behavior that is automatically executed at every simulation step. Here, we pick a random direction (0–3), compute the target coordinates, check boundaries and obstacles, and move.
+A `reflex` is a behavior that is automatically executed at every simulation step. Here, we pick a random direction (0-3), compute the target coordinates, check boundaries and obstacles, and move.
 
 ```gaml
     reflex random_move {

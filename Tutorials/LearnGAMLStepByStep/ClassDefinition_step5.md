@@ -2,7 +2,7 @@
 
 ## Objects as Agent Attributes
 
-Objects can be stored in any GAML variable — global, species, local, etc.
+Objects can be stored in any GAML variable - global, species, local, etc.
 
 ```
 species node_agent skills: [moving] {
@@ -25,7 +25,7 @@ global {
 
 ## Passing Objects Between Agents
 
-Objects follow GAML value semantics — assigning to a variable copies the reference, not the object. Both agents hold a reference to the same object in memory:
+Objects follow GAML value semantics - assigning to a variable copies the reference, not the object. Both agents hold a reference to the same object in memory:
 
 ```
 species node_agent skills: [moving] {
@@ -71,7 +71,7 @@ global {
 
 ## Objects as Return Values
 
-Actions in any class can return objects — including actions in agents:
+Actions in any class can return objects - including actions in agents:
 
 ```
 vec2 add(vec2 other) {
@@ -82,7 +82,7 @@ vec2 add(vec2 other) {
 This enables chaining:
 ```
 vec2 combined <- v1.add(v2).scale(0.5);
-// Creates a sum, then scales it — zero intermediate variables
+// Creates a sum, then scales it - zero intermediate variables
 ```
 
 ## Objects as Experiment Parameters
@@ -90,7 +90,7 @@ vec2 combined <- v1.add(v2).scale(0.5);
 ```
 experiment Advanced_Features title: "Advanced Features" type: gui {
 	
-	/** Number of nodes — also used as a parameter in the GUI. */
+	/** Number of nodes - also used as a parameter in the GUI. */
 	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
 	
 	output {
@@ -105,7 +105,7 @@ The `nb_nodes` integer parameter can be used in the model to control species pop
 
 ## Polymorphic Objects in Agent Collections
 
-Objects inside agent collections can be any type — including polymorphic lists:
+Objects inside agent collections can be any type - including polymorphic lists:
 
 ```
 // Send messages between random pairs
@@ -125,7 +125,7 @@ list<message_object> sorted <- all_msgs sort_by (-each.priority);
 
 ## Object Identity
 
-The equality operator `=` on objects tests reference identity by default — two objects are the same iff they are the exact same instance:
+The equality operator `=` on objects tests reference identity by default - two objects are the same iff they are the exact same instance:
 
 ```
 vec2 a <- vec2(dx: 3.0, dy: 4.0);
@@ -147,7 +147,7 @@ labels[b] <- "copy vector";
 
 write "labels[a] = " + labels[a];       // "origin vector"
 write "labels[b] = " + labels[b];       // "copy vector"
-write "labels[c] = " + labels[c];       // "origin vector" — c shares ref with a
+write "labels[c] = " + labels[c];       // "origin vector" - c shares ref with a
 ```
 
 ## Objects + Species: Full Integration
@@ -251,9 +251,9 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 | Feature | Description |
 |---|---|
 | Objects as agent attributes | `list<message> inbox <- [];` inside species |
-| Passing objects between agents | Action arguments — reference is shared |
+| Passing objects between agents | Action arguments - reference is shared |
 | Returning objects from actions | Same syntax as returning any value |
-| Chaining action returns | `v1.add(v2).scale(0.5)` — no intermediate vars |
+| Chaining action returns | `v1.add(v2).scale(0.5)` - no intermediate vars |
 | Object identity | `a = b` returns true only if same instance |
 | Objects as map keys | `map<ClassName, T> m; m[an_object] <- value;` |
 | Experiment parameters | `parameter "Label" var: class_instance_type;` |
@@ -261,6 +261,6 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 
 ## See Also
 
-* [Inheritance — Species](Inheritance)
+* [Inheritance - Species](Inheritance)
 * [Defining Actions and Behaviors](DefiningActionsAndBehaviors)
-* [Built-in Species](BuiltInSpecies) — species that come with GAMA (matrix, field, graph)
+* [Built-in Species](BuiltInSpecies) - species that come with GAMA (matrix, field, graph)

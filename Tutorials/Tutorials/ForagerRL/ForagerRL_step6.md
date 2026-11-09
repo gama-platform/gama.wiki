@@ -85,7 +85,7 @@ When training ends, we print a summary and prepare the first test run, then use 
     }
 ```
 
-Pressing **Play ▶️** after this point will run a test episode.
+Pressing **Play** after this point will run a test episode.
 
 ### Q-value heatmap
 
@@ -464,10 +464,10 @@ experiment smart_forager type: gui {
 
 ### How to use
 
-1. **Train**: Launch the experiment and press ▶️. The forager (blue) trains for 500 episodes.
+1. **Train**: Launch the experiment and press **Play**. The forager (blue) trains for 500 episodes.
 2. **Wait**: When the console prints `TRAINING COMPLETE`, the simulation **pauses automatically**.
-3. **Test**: Press ▶️ again. The forager turns **orange** and moves **slowly** following the optimal policy.
-4. **Observe**: Reach the food, the simulation **pauses** with results. Press ▶️ for more tests.
+3. **Test**: Press **Play** again. The forager turns **orange** and moves **slowly** following the optimal policy.
+4. **Observe**: Reach the food, the simulation **pauses** with results. Press **Play** for more tests.
 
 ---
 

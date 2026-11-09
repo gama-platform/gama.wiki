@@ -160,10 +160,7 @@ Used inside `@facets(value = {...})`. Describes a facet of a statement. See [Dev
 | `internal` | `boolean` | `false` | `true` to hide the facet from the documentation. |
 | `doc` | `doc[]` | `{}` | Doc. |
 
-For example, `@facet(name = IKeyword.RETURNS, declares_new_temp = true, type = IType.LIST,
-of = IType.FLOAT, optional = true)` declares a `list<float>`, as used by `benchmark`.
-See [Declaring temporary variables](DevelopingStatements#declaring-temporary-variables) for contextual
-types, runtime scope handling, and migration from the old marker.
+For example, `@facet(name = IKeyword.RETURNS, declares_new_temp = true, type = IType.LIST, of = IType.FLOAT, optional = true)` declares a `list<float>`, as used by `benchmark`. See [Declaring temporary variables](DevelopingStatements#declaring-temporary-variables) for contextual types, runtime scope handling, and migration from the old marker.
 
 ## @facets
 
@@ -500,8 +497,7 @@ Constants that compute a type from the operands of an operator (or from the owne
 
 `STATEMENT_TYPE` and `INFERRED_TYPE` are supported in `type`, `of`, and `index` of
 `@facet(declares_new_temp = true)`, not as general operator providers. Other negative provider IDs
-are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it
-describes the owning species/operand, not the statement's computed type.
+are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it describes the owning species/operand, not the statement's computed type.
 
 `FIRST_TYPE`, `SECOND_TYPE`, `FIRST_CONTENT_TYPE`, `SECOND_CONTENT_TYPE`, `FIRST_KEY_TYPE` and `SECOND_KEY_TYPE` are deprecated: use the `..._AT_INDEX + n` constants.
 

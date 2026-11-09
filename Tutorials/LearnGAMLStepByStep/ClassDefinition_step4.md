@@ -2,7 +2,7 @@
 
 ## What Is a Virtual Class?
 
-A virtual class cannot be instantiated directly. It acts as a contract — every concrete subclass must implement all declared virtual actions.
+A virtual class cannot be instantiated directly. It acts as a contract - every concrete subclass must implement all declared virtual actions.
 
 ```
 class sensor virtual: true {
@@ -89,12 +89,12 @@ class calibrated_sensor virtual: true parent: sensor {
 	
 	float calibration_offset <- 0.0;
 	
-	// Implements unit() from sensor — concrete
+	// Implements unit() from sensor - concrete
 	string unit() {
 		return "raw";
 	}
 	
-	// read() is still virtual here — calibrated_sensor is itself abstract
+	// read() is still virtual here - calibrated_sensor is itself abstract
 	// You cannot instantiate this class
 }
 
@@ -119,8 +119,8 @@ Hierarchy:
 sensor (abstract)
 ├── thermometer (concrete)
 ├── barometer (concrete)
-└── calibrated_sensor (abstract — still needs read())
-    └── light_sensor (concrete — implements read + overrides unit)
+└── calibrated_sensor (abstract - still needs read())
+    └── light_sensor (concrete - implements read + overrides unit)
 ```
 
 ## Polymorphism with Abstract Types
@@ -164,15 +164,15 @@ loop s over: sensors {
 
 ```
 if t1 is sensor {
-	// OK — thermometer is a sensor
+	// OK - thermometer is a sensor
 }
 
 if l1 is calibrated_sensor {
-	// OK — light_sensor extends calibrated_sensor which extends sensor
+	// OK - light_sensor extends calibrated_sensor which extends sensor
 }
 
 if t1 is barometer {
-	// false — thermometer and barometer are siblings
+	// false - thermometer and barometer are siblings
 }
 ```
 

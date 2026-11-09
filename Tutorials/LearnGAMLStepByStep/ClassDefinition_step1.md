@@ -2,7 +2,7 @@
 
 ## Declaring a Class
 
-A `class` block defines a pure data/logic type — not an agent, no population, no reflex.
+A `class` block defines a pure data/logic type - not an agent, no population, no reflex.
 
 ```
 class point2d {
@@ -53,7 +53,7 @@ point2d origin <- point2d();
 // origin.x = 0.0, origin.y = 0.0  (both use defaults)
 ```
 
-Only the listed attributes are overridden — the rest keep their defaults.
+Only the listed attributes are overridden - the rest keep their defaults.
 
 ## Accessing Object Members
 
@@ -93,7 +93,7 @@ point2d maybe_nil;
 if maybe_nil != nil {
 	write maybe_nil.to_string();
 } else {
-	write "maybe_nil is nil — need to instantiate it.";
+	write "maybe_nil is nil - need to instantiate it.";
 }
 ```
 
@@ -115,7 +115,7 @@ class segment2d {
 }
 ```
 
-A `segment2d` has `point2d` objects as attributes — demonstrating that object composition works naturally in GAML.
+A `segment2d` has `point2d` objects as attributes - demonstrating that object composition works naturally in GAML.
 
 ## Example: Full Model
 

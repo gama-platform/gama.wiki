@@ -1,9 +1,6 @@
 # 2. Stop Condition and Simulation Timer
 
-This second step adds a stop condition to the model so that the simulation halts 
-automatically. This is a necessary prerequisite before running any batch experiment — 
-without it, each simulation run would continue indefinitely and the batch scheduler 
-would never move to the next parameter configuration.
+This second step adds a stop condition to the model so that the simulation halts automatically. This is a necessary prerequisite before running any batch experiment - without it, each simulation run would continue indefinitely and the batch scheduler would never move to the next parameter configuration.
 
 In particular, this step presents:
 - Why `do halt` must be used instead of `do pause` in the context of batch experiments
@@ -24,18 +21,13 @@ GAMA provides two ways to stop a running simulation:
 | `do pause` | Freezes the **entire experiment**, including the batch scheduler. Subsequent runs never start. |
 | `do halt` | Terminates only the **current simulation instance**. The batch scheduler continues to the next run. |
 
-For a GUI experiment used interactively, both work fine. But as soon as you introduce a 
-batch experiment, `do pause` breaks the exploration — every run stops at the first 
-simulation and the batch never completes. **Always use `do halt` in models intended for 
-batch.**
+For a GUI experiment used interactively, both work fine. But as soon as you introduce a batch experiment, `do pause` breaks the exploration - every run stops at the first simulation and the batch never completes. **Always use `do halt` in models intended for batch.**
 
 ---
 
 ## Adding the stop condition
 
-A single reflex added to the `global` block is sufficient. It fires when either of two 
-conditions is true: the epidemic is over (no infected agents remain) or the simulation 
-has run for the maximum number of cycles.
+A single reflex added to the `global` block is sufficient. It fires when either of two conditions is true: the epidemic is over (no infected agents remain) or the simulation has run for the maximum number of cycles.
 
 ```gaml
 global {
@@ -49,15 +41,14 @@ global {
 ```
 
 > **Note:** `nb_infected` is already updated each step by the `update_counts` reflex 
-> defined in step 1. The two reflexes are independent — GAMA executes all reflexes whose 
+> defined in step 1. The two reflexes are independent - GAMA executes all reflexes whose 
 > `when:` condition is true at each step, in the order they are declared.
 
 ---
 
 ## Complete model
 
-The only changes from step 1 are the addition of `max_steps` and the `stop` reflex. 
-Everything else is identical.
+The only changes from step 1 are the addition of `max_steps` and the `stop` reflex. Everything else is identical.
 
 ```gaml
 model SIR
@@ -152,5 +143,4 @@ experiment SIR_gui type: gui {
 ## What's next?
 
 In [Step 3](SIRAnalysis_step3), we add a **batch experiment** to the model and use 
-**Latin Hypercube Sampling** to systematically explore the five-dimensional parameter 
-space and save the results to a CSV file.
+**Latin Hypercube Sampling** to systematically explore the five-dimensional parameter space and save the results to a CSV file.

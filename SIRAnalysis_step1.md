@@ -18,9 +18,9 @@ The model file for this step can be found in:
 
 A GAMA model is composed of three types of sections:
 
-- **`global`**: defines the world agent — the unique agent that holds global variables, the `init` block, and global behaviors. It is always created and initialized first.
-- **`species`**: defines the prototype of agents that populate the simulation — their attributes, behaviors, and visual aspects.
-- **`experiment`**: defines the execution context — parameters, displays, monitors, and output files.
+- **`global`**: defines the world agent - the unique agent that holds global variables, the `init` block, and global behaviors. It is always created and initialized first.
+- **`species`**: defines the prototype of agents that populate the simulation - their attributes, behaviors, and visual aspects.
+- **`experiment`**: defines the execution context - parameters, displays, monitors, and output files.
 
 ---
 
@@ -69,7 +69,7 @@ Only infected agents execute the `infect` reflex. They ask all susceptible agent
     }
 ```
 
-> **Note:** The `when:` facet on a reflex makes it conditional — the reflex body only executes when the condition is true. This avoids unnecessary computation for healthy and recovered agents.
+> **Note:** The `when:` facet on a reflex makes it conditional - the reflex body only executes when the condition is true. This avoids unnecessary computation for healthy and recovered agents.
 
 ### Visual aspect
 
@@ -169,7 +169,7 @@ experiment SIR_gui type: gui {
 }
 ```
 
-The `Population` display shows every agent as a colored circle at its current location. The `SIR Chart` display plots the three populations as time series — you should observe the classic epidemic curve: a peak of infected agents followed by a growing recovered population as susceptibles are depleted.
+The `Population` display shows every agent as a colored circle at its current location. The `SIR Chart` display plots the three populations as time series - you should observe the classic epidemic curve: a peak of infected agents followed by a growing recovered population as susceptibles are depleted.
 
 ---
 
@@ -261,4 +261,4 @@ experiment SIR_gui type: gui {
 
 ## What's next?
 
-In [Step 2](SIRAnalysis_step2), we add a **stop condition** so the simulation halts automatically when the epidemic ends or after a maximum number of cycles — a prerequisite before running batch experiments.
+In [Step 2](SIRAnalysis_step2), we add a **stop condition** so the simulation halts automatically when the epidemic ends or after a maximum number of cycles - a prerequisite before running batch experiments.

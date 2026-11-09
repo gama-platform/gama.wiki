@@ -1,23 +1,15 @@
 # Developing GAMA
 
-GAMA is written in Java and assembled from Eclipse/OSGi plugins: the GAML language (Xtext), a runtime
-API and its implementation, a desktop application, a headless runtime, and many extensions. This
-section explains how to set up a development environment, how the code is organized, and how to extend
-GAML with new plugins, skills, statements, operators, types and species.
+GAMA is written in Java and assembled from Eclipse/OSGi plugins: the GAML language (Xtext), a runtime API and its implementation, a desktop application, a headless runtime, and many extensions. This section explains how to set up a development environment, how the code is organized, and how to extend GAML with new plugins, skills, statements, operators, types and species.
 
-Most of the setup is automated by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md),
-an Eclipse plugin that installs the sources, checks the workspace, launches GAMA, repairs generated
-code and creates extension skeletons. **GAMA > Get started...** is the recommended guided route;
-the [installation page](InstallingDevVersion) also documents the manual route. This wiki is the
-single developer guide for setup, architecture, extension development and release builds.
+Most of the setup is automated by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md), an Eclipse plugin that installs the sources, checks the workspace, launches GAMA, repairs generated code and creates extension skeletons. **GAMA > Get started...** is the recommended guided route;
+the [installation page](InstallingDevVersion) also documents the manual route. This wiki is the single developer guide for setup, architecture, extension development and release builds.
 
 ## Where to start
 
 Set up your workspace with [Installing the development version](InstallingDevVersion). Then use
 [Architecture of GAMA](GamaArchitecture) as your codebase map and
-[Introduction to the GAMA Java API](Introduction-To-Gama-Java-API) to explore its main interfaces.
-For a first extension, follow [Developing Plugins](Developing-Plugins); to package a runnable
-application, see [Creating a release of GAMA](CreatingAReleaseOfGama).
+[Introduction to the GAMA Java API](Introduction-To-Gama-Java-API) to explore its main interfaces. For a first extension, follow [Developing Plugins](Developing-Plugins); to package a runnable application, see [Creating a release of GAMA](CreatingAReleaseOfGama).
 
 ## Requirements at a glance
 
@@ -46,9 +38,5 @@ application, see [Creating a release of GAMA](CreatingAReleaseOfGama).
 4. [Creating a release of GAMA](CreatingAReleaseOfGama)
 5. [Generation of the documentation](Documentation)
 
-New contributors should start with [Installing the development version](InstallingDevVersion), choose
-the guided **Get started...** path or the manual instructions, then read
-the [architecture](GamaArchitecture) overview. Plugin developers migrating code written for earlier
-versions should also read the
-[GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md).
-Before contributing, see the [contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md).
+New contributors should start with [Installing the development version](InstallingDevVersion), choose the guided **Get started...** path or the manual instructions, then read the [architecture](GamaArchitecture) overview. Plugin developers migrating code written for earlier versions should also read the
+[GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md). Before contributing, see the [contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md).
