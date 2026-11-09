@@ -71,7 +71,7 @@ You can find the proceedings of the conference on [HAL](https://ird.hal.science/
 
 ---
 
-## [GAMA Days 2022](https://gama-platform.org/gama.resources/conferences/Gama-Days-2022/)
+## [GAMA Days 2022](https://gama-platform.org/gama-days-2022/)
 
 You can find the proceedings of the conference on [HAL](https://hal.ird.fr/ird-04179579).
 

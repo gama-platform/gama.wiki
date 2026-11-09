@@ -50,7 +50,7 @@ Version 1.8.2 was originally built to bring the compatibility with Windows 11, m
 
 Version 1.8.1 improved many features over version 1.8. You can check the related changelog on the [release description](https://github.com/gama-platform/gama.old/releases/tag/1.8.1). It is the last version of GAMA running on JDK 8.
 
-* Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv1.8.1.pdf)
+* Documentation: [Documentation in PDF](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMA1.8.1.pdf)
 
 ![images/splash_1_8_1.png](resources/images/splashscreens/splash_1_8_1.png)
 

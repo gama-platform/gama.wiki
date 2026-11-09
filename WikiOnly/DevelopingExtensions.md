@@ -37,7 +37,7 @@ The **GAMA > Create GAMA artefacts** menu (also in *File > New > Other... > GAMA
 | **New GAML Test Model** | A GAML model with a `test` experiment. |
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingextensions-create-artefacts-menu.png Shows: the Eclipse menu bar with GAMA > Create GAMA artefacts expanded, listing the six wizards (New GAMA Plugin, Skill, Operator, Action, Type, GAML Test Model)
-When added, replace this comment with: ![The Create GAMA artefacts menu](resources/images/developingGAMA/developingextensions-create-artefacts-menu.png) -->
+When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingextensions-create-artefacts-menu.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![The Create GAMA artefacts menu](resources/images/developingGAMA/developingextensions-create-artefacts-menu.png) --> -->
 
 The class wizards ask for the target GAMA plugin, the package, the class name and the GAML name. Other useful commands while developing an extension:
 

@@ -174,4 +174,4 @@ The quickest way to find one is the developer tools command **GAMA > Search GAML
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/java-api-search-gaml-keyword.png
 Shows: the "Search GAML keyword..." dialog opened from the GAMA menu (or with Ctrl/Cmd+Shift+Alt+K on the word "draw" in a GAML editor), with the pattern typed and the list of matching keywords and their Java implementations visible
-When added, replace this comment with: ![Search GAML keyword dialog](resources/images/developingGAMA/java-api-search-gaml-keyword.png) -->
+When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/java-api-search-gaml-keyword.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![Search GAML keyword dialog](resources/images/developingGAMA/java-api-search-gaml-keyword.png) --> -->

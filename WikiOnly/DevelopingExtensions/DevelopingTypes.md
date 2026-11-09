@@ -146,7 +146,7 @@ The offset of the id is computed from the name of the type. If it collides with 
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingtypes-new-type-wizard.png
 Shows: the "New GAMA Type" wizard page with the plugin, package, class name and type name fields filled in.
-When added, replace this comment with: ![The New GAMA Type wizard](resources/images/developingGAMA/developingtypes-new-type-wizard.png) -->
+When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingtypes-new-type-wizard.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![The New GAMA Type wizard](resources/images/developingGAMA/developingtypes-new-type-wizard.png) --> -->
 
 ## Alternative: GAML classes
 

@@ -179,7 +179,7 @@ It generates a class with two static overloads (for `Integer` and `Double`) that
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingoperators-new-operator-wizard.png
 Shows: the "New GAMA Operator" wizard page with the plugin, package, class name and operator name fields filled in.
-When added, replace this comment with: ![The New GAMA Operator wizard](resources/images/developingGAMA/developingoperators-new-operator-wizard.png) -->
+When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingoperators-new-operator-wizard.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![The New GAMA Operator wizard](resources/images/developingGAMA/developingoperators-new-operator-wizard.png) --> -->
 
 The developer tools also help you complete existing operators:
 

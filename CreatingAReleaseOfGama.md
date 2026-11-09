@@ -36,7 +36,7 @@ What the build does:
 
 The result is `Gama.app` on macOS, or a `Gama` folder containing the launcher (`Gama.exe` or `Gama`) on Windows and Linux, with `build.log` and `launch.log` inside. Existing releases are never overwritten. This is an unsigned local build: macOS may require explicitly allowing the application.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png Shows: the success dialog of GAMA > Run GAMA > Build local release... ("GAMA produced in [folder path]" with the Close / Run buttons), with the "GAMA Local Release" console visible behind it. When added, replace this comment with: ![A local release successfully built from Eclipse](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png) -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png Shows: the success dialog of GAMA > Run GAMA > Build local release... ("GAMA produced in [folder path]" with the Close / Run buttons), with the "GAMA Local Release" console visible behind it. When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![A local release successfully built from Eclipse](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png) --> -->
 
 See the [tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#building-a-local-gama-release)
 for all the details.
