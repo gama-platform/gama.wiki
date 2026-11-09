@@ -6,16 +6,16 @@
 [//]: # (keyword|type_graph)
 [//]: # (keyword|concept_topology)
 
-Using a graph in a model enables to easily show and manage interactions between agents: this can be the link between 2 points in space linked by a road or (non-spatial) interactions that exist between friends agents. It can also be a powerful tool to compute the shortest path between 2 points in space.
+A graph in a model represents and manages interactions between agents: the link between two points joined by a road, or non-spatial interactions between friends. Graphs are also used to compute the shortest path between two points.
 
-A graph is a concept that has several implementations in GAML: (i) it can be a  datatype (`graph`), that can be created from a road shapefile (e.g. using `as_edge_graph`), (ii) it can be implemented as node and edge species,and (iii) it is a `topology`, i.e. an organisation of agents that influences the way distance and neighborhood is computed.
+A graph is a concept that has several implementations in GAML: (i) it can be a datatype (`graph`), that can be created from a road shapefile (e.g. using `as_edge_graph`), (ii) it can be implemented as node and edge species, and (iii) it is a `topology`, i.e. an organisation of agents that influences the way distance and neighborhood is computed.
 
 ## Declaration
 
 ### Declare a graph with handmade agents
 
 To instantiate this `graph`, we rely on the two built-in species `graph_node` and `base_edge`. We need to define our own node and edge species as children species of the 2 built-in species. First, the node species must inherit from the abstract species `graph_node`, then the method `related_to` must be redefined and finally an auxiliary species that inherits from `base_edge` used to represent the edges of the generated graph must be declared.
-A graph node is an abstract species that must redefine one method called `related_to`. 
+A graph node is an abstract species that must redefine one method called `related_to`.
 
 ```
 species my_node parent: graph_node edge_species: edge_agent{

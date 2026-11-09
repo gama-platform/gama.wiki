@@ -11,8 +11,6 @@ For the set-up of a plugin, see [Developing Plugins](Developing-Plugins). For tu
 
 In the tables below, "(required)" means that the attribute has no default value. "Type id" means an `int` that is either an `IType` constant (`IType.INT`, `IType.LIST`...) or, where it makes sense, an `ITypeProvider` constant. "Doc" means the documentation of the element, written with [@doc](#doc).
 
-**Summary**
-
 | Annotation | Placed on | Declares |
 |---|---|---|
 | [@action](#action) | method | an action of a skill, species or class |
@@ -496,8 +494,7 @@ Constants that compute a type from the operands of an operator (or from the owne
 | `INFERRED_TYPE` (-36) | **Temporary-declaring facets only:** the statement's declared type or its value/iteration inference, preserving nested container parameters. |
 
 `STATEMENT_TYPE` and `INFERRED_TYPE` are supported in `type`, `of`, and `index` of
-`@facet(declares_new_temp = true)`, not as general operator providers. Other negative provider IDs
-are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it describes the owning species/operand, not the statement's computed type.
+`@facet(declares_new_temp = true)`, not as general operator providers. Other negative provider IDs are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it describes the owning species/operand, not the statement's computed type.
 
 `FIRST_TYPE`, `SECOND_TYPE`, `FIRST_CONTENT_TYPE`, `SECOND_CONTENT_TYPE`, `FIRST_KEY_TYPE` and `SECOND_KEY_TYPE` are deprecated: use the `..._AT_INDEX + n` constants.
 

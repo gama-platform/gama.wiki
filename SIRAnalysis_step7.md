@@ -17,15 +17,15 @@ The model file for this step can be found in:
 
 Beta^d is a **distribution-based** sensitivity analysis method, proposed by Baucells and Borgonovo (2013). For each parameter Xi, it computes the expected maximum absolute difference between the unconditional output distribution F(Y) and the conditional distribution F(Y|Xi):
 
-**β^d_i = E[ max | F(Y) − F(Y|Xi) | ]**
+**β^d_i = E[ max | F(Y) - F(Y|Xi) | ]**
 
 Intuitively, a parameter with a high Beta^d index is one where knowing its value substantially changes what we expect the output distribution to look like - regardless of whether it shifts the mean, the variance, or the tails.
 
 This makes Beta^d sensitive to effects that Morris and Sobol can miss:
 
-- A parameter that shifts only the **tails** of the distribution without changing the 
+- A parameter that shifts only the **tails** of the distribution without changing the
   mean or variance will have low S1 and low μ\*, but high Beta^d.
-- A parameter that causes **bimodal** output distributions will be detected by Beta^d 
+- A parameter that causes **bimodal** output distributions will be detected by Beta^d
   but not by variance-based methods.
 
 ---
@@ -41,14 +41,14 @@ This makes Beta^d sensitive to effects that Morris and Sobol can miss:
 | **Cost** | r × (k+1) | N × (2k+2) | sample |
 | **Best for** | Screening | Quantification | Distribution-aware screening |
 
-Used together, the three methods provide a comprehensive picture of parameter sensitivity. A parameter that ranks high across all three can be considered robustly influential. A parameter that ranks high only in Beta^d is worth investigating for distributional effects.
+Used together, the three methods provide a complete picture of parameter sensitivity. A parameter that ranks high across all three can be considered robustly influential. A parameter that ranks high only in Beta^d is worth investigating for distributional effects.
 
 ---
 
 ## Sampling strategy
 
-Unlike Morris and Sobol, Beta^d has no dedicated sampling algorithm. The `sampling:` facet accepts any of the standard strategies: `latinhypercube`, `orthogonal`, `uniform`, 
-`factorial`. Orthogonal sampling is recommended because it guarantees uniform marginal 
+Unlike Morris and Sobol, Beta^d has no dedicated sampling algorithm. The `sampling:` facet accepts any of the standard strategies: `latinhypercube`, `orthogonal`, `uniform`,
+`factorial`. Orthogonal sampling is recommended because it guarantees uniform marginal
 coverage across all parameters simultaneously, which is important for accurately estimating conditional distributions.
 
 Total runs = `sample`. With `sample: 200`:
@@ -87,8 +87,7 @@ Our experiment resulted in the following report :
 
 ![Beta^d report](https://github.com/user-attachments/assets/ac0f93ed-59b2-4208-92e0-4cb73c0365f0)
 
-
-After the run, `betad_report.txt` lists one Beta^d index per parameter. Higher values indicate parameters whose variation causes larger shifts in the output distribution. The ranking should be broadly consistent with the Morris μ\* and Sobol ST rankings for parameters with strong direct effects. Divergences between the rankings are informative 
+After the run, `betad_report.txt` lists one Beta^d index per parameter. Higher values indicate parameters whose variation causes larger shifts in the output distribution. The ranking should be broadly consistent with the Morris μ\* and Sobol ST rankings for parameters with strong direct effects. Divergences between the rankings are informative
 - they suggest that some parameters influence the distribution in ways that go beyond their variance contribution.
 
 ---
@@ -210,7 +209,7 @@ experiment SIR_Betad type: batch
 This tutorial has walked through the full exploration and sensitivity analysis workflow available in GAMA, from a simple GUI experiment to three complementary sensitivity analysis methods:
 
 1. **LHS exploration** - covers the parameter space efficiently and saves raw results
-2. **Stochastic analysis** - determines how many replications are needed before 
+2. **Stochastic analysis** - determines how many replications are needed before
    interpreting any sensitivity index
 3. **Morris** - screens parameters cheaply and ranks them by μ\*
 4. **Sobol** - quantifies variance contributions via S1 and ST

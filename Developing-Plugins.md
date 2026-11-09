@@ -22,8 +22,7 @@ Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Othe
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible When added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png) -->
 
 On **Finish**, the wizard creates the project(s), applies the registration (missing `gama.parent`,
-`gama.feature.extensions` or `gama.p2site` projects are reported in a notification instead), opens the
-example class (or the manifest) and starts a clean and rebuild of the new plugin, which generates its
+`gama.feature.extensions` or `gama.p2site` projects are reported in a notification instead), opens the example class (or the manifest) and starts a clean and rebuild of the new plugin, which generates its
 `GamlAdditions`.
 
 ## 2. Layout and configuration
@@ -100,8 +99,7 @@ Run all the tests with **GAMA > Run GAMA > Run tests** (headless, results in the
 ## 6. Run the plugin in GAMA
 
 **GAMA > Run GAMA > Run UI** (or **Debug UI**) launches the workspace GAMA defined by
-`gama.product/gama.product`, with feature-based plugin selection: the plugin is included only if it belongs
-to a feature reachable from the product.
+`gama.product/gama.product`, with feature-based plugin selection: the plugin is included only if it belongs to a feature reachable from the product.
 
 - If the wizard added the plugin to `gama.feature.extensions`, nothing else is needed.
 - Otherwise (dedicated feature, plugin created by hand or imported), select the project and choose
@@ -110,8 +108,7 @@ to a feature reachable from the product.
   in `gama.product/gama.product`.
 
 To check that the plugin has been loaded, look in the console for the line
-`> GAML  : Extensions in <plugin id> ... loaded in <n>ms` (printed when GAMA logging is enabled), then use the new keywords in a model: they are proposed by
-completion and documented in the GAML editor. If a mandatory GAML initialization fails, GAMA exits with status 42 and the developer tools offer **Clean and Relaunch**.
+`> GAML  : Extensions in <plugin id> ... loaded in <n>ms` (printed when GAMA logging is enabled), then use the new keywords in a model: they are proposed by completion and documented in the GAML editor. If a mandatory GAML initialization fails, GAMA exits with status 42 and the developer tools offer **Clean and Relaunch**.
 
 The same integration (Maven module, feature, product) is used by **GAMA > Run GAMA > Build local release...** and by the official build: a plugin added with the wizard registration or **Add to GAMA build...** is included in local releases.
 
@@ -141,10 +138,8 @@ Then run **GAMA > Check workspace...** and use **Add to GAMA build...** on the p
   `gama.processor` or `gama.annotations`.
 
 The configuration checks apply to every project whose `.factorypath` references `gama.processor` or whose
-`plugin.xml` declares `gaml.extension`. They verify that APT is enabled with `gaml` as generated source
-directory and reconcile disabled, that the factory path contains `/gama.processor/gama.processor.jar` (up to date), that `gaml` is a source folder in `.classpath` and `build.properties`, that `plugin.xml` declares
-`gaml.extension` and the bundle is a singleton, that `models/` is exported, that the encoding is UTF-8, that
-the bundle name matches the project name, and that no two plugins share the same last segment.
+`plugin.xml` declares `gaml.extension`. They verify that APT is enabled with `gaml` as generated source directory and reconcile disabled, that the factory path contains `/gama.processor/gama.processor.jar` (up to date), that `gaml` is a source folder in `.classpath` and `build.properties`, that `plugin.xml` declares
+`gaml.extension` and the bundle is a singleton, that `models/` is exported, that the encoding is UTF-8, that the bundle name matches the project name, and that no two plugins share the same last segment.
 
 ## 8. Distribution
 

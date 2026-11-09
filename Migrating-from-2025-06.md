@@ -35,10 +35,8 @@ Assignments now fail validation instead of silently doing nothing. Both new attr
 A user panel can hold a simulation within its current cycle while the controller still reports `RUNNING`. `play` does not dismiss the panel; release its user control separately.
 
 The experiment also exposes `step_once`, `step_back`, `synchronize`,
-`desynchronize` and `reload`. Stepping, rewind and reload are asynchronous and
-deferred until the current experiment cycle finishes. `step_back` requires recording and an available recorder. Reload replaces agents: reacquire
-`experiment` and `simulation` afterwards. Synchronization affects the shared
-platform-wide display-rendering flag, not synchronization between simulations or clients. Non-interactive headless controllers reject unsupported execution commands; headless server controllers support interactive control.
+`desynchronize` and `reload`. Stepping, rewind and reload are asynchronous and deferred until the current experiment cycle finishes. `step_back` requires recording and an available recorder. Reload replaces agents: reacquire
+`experiment` and `simulation` afterwards. Synchronization affects the shared platform-wide display-rendering flag, not synchronization between simulations or clients. Non-interactive headless controllers reject unsupported execution commands; headless server controllers support interactive control.
 
 See [ExperimentAgent](ExperimentAgent) for complete signatures, examples, return values, controller limitations and existing maintenance commands. The syntax translator is not a substitute for choosing whether an old
 `paused` read meant scheduler pause or user hold.

@@ -85,7 +85,7 @@ Multiple `<Simulation>` blocks can be added to run experiments in parallel (limi
 | `framerate` | Yes | Log frequency in steps |
 | `id` | No | Prefix for output files (if multiple outputs share a name) |
 
-> **Note:** Lower framerate values → more data but longer execution time.
+A lower framerate value produces more data but a longer execution time.
 
 ---
 

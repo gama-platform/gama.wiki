@@ -2,14 +2,13 @@
 
 ## Introduction
 
-The R language is a powerful tool for statistical computing and graphics, and its community is very large in the world (See the [website](http://www.r-project.org/)). Adding a support for the R language is one of our strong endeavors to accelerate many statistical and data mining tools integration into the GAMA platform.
-
+R is a language for statistical computing and graphics with a large community (see the [website](http://www.r-project.org/)). GAMA supports calling R from GAML models, which makes many statistical and data mining tools available without leaving the platform.
 
 ## Installing R and rJava
 
-### Install R on your computer 
+### Install R on your computer
 Please refer to the R [official website](https://www.r-project.org/), or to [RStudio](https://www.rstudio.com/) if you want in addition a nice IDE.
-### install the rJava library in R 
+### install the rJava library in R
 In the R (RStudio) console, write:
 ```
 install.packages("rJava")
@@ -34,7 +33,7 @@ CLASSPATH="C:\Program Files\Java\OpenJDK25\bin\"
 ```
 
 ### Set the environment variable `R_HOME`
-#### **On Windows** 
+#### **On Windows**
 set the environment variables as follows.
 `R_HOME` is the root directory where we can find the `library` folder in your `R` installation, so it should look like this:
 ```bash
@@ -45,11 +44,11 @@ R_HOME="C:\Program Files\R\R-4.2.2\"
 R_PATH="C:\Program Files\R\R-4.2.0\bin\x64" 
 ```
 
-#### **On Linux** 
-By default it should be `/usr/lib/R`, you can thus just append the line `R_HOME=/usr/lib/R` to your `/etc/environment` file and reboot your computer    
+#### **On Linux**
+By default it should be `/usr/lib/R`, you can thus just append the line `R_HOME=/usr/lib/R` to your `/etc/environment` file and reboot your computer
 
 #### **On macOS**
-You need to create (or update) the file `environment.plist` in the folder: `~/Library/LaunchAgents/` (for the current user, note that this folder is a hidden folder) or in `/Library/LaunchAgents/` (for all users)
+You need to create (or update) the file `environment.plist` in the folder: `~/Library/LaunchAgents/` (for the current user, note that this folder is a hidden folder) or in `/Library/LaunchAgents/` (for all users)
 It should look like:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -69,22 +68,21 @@ It should look like:
   </dict>
 </plist>
 ```
-#### **Recommended** 
+#### **Recommended**
 If the rJava library doesn't appear in the R library directory, copy the installed rJava library from where it was installed (with `install.packages("rJava")`) to the `library` folder in your `R_HOME`.
 
 ### Updating the `Path` variable (Windows only)
 In addition, on Windows you also **need** to add to your `Path` environment variable the path to your `R` binaries, by default located in `C:\Program Files\R\R-4.2.2\bin\x64` for `R-4.2.2 64bits`.
 The `Path` variable is a variable already created by Windows, so you just have to edit it to **add** a new path, no need to delete anything.
 
-
 ## Configuration in GAMA
 
-### Linking the R connector 
+### Linking the R connector
 From GAMA 1.9.0, you need to specify the path to the R connector library in the GAMA launching arguments.
 To this purpose, you need to add to either:
-1. the `GAMA.ini` file if you use the release version of GAMA 
+1. the `GAMA.ini` file if you use the release version of GAMA
 2. **or** the launching configuration (if you use the source code version) the following line: (replace `PATH_TO_R` by the path to R, i.e. the value in `$R_HOME`):
-    
+
     * **on macOS**:    `-Djava.library.path=PATH_TO_R/library/rJava/jri/rlibjri.jnilib`
     * **on Windows**:  `-Djava.library.path=PATH_TO_R\library\rJava\jri\`
     * **on Linux**:    `-Djava.library.path=PATH/TO/JRI`
@@ -113,7 +111,6 @@ Finally, you will be asked to restart Gama, click on `Restart now`.
 
 For more details, readers can refer to [the page dedicated to the installation of additional plugins](InstallingPlugins).
 
-
 ## Calling R from GAML
 
 ### Before computation
@@ -138,7 +135,6 @@ global skills: [RSkill] {
 
 The `R_eval` operator can be used to evaluate any R expression. It can  also be used to initialize a variable or call any function. It can return any data type  (depending on the R output).
 As in an R session, the various evaluations are dependent on the previous ones.
-
 
 Example:
 
@@ -174,7 +170,6 @@ global skills:[RSkill]{
 }
 ```
 
-
 #### Convert GAMA object to R object
 
 To use GAMA complex objects into R functions, we need to transform them using the `to_R_data` operator: it transforms any GAMA object into a R object.
@@ -191,11 +186,10 @@ global skills:[RSkill] {
 }
 ```
 
-
 #### Convert a species to a dataframe
 
-Dataframe is a powerful R data type allowing to ease data manipulation...
-Dataframe wan of course be defined at hand using R commands. But GAML provides the `to_R_dataframe` operator to directly transform a species of agents into a dataframe for future analysis.
+Dataframe is the R data type used to store and manipulate tabular data.
+It can of course be defined by hand using R commands. But GAML provides the `to_R_dataframe` operator to directly transform a species of agents into a dataframe for future analysis.
 
 ```
 global skills: [RSkill] {

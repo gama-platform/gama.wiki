@@ -216,10 +216,10 @@ action compute_reward() {
 |-------|--------|------|
 | **Reach food** | `+100.0` | Large positive reward for completing the task |
 | **Get closer** | `+delta × 2.0` | Encourages approach. If agent moves 1.5 units closer → reward = +3.0 |
-| **Get farther** | `−delta × 2.0` | Penalizes moving away from food |
-| **Each step** | `−0.01` | Small living penalty to encourage speed |
-| **Wall friction** | `−1.00` | Penalty if agent bumps or rubs against a wall |
-| **Timeout** | `−1.0` | Mild penalty for not finding food in 300 steps |
+| **Get farther** | `-delta × 2.0` | Penalizes moving away from food |
+| **Each step** | `-0.01` | Small living penalty to encourage speed |
+| **Wall friction** | `-1.00` | Penalty if agent bumps or rubs against a wall |
+| **Timeout** | `-1.0` | Mild penalty for not finding food in 300 steps |
 
 ### `terminated` vs `truncated`
 
@@ -493,4 +493,3 @@ experiment gym_env {
 	}
 }
 ```
-

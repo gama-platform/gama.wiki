@@ -23,7 +23,7 @@ This final step adds visual feedback to monitor the training process, a **traini
 - Addition of training control: `max_episodes`, `training_done` flag, `test_episode` counter
 - Definition of a heatmap update action that colors grid cells based on Q-values
 - Addition of `chart` displays (series type) for reward and epsilon
-- Addition of comprehensive `monitor` elements
+- Addition of `monitor` elements
 
 ## Model Definition
 

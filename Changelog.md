@@ -2,7 +2,6 @@
 
 ## Major changes from 2025-06 to 2026-11
 
-
 This major release follows the 2025-06 stable release. For modelers, the main changes are: faster simulations (spatial queries, matrix operations, and data serialization), a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, a cleaner GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), extended chart customization, and a set of new plugins (neural network inference, optimization solvers, ROS robotics, gamepad input).
 
 For developers, this release also brings reworked external client libraries (Python and TypeScript/JavaScript) to drive GAMA programmatically from outside the platform, a headless server with command-queue management, and a reworked batch experiment architecture.
@@ -123,11 +122,10 @@ For developers, this release also brings reworked external client libraries (Pyt
 
 ### Classes and Objects in GAML (new)
 
-GAMA 2026-11 introduces a full object-oriented class system. You can now define your own data types with attributes, methods, inheritance, and composition - without creating agents. Objects are ordinary GAML values: they can be stored in variables, put in lists or maps, passed as arguments, and returned from actions.
+GAMA 2026-11 introduces a full object-oriented class system. You can now define your own data types with attributes, methods, inheritance, and composition, without creating agents. Objects are ordinary GAML values: they can be stored in variables, put in lists or maps, passed as arguments, and returned from actions.
 
-In agent-based modeling, you often need entities that exist purely to represent data (a point, a segment, a configuration, a set of related parameters) or to group functions together. These are not real simulation entities: they do not move, do not interact spatially, and do not need to be scheduled cycle by cycle. Modeling them as agents is possible but wasteful - every agent carries the overhead of spatial indexing, scheduling, and lifecycle management. The new class system lets you represent such entities as lightweight objects: no spatialization by default, no scheduling, no agent overhead. This makes models cleaner (you only create agents for things that truly behave) and faster (less memory, fewer spatial queries, lighter scheduling).
+In agent-based modeling, you often need entities that exist purely to represent data (a point, a segment, a configuration, a set of related parameters) or to group functions together. These are not real simulation entities: they do not move, do not interact spatially, and do not need to be scheduled cycle by cycle. Modeling them as agents is possible but wasteful: every agent carries the overhead of spatial indexing, scheduling, and lifecycle management. The new class system lets you represent such entities as lightweight objects: no spatialization by default, no scheduling, no agent overhead. This makes models cleaner (you only create agents for things that truly behave) and faster (less memory, fewer spatial queries, lighter scheduling).
 
-**Key features:**
 - `class` block defines a pure data/logic type (no agent, no population)
 - Attributes declared with the same `<type> <name> <- <default>` syntax as species variables
 - Constructor call: `ClassName(attr1: v1, attr2: v2)` - only listed attributes are overridden
@@ -136,7 +134,7 @@ In agent-based modeling, you often need entities that exist purely to represent 
 - Composition: a class attribute can be of another user-defined class type
 - Objects in collections: `list<my_class>`, `map<string, my_class>`, etc.
 
-**Declaration:**
+A class is declared with the `class` statement:
 
 ```gaml
 class point2d {
@@ -149,7 +147,7 @@ class point2d {
 }
 ```
 
-**Usage:**
+Instances are created and used like any other value:
 
 ```gaml
 global {
@@ -197,7 +195,7 @@ The Python library existed in v1.x but has been **completely reworked** for this
 - **Seed control** - `load` and `reload` now accept a `seed` parameter for reproducible runs.
 - **Better error handling** - timeouts, connection errors, and runtime GAML errors are properly surfaced without crashing the client.
 - **Performance improvements** - reduced per-message overhead (shared counter instead of UUID generation), fixed a memory leak in the command loop, and optimized the listening loop.
-- **Full test suite** - comprehensive unit tests covering all commands, error cases, and edge cases.
+- **Full test suite** - unit tests covering all commands, error cases and edge cases.
 
 ```python
 from gama_client.sync_client import GamaSyncClient
@@ -259,7 +257,6 @@ The GAML syntax has been modernized in this release. Several long-deprecated con
 - Experiment execution controls: simulation `pause` / `resume` / `paused` are deprecated in favor of the experiment agent (`experiment.is_paused`, `simulation.is_on_user_hold`)
 
 **The complete list of breaking changes, with before/after examples and a migration checklist, is available in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships an auto-upgrade tool that fixes most syntax changes automatically (see the guide for usage).
-
 
 ***
 
@@ -441,7 +438,7 @@ The GAMA model library has been **restructured** in this release to provide a cl
 | **Recipes** | Focused examples demonstrating specific GAML features or techniques | One folder per feature: Define Classes (new), Define Experiments, Define Simulations, Define Species, Define Variables, Loop And Iterations, Scheduler, Spatial Topology, System (shell, clipboard, threads), User Interaction, Visualization, Charts, Benchmarks, Networking, Data Types. Each contains small, self-contained models that isolate one concept. |
 | **Data** | Examples of importing and exporting data | Data Importation (CSV, GeoPackage, XML, shapefiles, rasters, images, graphs), Data Exportation (CSV, GeoJSON, GeoTIFF, PNG, SHP, XML, text), Files (zip/unzip), Utils. |
 | **Tutorials** | Step-by-step guided models for learning GAMA | Incremental Model (build a model from scratch in 7 steps), Predator Prey Tutorial, Road Traffic (7 progressive models), Luneray flu (6 progressive models), SIR Analysis (sensitivity analysis with LHS, Morris, Sobol, stochastic methods). |
-| **recipes/** (new top-level) | Streamlined quick-start examples | A lighter-weight set of examples for the most common tasks: Define Classes, Define Experiments, Define Multiple Simulations, Define Species. Designed as a first entry point for new users. |
+| **recipes/** (new top-level) | Short examples to get started | A lighter-weight set of examples for the most common tasks: Define Classes, Define Experiments, Define Multiple Simulations, Define Species. Designed as a first entry point for new users. |
 
 The old structure mixed concerns: "Toy Models" contained both simple demos and complex comodels, "GAML Syntax" was a catch-all for language features, and "Visualization and User Interaction" mixed display examples with interaction patterns. The new structure separates by **intent**: do you want to see a complete simulation (Demos), learn one specific feature (Recipes), work with data (Data), or follow a guided tutorial (Tutorials)?
 
@@ -524,7 +521,7 @@ Many existing models were simply **moved** to their new location and updated for
 
 #### Recipes folder (new `recipes/` directory)
 
-A new top-level `recipes/` folder has been introduced alongside the existing `models/Recipes/` structure, containing streamlined examples:
+A new top-level `recipes/` folder holds the same examples as `models/Recipes/`, as loose files without project scaffolding, for quick reference:
 
 | Model | Description |
 |---|---|

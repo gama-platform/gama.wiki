@@ -50,10 +50,9 @@ method stochanalyse
 
 ## Reading the report
 
-Below is the report generated after our experiment : 
+Below is the report generated after our experiment :
 
 ![Stochanalysis report](https://github.com/user-attachments/assets/4347e4ab-dda1-45bc-9b48-7c48033f08e6)
-
 
 The report is structured around three complementary measures, each giving a recommended minimum number of replications for the output `nb_recovered`:
 
@@ -75,8 +74,7 @@ The theoretical minimum for ultra-micro effects is 173 replications - far beyond
 
 **Practical conclusion for this model:** the CV and standard error tests suggest that
 10 replications provide robust aggregated outputs at strict thresholds. The critical effect size analysis confirms that 22-25 replications are needed to reliably detect even small effects. For the Morris, Sobol and Beta^d experiments that follow, setting
-`repeat: 10` is a reasonable compromise between robustness and computational cost for
-medium to large effects.
+`repeat: 10` is a reasonable compromise between robustness and computational cost for medium to large effects.
 
 ---
 

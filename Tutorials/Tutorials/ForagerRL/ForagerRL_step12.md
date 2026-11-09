@@ -107,9 +107,9 @@ species PetzAgent {
 | **Both** at food | `+100` each | Large cooperative bonus |
 | This forager at food (waiting) | `+0.5` | Reached goal, avoiding negative gradient while waiting |
 | Getting closer to food | `+delta × 2.0` | Distance shaping (same as Part 2) |
-| Each step alive | `−0.01` | Encourage speed |
-| **Wall friction** | `−1.00` | Penalty if agent bumps or rubs against a wall |
-| Timeout | `−1.0` | Mild penalty |
+| Each step alive | `-0.01` | Encourage speed |
+| **Wall friction** | `-1.00` | Penalty if agent bumps or rubs against a wall |
+| Timeout | `-1.0` | Mild penalty |
 
 The `+0.5` waiting reward is critical: without it, an agent that already reached food would receive `0` every step, creating a gradient that could discourage reaching early.
 

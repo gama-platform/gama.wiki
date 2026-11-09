@@ -2,7 +2,7 @@
 
 By **Killian Trouillet**
 
-Welcome to the comprehensive tutorial on **Reinforcement Learning** with the GAMA platform. You will build a forager agent that learns to navigate toward food while avoiding obstacles - from a simple grid world to a continuous environment trained with Deep RL.
+This tutorial builds, step by step, a forager agent that learns to navigate toward food while avoiding obstacles, from a simple grid world to a continuous environment trained with deep reinforcement learning.
 
 ---
 

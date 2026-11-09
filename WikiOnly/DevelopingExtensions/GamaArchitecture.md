@@ -2,8 +2,6 @@
 
 GAMA is an Eclipse RCP application made of OSGi bundles (Eclipse *plugins*), grouped into *features* that are assembled into two *products* (desktop and headless). All the projects live at the root of the [gama repository](https://github.com/gama-platform/gama) and are built by Maven/Tycho from `gama.parent`.
 
-**Vocabulary**
-
 * A **plugin** (bundle) is a Java project with a `META-INF/MANIFEST.MF` (and often a `plugin.xml`). Its dependencies are declared in the `Require-Bundle` header of the manifest.
 * A **feature** is a project containing only a `feature.xml` that lists plugins (and other features). Features are the units installed by the update site.
 * A **product** (`gama.product/gama.product`, `gama.product/gama.headless.product`) lists the features that make up a runnable application.

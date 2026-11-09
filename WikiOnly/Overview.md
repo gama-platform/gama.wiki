@@ -14,10 +14,9 @@ Beyond these features, GAMA also offers:
 * A complete modeling language, GAML, for modeling agents and environments
 * A large and extensible library of primitives (agent's movement, communication, mathematical functions, graphical features, ...)
 * A cross-platform reproducibility of experiments and simulations
-* A powerful declarative drawing and plotting subsystem
+* A declarative drawing and plotting subsystem
 * A flexible user interface based on the Eclipse platform
 * A complete set of batch tools, allowing for a systematic or "intelligent" exploration of models parameters spaces
-
 
 ## Documentation
 The documentation of GAMA is available online on the wiki of the project. It is organized around a few central activities ([installing GAMA](Installation), [writing models](WritingModels), [running experiments](LaunchingExperiments), [developing new extensions to the platform](DevelopingExtensions)) and provides complete references on both the [GAML language](GamlLanguage), the platform itself, and the scientific aspects of our work (with a complete [bibliography](References)). Several [tutorials](Tutorials) are also provided in the documentation in order to minimize the learning curve, allowing users to build, step by step, the models corresponding to these tutorials, which are of course shipped with the platform.
@@ -25,7 +24,6 @@ The documentation of GAMA is available online on the wiki of the project. It is 
 The documentation can be accessed from the sidebar of this page. A good starting point for new users is [the installation page](Installation).
 
 A standalone version of the documentation, in PDF format, can be directly downloaded [here](https://github.com/gama-platform/gama/wiki/resources/pdf/docGAMAv17.pdf)
-
 
 ## Source Code
 GAMA can be [downloaded](https://gama-platform.org/download) as a regular application or [built from source](https://github.com/gama-platform/gama), which is necessary if you want to contribute to the platform.
@@ -38,20 +36,14 @@ https://github.com/gama-platform/gama
 Which you can also browse from the web [here](https://github.com/gama-platform/gama).
 It is, in any case, recommended to follow the instructions on [this page](InstallingDevVersion) in order to build GAMA from source.
 
-
-
-
 ## Copyright Information
 This is a free software (distributed under the GNU GPL v3 license), so you can have access to the code, edit it and redistribute it under the same terms. Independently of the licensing issues, if you plan on reusing part of our code, we would be glad to know it !
-
-
-
 
 ## Developers
 GAMA is being designed, developed and maintained by an active group of researchers coming from different institutions in France and Vietnam. Please find below a short introduction to each of them and a summary of their contributions to the platform:
 
 * **[Alexis Drogoul](https://www.researchgate.net/profile/Alexis_Drogoul)**, Senior Researcher at the [IRD](http://www.ird.fr), member of the [UMMISCO](http://www.ummisco.ird.fr) International Research Unit. Mostly working on agent-based modeling and simulation. Has contributed and still contributes to the original design of the platform, including the GAML language (from the meta-model to the editor) and simulation facilities like Java2D displays.
-* **[Patrick Taillandier](https://www.researchgate.net/profile/Patrick_Taillandier)**, Senior Researcher at [INRAE](http://www.inrae.fr/en/), member of the [MIAT](https://mia.toulouse.inra.fr) Research Unit. Contributes since 2008 to the spatial and graph features (GIS integration, spatial operators), graphical modeling, human behavior modeling, model exploration and traffic simulation. 
+* **[Patrick Taillandier](https://www.researchgate.net/profile/Patrick_Taillandier)**, Senior Researcher at [INRAE](http://www.inrae.fr/en/), member of the [MIAT](https://mia.toulouse.inra.fr) Research Unit. Contributes since 2008 to the spatial and graph features (GIS integration, spatial operators), graphical modeling, human behavior modeling, model exploration and traffic simulation.
 * **[Benoit Gaudou](http://www.researchgate.net/profile/Benoit_Gaudou)**, Associate Professor at the [University Toulouse 1 Capitole](http://www.ut-capitole.fr/), member of the [IRIT](http://www.irit.fr/) CNRS Mixed Research Unit. Contributes since 2010 to documentation and unit test generation and coupling mathematical (ODE and PDE) and agent paradigms.
 * **[Arnaud Grignard](https://www.media.mit.edu/people/agrignar/overview/)**, Computer Scientist at [Université de Lyon](https://www.universite-lyon.fr/) as a Marie Curie Fellowship and research associate at the [MIT Media Lab](https://www.media.mit.edu/) [CityScience](https://www.media.mit.edu/groups/city-science/overview/),  software engineer and PhD fellow ([PDI-MSC](http://www.ummisco.ird.fr/pdi/)) at [SU](http://www.upmc.fr/). Contributes since 2011 to the development of new features related to visualization, interaction, online analysis and tangible interfaces.
 * **[Huynh Quang Nghi](https://www.researchgate.net/profile/Huynh_Quang_Nghi2)**, software engineering lecturer at [CTU](http://www.ctu.edu.vn) and PhD fellow ([PDI-MSC](http://www.ummisco.ird.fr/pdi/)) at [SU](http://www.upmc.fr/). Contributes since 2012 to the development of new features related to GAML parser, coupling formalisms in EBM-ABM and ABM-ABM.
@@ -72,8 +64,6 @@ or you can choose to cite the website instead:
 > GAMA Platform website, http://gama-platform.org
 
 A complete list of references (papers and PhD theses on or using GAMA) is available on the [references](References) page.
-
-
 
 ## Contact Us
 To get in touch with the GAMA developers team, please sign in for the [gama-platform@googlegroups.com mailing list](http://groups.google.com/group/gama-platform). If you wish to contribute to the platform, you might want, instead or in addition, to sign in for the [gama-dev@googlegroups.com mailing list](http://groups.google.com/group/gama-dev). On both lists, we generally answer quite quickly to requests.

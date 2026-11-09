@@ -91,7 +91,7 @@ All the comments are generated automatically from the current documentation.
 
 ### Operators
 
-Once again, this powerful feature can be used to generate an example of structures for all the operators, ordered by categories.
+The same view generates an example of structures for all the operators, ordered by categories.
 
 ### Colors
 
@@ -103,7 +103,7 @@ Here is the list of the name for the different pre-made colors you can use. You 
 
 All the information that is available in the "Model" menu can also be accessed, in another way, from the research engine located in the GAMA interface toolbar, named "GAML reference". Any word typed in this search engine will be searched in all the keyword of the GAML language: for example, if the word `experiment` is searched, the search engine retrieves its occurrence as a built-in species, a statement, an attribute or a type... This is definitely the easiest way to get information about any GAML keyword.
 
-![GAML reference search engine results on the experiment keyword.](resources/images/editingModels/editor_gaml_reference.png) 
+![GAML reference search engine results on the experiment keyword.](resources/images/editingModels/editor_gaml_reference.png)
 
 ## Formatting tools in the contextual menu
 

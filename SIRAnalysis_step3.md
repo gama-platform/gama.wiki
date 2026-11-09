@@ -37,8 +37,8 @@ experiment SIR_LHS type: batch repeat: 1 keep_seed: false
     until: (cycle >= max_steps or nb_infected = 0) {
 ```
 
-> **Note:** Both the `do halt` reflex in the model and the `until:` condition on the 
-> experiment must agree. In practice it is safe to have both - `do halt` terminates the 
+> **Note:** Both the `do halt` reflex in the model and the `until:` condition on the
+> experiment must agree. In practice it is safe to have both - `do halt` terminates the
 > simulation from within, and `until:` acts as a safeguard at the scheduler level.
 
 ---
@@ -89,8 +89,8 @@ reflex save_results {
 
 The `rewrite: false` facet appends rows to the file rather than overwriting it on each call, so all 50 runs end up in the same file. The `header: true` facet writes column names on the first write only.
 
-> **Warning:** If you run the experiment several times without deleting the CSV file, 
-> rows from previous runs will accumulate. Delete or rename the file between runs to 
+> **Warning:** If you run the experiment several times without deleting the CSV file,
+> rows from previous runs will accumulate. Delete or rename the file between runs to
 > keep results clean.
 
 # Interpretation of results
@@ -99,7 +99,7 @@ The `rewrite: false` facet appends rows to the file rather than overwriting it o
 
 The CSV file contains one row per simulation run. Each row records:
 
-- **`int(self)`** - the run index, from 0 to sample−1
+- **`int(self)`** - the run index, from 0 to sample-1
 - **`self.nb_agents`** to **`self.recovery_time`** - the five input parameter values drawn by the LHS algorithm for that run
 - **`self.nb_recovered`** - the output metric recorded at the end of the run
 - **`self.cycle`** - the cycle at which the simulation stopped, either because no infected agents remained or because `max_steps` was reached

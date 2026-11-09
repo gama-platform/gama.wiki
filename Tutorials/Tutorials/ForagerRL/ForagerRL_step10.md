@@ -94,7 +94,7 @@ class ActorCritic(nn.Module):
 Each episode, we collect a trajectory (states, actions, rewards), then:
 
 1. Compute **discounted returns**: future reward from each step
-2. Compute **advantages**: returns − value estimates (how much better was reality vs prediction)
+2. Compute **advantages**: returns - value estimates (how much better was reality vs prediction)
 3. Run **K gradient epochs**: update the network using the PPO clipped objective
 
 ```python

@@ -2,7 +2,6 @@
 
 By **Killian Trouillet**
 
-
 ---
 
 # Step 5: Q-Learning Algorithm
@@ -69,7 +68,7 @@ This is the core decision-making function. With probability ε, the agent explor
 
 After every action, we update the Q-value for the (state, action) pair we just used. The formula is:
 
-**Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s', a') − Q(s,a)]**
+**Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s', a') - Q(s,a)]**
 
 In GAML:
 

@@ -67,8 +67,7 @@ Every GAML element should be documented with `@doc` (and operators tested with `
 Some extensions do not use annotations but Eclipse extension points declared by `gama.api`, for instance
 `gama.display` (display surfaces), `gama.create`, `gama.save` and `gama.draw` (delegates of the `create`,
 `save` and `draw` statements), `gama.event_layer`, `gama.experiment`, `gama.constants`, `gama.metadata` and
-`gama.server_command` (gama-server commands). Look at their schemas in `gama.api/schema/` and at their uses in
-the GAMA plugins.
+`gama.server_command` (gama-server commands). Look at their schemas in `gama.api/schema/` and at their uses in the GAMA plugins.
 
 ## Pages of this section
 

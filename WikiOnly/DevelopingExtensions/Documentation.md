@@ -170,8 +170,7 @@ The attributes of `@doc` are:
 ### The `@example` annotation
 
 An `@example` contains an expression (`value`) and, optionally, its expected result (`equals`, or `isNot`, or `raises` for an expected error/warning), for example
-`@example (value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]")`. In the documentation, the example
-is shown as GAML code assigning the expression to a variable (named by `var`, or generated), together with its expected value; `returnType` gives the type of this variable when it cannot be inferred. Other attributes:
+`@example (value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]")`. In the documentation, the example is shown as GAML code assigning the expression to a variable (named by `var`, or generated), together with its expected value; `returnType` gives the type of this variable when it cannot be inferred. Other attributes:
 
 | Attribute | Default | Meaning |
 |---|---|---|

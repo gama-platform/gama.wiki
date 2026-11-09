@@ -1,6 +1,6 @@
 # 6. Sobol Sensitivity Analysis
 
-Morris told us which parameters matter and which do not. Sobol goes further by 
+Morris told us which parameters matter and which do not. Sobol goes further by
 **quantifying** exactly how much of the output variance each parameter explains - both on its own and through interactions with other parameters. It is the reference method for variance-based global sensitivity analysis.
 
 In particular, this step presents:
@@ -25,10 +25,10 @@ Sobol is a **variance-based** global sensitivity analysis method. It decomposes 
 
 Three diagnostic rules:
 
-- **ST − S1 ≈ 0** → the parameter acts independently, no significant interactions
-- **ST − S1 > 0** → the parameter interacts with others; the gap quantifies the 
+- **ST - S1 ≈ 0** → the parameter acts independently, no significant interactions
+- **ST - S1 > 0** → the parameter interacts with others; the gap quantifies the
   interaction share
-- **ST ≈ 0** → the parameter can be fixed at any value without materially affecting 
+- **ST ≈ 0** → the parameter can be fixed at any value without materially affecting
   output variance
 
 ---
@@ -43,7 +43,7 @@ With `sample: 100` and k = 5 parameters:
 
 100 × (2 × 5 + 2) = 100 × 12 = **1200 runs**
 
-This is significantly more expensive than Morris. For a first analysis, `sample: 100` is sufficient to detect dominant parameters. For publication-quality estimates, 
+This is significantly more expensive than Morris. For a first analysis, `sample: 100` is sufficient to detect dominant parameters. For publication-quality estimates,
 `sample: 500` or more is recommended.
 
 ---
@@ -86,9 +86,7 @@ Our experiment reulted in the following report :
 
 ![Sobol report](https://github.com/user-attachments/assets/dcf2005b-387e-4c12-94f1-e9c8ed0d5b76)
 
-
-After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, confirming the Morris ranking. Parameters with ST close to 0 - here `recovery_time` - can be fixed without loss of output variability. A large ST − S1 gap for a parameter indicates it contributes substantially through interactions.
-
+After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, confirming the Morris ranking. Parameters with ST close to 0 - here `recovery_time` - can be fixed without loss of output variability. A large ST - S1 gap for a parameter indicates it contributes substantially through interactions.
 
 ---
 

@@ -8,8 +8,7 @@ The class must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)
 
 ## Example: the `warn` statement
 
-`gama.core/src/gama/gaml/statements/WarnStatement.java` defines `warn "message";`, which displays a warning in
-the error view:
+`gama.core/src/gama/gaml/statements/WarnStatement.java` defines `warn "message";`, which displays a warning in the error view:
 
 ```java
 import gama.annotations.doc;
@@ -103,13 +102,11 @@ The main kinds used by statements are:
 
 ## Where it can be used: `@inside`
 
-`@inside` restricts the places where the statement can appear: `kinds` lists the kinds of the enclosing
-elements (e.g. `ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT` for a statement usable in any reflex, action or block), and `symbols` lists explicit keywords (e.g. `symbols = { IKeyword.CHART }`). Using the statement elsewhere produces a compilation error.
+`@inside` restricts the places where the statement can appear: `kinds` lists the kinds of the enclosing elements (e.g. `ISymbolKind.BEHAVIOR, ISymbolKind.SEQUENCE_STATEMENT` for a statement usable in any reflex, action or block), and `symbols` lists explicit keywords (e.g. `symbols = { IKeyword.CHART }`). Using the statement elsewhere produces a compilation error.
 
 ## Its facets: `@facets` and `@facet`
 
-`@facets` contains one `@facet` per facet. Its attribute `omissible` gives the facet whose name can be omitted
-(`warn "..."` instead of `warn message: "..."`); it defaults to `name`.
+`@facets` contains one `@facet` per facet. Its attribute `omissible` gives the facet whose name can be omitted (`warn "..."` instead of `warn message: "..."`); it defaults to `name`.
 
 | `@facet` attribute | Meaning |
 |---|---|
@@ -152,21 +149,17 @@ When the type depends on the statement, import `gama.annotations.support.ITypePr
 ```
 
 `STATEMENT_TYPE` resolves the statement's computed type, including species/target facets.
-`INFERRED_TYPE` uses its declared type, or existing value/iteration inference when no type
-is declared. Parameterized types remain intact, including `list<list<int>>` and
+`INFERRED_TYPE` uses its declared type, or existing value/iteration inference when no type is declared. Parameterized types remain intact, including `list<list<int>>` and
 `map<string, list<float>>`. Either provider may be used in `type`, `of`, or `index`;
 other negative providers are not supported here. Do not use `OWNER_TYPE` to mean the statement's type: it refers to an owning species/operand.
 
 The annotation supplies **static typing**, not runtime assignment. Read the chosen name with
-`getLiteral(...)` and create/populate the variable in the correct runtime frame. If a sequence's
-result must remain available after its body, initialize the variable in the enclosing frame before `super.enterScope(scope)`, as `BenchmarkStatement.enterScope` does, then assign its value during execution. Loop variables, by contrast, belong inside the loop's scope.
+`getLiteral(...)` and create/populate the variable in the correct runtime frame. If a sequence's result must remain available after its body, initialize the variable in the enclosing frame before `super.enterScope(scope)`, as `BenchmarkStatement.enterScope` does, then assign its value during execution. Loop variables, by contrast, belong inside the loop's scope.
 
 **Migration:** `IType.NEW_TEMP_ID` has been removed. Replace it with
-`declares_new_temp = true` and explicit type metadata, then rebuild the annotations/processor
-and clean/rebuild dependent bundles to regenerate `GamlAdditions`. Custom
+`declares_new_temp = true` and explicit type metadata, then rebuild the annotations/processor and clean/rebuild dependent bundles to regenerate `GamlAdditions`. Custom
 `IArtefactFactory.createFacetArtefact` callers/implementations must pass the new
-`declaresNewTemp` boolean; custom facet artefacts must expose raw content/key descriptors
-through `getContentTypeProvider()` and `getKeyTypeProvider()`. Existing GAML declaration syntax does not change.
+`declaresNewTemp` boolean; custom facet artefacts must expose raw content/key descriptors through `getContentTypeProvider()` and `getKeyTypeProvider()`. Existing GAML declaration syntax does not change.
 
 ## Documenting: `@doc`
 
@@ -239,8 +232,7 @@ public class StartSoundStatement extends AbstractStatementSequence {
 }
 ```
 
-`scope.execute(statement, agent, arguments)` runs a statement (or sequence) on behalf of an agent and returns
-an `IExecutionResult`.
+`scope.execute(statement, agent, arguments)` runs a statement (or sequence) on behalf of an agent and returns an `IExecutionResult`.
 
 ## Validating at compile time: `@validator`
 
@@ -248,8 +240,7 @@ Errors that can be detected before running the model (incompatible facets, inval
 `gama.api.annotations`), where `MyValidator` implements
 `gama.api.compilation.descriptions.IDescriptionValidator` and its method `validate(IDescription description)`.
 The description gives access to the facets as expressions (`getFacetExpr(...)`, `hasFacet(...)`) and reports problems with `error(message, code)` and `warning(message, code)` (codes are constants of
-`gama.api.constants.IGamlIssue`, e.g. `IGamlIssue.GENERAL`). For example, the validator of the `solve` statement
-(`gama.extension.maths/src/gama/extension/maths/ode/statements/SolveStatement.java`):
+`gama.api.constants.IGamlIssue`, e.g. `IGamlIssue.GENERAL`). For example, the validator of the `solve` statement (`gama.extension.maths/src/gama/extension/maths/ode/statements/SolveStatement.java`):
 
 ```java
 public static class SolveValidator implements IDescriptionValidator<IDescription> {
@@ -271,8 +262,7 @@ public static class SolveValidator implements IDescriptionValidator<IDescription
 ```
 
 Similarly, `@serializer(MySerializer.class)` (in `gama.api.annotations`) can provide a class implementing
-`gama.api.compilation.serialization.ISymbolSerializer` to customize how the statement is written back as GAML
-text (see `GridLayerStatement.GridLayerSerializer` in `gama.core`). It is rarely needed.
+`gama.api.compilation.serialization.ISymbolSerializer` to customize how the statement is written back as GAML text (see `GridLayerStatement.GridLayerSerializer` in `gama.core`). It is rarely needed.
 
 ## Checking the result
 

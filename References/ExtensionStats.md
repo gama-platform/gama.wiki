@@ -2,7 +2,7 @@
 
 **Extension:** `gama.extension.stats`
 
-The Stats extension provides a comprehensive collection of statistical operators for analysis, regression, ANOVA, probability distributions, clustering, and experimental design.
+The Stats extension provides statistical operators for analysis, regression, ANOVA, probability distributions, clustering, and experimental design.
 
 ## Operators
 

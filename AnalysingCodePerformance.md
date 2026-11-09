@@ -13,11 +13,11 @@ float seed <- 1.0; // put any number you want apart from 0, which would mean "pi
 
 In other cases, randomness plays a "real" role in your model, and you may want to take that randomness into account in your optimization. In this case, the right approach would be to repeat the tests for a certain amount of time that you think is reasonable to "neutralize" the effect of randomness and to get an idea of what would be the "average" behaviour, or what could be the extremes.
 
-In any case, it is important to keep in mind that randomness exists in GAMA and to be mindful of it when analysing execution time, as it can have an impact.
+Randomness exists in GAMA: measures have to be taken over several runs to be meaningful when analysing execution time, as it can have an impact.
 
 ### Exponential processes
 
-In reality, most of the real (unexpected) problems regarding execution time are caused by exponential processes. Those are the ones we are trying to spot when analysing the code, most of the time. By exponential process, you have to understand anything that has an execution time that grows faster than linearly (meaning that grows proportionally) in function of its parameters. 
+In reality, most of the real (unexpected) problems regarding execution time are caused by exponential processes. Those are the ones we are trying to spot when analysing the code, most of the time. By exponential process, you have to understand anything that has an execution time that grows faster than linearly (meaning that grows proportionally) in function of its parameters.
 
 _**For example:**_ If I run a simulation with 200 agents, I can expect the simulation time to approximately double compared to a simulation of the same model with only 100 agents. If it is not the case and the simulation takes 10 times longer to execute then there is probably a reflex and/or an action somewhere in the model that has an exponential growth of its processing time in function of the number of agents, and this reflex/action is something you really need to monitor. Of course, in this case, it could also be something else, like a part of the code that is only triggered when the number of agents is greater than 150.
 
@@ -35,10 +35,9 @@ Analysing a model or a piece of code's performance always comes down to assessin
 
 The [`duration`](GlobalSpecies#duration) variable can be used to get the time that the previous step took to execute. At the first step of the simulation, it will be 0, then at the next step it will be the time that the first step took, etc. It is very useful to easily get an idea of the duration of steps, but if we need to get the duration of the initialization phase, or of some piece of code that is happening inside one step, we will need another tool.
 
-
 ### Using `gama.machine_time`
 
-The [`gama.machine_time`](GlobalSpecies#machine_time) variable is a more versatile tool, it just returns the current time on the computer running the simulation. Using this, we can process the duration of anything we want in the simulation. 
+The [`gama.machine_time`](GlobalSpecies#machine_time) variable is a more versatile tool, it just returns the current time on the computer running the simulation. Using this, we can process the duration of anything we want in the simulation.
 
 For example, to get (an approximation of) the duration of the initialization of a model, we could write:
 
@@ -143,7 +142,7 @@ Each of these cases calls for a different approach.
 Congratulations, your model is already stable, which means it is probably already well thought! Now it may be harder for you as there are no real clues as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#What-to-pay-the-most-attention-to) that often cost a lot of execution time.
 
 #### Step duration increases during the simulation
-That kind of result points toward an increase in the simulation complexity during its lifespan: as the simulation progresses, there are more and more things to process. This is typical of either the number of agents continuously increasing or cumulative data being held and used for processing. 
+That kind of result points toward an increase in the simulation complexity during its lifespan: as the simulation progresses, there are more and more things to process. This is typical of either the number of agents continuously increasing or cumulative data being held and used for processing.
 
 #### Some steps are significantly longer than the rest
 This means that under certain conditions, your model will execute intensive code that is normally not executed. To find exactly what it is, you can inspect the `when` facets of your reflexes and the `if` and `loop while:` conditions in your reflexes and actions. If those longer steps happen with some form of regularity (for example, every 100 steps), it is very probable that it is linked to some behaviour triggered by time or cycle condition, you can look for `every`, `#now`, or `cycle` keyword use in the code.
@@ -154,7 +153,6 @@ This may be the hardest case to analyse, as the complexity seems to come from a 
 If there are no such things in your model as different dynamics, then **you could go a step further and log for each reflex and/or action when it is called and the duration of the call**. This way, you could identify the cost of each action/reflex on the overall simulation duration and work from there to optimize only the actions/reflexes that matter the most.
 
 Another thing you can try is to register individually all reflex/action calls, as well as their duration to try and get a better idea of what is happening. Alternatively, you could use the `benchmark` facet of the experiment as described previously, but that may be too many details for now.
-
 
 ## What to pay the most attention to
 1. every kind of loop (including the ask statements)
