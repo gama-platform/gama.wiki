@@ -4,11 +4,11 @@ GAMA exists since 2007 and has undergone a number of changes since its first rel
 
 ## GAMA 2026-11 (November 2026)
 
-GAMA 2026-11 is the current recommended version. This major release brings significantly faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, a full object-oriented class system for defining custom data structures, a cleaner and less ambiguous GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), greatly improved chart customization, and a set of new plugins (neural network inference, optimization solvers, ROS robotics, gamepad input). See the [Changelog](Changelog) for the complete list of changes, and the [Migration Guide](Migrating-from-2025-06) if you are upgrading from GAMA 2025-06.
+GAMA 2026-11 is the current recommended version. It brings faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, an object-oriented class system for defining custom data structures, a cleaner and less ambiguous GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), more chart customisation, and new plugins (neural network inference, optimisation solvers, ROS robotics, gamepad input). See the [Changelog](Changelog) for the complete list of changes, and the [Migration Guide](Migrating-from-2025-06) if you are upgrading from GAMA 2025-06.
 
 ## GAMA 2025-06 (June 2025)
 
-GAMA 2025-06 was the previous recommended version. It was the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users. This release brings major upgrades to the modeling language and core platform, including numerous new GAML operators, enhanced error handling, and improved server and headless capabilities. Significant work has been done on the user interface, installer, and build system, and the model library has been expanded with new examples and better documentation. Altogether, these changes make GAMA more robust, flexible, and ready for larger and more complex simulations.
+GAMA 2025-06 was the previous recommended version. It was the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users. It added new GAML operators, better error handling, and improved server and headless capabilities, together with work on the user interface, the installer and the build system, and an enlarged model library.
 
 ![splashscreen 2025-06](https://raw.githubusercontent.com/gama-platform/gama/refs/tags/2025.06.3/gama.ui.application/splash.png)
 
