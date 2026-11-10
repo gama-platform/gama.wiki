@@ -230,26 +230,27 @@ git status --short                   # propre ; tmp/ jamais suivi (git ls-files 
   commandes.
 
 
----
 
-## C. Etat verifie de l'interface (GAMA 2026-11)
+## C. État vérifié de l'interface (GAMA 2026-11)
 
-Releve dans l'application lance (workspace de capture, layout par defaut, seconde resolution).
-A re verifier a chaque release ; sert de reference pour corriger les pages qui decrivent l'UI.
+Relevé dans l'application lancée (workspace de capture, layout par défaut, second écran en haute
+résolution). À revérifier à chaque release : c'est la référence pour corriger les pages qui décrivent
+l'interface.
 
-- Barre de menus : **File, Edit, Search, Views, Support** (aucun menu Run/Project/Window/Help).
-- File : New (Alt+Shift+N), Open File..., Import..., Close Editor, Close All Editors, Save, Save As...,
-  Save All, Move..., Rename..., Refresh, Clean and Validate All, Print..., Switch Workspace...,
-  Restart GAMA, Play model..., Export as playable model..., Properties, Exit.
-- Views : Reset Perspective (restart required)..., Show View..., Hide Toolbar, Show Status Bar,
+- Barre de menus : **File, Edit, Search, Views, Support** (aucun menu Run / Project / Window / Help).
+- File : New (Alt+Shift+N), Open File…, Import…, Close Editor, Close All Editors, Save, Save As…,
+  Save All, Move…, Rename…, Refresh, Clean and Validate All, Print…, Switch Workspace…, Restart GAMA,
+  Play model…, Export as playable model…, Properties, Exit.
+- Views : Reset Perspective (restart required)…, Show View…, Hide Toolbar, Show Status Bar,
   Hide/Show Editor Area.
-- Navigateur : Data (12), Demos (31), Recipes (33), Tests (37, « not yet run »), Tutorials (5), User (0).
-  Pas de noeud Library quand il est vide. Un fichier .gaml deplie expose `Tags` et
+- Navigateur : Data (12), Demos (31), Recipes (33), Tests (37, « not yet run »), Tutorials (5),
+  User (0). Pas de nœud *Library* quand il est vide. Un fichier `.gaml` déplié expose `Tags` et
   `Experiment <nom> | Double-click to run`.
-- Vues visibles par defaut : Models, Interactive console (`gaml>`), Validation (« 0 errors, 42 warnings,
-  2 190 others »), Outline, Navigation, plus l'accueil « Select a model in the navigator... »
-  (raccourcis annonces : New Ctrl+N, Documentation Ctrl+Shift+D, Show Key Assist Ctrl+Shift+L).
-- Barre d'etat : bouton MEM <n>% (memoire).
-- Console interactive : sans experience lancee, repond
-  « No active experiment. Start an experiment before evaluating a command. » ;
-  `?distance_to` affiche la doc de l'operateur avec ses signatures.
+- Vues ouvertes par défaut : Models, Interactive console (`gaml>`), Validation (« 0 errors,
+  42 warnings, 2 190 others »), Outline, Navigation, plus l'accueil « Select a model in the
+  navigator… », qui annonce les raccourcis New Ctrl+N, Documentation Ctrl+Shift+D et
+  Show Key Assist Ctrl+Shift+L.
+- Barre d'état : bouton `MEM <n>%` (mémoire).
+- Console interactive : sans expérience lancée elle répond « No active experiment. Start an experiment
+  before evaluating a command. » ; `?distance_to` affiche la documentation de l'opérateur avec ses
+  signatures.
