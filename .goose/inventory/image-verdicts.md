@@ -65,3 +65,11 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/optimizingModels/concatenation_durations.png | ok | the two series and the six values quoted by the page are all readable |
 | resources/images/callingR/rjava_plugin_selection.png | reshoot | Eclipse Install dialog of GAMA 1.8.2 (update site .../experimental/1.8.2, 2022 build numbers); the page text is version neutral, only the picture is old |
 | resources/images/callingR/rjava_trust_plugin.png | reshoot | same period: the bundles listed are ummisco.gaml.extensions.rjava and ummisco.gaml.feature.rjava |
+| resources/images/project/projects_slam_b.png | ok | logo of SLAM-B FairCarboN |
+| resources/images/project/projects_simple.png | ok | logo of SIMPLE |
+| resources/images/project/projects_moovhanoi.png | review | macOS screenshot of an old Gama showing /Users/tuannghiat in the title bar: ask the authors for a current, cropped image |
+| resources/images/project/projects_comokit.png | ok | epidemic curves and district maps, no interface chrome |
+| resources/images/installationAndLaunching/windows_high_dpi_properties.png | ok | matches the sentence: properties, Compatibility tab, Change high DPI settings circled |
+| resources/images/installationAndLaunching/windows_high_dpi_override.png | ok | matches the sentence: Override high DPI scaling behavior checked, System selected |
+| resources/images/exploringModel/happy_people_vs_groups.png | ok | renamed from batch_experiment_result; the curve matches the parameter swept by the batch |
+| resources/images/exploringModel/three_simulations_permanent_plot.png | ok | three displays plus the permanent plot, exactly the experiment the page opens |

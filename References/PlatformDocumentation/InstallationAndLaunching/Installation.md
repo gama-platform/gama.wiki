@@ -132,10 +132,10 @@ GAMA requires approximately 540MB of disk space and a minimum of 2GB of RAM (to 
 If you decided to install gama yourself from the `zip` file, it is important that you change the Windows HDPI compatibility settings.
 To do so, go to your `Gama.exe` file, right click and it and select `properties`, then go to the `Compatibility` tab and click on the `Change high DPI settings` button:
 
-![image](resources/images/installationAndLaunching/windows_high_dpi_properties.png)
+![The Compatibility tab of the properties of Gama.exe, with the Change high DPI settings button circled.](resources/images/installationAndLaunching/windows_high_dpi_properties.png)
 
 In the new window, check the `Override high DPI scaling behavior` option and select the `System` value.
 
-![image](resources/images/installationAndLaunching/windows_high_dpi_override.png)
+![The High DPI settings dialog of Gama.exe: Override high DPI scaling behavior is checked and scaling is performed by System.](resources/images/installationAndLaunching/windows_high_dpi_override.png)
 
 These options are necessary to avoid most graphical problem using gama on Windows

@@ -12,10 +12,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 4 |
 | SCREENSHOT NEEDED markers | 25 |
 | hotlinked from another site (forbidden) | 0 |
-| hotlinked and unreachable | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 37 |
-| examined by a human or an agent | 50 |
-| still unchecked | 353 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 40 |
+| examined by a human or an agent | 65 |
+| still unchecked | 338 |
 
 ## Referenced but not in the repository
 
@@ -69,8 +68,8 @@ nobody has looked at the picture yet.
 | `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
 | `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
 | `resources/images/Installation/ubuntuinstall.png` | 576x414 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
-| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | unchecked | CallingR.md |  |
-| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | unchecked | CallingR.md |  |
+| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | reshoot | CallingR.md | Eclipse Install dialog of GAMA 1.8.2 (update site .../experimental/1.8.2, 2022 build numbers); the page text is version neutral, only the picture is old |
+| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | reshoot | CallingR.md | same period: the bundles listed are ummisco.gaml.extensions.rjava and ummisco.gaml.feature.rjava |
 | `resources/images/comodel/comodel_Flood_Evacuation.png` | 6696x876 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | STALE | Tutorials/Recipes/Comodel.md | D:\GamaGitMars msi.gama.models, Features/Co-model Usage path |
@@ -152,12 +151,12 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/validation_model_with_warnings_and_hover.png` | 622x228 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
 | `resources/images/editingModels/validation_preferences_annotations.png` | 1932x1162 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
 | `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/exploringModel/batch_experiment_result.png` | 1318x889 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md |  |
 | `resources/images/exploringModel/change_world.png` | 765x455 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
+| `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | renamed from batch_experiment_result; the curve matches the parameter swept by the batch |
 | `resources/images/exploringModel/same_simulation_2_species.png` | 768x333 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
 | `resources/images/exploringModel/same_simulation_one_agent.png` | 767x331 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
 | `resources/images/exploringModel/sequence_diagram_seed_affectation.png` | 2269x969 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
-| `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
+| `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | three displays plus the permanent plot, exactly the experiment the page opens |
 | `resources/images/export/export_ask_open_explorer.png` | 916x744 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
 | `resources/images/export/export_model_button.png` | 516x377 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
 | `resources/images/export/export_model_menu.png` | 606x462 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
@@ -228,8 +227,8 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
 | `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
 | `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
+| `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | matches the sentence: Override high DPI scaling behavior checked, System selected |
+| `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | matches the sentence: properties, Compatibility tab, Change high DPI settings circled |
 | `resources/images/introduction/framework.png` | 320x183 | unchecked | Tutorials/LearnGAMLStepByStep/Introduction.md |  |
 | `resources/images/introduction/user_model.png` | 381x511 | unchecked | Tutorials/LearnGAMLStepByStep/Introduction.md |  |
 | `resources/images/introduction/yourkit_logo.png` | 185x44 | unchecked | Home.md |  |
@@ -269,11 +268,11 @@ nobody has looked at the picture yet.
 | `resources/images/multiParadigmModeling/equation.png` | 1524x638 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
 | `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/fsm.png` | 850x495 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
-| `resources/images/optimizingModels/concatenation_durations.png` | 538x379 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
-| `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
-| `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
-| `resources/images/optimizingModels/grid_field_output.png` | 481x289 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
-| `resources/images/optimizingModels/string_building_durations.png` | 481x288 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
+| `resources/images/optimizingModels/aggregation_methods_duration.png` | 481x289 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | bar chart of five ways of summing a grid; renamed from grid_field_output, which described the wrong thing |
+| `resources/images/optimizingModels/concatenation_durations.png` | 538x379 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | the two series and the six values quoted by the page are all readable |
+| `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
+| `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | regular checkerboard: the predictable order claimed by the text |
+| `resources/images/optimizingModels/string_building_durations.png` | 481x288 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | duration of simple concatenation for 100k, 200k, 300k characters, matching the table above it |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_open_mac.png` | 1610x676 | unchecked | References/PlatformDocumentation/Preferences.md |  |
@@ -283,10 +282,10 @@ nobody has looked at the picture yet.
 | `resources/images/project/HKA_visual.JPG` | 4608x2592 | unchecked | Community/Projects.md |  |
 | `resources/images/project/MAELIA.png` | 1502x1066 | unchecked | Community/Projects.md |  |
 | `resources/images/project/cityscope.png` | 1778x557 | unchecked | Community/Projects.md |  |
-| `resources/images/project/projects_comokit.png` | 584x365 | unchecked | Community/Projects.md |  |
-| `resources/images/project/projects_moovhanoi.png` | 1314x773 | unchecked | Community/Projects.md |  |
-| `resources/images/project/projects_simple.png` | 366x80 | unchecked | Community/Projects.md |  |
-| `resources/images/project/projects_slam_b.png` | 439x300 | unchecked | Community/Projects.md |  |
+| `resources/images/project/projects_comokit.png` | 584x365 | unchecked | Community/Projects.md | epidemic curves and district maps, no interface chrome |
+| `resources/images/project/projects_moovhanoi.png` | 1314x773 | review | Community/Projects.md | macOS screenshot of an old Gama showing /Users/tuannghiat in the title bar: ask the authors for a current, cropped image |
+| `resources/images/project/projects_simple.png` | 366x80 | unchecked | Community/Projects.md | logo of SIMPLE |
+| `resources/images/project/projects_slam_b.png` | 439x300 | unchecked | Community/Projects.md | logo of SLAM-B FairCarboN |
 | `resources/images/recipes/BEN2019Angl.png` | 962x812 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
 | `resources/images/recipes/BENactivity2019.png` | 366x508 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
 | `resources/images/recipes/BENcognitiveengine.png` | 609x641 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |

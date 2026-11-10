@@ -17,7 +17,7 @@ To achieve carbon neutrality by 2050, the SLAM-B project aims to develop a susta
 
 **Contact:** Olivier Therond, Lorie Hamelin, Bernard Kurek, Manon Dardonville.
 
-![image](resources/images/project/projects_slam_b.png)
+![Logo of the SLAM-B project (FairCarboN).](resources/images/project/projects_slam_b.png)
 
 ### SIMPLE: Sustainability Issues Metaverse for building Participatory Learning Environments (2023-2027)
 
@@ -36,7 +36,7 @@ The general objective of SIMPLE is to develop a coherent, persistent, multilingu
 
 **Contact:** Alexis Drogoul
 
-![image](resources/images/project/projects_simple.png)
+![Logo of the SIMPLE project.](resources/images/project/projects_simple.png)
 
 ### Moov'Hanoi (2023-2026)
 
@@ -49,7 +49,7 @@ Hanoi, like many rapidly urbanizing cities in Asia, faces significant mobility c
 
 **Contact:**
 
-![image](resources/images/project/projects_moovhanoi.png)
+![A run of Moov'Hanoi: the street network of Hanoi over a satellite image, the counters of the different transport modes in the Monitors view and the output of the simulation in the interactive console.](resources/images/project/projects_moovhanoi.png)
 
 ### TSH-system project (2021-)
 
@@ -85,7 +85,7 @@ COMOKIT aims at supporting deciders in answering the most pressing of these ques
 
 **Contact:** Alexis Drogoul
 
-![image](resources/images/project/projects_comokit.png)
+![A run of COMOKIT: the epidemic curves at day 136 and the maps of unconfirmed cases by district, around the Gama logo.](resources/images/project/projects_comokit.png)
 
 ### SWITCH: Simulating the transition of transport Infrastructures Toward smart and sustainable Cities (ANR 2019-2023 )
 

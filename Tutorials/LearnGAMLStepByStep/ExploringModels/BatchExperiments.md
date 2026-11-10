@@ -230,7 +230,7 @@ experiment explo type:batch until:cycle>50 repeat:10 parallel:10{
 
 ```
 Which gives us a result that looks something like this:
-![image](resources/images/exploringModel/batch_experiment_result.png)
+![Result of the batch: the number of happy people stays near 1120 while the number of groups stays below 5, then collapses to about 30 when it reaches 8.](resources/images/exploringModel/happy_people_vs_groups.png)
 
 ## Parameter sets in parallel
 There is an option in the `Preferences...` menu of Gama to allow multiple replications to be executed in parallel, that is to fully use assigned cores to computation. In that case, `permanent` and `reflex` blocks in the `experiment` will only be triggered once at the end of the whole set of simulations, rather than after each set of replications. Therefor, this option should only be used when doing none GUI batch experiment
