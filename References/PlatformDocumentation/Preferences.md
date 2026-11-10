@@ -155,7 +155,7 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Enable fast snapshots (uncomplete when the display is obscured but much faster)**
   * **Show the display top toolbar**: this could also be configured manually for each display (cf [displays related page](Displays)).
   * **Show the display bottom overlay**: this could also be configured manually for each display (cf [displays related page](Displays)).
-* **Charts Preferences**
+* **Default Chart Properties**
   * **Display 'flat' histograms**: if false, the histograms are displayed in a 3D style.
   * **Keep values in memory (to save them as csv)**
   * **Display grid lines**: in charts (and in particular [`series`](DefiningCharts)), if true, a grid is displayed in background.
@@ -202,7 +202,7 @@ These preferences pertain to the use of external libraries or data with GAMA.
   * **Read timeout (in ms)**: similar to connection timeout, but related to the time GAMA will wait for a response in case of reading demand.
   * **Number of times to retry if connection cannot be established**
   * **Empty the local cache of files downloaded from the web**: if true, after having downloaded the files and used them in the model, the files will be deleted.
-* **Random Number Generation**: all the options pertaining to generating random numbers in simulations
+* **Random number generation**: all the options pertaining to generating random numbers in simulations
   * **Default random number generator**: the name of the generator to use by default (if none is specified in the model).
   * **Define a default seed**: whether or not a default seed should be used if none is specified in the model  (otherwise it is chosen randomly by GAMA)
   * **Default seed value (0 is undefined)**: the value of this default seed
@@ -227,21 +227,17 @@ These preferences pertain to the use of external libraries or data with GAMA.
   * **Default starting date of models**: set the default value of the [global variable `starting_date`](ManipulateDates#the-date-variable-type-and-the-use-of-a-real-calendar).
   * **Default time step of models**: define the default duration of a simulation step, i.e. the value of the variable `step` ([by default, it is set to 1s](ManipulateDates#definition-of-the-step-and-use-of-temporal-unity-values)).
 
-## Experimental
+## Advanced
 
 These features have not been fully tested. Enable them at your own risks.
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_experimental_pane.png
-     Shows: The Experimental pane in Preferences. Capture it from the running application rather than linking to an
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_advanced_pane.png
+     Shows: The Advanced pane in Preferences. Capture it from the running application rather than linking to an
        image hosted on another site.
-     When the image is added, replace this comment with: ![The Experimental pane in Preferences.](resources/images/preferences/pref_experimental_pane.png)
+     When the image is added, replace this comment with: ![The Advanced pane in Preferences.](resources/images/preferences/pref_advanced_pane.png)
 -->
 
-* **Automatically add the plugins required to compile and run a model when editing it**
-* **Verify that the required plugins are present before compiling a model**
-* **Optimize spatial queries: add agents only when necessary in the quadtree (still experimental)**
-* **Forces the spatial index to synchronize its operations. Useful for interactive models where the users interface or parallel models with concurrency errors. Note that it may slow down simulations with a lot of mobile agents**
-
+The options of this pane are gathered in three groups, whose titles are displayed in the dialog: "These features have not been fully tested. Enable them at your own risks.", "These optimizations are considered safe" and "Various graphics optimizations to speed up displays and/or reduce memory usage. Some can produce visual oddities".* **Optimize spatial queries: add agents only when necessary in the quadtree (still experimental)*** **Use object pooling to reduce memory usage (still experimental)*** **Run tests in a separate headless process*** **Show test output in the UI console*** **Cast the elements of a container to its declared type**
 ## Manage preferences in GAML
 
 All these preferences can be accessed (set or read) directly in a GAML model. To share your preferences with others (e.g. when you [report an issue](Troubleshooting#submitting-an-issue)), you can simply export your preferences in a GAML model. Importing preferences will set your preferences from an external GAML file.
