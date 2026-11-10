@@ -137,7 +137,7 @@ experiment my_experiment type:gui {
 A name has to be declared for the light. Through this facet, you can specify which light you want.
 Once you are manipulating a light through the `light` statement, the light is turned on. To switch off the light, you have to add the facet `active`, and turn it to `false`.
 The light you are declaring through the `light` statement is, in fact, a "diffuse" light. You can specify the color of the diffuse light through the facet `intensity` (by default, the color will be turned to white).
-Another very important facet is the `type` facet. This facet accepts a value among `#direction`, `#point` and `#spot`.
+The `type` facet is also important. This facet accepts a value among `#direction`, `#point` and `#spot`.
 
 ### Ambient light
 

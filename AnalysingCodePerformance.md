@@ -121,7 +121,7 @@ GAML provides 2 variables `gama.max_memory` and `gama.free_memory` that allow th
 
 ### Having an overview of the model's execution time step by step
 
-When you want to optimize a model but do not know where to start, a good (and easy to implement) starting point is to check the global shape of execution time during your simulation. For that, **we are going to record each step's duration and plot it to get an idea of what's going on during the execution**.
+When you want to optimize a model but do not know where to start, a good (and easy to implement) starting point is to check the global shape of execution time during your simulation. For that, the duration of each step is recorded and plotted, to get an idea of what happens during the execution.
 
 To do so, simply add this reflex into your global block:
 ```gama

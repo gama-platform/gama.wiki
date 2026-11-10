@@ -8,7 +8,7 @@ By **Killian Trouillet**
 
 ## Content
 
-In Part 2 we trained a **single forager** to navigate toward food in a continuous world. In this Part 3, we extend that to **two foragers that must cooperate**: the episode is only a success when **both** foragers have reached the food.
+Part 2 trained a **single forager** to navigate toward food in a continuous world. Part 3 extends it to **two foragers that must cooperate**: the episode is only a success when **both** foragers have reached the food.
 
 ## What Changes from Part 2
 

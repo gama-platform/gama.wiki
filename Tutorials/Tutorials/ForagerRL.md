@@ -23,7 +23,7 @@ Build a tabular Q-Learning agent entirely in GAML, step by step:
 
 ## Part 2: Deep RL with Gymnasium - Continuous Forager
 
-In this part, we move from the grid world to a **continuous environment** and train a neural network using **PPO** via the `gama-gymnasium` Python bridge.
+This part moves from the grid world to a **continuous environment** and trains a neural network using **PPO** via the `gama-gymnasium` Python bridge.
 
 7. [**Step 7: Introduction & The Continuous World**](ForagerRL_step7) - Why Deep RL? Architecture overview. Continuous world setup.
 8. [**Step 8: The GymAgent Bridge**](ForagerRL_step8) - The bridge species, spaces, and GAMA↔Python communication.
@@ -35,7 +35,7 @@ In this part, we move from the grid world to a **continuous environment** and tr
 
 ## Part 3: Multi-Agent Deep RL with PettingZoo - Cooperative Foragers
 
-In this part, we extend the continuous world to **multiple foragers** that must cooperate: using `gama-pettingzoo` and a single parameter-shared PPO network, both agents must reach the food **together**.
+This part extends the continuous world to **multiple foragers** that must cooperate: using `gama-pettingzoo` and a single parameter-shared PPO network, both agents must reach the food **together**.
 
 12. [**Step 12: From Single Agent to Multi-Agent**](ForagerRL_step12) - PettingZoo Parallel API, `PetzAgent` bridge, cooperative reward design.
 13. [**Step 13: The Multi-Agent GAML Model**](ForagerRL_step13) - Multi-forager species, observation sharing, reward logic.

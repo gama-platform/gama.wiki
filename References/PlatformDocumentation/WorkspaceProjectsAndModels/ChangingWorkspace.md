@@ -16,7 +16,7 @@ Notice that, when GAMA restarts and that you have not ticked "Remember workspace
 ## Cloning the Current Workspace
 Another possibility, if you have models in your current workspace that you would like to keep in the new one (and that you do not want to [import](ImportingModels) one by one after switching workspace), or if you change workspace because you suspect the current one is corrupted, or outdated, etc. but you still want to keep your models, is to **clone** the current workspace into a new (or existing) one.
 
-**Please note that cloning (as its name implies) is an operation that will make a _copy_ of the files into a new workspace. So, if projects are stored in the current workspace, this will result in two different instances of the same projects/models with the same name in the two workspaces. However, for projects that are simply linked from the current workspace, only the link will be copied (which allows having different workspaces "containing" the same project)**
+Cloning (as its name implies) makes a _copy_ of the files into a new workspace. Projects stored in the current workspace therefore exist as two different instances of the same project under the same name, one in each workspace. Projects that are simply linked from the current workspace see only their link copied, which allows several workspaces to "contain" the same project.
 
 This can be done by entering the new workspace location and choosing "Clone current workspace" in the previous dialog instead of "Ok".
 

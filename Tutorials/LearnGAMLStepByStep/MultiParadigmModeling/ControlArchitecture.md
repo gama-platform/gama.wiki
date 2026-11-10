@@ -40,7 +40,7 @@ At each time step, the agent will:
 * then all the statements in the `state` statement,
 * it will evaluate the condition of each embedded `transition` statements. If one condition is fulfilled, the agent executes the embedded statements.
 
-**Note that an agent executes only one state at each step**.
+An agent executes only one state at each step.
 
 ### Declaration
 

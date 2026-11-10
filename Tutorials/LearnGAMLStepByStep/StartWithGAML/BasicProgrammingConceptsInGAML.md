@@ -1,7 +1,7 @@
 [//]: # (startConcept|programming_basis)
 # Basic programming concepts in GAML
 
-In this part, we will focus on the very basic structures in GAML, such as how to declare a variable, how to use loops, or how to manipulate lists.
+This section deals with the basic structures of GAML: declaring a variable, using loops, or manipulating lists.
 We will overfly quickly all those basic programming concepts, admitting that you already have some basics in coding.
 
 ## Variables
@@ -313,7 +313,7 @@ loop i from: 0 to: 5 step: 2 {
 // the output will be 0 - 2 - 4
 ```
 
-* The facet `over` to browse containers, as we will see in the next part.
+* The facet `over` to browse containers, described in the next section.
 
 ```
 loop i over: [0, 2, 4] {
@@ -329,7 +329,7 @@ Nb: you can interrupt a loop at any time by using the `break` statement.
 [//]: # (keyword|type_list)
 ## Manipulate containers
 
-We saw in the previous parts "simple" types of variable. You also have multiple containers types, such as list, matrix, map, pair... In this section, we will only focus on the container `list` (you can learn the other by reading the [section about datatypes](DataTypes#complex-built-in-types)).
+The previous sections presented the "simple" types of variable. GAML also provides several container types, such as list, matrix, map or pair. Only the `list` container is described here: the others are covered in the [section about datatypes](DataTypes#complex-built-in-types).
 
 **How to declare a list?**
 

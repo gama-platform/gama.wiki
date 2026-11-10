@@ -40,8 +40,8 @@ Exploration is the simplest and the most intuitive way to get a better understan
 * `sampling`: the methods used to automatically draw points from the parameter space. Optional, when omitted default sampling is `factorial`
 * `with`: the explicit list of points (map) to explore. Optional, when omitted no default value, when used the two previous facet are bypassed.
 * `from`: the explicit list of points to explore, encoded in a csv file where the line corresponds to one point in the parameter space, each column a parameter value. Optional, when omitted no default value, when used the two previous facet are bypassed.
-* [Upcoming feature - available in Git version] `outputs`: the list of global model variable names that will automatically be recorded for each simulation run
-* [Upcoming feature - available in Git version] `results`: the (relative) path to the file where global model variables specified in facet `outputs` will be saved
+* `outputs`: the list of names of global model variables that are recorded automatically for each simulation run
+* `results`: the (relative) path of the file where the global model variables listed in the facet `outputs` are saved
 
 #### Examples:
 

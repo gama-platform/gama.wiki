@@ -31,7 +31,7 @@ As for the global species, some attributes exist already by default in a regular
 * **name** (type: string) is used to name your agent. By default, the name is equal to the name of your species + an incremental number. This name is the one visible on the species inspector.
 * **location** (type: point) is used to control the position of your agent. It refers to the center of the envelope of the shape associated with the agent.
 * **shape** (type: geometry) is used to describe the geometry of your agent. If you want to use some intersection operator between agents, for instance, it is this geometry that is computed (nb: it can be totally different from the aspect you want to display for your agent!). By default, the shape is a point.
-* **host** (type: agent) is used when your agent is part of another agent. We will see this concept a bit further, in the topic [multi-level architecture](MultiLevelArchitecture).
+* **host** (type: agent) is used when your agent is part of another agent. This concept is described in [multi-level architecture](MultiLevelArchitecture).
 * **members** (type: list of agents) contain the agents for the population(s) of which the receiver agent is a direct host.
 
 All those built-in attributes can be accessed in both reading and writing very easily:
@@ -141,7 +141,7 @@ species my_species{
 
 Here is the list of the other built-in actions which you can find in the documentation: `debug`, `tell`, `_init_`, and `_step_`.
 
-The 2 actions `_init_`and `_step_` are very important, as they allow the modeler to change totally the agents' dynamics:
+The two actions `_init_` and `_step_` allow the modeler to change completely the dynamics of the agents:
 
 * when the action `_init_` is defined in a species, it will be called instead of the `init` block.
 * when the action `_step_` is defined in a species, it will be called at each simulation step instead of the species' behaviors (e.g. instead of the reflexes blocks).

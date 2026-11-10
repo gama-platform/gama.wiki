@@ -1,7 +1,7 @@
 [//]: # (startConcept|interaction_between_agents)
 # Interaction between agents
 
-In this part, we will learn how interactions between agents works. We will also present you a bunch of operators useful for your modelling.
+This section describes how interactions between agents work and presents a set of operators useful for modelling.
 
 ## The ask statement
 
