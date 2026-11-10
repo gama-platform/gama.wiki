@@ -7,23 +7,24 @@ A menu, called "**Experiment**", allows controlling the current experiment. It s
 
 ![The Experiment menu available in the Simulation perspective.](resources/images/runningExperiments/menuCommand_menu_experiment.png)
 
-* **Run/Pause Experiment**: allows to run or pause the experiment depending on its current state.
-* **Step Experiment**: runs the experiment for one cycle and pauses it after.
-* **Reload Experiment**: stops the current experiment, deletes its contents and reloads it, **taking into account the [parameters values](ParametersView) that might have been changed by the user**.
-* **Stop at first error**: if checked, the current experiment will stop running when an error is issued. The default value can be configured in the [preferences](Preferences).
-* **Treat warnings like errors**: if checked, a warning will be considered as an error (and if the previous item is checked, will stop the experiment). The default value can be configured in the [preferences](Preferences).
-* **Display errors and warning**: if checked, displays the errors and warnings issued by the experiment. If not, do not display them. The default value can be configured in the [preferences](Preferences).
-* **Close Experiment**: forces the experiment to stop, whatever it is currently doing, purges the memory from it, and switches to the modeling perspective. **Use this command with caution**, as it can have undesirable effects depending on the state of the experiment (for example, if it is reading files, or outputting data, etc.).
+* **Run Experiment** (Ctrl+P): runs the experiment, or pauses it when it is already running.
+* **Step Experiment** (Ctrl+Shift+P): runs the experiment for one cycle and pauses it after.
+* **Reload Experiment** (Ctrl+R): stops the current experiment, deletes its contents and reloads it, **taking into account the [parameters values](ParametersView) that might have been changed by the user**.
+* **Stop at First Error**: if checked, the current experiment stops running when an error is issued. The default value can be configured in the [preferences](Preferences).
+* **Treat Warnings Like Errors**: if checked, a warning is considered as an error (and, if the previous item is checked, stops the experiment). The default value can be configured in the [preferences](Preferences).
+* **Display Errors and Warnings**: if checked, displays the errors and warnings issued by the experiment. The default value can be configured in the [preferences](Preferences).
+* **Simulations...**: a submenu listing the simulations currently managed by the experiment, providing access to the same controls for each of them (see [the agents menu](#agents-menu)).
+* **Close Experiment** (Ctrl+Shift+X): forces the experiment to stop, whatever it is currently doing, purges the memory from it, and switches to the modeling perspective. **Use this command with caution**, as it can have undesirable effects depending on the state of the experiment (for example, if it is reading files, or outputting data, etc.).
 
 ## Agents Menu
 
-A second menu is added in the simulation perspective: "**Agents**". This menu allows for easy access to the different agents that populate an experiment.
+A second menu is added in the simulation perspective: "**Agents**". This menu allows for easy access to the different agents that populate an experiment. Its first entries are **Actions** and **Inspect experiment**, followed by **Browse simulations...** and one entry per running simulation (**Simulation 0**, **Simulation 1**, ...), each of them opening the menu of that simulation.
 
 ![The Agents menu, available from the Simulation perspective.](resources/images/runningExperiments/menuCommand_menu_agents.png)
 
 This hierarchical menu is always organized in the same way, whatever the experiment being run. A first level is dedicated to the current top-level **experiment** agent: it allows the modeler to inspect the agent itself and to [browse](InspectorsAndMonitors) its population(s) (i.e. the **simulation** agents). A second level lists the "micro-populations" present in each simulation agent and allows to inspect the agent itself. And the third level will give access to an overview of all the agents of the population in a table ("Browse ant population...") and to each individual agent in these populations. This organization is, of course, recursive: if these agents are themselves, hosts of micro-populations, they will be displayed in their individual menu.
 
-Each agent, when selected, will reveal a similar individual menu. This menu will contain a set of predefined actions, [the commands defined by the user for this species](DefiningUserInteraction#define-user-command) if any, and then the micro-populations hosted by this agent, if any. Agents (like the instances of "ant" below) that do not host other agents and whose species has no user commands will have a "simple" individual menu.
+Each agent, when selected, will reveal a similar individual menu. It contains a set of predefined actions (under **Actions**), [the commands defined by the user for this species](DefiningUserInteraction#define-user-command), each of them preceded by the word "Apply" (for instance "Apply Create an agent"), and then the micro-populations hosted by this agent, if any, under the form "Population of <species>". Agents (like the instances of "ant" below) that do not host other agents and whose species has no user commands will have a "simple" individual menu.
 
 ![Menu to display possible actions on individual random agents.](resources/images/runningExperiments/menuCommand_menu_agents_individual.png)
 
@@ -49,7 +50,7 @@ If [user commands](DefiningUserInteraction#define-user-command) are defined for 
 
 The last piece of user interface specific to the Simulation Perspective is a toolbar, which contains controls and information displays related to the current experiment.
 
-This toolbar is voluntarily minimalist, with four buttons already present in the [experiment menu](#experiment-menu) (namely, "Play/Pause Experiment", "Step Experiment", "Reload Experiment" and "Close Experiment"), which do not need to be detailed here, and two new controls ("Experiment status" and "Cycle Delay"), which are explained below.
+This toolbar is voluntarily minimalist, with four buttons already present in the [experiment menu](#experiment-menu) (namely, "Run Experiment", "Step Experiment", "Reload Experiment" and "Close Experiment"), which do not need to be detailed here, and two new controls ("Experiment status" and "Cycle Delay"), which are explained below.
 
 ![The toolbar controlling the simulation.](resources/images/runningExperiments/menuCommand_toolbar.png)
 
