@@ -157,13 +157,18 @@ keyboard:
 - Menu bar: `click` on the `menuitem` (File/Edit/…) opens the menu; clicking a neighbouring
   `menuitem` walks across the menus; `ESCAPE` closes.
 - **Icon-only toolbar buttons** (for instance the run button of the editor) are not exposed to
-  accessibility (`addressable=false`), and GAMA registers **no keyboard shortcut** to start an
-  experiment (no `keyBinding` anywhere in the `plugin.xml` files).
+  accessibility (`addressable=false`), and the modeling perspective registers **no keyboard shortcut**
+  to start an experiment. Once an experiment runs, the **Experiment** menu does provide them
+  (Run Ctrl+P, Step Ctrl+Shift+P, Reload Ctrl+R, Close Ctrl+Shift+X).
 - **Starting an experiment**: expand the `.gaml` file in the navigator — it exposes child nodes `Tags`
-  and `Experiment <name> | Double-click to run`. Double-clicking that node is what runs the experiment
-  (the hint is written in the label itself). Two AX `click` actions in the same batch do not simulate a
-  double-click (the clicks are too far apart) and `RETURN` on the node is not enough: have the double
-  click done once, or wait for a working pixel click.
+  and `Experiment <name> | Double-click to run`. A double-click on that node runs the experiment (the
+  hint is written in the label itself). In practice, sending two AX `click` actions on the node in the
+  same batch works; `RETURN` on the node does nothing. The toolbar of the opened editor carries the
+  same commands as icon-only buttons, so prefer the navigator node.
+- The **menus of the menu bar are readable as text**: opening one with `click` on its `menuitem`
+  publishes its items (labels *and* accelerators) in the accessibility tree, and each open menu is a
+  separate window capturable with `tmp/capmenu.ps1`. Read the labels from the tree rather than from the
+  picture: this is how the interface text in section C was obtained.
 - Systematically record in the page the interface elements that were verified (exact menu names, item
   order, view names, displayed counters): this is what exposes wrong text.
 
@@ -249,3 +254,23 @@ the interface.
 - Interactive console: with no running experiment it answers "No active experiment. Start an
   experiment before evaluating a command."; `?distance_to` prints the operator documentation with its
   signatures.
+
+### Running an experiment (Simulation perspective)
+
+Launching an experiment switches the same window to the perspective titled
+`Simulation:<model>:<experiment>` and changes the menu bar to **File, Edit, Search, Experiment,
+Agents, Views, Support**. A button "Open modeling perspective" appears in the toolbar to go back.
+
+- Views of the perspective: the display (here `map`), **Parameters**, **Console**.
+- **Experiment**: Run Experiment (Ctrl+P), Step Experiment (Ctrl+Shift+P), Reload Experiment (Ctrl+R),
+  Stop at First Error, Treat Warnings Like Errors, Display Errors and Warnings, Simulations...,
+  Close Experiment (Ctrl+Shift+X).
+- **Agents**: Actions, Inspect experiment, Browse simulations..., then one entry per simulation
+  (`Simulation 0`, ...). That entry opens: Actions, Inspect simulation, the user commands of the agent
+  each labelled `Apply <command name>` (for instance "Apply Create an agent"), and the hosted
+  populations as `Population of <species>` (for instance "Population of cell").
+- Status bar: the `MEM <n>%` button remains, next to the experiment controls and the cycle-delay
+  control described in `MenusAndCommands.md`.
+
+Verified against `Recipes/User Interaction/models/User Command.gaml` (experiment `Displays`), which is
+the model `MenusAndCommands.md` and `DefiningUserInteraction.md` point to.
