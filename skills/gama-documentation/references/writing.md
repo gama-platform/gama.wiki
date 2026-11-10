@@ -44,8 +44,21 @@ open point instead of guessing.
 - A library model links to a blob URL:
   `https://github.com/gama-platform/gama/blob/main/gama.library/models/...` (spaces as `%20`).
   Check it really exists against the clone (`scripts/validatelinks.ps1`).
-- Images must be local: `resources/images/<folder>/<file>.png`. Ban hotlinks to
-  `user-images.githubusercontent.com` (they rot): download the image into `resources/`.
+- **Every image must be stored in this repository**: `resources/images/<folder>/<file>.<ext>`. A page
+  never links to an image hosted elsewhere, not even to GitHub. The reason is measured, not theoretical:
+  one audit found 46 hotlinked images across 17 pages, and six of them
+  (`References/PlatformDocumentation/Preferences.md`) were already returning 404, so the published page was
+  showing six broken images. Attachment URLs of the form `github.com/<owner>/<repo>/assets/...` and
+  `github.com/user-attachments/assets/...` are the least reliable: they are signed redirects tied to the
+  issue that carried them and they die without notice.
+- Migration recipe, when `scripts/imageinventory.py` reports `hotlinked > 0`: download each URL, take the
+  extension from the **bytes received** and never from the URL (a GitHub attachment can be a JPEG, a WebP
+  or a video), store it under the folder already used by that page (or a new `camelCase` folder named after
+  the page), name the file after what it shows rather than after the upload, rewrite the reference, then
+  confirm with `scripts/imgs.ps1` (0) and `python scripts/imageinventory.py --check-links` (0 unreachable).
+- An image that has to be captured later becomes a `SCREENSHOT NEEDED` marker, never a link to somebody
+  else's server in the meantime.
+
 - A missing image becomes a normalised comment, never a broken `![](...)`:
 
   ```

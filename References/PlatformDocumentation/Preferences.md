@@ -23,7 +23,11 @@ The last way to customize preferences attached to Gama is to use `tags`. Those a
 
 The Interface pane gathers all the preferences related to the appearance and behavior of the elements of the Graphical User Interface of GAMA.
 
-![Interface pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/1ecbd99c-2ad2-4352-a33f-68a52f1c7e46)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_interface_pane.png
+     Shows: Interface pane in Preferences. Capture it from the running application rather than linking to an
+       image hosted on another site.
+     When the image is added, replace this comment with: ![Interface pane in Preferences.](resources/images/preferences/pref_interface_pane.png)
+-->
 
 * **Startup**
   * **Display welcome page**: if true, and if no editors are opened, the [welcome page](Launching#Welcome_Page) is displayed when opening GAMA.
@@ -60,7 +64,11 @@ The Interface pane gathers all the preferences related to the appearance and beh
 
 Most of the settings and preferences regarding editors can also be found in the [advanced preferences](#advanced-preferences).
 
-![Editors pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/7afcfcd6-332a-49ac-8c5f-1331527ef391)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_editors_pane.png
+     Shows: Editors pane in Preferences. Capture it from the running application rather than linking to an
+       image hosted on another site.
+     When the image is added, replace this comment with: ![Editors pane in Preferences.](resources/images/preferences/pref_editors_pane.png)
+-->
 
 * **Options**
   * **Show warning markers in the editor**: if false, the warning will only be available from the Validation View.
@@ -88,7 +96,11 @@ Most of the settings and preferences regarding editors can also be found in the 
 
 This pane gathers all the preferences related to the execution of experiments, memory management, the errors management, and the parallelism.
 
-![Execution pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/21b51b09-6974-4ccf-90b6-4605dd6365c2)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_execution_pane.png
+     Shows: Execution pane in Preferences. Capture it from the running application rather than linking to an
+       image hosted on another site.
+     When the image is added, replace this comment with: ![Execution pane in Preferences.](resources/images/preferences/pref_execution_pane.png)
+-->
 
 * **Experiments**: various settings regarding the execution of experiments.
   * **Auto-run experiments when they are launched**: see [this page](LaunchingExperiments#Running_Experiments_Automatically).
@@ -130,7 +142,11 @@ This pane gathers all the preferences related to the execution of experiments, m
 
 ## Displays
 
-![Displays pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/70e7a338-b6a5-4f4a-9103-2b974ebb2aa8)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_displays_pane.png
+     Shows: Displays pane in Preferences. Capture it from the running application rather than linking to an
+       image hosted on another site.
+     When the image is added, replace this comment with: ![Displays pane in Preferences.](resources/images/preferences/pref_displays_pane.png)
+-->
 
 * **Presentation and Behavior of Graphical Display Views**
   * **Default layout of display views**: among [None, stacked, Split, Horizontal, Vertical]. When an experiment defines several displays, they are by default (layout None) opened in the same View. This preference can set automatically this layout. A `layout` statement can also be used in `experiment` to redefine programmatically the layout of display views.
@@ -175,7 +191,11 @@ This pane gathers all the preferences related to the execution of experiments, m
 
 These preferences pertain to the use of external libraries or data with GAMA.
 
-![The Data and Operators pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/6ede50c7-3fa0-4932-9814-f3814db02683)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_data_and_operators_pane.png
+     Shows: The Data and Operators pane in Preferences. Capture it from the running application rather than linking to an
+       image hosted on another site.
+     When the image is added, replace this comment with: ![The Data and Operators pane in Preferences.](resources/images/preferences/pref_data_and_operators_pane.png)
+-->
 
 * **Http connections**
   * **Connection timeout (in ms)**: set the connection timeout when the model tries to access a resource on the web. This value is used to decide when to give up trying to connect to an HTTP server in case of absent response.
@@ -211,7 +231,11 @@ These preferences pertain to the use of external libraries or data with GAMA.
 
 These features have not been fully tested. Enable them at your own risks.
 
-![The Experimental pane in Preferences.](https://github.com/gama-platform/gama/assets/55246822/e83bd9a4-bc49-4e91-9173-3198fe918d67)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_experimental_pane.png
+     Shows: The Experimental pane in Preferences. Capture it from the running application rather than linking to an
+       image hosted on another site.
+     When the image is added, replace this comment with: ![The Experimental pane in Preferences.](resources/images/preferences/pref_experimental_pane.png)
+-->
 
 * **Automatically add the plugins required to compile and run a model when editing it**
 * **Verify that the required plugins are present before compiling a model**
