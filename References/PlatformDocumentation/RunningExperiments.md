@@ -12,6 +12,8 @@ All three ways are strictly equivalent in terms of computations (with the except
 1. The second is intended to be used when demonstrating or experimenting a single model.
 1. The last one is useful when running large sets of simulations, especially over networks or grids of computers.
 
+Once an experiment is running, expressions can also be evaluated, and the documentation of any keyword looked up, directly from the [interactive console](InteractiveConsole).
+
 ## Generic knowledge to start GAMA Headless
 
 There are two ways to run a GAMA experiment in headless mode: using a dedicated bash wrapper (recommended) or directly from the command line.

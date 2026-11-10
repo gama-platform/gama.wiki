@@ -25,6 +25,7 @@
     7. [Batch Specific UI](BatchSpecific)
     8. [Errors View](ErrorsView)
     9. [Experiment agent: GAML controls and status](ExperimentAgent)
+    10. [Interactive console](InteractiveConsole)
 5. [Running Headless](RunningHeadless)
     1. [Getting Started](HeadlessServer)
     2. [Headless Legacy](HeadlessLegacy)

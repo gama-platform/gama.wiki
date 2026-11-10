@@ -1,0 +1,44 @@
+[//]: # (keyword|concept_console)
+# The Interactive Console
+
+GAMA ships a view called _Interactive console_, recognisable to its `gaml>` prompt. It evaluates GAML expressions and statements directly, which is useful to test an operator, check a value, or look up the documentation of a keyword without leaving the editor.
+
+![The interactive console evaluating an expression and displaying the documentation of an operator.](resources/images/runningExperiments/interactive-console.png)
+
+The view is available from **Views > Show View...**.
+
+## Evaluating an expression
+
+Type an expression after the prompt and press Enter. The expression is evaluated in the context of the experiment that is currently running, and the result is printed below the prompt:
+
+```
+gaml> 1 + 2 * 3
+7
+```
+
+The computation is performed by the platform, with access to the agents, the species and the global variables of the model, as if the expression had been written in the model itself. When no experiment is running, the console says so and evaluates nothing:
+
+```
+gaml> 1 + 2 * 3
+No active experiment. Start an experiment before evaluating a command.
+```
+
+## Looking up the documentation
+
+Prefixing a keyword with `?` prints the documentation of the corresponding operator, statement, skill or facet, together with its signature and the type of the value it returns:
+
+```
+gaml> ?distance_to
+|| Operators ||
+== operator distance_to(point p, point p), returns float
+An Euclidean distance between two points.
+== operator distance_to(geometry g, geometry g), returns float
+A distance between two geometries (geometries, agents or points) considering the topology of
+the agent applying the operator. Returns 0.0 if the two geometries are equal or at the same location.
+```
+
+This is the quickest way to check the exact signature of an operator. The same keywords are listed, with links to their documentation, in the [exhaustive list of GAMA keywords](Exhaustive-list-of-GAMA-Keywords).
+
+## Browsing the history
+
+The up and down arrow keys walk through the expressions already entered, so that a command can be recalled and modified rather than retyped.
