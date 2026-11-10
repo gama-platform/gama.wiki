@@ -58,3 +58,10 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png | ok | arrows 1 and 2 match the numbered list (Browse a species, save as csv) |
 | resources/images/runningExperiments/inspectMonitor_browse_menu.png | reshoot | macOS GAMA 1.8: "Browse prey population..." under Population of prey and the green "Experiment reloaded" bar; the wording of the population submenu must be read on 2026-11 before the sentence describing it is kept |
 | resources/images/runningExperiments/inspectMonitor_add_monitor.png | reshoot | macOS (Gama Platform menu bar, "Layout Display (Experimental)", "Other..."); the claim it illustrates, Add Monitor in the Views menu, was nevertheless verified correct for 2026-11 |
+| resources/images/optimizingModels/grid_execution_sequential.png | ok | regular checkerboard: the predictable order claimed by the text |
+| resources/images/optimizingModels/grid_execution_parallel.png | ok | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
+| resources/images/optimizingModels/aggregation_methods_duration.png | ok | bar chart of five ways of summing a grid; renamed from grid_field_output, which described the wrong thing |
+| resources/images/optimizingModels/string_building_durations.png | ok | duration of simple concatenation for 100k, 200k, 300k characters, matching the table above it |
+| resources/images/optimizingModels/concatenation_durations.png | ok | the two series and the six values quoted by the page are all readable |
+| resources/images/callingR/rjava_plugin_selection.png | reshoot | Eclipse Install dialog of GAMA 1.8.2 (update site .../experimental/1.8.2, 2022 build numbers); the page text is version neutral, only the picture is old |
+| resources/images/callingR/rjava_trust_plugin.png | reshoot | same period: the bundles listed are ummisco.gaml.extensions.rjava and ummisco.gaml.feature.rjava |

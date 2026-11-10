@@ -377,11 +377,11 @@ experiment a {
 
 With parallel set to `false` (the default) the order of execution of each cell is always the same and can be predicted to yield this display after the first cycle:
 
-![image](resources/images/optimizingModels/grid_execution_sequential.png)
+![A grid displayed after a sequential execution: the checkerboard is perfectly regular, because the cells were scheduled in a predictable order.](resources/images/optimizingModels/grid_execution_sequential.png)
 
 But if you change its value to `true` you can end up with this:
 
-![image](resources/images/optimizingModels/grid_execution_parallel.png)
+![The same grid displayed after a parallel execution: two cells break the checkerboard, because the order in which the agents run is no longer predictable.](resources/images/optimizingModels/grid_execution_parallel.png)
 And it can change every cycle (or not) and there's no way to know in advance how it's going to look.
 
 ### Iterating over containers
@@ -482,7 +482,7 @@ experiment e {
 
 Which gives results similar to this:
 
-![image](resources/images/optimizingModels/grid_field_output.png)
+![Bar chart of the duration of five ways of computing the sum of the values of a grid: collect, ask, loop times, loop from to, loop over.](resources/images/optimizingModels/aggregation_methods_duration.png)
 
 ## Big string manipulation
 
@@ -545,7 +545,7 @@ With that model you should notice that 200 000  characters is significantly slow
 |---:|:---:|:---:|:---:|
 |**duration**|619 ms| 2563 ms | 5749 ms|
 
-![image](resources/images/optimizingModels/string_building_durations.png)
+![Bar chart of the duration taken to concatenate an increasing number of characters: the cost of simple concatenation grows far faster than the length of the string.](resources/images/optimizingModels/string_building_durations.png)
 
 This can be particularly annoying because creating big string is itself a way to optimize outputing data from a model (it is often faster to write a big string once than small strings many times).
 
@@ -595,7 +595,7 @@ Now let's compare them:
 |**duration initial approach**|619 ms| 2563 ms| 5749 ms|
 |**duration using concatenate**|15 ms| 35 ms| 45 ms|
 
-![image](resources/images/optimizingModels/concatenation_durations.png)
+![The same experiment comparing simple concatenation with the concatenate operator: 619, 2563 and 5749 milliseconds against 15, 35 and 45.](resources/images/optimizingModels/concatenation_durations.png)
 
 Not only it is orders of magnitude faster, but it is also growing linearly instead of exponentially which is more sustainable in case I want to concatenate even bigger strings in the future.
 

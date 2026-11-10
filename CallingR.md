@@ -102,10 +102,10 @@ On Windows it can be located in the user's `AppData\local` or in `Documents\R`.
 Next you need to install the R plugin from Gama. To do it, select "Install new plugins..." in the "Help" menu of Gama.
 In the `Work with` drop down select the repository ending with "experimental/" followed by your Gama version.
 Once done, you need to select the plugin `rJava`, click on `next` and then `finish`.
-![image](resources/images/callingR/rjava_plugin_selection.png)
+![The Install dialog of Eclipse, the Gama update site selected in the Work with field and the rJava plugin checked in the list of available software.](resources/images/callingR/rjava_plugin_selection.png)
 
 After this, you could be asked to "trust" the plugin, simply select the first line and click on `Trust selected`
-![image](resources/images/callingR/rjava_trust_plugin.png)
+![The Trust dialog that follows, asking to accept the unsigned content of the rJava feature by clicking on Trust Selected.](resources/images/callingR/rjava_trust_plugin.png)
 
 Finally, you will be asked to restart Gama, click on `Restart now`.
 
