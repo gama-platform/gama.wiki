@@ -5,7 +5,7 @@ GAMA ships a view called _Interactive console_, recognisable to its `gaml>` prom
 
 ![The interactive console evaluating an expression and displaying the documentation of an operator.](resources/images/runningExperiments/interactive-console.png)
 
-The view is available from **Views > Show View...**.
+The view is available from **Views > Show View...**. It states on its header which simulation it is currently attached to, and the prompt line reminds the three available inputs: an expression to evaluate, `?keyword` to look up documentation, and the arrow keys to browse the history.
 
 ## Evaluating an expression
 
