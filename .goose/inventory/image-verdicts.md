@@ -54,3 +54,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | recent light-theme capture; simple and complex types with slider bounds, matrix and colour choosers |
 | resources/images/runningExperiments/errors_view_div0.png | ok | Errors view with "Division by zero" and the stack of enclosing statements |
 | resources/images/runningExperiments/errors_view_nilagent.png | ok | Errors view with "Cannot evaluate name as the target agent is nil" |
+| resources/images/runningExperiments/inspectMonitor_browse_result.png | ok | Browse view of the prey population: attributes panel, filter field, table |
+| resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png | ok | arrows 1 and 2 match the numbered list (Browse a species, save as csv) |
+| resources/images/runningExperiments/inspectMonitor_browse_menu.png | reshoot | macOS GAMA 1.8: "Browse prey population..." under Population of prey and the green "Experiment reloaded" bar; the wording of the population submenu must be read on 2026-11 before the sentence describing it is kept |
+| resources/images/runningExperiments/inspectMonitor_add_monitor.png | reshoot | macOS (Gama Platform menu bar, "Layout Display (Experimental)", "Other..."); the claim it illustrates, Add Monitor in the Views menu, was nevertheless verified correct for 2026-11 |
