@@ -1,4 +1,6 @@
-# Writing the wiki  Reference for the [gama-documentation skill](../SKILL.md): voice, verification, links, generated pages and repository hygiene. Load this file when that part of the job is in front of you; you do not need the other references. 
+# Writing the wiki
+
+Reference for the [gama-documentation skill](../SKILL.md): voice, verification, links, generated pages and repository hygiene. Load this file when that part of the job is in front of you; you do not need the other references.
 
 ## A. Writing
 

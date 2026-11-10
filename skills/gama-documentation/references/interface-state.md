@@ -1,4 +1,6 @@
-# Verified state of the interface (GAMA 2026-11)  Reference for the [gama-documentation skill](../SKILL.md): what the running application actually shows: menus, items, accelerators, view names. Re-verify every release. Load this file when that part of the job is in front of you; you do not need the other references. 
+# Verified state of the interface (GAMA 2026-11)
+
+Reference for the [gama-documentation skill](../SKILL.md): what the running application actually shows: menus, items, accelerators, view names. Re-verify every release. Load this file when that part of the job is in front of you; you do not need the other references.
 
 ## C. Verified state of the interface (GAMA 2026-11)
 

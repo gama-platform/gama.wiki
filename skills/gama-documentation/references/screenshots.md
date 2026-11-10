@@ -1,4 +1,6 @@
-# Screenshots of GAMA 2026-11  Reference for the [gama-documentation skill](../SKILL.md): environment, driving the interface, capturing, and verifying images without eyes. Load this file when that part of the job is in front of you; you do not need the other references. 
+# Screenshots of GAMA 2026-11
+
+Reference for the [gama-documentation skill](../SKILL.md): environment, driving the interface, capturing, and verifying images without eyes. Load this file when that part of the job is in front of you; you do not need the other references.
 
 All paths below are relative to this skill folder (`skills/gama-documentation/`). The helper scripts live in `scripts/`. The validators walk the repository, so run them with the working directory set to the repository root.
 
@@ -192,7 +194,10 @@ powershell -File scripts/uirect2.ps1 -MinW 300 -MinH 150    # -DumpAll, or -Name
   `Library models` navigator of GAMA 1.8 were located inside `runningExperiments/`, and why the pages
   describing them say `Experiment ready`, `Experiment: N cycles elapsed` and `Highlight` instead of what
   2026-11 shows. The WinRT types resolve lazily, so the first image of a run can come back empty: ignore
-  its line, or run the folder twice.
+  its line, or run the folder twice. Treat it as a screen, not as an oracle: OCR of a pale title bar can
+  miss a version marker, so a capture you have seen to be old may still be missing from the report, and
+  the `no-gama-title` count is dominated by legitimate crops. Build the work list with it, then look at
+  the pictures before deciding anything about an image.
 - MSAA (`oleacc` / `AccessibleObjectFromWindow`) returns `E_NOINTERFACE` on this application: do not
   retry that route.
 - In a `cmd` chain, `timeout /t` fails ("input redirection is not supported"); wait with

@@ -7,7 +7,8 @@
 
   powershell -File tmp/oscheck.ps1 -Root resources\images
 #>
-param([string]$Root = 'resources\images',[int]$Band = 46,[int]$Scale = 3,[string]$Pattern = 'macOS|/Applications/|\.app/|Contents/Eclipse')
+param([string]$Root = 'resources\images',[int]$Band = 72,[int]$Scale = 3,[string]$Pattern = '/Applications/|\.app/|Contents/Eclipse|/Users/',
+     [string]$Stale = 'Toy Models|msi\.gama\.models|Library models|Visualization and User Interaction|wsGamaRel_1\.8|GamaRel_1\.8|1\.8_3|msi\.gama\.models')
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
@@ -38,7 +39,9 @@ function Ocr([System.Drawing.Bitmap]$bmp) {
   return ($out -join ' ')
 }
 
-$total = 0; $flag = 0; $notitle = 0
+$warm = New-Object System.Drawing.Bitmap (64, 24)
+[void](Ocr $warm)
+$total = 0; $flag = 0; $notitle = 0; $staleHits = 0
 foreach ($f in Get-ChildItem -Path $Root -Recurse -Include *.png,*.jpg,*.jpeg) {
   $total++
   try {
@@ -57,6 +60,10 @@ foreach ($f in Get-ChildItem -Path $Root -Recurse -Include *.png,*.jpg,*.jpeg) {
   $g.Dispose()
   $txt = Ocr $crop
   $size = [int](($f.Length - 1) / 1KB + 1)
+  if ($txt -match $Stale) {
+    $staleHits++
+    Write-Output ('STALE    ' + $f.FullName.Replace((Get-Location).Path + '\', '') + '  :: ' + ($txt -replace '\s+', ' ').Substring(0, [Math]::Min(120, $txt.Length)))
+  }
   if ($txt -match $Pattern) {
     $flag++
     Write-Output ('FOREIGN  ' + $f.FullName.Replace((Get-Location).Path + '\', '') + '  ' + $src.Width + 'x' + $src.Height + ' ' + $size + 'KB  :: ' + ($txt -replace '\s+', ' ').Substring(0, [Math]::Min(120, $txt.Length)))
@@ -66,4 +73,4 @@ foreach ($f in Get-ChildItem -Path $Root -Recurse -Include *.png,*.jpg,*.jpeg) {
   }
   $src.Dispose()
 }
-Write-Output ('--- images: ' + $total + '  foreign-os/old-title: ' + $flag + '  no-gama-title: ' + $notitle)
+Write-Output ('--- images: ' + $total + '  foreign-os: ' + $flag + '  stale-library-name: ' + $staleHits + '  no-gama-title: ' + $notitle)
