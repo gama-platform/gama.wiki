@@ -129,21 +129,13 @@ experiment expe type: gui {
 }
 ```
 
-During the execution, the command can be reached in two ways:
+During the execution, the command can be reached from two places:
 
-* When the agent is inspected, the commands of its species appear as buttons above the attributes of the agent.
+* A right-click in a display. The pop-up menu contains an entry for the agent that has been clicked, or **World** when the click falls on empty ground. That entry opens the menu of the agent, where the commands defined for its species are listed, each of them preceded by the word "Apply", together with **Inspect**, **Focus on all displays**, **Highlight on all displays** and **Kill**.
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/user_command_inside_species1.png
-     Shows: the inspector of an agent, with the buttons declared by the user_command statements of its species displayed above the list of the agent attributes.
-     When the image is added, replace this comment with: ![User commands in the agent inspector](resources/images/definingGUIExperiment/user_command_inside_species1.png)
--->
+![User commands in the agent pop-up menu](resources/images/definingGUIExperiment/user_command_inside_species2.png)
 
-* When the agent is selected with a right-click in a display, the commands appear in the pop-up menu, under the usual "Inspect", "Focus" and "Highlight" entries.
-
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/user_command_inside_species2.png
-     Shows: the pop-up menu obtained by right-clicking an agent in a display, with the user commands of its species listed below Inspect, Focus and Highlight.
-     When the image is added, replace this comment with: ![User commands in the agent pop-up menu](resources/images/definingGUIExperiment/user_command_inside_species2.png)
--->
+* The **Agents** menu of the simulation perspective, where the same commands appear, also prefixed by "Apply", in the submenu of the simulation and in the submenu of each individual agent. See [the menus of an experiment](MenusAndCommands#agents-menu).
 
 The execution of a command obeys the following rules:
 
@@ -162,9 +154,9 @@ global {
 }
 ```
 
-Clicking on a display selects the world (which is always present in the list of agents) and makes the "Create agents here" entry available in the pop-up menu.
+Clicking on a display selects the world (which is always present in the list of agents) and makes the "Create agents here" entry available in the pop-up menu, under the name of the world.
 
-If the world is inspected instead, the command appears as a button, and the agents are created at a random location, since no location was given by the user.
+Called from the **Agents** menu or from a panel, the command receives no location from the user: `#user_location` then evaluates to `{0, 0, 0}` and the agents are created at the origin of the world.
 
 ### user_input
 
