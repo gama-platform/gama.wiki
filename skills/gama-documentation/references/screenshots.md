@@ -115,6 +115,12 @@ powershell -File scripts/imgops.ps1 -In src.png -Out dst.png -ArrowFromX 200 -Ar
 Practical rules:
 
 - Always capture the **client area** (`-ClientOnly`): window borders render badly.
+- Look at the finished image, do not trust the accessibility tree alone. A view can be collapsed to a
+  few pixels, a search filter can still be applied, or a hover tooltip can sit on top of the text the
+  image is supposed to show, and every one of those still reads as a healthy tree. A published capture of
+  the interactive console was accepted that way with the input hint covering half of the answer: the
+  tooltip follows the pointer, so move it away from the area and capture without activating the window
+  (`-NoFocus`).
 - Always move and enlarge the window on the second screen before capturing
   (`-Bx -2550 -By 0 -Bw 2540 -Bh 1440`): usable resolution about 2524x1341.
 - For a local capture (menu, panel), rely on the geometry returned by `capmenu.ps1` rather than
@@ -179,6 +185,14 @@ powershell -File scripts/uirect2.ps1 -MinW 300 -MinH 150    # -DumpAll, or -Name
 - Convert before mixing channels: UIA coordinates are virtualised (divide by the scaling factor, 1.5
   here), `GetWindowRect` in a DPI-aware script is physical, and `imgops.ps1` works in pixels of the
   captured image.
+- `scripts/oscheck.ps1 -Root resources\images` audits the whole image folder at once: it OCRs the
+  title-bar band of every picture and reports those whose title betrays another operating system or an
+  old installation (a macOS capture reads `/Applications/GAMA<version>.app/...`), plus those where no
+  GAMA title was found. This is how seven screenshots still showing the macOS chrome and the
+  `Library models` navigator of GAMA 1.8 were located inside `runningExperiments/`, and why the pages
+  describing them say `Experiment ready`, `Experiment: N cycles elapsed` and `Highlight` instead of what
+  2026-11 shows. The WinRT types resolve lazily, so the first image of a run can come back empty: ignore
+  its line, or run the folder twice.
 - MSAA (`oleacc` / `AccessibleObjectFromWindow`) returns `E_NOINTERFACE` on this application: do not
   retry that route.
 - In a `cmd` chain, `timeout /t` fails ("input redirection is not supported"); wait with

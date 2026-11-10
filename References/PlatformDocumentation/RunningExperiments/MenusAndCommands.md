@@ -26,7 +26,7 @@ This hierarchical menu is always organized in the same way, whatever the experim
 
 Each agent, when selected, will reveal a similar individual menu. It contains a set of predefined actions (under **Actions**), [the commands defined by the user for this species](DefiningUserInteraction#define-user-command), each of them preceded by the word "Apply" (for instance "Apply Create an agent"), and then the micro-populations hosted by this agent, if any, under the form "Population of <species>". Agents (like the instances of "ant" below) that do not host other agents and whose species has no user commands will have a "simple" individual menu.
 
-![Menu to display possible actions on individual random agents.](resources/images/runningExperiments/menuCommand_menu_agents_individual.png)
+![Menu of a simulation agent, as opened from Agents > Simulation 0: the predefined actions, the user commands of the model prefixed by Apply, and the population it hosts.](resources/images/runningExperiments/menuCommand_menu_agents_individual.png)
 
 These are the actions that will be there most of the time, next to the **Actions** submenu:
 
