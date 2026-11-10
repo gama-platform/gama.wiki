@@ -12,9 +12,9 @@ All the projects and models have an icon with a red or green circle on it. This 
 
 ## The Different Categories of Models
 
-In the _Navigator_, projects are organised in seven top-level categories: _Data_, _Demos_, _Library_, _Recipes_, _Tutorials_, _Tests_, and _User_. This organisation is purely logical and does not reflect where the models are actually stored in the workspace (or elsewhere). Whatever their actual location, **model files** need to be stored in **projects**, which may contain also other files (called _resources_) needed for the models to function (such as data files). A project may, of course, contain several model files, especially if they are importing each other, if they represent different models on the same topic, or if they share the same resources.
+In the _Navigator_, projects are organised in top-level categories: _Data_, _Demos_, _Recipes_, _Tests_, _Tutorials_, and _User_. A seventh category, _Library_, receives the projects that fall into none of the others, and is only displayed when it is not empty. This organisation is purely logical and does not reflect where the models are actually stored in the workspace (or elsewhere). Whatever their actual location, **model files** need to be stored in **projects**, which may contain also other files (called _resources_) needed for the models to function (such as data files). A project may, of course, contain several model files, especially if they are importing each other, if they represent different models on the same topic, or if they share the same resources.
 
-![The seven categories of model projects.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
+![The categories of model projects, with the Demos category expanded.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
 
 The category of a project is derived from the folder that contains it: a plugin that ships models in a `models/<Category>` folder contributes them to the matching category, and any other folder is collected under _Library_. These projects are not copied into the workspace but _linked_ from it: the link is established every time a new workspace is created, and the actual files reside in the plugins of the GAMA application (`gama.library`, `gama.core`, and each plugin that ships examples).
 
