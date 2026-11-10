@@ -28,11 +28,11 @@ Each agent, when selected, will reveal a similar individual menu. It contains a 
 
 ![Menu to display possible actions on individual random agents.](resources/images/runningExperiments/menuCommand_menu_agents_individual.png)
 
-These are the 4 actions that will be there most of the time:
+These are the actions that will be there most of the time, next to the **Actions** submenu:
 
 * **Inspect**: open an [inspector](InspectorsAndMonitors) on this agent.
 * **Focus on all displays**: this option is not accessible if no displays are defined. Makes all the displays zoom on the selected agent (if it is displayed) so that it occupies the whole view.
-* **Highlight**: makes this agent the current "highlighted" agent, forcing it to appear "highlighted" in all the displays that might have been defined.
+* **Highlight on all displays**: makes this agent the current "highlighted" agent, forcing it to appear highlighted in all the displays that might have been defined.
 * **Kill**: destroys the selected agent and disposes of it. **Use this command with caution**, as it can have undesirable effects if the agent is currently executing its behavior.
 
 If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily (e.g. in the model `Demos/Multi-Level Usage/Corridor.gaml`):
