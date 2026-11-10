@@ -137,7 +137,7 @@ d'observation.
 | E13 | `GamlEditorGeneralities.md` | « from the **Models menu** available when the GAML editor is active » | pas de menu « Models » dans la barre (File/Edit/Search/Views/Support) ; options probablement dans le menu local de l'éditeur | vérifier où elles sont, corriger | ☐ |
 | E14 | `GamlEditorGeneralities.md` | « A model can be in four states … _Functional_ (grey), _Experimentable_ (green), _InError_ (red), _InImportedError_ (red) » | à vérifier sur le ruban de l'éditeur ; `@no_warning`, `#no_warning`… | confirmer visuellement, ajuster | ☐ |
 | E15 | `GamlEditorGeneralities.md` | EditBox / « Default theme of EditBox », lien `sourceforge.net/projects/editbox` | à vérifier dans le source (l'éditeur est xtext-based en 2026-11) ; lien externe à contrôler | garder/retirer selon le source | ☐ |
-| E16 | pages `editingModels/*` | images `![images/11.editor_preferences.png](…)` etc. (alt = chemin) | alt text non descriptif (5 occurrences dans cette page, 3 dans NavigatingWorkspace) | rédiger des alt text | ☐ |
+| E16 | pages `editingModels/*` | images `! [images/11.editor_preferences.png](…)` etc. (alt = chemin) | alt text non descriptif (5 occurrences dans cette page, 3 dans NavigatingWorkspace) | rédiger des alt text | ☐ |
 
 ## 4. Phase 2 executee dans cette session
 
