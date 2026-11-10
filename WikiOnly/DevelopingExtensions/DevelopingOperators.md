@@ -178,8 +178,9 @@ The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/m
 It generates a class with two static overloads (for `Integer` and `Double`) that return twice their operand. Each one has `@operator(can_be_const = true, category = IOperatorCategory.ARITHMETIC, concept = IConcept.MATH)` and a `@doc` with examples. Replace the body and the documentation with your own.
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingoperators-new-operator-wizard.png
-Shows: the "New GAMA Operator" wizard page with the plugin, package, class name and operator name fields filled in.
-When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingoperators-new-operator-wizard.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![The New GAMA Operator wizard](resources/images/developingGAMA/developingoperators-new-operator-wizard.png) --> -->
+     Shows: the "New GAMA Operator" wizard page with the plugin, package, class name and operator name fields filled in.
+     When the image is added, replace this comment with: ![The New GAMA Operator wizard](resources/images/developingGAMA/developingoperators-new-operator-wizard.png)
+-->
 
 The developer tools also help you complete existing operators:
 

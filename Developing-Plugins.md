@@ -19,7 +19,10 @@ Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Othe
 | **Layout** | Optional `libs/` folder for third-party jars, and any of the `models/<Category>` folders that are recognised by the navigator (`Data`, `Demos`, `Recipes`, `Tests`, `Tutorials`; other folder names are collected under _Library_), plus an example operator with its test model (checked by default). |
 | **Integration in the GAMA build** | Either add the plugin to `gama.feature.extensions`, or create a dedicated feature `gama.feature.extension.<shortcut>` referenced in the update site (`gama.p2site/category.xml`). The **Register...** checkbox also adds the module(s) to `gama.parent/pom.xml`. |
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png) --> -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png
+     Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible
+     When the image is added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png)
+-->
 
 On **Finish**, the wizard creates the project(s), applies the registration (missing `gama.parent`,
 `gama.feature.extensions` or `gama.p2site` projects are reported in a notification instead), opens the example class (or the manifest) and starts a clean and rebuild of the new plugin, which generates its
@@ -37,7 +40,10 @@ gama.extension.foo/
   .classpath  .factorypath  .settings/ (APT, JDT, encoding)
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-layout.png Shows: the Package Explorer (or Project Explorer) with a freshly created plugin expanded: src with the example operator class, gaml with gaml.additions.<shortcut>/GamlAdditions.java, models/Tests with the test model, and the configuration files When added, replace this comment with: <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-layout.png  Shows: TODO describe what this screenshot must show  When added, replace this comment with: ![Layout of a new GAMA plugin](resources/images/developingGAMA/developing-plugins-new-plugin-layout.png) --> -->
+<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-layout.png
+     Shows: the Package Explorer (or Project Explorer) with a freshly created plugin expanded: src with the example operator class, gaml with gaml.additions.<shortcut>/GamlAdditions.java, models/Tests with the test model, and the configuration files
+     When the image is added, replace this comment with: ![Layout of a new GAMA plugin](resources/images/developingGAMA/developing-plugins-new-plugin-layout.png)
+-->
 
 What the wizard configures, for reference (and as a checklist for plugins created by hand or by older versions):
 
