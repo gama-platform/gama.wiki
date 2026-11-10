@@ -1,256 +1,251 @@
 ---
 name: gama-documentation
-description: Écrire et mettre à jour la documentation du wiki GAMA (gama-platform/gama.wiki) pour une release, et produire les captures d'écran qui l'illustrent. À utiliser pour toute retouche de prose, de liens, de chemins de modèles ou toute ajout d'image dans le wiki.
+description: Write and update the GAMA wiki documentation (gama-platform/gama.wiki) for a release, and produce the screenshots that illustrate it. Use it for any prose, link, model path or image change in the wiki.
 ---
 
-# Documentation GAMA (wiki)
+# GAMA documentation (wiki)
 
-Deux volets : **rédaction** (A) et **captures d'écran** (B). Ils sont indissociables : une page
-publiable décrit l'interface *telle qu'elle est*, et chaque image illustre ce que dit le texte
-autour d'elle.
+Two sides: **writing** (A) and **screenshots** (B). They belong together: a publishable page
+describes the interface *as it is*, and every image illustrates what the text around it says.
 
-Contexte de travail : dépôt `C:\Users\baptiste\Documents\GitHub\gama.wiki`, branche de travail
-(ex. `new-version-cleanup`), release courante nommée d'après son label (ex. **2026-11**).
-Un clone local de `gama-platform/gama` sert de source de vérité (ici `tmp/gama`, jamais versionné).
+Working context: repository `C:\Users\baptiste\Documents\GitHub\gama.wiki`, working branch
+(e.g. `new-version-cleanup`), current release named after its label (e.g. **2026-11**). A local
+clone of `gama-platform/gama` is the source of truth (here `tmp/gama`, never versioned).
 
 ---
 
-## A. Rédaction
+## A. Writing
 
-### Voix et style (publiable)
+### Voice and style (publishable)
 
-- Phrases neutres, présent de description. Pas d'effets d'annonce : « In this part, we will see… »,
-  « Let's simulate… », « This section is dedicated to explain… », « You will learn… ».
-- Pas de labels en gras introductifs (`**What it does**`, `**Key features**`, `**Why it matters**`),
-  pas de gras dans les libellés de liens (`**[text](Page)**` → `[text](Page)`).
-- Pas d'emojis, pas de tirets cadratins/quadrats comme puces, pas d'`—`/`–` à la place de `-`.
-- Pas de retours à la ligne arbitraires à l'intérieur d'un paragraphe : une phrase = une ligne.
-- Pas de marketing : « powerful », « seamless », « cutting-edge », « robust » (sauf sens technique),
-  « state-of-the-art ».
-- Pas de marqueur de nouveauté périmé : « [Upcoming feature - available in Git version] »,
-  « not yet released », « next release will… ». Une fonctionnalité livrée se documente au présent.
-- Guillemets français `« »` à remplacer par `" "` dans le texte anglais (les conserver dans les
-  titres d'articles français d'une bibliographie).
-- Une seule version de référence : la release courante. Ne pas laisser coexister « 2026-06 » et
-  « 2026-11 » pour désigner la version stable ; `2025-06` ne subsiste que comme version *d'origine*
-  (guide de migration, historique des versions).
+- Neutral sentences, descriptive present tense. No announcements: "In this part, we will see…",
+  "Let's simulate…", "This section is dedicated to explain…", "You will learn…".
+- No leading bold labels (`**What it does**`, `**Key features**`, `**Why it matters**`), no bold
+  inside link labels (`**[text](Page)**` → `[text](Page)`).
+- No emojis, no square bullets, no `—`/`–` standing for `-`.
+- No arbitrary line breaks inside a paragraph: one sentence per line.
+- No marketing: "powerful", "seamless", "cutting-edge", "state-of-the-art". Keep "robust" only in
+  its technical sense.
+- No stale novelty markers: "[Upcoming feature - available in Git version]", "not yet released",
+  "next release will…". A shipped feature is documented in the present tense.
+- Replace French guillemets `« »` with `" "` in English text (keep them inside French titles of a
+  bibliography).
+- One release serves as the reference. Do not let "2026-06" and "2026-11" both denote the stable
+  version; `2025-06` only survives as the *origin* version (migration guide, version history).
 
-### Vérifier avant d'affirmer
+### Verify before asserting
 
-Toute affirmation sur l'interface, un chemin ou un nom d'élément doit être vérifiée :
+Every claim about the interface, a path or an element name must be checked:
 
-| Ce qui est affirmé | Où vérifier |
+| What is asserted | Where to verify |
 |---|---|
-| Nom des menus, ordre des entrées, noms des vues | l'application lancée (volet B), via l'arbre d'accessibilité |
-| Catégories du navigateur et leur contenu | `gama.workspace/.../ProjectCategory.java` + `gama.ui.navigator/plugin.xml` **et** l'application (une catégorie vide peut être masquée) |
-| Chemin d'un modèle | `tmp/gama/gama.library/models/<Catégorie>/<Projet>/models/<Fichier>.gaml`, casse exacte |
-| Un mot-clé, facet, opérateur, type de statement | le source (`@operator`/`@statement`/`@facet`, `IKeyword`) ou les pages générées |
-| Une syntaxe GAML dans un exemple | un modèle réel de la library qui l'utilise |
-| Facet d'expérience disparu/existant (ex. `record:`, plus `type: memorize`) | `GamlAdditions.java`, `ExperimentSpecies.java`, les validateurs |
+| Menu names, item order, view names | the running application (side B), through the accessibility tree |
+| Navigator categories and their content | `gama.workspace/.../ProjectCategory.java` + `gama.ui.navigator/plugin.xml` **and** the application (an empty category may be hidden) |
+| Path of a model | `tmp/gama/gama.library/models/<Category>/<Project>/models/<File>.gaml`, exact case |
+| Keyword, facet, operator, statement type | the sources (`@operator`/`@statement`/`@facet`, `IKeyword`) or the generated pages |
+| A GAML syntax in an example | a real library model that uses it |
+| An experiment facet, present or removed (e.g. `record:`, no more `type: memorize`) | `GamlAdditions.java`, `ExperimentSpecies.java`, the validators |
 
-Ne jamais documenter une fonctionnalité non localisée dans le code ou l'application : la signaler
-comme point à trancher plutôt que de supposer.
+Never document a feature that cannot be located in the code or in the application: report it as an
+open point instead of guessing.
 
-### Liens et chemin d'images
+### Links and image paths
 
-- Le wiki GitHub est **plat** : on lie `[Page](NomDePage)`, pas `[Page](Dossier/Sous/NomDePage)`.
-- Modèle de la library → lien blob :
-  `https://github.com/gama-platform/gama/blob/main/gama.library/models/...` (espaces en `%20`).
-  Vérifier l'existence réelle contre le clone (`tmp/validatelinks.ps1`).
-- Images uniquement locales : `resources/images/<dossier>/<fichier>.png`. Bannir les liens chauds
-  vers `user-images.githubusercontent.com` (fragiles) : télécharger l'image dans `resources/`.
-- Image absente → commentaire normalisé, jamais un `![](...)` cassé :
+- The GitHub wiki is **flat**: link `[Page](PageName)`, not `[Page](Folder/Sub/PageName)`.
+- A library model links to a blob URL:
+  `https://github.com/gama-platform/gama/blob/main/gama.library/models/...` (spaces as `%20`).
+  Check it really exists against the clone (`tmp/validatelinks.ps1`).
+- Images must be local: `resources/images/<folder>/<file>.png`. Ban hotlinks to
+  `user-images.githubusercontent.com` (they rot): download the image into `resources/`.
+- A missing image becomes a normalised comment, never a broken `![](...)`:
 
   ```
-  <!-- SCREENSHOT NEEDED: resources/images/<dir>/<fichier>.png
-       Shows: <ce que la capture doit contenir, en une phrase concrète>
-       When the image is added, replace this comment with: ![<alt>](resources/images/<dir>/<fichier>.png)
+  <!-- SCREENSHOT NEEDED: resources/images/<dir>/<file>.png
+       Shows: <what the capture must contain, in one concrete sentence>
+       When the image is added, replace this comment with: ![<alt>](resources/images/<dir>/<file>.png)
   -->
   ```
 
-### Fichiers générés
+### Generated files
 
-Ne pas corriger à la main (les modifications sont écrasées à la régénération) :
+Do not edit them by hand (changes are lost on regeneration):
 `References/GAMLReferences/{Operators,Statements,BuiltIn*,DataTypes,FileTypes,UnitsAndConstants*,Exhaustive-list-of-GAMA-Keywords}*.md`
-et `WikiOnly/Operators*.md`, `References/PluginDocumentation/Extension_*.md`.
-Reporter la correction dans le générateur et la lister dans l'inventaire.
+and `WikiOnly/Operators*.md`, `References/PluginDocumentation/Extension_*.md`.
+Report the fix to the generator and list it in the inventory.
 
-### Hygiène de dépôt
+### Repository hygiene
 
-- Commits groupés par nature : versions, liens, chemins de modèles, prose, actifs, nouvelle page.
-- `git add -u <chemins>` ou `git add <chemins>` — **jamais** `git add -A` (`tmp/` doit rester hors
-  suivi ; il est exclu via `.git/info/exclude`).
-- Avant de pousser, la série de validateurs (section B.6) doit être à zéro.
+- Group commits by nature: versions, links, model paths, prose, assets, new page.
+- `git add -u <paths>` or `git add <paths>` — **never** `git add -A` (`tmp/` must stay untracked; it
+  is excluded through `.git/info/exclude`).
+- Before pushing, the validator series (section B.6) must be at zero.
 
 ---
 
-## B. Captures d'écran
+## B. Screenshots
 
-### B.1 Critères de qualité (les 4 règles)
+### B.1 Quality criteria (the four rules)
 
-1. **Clair** : l'élément dont parle le texte est l'objet de l'image ; pas de panneau parasite,
-   pas de sélection aléatoire, pas de texte d'erreur ou de résidu de manipulation dans le champ
-   visible. Une erreur dans la console = capture jetée.
-2. **Naturel** : layout de base de GAMA, cas d'usage normal. On ne redimensionne pas, ne maximise
-   pas les vues, ne change pas la perspective — *sauf* si c'est précisément ce que la page explique
-   (maximiser une vue, réordonner les couches, etc.).
-3. **Complet** : le contenu utile entier est visible. Exemple : montrer une commande de la console
-   interactive implique de voir **la commande tapée puis la réponse en entier**. Si le panneau est
-   trop petit, choisir un exemple plus court (ou, en dernier recours, maximiser la vue concernée et
-   le dire dans la légende).
-4. **Situable** : on doit comprendre où trouver l'élément dans l'interface générale. Deux temps :
-   (a) capture de la fenêtre entière avec un **cadre de couleur** (ou une flèche) autour de
-   l'élément ; (b) à partir de cette même capture, un **crop** serré sur la zone utile si le détail
-   compte plus que le contexte. Une image « zoom sur un bouton sans contexte » n'est acceptable que
-   si le texte explique déjà où se trouve ce bouton.
+1. **Clear**: the element the text talks about is the subject of the image; no stray panel, no
+   random selection, no error text or leftover of a failed interaction in the visible area. An error
+   in the console means the capture is thrown away.
+2. **Natural**: default GAMA layout, ordinary use case. Do not resize, maximise views or change the
+   perspective — *unless* that is exactly what the page explains (maximising a view, reordering
+   layers, and so on).
+3. **Complete**: the useful content is fully visible. Showing an interactive-console command means
+   seeing **the typed command followed by the whole answer**. If the panel is too small, pick a
+   shorter example (and only as a last resort maximise the view and say so in the caption).
+4. **Locatable**: the reader must understand where the element sits in the general interface. Two
+   steps: (a) capture the whole window with a **coloured box** (or an arrow) around the element;
+   (b) from that same capture, take a tight **crop** of the area of interest when the detail matters
+   more than the context. A "zoom on a button with no context" image is only acceptable when the
+   text already explains where that button is.
 
-Nommer le fichier d'après ce qu'il montre (`navigator_categories.png`, `user_command_inside_expe.png`),
-l'alternative Markdown décrivant l'image, pas le tool.
+Name the file after what it shows (`navigator_categories.png`, `user_command_inside_expe.png`); the
+Markdown alt text describes the image, not the tool.
 
-### B.2 Environnement (postes Windows)
+### B.2 Environment (Windows workstations)
 
-- GAMA installé : `C:\gama versions\Gama-2026-11` (produit Eclipse, `Gama.exe`, JDK embarqué).
-- Écran de capture : le **second écran**, plus grande résolution (ici `DISPLAY2`, 2560×1440,
-  d'origine x = −2560). Le primaire peut être occupé par d'autres applications.
-- Workspace dédié aux captures, hors dépôt : `C:\Users\baptiste\gama-wiki-screenshots`.
-- Ne pas manipuler le workspace de l'utilisateur ; décocher *Remember* dans la boîte de dialogue de
-  workspace et ne pas enregistrer de modification dans les modèles de la library.
+- Installed GAMA: `C:\gama versions\Gama-2026-11` (Eclipse product, `Gama.exe`, bundled JDK).
+- Capture screen: the **second monitor**, higher resolution (here `DISPLAY2`, 2560x1440, origin
+  x = -2560). The primary one may be busy with other applications.
+- Dedicated workspace for captures, outside the repository:
+  `C:\Users\baptiste\gama-wiki-screenshots`.
+- Never touch the user's workspace: leave *Remember* unticked in the workspace dialog and never save
+  a change into a library model.
 
-### B.3 Lancer GAMA (pièges vérifiés)
+### B.3 Launching GAMA (verified pitfalls)
 
 ```
 cd "C:\gama versions\Gama-2026-11"
-start "" Gama.exe            # puis Entrée dans la boîte "GAMA Models Workspace"
+start "" Gama.exe            # then Enter in the "GAMA Models Workspace" dialog
 ```
 
-- **Ne pas passer `-data` sur la ligne de commande.** Le `Gama.ini` contient déjà `-data @noDefault` ;
-  deux arguments `-data` font planter GAMA au choix du workspace :
+- **Do not pass `-data` on the command line.** `Gama.ini` already contains `-data @noDefault`; two
+  `-data` arguments crash GAMA at the workspace choice with
   `IllegalStateException: Cannot change the location once it is set`
-  (`WorkspaceManager.checkWorkspace:592`). Le workspace se choisit donc **dans la boîte de dialogue**.
-- Un répertoire créé à la main n'est pas un workspace GAMA valide : il lui faut le fichier sentinelle
-  `.gama_application_workspace` **et** le fichier d'estampille `.built_in_models_<millis>` dont le nom
-  dépend du `lastModified` de la library ; le laisser être créé par GAMA (sinon : « The workspace
-  provided cannot be used. Please change it »).
-- Mémoire : le `Gama.ini` demande `-Xms4G -Xmx16G`. Si le commit libre est bas, le JVM meurt en
-  silence (`Java was started but returned exit code=1`). Tue les `Gama.exe`/`javaw.exe` orphelins
-  du dossier d'installation, puis relance avec `-vmargs` reprenant **tous** les flags du ini en
-  remplaçant l'heap (`tmp/launchgama3.ps1` le fait ; `-Xms512m -Xmx3G` suffit).
-- Une fermeture propre de la fenêtre principale (`AX close`) suffit ; sinon tuer les processus.
+  (`WorkspaceManager.checkWorkspace:592`). The workspace is therefore chosen **in the dialog**.
+- A folder created by hand is not a valid GAMA workspace: it needs the sentinel file
+  `.gama_application_workspace` **and** the stamp file `.built_in_models_<millis>` whose name depends
+  on the library's `lastModified`. Let GAMA create them, otherwise: "The workspace provided cannot be
+  used. Please change it".
+- Memory: `Gama.ini` asks for `-Xms4G -Xmx16G`. When free commit is low, the JVM dies silently
+  (`Java was started but returned exit code=1`). Kill the orphan `Gama.exe`/`javaw.exe` processes of
+  that installation folder, then relaunch passing `-vmargs` with **all** the ini flags and a smaller
+  heap (`tmp/launchgama3.ps1` does this; `-Xms512m -Xmx3G` is enough).
+- Closing the main window cleanly (`AX close`) is enough; otherwise kill the processes.
 
-### B.4 Piloter l'interface (accessibilité uniquement)
+### B.4 Driving the interface (accessibility only)
 
-L'outil d'entrée pixel (`hybridcomputeruse__GUI`) peut être inutilisable selon le harnais (son
-paramètre `actions` est rejeté). Tout se fait donc avec `hybridcomputeruse__AX` + clavier :
+The pixel input tool (`hybridcomputeruse__GUI`) may be unusable depending on the harness (its
+`actions` parameter gets rejected). Everything therefore goes through `hybridcomputeruse__AX` +
+keyboard:
 
-- `mode: apps` pour lister les fenêtres (`wN`) ; `mode: observe` avec `window_ref` pour l'arbre (`rN`).
-- **Les refs sont périmés dès que l'UI change** : après chaque clic/frappe qui modifie l'affichage,
-  réobserver avant de réutiliser un `rN`.
-- Trouver un modèle rapidement : `set_value` sur la zone `Search...` du navigateur filtre l'arbre et,
-  effet utile, **donne des refs aux nœuds** qui étaient `addressable=false`. `set_value` avec `""`
-  rétablit l'arbre complet (à faire avant toute capture du navigateur).
-- Ouvrir un modèle : cliquer le nœud `.gaml` puis `RETURN` (le double-clic n'est pas nécessaire).
-- **Menu contextuel sans clic droit : `SHIFT`+`F10`** sur l'élément focus. C'est la bonne alternative
-  au clic droit (le menu apparaît comme une fenêtre `#32768`, navigable aux flèches + `RETURN`).
-- Changer de partie active : `F6` (utile pour sortir d'un champ de saisie avant `CTRL+3`, sinon le
-  texte tapé atterrit dans l'éditeur — et une fausse manœuvre peut modifier un modèle de la library :
-  fermer l'éditeur sans enregistrer, puis vérifier le fichier sur disque).
-- Menus de la barre : `click` sur le `menuitem` (File/Edit/…) ouvre le menu ; cliquer le `menuitem`
-  voisin fait glisser d'un menu à l'autre ; `ESCAPE` ferme.
-- Les boutons d'outils **icônes seules** (ex. lecture d'une expérience dans l'éditeur) ne sont pas
-  exposés par l'accessibilité (`addressable=false`) et GAMA n'enregistre **aucun raccourci clavier**
-  pour lancer une expérience (aucun `keyBinding` dans les `plugin.xml`).
-- **Lancer une expérience** : déplier le fichier `.gaml` dans le navigateur — il expose des nœuds
-  enfants `Tags` et `Experiment <nom> | Double-click to run`. C'est le double-clic sur ce nœud qui
-  démarre l'expérience (l'indication est écrite dans le libellé même). Deux `click` AX dans le même
-  lot ne simulent pas un double-clic (les clics sont trop espacés) et `RETURN` sur le nœud ne suffit
-  pas : faire faire le double-clic une fois, ou attendre un outil de clic au pixel fonctionnel.
-- Les refs AX périment très vite dans GAMA (l'arbre est recalculé en continu) : réobserver **juste
-  avant** chaque action, et ne pas mettre un `click` suivi d'un `type` dans le même lot — le `type`
-  échoue si le focus n'a pas été confirmé par une observation séparée.
+- `mode: apps` lists the windows (`wN`); `mode: observe` with `window_ref` gives the tree (`rN`).
+- **Refs expire as soon as the UI changes**: observe again before reusing an `rN` after any click or
+  key that changed the display.
+- Finding a model fast: `set_value` on the navigator `Search...` field filters the tree and, usefully,
+  **gives refs to nodes** that were `addressable=false`. `set_value` with `""` restores the full tree
+  (do it before any capture of the navigator).
+- Opening a model: click the `.gaml` node then `RETURN` (a double-click is not needed).
+- **Context menu without a right click: `SHIFT`+`F10`** on the focused element. This is the proper
+  substitute for a right click (the menu appears as a `#32768` window, navigable with arrows +
+  `RETURN`).
+- Moving the active part: `F6` (useful to leave a text field before `CTRL+3`, otherwise typed text
+  lands in the editor — an accidental edit of a library model must be closed without saving, then the
+  file checked on disk).
+- Menu bar: `click` on the `menuitem` (File/Edit/…) opens the menu; clicking a neighbouring
+  `menuitem` walks across the menus; `ESCAPE` closes.
+- **Icon-only toolbar buttons** (for instance the run button of the editor) are not exposed to
+  accessibility (`addressable=false`), and GAMA registers **no keyboard shortcut** to start an
+  experiment (no `keyBinding` anywhere in the `plugin.xml` files).
+- **Starting an experiment**: expand the `.gaml` file in the navigator — it exposes child nodes `Tags`
+  and `Experiment <name> | Double-click to run`. Double-clicking that node is what runs the experiment
+  (the hint is written in the label itself). Two AX `click` actions in the same batch do not simulate a
+  double-click (the clicks are too far apart) and `RETURN` on the node is not enough: have the double
+  click done once, or wait for a working pixel click.
+- Systematically record in the page the interface elements that were verified (exact menu names, item
+  order, view names, displayed counters): this is what exposes wrong text.
 
-Consigner systématiquement dans la page les éléments d'interface vérifiés (nom exact des menus,
-ordre des entrées, noms des vues, compteurs affichés) : c'est ce qui permet de repérer le texte faux.
+### B.5 Taking the images
 
-### B.5 Prendre les images
-
-Trois scripts (dans `tmp/`, hors dépôt) :
+Three scripts (in `tmp/`, outside the repository):
 
 ```
-# fenêtre entière, zone cliente (sans bordures de fenêtre) -> à utiliser par défaut
-powershell -File tmp/cap.ps1 -Title "<titre ou fragment>" -Out <sortie.png> -ClientOnly
-# options : -Maximize, -Bx -2550 -By 0 -Bw 2540 -Bh 1400 (déplace/redimensionne), -Top <px>, -FullScreen
-# (sans -ClientOnly, la bordure de fenêtre est incluse : à éviter)
+# window, client area (no window borders) -> the default choice
+powershell -File tmp/cap.ps1 -Title "<title or fragment>" -Out <out.png> -ClientOnly
+# options: -Maximize, -Bx -2550 -By 0 -Bw 2540 -Bh 1400 (move/resize), -Top <px>, -FullScreen
+# (without -ClientOnly the window frame is included: avoid)
 
-# menu déroulant ouvert : capture la fenêtre #32768 à sa taille exacte
+# an open drop-down: captures the #32768 window at its exact size
 powershell -File tmp/capmenu.ps1 -Out tmp/menu-file.png
-powershell -File tmp/capmenu.ps1 -Out tmp/menu-file.png -List # géométrie de tous les menus ouverts
+powershell -File tmp/capmenu.ps1 -Out tmp/menu-file.png -List # geometry of every open menu
 
-# recadrage + annotation (cadre / flèche) d'une capture
+# cropping + annotation (box / arrow) of a capture
 powershell -File tmp/imgops.ps1 -In src.png -Out dst.png -X 120 -Y 80 -W 900 -H 500
 powershell -File tmp/imgops.ps1 -In src.png -Out dst.png -RectX 120 -RectY 80 -RectW 900 -RectH 500 -Thickness 6 -Color Red
 powershell -File tmp/imgops.ps1 -In src.png -Out dst.png -ArrowFromX 200 -ArrowFromY 700 -ArrowToX 900 -ArrowToY 120
 ```
 
-Règles pratiques :
+Practical rules:
 
-- Toujours capturer la **zone cliente** (`-ClientOnly`) : les bordures de fenêtre rendent mal.
-- Toujours déplacer/agrandir la fenêtre sur le second écran avant de capturer
-  (`-Bx -2550 -By 0 -Bw 2540 -Bh 1440`) : résolution utile ≈ 2524×1341.
-- Pour une capture locale (menu, panneau), s'appuyer sur la géométrie renvoyée par `capmenu.ps1`
-  plutôt que de deviner des coordonnées.
-- Vérifier ce qui est réellement affiché **avec l'arbre d'accessibilité**, pas à l'œil : le contenu
-  d'une vue se lit dans les `treeitem`/`textbox /value`. Un `scrollbar /value` à 0 avec du contenu
-  additionnel signifie que la réponse est coupée → réduire l'exemple ou agrandir la zone.
-- Vérifier le PNG (dimensions, poids) après coup :
+- Always capture the **client area** (`-ClientOnly`): window borders render badly.
+- Always move and enlarge the window on the second screen before capturing
+  (`-Bx -2550 -By 0 -Bw 2540 -Bh 1440`): usable resolution about 2524x1341.
+- For a local capture (menu, panel), rely on the geometry returned by `capmenu.ps1` rather than
+  guessing coordinates.
+- Check what is really displayed **with the accessibility tree**, not by eye: the content of a view is
+  readable in its `treeitem`/`textbox /value`. A `scrollbar /value` of 0 while more content exists
+  means the answer is cut off → shorten the example or enlarge the area.
+- Verify the PNG afterwards (dimensions, size):
 
   ```
   powershell -Command "Add-Type -AssemblyName System.Drawing; $i=[System.Drawing.Image]::FromFile('<abs.png>'); $i.Width.ToString()+'x'+$i.Height; $i.Dispose()"
   ```
 
-### B.6 Contrôles avant commit
+### B.6 Checks before committing
 
 ```
-powershell -File tmp/fence2.ps1      # blocs de code fermés            -> problems: 0
-powershell -File tmp/pagelinks.ps1   # liens internes vers des pages    -> BROKEN PAGE LINKS: 0
-powershell -File tmp/imgs.ps1        # images référencées présentes     -> MISSING_IMAGE_REFS: 0
-powershell -File tmp/validatelinks.ps1  # liens blob/tree contre tmp/gama
-powershell -File tmp/audit.ps1       # annonces, « upcoming », versions, TOC, emojis
-powershell -File tmp/sweep2.ps1      # labels en gras, mots marketing
-powershell -File tmp/emoji.ps1       # emojis / caractères hors BMP
-git status --short                   # propre ; tmp/ jamais suivi (git ls-files tmp -> rien)
+powershell -File tmp/fence2.ps1         # balanced code fences          -> problems: 0
+powershell -File tmp/pagelinks.ps1      # internal links to pages       -> BROKEN PAGE LINKS: 0
+powershell -File tmp/imgs.ps1           # referenced images exist       -> MISSING_IMAGE_REFS: 0
+powershell -File tmp/validatelinks.ps1  # blob/tree links against tmp/gama
+powershell -File tmp/audit.ps1          # announcements, "upcoming", versions, TOCs, emojis
+powershell -File tmp/sweep2.ps1         # bold labels, marketing words
+powershell -File tmp/emoji.ps1          # emojis / characters outside the BMP
+git status --short                      # clean; tmp/ never tracked (git ls-files tmp -> nothing)
 ```
 
-### B.7 Défauts connus à ne pas reproduire
+### B.7 Known defects not to repeat
 
-- Capturer avec le filtre de recherche du navigateur encore actif (l'arbre n'affiche qu'une branche).
-- Capturer une vue maximisée par hasard (bouton de dépliage de vue resté cliqué).
-- Capturer une console contenant une ligne d'erreur ou de commande ratée.
-- Compter sur un élément d'interface « visible » sans l'avoir retrouvé dans l'arbre d'accessibilité.
-- Éditer un fichier généré ; coller du texte dans l'éditeur en croyant parler à la palette de
-  commandes.
+- Capturing with the navigator search filter still active (the tree shows a single branch).
+- Capturing a view that was maximised by accident (the view's expand button left clicked).
+- Capturing a console that still holds an error line or a failed command.
+- Relying on an interface element "being visible" without having found it in the accessibility tree.
+- Editing a generated file; typing into the editor believing one is talking to the command palette.
 
+---
 
+## C. Verified state of the interface (GAMA 2026-11)
 
-## C. État vérifié de l'interface (GAMA 2026-11)
+Observed in the running application (capture workspace, default layout, second monitor at high
+resolution). Re-verify at every release: this is the reference used to correct the pages that describe
+the interface.
 
-Relevé dans l'application lancée (workspace de capture, layout par défaut, second écran en haute
-résolution). À revérifier à chaque release : c'est la référence pour corriger les pages qui décrivent
-l'interface.
-
-- Barre de menus : **File, Edit, Search, Views, Support** (aucun menu Run / Project / Window / Help).
-- File : New (Alt+Shift+N), Open File…, Import…, Close Editor, Close All Editors, Save, Save As…,
+- Menu bar: **File, Edit, Search, Views, Support** (no Run / Project / Window / Help menu).
+- File: New (Alt+Shift+N), Open File…, Import…, Close Editor, Close All Editors, Save, Save As…,
   Save All, Move…, Rename…, Refresh, Clean and Validate All, Print…, Switch Workspace…, Restart GAMA,
   Play model…, Export as playable model…, Properties, Exit.
-- Views : Reset Perspective (restart required)…, Show View…, Hide Toolbar, Show Status Bar,
+- Views: Reset Perspective (restart required)…, Show View…, Hide Toolbar, Show Status Bar,
   Hide/Show Editor Area.
-- Navigateur : Data (12), Demos (31), Recipes (33), Tests (37, « not yet run »), Tutorials (5),
-  User (0). Pas de nœud *Library* quand il est vide. Un fichier `.gaml` déplié expose `Tags` et
-  `Experiment <nom> | Double-click to run`.
-- Vues ouvertes par défaut : Models, Interactive console (`gaml>`), Validation (« 0 errors,
-  42 warnings, 2 190 others »), Outline, Navigation, plus l'accueil « Select a model in the
-  navigator… », qui annonce les raccourcis New Ctrl+N, Documentation Ctrl+Shift+D et
+- Navigator: Data (12), Demos (31), Recipes (33), Tests (37, "not yet run"), Tutorials (5),
+  User (0). No *Library* node when it is empty. An expanded `.gaml` file exposes `Tags` and
+  `Experiment <name> | Double-click to run`.
+- Views open by default: Models, Interactive console (`gaml>`), Validation ("0 errors,
+  42 warnings, 2 190 others"), Outline, Navigation, plus the welcome page "Select a model in the
+  navigator…", which advertises the shortcuts New Ctrl+N, Documentation Ctrl+Shift+D and
   Show Key Assist Ctrl+Shift+L.
-- Barre d'état : bouton `MEM <n>%` (mémoire).
-- Console interactive : sans expérience lancée elle répond « No active experiment. Start an experiment
-  before evaluating a command. » ; `?distance_to` affiche la documentation de l'opérateur avec ses
+- Status bar: a `MEM <n>%` button (memory).
+- Interactive console: with no running experiment it answers "No active experiment. Start an
+  experiment before evaluating a command."; `?distance_to` prints the operator documentation with its
   signatures.
