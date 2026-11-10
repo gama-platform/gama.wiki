@@ -12,9 +12,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 4 |
 | SCREENSHOT NEEDED markers | 25 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 40 |
-| examined by a human or an agent | 65 |
-| still unchecked | 338 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 41 |
+| examined by a human or an agent | 80 |
+| still unchecked | 323 |
 
 ## Referenced but not in the repository
 
@@ -245,21 +245,21 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateBasicSpecies/connect_the_neighbors.png` | 574x567 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md |  |
 | `resources/images/manipulateBasicSpecies/green_and_red_species.png` | 568x568 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md |  |
 | `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md |  |
-| `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/12_creating_attribute_3.png` | 1919x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/13_check_and_save_modifications.png` | 1917x930 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/14_select_parks.png` | 1915x930 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/15_modify_lines.png` | 1917x928 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
-| `resources/images/manipulateOSMDatas/16_final_gama.png` | 1915x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md |  |
+| `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | screenshot of the OpenStreetMap web site, not of GAMA |
+| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/12_creating_attribute_3.png` | 1919x933 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/13_check_and_save_modifications.png` | 1917x930 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/14_select_parks.png` | 1915x930 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/15_modify_lines.png` | 1917x928 | unchecked | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
+| `resources/images/manipulateOSMDatas/16_final_gama.png` | 1915x933 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | the GAMA window still shows the Help menu and the green Experiment ready bar of the previous interface |
 | `resources/images/multiParadigmModeling/SI-split-results.png` | 1872x432 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-compartment.png` | 1254x212 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-equations.png` | 1566x720 | unchecked | DifferentialEquations.md |  |

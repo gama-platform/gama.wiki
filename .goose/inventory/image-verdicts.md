@@ -73,3 +73,18 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/installationAndLaunching/windows_high_dpi_override.png | ok | matches the sentence: Override high DPI scaling behavior checked, System selected |
 | resources/images/exploringModel/happy_people_vs_groups.png | ok | renamed from batch_experiment_result; the curve matches the parameter swept by the batch |
 | resources/images/exploringModel/three_simulations_permanent_plot.png | ok | three displays plus the permanent plot, exactly the experiment the page opens |
+| resources/images/manipulateOSMDatas/01_get_openstreetmap.png | ok | screenshot of the OpenStreetMap web site, not of GAMA |
+| resources/images/manipulateOSMDatas/02_quickosm_plugin.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/05_open_attributes.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/06_check_existing_fields.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/07_select_buildings.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/08_save_selected_features.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/09_field_calculator.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/10_creating_attribute_1.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/11_creating_attribute_2.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/12_creating_attribute_3.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/13_check_and_save_modifications.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/14_select_parks.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/15_modify_lines.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
+| resources/images/manipulateOSMDatas/16_final_gama.png | reshoot | the GAMA window still shows the Help menu and the green Experiment ready bar of the previous interface |
