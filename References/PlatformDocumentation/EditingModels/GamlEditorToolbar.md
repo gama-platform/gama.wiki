@@ -1,6 +1,6 @@
 # GAML Editor tools
 
-The GAML Editor provides some tools to make the editing easier, covering a lot of functionalities, such as tools for changes of visualization, tools for navigation through your model, tools to format your code, or also tools to help you to find the correct keywords to use in a given context. Some can be accessed directly from the toolbar on top of the editor, but most of the tools are available in the menu "Model", **that is only available when the GAML editor is active (i.e. when the modeler is editing the model)**.
+The GAML Editor provides some tools to make the editing easier, covering a lot of functionalities, such as tools for changes of visualization, tools for navigation through your model, tools to format your code, or also tools to help you to find the correct keywords to use in a given context. Some can be accessed directly from the toolbar on top of the editor, but most of the tools are available in the **Editor options** menu (the three dots at the right of that toolbar), **which is only available when the GAML editor is active (i.e. when the modeler is editing the model)**. It groups them in two submenus, _Presentation_ and _Edition_.
 
 ## Navigation tools in the editor
 
@@ -70,7 +70,7 @@ The second group of commands in the Model menu are used to search the correct wa
 
 The templates button is used to insert directly a code snippet in the current position of the cursor. Some snippets are already available, ordered by scope. You can custom the list of templates as much as you want, new templates can be added from the **Preferences** dialog.
 
-For example, if the modeler clicks on `Template` > `Species` > `grid` > `insert`, the following code is generated:
+Templates are proposed by content assist (`Ctrl+Space`) and by the templates contribution of the editor: when the modeler asks for the `grid` template in the body of a model, the following code is generated:
 ```
 grid name width:grid_w height:grid_h {
 
@@ -115,17 +115,17 @@ Some other tools are available in the contextual menu to help for the formatting
 
 Once an element selected, this command allows the modeler to rename it. All the occurrences of this element name will be altered. This is particularly useful in a model when we want to refactor the model: e.g. rename an attribute and that this modification to be taken into account in all the model code.
 
-### Source > Comment
+### Toggle Comments
 
 This command is used to comment a line (or a group of lines).
 
-### Source > Format
+### Format the text
 
 This useful feature re-indent automatically all your model.
 
 ## Mini-map
 
-The mini-map provides a view of the whole model in a very tiny font. It helps to have an overview of the model. The mini-map is a _View_ that needs to be shown, from the _View_ menu.
+The mini-map provides a view of the whole model in a very tiny font. It helps to have an overview of the model. It is toggled by **Show minimap** in the _Presentation_ submenu of the Editor options menu; it is also declared as a view, reachable from **Views > Show View...**.
 
 ![Show the mini-map view.](resources/images/editingModels/editor_open_mini_map.png)
 

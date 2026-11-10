@@ -4,19 +4,22 @@ The GAML Editor is a text editor that proposes several services to support the m
 
 ## Creating a first model
 
-Editing a model requires that at least one **project** is created in _User Models_. If there is none, right-click on _User Models_ and choose "New... > Gama Project..." (if you already have user projects and want to create a model in one of them, skip the next step).
+Editing a model requires that at least one **project** exists in the **User** category. If there is none, right-click on **User** and choose **New... > Project...** (if you already have user projects and want to create a model in one of them, skip the next step).
 
 ![Command to create a new GAMA project](resources/images/editingModels/general_new_project.png)
 
-A dialog is then displayed, offering you to enter the name of the project. You can also choose whether you want to create at the same time a first model file and if you want the project contains [test models](Writing_Tests). An error will be displayed if the project name already exists in the workspace, in which case you will have to change it. Two projects with similar names cannot coexist in the workspace (even if they belong to different categories).
+The "New GAMA Project" dialog is then displayed, offering you to enter the name of the project and, optionally, the **group** it should belong to in the User category. Two checkboxes let you ask for a first model file to be created right away (the default), and for the project to be **configured as a test project**, which places it in the `Tests` directory of the workspace and makes it appear in the Tests category rather than in User (see [test models](Writing_Tests)). An error is displayed if the project name already exists in the workspace, in which case you will have to change it. Two projects with similar names cannot coexist in the workspace (even if they belong to different categories).
 
 ![Choose the name of the new project.](resources/images/editingModels/general_new_project2.png)
 
-If you want to create a new model file in your project, navigate to it and right-click on it and on the command "New ...>". You have a choice between three kinds of file:
+If you want to create a new model file in your project, navigate to it, right-click on it and open the **New...** submenu. It offers, depending on the element you clicked on:
 
-* **Model file**: **to create a normal `.gaml` model file used to define your model.**
-* **Experiment file**: to create a file containing only an experiment on an existing model.
-* **Test experiment file**: to create [unit test experiment](Writing_Tests). It is typically used to define some unit test on a given model, to ensure its quality and prevent regression bugs.
+* **Model...**: **to create a normal `.gaml` model file used to define your model.**
+* **Test...**: to create a [unit test experiment](Writing_Tests). It is typically used to define some unit test on a given model, to ensure its quality and prevent regression bugs.
+* **File...** and **Folder...**: to add a plain resource (data file, image, include) or a folder to the project.
+* **Project...** and **Group...**: to create a new project, respectively a new group of projects, under the category you clicked on.
+
+An experiment written on its own, as a separate file that reuses an existing model, is created from the **File > New > Other...** entry, which opens the list of all the wizards available in the workspace.
 
 ![Choices of file types that can be created.](resources/images/editingModels/general_new_file.png)
 
@@ -52,7 +55,7 @@ In its initial state, a model is always in the _Functional_ state (when it is em
 
 ![Display of a model _InError_.](resources/images/editingModels/general_view_model_with_error.png)
 
-While the file is not saved, these errors remain displayed in the editor and nowhere else. If you save the file, they are now considered as "workspace errors" and get displayed in the "Syntax errors" view below the editor and explanation is available on the error icon in the GAML editor.
+While the file is not saved, these errors remain displayed in the editor and nowhere else. If you save the file, they are now considered as "workspace errors" and get displayed in the **Validation** view below the editor, and explanation is available on the error icon in the GAML editor.
 
 ![Information about errors are available in the GAML editor and in the Syntax errors view.](resources/images/editingModels/general_view_model_with_error_explanations.png)
 
@@ -80,7 +83,7 @@ Explore the different items present there, keeping in mind that these preference
 
 ## Additional information in the Editor
 
-You can choose to display or not some information in your Editor, from the Models menu available when the GAML editor is active.
+You can choose to display or not some information in your Editor, from the **Editor options** menu (the three dots at the right of the toolbar of the GAML editor), available when the GAML editor is active.
 
 ![Models Menu to access more options for the GAML editor.](resources/images/editingModels/general_models_edition_menu.png)
 

@@ -1,17 +1,23 @@
 # Preferences
 
-Various preferences are accessible in GAMA to allow users and modelers to personalize their working environment, runtime options and simulation displays. This section reviews the different preference tabs available in the current version of GAMA, as well as how to access the preferences and settings inherited by GAMA from Eclipse.
+Various preferences are accessible in GAMA to allow users and modelers to personalize their working environment, runtime options and simulation displays. The view is organised in eight tabs, from left to right: **Interface**, **Theme**, **Editors**, **Execution**, **Displays**, **Network**, **Data and Operators**, **Advanced**. Each tab gathers its preferences in named, collapsible groups; every line shows the label of the preference, its editor, and a small cross to remove it from the view, while its contextual menu gives the name to use to read or set it from GAML. The bottom of the window offers **Revert to defaults**, **Advanced...** (the preferences inherited by GAMA from Eclipse), **Import...**, **Export to GAML** and **Export to preferences**, plus **Cancel** and **Save**. This section reviews the tabs of the current version of GAMA, then the settings inherited from Eclipse.
 
-By default, the preferences specific to GAMA are shared, on the same machine and for the same user, among all the workspaces managed by GAMA. If you want your preferences to be workspace specific you have to turn `use_global_preference_store` preferences to false using [tags](#tags)
+By default, the preferences specific to GAMA are shared, on the same machine and for the same user, among all the workspaces **and all the installed versions** of GAMA: they are kept in the user preferences of the Java runtime (`HKCU\Software\JavaSoft\Prefs\gama` on Windows, `~/.java/.userPrefs` on Linux and macOS), not in the workspace. To get preferences that belong to a single installation, start GAMA with the Java flag `-Duse_global_preference_store=false` (see [tags](#tags)), which stores them in the configuration of that installation instead. This flag is a startup property read by `gama.dev.FLAGS`, not a preference: it cannot be changed from the preference view, nor from GAML.
 
 ## Manage preferences
 
 There is three different way to specify the preferences you want Gama to use. The first, and most intuitive way, is to open preference panel in the user interface of Gama. The second is to specify preferences within your model (global) using gaml syntax, like in this [example model code](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml). Last and least intuitive for modelers, is to use tags when launching Gama either from git or command line. The three methods are exposed below.
 
 ### Preferences panel
-To open the preferences dialog of GAMA, either click on the small "form" button on the top-left corner of the window or select "Preferences..." from the Gama, "Help" or "Views" menu depending on your OS.
+To open the preferences of GAMA, select **Preferences** from the **Support** menu, the last one on the right of the menu bar. The entry is the same on every operating system: GAMA ships its own preference view, which is not the Eclipse "Window > Preferences" dialog (the Eclipse preferences remain reachable from the **Advanced...** button at the bottom of that view).
 
-![Open the Preferences from the "Help" menu of the interface.](resources/images/preferences/pref_open_mac.png)
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_open_support_menu.png
+     Shows: the Support menu of GAMA 2026-11 opened, with the "Preferences" entry highlighted. The
+       previous illustration (pref_open_mac.png) came from a macOS installation and showed a "Help" menu
+       that no longer exists: capture the Support menu from the running application on the release
+       being documented and delete the macOS picture.
+     When the image is added, replace this comment with: ![The Support menu, which opens the preferences.](resources/images/preferences/pref_open_support_menu.png)
+-->
 
 ### Within model
 To modify one or several preferences for a specific execution of a model, one can use gaml references to the corresponding preferences and directly assigne the desired value. For instance, if you want your batch experiment to use all core when simulation are running in parallel, you can add this line to the `init` block of your model ``` gama.pref_parallel_simulations_all <- true; ```. The same can be done for every preferences. A non exhaustive list, with code example can be found [here](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml); while having the mouse pointer over preferences in the preference panel, display the associated name.
@@ -23,11 +29,7 @@ The last way to customize preferences attached to Gama is to use `tags`. Those a
 
 The Interface pane gathers all the preferences related to the appearance and behavior of the elements of the Graphical User Interface of GAMA.
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_interface_pane.png
-     Shows: Interface pane in Preferences. Capture it from the running application rather than linking to an
-       image hosted on another site.
-     When the image is added, replace this comment with: ![Interface pane in Preferences.](resources/images/preferences/pref_interface_pane.png)
--->
+![The Interface pane, with its groups Startup, Menus, Console, Simulations and Navigator.](resources/images/preferences/pref_interface_pane.png)
 
 * **Startup**
   * **Display welcome page**: if true, and if no editors are opened, the [welcome page](Launching#Welcome_Page) is displayed when opening GAMA.
@@ -64,11 +66,7 @@ The Interface pane gathers all the preferences related to the appearance and beh
 
 Most of the settings and preferences regarding editors can also be found in the [advanced preferences](#advanced-preferences).
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_editors_pane.png
-     Shows: Editors pane in Preferences. Capture it from the running application rather than linking to an
-       image hosted on another site.
-     When the image is added, replace this comment with: ![Editors pane in Preferences.](resources/images/preferences/pref_editors_pane.png)
--->
+![The Editors pane in Preferences.](resources/images/preferences/pref_editors_pane.png)
 
 * **Options**
   * **Show warning markers in the editor**: if false, the warning will only be available from the Validation View.
@@ -96,11 +94,7 @@ Most of the settings and preferences regarding editors can also be found in the 
 
 This pane gathers all the preferences related to the execution of experiments, memory management, the errors management, and the parallelism.
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_execution_pane.png
-     Shows: Execution pane in Preferences. Capture it from the running application rather than linking to an
-       image hosted on another site.
-     When the image is added, replace this comment with: ![Execution pane in Preferences.](resources/images/preferences/pref_execution_pane.png)
--->
+![The Execution pane in Preferences.](resources/images/preferences/pref_execution_pane.png)
 
 * **Experiments**: various settings regarding the execution of experiments.
   * **Auto-run experiments when they are launched**: see [this page](LaunchingExperiments#Running_Experiments_Automatically).
@@ -142,11 +136,7 @@ This pane gathers all the preferences related to the execution of experiments, m
 
 ## Displays
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_displays_pane.png
-     Shows: Displays pane in Preferences. Capture it from the running application rather than linking to an
-       image hosted on another site.
-     When the image is added, replace this comment with: ![Displays pane in Preferences.](resources/images/preferences/pref_displays_pane.png)
--->
+![The Displays pane, with its groups Presentation and Behavior of Graphical Display Views, Default Chart Properties, Default Rendering Properties and OpenGL Rendering Properties.](resources/images/preferences/pref_displays_pane.png)
 
 * **Presentation and Behavior of Graphical Display Views**
   * **Default layout of display views**: among [None, stacked, Split, Horizontal, Vertical]. When an experiment defines several displays, they are by default (layout None) opened in the same View. This preference can set automatically this layout. A `layout` statement can also be used in `experiment` to redefine programmatically the layout of display views.
@@ -191,11 +181,7 @@ This pane gathers all the preferences related to the execution of experiments, m
 
 These preferences pertain to the use of external libraries or data with GAMA.
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_data_and_operators_pane.png
-     Shows: The Data and Operators pane in Preferences. Capture it from the running application rather than linking to an
-       image hosted on another site.
-     When the image is added, replace this comment with: ![The Data and Operators pane in Preferences.](resources/images/preferences/pref_data_and_operators_pane.png)
--->
+![The Data and Operators pane in Preferences.](resources/images/preferences/pref_data_and_operators_pane.png)
 
 * **Http connections**
   * **Connection timeout (in ms)**: set the connection timeout when the model tries to access a resource on the web. This value is used to decide when to give up trying to connect to an HTTP server in case of absent response.
@@ -231,11 +217,7 @@ These preferences pertain to the use of external libraries or data with GAMA.
 
 These features have not been fully tested. Enable them at your own risks.
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_advanced_pane.png
-     Shows: The Advanced pane in Preferences. Capture it from the running application rather than linking to an
-       image hosted on another site.
-     When the image is added, replace this comment with: ![The Advanced pane in Preferences.](resources/images/preferences/pref_advanced_pane.png)
--->
+![The Advanced pane: graphics optimisations, Tests, features not fully tested and optimisations considered safe.](resources/images/preferences/pref_advanced_pane.png)
 
 The options of this pane are gathered in three groups, whose titles are displayed in the dialog: "These features have not been fully tested. Enable them at your own risks.", "These optimizations are considered safe" and "Various graphics optimizations to speed up displays and/or reduce memory usage. Some can produce visual oddities".* **Optimize spatial queries: add agents only when necessary in the quadtree (still experimental)*** **Use object pooling to reduce memory usage (still experimental)*** **Run tests in a separate headless process*** **Show test output in the UI console*** **Cast the elements of a container to its declared type**
 ## Manage preferences in GAML

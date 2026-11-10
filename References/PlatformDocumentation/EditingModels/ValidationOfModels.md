@@ -57,7 +57,7 @@ The last type of output of the semantic validation phase consists of a complete 
 ![Display of the document of the `create` inside the GAML editor.](resources/images/editingModels/validation_model_with_no_errors_and_hover.png)
 
 ## Changing the visual indicators
-The default visual indicators depicted in the examples above to report errors, warnings and information can be customized to be less (or more) intrusive. This can be done by choosing the "Preferences..." item of the editor contextual menu and navigating to "General > Editors > Text Editors > Annotations". There, you will find the various **markers** used, and you will be able to change how they are displayed in the editor's view. For instance, if you prefer to highlight errors in the text, you can change it here.
+The default visual indicators depicted in the examples above to report errors, warnings and information can be customized to be less (or more) intrusive. This can be done by choosing the "Preferences..." item of the editor contextual menu, then the **Advanced...** button at the bottom of the preference view, which opens the preferences inherited from Eclipse, and navigating to "General > Editors > Text Editors > Annotations". There, you will find the various **markers** used, and you will be able to change how they are displayed in the editor's view. For instance, if you prefer to highlight errors in the text, you can change it here.
 
 ![The way the markers are displayed can be changed in the Preferences.](resources/images/editingModels/validation_preferences_annotations.png)
 
@@ -86,6 +86,6 @@ This process is described by the information marker next to the redefinition.
 ## Cleaning models
 It may happen that the metadata that GAMA maintains about the different projects (which includes the various **markers** on files in the workspace, etc.) becomes corrupted from time to time. This especially happens if you frequently switch workspaces, but not only. In those (hopefully rare) cases, GAMA may report incorrect errors for perfectly legible files.
 
-When such odd behaviors are detected, or if you want to regularly keep your metadata in a good shape, you can clean all your project, by clicking on the button "Clear and validate all projects" (in the syntax errors view).
+When such odd behaviors are detected, or if you want to regularly keep your metadata in a good shape, you can clean and revalidate every project of the workspace with the **Clean and Validate All** command of the **File** menu.
 
 ![The cleaning and validation of all the models of the workspace can be forced from the Validation view.](resources/images/editingModels/validation_action_clean.png)

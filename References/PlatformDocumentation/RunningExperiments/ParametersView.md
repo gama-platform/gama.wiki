@@ -43,15 +43,15 @@ The model `Recipes > User Interaction > models > Parameters and Commands.gaml` e
 
 ## Modification of parameters values
 
-The modeler can modify the parameter values. After modifying the parameter values, you can reload the simulation by clicking on the top-right circular arrow button.
+The modeler can modify the parameter values. After modifying the parameter values, the experiment must be reloaded for the new values to be taken into account: use **Reload Experiment** (`Ctrl+R`) from the **Experiment** menu or from the toolbar of the perspective. The two arrows at the top right of the view only scroll between the parameter groups; the commands of the view live in the **More...** menu (the three dots) at its right.
 
 It is important to understand that modification of a parameter value is immediately taken into account in the simulation: **the value of the variable in the model is modified**. **BUT** the effect on the simulation will depend on the use of this variable in the model:
 
 * if the variable is used at initialization of the simulation (e.g. it contains the number of agents to be created), then a change of its value will not be visible in the simulation running as it is not used,
 * if the variable is used during the simulation (e.g. the pheromones evaporation rate in ants models), a change in the parameter view will have an impact on the simulation behavior.
 
-You can also add a new simulation to the old one, using those new parameters, by clicking on the top-right plus symbol button.
+You can also add a new simulation to the old one, using those new parameters, from **Add Simulation...** in the **More...** menu of the view (or from the **Agents** menu): the new simulation is started with the values currently displayed.
 
-If he wants to come back to the initial value of parameters, he can click on the top-right red curved arrow of the parameters view.
+If he wants to come back to the initial value of the parameters, he can use **Revert parameter values** in the **More...** menu of the view.
 
 ![Buttons in the Parameter View.](resources/images/runningExperiments/parameters_parameter_view_buttons.png)

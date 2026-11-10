@@ -138,3 +138,83 @@ d'observation.
 | E14 | `GamlEditorGeneralities.md` | « A model can be in four states … _Functional_ (grey), _Experimentable_ (green), _InError_ (red), _InImportedError_ (red) » | à vérifier sur le ruban de l'éditeur ; `@no_warning`, `#no_warning`… | confirmer visuellement, ajuster | ☐ |
 | E15 | `GamlEditorGeneralities.md` | EditBox / « Default theme of EditBox », lien `sourceforge.net/projects/editbox` | à vérifier dans le source (l'éditeur est xtext-based en 2026-11) ; lien externe à contrôler | garder/retirer selon le source | ☐ |
 | E16 | pages `editingModels/*` | images `![images/11.editor_preferences.png](…)` etc. (alt = chemin) | alt text non descriptif (5 occurrences dans cette page, 3 dans NavigatingWorkspace) | rédiger des alt text | ☐ |
+
+## 4. Phase 2 executee dans cette session
+
+Les ecarts ci-dessous ont ete corrigés dans le texte (commit « docs: align the platform pages with the
+2026-11 interface »). Chaque correction a ete prise pour source soit l'arbre d'accessibilite de
+l'application lancee, soit le source de `tmp/gama` (fichier:ligne indique), jamais la seule lecture d'une
+image.
+
+| # | page | correction |
+|---|---|---|
+| E1 | `Preferences.md` | remplace par une formulation juste : les preferences vivent dans les preferences utilisateur de la JVM (`HKCU\\Software\\JavaSoft\\Prefs\\gama`), donc **par utilisateur, toutes versions et tous espaces de travail confondus** ; `use_global_preference_store` est un **drapeau de demarrage** `-D…`, pas une preference |
+| — | `Preferences.md` | point d'entree corrige : **Support > Preferences** (la page renvoyait a un bouton « form » en haut a gauche et aux menus Gama/Help/Views) ; inventaire des huit onglets, des groupes repliables, des boutons du bas (Revert to defaults, Advanced..., Import..., Export to GAML, Export to preferences, Cancel, Save) ; les six marqueurs d'image remplaces par les captures des panneaux ; l'image macOS du menu Help devient un marqueur SCREENSHOT NEEDED |
+| E2 | `NavigatingWorkspace.md` | « Find model... » -> champ **Search...**, avec son comportement (filtre en direct, croix d'effacement, case **Only titles** du menu More...) |
+| E3 | `NavigatingWorkspace.md` | « Experiment buttons ... just click on it » -> nœuds `Experiment <name> \| Double-click to run`, double-clic, menu contextuel Run.../Set as startup.../Export as playable model... ; les experiences `virtual: true` ne sont pas listees |
+| E4 | `NavigatingWorkspace.md` | nœud Contents conditionne a la case **Model elements** du menu More... de la vue |
+| E5 | `NavigatingWorkspace.md` | « Update library » -> **Clean and update workspace...** (libelle reel du menu contextuel), + mention des deux questions au demarrage et de leur preference |
+| E6 | `NavigatingWorkspace.md` | pastilles : vert = valide sans erreur, rouge = erreurs de compilation, **jaune = etat pas encore evalue** (cas de Tests, « not yet run ») |
+| E7 | `NavigatingWorkspace.md` | disparition du vocabulaire « Models Library / Plugin Models / Users Models », remplace par les categories reelles |
+| E8 | `NavigatingWorkspace.md` | coquille « Impots » -> Imports |
+| E16 | `NavigatingWorkspace.md`, `GamlEditorGeneralities.md` | quatre textes alternatifs qui etaient des chemins de fichiers, remplaces par des descriptions |
+| E10 | `GamlEditorGeneralities.md` | « right-click on User Models ... New... > Gama Project... » -> categorie **User**, entree **New... > Project...** ; description complete du dialogue (champ **Group**, cases « Configure as a test project (located in the 'Tests' directory of the workspace) » et « Create a new model file ») |
+| E11 | `GamlEditorGeneralities.md` | les trois « kinds of file » corriges d'apres `NewMenuContribution.java:34-43` : **Model...**, **Test...**, **File...**, **Folder...**, **Project...**, **Group...** selon l'element clique ; l'experiment isole passe par File > New > Other... |
+| E12 | `GamlEditorGeneralities.md`, `ValidationOfModels.md` | « Syntax errors view » -> vue **Validation** |
+| E13 | `GamlEditorGeneralities.md`, `GamlEditorToolbar.md` | menu « Model » inexistant -> **Editor options** (trois points de la barre de l'editeur), sous-menus Presentation et Edition (`EditorToolbar.java:144,169,229`) |
+| — | `GamlEditorToolbar.md` | `Template > Species > grid > insert` remplace par la realite des gabarits (`templates.xml:24-26`, un seul contexte `gaml.compiler.Gaml.Model`) ; `Source > Comment` -> **Toggle Comments** (`gama.ui.editor/plugin.xml:303`) ; `Source > Format` -> **Format the text** ; mini-map activee par Show minimap, pas par un menu View |
+| — | `ParametersView.md` | les trois « top-right button » (reload, +, fleche rouge) n'existent pas : la vue n'a que deux fleches de navigation entre groupes et un menu **More...** (`ExperimentParametersView.java:352-377`) ; recharger = Reload Experiment (Ctrl+R), ajouter = **Add Simulation...** (`SimulationsMenu.java:62`), reinitialiser = **Revert parameter values** |
+| — | `ValidationOfModels.md` | « Clear and validate all projects » (inexistant) -> **File > Clean and Validate All** ; le chemin « General > Editors > Text Editors > Annotations » est passe par le bouton **Advanced...** |
+| — | `InteractiveConsole.md` | l'attachement a la simulation s'affiche **dans le corps** de la console (`Interacting with simulation Simulation 0` / `Interacting with platform gama`), pas dans l'en-tete ; le rappel des trois entrees est une **infobulle** de la ligne d'invite + l'entree Console help ; le message d'absence d'experience commence par `> ` ; `?keyword` fonctionne sans experience |
+
+## 5. Restant a faire, et pourquoi
+
+### Captures
+
+| lot | etat | bloque parce que |
+|---|---|---|
+| `menuCommand_toolbar_running_with_info*.png`, `..._with_delay.png`, `..._with_info_multi_simu.png` | non repris | l'infobulle de la pastille d'etat n'est pas declenchable de facon reproductible (les evenements de survol ne produisent pas de fenetre d'infobulle, et `cap.ps1` active la fenetre, ce qui la dissipe) ; le curseur de delai ne s'illustre qu'avec sa valeur visible |
+| `menuCommand_toolbar_instantiating_agents.png`, `..._building_outputs.png` | non repris | etats de chargement de quelques centaines de millisecondes ; le texte a capter a ete verifie dans l'arbre (« Initializing simulations / Instantiating agents / Building the cells of the grid / Creating the agents of ant_grid / Initializing the agents of ant_grid ») mais l'image demande une course contre le rafraichissement |
+| `launch_editor_*.png`, `launch_button_switch.png`, `launch_navigator_launch.png`, `launch_prefs_auto_run.png`, `launch_run_several_simulations.png` | non repris | page LaunchingExperiments : le code montre encore `type: memorize` alors que la facette est `record:` (verifie dans `Ant Foraging.gaml`, `experiment Record parent: Classic record: true {}`) |
+| `inspectMonitor_*.png` | non repris (les versions macOS restent publiees) | demandent l'inspecteur d'agent puis la navigation en tableau ; l'inspecteur ne propose toujours **aucun** bouton de commande utilisateur (voir interface-state.md), ce que le texte doit dire |
+| `batch_*.png` | non repris | il faut un veritable `experiment ... type: batch` (projet `Recipes/Define Batch Experiments`) ; la capture prise par erreur a ete annulee, elle montrait la vue Errors |
+| `displays_java2D_more_commands.png` | non repris | menu contextuel d'un display sous le curseur : le clic droit reel sur un agent doit etre positionne au pixel, a refaire avec `ptr.ps1 -Click -Button right` |
+| `navigator_error.png`, `navigator_uses_non_correct_paths.png`, `navigator_user_expanded.png`, `navigator_menu_*`, `navigator_close_result.png`, `navigator_delete_dialog.png`, `navigator_imports.png` | non repris | necessitent un projet utilisateur (cree puis annule pendant la session : le wizard « New GAMA Project » a ete verifie, ses champs sont documentes en §2) ; a chainer en une session de captures |
+| `changews_*`, `import_*` | non repris | dialogues de changement d'espace de travail et d'import ; chaque passage par Switch Workspace redemarre GAMA, ce qui coute l'etat de navigation |
+| `Installation/*`, `installationAndLaunching/*`, `splashscreens/*` | non repris | captures de l'installeur, du demarrage macOS/Linux et des splash screens : hors de portee d'une application GAMA deja installee sur ce poste |
+| `developingGAMA/*` (18 marqueurs), `preferences` Eclipse | non repris | captures d'**Eclipse**, pas de GAMA (decision D5 du TODO) |
+| ~300 images jamais examinees | non revues | volume : chaque image demande de rejouer son modele ; la revue visuelle systematique reste a planifier (T6) |
+
+### Problemes rencontres en parcourant la doc et l'application
+
+1. **Bug GAMA (a signaler aux developpeurs), constate en executant un modele du catalogue** :
+   l'experience `3 Simulations` de `Demos/Ants (Foraging and Sorting)/models/Ant Foraging.gaml` leve, des le
+   cycle 0, `java.lang.ClassCastException: class java.lang.Boolean cannot be cast to class
+   gama.api.gaml.expressions.IExpression` dans la reflex `drop` de `ant` appliquee a l'espece engendree
+   `ants_model`, avec la trace `GamlAdditions.lambda$509(GamlAdditions.java:676)` /
+   `BinaryOperator._value(BinaryOperator.java:150)` et la ligne finale « when applying the and operator on
+   false and true ». La vue Errors l'affiche « Cycle 0: Java error: wrong casting ». Le modele est livre avec
+   GAMA et la page `MenusAndCommands.md` s'y appuie : ses captures d'execution sont donc a reprendre quand le
+   modele sera repare.
+2. **Bug GAMA** : `NullPointerException ... URI.isPlatformResource() because "resourceURI" is null` dans
+   `GamlEditor.lambda$2` (GamlEditor.java:696) a la restauration d'un editeur dont la ressource a disparu
+   (dialogue « Multiple problems have occurred », ligne « Editor refresh ») ; `Views > Reset Perspective`
+   annonce qu'il oublie les editeurs mais ne le fait pas.
+3. **Defaut de l'interface** : la pastille d'etat de l'experience tronque son texte
+   (« Simulation 2: 0 cycle elapsed [00:00:00] (3 threa... ») alors que le menu deroulant a cote laisse
+   penser qu'il est repliable ; aucune des captures possibles ne montre le cycle, le temps simule, la duree
+   moyenne et le total annonces par `MenusAndCommands.md`.
+4. **Defaut de la doc** : `Preferences.md` faisait croire que les panneaux documentes (Interface, Editors,
+   Execution, Displays, Data and Operators, Advanced) etaient toute la fenetre ; il y a **huit** onglets, et
+   les deux absents de la page — **Theme** et **Network** — contiennent des reglages qui changent le rendu
+   (theme clair/sombre, fonds personnalises) et le mode serveur. La page n'existe toujours pas pour ces deux
+   onglets : les captures sont fournies, le texte reste a ecrire.
+5. **Defaut de la doc** : les preferences `pref_navigator_display_*` (« Metadata », « Hidden files », « Model
+   elements », « Plugin », « Modification date ») sont declarees `.hidden()` dans le code : elles ne sont
+   accessibles que par le menu More... de la vue, ce qu'aucune page ne disait alors que le nœud Contents en
+   depend.
+6. **Hygiene du depot** : `resources/images/preferences/pref_open_mac.png` n'est plus reference par aucune
+   page depuis cette session (elle montrait un menu Help supprime) ; `oscheck.ps1` reste inutilisable au
+   premier lancement d'une session (types WinRT non resolus) et le harnais de cette session refuse le parametre
+   `actions` de `hybridcomputeruse__GUI` ainsi que l'objet `query` de `AX find`, ce qui contraint a
+   `observe` + `ptr.ps1`.

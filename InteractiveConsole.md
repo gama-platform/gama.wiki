@@ -5,7 +5,7 @@ GAMA ships a view called _Interactive console_, recognisable to its `gaml>` prom
 
 ![The interactive console evaluating an expression and displaying the documentation of an operator.](resources/images/runningExperiments/interactive-console.png)
 
-The view is available from **Views > Show View...**. It states on its header which simulation it is currently attached to, and the prompt line reminds the three available inputs: an expression to evaluate, `?keyword` to look up documentation, and the arrow keys to browse the history.
+The view is available from **Views > Show View...**. When it is attached to a running experiment, it prints a first line naming that experiment (`Interacting with simulation Simulation 0`); without any experiment it interacts with the platform itself (`Interacting with platform gama`). The reminder of the three available inputs - an expression to evaluate, `?keyword` to look up documentation, and the arrow keys to browse the history - is not printed in the view but given as a tooltip on the prompt line, and in the **Console help** entry of the menu of the view.
 
 ## Evaluating an expression
 
@@ -20,8 +20,10 @@ The computation is performed by the platform, with access to the agents, the spe
 
 ```
 gaml> 1 + 2 * 3
-No active experiment. Start an experiment before evaluating a command.
+> No active experiment. Start an experiment before evaluating a command.
 ```
+
+The `?keyword` form keeps working in that situation: the documentation is read from the compiler, not from a running agent.
 
 ## Looking up the documentation
 

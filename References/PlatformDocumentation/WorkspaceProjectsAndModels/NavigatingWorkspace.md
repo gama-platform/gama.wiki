@@ -6,7 +6,7 @@ All the models that you edit or run using GAMA are accessible from a central loc
 
 ## Status of projects and models
 
-All the projects and models have an icon with a red or green circle on it. This eases to locate models containing **compilation errors** (red circle) and projects that have been successfully validated (green circle).
+Projects and models are drawn with their category icon over which a small coloured circle reports the state of their validation: a **green** circle means the file was validated without error, a **red** circle means it contains **compilation errors**. Categories carry the same circle to summarise their content, and may also show a **yellow** one, which means the state is simply unknown yet: this is what the Tests category displays, labelled "not yet run", until its tests have been run at least once (see [ValidationOfModels](ValidationOfModels)).
 
 ![Projects with and without errors.](resources/images/workspaceProjectsAndModels/navigator_error.png)
 
@@ -34,11 +34,11 @@ Model files, although it is by no means mandatory, usually reside in a sub-folde
 
 ![Classical architecture of a project.](resources/images/workspaceProjectsAndModels/navigator_user_expanded.png)
 
-It may happen, on some occasions, that the library of models is not synchronized with the version of GAMA that uses your workspace. This is the case if you use different versions of GAMA to work with the same workspace. In that case, it is required that the library be manually updated. This can be done using the "Update library" item in the contextual menu.
+It may happen, on some occasions, that the library of models is not synchronized with the version of GAMA that uses your workspace. This is the case if you use different versions of GAMA to work with the same workspace. In that case, it is required that the library be manually updated. This can be done using the **Clean and update workspace...** item of the contextual menu (on a category or on a project), which rebuilds the links to the models shipped by the current installation. GAMA also asks, on startup, before rebuilding a corrupted workspace or using a workspace created by another version; both questions can be turned off in the preferences (**Support > Preferences**, Interface pane, group Startup).
 
 ![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
-To look up for a particular model in the library, users can use the "Find model..." search bar, which allows looking for models by their title (for example, models containing "BDI" in the example below).
+To look up a particular model in the library, users can type in the **Search...** field placed above the navigator. The tree is filtered as you type, keeping the projects and the models whose name (or tag) matches, and expands what it keeps. A cross in the field clears the filter. By default the search looks only at titles; uncheck **Only titles** in the **More...** menu of the view (`...`, at the right of the field) to search inside the source of the models as well.
 
 ![Search for models containing BDI in their name.](resources/images/workspaceProjectsAndModels/navigator_menu_search.png)
 
@@ -48,7 +48,7 @@ Each model is presented as a node in the navigation workspace, including _Experi
 
 ![All the information available from the model node.](resources/images/workspaceProjectsAndModels/navigator_inspect_model.png)
 
-* **Imports**: The node _Impots_ lists all the model files that are imported in the current model.
+* **Imports**: The node _Imports_ lists all the model files that are imported in the current model.
 
 ![_Imports_ node lists all the imported models.](resources/images/workspaceProjectsAndModels/navigator_imports.png)
 
@@ -61,24 +61,24 @@ Each model is presented as a node in the navigation workspace, including _Experi
 
 ![List of the tags describing the model.](resources/images/workspaceProjectsAndModels/navigator_tags.png)
 
-* **Contents**: The node _Contents_ describes the tree of all the elements in the model. It is similar to the Overview view.
+* **Contents**: The node _Contents_ describes the tree of all the elements in the model, as the _Outline_ view does. It is not displayed by default: check **Model elements** in the **More...** menu of the view (`...`, at the right of the search field) to have it appear, along with the experiments read from the model itself rather than from its header.
 
-* **Experiment button **: Experiment buttons are present if your model contains experiments (it is usually the case !). To run the corresponding experiment, just click on it. To learn more about running experiments, jump into this [section](LaunchingExperiments).
+* **Experiment nodes**: one node named `Experiment <name> | Double-click to run` is present for each experiment of the model that can be run (experiments declared `virtual: true` are not listed; they only serve as parents). The label states how to launch it: **double-click** on the node (a single click only selects it) to start the experiment, which switches to the simulation perspective. The contextual menu of the node offers the same command (**Run...**), together with **Set as startup...** and **Export as playable model...**. To learn more about running experiments, jump into this [section](LaunchingExperiments).
 
 ![Experiment buttons that can launch experiments from the Navigator.](resources/images/workspaceProjectsAndModels/navigator_experiments.png)
 
 ## Moving Models Around
-Model files, as well as resources, or even complete projects, can be moved around between the "Models Library"/"Plugin Models" and "Users Models" categories, or within them, directly in the _Navigator_. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the "Models Library", can perfectly be copied and then pasted in a project in the "Users Model". This local copy in the workspace can then be further edited by the user without altering the original one.
+Model files, as well as resources, can be moved around between the categories of the _Navigator_ (Data, Demos, Recipes, Tests, Tutorials, User), or within them. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the Demos category, can perfectly be copied and then pasted in a project of the User category. This local copy in the workspace can then be further edited by the user without altering the original one.
 
 ![Copy and paste a model anywhere in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png)
 
 ## Closing and Deleting Projects
 Users can choose to get rid of old projects by either **closing** or **deleting** them. Closing a project means that it will still reside in the workspace (and be still visible, although a bit differently, in the _Navigator_) but its model(s) won't participate to the build process and won't be displayable until the project is opened again.
 
-![images/navigator_menu_close.png](resources/images/workspaceProjectsAndModels/navigator_menu_close.png)
-![images/navigator_close_result.png](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
+![The contextual menu of a project in the navigator, from which the project can be closed.](resources/images/workspaceProjectsAndModels/navigator_menu_close.png)
+![A closed project in the navigator: its icon is greyed out and its models are no longer built.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
 
 **Deleting** a project must be invoked when the user wants this project to not appear in the workspace anymore (unless that is, it is [imported](ImportingModels) again). Invoking this command will effectively make the workspace "forget" about this project, and this can be further doubled with a deletion of the project's resources and models from the filesystem.
 
-![images/navigator_menu_delete.png](resources/images/workspaceProjectsAndModels/navigator_menu_delete.png)
-![images/navigator_delete_dialog.png](resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png)
+![The contextual menu of a project in the navigator, from which the project can be deleted.](resources/images/workspaceProjectsAndModels/navigator_menu_delete.png)
+![The dialog asking whether the project should also be removed from the file system.](resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png)

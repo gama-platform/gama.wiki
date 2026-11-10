@@ -89,3 +89,22 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/manipulateOSMDatas/15_modify_lines.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
 | resources/images/manipulateOSMDatas/16_final_gama.png | reshoot | the GAMA window still shows the Help menu and the green Experiment ready bar of the previous interface |
 | resources/images/multiParadigmModeling/euler_discrete_and_continuous.png | ok | two stacked S/I/R plots, the upper one stepped, the lower one continuous, as the page says |
+| resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | 2026-11 light theme, six categories with their explanation and counters, nothing selected (replaces the dark capture where the Models pane was a strip) |
+| resources/images/workspaceProjectsAndModels/navigator_first.png | ok | full window, red box around the Models view; welcome page, console at gaml>, MEM indicator |
+| resources/images/workspaceProjectsAndModels/navigator_menu_search.png | ok | filter field filled with 'bdi', tree restricted to the matching projects and models, cross to clear visible |
+| resources/images/workspaceProjectsAndModels/navigator_inspect_model.png | ok | Ant Foraging.gaml expanded: Uses (4 resources), Tags (9), five 'Experiment <name> | Double-click to run' nodes |
+| resources/images/workspaceProjectsAndModels/navigator_tags.png | ok | Tags node expanded, each tag followed by 'Double-click to search' |
+| resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Uses node with ant.png/ant.svg/fire-ant.obj/soil.jpg and their relative paths |
+| resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | the five experiment nodes with their run icon; not buttons, and the label says double-click |
+| resources/images/runningExperiments/menuCommand_toolbar.png | ok | 2026-11 experiment toolbar: pencil, green status pill 'Simulation 2: 0 cycle elapsed [00:00:00] (3 threa...' with its dropdown, run, step, cycle-delay slider, reload, step back, close (replaces macOS GAMA 1.8) |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | ok | same toolbar paused after 1 cycle; status pill text is truncated by the widget itself |
+| resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Parameters view of the '3 Simulations' experiment: header 'Parameters for simulation Simulation 2', groups Environment and Population, Signals, the two group arrows and the More... menu |
+| resources/images/preferences/pref_interface_pane.png | ok | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
+| resources/images/preferences/pref_theme_pane.png | ok | new: Theme tab (never documented until now) |
+| resources/images/preferences/pref_editors_pane.png | ok | new: Editors tab |
+| resources/images/preferences/pref_execution_pane.png | ok | new: Execution tab |
+| resources/images/preferences/pref_displays_pane.png | ok | new: Displays tab, groups Presentation and Behavior..., Default Chart Properties, Default Rendering Properties, OpenGL Rendering Properties |
+| resources/images/preferences/pref_network_pane.png | ok | new: Network tab (never documented until now) |
+| resources/images/preferences/pref_data_and_operators_pane.png | ok | new: Data and Operators tab |
+| resources/images/preferences/pref_advanced_pane.png | ok | new: Advanced tab, groups graphics optimisations, Tests, not fully tested, considered safe |
+| resources/images/preferences/pref_open_mac.png | a_supprimer | macOS capture showing a 'Help' menu that 2026-11 no longer has; replaced in Preferences.md by a screenshot-needed marker for the Support menu |
