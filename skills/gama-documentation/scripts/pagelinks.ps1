@@ -4,7 +4,7 @@ $root = $Root
 $names = @{}
 $paths = @{}
 foreach ($f in Get-ChildItem -Path $root -Recurse -Filter *.md) {
-  if ($f.FullName -like '*\tmp\*' -or $f.FullName -like '*\.git\*' -or $f.FullName -like '*\.goose\*') { continue }
+  if ($f.FullName -match '\\(tmp|\.git|\.goose|\.claude|skills\\gama-documentation)\\') { continue }
   $rel = ($f.FullName.Substring($root.Length + 1) -replace '\\', '/')
   $names[$f.BaseName] = $true
   $paths[$rel] = $true
@@ -12,7 +12,7 @@ foreach ($f in Get-ChildItem -Path $root -Recurse -Filter *.md) {
 }
 $bad = @{}
 foreach ($f in Get-ChildItem -Path $root -Recurse -Filter *.md) {
-  if ($f.FullName -like '*\tmp\*' -or $f.FullName -like '*\.git\*' -or $f.FullName -like '*\.goose\*') { continue }
+  if ($f.FullName -match '\\(tmp|\.git|\.goose|\.claude|skills\\gama-documentation)\\') { continue }
   $rel = $f.FullName.Substring($root.Length + 1)
   if ($f.Name -like 'Operators*' -or $f.Name -eq 'Statements.md') { continue }
   [string[]]$lines = [System.IO.File]::ReadAllLines($f.FullName, $enc)

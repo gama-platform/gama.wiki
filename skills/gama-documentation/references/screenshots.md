@@ -1,6 +1,6 @@
 # Screenshots of GAMA 2026-11  Reference for the [gama-documentation skill](../SKILL.md): environment, driving the interface, capturing, and verifying images without eyes. Load this file when that part of the job is in front of you; you do not need the other references. 
 
-All paths below are relative to this skill folder (`.goose/skills/gama-documentation/`). The helper scripts live in `scripts/`. The validators walk the repository, so run them with the working directory set to the repository root.
+All paths below are relative to this skill folder (`skills/gama-documentation/`). The helper scripts live in `scripts/`. The validators walk the repository, so run them with the working directory set to the repository root.
 
 ## B. Screenshots
 
@@ -94,7 +94,7 @@ keyboard:
 
 ### B.5 Taking the images
 
-Three scripts (in `tmp/`, outside the repository):
+Three helpers (in `scripts/`):
 
 ```
 # window, client area (no window borders) -> the default choice
@@ -103,8 +103,8 @@ powershell -File scripts/cap.ps1 -Title "<title or fragment>" -Out <out.png> -Cl
 # (without -ClientOnly the window frame is included: avoid)
 
 # an open drop-down: captures the #32768 window at its exact size
-powershell -File scripts/capmenu.ps1 -Out tmp/menu-file.png
-powershell -File scripts/capmenu.ps1 -Out tmp/menu-file.png -List # geometry of every open menu
+powershell -File scripts/capmenu.ps1 -Out <out.png>
+powershell -File scripts/capmenu.ps1 -Out <out.png> -List  # geometry of every open menu
 
 # cropping + annotation (box / arrow) of a capture
 powershell -File scripts/imgops.ps1 -In src.png -Out dst.png -X 120 -Y 80 -W 900 -H 500
@@ -134,11 +134,11 @@ Practical rules:
 powershell -File scripts/fence2.ps1         # balanced code fences          -> problems: 0
 powershell -File scripts/pagelinks.ps1      # internal links to pages       -> BROKEN PAGE LINKS: 0
 powershell -File scripts/imgs.ps1           # referenced images exist       -> MISSING_IMAGE_REFS: 0
-powershell -File scripts/validatelinks.ps1  # blob/tree links against tmp/gama
+powershell -File scripts/validatelinks.ps1 -Clone <gama-checkout>  # links into the source
 powershell -File scripts/audit.ps1          # announcements, "upcoming", versions, TOCs, emojis
 powershell -File scripts/sweep2.ps1         # bold labels, marketing words
 powershell -File scripts/emoji.ps1          # emojis / characters outside the BMP
-git status --short                      # clean; tmp/ never tracked (git ls-files tmp -> nothing)
+git status --short                      # clean working tree
 ```
 
 ### B.7 Known defects not to repeat
@@ -152,7 +152,7 @@ git status --short                      # clean; tmp/ never tracked (git ls-file
 ### B.8 Verifying an image without eyes
 
 The model has no vision here: a PNG cannot be read back. Never publish an image whose content was not
-checked by another channel. Three complementary scripts, all in `tmp/`:
+checked by another channel. Three complementary scripts, all in `scripts/`:
 
 ```
 # OCR of a whole image (Windows.Media.Ocr through WinRT, nothing to install)

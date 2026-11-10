@@ -10,7 +10,15 @@ foreach ($f in $files) {
     $found = @()
     for ($j = 0; $j -lt $l.Length; $j++) {
       $c = [int]$l[$j]
+      if ($c -ge 0xD800 -and $c -le 0xDBFF -and $j -lt $l.Length - 1) {
+        $lo = [int]$l[$j + 1]
+        if ($lo -ge 0xDC00 -and $lo -le 0xDFFF) {
+          $c = 0x10000 + (($c - 0xD800) * 0x400) + ($lo - 0xDC00)
+          $j++
+        }
+      }
       if ($cps -contains $c) { $found += ('U+' + $c.ToString('X4')) }
+      elseif ($c -gt 0xFFFF) { $found += ('ASTRAL U+' + $c.ToString('X4')) }
       elseif ($c -ge 0xD800 -and $c -le 0xDBFF) {
         $hi = $c; $lo = 0xDC00
         if ($j + 1 -lt $l.Length) { $lo = [int]$l[$j + 1] }

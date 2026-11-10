@@ -28,7 +28,7 @@ Every claim about the interface, a path or an element name must be checked:
 |---|---|
 | Menu names, item order, view names | the running application (side B), through the accessibility tree |
 | Navigator categories and their content | `gama.workspace/.../ProjectCategory.java` + `gama.ui.navigator/plugin.xml` **and** the application (an empty category may be hidden) |
-| Path of a model | `tmp/gama/gama.library/models/<Category>/<Project>/models/<File>.gaml`, exact case |
+| Path of a model | `<gama-checkout>/gama.library/models/<Category>/<Project>/models/<File>.gaml`, exact case |
 | Keyword, facet, operator, statement type | the sources (`@operator`/`@statement`/`@facet`, `IKeyword`) or the generated pages |
 | A GAML syntax in an example | a real library model that uses it |
 | An experiment facet, present or removed (e.g. `record:`, no more `type: memorize`) | `GamlAdditions.java`, `ExperimentSpecies.java`, the validators |
@@ -63,13 +63,13 @@ Report the fix to the generator and list it in the inventory.
 ### Repository hygiene
 
 - Group commits by nature: versions, links, model paths, prose, assets, new page.
-- `git add -u <paths>` or `git add <paths>` - **never** `git add -A` (`tmp/` must stay untracked; it
-  is excluded through `.git/info/exclude`).
+- Stage explicit paths. `git add -u <path>` does not stage a new file: after adding an image, check
+  `git ls-files <image>` or `git status --porcelain`, so that no page points at a file nobody pushed.
 - Before pushing, the validator series (section B.6) must be at zero.
 - The wiki files are CRLF. A multi-line `before` block in an editing tool usually fails to match on
   them: anchor on a single line, or edit through a PowerShell script that reads with
   `[IO.File]::ReadAllText`, replaces with `[regex]` on distinctive anchors, and writes back UTF-8
-  without BOM keeping the file's own line separator (see `tmp/fix_uc.ps1`, `tmp/fix_menus.ps1`).
+  without BOM keeping the file's own line separator : use `scripts/mdedit.ps1`, which refuses to write unless the number of matches is as expected.
 - `git add -u <path>` only stages files that Git already tracks: a brand new image stays untracked and
   the commit then references a file that is not in the repository, while `scripts/imgs.ps1` still reports
   zero (it looks at the disk, not at Git). After adding an image, check `git status --porcelain` shows

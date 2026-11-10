@@ -1,7 +1,7 @@
 $root = (Get-Location).Path
 $gen = '^(Operators|Statements|BuiltIn|DataTypes|FileTypes|UnitsAndConstants|Exhaustive-list)'
 # agent tooling files quote the forbidden phrasings as examples: they are not documentation pages
-$files = Get-ChildItem -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch '\\tmp\\' -and $_.FullName -notmatch '\\\.git\\' -and $_.FullName -notmatch '\\\.goose\\' -and $_.FullName -notmatch '\\\.claude\\' -and $_.Name -notmatch '^(AGENTS|CLAUDE)\.md$' }
+$files = Get-ChildItem -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch '\\tmp\\' -and $_.FullName -notmatch '\\\.git\\' -and $_.FullName -notmatch '\\\.goose\\' -and $_.FullName -notmatch '\\\.claude\\' -and $_.FullName -notmatch '\\skills\\gama-documentation\\' -and $_.Name -notmatch '^(AGENTS|CLAUDE)\.md$' }
 $pats = @(
   '(?i)\bupcoming\b', '(?i)\bcoming soon\b', '(?i)in a (future|next|future) version', '(?i)will be (available|released|added)',
   '(?i)not (yet )?released', '(?i)under development', '(?i)\bsoon\b', '(?i)next release', '(?i)future release',
