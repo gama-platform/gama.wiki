@@ -31,7 +31,7 @@ Each display provides several buttons to manipulate the display (from left to ri
 * **Toggle fullscreen ESC**: when pressed, the current view will be displayed in fullscreen. To exit this mode, press `ESC` key.
 * **Browse through all displayed agents**: when pressed [a browse view will be open](InspectorsAndMonitors#agent-browser). Only the species displayed can be browsed.
 
-![Java2D display.](resources/images/runningExperiments/displays_java2D_more_commands.png)
+![The contextual menu of a display, with the entries of the Presentation submenu: Toggle overlay, Toggle toolbar, Background.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
 In addition to these commands, the contextual menu on the display provides three more commands (in "Presentation"):
 

@@ -131,7 +131,7 @@ experiment expe type: gui {
 
 During the execution, the command can be reached from two places:
 
-* A right-click in a display. The pop-up menu contains an entry for the agent that has been clicked, or **World** when the click falls on empty ground. That entry opens the menu of the agent, where the commands defined for its species are listed, each of them preceded by the word "Apply", together with **Inspect**, **Focus on all displays**, **Highlight on all displays** and **Kill**.
+* A right-click in a display. The pop-up menu always contains **Presentation** and the **World**. When agents lie under the cursor, it also contains **Browse agents...** and, under a heading **Agents**, one entry for each of them: clicking a point where two agents overlap offers therefore two entries, named after the species and the index of the agent (`cell83`, `cell322`). Each of those entries opens the menu of the agent, where the commands defined for its species are listed, each of them preceded by the word "Apply", together with **Inspect**, **Focus on all displays**, **Highlight on all displays**, **Focus on this display** and **Kill**.
 
 ![User commands in the agent pop-up menu](resources/images/definingGUIExperiment/user_command_inside_species2.png)
 
