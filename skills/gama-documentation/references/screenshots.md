@@ -198,6 +198,22 @@ powershell -File scripts/uirect2.ps1 -MinW 300 -MinH 150    # -DumpAll, or -Name
   miss a version marker, so a capture you have seen to be old may still be missing from the report, and
   the `no-gama-title` count is dominated by legitimate crops. Build the work list with it, then look at
   the pictures before deciding anything about an image.
+- `scripts/imageinventory.py` is the register of everything that must be true about the illustrations.
+  Run it from the repository root:
+
+  ```
+  python scripts/imageinventory.py --verdicts .goose/inventory/image-verdicts.md \
+         --oscheck <output of oscheck.ps1> --out .goose/inventory/image-register.md
+  ```
+
+  It reports, per image: the pages that reference it, its pixel size, whether it is referenced but
+  absent, present but referenced by nothing, hotlinked from another site instead of being stored in
+  `resources/images`, and whether anyone has looked at it. Two files come out of it and both are kept
+  under version control: the register (`.goose/inventory/image-register.md`, regenerated, never edited
+  by hand) and the verdicts (`.goose/inventory/image-verdicts.md`, the list of what was concluded and
+  why, edited by hand). Verdicts are the memory of the review: an image absent from that table has not
+  been examined, and the summary line `still unchecked` says how much of the work is left. Anything
+  under `.goose/` is a dot folder, so it is tracked in git without becoming a published wiki page.
 - MSAA (`oleacc` / `AccessibleObjectFromWindow`) returns `E_NOINTERFACE` on this application: do not
   retry that route.
 - In a `cmd` chain, `timeout /t` fails ("input redirection is not supported"); wait with

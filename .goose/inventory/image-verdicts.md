@@ -1,0 +1,56 @@
+# Verdicts on the wiki illustrations
+
+Human/agent verdicts per image, merged by `scripts/imageinventory.py --verdicts`. One row per image
+already looked at; anything absent from this table has **not** been examined and must be opened.
+
+Verdicts: `ok` (current interface, correct framing, illustrates its text), `reshoot` (must be captured
+again), `review` (needs a decision), `delete` (no page references it), `missing` (referenced, absent).
+
+| image | verdict | note |
+|---|---|---|
+| resources/images/runningExperiments/menuCommand_menu_experiment.png | ok | 2026-11, eight entries with accelerators, matches the AX tree |
+| resources/images/runningExperiments/menuCommand_menu_agents.png | ok | Actions, Inspect experiment, Browse simulations..., Simulation 0 |
+| resources/images/runningExperiments/menuCommand_menu_agents_individual.png | ok | menu of the simulation agent; caption corrected in 053c367 |
+| resources/images/runningExperiments/menuCommand_menu_agents_user_command.png | ok | individual agent menu with Apply change color / Apply change shape |
+| resources/images/definingGUIExperiment/user_command_inside_species2.png | ok | two-level pop-up menu of a display, agents visible |
+| resources/images/runningExperiments/display_java2D.png | ok | Java2D display, recent Windows capture |
+| resources/images/runningExperiments/displays_opengl.png | ok | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
+| resources/images/runningExperiments/displays_fullscreen_toolbar.png | ok | fullscreen with experiment and display toolbars at the bottom |
+| resources/images/runningExperiments/menuCommand_toolbar.png | reshoot | macOS, /Applications/GAMA1.8.app: status bar, buttons and theme are from 1.8 |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | reshoot | macOS GAMA 1.8 |
+| resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png | reshoot | macOS GAMA 1.8, tooltip of the internal clock |
+| resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png | reshoot | macOS GAMA 1.8, cycle-delay slider and tooltip |
+| resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | macOS GAMA 1.8, Toy Models path |
+| resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | reshoot | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
+| resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | reshoot | macOS GAMA 1.8, Tutorials/Prey-Predator |
+| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | macOS, msi.gama.models and Toy Models; content of the Presentation submenu is still correct |
+| resources/images/runningExperiments/batch_Information_bar.png | reshoot | macOS, msi.gama.models |
+| resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | reshoot | macOS, msi.gama.models |
+| resources/images/runningExperiments/launch_editor_launch.png | reshoot | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
+| resources/images/runningExperiments/interactive-console.png | reshoot | input-line hint covers the end of the answer; recapture without hovering, with -NoFocus |
+| resources/images/workspaceProjectsAndModels/navigator_categories.png | reshoot | Models pane collapsed to a strip (categories not visible) and console shows a failed command |
+| resources/images/editingModels/general_new_file.png | reshoot | macOS, wsGamaRel_1.8 workspace |
+| resources/images/editingModels/general_new_project.png | reshoot | macOS, wsGamaRel_1.8 workspace |
+| resources/images/editingModels/general_view_model_with_preferences.png | reshoot | macOS, wsGamaRel_1.8 workspace |
+| resources/images/editingModels/global_view_model_with_local_history_menu.png | reshoot | macOS, wsGamaRel_1.8 workspace |
+| resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | reshoot | macOS, wsGamaRel_1.8 workspace |
+| resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | macOS, wsGamaRel_1.8 workspace |
+| resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | macOS /Users/ben, wsGamaRel_1.8 |
+| resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | macOS /Users/ben, "New Model.gaml" |
+| resources/images/tutorials/predator_prey_inspector.png | reshoot | macOS, msi.gama.models, Tutorials/Predator Prey |
+| resources/images/comodel/comodel_urban_traffic.png | reshoot | D:\GamaGitMars msi.gama.models, Features/Co-model Usage path |
+| resources/images/recipes/gitWithGama/CreateRepositoryButton.png | reshoot | macOS, Gama1.8ReleaseWorkspace |
+| resources/images/workspaceProjectsAndModels/navigator_error.png | reshoot | macOS, wsGamaRel_1.8 |
+| resources/images/project/GENSTAR_poc.png | review | macOS, genstar plugin of an external team: re-shoot or ask the authors |
+| resources/images/graphicalEditor/installing_graphical_editor.JPG | delete | referenced by no page, duplicate of the graphical_editor copy |
+| resources/images/graphical_editor/installing_graphical_editor.JPG | delete | referenced by no page; two spellings of the folder exist |
+| resources/images/workspaceProjectsAndModels/navigator_library_2_folders_expanded.png | delete | orphan since the categories were rewritten to Data/Demos/Recipes/Tests/Tutorials/User |
+| resources/images/workspaceProjectsAndModels/navigator_plugin_models.png | delete | orphan, same rewrite |
+| resources/images/runningExperiments/launch_button_switch.png | reshoot | macOS GAMA 1.8; shows the green "Experiment ready" bar that the page still describes |
+| resources/images/runningExperiments/launch_editor_different_types_of_experiment.png | reshoot | macOS 1.8 and labels the third experiment type "Memorize exp": contradicts the record facet documented since 2026-11 |
+| resources/images/runningExperiments/launch_navigator_launch.png | reshoot | macOS wsGamaRel_1.8, Toy Models path, and the code shows `type: memorize` |
+| resources/images/runningExperiments/launch_prefs_auto_run.png | reshoot | macOS preferences; the Execution page has to be re-checked against 2026-11 (tabs and labels) |
+| resources/images/runningExperiments/launch_run_several_simulations.png | reshoot | macOS 1.8; composition is good (four displays plus the comparison plot) so re-shoot it the same way |
+| resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | recent light-theme capture; simple and complex types with slider bounds, matrix and colour choosers |
+| resources/images/runningExperiments/errors_view_div0.png | ok | Errors view with "Division by zero" and the stack of enclosing statements |
+| resources/images/runningExperiments/errors_view_nilagent.png | ok | Errors view with "Cannot evaluate name as the target agent is nil" |
