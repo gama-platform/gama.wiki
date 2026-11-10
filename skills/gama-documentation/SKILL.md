@@ -12,7 +12,8 @@ metadata:
 Produce documentation that matches the intended release and that a reader can follow.
 The workflow is independent of operating system, agent client and UI automation provider.
 Project-specific conventions and dated observations belong in the references.
-Portable tools require Python 3.10+; Git tracking and live network checks are optional.
+Portable audit tools require Python 3.10+. The preference source catalogue uses a full JDK 17+;
+Git tracking and live network checks are optional.
 
 ## Establish the scope
 
@@ -34,6 +35,10 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
 - Inventory external URLs, including remote images, using
   [the external-link workflow](references/external-links.md). A successful HTTP response alone
   does not prove that the content is correct; a restricted or timed-out response is not a dead link.
+
+For preference keys, labels, categories and flags, use the
+[Java source catalogue](references/preferences.md) before reviewing the Preferences page.
+Distinguish source declarations from the initialized registry and the visible UI.
 
 ## Validate and deliver
 

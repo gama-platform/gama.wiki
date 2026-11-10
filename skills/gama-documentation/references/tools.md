@@ -1,6 +1,7 @@
 # Portable tools and verification limits
 
-Python 3.10+ and the standard library are sufficient. Run commands from the wiki root.
+Python 3.10+ and the standard library are sufficient for structural and link audits.
+The optional [preference catalogue](preferences.md) uses the JDK parser (full JDK 17+). Run commands from the wiki root.
 All tools are read-only with respect to pages/assets; only `--out` writes a requested report.
 Use an output path under `tmp/` so the report is not scanned as documentation on the next run.
 
@@ -55,7 +56,8 @@ Prefer `docs.py images` for new machine-readable audits; do not confuse a legacy
 fresh inspection. The PowerShell capture/image helpers are optional Windows fallbacks documented
 in `windows-capture-notes.md`; they are not portable prerequisites. Old structural PowerShell scripts
 are superseded by `docs.py`. Vocabulary/emoji scanners have been removed: review writing in context.
-`prefsfromcode.py` is a separate source-specific helper and is not part of required validation.
+`PreferencesFromSource.java` supersedes the regex-based `prefsfromcode.py`; see
+[preferences.md](preferences.md) for the command, exported fields and source-only limitations.
 
 ## Tool regression checks
 
@@ -63,4 +65,5 @@ are superseded by `docs.py`. Vocabulary/emoji scanners have been removed: review
 python -B -m unittest discover -s skills/gama-documentation/scripts/tests
 ```
 
-Tests use temporary repositories and mocked HTTP responses; they do not contact external sites.
+Tests use temporary repositories, Java source fixtures and mocked HTTP responses; they do not
+contact external sites. Java extraction tests require a full JDK and are skipped if it is absent.
