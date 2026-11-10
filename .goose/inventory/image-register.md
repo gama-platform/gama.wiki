@@ -13,8 +13,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | SCREENSHOT NEEDED markers | 25 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 41 |
-| examined by a human or an agent | 80 |
-| still unchecked | 323 |
+| examined by a human or an agent | 81 |
+| still unchecked | 322 |
 
 ## Referenced but not in the repository
 
@@ -266,7 +266,7 @@ nobody has looked at the picture yet.
 | `resources/images/multiParadigmModeling/SIR-result.png` | 1362x462 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-results-step-influence.png` | 2348x1742 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/equation.png` | 1524x638 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
-| `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | unchecked | DifferentialEquations.md |  |
+| `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | unchecked | DifferentialEquations.md | two stacked S/I/R plots, the upper one stepped, the lower one continuous, as the page says |
 | `resources/images/multiParadigmModeling/fsm.png` | 850x495 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
 | `resources/images/optimizingModels/aggregation_methods_duration.png` | 481x289 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | bar chart of five ways of summing a grid; renamed from grid_field_output, which described the wrong thing |
 | `resources/images/optimizingModels/concatenation_durations.png` | 538x379 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | the two series and the six values quoted by the page are all readable |

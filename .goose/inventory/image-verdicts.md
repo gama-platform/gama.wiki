@@ -88,3 +88,4 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/manipulateOSMDatas/14_select_parks.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
 | resources/images/manipulateOSMDatas/15_modify_lines.png | ok | QGIS 3 dialog, consistent with the step it illustrates |
 | resources/images/manipulateOSMDatas/16_final_gama.png | reshoot | the GAMA window still shows the Help menu and the green Experiment ready bar of the previous interface |
+| resources/images/multiParadigmModeling/euler_discrete_and_continuous.png | ok | two stacked S/I/R plots, the upper one stepped, the lower one continuous, as the page says |

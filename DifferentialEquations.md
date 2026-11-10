@@ -282,7 +282,7 @@ experiment continuous_display type: gui {
 ```
 The following picture illustrates the result: the top subfigure shows the dynamics with discrete visualization and the bottom one the continuous curves.
 
-![image](resources/images/multiParadigmModeling/euler_discrete_and_continuous.png)
+![The same epidemic computed with the Euler method: the discrete version on top, where the steps of the integration are visible as plateaus, and the continuous curve below.](resources/images/multiParadigmModeling/euler_discrete_and_continuous.png)
 
 ### Example of the influence of the integration step
 
