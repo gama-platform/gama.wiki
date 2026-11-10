@@ -18,16 +18,17 @@ clone of `gama-platform/gama` is the source of truth (here `tmp/gama`, never ver
 
 ### Voice and style (publishable)
 
-- Neutral sentences, descriptive present tense. No announcements: "In this part, we will see…",
-  "Let's simulate…", "This section is dedicated to explain…", "You will learn…".
+- Neutral sentences, descriptive present tense. No announcements: "In this part, we will see...",
+  "Let's simulate...", "This section is dedicated to explain...", "You will learn...".
 - No leading bold labels (`**What it does**`, `**Key features**`, `**Why it matters**`), no bold
-  inside link labels (`**[text](Page)**` → `[text](Page)`).
-- No emojis, no square bullets, no `—`/`–` standing for `-`.
+  inside link labels (`**[text](Page)**` -> `[text](Page)`).
+- No emojis, no square bullets, and no en dash or em dash used in place of a hyphen, a minus sign or a
+  plain dash.
 - No arbitrary line breaks inside a paragraph: one sentence per line.
 - No marketing: "powerful", "seamless", "cutting-edge", "state-of-the-art". Keep "robust" only in
   its technical sense.
 - No stale novelty markers: "[Upcoming feature - available in Git version]", "not yet released",
-  "next release will…". A shipped feature is documented in the present tense.
+  "next release will...". A shipped feature is documented in the present tense.
 - Replace French guillemets `« »` with `" "` in English text (keep them inside French titles of a
   bibliography).
 - One release serves as the reference. Do not let "2026-06" and "2026-11" both denote the stable
@@ -76,9 +77,17 @@ Report the fix to the generator and list it in the inventory.
 ### Repository hygiene
 
 - Group commits by nature: versions, links, model paths, prose, assets, new page.
-- `git add -u <paths>` or `git add <paths>` — **never** `git add -A` (`tmp/` must stay untracked; it
+- `git add -u <paths>` or `git add <paths>` - **never** `git add -A` (`tmp/` must stay untracked; it
   is excluded through `.git/info/exclude`).
 - Before pushing, the validator series (section B.6) must be at zero.
+- The wiki files are CRLF. A multi-line `before` block in an editing tool usually fails to match on
+  them: anchor on a single line, or edit through a PowerShell script that reads with
+  `[IO.File]::ReadAllText`, replaces with `[regex]` on distinctive anchors, and writes back UTF-8
+  without BOM keeping the file's own line separator (see `tmp/fix_uc.ps1`, `tmp/fix_menus.ps1`).
+- `git add -u <path>` only stages files that Git already tracks: a brand new image stays untracked and
+  the commit then references a file that is not in the repository, while `tmp/imgs.ps1` still reports
+  zero (it looks at the disk, not at Git). After adding an image, check `git status --porcelain` shows
+  nothing, or `git ls-files <image>` returns the name.
 
 ---
 
@@ -90,7 +99,7 @@ Report the fix to the generator and list it in the inventory.
    random selection, no error text or leftover of a failed interaction in the visible area. An error
    in the console means the capture is thrown away.
 2. **Natural**: default GAMA layout, ordinary use case. Do not resize, maximise views or change the
-   perspective — *unless* that is exactly what the page explains (maximising a view, reordering
+   perspective - *unless* that is exactly what the page explains (maximising a view, reordering
    layers, and so on).
 3. **Complete**: the useful content is fully visible. Showing an interactive-console command means
    seeing **the typed command followed by the whole answer**. If the panel is too small, pick a
@@ -152,15 +161,15 @@ keyboard:
   substitute for a right click (the menu appears as a `#32768` window, navigable with arrows +
   `RETURN`).
 - Moving the active part: `F6` (useful to leave a text field before `CTRL+3`, otherwise typed text
-  lands in the editor — an accidental edit of a library model must be closed without saving, then the
+  lands in the editor - an accidental edit of a library model must be closed without saving, then the
   file checked on disk).
-- Menu bar: `click` on the `menuitem` (File/Edit/…) opens the menu; clicking a neighbouring
+- Menu bar: `click` on the `menuitem` (File/Edit/...) opens the menu; clicking a neighbouring
   `menuitem` walks across the menus; `ESCAPE` closes.
 - **Icon-only toolbar buttons** (for instance the run button of the editor) are not exposed to
   accessibility (`addressable=false`), and the modeling perspective registers **no keyboard shortcut**
   to start an experiment. Once an experiment runs, the **Experiment** menu does provide them
   (Run Ctrl+P, Step Ctrl+Shift+P, Reload Ctrl+R, Close Ctrl+Shift+X).
-- **Starting an experiment**: expand the `.gaml` file in the navigator — it exposes child nodes `Tags`
+- **Starting an experiment**: expand the `.gaml` file in the navigator - it exposes child nodes `Tags`
   and `Experiment <name> | Double-click to run`. A double-click on that node runs the experiment (the
   hint is written in the label itself). In practice, sending two AX `click` actions on the node in the
   same batch works; `RETURN` on the node does nothing. The toolbar of the opened editor carries the
@@ -201,7 +210,7 @@ Practical rules:
   guessing coordinates.
 - Check what is really displayed **with the accessibility tree**, not by eye: the content of a view is
   readable in its `treeitem`/`textbox /value`. A `scrollbar /value` of 0 while more content exists
-  means the answer is cut off → shorten the example or enlarge the area.
+  means the answer is cut off -> shorten the example or enlarge the area.
 - Verify the PNG afterwards (dimensions, size):
 
   ```
@@ -229,6 +238,87 @@ git status --short                      # clean; tmp/ never tracked (git ls-file
 - Relying on an interface element "being visible" without having found it in the accessibility tree.
 - Editing a generated file; typing into the editor believing one is talking to the command palette.
 
+### B.8 Verifying an image without eyes
+
+The model has no vision here: a PNG cannot be read back. Never publish an image whose content was not
+checked by another channel. Three complementary scripts, all in `tmp/`:
+
+```
+# OCR of a whole image (Windows.Media.Ocr through WinRT, nothing to install)
+powershell -File tmp/ocr.ps1 -Path shot.png [-Contains txt] [-MinY 700 -MaxY 1200]
+
+# OCR of a tile grid: answers "where is this text?" when no API gives coordinates
+powershell -File tmp/grid.ps1 -In shot.png -Tile 420 -Scale 3 [-X0 -X1 -Y0 -Y1] [-Contains Expression]
+
+# pane geometry (UIA BoundingRectangle, in the DPI-virtualised space)
+powershell -File tmp/uirect2.ps1 -MinW 300 -MinH 150    # -DumpAll, or -NameLike Actions
+```
+
+- `grid.ps1` prints one line per tile that contains text: one call locates a view, a tab, a status
+  label. Then crop that region and OCR it before publishing.
+- OCR handles menus and dialogs well (13 px text), small console or editor text badly. Fix: crop, then
+  `-Scale 3..5 -Gray` (nearest neighbour, luma). Below 3x it mostly fails. `-Invert` helps only on dark
+  themes; the GAMA console is light, inverting it loses everything.
+- Expect about one wrong character per word on small fonts: use OCR to confirm **presence, order and
+  completeness**, never to transcribe. Transcription comes from the accessibility tree.
+- The exact content of a widget is readable as `/value` in `observe` (console buffer, inspector fields,
+  editor text). That is the authority; screenshots only prove layout and colour.
+- UIA names are exposed inconsistently for SWT: `uirect2.ps1 -DumpAll` returned `[Actions]`,
+  `[location]`, `[cell83]` where `observe` was needed elsewhere. Try both, keep the cheaper.
+- Convert before mixing channels: UIA coordinates are virtualised (divide by the scaling factor, 1.5
+  here), `GetWindowRect` in a DPI-aware script is physical, and `imgops.ps1` works in pixels of the
+  captured image.
+- MSAA (`oleacc` / `AccessibleObjectFromWindow`) returns `E_NOINTERFACE` on this application: do not
+  retry that route.
+- In a `cmd` chain, `timeout /t` fails ("input redirection is not supported"); wait with
+  `ping -n <seconds+1> 127.0.0.1 >nul`.
+
+### B.9 Reliable input recipes
+
+- `tmp/ptr.ps1` (SetCursorPos + mouse_event) sends real mouse events at **physical screen** coordinates
+  and prints the resulting pointer position. It aborts with `POS_MISMATCH` / `ABORT_POS` when something
+  else owns the pointer (typically the user working on the machine): never trust an action whose
+  reported position differs from the requested one.
+- Image to screen for the second monitor: `screen = image + winrect.Left + winrect.Top` offsets (here
+  `-2568,-8`). Forgetting the offset clicks the primary monitor.
+- `AX act` `click` on a ref requires the live pointer to be inside the target window, otherwise
+  `point_owner_mismatch` and nothing is sent: move the pointer first
+  (`ptr.ps1 -X .. -Y .. -MoveOnly`), then use the refs.
+- Launching an experiment: select the node with a real click, `SHIFT`+`F10`, then `click` the `Run...`
+  menuitem. A keyboard-opened menu publishes its items with labels and refs under `menu "Context"`,
+  which a mouse-opened menu does not always do. Two `AX click` actions on the
+  `Experiment <name> | Double-click to run` node often work but are not reliable; a genuine
+  `ptr.ps1 -Click -Dbl` is better than two AX clicks, and the context menu beats both.
+- Starting a second experiment closes the first through a `Closing experiment` dialog (`Yes` / `No`).
+  It is a top-level window of its own: `apps` lists it, and `observe` gives its buttons refs.
+- Text entry into the interactive console: `AX type` **with** a `ref` inserts reliably; without a ref the
+  widget must already be focused. `set_value` changes the display but the following ENTER is swallowed,
+  so `set_value` cannot submit a command. Read `/value` back after each step to confirm the buffer.
+- `AX type` may report `desktop_input_failed` while having typed the text (repeating it then duplicates
+  the line). Check `/value` before retrying any input.
+- Menu bar menus can be opened with a real click; `capmenu.ps1 -List` gives one line per open menu
+  (`left,top - right x bottom`), so item height = height / number of items is enough to hit a given
+  entry. Confirm by OCR of `capmenu.ps1 -Index 0`.
+- Icon-only controls (run buttons of the experiment toolbar) are invisible to every channel: no name, no
+  geometry. Reach the command through the menu bar instead, or locate the control by what changes in the
+  status text (`grid.ps1`) after a click.
+- Tooltips and hover states are not reproducible: `SetCursorPos` + delay produced no tooltip window, and
+  `cap.ps1` activates the window, which dismisses it. Pass `-NoFocus` to capture without touching
+  foreground state, and budget time: prefer documenting a tooltip in words over chasing it.
+- To capture two open menus together (parent + submenu), capture with `cap.ps1 -FullScreen -NoFocus` and
+  crop the union of the geometries reported by `capmenu.ps1 -List`.
+
+### B.10 When the workbench stops painting
+
+Symptom: every capture of the client area is blank (only title bar and menu bar are drawn) while
+`observe` still reports the complete tree of views and the editor content. It happened right after
+answering `Yes` to a `Closing experiment` dialog. `RedrawWindow` on the window and all its children
+(`tmp/winst.ps1 -Action refresh`), `ShowWindow` minimize/restore, and `-Maximize` did not restore
+painting. Do not keep capturing blank frames and do not publish them: verify the tree is still there
+with `observe` (which proves it is a repaint problem, not a lost UI), then restart GAMA with
+`tmp/launchgama3.ps1` and re-do the setup. Keep captures cheap and incremental for this reason: a
+restart costs the whole navigation state.
+
 ---
 
 ## C. Verified state of the interface (GAMA 2026-11)
@@ -238,17 +328,17 @@ resolution). Re-verify at every release: this is the reference used to correct t
 the interface.
 
 - Menu bar: **File, Edit, Search, Views, Support** (no Run / Project / Window / Help menu).
-- File: New (Alt+Shift+N), Open File…, Import…, Close Editor, Close All Editors, Save, Save As…,
-  Save All, Move…, Rename…, Refresh, Clean and Validate All, Print…, Switch Workspace…, Restart GAMA,
-  Play model…, Export as playable model…, Properties, Exit.
-- Views: Reset Perspective (restart required)…, Show View…, Hide Toolbar, Show Status Bar,
+- File: New (Alt+Shift+N), Open File..., Import..., Close Editor, Close All Editors, Save, Save As...,
+  Save All, Move..., Rename..., Refresh, Clean and Validate All, Print..., Switch Workspace..., Restart GAMA,
+  Play model..., Export as playable model..., Properties, Exit.
+- Views: Reset Perspective (restart required)..., Show View..., Hide Toolbar, Show Status Bar,
   Hide/Show Editor Area.
 - Navigator: Data (12), Demos (31), Recipes (33), Tests (37, "not yet run"), Tutorials (5),
   User (0). No *Library* node when it is empty. An expanded `.gaml` file exposes `Tags` and
   `Experiment <name> | Double-click to run`.
 - Views open by default: Models, Interactive console (`gaml>`), Validation ("0 errors,
   42 warnings, 2 190 others"), Outline, Navigation, plus the welcome page "Select a model in the
-  navigator…", which advertises the shortcuts New Ctrl+N, Documentation Ctrl+Shift+D and
+  navigator...", which advertises the shortcuts New Ctrl+N, Documentation Ctrl+Shift+D and
   Show Key Assist Ctrl+Shift+L.
 - Status bar: a `MEM <n>%` button (memory).
 - Interactive console: with no running experiment it answers "No active experiment. Start an
@@ -274,3 +364,46 @@ Agents, Views, Support**. A button "Open modeling perspective" appears in the to
 
 Verified against `Recipes/User Interaction/models/User Command.gaml` (experiment `Displays`), which is
 the model `MenusAndCommands.md` and `DefiningUserInteraction.md` point to.
+
+### Views menu, both perspectives
+
+- Modeling: Switch to Simulation Perspective, Reset Perspective (restart required)..., Show View...,
+  Hide Toolbar, Show Status Bar, Hide/Show Editor Area.
+- Simulation: Parameters, Add Monitor, Manage Outputs..., Layout Displays..., Switch to Modeling
+  Perspective, Show View..., Hide Toolbar, Show Status Bar, Hide/Show Editor Area.
+- The interactive console exists in the Modeling perspective too (a tab `Interactive console` stacked
+  with `Validation`) and in the Simulation perspective (stacked with `Console`). Its header reads
+  `Interacting with simulation Simulation 0`; the prompt line carries the placeholder "Enter a GAML
+  expression and press Enter. Type ?keyword for documentation. Use Up/Down to browse history."
+- A statement is accepted as well as an expression: `create cell(...) number: 1;` answers `[cell(1)]`.
+  The documentation printed by `?keyword` is wrapped in separator lines and leaks literal `<pre></pre>`
+  tags (cosmetic defect of the console renderer, not a documentation problem).
+
+### Agent pop-up menu inside a display
+
+Right-clicking a display opens a two level menu (verified on the map of `User Command.gaml`):
+
+- On empty ground: `Presentation`, `World`.
+- On an agent: `Presentation`, `World`, `Browse agents...`, `Agents`, `<species>` (the clicked agent,
+  here `cell`).
+- The `World` entry opens exactly the submenu of `Agents > Simulation 0`: Actions, Inspect simulation,
+  `Apply Create an agent`, `Apply Create agents`, `Population of cell`.
+- The `<species>` entry opens: Actions, Inspect, Focus on all displays, Highlight on all displays,
+  Focus on this display, `Apply change color`, `Apply change shape`, Kill.
+
+### Agent inspector (what it does NOT do)
+
+`Agents > Simulation 0 > Inspect simulation`, or `Inspect` in the pop-up menu of an agent, opens a tab
+named `Inspect_ [<agent>]` (several agents merge into one tab, `Inspect_ [cell83, Simulation 0]`). It
+lists the attributes as labelled fields (`location` with editable x/y/z, `name`, `index`, `shape`,
+`host`, then the user attributes) and ends with a section labelled `Actions` that stayed closed and
+empty on click. **No user command is offered as a button in the inspector**, which contradicts the older
+wording of `DefiningUserInteraction.md`: commands are reachable from the pop-up menu of the display and
+from the `Agents` menu only. `AgentInspectView.java` contains a single
+`createLeftLabel(attributes, "Actions", "", false)` and no reference to user commands, which confirms the
+observation. Experiment-scope `user_command`s are rendered in the **Parameters** view instead, as
+buttons, with optional `category:` and `color:` facets (see
+`Recipes/User Interaction/models/Parameters and Commands.gaml`, experiment `Show Parameters`).
+
+`#user_location` evaluates to `{0, 0, 0}` when the command is not called from a click in a display:
+agents created by such a call appear at the origin of the world, not at a random location.
