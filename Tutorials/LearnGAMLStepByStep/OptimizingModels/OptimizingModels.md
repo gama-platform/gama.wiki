@@ -377,11 +377,11 @@ experiment a {
 
 With parallel set to `false` (the default) the order of execution of each cell is always the same and can be predicted to yield this display after the first cycle:
 
-![image](https://github.com/user-attachments/assets/8f968b7c-930f-4f15-a03d-260432417a39)
+![image](resources/images/optimizingModels/grid_execution_sequential.png)
 
 But if you change its value to `true` you can end up with this:
 
-![image](https://github.com/user-attachments/assets/6a8c0f96-c71d-4a0f-bce4-bfef87cb7375)
+![image](resources/images/optimizingModels/grid_execution_parallel.png)
 And it can change every cycle (or not) and there's no way to know in advance how it's going to look.
 
 ### Iterating over containers
@@ -482,7 +482,7 @@ experiment e {
 
 Which gives results similar to this:
 
-![image](https://github.com/user-attachments/assets/6baa35bb-0dc6-4957-bcc8-b59827c3545c)
+![image](resources/images/optimizingModels/grid_field_output.png)
 
 ## Big string manipulation
 
@@ -545,7 +545,7 @@ With that model you should notice that 200 000  characters is significantly slow
 |---:|:---:|:---:|:---:|
 |**duration**|619 ms| 2563 ms | 5749 ms|
 
-![image](https://github.com/user-attachments/assets/fd31d76a-875b-4bd3-9e36-ce19aa7c3f11)
+![image](resources/images/optimizingModels/string_building_durations.png)
 
 This can be particularly annoying because creating big string is itself a way to optimize outputing data from a model (it is often faster to write a big string once than small strings many times).
 
@@ -595,7 +595,7 @@ Now let's compare them:
 |**duration initial approach**|619 ms| 2563 ms| 5749 ms|
 |**duration using concatenate**|15 ms| 35 ms| 45 ms|
 
-![image](https://github.com/user-attachments/assets/8a02a277-6f96-404a-ad0d-01df23bc3696)
+![image](resources/images/optimizingModels/concatenation_durations.png)
 
 Not only it is orders of magnitude faster, but it is also growing linearly instead of exponentially which is more sustainable in case I want to concatenate even bigger strings in the future.
 

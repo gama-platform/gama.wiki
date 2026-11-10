@@ -52,7 +52,7 @@ method stochanalyse
 
 Below is the report generated after our experiment :
 
-![Stochanalysis report](https://github.com/user-attachments/assets/4347e4ab-dda1-45bc-9b48-7c48033f08e6)
+![Stochanalysis report](resources/images/sirAnalysis/stochanalysis_report.png)
 
 The report is structured around three complementary measures, each giving a recommended minimum number of replications for the output `nb_recovered`:
 

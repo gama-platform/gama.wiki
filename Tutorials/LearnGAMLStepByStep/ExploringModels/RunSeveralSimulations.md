@@ -172,7 +172,7 @@ Going a step further, `TCP Teleportation.gaml` recreates the same behavior as th
 ### Permanent displays
 Here is an other example of application available in the model library under the name `Ant Foraging.gaml` with the experiment `3 Simulations`. In this simulation, we run 3 times the Ant Foraging model, with different parameters and plot in a unique graph the evolution of the total gathered food by each model.
 
-![image](https://user-images.githubusercontent.com/6374469/224932099-e7cbebaa-3da0-4cb3-96dc-c454737becd9.png)
+![image](resources/images/exploringModel/three_simulations_permanent_plot.png)
 
 This graph is done thanks to the `permanent` block:
 ```

@@ -282,7 +282,7 @@ experiment continuous_display type: gui {
 ```
 The following picture illustrates the result: the top subfigure shows the dynamics with discrete visualization and the bottom one the continuous curves.
 
-![image](https://user-images.githubusercontent.com/18676913/167254903-a4f439f2-7474-4759-84f6-40381e900ccb.png)
+![image](resources/images/multiParadigmModeling/euler_discrete_and_continuous.png)
 
 ### Example of the influence of the integration step
 

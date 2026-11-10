@@ -10,7 +10,7 @@ GAMA 2026-11 is the current recommended version. It brings faster simulations, a
 
 GAMA 2025-06 was the previous recommended version. It was the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users. It added new GAML operators, better error handling, and improved server and headless capabilities, together with work on the user interface, the installer and the build system, and an enlarged model library.
 
-![splashscreen 2025-06](https://raw.githubusercontent.com/gama-platform/gama/refs/tags/2025.06.3/gama.ui.application/splash.png)
+![splashscreen 2025-06](resources/images/splashscreens/splash_2025-06.png)
 
 ## GAMA 1.9.3 (January 2024)
 

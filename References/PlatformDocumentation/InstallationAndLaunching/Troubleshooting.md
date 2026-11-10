@@ -69,11 +69,11 @@ If you ever encounter that kind of issue, there are two ways for you to try and 
 Most of those problems can be solved by setting the right high DPI settings in Windows.
 To do so, go to your `Gama.exe` file and right click on it. There chose `Properties` and then click on the `Compatibility` tab. Finally click on the `Change high DPI settings` button:
 
-![image](https://user-images.githubusercontent.com/6374469/226245626-d9e0652d-82e3-445f-839f-a0892dbc4a62.png)
+![image](resources/images/installationAndLaunching/windows_high_dpi_properties.png)
 
 A new window opens, if you installed gama through the installer you should see the `High DPI scaling override` option checked and the `System` value selected.
 
-![image](https://user-images.githubusercontent.com/6374469/226247023-d233cd47-919b-48cc-804d-000c3d72c8ef.png)
+![image](resources/images/installationAndLaunching/windows_high_dpi_override.png)
 
 If it's not the case, you can try to set it and then in the properties window click on `Apply` and try to run gama again to see if there's some improvement. If not you can try with different values or to play with the `Program DPI` setting too.
 

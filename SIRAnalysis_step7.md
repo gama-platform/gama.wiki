@@ -85,7 +85,7 @@ method betad
 
 Our experiment resulted in the following report :
 
-![Beta^d report](https://github.com/user-attachments/assets/ac0f93ed-59b2-4208-92e0-4cb73c0365f0)
+![Beta^d report](resources/images/sirAnalysis/betad_report.png)
 
 After the run, `betad_report.txt` lists one Beta^d index per parameter. Higher values indicate parameters whose variation causes larger shifts in the output distribution. The ranking should be broadly consistent with the Morris μ\* and Sobol ST rankings for parameters with strong direct effects. Divergences between the rankings are informative
 - they suggest that some parameters influence the distribution in ways that go beyond their variance contribution.

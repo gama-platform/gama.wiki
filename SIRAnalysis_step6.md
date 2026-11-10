@@ -84,7 +84,7 @@ method sobol
 
 Our experiment reulted in the following report :
 
-![Sobol report](https://github.com/user-attachments/assets/dcf2005b-387e-4c12-94f1-e9c8ed0d5b76)
+![Sobol report](resources/images/sirAnalysis/sobol_report.png)
 
 After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, confirming the Morris ranking. Parameters with ST close to 0 - here `recovery_time` - can be fixed without loss of output variability. A large ST - S1 gap for a parameter indicates it contributes substantially through interactions.
 

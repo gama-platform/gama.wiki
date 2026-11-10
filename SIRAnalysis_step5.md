@@ -62,7 +62,7 @@ The facets are:
 After the run, `morris_report.txt` contains one block per output variable listing μ,
 μ\* and σ for each parameter. Here is an example obtained on our SIR model:
 
-![Morris Report](https://github.com/user-attachments/assets/7354deaa-2d26-49d5-8768-3ef0bc538e73)
+![Morris Report](resources/images/sirAnalysis/morris_report.png)
 
 Reading by μ\* rank: `nb_agents` and `infection_rate` dominate, followed at a distance by `infection_distance` and `recovery_rate`. `nb_infected_init` has negligible direct influence. The high σ of `infection_rate` relative to its μ\* suggests it acts mainly through interactions rather than as a direct driver.
 
