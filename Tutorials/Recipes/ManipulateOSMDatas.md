@@ -5,7 +5,7 @@
 [//]: # (keyword|concept_load_file)
 This section will be presented as a quick tutorial, showing how to proceed to manipulate OSM (Open street map) data, clean them and load them into GAMA. We will use the software [QGIS](http://www.qgis.org/en/site/) to change the attributes of the OSM file.
 
-Note that GAMA can read and import OpenStreetMap data natively and create agents from them. An example model is provided in the Model Library (Data Importation / OSM File Import.gaml). In this case, you will have to write a model to import, select data from OpenStreetMap before creating agents and then could export them into shapefiles, much easier to use in GAMA.
+GAMA can also read and import OpenStreetMap data natively and create agents from them, without any external tool: see [Data > OpenStreetMap Data > models > OSM File Import.gaml](https://github.com/gama-platform/gama/blob/main/gama.extension.osm/models/Data/OpenStreetMap%20Data/models/OSM%20File%20Import.gaml), available with the OpenStreetMap plugin. The tutorial below goes the other way round: it prepares the data outside GAMA and exports them to shapefiles, which GAMA reads directly.
 
 From the website [openstreetmap.org](https://www.openstreetmap.org/), we will choose a place (in this example, we will take a neighborhood in New York City). Directly from the website, you can export the chosen area in the osm format.
 
@@ -31,7 +31,7 @@ You should now be able to use the extension QuickOSM. Open its menu by entering 
 
 You will go back naturally to the main QGis UI and you downloaded OSM layer will be visible.
 
-Before beginning the layer treatment process with QGis, please note that it is easier to use separated shapefiles for each entities if the objective is to use GAMA afterwards. Therefore, we recommend importing in GAMA separated shapefiles for each spatial entity you want to make appear in your model. Indeed, it is simpler to create one species for each spatial entity instead of having one species declined by different arributes. If you want to represent buildings and houses, it's recommended to have two separated files : one for buildings and one for houses.
+Before beginning the layer treatment process with QGis, note that it is easier to use a separate shapefile for each entity when the objective is to use GAMA afterwards. Importing one shapefile per spatial entity makes it simpler to create one species per entity than to decline a single species through different attributes. If you want to represent buildings and houses, it's recommended to have two separated files : one for buildings and one for houses.
 
 First, we want buildings to be isolated from the other polygons. We can use the field 'building' to make an attribute selection to do that. By opening the attribute table of the file, we can check that this field exists and that every building has been attributed a "yes". If other information are given, replace the information by "yes" to facilitate the process of selection. Once it's done, go to the attribute selection menu on the top panel and type this in the dialogue box : "building" = 'yes'. Click on "select features" once it's done and close the window.
 
@@ -72,8 +72,8 @@ Save and run the function using the proper button on the bottom right corner.
 ![11_Creatingattr2](https://user-images.githubusercontent.com/104968829/205203210-4926d26e-986a-4fde-8487-cb9e22c5ca94.png)
 
 Then go to the expression type and call your function by typing :
-```myFun('attrForGam')```
-Click on "Ok" which will get you back to your attribute table : you can now check the layer's attributes to see if the new field 'attrForGam' has been filled with random values "red" or "blue". 
+`myFun('attrForGam')`
+Click on "Ok" which will get you back to your attribute table : you can now check the layer's attributes to see if the new field 'attrForGam' has been filled with random values "red" or "blue".
 
 ![12_Creatingattr3](https://user-images.githubusercontent.com/104968829/205203225-ce473809-5493-4cf6-9ced-7d1ffc4f6f56.png)
 
@@ -88,33 +88,33 @@ import random, string
 def myFunHeight(value1, feature, parent):
     return random.randrange(20, 50, 1)
  ```
- Don't forget to call this new function in the expression tab : ```myFunHeight('Height')```. Then, check if the new field has been added and save the modifications of your attributes. 
- 
+ Don't forget to call this new function in the expression tab : `myFunHeight('Height')`. Then, check if the new field has been added and save the modifications of your attributes.
+
 ![13_CheckAndSaveModifications](https://user-images.githubusercontent.com/104968829/205203279-c448e2af-78b7-42ab-a808-18510629045d.png)
 
-Our work on the buildings layer is done. You don't have to save it since QGis is automatically saving the modifications you do on your files (the one we previously called "OSM_For_GAMA_Buildings"). 
+Our work on the buildings layer is done. You don't have to save it since QGis is automatically saving the modifications you do on your files (the one we previously called "OSM_For_GAMA_Buildings").
 The file for buildings is now ready to be used in GAMA for modelling. We now have to take care our other polygons and lines we downloaded.
 
 We now want to add the main natural elements to our model : parks. For this, we only have to select the few parks we have in the area thanks to the spatial selection tool provided by QGis.
-To do that, you have to use the original polygons layer you downloaded to make a spatial selection of the parks. 
-To select several polygons using this tool, just press shift + left click on each polygons you are interested with. Before beginning the selection, locate where the parks are so that you are sure the polygons you select are the parks you want to represent. 
-1) Select the polygon layer. 
-2) Select the tool "select features by area or single click" on the top panel. 
-3) Select the right polygons using left click and pressing maj to select several polygons. 
+To do that, you have to use the original polygons layer you downloaded to make a spatial selection of the parks.
+To select several polygons using this tool, just press shift + left click on each polygons you are interested with. Before beginning the selection, locate where the parks are so that you are sure the polygons you select are the parks you want to represent.
+1) Select the polygon layer.
+2) Select the tool "select features by area or single click" on the top panel.
+3) Select the right polygons using left click and pressing maj to select several polygons.
 
 ![14_SelectParks](https://user-images.githubusercontent.com/104968829/205203311-d82f542e-9011-489f-aead-700006d4f701.png)
 
-Then, save the selected polygons as a new shapefile which will only comprise parks areas. For this tutorial, we called the parks shapefile "OSM_For_GAMA_Parks". 
+Then, save the selected polygons as a new shapefile which will only comprise parks areas. For this tutorial, we called the parks shapefile "OSM_For_GAMA_Parks".
 
-Finally, we need roads for our possible agents to travel the city. The shapefile already exists from the OSM file we downloaded. It is possible to modify it using the edition mode after selecting the lines layer, and delete the roads we don't want. 
+Finally, we need roads for our possible agents to travel the city. The shapefile already exists from the OSM file we downloaded. It is possible to modify it using the edition mode after selecting the lines layer, and delete the roads we don't want.
 
 ![15_ModifyLines](https://user-images.githubusercontent.com/104968829/205203329-e0f0530c-a403-4786-8df8-aa51e7240a50.png)
 
-Don't forget to save your layer as a .shp file in your "includes" folder of your current GAMA project. For this tutorial, we call the roads shapefile "OSM_For_GAMA_Parks"
+Don't forget to save your layer as a .shp file in your "includes" folder of your current GAMA project. For this tutorial, we call the roads shapefile "OSM_For_GAMA_Roads".
 
-Please note that you can repeat these steps as many times as you want according to the level of details you need in your model. As OSM provides a large possibility of land use types, we cannot go over every one of them in this tutorial. The steps are the same as the ones described above. 
+These steps can be repeated as many times as needed, according to the level of detail required by the model. OSM provides a large number of land use types, which cannot all be covered here; the procedure is always the one described above.
 
-You can now import your three .shp files that should be in your "includes" folder of your current project. 
+You can now import your three .shp files that should be in your "includes" folder of your current project.
 
 ```
 model OSMtutorial
@@ -173,10 +173,10 @@ experiment main type: gui {
        species Roads aspect: basic;
     }
     }
-
+}
 ```
 
-Here is the result, with a special colorization of the different elements regarding the value of the attribute "attrForGama", an elevation regarding the value of the attribute "height", and basic species creation for roads and parks. 
+Here is the result, with a special colorization of the different elements regarding the value of the attribute "attrForGama", an elevation regarding the value of the attribute "height", and basic species creation for roads and parks.
 
 ![16_FinalGAMA](https://user-images.githubusercontent.com/104968829/205203411-a09549ca-0761-47ea-ba51-c78ed23af7a4.png)
 
