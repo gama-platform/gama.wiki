@@ -4,8 +4,8 @@ references, and which pictures carry evidence of an old or foreign interface.
 
 Pure standard library, so it runs anywhere the repository is checked out.
 
-    python scripts/imageinventory.py
-    python scripts/imageinventory.py --verdicts .goose/inventory/image-verdicts.md \
+    python skills/gama-documentation/scripts/imageinventory.py
+    python skills/gama-documentation/scripts/imageinventory.py --verdicts .goose/inventory/image-verdicts.md \
            --oscheck tmp/os.txt --check-links --out .goose/inventory/image-register.md
 
 Refs are read from the rendered text: a `![alt](path)` written inside an HTML comment (the
@@ -141,7 +141,7 @@ def main():
             if not looks_image:
                 dead.append((u, code, ctype, p))
 
-    missing = sorted(u for u in refs if u not in disk)
+    missing = sorted(u for u in refs if not os.path.isfile(os.path.join(root, u)))
     orphans = sorted(d for d in disk if d not in refs)
     referenced = sorted(disk - set(orphans))
     reviewed = sum(1 for u in disk if u in notes)
@@ -222,7 +222,7 @@ def main():
         dim = "%dx%d" % d if d else "?"
         used = refs.get(u, [])
         where = ", ".join(sorted({pg for pg, l, a in used})) or "-"
-        v = verdicts.get(u, "")
+        v = notes.get(u, (verdicts.get(u, ""), ""))[0]
         note = notes.get(u, ("", ""))[1]
         alts = {a for _pg, _l, a in used}
         weak = " ; " .join(sorted(a for a in alts if len(a) < 5))
