@@ -149,7 +149,16 @@ The `save_simulation()` action has been removed. The `Save` statement now uses `
 | `save to: "file.sim" type: "json"` | `save to: "file.sim" format: "json"` |
 | `save to: "file.sim" with: [a, b]` | `save to: "file.sim" attributes: [a, b]` |
 
-See [Save and restore Simulations](Save-and-restore-simulations) for examples with `save` / `restore`.
+The `memorize` experiment type has been removed: experiments are now only `gui`, `batch` or `test`. Recording is a facet of the experiment, so `experiment e type: memorize` becomes `experiment e type: gui record: true`.
+
+| Before | After |
+|---|---|
+| `experiment e type: memorize` | `experiment e type: gui record: true` |
+| `experiment e type: gui` (no recording) | `experiment e type: gui record: every(10 #cycles)` to record one step out of ten |
+
+`step_back` and the "Step back" control of the interface require this facet. Batch experiments cannot be recorded.
+
+See [Save and restore Simulations](Save-and-restore-simulations) for examples with `save`, `restore` and `record`.
 
 ## Statement & Display Changes
 

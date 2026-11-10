@@ -110,7 +110,7 @@ experiment second_experiment {
 }
 ```
 
-Note that you have four types of experiments:
+There are three types of experiments:
 
 * A [GUI experiment](DefiningGUIExperiment) allows you to display a graphical interface with input parameters and outputs. It is declared with the following structure:
 ```
@@ -139,14 +139,17 @@ experiment test_experiment type:test autorun: true {
 }
 ```
 
-* A [memorize experiment](Save-and-restore-simulations) allows you to store each step of the simulation in memory and to backtrack to previous steps. It is declared with the following structure:
+Any experiment can also declare the facet `record:`, which keeps the state of each step of its simulations in memory so that the user can go back to a previous step (see [Save and restore simulations](Save-and-restore-simulations)):
+
 ```
-experiment test_experiment type:memorize {
+experiment recorded_experiment type:gui record: true {
    [parameters]
    [output]
    [...]
 }
 ```
+
+The value is a boolean expression evaluated by the simulations at each cycle, so the recording can be limited to specific conditions: `record: every(10 #cycles)` records one step out of ten. Batch experiments cannot be recorded.
 
 ## Basic skeleton of a model
 
@@ -162,7 +165,7 @@ species my_specie {
 	// definition of attributes, actions, behaviors
 }
 
-experiment my_experiment /* + specify the type : "type:gui", "type:batch", "type:test", or "test:memorize" */
+experiment my_experiment /* + specify the type: "type: gui", "type: batch", or "type: test" */
 {
 	// here the definition of your experiment, with...
 	// ... your inputs

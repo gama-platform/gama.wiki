@@ -22,12 +22,12 @@ experiment exp_name type: gui {
 
 ## Types of experiments
 
-You can define fours types of experiments (through the facet `type`):
+Three types of experiments can be defined through the facet `type`:
 
 * **`gui`** experiments (the default type) are used to play an experiment and displays its outputs. It is also used when the user wants to interact with the simulation.
 * **`batch`** experiments are used to play an experiment several times (usually with other input values), used for model exploration. We will [come back to this notion a bit further in the tutorial](BatchExperiments).
 * **`test`** experiments are used to [write unit tests](Writing_Tests) on a model (used to ensure its quality).
-* **`memorize`** experiments are GUI experiments in which [the simulation state is kept in memory and the user can backtrack to any previous step](Save-and-restore-simulations).
+The facet `record:` can be added to any experiment to keep the state of each of its steps in memory, letting the user go back to a previous step (see [Save and restore simulations](Save-and-restore-simulations)).
 
 ## Experiment attributes
 
@@ -58,4 +58,4 @@ A `layout` can be added to `output` to specify the layout of the various display
 ## Defining elements of the GUI experiment
 
 [//]: # (endConcept|gui_experiments)
-In this part, we will focus on the **gui experiments**. We will start with learning how to **[define input parameters](DefiningParameters)**, then we will study the outputs, such as **[displays](DefiningDisplaysGeneralities)**, **[monitors and inspectors](DefiningMonitorsAndInspectors)**, and **[export files](DefiningExportFiles)**. We will finish this part with how to define **[user commands](DefiningUserInteraction)**.
+This section covers the different parts of a GUI experiment: [defining input parameters](DefiningParameters), and the outputs of the experiment, namely [displays](DefiningDisplaysGeneralities), [monitors and inspectors](DefiningMonitorsAndInspectors) and [export files](DefiningExportFiles). It ends with the definition of [user commands](DefiningUserInteraction).

@@ -195,7 +195,7 @@ This command has an empty `content` field in the response json sent by gama-serv
 
 ### The `stepBack` command
 
-This command is used to rollback the simulation one (or a defined number of) step(s) back. This command only works on experiments of type `memorize`. It is triggered by sending a json object formatted as follows to the server
+This command is used to rollback the simulation one (or a defined number of) step(s) back. This command only works on experiments that use the `record:` facet. It is triggered by sending a json object formatted as follows to the server
 ```yaml
 {
   "type": "stepBack",
