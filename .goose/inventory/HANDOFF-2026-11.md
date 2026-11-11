@@ -69,7 +69,7 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
   - `python -B skills/gama-documentation/scripts/docs.py check`
   - `python -B skills/gama-documentation/scripts/imageinventory.py`
   - les deux scripts PowerShell de liens/images sous `skills/gama-documentation/scripts/`
-  - `python -m pytest -q skills/gama-documentation/scripts/tests` (attendu : 12 passed, 6 subtests)
+  - `python -m pytest -q skills/gama-documentation/scripts/tests` (12 passed, 6 subtests au moment où ce prompt a été écrit ; le compte bouge avec la refactorisation des outils en cours — ce qui compte est qu'il n'y ait aucun echec)
   - **Erreurs de référence préexistantes, à ne pas corriger et à ne pas confondre avec tes régressions** :
     `ambiguous-wiki-page` sur `References/GAMLReferences/Operators.md`, et `non-flat-wiki-link` ligne 9 de
     `References/Extension.md`. Toute nouvelle erreur est à toi.
@@ -85,17 +85,24 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
   `Wiki_Captures` (dossier `models/` avec `Valid Model.gaml` sans erreur et `Broken Model.gaml` à pastille
   rouge) utilisé pour les captures du navigateur : garde-le, ne le casse pas, et **remets les pastilles
   vertes** si tu dois illustrer un modèle sans avertissement. Son onglet éditeur peut porter un `*`
-  « non sauvegardé » heredite de la session precedente : ferme-le sans sauvegarder.
+  « non sauvegardé » herite de la session precedente : ferme-le sans sauvegarder.
 - Pour lancer GAMA, utilise `skills/gama-documentation/scripts/launchgama3.ps1` (le `-Xmx16G` de `Gama.ini`
   fait mourir le JVM silencieusement quand la mémoire commise est basse ; ne passe jamais `-data` en ligne de
   commande, l'espace de travail se choisit dans la boîte de dialogue).
-- Outils de capture dans `skills/gama-documentation/scripts/` : `cap.ps1 -Title <titre> -Out <png>
-  [-ClientOnly] [-FullScreen] [-NoFocus]`, `capmenu.ps1 -Out <png> [-List]`, `imgops.ps1 -In -Out
-  -RectX/-RectY/-RectW/-RectH/-Color/-Thickness` (une passe par rectangle), `crop.ps1 -In -Out -X -Y -W -H`
-  (rognage aux pixels mesurés sur la capture brute). Le full-desktop fait 4480x1440 sur deux écrans : la
-  fenêtre GAMA occupe le bord gauche, l'origine de la zone utile est près de (144, 27). Un équivalent Python
-  portable multi-boîtes/multi-flèches (`wiki_tools.py image ... --box/--arrow/--crop`) est en cours d'ajout
-  par ailleurs : regarde `references/portable-tools.md` avant de choisir ton outil.
+- **La couche d'outils est en train d'être remplacée sous tes pieds.** Les aides PowerShell du skill
+  (`cap.ps1`, `capmenu.ps1`, `imgops.ps1`, `crop.ps1`, `grid.ps1`, `ocr.ps1`, `oscheck.ps1`,
+  `pagelinks.ps1`, `launchgama3.ps1`...) ne sont plus sur le disque : tout passe désormais par un seul
+  script portable, `python skills/gama-documentation/scripts/wiki_tools.py <commande>`, documenté dans
+  `references/portable-tools.md`. Sous-commandes et options utiles, relevées dans le script :
+  `image <in> <out> --crop X Y W H [--box X Y W H]... [--arrow X1 Y1 X2 Y2]... --color red --width 6 --scale N`
+  (un seul appel peut poser plusieurs boîtes et flèches, contrairement à `imgops.ps1`), `size <dir> --glob *.png`,
+  `ocr <png> [--tile N --band N --contains texte --boxes]`, `eol <fichier> [--to crlf]` (à lancer après toute
+  écriture : le dépôt est en CRLF), `replace <fichier> <motif> <fichier-remplacement> --expected N [--dry-run]`,
+  `launch <Gama.exe> [--ini ... --xms ... --xmx ...]` et `desktop ...` (relais vers le CLI HCU natif).
+  Vérifie `ls skills/gama-documentation/scripts` au début : si ce lot n'est pas encore commité, les fichiers
+  sont sur le disque mais pas dans HEAD — travaille avec, sans les committer à la place de leur auteur.
+- Le plein écran fait 4480x1440 sur deux moniteurs : la fenêtre GAMA occupe le bord gauche, l'origine de la
+  zone utile est près de (144, 27).
 - HCU : `hybridcomputeruse__AX` pour tout (fenêtres `wN`, éléments `rN`, `observe`/`find`/`act`). Les pièges
   qui coûtent des tours sont listés dans `references/windows-capture-notes.md` : les refs expirent dès que l'UI
   change (`activate` la fenêtre avant un `click`, sinon `point_owner_mismatch`), un `type` ne partage pas un
@@ -159,3 +166,6 @@ bloqué : consigne alors ce blocage dans l'inventaire et enchaîne sur la page s
 
 - 2026-11-11 15:27 : première version, après `be8479e` (wizard + suppression de plugin), `871f0a8` (règle de
   mise en ligne) et `f695502` (dewrap de mes six pages). Compteurs de la check-list actualisés.
+- 2026-11-11 15:35 : section outils réécrite après constat que les aides PowerShell viennent d'être supprimées
+  du disque au profit de `scripts/wiki_tools.py` (lot non commité d'un autre agent) ; fautes corrigées.
+
