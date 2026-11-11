@@ -59,8 +59,6 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
   avec le champ cité.
 - **Regarde chaque image** avant publication (tu as la vision) : crude, après rognage, après chaque passe
   d'annotation ; cadrer d'après l'image que tu viens de voir ; un rectangle par passe.
-- **Un paragraphe du wiki tient sur une ligne**, idem un élément de liste : pas de wraps à 80/100, et jamais
-  de reflow d'un paragraphe que tu n'édites pas par ailleurs.
 - **Ne pas éditer à la main les pages générées** (liste dans `references/repository.md`) ; leur correction se
   fait côté générateur, à noter dans l'inventaire.
 - Préserve **CRLF et UTF-8 sans BOM** ; `git add` avec **chemins explicites** (jamais `tmp/`, jamais
@@ -168,4 +166,6 @@ bloqué : consigne alors ce blocage dans l'inventaire et enchaîne sur la page s
   mise en ligne) et `f695502` (dewrap de mes six pages). Compteurs de la check-list actualisés.
 - 2026-11-11 15:35 : section outils réécrite après constat que les aides PowerShell viennent d'être supprimées
   du disque au profit de `scripts/wiki_tools.py` (lot non commité d'un autre agent) ; fautes corrigées.
+- 2026-11-11 15:38 : retire la puce sur la mise en ligne des paragraphes, que le mainteneur juge superflue puisque
+  l'agent applique le skill (`writing.md#line-style`).
 
