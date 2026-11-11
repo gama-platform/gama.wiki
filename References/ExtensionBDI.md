@@ -80,8 +80,7 @@ Creates a new social link with another agent with optional parameters (appreciat
 
 ### Social Link Modifiers
 
-All of them are infix operators on a `social_link` and return that link. They leave the link unchanged
-when the value is out of range.
+All of them are infix operators on a `social_link` and return that link. They leave the link unchanged when the value is out of range.
 
 | Operator | Range | Description |
 |---|---|---|
@@ -200,22 +199,18 @@ See [SimpleBdiArchitecture](BuiltInArchitectures#simple_bdi) for the full list o
 |---|---|
 | `eval_when(plan)` | Returns the boolean value of the `when` facet of a plan, e.g. `eval_when(plan1)` |
 
-The `achieve` and `reduce` facets have no counterpart operator: they are only read by the architecture
-when it selects and executes a plan.
+The `achieve` and `reduce` facets have no counterpart operator: they are only read by the architecture when it selects and executes a plan.
 
 ## Runnable models
 
-The extension ships the projects that illustrate it. They appear in the Models navigator under the
-category of the library (`Support > Clean and update workspace...` after an install if they are missing).
+The extension ships the projects that illustrate it. They appear in the Models navigator under the category of the library (`Support > Clean and update workspace...` after an install if they are missing).
 
 | Project | Models |
 |---|---|
 | Recipes > `Using the BDI Architecture` | `HelloWorld_BDI.gaml`, `TestBDI.gaml`, `GoldMiner_BDI.gaml`, `Firefighters_BDI.gaml`, `CityEscape_BDI_Emotions.gaml`, and `models/Tutorial/BDI tutorial 1.gaml` to `BDI tutorial 5.gaml` |
 | Tests > `Bdi Tests` | `BDIReasoningTest.gaml`, `BDIAdvancedTest.gaml` |
 
-`HelloWorld_BDI.gaml` is the shortest way to see the operators of this page in action; the five tutorial
-models build the same agent step by step and are described in
-[BDI Agents](BDIAgents_step1).
+`HelloWorld_BDI.gaml` is the shortest way to see the operators of this page in action; the five tutorial models build the same agent step by step and are described in [BDI Agents](BDIAgents_step1).
 
 ## See Also
 

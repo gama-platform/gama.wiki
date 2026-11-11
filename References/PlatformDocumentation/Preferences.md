@@ -21,8 +21,7 @@ To open the preferences of GAMA, select **Preferences** from the **Support** men
 
 ### Within model
 
-Every preference published by the platform is a variable of the `gama` species, so a model can read it and
-assign it. Doing so in the `init` block of an experiment changes its value for that experiment only:
+Every preference published by the platform is a variable of the `gama` species, so a model can read it and assign it. Doing so in the `init` block of an experiment changes its value for that experiment only:
 
 ```gaml
 experiment Demo target: sim {
@@ -32,25 +31,13 @@ experiment Demo target: sim {
 }
 ```
 
-The value the preference had beforehand is saved when the assignment happens and restored when the
-experiment closes: the model leaves no trace in the preferences of the user, and nothing needs to be
-restarted. The assignment stays in memory; a value reaches the store only when it is set from the panel and
-saved. The name to use for a preference is given by the contextual menu of its line in the panel (and by its
-tooltip). A non exhaustive list of the preferences available, with examples of assignment, is provided by the
-model
-[Preferences.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml).
+The value the preference had beforehand is saved when the assignment happens and restored when the experiment closes: the model leaves no trace in the preferences of the user, and nothing needs to be restarted. The assignment stays in memory; a value reaches the store only when it is set from the panel and saved. The name to use for a preference is given by the contextual menu of its line in the panel (and by its tooltip). A non exhaustive list of the preferences available, with examples of assignment, is provided by the model [Preferences.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml).
 
 ### Tags
 
-A preference can also be set when GAMA starts, by passing a JVM system property whose key is the name of the
-preference: `-Dpref_parallel_simulations=false`. A system property has the highest priority when a preference
-is read: it overrides the value that had been set from the panel, from the workspace or from a model, and it
-does not write anything to the store, so it disappears with the launch.
+A preference can also be set when GAMA starts, by passing a JVM system property whose key is the name of the preference: `-Dpref_parallel_simulations=false`. A system property has the highest priority when a preference is read: it overrides the value that had been set from the panel, from the workspace or from a model, and it does not write anything to the store, so it disappears with the launch.
 
-Such tags are passed on the command line, or in the `Arguments` tab of a launch configuration when GAMA is run
-from its sources; the [headless script](https://github.com/gama-platform/gama/blob/main/gama.product/extraresources/headless/unix/gama-headless.sh)
-shows the syntax used for batch runs. The flags which are not preferences, read once at startup by
-`gama.dev.FLAGS`, are listed in [Using GAMA flags](UsingGamaFlags).
+Such tags are passed on the command line, or in the `Arguments` tab of a launch configuration when GAMA is run from its sources; the [headless script](https://github.com/gama-platform/gama/blob/main/gama.product/extraresources/headless/unix/gama-headless.sh) shows the syntax used for batch runs. The flags which are not preferences, read once at startup by `gama.dev.FLAGS`, are listed in [Using GAMA flags](UsingGamaFlags).
 
 ## Interface
 

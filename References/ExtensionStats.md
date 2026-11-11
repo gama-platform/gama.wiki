@@ -146,8 +146,7 @@ The Stats extension provides statistical operators for analysis, regression, ANO
 
 ### Spatial Statistics
 
-The operators of this group are the ones GAMA declares in the `spatial` category: they work on geometries or
-on the locations of agents, not on bare lists of numbers.
+The operators of this group are the ones GAMA declares in the `spatial` category: they work on geometries or on the locations of agents, not on bare lists of numbers.
 
 | Operator | Description |
 |---|---|
@@ -186,8 +185,7 @@ The extension ships the following projects, visible in the Models navigator by c
 | Recipes | `Spatial Statistics` | `models/Raster Map Comparison.gaml`, `models/Vector Map Comparison.gaml` |
 | Tests | `Statistical Tests` | `models/StatsOperatorsTest.gaml`, `models/Sensitivity Tools Tests.gaml`, `models/HSICRobustnessTest.gaml`, `models/StatsInputRobustnessTest.gaml` |
 
-`Statistic Operators.gaml` exercises most of the tables above and is the fastest way to see what an
-operator returns.
+`Statistic Operators.gaml` exercises most of the tables above and is the fastest way to see what an operator returns.
 
 ## See Also
 

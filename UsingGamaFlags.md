@@ -13,36 +13,17 @@ GAMA flags are flags that are defined directly by GAMA developers, they have to 
 
 ### Available flags
 
-The flags read by GAMA itself are declared in `gama.dev.FLAGS`. The value indicated below is the one
-used when the flag is not set.
+The flags read by GAMA itself are declared in `gama.dev.FLAGS`. The value indicated below is the one used when the flag is not set.
 
- * **`enable_debug`** (default `true`): logs the debug messages (`DEBUG.OUT(...)`, `DEBUG.ERR(...)`
-   of the classes declaring `DEBUG.ON()`). Set it to `false` to suppress all debug logging; regular
-   logging (`DEBUG.LOG(...)`, `DEBUG.TIMER(...)`) keeps working. The property must be read first, so
-   declare it first in the file.
- * **`enable_logging`** (default `true`): enables the logging activities of `DEBUG.LOG(...)` and
-   `DEBUG.TIMER(...)`. Set it to `false` to prevent all logging, including the debug one.
- * **`enable_legacy_logging`** (default `true`): keeps the historical logging through `GamaLogger`,
-   the custom implementation of SLF4J.
- * **`use_global_preference_store`** (default `true`): stores the preferences in the global store
-   managed by the Java runtime, which is shared by all the workspaces and all the installed versions
-   of GAMA of that user. Set it to `false` to keep them in the store of the installation instead
-   (the way Eclipse does).
- * **`read_only`** (default `false`): set it to `true` to make the GAML editor read-only, which
-   prevents any modification of the models.
- * **`cast_container_contents`** (default `true`): casts the contents of a container to the type it
-   declares (for instance the elements of a `list<int>` to `int`). Unlike the others, it can also be
-   changed through the corresponding [preference](Preferences).
- * **`exported_runner`** (default `false`): marks a runner exported as a [playable
-   model](ExportingProjectsAsSimulationLaunchers) and disables the editing features. It is meant to
-   be used together with the preferences `pref_workspace_remember`, `pref_workspace_path`,
-   `pref_startup_model`, `pref_default_model` and `pref_default_experiment`.
+ * **`enable_debug`** (default `true`): logs the debug messages (`DEBUG.OUT(...)`, `DEBUG.ERR(...)` of the classes declaring `DEBUG.ON()`). Set it to `false` to suppress all debug logging; regular logging (`DEBUG.LOG(...)`, `DEBUG.TIMER(...)`) keeps working. The property must be read first, so declare it first in the file.
+ * **`enable_logging`** (default `true`): enables the logging activities of `DEBUG.LOG(...)` and `DEBUG.TIMER(...)`. Set it to `false` to prevent all logging, including the debug one.
+ * **`enable_legacy_logging`** (default `true`): keeps the historical logging through `GamaLogger`, the custom implementation of SLF4J.
+ * **`use_global_preference_store`** (default `true`): stores the preferences in the global store managed by the Java runtime, which is shared by all the workspaces and all the installed versions of GAMA of that user. Set it to `false` to keep them in the store of the installation instead (the way Eclipse does).
+ * **`read_only`** (default `false`): set it to `true` to make the GAML editor read-only, which prevents any modification of the models.
+ * **`cast_container_contents`** (default `true`): casts the contents of a container to the type it declares (for instance the elements of a `list<int>` to `int`). Unlike the others, it can also be changed through the corresponding [preference](Preferences).
+ * **`exported_runner`** (default `false`): marks a runner exported as a [playable model](ExportingProjectsAsSimulationLaunchers) and disables the editing features. It is meant to be used together with the preferences `pref_workspace_remember`, `pref_workspace_path`, `pref_startup_model`, `pref_default_model` and `pref_default_experiment`.
 
-The same file can also carry preferences: a JVM system property such as
-`-Dpref_parallel_simulations=false` has the highest priority when a preference is read. The three
-sources of a preference, their order of precedence and the way an assignment made from GAML is restored
-when the experiment closes are described in [Preferences](Preferences#manage-preferences); this page
-keeps only the flags which are not preferences.
+The same file can also carry preferences: a JVM system property such as `-Dpref_parallel_simulations=false` has the highest priority when a preference is read. The three sources of a preference, their order of precedence and the way an assignment made from GAML is restored when the experiment closes are described in [Preferences](Preferences#manage-preferences); this page keeps only the flags which are not preferences.
 
 ## Using Eclipse and SWT flags
 
