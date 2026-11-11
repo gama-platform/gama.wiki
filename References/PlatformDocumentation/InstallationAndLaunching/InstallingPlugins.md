@@ -16,7 +16,7 @@ With these restrictions in mind, it is, however, possible to install interesting
 
 Installing new plugins is a process identical to the one described when [updating GAMA](Updating), with one exception: the _update site_ to enter is normally provided by the vendor of the additional plugin and must be entered instead of GAMA's one in the dialog.
 
-Let suppose that we want to install a GAMA plugin developed in order to allow GAMA to ask [R](https://www.r-project.org/) to do some computations. This plugin is developed by the GAMA community, but the installation of any plugin will be similar, **only the address of the update site will change**. To install this plugin, [open the pane to install new plugins](Updating#manual-update): "Help > Install new plugins ... ".
+Let suppose that we want to install a GAMA plugin developed in order to allow GAMA to ask [R](https://www.r-project.org/) to do some computations. This plugin is developed by the GAMA community, but the installation of any plugin will be similar, **only the address of the update site will change**. To install this plugin, open the pane that installs new software from an update site: **Support > Install third-party extensions...** (GAMA also offers **Support > Install GAMA extensions...** for the plugins of the community and **Support > Manage extensions...** to review, update or uninstall what is already installed; there is no `Help` menu in the application).
 
 Choose in the "Work with..." text field:
 ```
@@ -44,11 +44,11 @@ The initial dialog is followed by two other ones, a first to report that the plu
 ![Licences of the plugin, that need to be accepted to install it.](resources/images/installationAndLaunching/installPlugin_Licences.png)
 
 Once we dismiss the warning that the plugin is not signed and accept to restart GAMA, we can test the new plugin.
-In the case of plugins extending the features of GAMA, some example models are often provided with the new plugins to illustrate its use (and it is the case for `RJava`). These new models are accessible in GAMA from `Plugin models` in a dedicated folder (`GAMA to Rjava` in the case of `RJava`). We may need to refresh the model library to let it appear. **Notice that you need [to configure GAMA to access R](CallingR) before running these models.**
+In the case of plugins extending the features of GAMA, some example models are often provided with the new plugins to illustrate its use (and it is the case for `RJava`). These new models appear in the [navigator](NavigatingWorkspace) under the category they are shipped in (`models/<Category>` inside the plugin, `Library` otherwise) — there is no separate `Plugin models` node any more. If they do not show up, use **Clean and update workspace...** from the contextual menu of a category to relink the library to the current installation. **Notice that you need [to configure GAMA to access R](CallingR) before running these models.**
 
 ![Models provided with the RJava plugin](resources/images/installationAndLaunching/installPlugin_RJavaModels.png)
 
-### HeadlessiInstallation using _dropins_ folder
+### Headless installation using the `dropins` folder
 
 For automated deployments, CI/CD pipelines, or when you need to install plugins without using the GUI, you can use Eclipse's `dropins` folder mechanism. This method allows GAMA to automatically detect and load plugins at startup.
 
@@ -83,8 +83,8 @@ For automated deployments, CI/CD pipelines, or when you need to install plugins 
 
    ```
    dropins/
-   ├── com.example.plugin.feature_1.0.0.jar
-   └── com.example.plugin_1.0.0.jar
+   |-- com.example.plugin.feature_1.0.0.jar
+   |-- com.example.plugin_1.0.0.jar
    ```
 
 4. **Restart GAMA**

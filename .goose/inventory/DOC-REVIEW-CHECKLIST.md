@@ -67,7 +67,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel (Clean and Validate All, nom des vues) |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | a faire |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | - | a faire |
-| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Plugin models | a faire |
+| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Plugin models | fait (menu Support, Plugin models, titre, mojibake) |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 0 | 0 | - | a faire |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | - | a faire |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | GAMA 1.8 | a faire |
@@ -292,3 +292,4 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
   omettait trois drapeaux sur sept ; `Ensure-model-reproducibility.md` donnait un exemple qui
   contredisait son propre conseil (`pref_parallel_simulations <- true` au lieu de `false`).
 - 2026-11-11 (suite) : `PlatformAgent.md` **reecrite** : la page inventait huit actions GAML (`gama.preferences()`, `set_preference`, `open`, `play_package`, `run_tests`, `validate_workspace`, `validate_code`) qui n'existent pas ; ce sont les commandes socket du serveur headless (`ISocketCommand.java:54-114`). Provenance : ajoutee d'un bloc par `fa374e8`, et referencee dans `_Sidebar.md:35`.
+- `InstallingPlugins.md` : le chemin d'entree etait "Help > Install new plugins ..." alors qu'il n'y a pas de menu Help ; remplace par **Support > Install third-party extensions...** (avec Install GAMA extensions... et Manage extensions..., lu dans gama.ui.navigator/plugin.xml:32-98 et InstallExtensionsContribution.java:84) ; categorie `Plugin models` obsolete remplacee par les categories reelles + `Clean and update workspace...` ; titre "HeadlessiInstallation" repare ; diagramme `dropins/` dont les caracteres de dessin etaient degrades en mojibake, reecrit en ASCII (verifie : UTF-8 sans BOM, 0 caractere de remplacement).
