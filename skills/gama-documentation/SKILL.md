@@ -32,6 +32,8 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
   documentation through its generator, not by editing the output.
 - For images, use [the screenshot workflow](references/screenshots.md). Check both what the image
   depicts and whether it supports the text. Do not infer visual quality from OCR or accessibility.
+- For a documented UI path worth replaying, use [UI scenarios](references/ui-scenarios.md)
+  to record actions, assertions, screenshot comparisons and affected wiki pages.
 - Inventory external URLs, including remote images, using
   [the external-link workflow](references/external-links.md). A successful HTTP response alone
   does not prove that the content is correct; a restricted or timed-out response is not a dead link.

@@ -1,0 +1,79 @@
+{
+  "id": "create-first-model",
+  "revision": 1,
+  "fixture": "empty-user-workspace-v1",
+  "setup": "Use an isolated workspace with no user projects, the default Modeling layout and the English UI. Reuse the names WikiUiPilot and FirstModel. Keep the application window geometry, theme and display scaling fixed. Use a fresh workspace for each run.",
+  "steps": [
+    {
+      "id": "project-command",
+      "action": "In Models, right-click User and open New... without selecting an entry yet.",
+      "expect": [
+        "The New submenu exposes Project... under the User category."
+      ],
+      "capture": true,
+      "documentation": [
+        {
+          "page": "References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md",
+          "section": "Creating a first model",
+          "image": "resources/images/editingModels/general_new_project.png"
+        }
+      ],
+      "region": "Capture the Models view with the open context menu and New submenu. Use a fixed region that contains both menus."
+    },
+    {
+      "id": "project-wizard",
+      "action": "Choose Project.... Enter WikiUiPilot in Project name. Leave Group empty and preserve the checkbox defaults.",
+      "expect": [
+        "New GAMA Project is displayed.",
+        "Create a new model file is checked by default.",
+        "Configure as a test project is unchecked.",
+        "Finish is enabled after the project name is entered."
+      ],
+      "capture": true,
+      "documentation": [
+        {
+          "page": "References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md",
+          "section": "Creating a first model",
+          "image": "resources/images/editingModels/general_new_project2.png"
+        }
+      ],
+      "region": "Capture the full New GAMA Project dialog client area after moving focus off the project-name field."
+    },
+    {
+      "id": "model-wizard",
+      "action": "Finish the project wizard. Wait for the model wizard, select the Model tab if needed, enter FirstModel as the model name and set the filename to FirstModel.gaml if needed. Keep the generated container and other defaults.",
+      "expect": [
+        "The model wizard opens after the project is created.",
+        "The model container is /WikiUiPilot/models.",
+        "The file name is FirstModel.gaml and Finish is enabled."
+      ],
+      "capture": true,
+      "documentation": [
+        {
+          "page": "References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md",
+          "section": "Create a new model or test file",
+          "image": "resources/images/editingModels/general_new_model_file.png"
+        }
+      ],
+      "region": "Capture the full model wizard client area with the Model tab visible. Move focus off the text fields before capturing."
+    },
+    {
+      "id": "model-created",
+      "action": "Finish the model wizard. Wait for the GAML editor and reveal the model in the navigator if it is not visible.",
+      "expect": [
+        "FirstModel.gaml is open in the editor.",
+        "WikiUiPilot is under User and FirstModel.gaml appears in its models folder.",
+        "FirstModel.gaml exists on disk in the project models folder, contains the expected model declaration and was absent before the run."
+      ],
+      "capture": true,
+      "documentation": [
+        {
+          "page": "References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md",
+          "section": "Status of models in editors",
+          "image": "resources/images/editingModels/general_view_model.png"
+        }
+      ],
+      "region": "Capture the main window client area with the Models view and editor visible. Focus the navigator so the editor caret does not blink."
+    }
+  ]
+}

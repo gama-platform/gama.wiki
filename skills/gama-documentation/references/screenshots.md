@@ -16,6 +16,9 @@ verify exact text; it does not prove that a panel is visible, unclipped or corre
 If no suitable capture tool/application is available, leave a precise screenshot-needed marker and
 report the missing capability instead of fabricating an image.
 
+For recurring captures, follow the [UI scenario workflow](ui-scenarios.md) to reproduce
+the interaction and compare raw screenshots before applying publication crops or annotations.
+
 ## Inspect the final asset
 
 Open the actual saved image when visual inspection is available. Check readability, clipping,
