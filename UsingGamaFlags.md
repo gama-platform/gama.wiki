@@ -6,21 +6,47 @@ GAMA and some of its components (software libraries) make it possible to change 
 
 ## Gama flags
 
-GAMA flags are flags that are build directly by GAMA developers, they have to be set in the `Gama.ini` file as a new line item (or as a VM argument) like this `-D<FLAGNAME>=true/false`. For example :
+GAMA flags are flags that are defined directly by GAMA developers, they have to be set in the `Gama.ini` file as a new line item (or as a VM argument) like this `-D<FLAGNAME>=true/false`. For example :
 ```
 -Denable_logging=false
 ```
 
 ### Available flags
 
- * **`enable_debug`**: Set to `true` by default, it `enable` logging the debug messages (DEBUG.OUT(...), DEBUG.ERR(...) which will follow the declaration of DEBUG.ON() on the classes). Set to false to suppress all debug logging (but regular logging using DEBUG.LOG(...) or DEBUG.TIMER(...) will still operate).
- * **`enable_logging`**: Set to `true` by default, it enables simple logging activities using DEBUG.LOG(...), DEBUG.TIMER(...). Set to `false` to prevent all logging activities (incl. debug ones)
- * **`use_global_preference_store`**: set to `true` by default, it saves the preferences in the global (managed by the JRE) preference store. Set to `false` to save them in each GAMA instance preference store.
- * **`read_only`**: set to `false` by default, set to `true` if you want the files in the gaml editor to be read-only (impossible to modify them)
+The flags read by GAMA itself are declared in `gama.dev.FLAGS`. The value indicated below is the one
+used when the flag is not set.
+
+ * **`enable_debug`** (default `true`): logs the debug messages (`DEBUG.OUT(...)`, `DEBUG.ERR(...)`
+   of the classes declaring `DEBUG.ON()`). Set it to `false` to suppress all debug logging; regular
+   logging (`DEBUG.LOG(...)`, `DEBUG.TIMER(...)`) keeps working. The property must be read first, so
+   declare it first in the file.
+ * **`enable_logging`** (default `true`): enables the logging activities of `DEBUG.LOG(...)` and
+   `DEBUG.TIMER(...)`. Set it to `false` to prevent all logging, including the debug one.
+ * **`enable_legacy_logging`** (default `true`): keeps the historical logging through `GamaLogger`,
+   the custom implementation of SLF4J.
+ * **`use_global_preference_store`** (default `true`): stores the preferences in the global store
+   managed by the Java runtime, which is shared by all the workspaces and all the installed versions
+   of GAMA of that user. Set it to `false` to keep them in the store of the installation instead
+   (the way Eclipse does).
+ * **`read_only`** (default `false`): set it to `true` to make the GAML editor read-only, which
+   prevents any modification of the models.
+ * **`cast_container_contents`** (default `true`): casts the contents of a container to the type it
+   declares (for instance the elements of a `list<int>` to `int`). Unlike the others, it can also be
+   changed through the corresponding [preference](Preferences).
+ * **`exported_runner`** (default `false`): marks a runner exported as a [playable
+   model](ExportingProjectsAsSimulationLaunchers) and disables the editing features. It is meant to
+   be used together with the preferences `pref_workspace_remember`, `pref_workspace_path`,
+   `pref_startup_model`, `pref_default_model` and `pref_default_experiment`.
+
+A JVM system property takes precedence over every other source when a preference is read, so the same
+file can also carry preferences: `-Dpref_parallel_simulations=false` overrides the preference of that
+name, whether it had been set from the preference view, from a workspace or from a model. The key of a
+preference is given by the contextual menu of its line in the preference view, and
+[Preferences](Preferences) lists them all.
 
 ## Using Eclipse and SWT flags
 
-GAMA 2026-11 uses Eclipse 2026-03 as the based component for the IDE.
+GAMA 2026-11 uses Eclipse 2026-03 as the base component of the IDE.
 
 More precisely, GAMA uses the **Eclipse Runtime** which provides the foundational support for plug-ins, extension points and extensions (among other facilities), it's the application structure and is built on top of the [OSGi framework](http://osgi.org/osgi_technology).
 
@@ -36,7 +62,7 @@ Here are some links to more detailed explanations about both components and thei
 
 ## Using JOGL flags
 
-[JOGL](https://jogamp.org/jogl/www/) in addition with [Glugen](https://jogamp.org/gluegen/www/) (both from [JOGAMP](https://jogamp.org/)) are the two libraries used in GAMA for 3D Graphics, Multimedia and Processing.
+[JOGL](https://jogamp.org/jogl/www/) together with [GlueGen](https://jogamp.org/gluegen/www/) (both from the [JogAmp](https://jogamp.org/) project) are the two libraries used in GAMA for 3D Graphics, Multimedia and Processing.
 
 ### Available flags
 
