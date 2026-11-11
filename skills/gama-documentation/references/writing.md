@@ -39,6 +39,20 @@ Do not download or rewrite external links automatically. Verify image content an
 mirroring. Missing illustrations can use a concrete `SCREENSHOT NEEDED` comment explaining the
 required capture and intended path; a placeholder is unfinished work, not a valid illustration.
 
+## Line style
+
+Wiki pages hold **one paragraph per line**: 219 of the 237 tracked pages contain no hard wrap at all, and
+their prose lines run to several hundred characters. Do not introduce 80- or 100-character hard wraps in a
+wiki page: they are the exception in this corpus, and they make every later edit touch lines it did not need
+to change. Unwrap the continuation lines you wrote yourself as soon as you notice them.
+
+The same holds for list items: 1940 of them run over 140 characters on a single line and only 143 carry a
+continuation, so an item is one line, not a wrapped paragraph. Keep as they are what is not prose: table
+rows, code and GAML blocks, image links, `SCREENSHOT NEEDED` comments and `>` note blocks. And do not
+reflow paragraphs you are not otherwise editing: reflowing a page is a change of its own, never a side effect
+of a prose edit. This is the line style of the documentation corpus; the reference files of this skill keep
+their own wrapped form.
+
 ## Final review
 
 Read surrounding paragraphs after editing, not just changed lines. Check headings and links,
