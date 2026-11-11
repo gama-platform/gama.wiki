@@ -33,10 +33,10 @@ Getting one is a short sequence, and each step is where these images are usually
 1. Read the labels from the accessibility tree before deciding what to shoot. A menu exposes its items only
    once opened, and a menu built on demand (a catalogue discovered on the network) may be incomplete or show
    a loading message: that state is itself worth capturing and worth naming in the caption.
-2. Open it and keep it open. On Windows an open menu belongs to the application, so anything that takes the
-   foreground closes it: activate the window, click the menu bar item, wait for the item to exist, capture.
-   Nothing else in between, and no pointer resting on the entry that is the subject: a tooltip over it makes
-   the image useless.
+2. Open it and keep it open. An open menu is a transient owned by the application, and on most desktop
+   platforms anything that takes the foreground closes it: activate the window, click the menu bar item, wait
+   for the item to exist, capture. Nothing else in between, and no pointer resting on the entry that is the
+   subject: a tooltip over it makes the image useless.
 3. Frame the popup with enough of the window around it for the reader to locate it, then crop against the
    screenshot you have just looked at.
    `python3 skills/gama-documentation/scripts/wiki_tools.py image raw.png shot.png --crop 144 27 672 1112`
@@ -91,17 +91,13 @@ Before clicking through a menu to reach a state, check the [table of verified sh
 a key press is one call, a menu is a click, an observation and an image to read.
 
 Know where those values live before touching them: GAMA keeps its preferences in the **user node of the
-Java runtime** (`JREPreferenceStore`), i.e. `HKCU\Software\JavaSoft\Prefs\gama` on Windows, and they
-are therefore shared by every workspace *and every installed version* of GAMA of that account. A
-revert is not local to the capture workspace, so save the current state first and restore it when the
-campaign ends:
-
-```
-reg export "HKCU\Software\JavaSoft\Prefs\gama" gama-prefs-backup.reg /y
-reg import gama-prefs-backup.reg
-```
-
-(Other platforms: the same node lives under `~/.java/.userPrefs`.)
+Java runtime** (`JREPreferenceStore`), which belongs to the account, not to the workspace. They are
+therefore shared by every workspace *and every installed version* of GAMA that runs as that user. A
+revert is not local to the capture workspace, so leave a trace of the state you started from and restore
+it when the campaign ends: use **Export to preferences** in the bottom bar of the preference view before
+you change anything and **Import...** afterwards. Reach for the operating system's own storage of that
+node (in the operating system's own store of Java user preferences) only to read it: hand-editing
+it bypasses the restart logic of the product and can leave the machine in a state its owner did not choose.
 
 ### Change one setting for a given capture
 

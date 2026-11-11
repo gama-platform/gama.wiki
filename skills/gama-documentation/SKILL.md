@@ -75,3 +75,5 @@ they do not decide how a sentence should be written.
 
 [Interface observations for GAMA 2026-11](references/interface-state.md) are historical evidence,
 not a substitute for verifying another release, platform or build. Load them only for interface work.
+[Capture workstation notes](references/capture-notes.md) record how the driving and imaging tools behave
+in practice, with machine-specific values left as placeholders for each agent to fill in.

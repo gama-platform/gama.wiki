@@ -33,6 +33,7 @@ def tracked_files(root):
 
 
 def scan(root, tracked=False, hashes=False):
+    root = Path(root).resolve()  # image paths are compared after resolve(); keep both sides canonical
     documents = list(pages(root))
     existing_files = {p.relative_to(root).as_posix() for p in (root / 'resources').rglob('*') if p.is_file()}
     names = defaultdict(list)

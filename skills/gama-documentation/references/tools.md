@@ -33,7 +33,7 @@ performs requests; `--url URL` can be repeated to check only affected URLs alrea
 The report retains all URL locations, but unchecked URLs remain clearly marked.
 HTTP checking does not validate page meaning, fragment targets or successful image rendering.
 
-See [portable tools](portable-tools.md) for the Python equivalents of the PowerShell helpers.
+See [portable tools](portable-tools.md) for the image, OCR, launch and desktop commands.
 
 ## Source links
 
@@ -41,6 +41,29 @@ Run `wiki_tools.py source-links --clone ../gama` to check the locally available 
 Use external HTTP checks as one signal. For version-specific claims, inspect the source at the named
 tag/commit (for example `git show <ref>:<path>` in a suitable checkout); don't silently substitute
 `main`. Record unavailable refs as unverified. The check uses the refs available in the local checkout.
+
+## Checking a fact against the installed release
+
+The application, not a checkout, decides what the documentation may assert about a release. Three routes,
+in increasing cost, none of them specific to an operating system:
+
+- **Registered names.** The names the compiler accepts sit in the constant pool of the
+  `gaml/additions/**/GamlAdditions*.class` entries of the product's jars. Extract those classes and read
+  their strings to get the list actually registered by that build. Absence from such an extraction is a
+  strong hint, not proof: only the additions classes are scanned, and a name can also be contributed by a
+  plugin that is not installed. Presence in a checkout is not proof either: the checkout may be older or
+  newer than the release.
+- **Shipped model paths.** The library jar carries `models/<Category>/<Project>/models/<name>.gaml`.
+  Unzip it to a scratch folder and grep it: that is the authority for a category name, a project name, a
+  file quoted by an `import`, or a model a page tells the reader to open. It is also where a correct usage
+  of a difficult operator can be found, in code that compiles in this release.
+- **Running an example.** The release ships a headless application. Wrapping the example in an
+  `experiment ... type: test` block and passing it to the batch mode of the headless launcher exits `0`
+  when the model compiles and the assertions hold, and non-zero when either fails. Give it a scratch
+  workspace with `-ws`, outside the repository; a `gui` experiment does not terminate on its own, so use
+  `test`. The message is generic (a compile error and a failed assertion look alike), so treat the exit
+  code as a boolean oracle and use the two routes above, or the generated operator reference, for the
+  reason.
 
 ## Parser limits
 

@@ -4,9 +4,11 @@ Reference for the [gama-documentation skill](../SKILL.md): what the running appl
 
 ## C. Verified state of the interface (GAMA 2026-11)
 
-Observed in the running application (capture workspace, default layout, second monitor at high
-resolution). Re-verify at every release: this is the reference used to correct the pages that describe
-the interface.
+Observed in the running application on the capture workstation (dedicated workspace, default layout,
+the display used for the frames). Re-verify at every release: this is the reference used to correct the
+pages that describe the interface. Menu labels and accelerators are read from the accessibility tree of
+that machine; the modifier a platform displays for the same chord can differ, so confirm them again
+where you work.
 
 - Menu bar: **File, Edit, Search, Views, Support** (no Run / Project / Window / Help menu).
 - File: New (Alt+Shift+N), Open File..., Import..., Close Editor, Close All Editors, Save, Save As...,
@@ -60,7 +62,7 @@ Four absences, checked in the sources rather than guessed, so that no time is sp
   out in `GamaKeyBindings`: pressing it does nothing. Set the value of the field instead, which also makes
   the filtered nodes addressable.
 - The Eclipse quick access (`Ctrl+3`) opens only when the focus is not in a text field: nothing happened
-  with the GAML editor focused. Move the focus with `F6` first, as the Windows notes explain.
+  with the GAML editor focused. Move the focus with `F6` first, as the [capture notes](capture-notes.md) explain.
 
 ### Running an experiment (Simulation perspective)
 

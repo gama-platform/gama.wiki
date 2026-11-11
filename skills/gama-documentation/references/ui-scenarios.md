@@ -41,7 +41,7 @@ in-progress run. Record all step results before treating a run as complete.
   "revision": 1,
   "build": "2026-11 build or commit identifier",
   "context": {
-    "platform": "Windows with OS version",
+    "platform": "<the operating system and version the frames come from>",
     "locale": "en-US",
     "theme": "light",
     "display_scale": "100%",
