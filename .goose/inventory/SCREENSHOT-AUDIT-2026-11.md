@@ -395,3 +395,34 @@ regardees une par une.
 - `Installation.md` : `C:\Program Files\Gama` comme installation par defaut sous Windows, et le fait que le
   premier lancement doive se faire en mode graphique. Non verifiables depuis macOS ; conservees.
 - Les captures `windows_high_dpi_*.png` etaient deja jugees `ok` ; elles n'ont pas ete rouvertes ici.
+
+## Revue `Troubleshooting.md` (2026-11-11, seconde machine)
+
+Page la plus dense du lot en affirmations verifiables, et la plus ancienne en images : huit captures,
+dont six de 2015 (Eclipse 3.8, « Gama Installation Details », `-product ms1.gama.application.product`,
+`runtime-time-gama1.7.Eclipse3_8_2.product`) ou de GAMA 1.8 (2019).
+
+| affirmation du texte | verification | suite |
+|---|---|---|
+| l'`Exec=` du lanceur Debian est `env GTK_THEME=Adwaita GDK_BACKEND=x11 /opt/gama-platform/Gama` | `.deb` public 2025.06.4 decarote : `Exec=env GTK_OVERLAY_SCROLLING=0 GDK_BACKEND=x11 /opt/gama-platform/Gama` | la page montre la ligne reelle et ajoute `GTK_THEME` **sans** effacer les variables existantes ; elle dit aussi que `GDK_BACKEND=x11` y figure deja |
+| « GAMA is always installed under `/opt/gama-platform` » | meme `.deb` : `/opt/gama-platform/{Gama,Gama.ini,artifacts.xml,configuration,dropins,features,headless,p2,plugins,icon.xpm,icon.icns}` | confirme |
+| la preference `In-memory shapefile mapping [...]` se trouve dans `Data and Operators` -> `Optimizations` | les jar installees : la cle est **`pref_shapefiles_in_memory`**, declaree dans `GamaPreferences$Experimental`, libelle « Mapping and caching of shapefiles in memory (...) ». Aucune chaine « Optimizations » n'existe dans les prefereces | chemin corrige (section Experimental) + verbatim du libelle |
+| l'option `Continue to draw displays when in Modeling perspective` existe, dans `Presentation and Behavior of Graphical Display Views` | les deux chaines sont dans `GamaPreferences$Displays` | confirme, mot pour mot |
+| « About GAMA... » se trouve dans le menu **Help** sur Linux et Windows | `gama.ui.shared/plugin.xml` : la contribution est `menu:support?after=group.about.ext` (Documentation..., Toggle Command Descriptions, Show Command Shortcuts..., Preferences, **About GAMA...**) avec un `visibleWhen` **excluant macosx** ; sur macOS c'est le menu application, nomme d'apres `CFBundleName` = `Gama` | route corrigee ; la capture (menu « Gama Platform » de 1.8) est marquee reshoot |
+| la barre memoire affiche « le premier nombre utilise, le second alloue » + icone corbeille | `trouble_memory_status.png` : « 212M of 2048M » + corbeille | confirme ; « always » adouci, le menu Views peut masquer la barre d'etat |
+| « les versions 32 bits refusent un `-Xmx` superieur a 1500M » | aucun build 32 bits n'est publie (`.deb` Architecture amd64 ; lanceur `cocoa.macosx.aarch64` ; `gtk.linux.x86_64`) | phrase retiree |
+| `-Xms`/`-Xmx` « typiquement 2 a 4GB suffisent » | `Gama.ini` du build installe (macOS 2026-11) : `-Xms4G -Xmx16G` ; celui du build Linux 2025.06.4 : `-Xms2G -Xmx16G` | remplace par les valeurs reelles, **par plateforme** — et la meme correction a ete reportee dans `Installation.md`, ou j'avais ecrit « 2 GB is not enough » d'apres le seul build macOS |
+| le bouton « View error log » mene a « un fichier appele log » (image : `.metadata/.plugins/org.eclipse.ui.workbench/log`) | deux espaces de travail reels de la release sur ce poste : `.metadata/.log` present (59 Ko) la ou il y a eu des erreurs, absent ailleurs ; le dossier `org.eclipse.ui.workbench` ne contient **jamais** de `log` | phrase reecrite sur `.metadata/.log` ; la capture de 2015, qui montre un chemin faux, est marquee delete |
+| liens sortants | les 8 sont vivants ; StackOverflow repond 403 (« Just a moment... », Cloudflare) mais l'API confirme l'existence de la question 14763079 — et le **slug du wiki etait faux** (`-starting-jvms`, l'officiel est `-starting-jvm`) ; le lien Microsoft redirigeait vers « Change display brightness and color », remplace par « Make text and apps bigger » (200, contient « Scale and layout ») | URLs corrigees |
+
+Faits nouveaux verifies au passage, a recycler plus tard : le `.deb` fait un `ln -s
+/opt/gama-platform/headless/gama-headless.sh /usr/sbin/gama-headless` (donc `gama-headless` en PATH sur
+Debian/Ubuntu, defait par le postrm), et il fait un `chmod a+rw -R /opt/gama-platform` — large, a signaler.
+Le `control` du paquet declare `Depends: openjdk-21-jdk`, coherant avec `-Dosgi.requiredJavaVersion=21` du
+build 2025.06.4 et avec la dependance du paquet AUR : l'exigence Java 25 n'apparait que dans le build
+2026-11. A rappeler quand la release sera publiee.
+
+Anomalie deja signalee et confirmee ici : la contribution `Preferences` du menu Support porte le meme
+`visibleWhen` excluant macOS que `About GAMA...`. `Preferences.md` ecrit pourtant que « the entry is the
+same on every operating system ». Sur macOS l'entree passe par le menu application. A corriger a la
+prochaine passe sur cette page.
