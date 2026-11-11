@@ -296,10 +296,12 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 - `GamlEditorGeneralities.md` (partiel ->) : deux captures d'erreur publiees depuis l'application en reglages d'usine (ruban rouge "Error(s) detected", marque de gouttiere + message en ligne) ; legende de `general_view_model_with_error_explanations.png` corrigee (elle promettait la vue Validation, qui n'y apparait pas) ; la phrase sur les erreurs enregistrees precise desormais les colonnes de la vue Validation et le ruban. **Reste a verifier** : l'affirmation "le gutter rapporte deux ou plus erreurs (une sur l'instruction definissant le modele)" n'a pas pu etre confirmeee (un seul marque observe sur l'erreur `;` parasite) ; a retester sur un modele a accolade non fermee.
 - 2026-11-11 (seconde machine, macOS) : le poste de ce lot n'est pas celui du prompt de passation. Release installee
   dans le dossier d'applications, code source de reference dans un checkout a cote du wiki, espace de captures dedie
-  hors depot. Deux consequences materialisees dans le skill (commit `3e69ea6`) : `references/windows-capture-notes.md`
+  hors depot. Deux consequences materialisees dans le skill (commit `00e7711`) : `references/windows-capture-notes.md`
   devient `references/capture-notes.md` avec des noms de placeholders (`<GAMA_INSTALL>`, `<GAMA_LAUNCHER>`,
   `<CAPTURE_WORKSPACE>`, `<CAPTURE_DISPLAY>`, `<RAW_CAPTURES>`) que chaque agent remplit pour sa machine, et
-  `screenshots.md` ne dit plus d'editer le magasin de preferences du systeme. Le depot n'est **pas** en CRLF ici :
+  `screenshots.md` ne dit plus d'editer le magasin de preferences du systeme. Les deux commits de ce lot (skill et outil) ont ete consolides par le
+  mainteneur en `00e7711` a 17:34, qui ajoute aussi `/tmp` et `*.pyc` a `.gitignore` ; `3e69ea6` et
+  `506cc87` ne sont donc plus dans l'histoire de la branche. Le depot n'est **pas** en CRLF ici :
   252 des 256 fichiers `*.md` suivis sont en LF pur, 4 sont mixtes, 0 en CRLF ; la regle vraie est « preserve the
   file's current line endings » (`references/repository.md`), pas « ramener en CRLF ».
 - 2026-11-11 : **un oracle pour les exemples GAML des pages**, sans fenetre ni souris. La release embarque une

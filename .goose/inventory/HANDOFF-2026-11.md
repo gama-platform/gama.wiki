@@ -19,7 +19,7 @@ examinée, poussé à chaque étape.**
 - Dépôt : le clone de `gama-platform/gama.wiki` sur ta machine (appelons-le `<WIKI_CHECKOUT>`), branche
   `new-version-cleanup`, suivie par `origin/new-version-cleanup`. Arbre de travail à toi de vérifier
   (`git status`) : d'autres agents travaillent sur la même branche (le lot d'outils a été publié par
-  `88b18b8`, la neutralisation des notes de captures par `3e69ea6`). Ne committe jamais un fichier que tu
+  `88b18b8`, la neutralisation des notes de captures par `00e7711`). Ne committe jamais un fichier que tu
   n'as pas modifié : `git add` avec des chemins explicites, et relis `git diff --cached` avant chaque commit.
 - **Lis ces quatre fichiers avant toute édition.** Ils portent l'état du chantier, les décisions déjà prises
   et les conventions, et sont ta source de vérité opérationnelle :
@@ -204,7 +204,7 @@ bloqué : consigne alors ce blocage dans l'inventaire et enchaîne sur la page s
   chemins, le nom de l'exécutable, la géométrie d'écran et les scripts d'aide deviennent des noms à remplir
   (`<GAMA_INSTALL>`, `<GAMA_LAUNCHER>`, `<CAPTURE_WORKSPACE>`, `<CAPTURE_DISPLAY>`, `<RAW_CAPTURES>`,
   `<GAMA_CHECKOUT>`, `<WIKI_CHECKOUT>`), définis dans `references/capture-notes.md` (qui remplace
-  `windows-capture-notes.md`, `3e69ea6`). L'affirmation « le dépôt est en CRLF » est fausse sur ce dépôt (LF
+  `windows-capture-notes.md`, `00e7711`). L'affirmation « le dépôt est en CRLF » est fausse sur ce dépôt (LF
   partout) : la règle est de préserver les fins de ligne de chaque fichier. Ajouts : l'oracle headless pour les
   exemples GAML (`references/tools.md`), la commande de tests sans pytest, et le blocage `AX` par manque de
   permission d'accessibilité sur le poste macOS.
