@@ -6,7 +6,7 @@ By default, the preferences specific to GAMA are shared, on the same machine and
 
 ## Manage preferences
 
-There is three different way to specify the preferences you want Gama to use. The first, and most intuitive way, is to open preference panel in the user interface of Gama. The second is to specify preferences within your model (global) using gaml syntax, like in this [example model code](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml). Last and least intuitive for modelers, is to use tags when launching Gama either from git or command line. The three methods are exposed below.
+Three sources can give a value to a preference, and this is the order in which they are read: a tag passed to the virtual machine when GAMA starts, an assignment made from the model, and the value stored for the user. Only the last one persists: the preference panel is what writes the store, while the two others change the value for a single launch or a single experiment. This section describes the three, from the most common to the most exceptional.
 
 ### Preferences panel
 To open the preferences of GAMA, select **Preferences** from the **Support** menu, the last one on the right of the menu bar. The entry is the same on every operating system: GAMA ships its own preference view, which is not the Eclipse "Window > Preferences" dialog (the Eclipse preferences remain reachable from the **Advanced...** button at the bottom of that view).
@@ -20,10 +20,37 @@ To open the preferences of GAMA, select **Preferences** from the **Support** men
 -->
 
 ### Within model
-To modify one or several preferences for a specific execution of a model, one can use gaml references to the corresponding preferences and directly assigne the desired value. For instance, if you want your batch experiment to use all core when simulation are running in parallel, you can add this line to the `init` block of your model ``` gama.pref_parallel_simulations_all <- true; ```. The same can be done for every preferences. A non exhaustive list, with code example can be found [here](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml); while having the mouse pointer over preferences in the preference panel, display the associated name.
+
+Every preference published by the platform is a variable of the `gama` species, so a model can read it and
+assign it. Doing so in the `init` block of an experiment changes its value for that experiment only:
+
+```gaml
+experiment Demo target: sim {
+   init {
+      do gama.pref_parallel_simulations_all <- true;
+   }
+}
+```
+
+The value the preference had beforehand is saved when the assignment happens and restored when the
+experiment closes: the model leaves no trace in the preferences of the user, and nothing needs to be
+restarted. The assignment stays in memory; a value reaches the store only when it is set from the panel and
+saved. The name to use for a preference is given by the contextual menu of its line in the panel (and by its
+tooltip). A non exhaustive list of the preferences available, with examples of assignment, is provided by the
+model
+[Preferences.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/System/Preferences.gaml).
 
 ### Tags
-The last way to customize preferences attached to Gama is to use `tags`. Those are passed to the Gama execution (when Gama is launched) using the eclipse syntax: `-Dname_of_the_preference=true/false` where name_of_the_preference is the name of the variable associated with the preference, and true/false one of the possible value for the preference (which is not limited to boolean but can be number, specific string or any value type). There is two main ways to input those tags: with Gama git using eclipse Run configuration, in tab called Arguments and when launching Gama from the java command line (e.g. see the [headless-game.sh](https://github.com/gama-platform/gama/blob/main/gama.product/extraresources/headless/unix/gama-headless.sh) to have an example).
+
+A preference can also be set when GAMA starts, by passing a JVM system property whose key is the name of the
+preference: `-Dpref_parallel_simulations=false`. A system property has the highest priority when a preference
+is read: it overrides the value that had been set from the panel, from the workspace or from a model, and it
+does not write anything to the store, so it disappears with the launch.
+
+Such tags are passed on the command line, or in the `Arguments` tab of a launch configuration when GAMA is run
+from its sources; the [headless script](https://github.com/gama-platform/gama/blob/main/gama.product/extraresources/headless/unix/gama-headless.sh)
+shows the syntax used for batch runs. The flags which are not preferences, read once at startup by
+`gama.dev.FLAGS`, are listed in [Using GAMA flags](UsingGamaFlags).
 
 ## Interface
 
