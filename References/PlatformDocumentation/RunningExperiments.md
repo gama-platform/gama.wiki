@@ -26,14 +26,12 @@ The file can be found in the `headless` directory located inside the [GAMA's ins
 ```
 
 * with:
-	* $1 input parameter file : an xml file determining experiment parameters and attended outputs
-	* $2 output directory path : a directory which contains simulation results (numerical data and simulation snapshot)
-	* options [-m/c/t/hpc/v]
-		* -m memory : memory allocated to gama
-		* -c : console mode, the simulation description could be written with the stdin
-		* -t : tunneling mode, simulation description are read from the stdin, simulation results are printed out in stdout
-		* -hpc nb_of_cores : allocate a specific number of cores for the experiment plan
-		* -v : verbose mode. trace are displayed in the console
+    * `$1` the input parameter file: an XML file describing the experiment parameters and the expected outputs
+    * `$2` the output directory: a directory which will contain the simulation results (numerical data and snapshots)
+    * two options are read by the script itself:
+        * `-m <memory>` the maximum memory allocated to GAMA (the value defined in `../Gama.ini` is used otherwise)
+        * `-ws <workspace>` the workspace to run in
+    * every other argument is passed on to the headless application, which understands `-help`, `-version`, `-validate`, `-test`, `-xml`, `-batch`, `-write-xmi`, `-socket` and `-ssocket`.
 
 * For example (using the provided sample), navigate in your terminal to the `headless` folder inside your GAMA root folder and type:
 
@@ -43,7 +41,7 @@ bash gama-headless.sh samples/predatorPrey.xml outputHeadLess
 
 As specified in **predatorPrey.xml**, this command runs the prey - predator model for 1000 steps and record a screenshot of the main display every 5 steps. The screenshots are recorded in the directory `outputHeadLess` (under the GAMA root folder).
 
-Note that the current directory to run gama-headless command must be $GAMA\_PATH/headless
+The script looks for the launcher and the configuration **relative to its own folder**, so it must be run from `GAMA/headless`. Without a parameter file it prints the help. Unless `-ws` is given, it runs in a **temporary workspace that is deleted when the command ends** (after the log has been printed, should the run have failed): pass `-ws` to keep the results and the markers of the run. See [RunningHeadless](RunningHeadless) for the direct Java invocation and for the description of the XML files.
 
 ### Java Command
 
