@@ -49,7 +49,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - | a faire |
 | 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - | a faire |
 | 9 | `References/GAMLReferences/DataTypes.md` | generee | 1 | 0 | 0 | - | a faire |
-| 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | a faire |
+| 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait (definition d'une expression, lien variable->VariablesAndAttributes corrige (PseudoVariables ne documente que les pseudo-variables), distinction expression/statement, type statique et cast renvoyant a DataTypes) |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |
 | 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | a faire |
 | 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | - | a faire |
