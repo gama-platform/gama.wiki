@@ -19,6 +19,39 @@ report the missing capability instead of fabricating an image.
 For recurring captures, follow the [UI scenario workflow](ui-scenarios.md) to reproduce
 the interaction and compare raw screenshots before applying publication crops or annotations.
 
+## Documented paths become captures
+
+A sentence that walks the reader through the interface promises that they will see it. Wherever the prose
+names a route: **Support > Install GAMA extensions...**, an entry of a contextual menu, a toolbar button, a
+tab, a field to fill: an illustration has to show that route open, not only the panel it leads to. The menu
+with the entry, then the dialog with the field the reader is told to use. A page describing an installation,
+a preference or a command in words alone is incomplete: treat the route as a missing illustration and capture
+it, with the same seriousness as the facts of that page are checked against the running application.
+
+Getting one is a short sequence, and each step is where these images are usually lost:
+
+1. Read the labels from the accessibility tree before deciding what to shoot. A menu exposes its items only
+   once opened, and a menu built on demand (a catalogue discovered on the network) may be incomplete or show
+   a loading message: that state is itself worth capturing and worth naming in the caption.
+2. Open it and keep it open. On Windows an open menu belongs to the application, so anything that takes the
+   foreground closes it: activate the window, click the menu bar item, wait for the item to exist, capture.
+   Nothing else in between, and no pointer resting on the entry that is the subject: a tooltip over it makes
+   the image useless.
+3. Frame the popup with enough of the window around it for the reader to locate it, then crop against the
+   screenshot you have just looked at. A dialog can be captured as a client area; a menu cannot be found by
+   its title, so it is captured with the window that owns it.
+4. Box what the sentence tells the reader to click or to type: one rectangle per pass, and look at the result
+   of each pass. An image of the destination does not cover a sentence about the route, and an image of the
+   route does not cover a sentence about a field.
+5. When completing the route would change the machine (an installation, a deletion, a restart), open it as
+   far as the last harmless page and cancel; say so in the caption. A captured route that was never
+   completed is still the route the reader will follow.
+
+To find the candidates, take the pages that contain a route and no image in the same section: the inventory
+script lists what every page references and what is missing
+([imageinventory.py](../scripts/imageinventory.py)), but it cannot tell whether a paragraph describing a
+menu path is illustrated, so that pairing is read by hand.
+
 ## Inspect the final asset
 
 Open the actual saved image when visual inspection is available. Check readability, clipping,
