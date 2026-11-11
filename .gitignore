@@ -1,3 +1,4 @@
 *.wiki
 **/.DS_Store
 /tmp
+*.pyc
