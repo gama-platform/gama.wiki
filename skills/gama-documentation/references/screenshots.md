@@ -31,6 +31,75 @@ For annotations or crops, preserve an original where useful and never alter the 
 being documented. Save under a descriptive name, write meaningful alt text and update the caption.
 Do not overwrite a shared illustration without inspecting all referring pages.
 
+## Capture with the default settings
+
+Unless the maintainer asks for something else, every screenshot shows GAMA **as a fresh install looks**:
+default theme, default colours, default layout, no filters, no leftover editors. A capture taken under
+personal settings documents that person's configuration, not the product, and the prose checked against
+it will be wrong for the reader.
+
+### Put the application back to its defaults
+
+1. `Support > Preferences` (there is no `Window` or `Help` menu entry).
+2. Press **Revert to defaults** in the bottom bar. The view asks
+   "Do you want to revert all preferences to their default values ? A restart of the platform will be
+   performed immediately" — confirm; GAMA restarts and reopens the workspace selector.
+3. Re-enter the capture workspace in the "GAMA Models Workspace" dialog (leave **Remember** unchecked so
+   the user's own last workspace is not disturbed) and confirm any "the workspace appears to be
+   corrupted" prompt: cleaning touches only the workspace metadata.
+
+The view's bottom bar also holds **Advanced...** (the preferences inherited from Eclipse),
+**Import...** and **Export to GAML / Export to preferences** — the last one is a cheap way to leave a
+readable trace of the exact set of values a campaign of captures was made with.
+
+Know where those values live before touching them: GAMA keeps its preferences in the **user node of the
+Java runtime** (`JREPreferenceStore`), i.e. `HKCU\Software\JavaSoft\Prefs\gama` on Windows, and they
+are therefore shared by every workspace *and every installed version* of GAMA of that account. A
+revert is not local to the capture workspace, so save the current state first and restore it when the
+campaign ends:
+
+```
+reg export "HKCU\Software\JavaSoft\Prefs\gama" gama-prefs-backup.reg /y
+reg import gama-prefs-backup.reg
+```
+
+(Other platforms: the same node lives under `~/.java/.userPrefs`.)
+
+### Change one setting for a given capture
+
+Some illustrations legitimately require a non-default state (a preference that hides a panel by default,
+the dark theme, a visible seed, monitors in the parameters view). Prefer the least invasive route that
+reaches it, and say in the caption which state is shown:
+
+1. **The preference view**, for a value the user can see anyway: open `Support > Preferences`, pick the
+   tab and the group, and use the control of the line (a Yes/No pair, a field, a slider, a combo). The
+   cross at the right of a line only removes it from the view; it does not reset it. The contextual menu
+   of a line shows the GAML name of the preference, which is what you need for the routes below.
+2. **A JVM system property**, for a one-off value that must **not** end up in the user's store: a system
+   property has the highest priority when a preference is read (`GamaPreferenceStore`), so adding
+   `-Dpref_<name>=<value>` to the VM arguments (or to `Gama.ini` for a run) produces the state for that
+   launch only. This is the recommended route for captures: the machine keeps its owner's settings.
+3. **The view's own `...` menu**, for what the preference view does not expose at all: the navigator
+   toggles `Metadata`, `Hidden files`, `Model elements`, `Plugin`, `Modification date` and `Only titles`
+   are hidden preferences (`.hidden()` in the source) reachable only there — `Model elements` is the one
+   that adds the `Contents` node to a model, so a capture of that node needs it, and the caption must
+   then say the box was ticked. That control is icon-only and invisible to accessibility, so it takes a
+   measured pixel click.
+4. From GAML (`gama.pref_<name> <- value`) the assignment exists for the preferences exposed to GAML,
+   but its persistence semantics are not documented here: check them in the code or in the application
+   before relying on it for a capture.
+
+Whatever the route, remember that settings marked **"(requires restart)"** (the theme and its
+backgrounds, among others) only take effect after GAMA is restarted, and that a restart costs the whole
+navigation state: plan the captures that need the same state together.
+
+### Check the state immediately before shooting
+
+Theme light; the capture workspace open and its library re-linked; the Validation view reporting no
+error and no warning on the library (a single warning turns a circle orange); the navigator's filter
+field empty; only the editors and views the page talks about; the pointer parked away from the subject
+so no tooltip falls into the frame.
+
 ## Inventory and review memory
 
 ```sh
