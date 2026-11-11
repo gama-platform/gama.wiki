@@ -36,7 +36,7 @@ Do not overwrite a shared illustration without inspecting all referring pages.
 Unless the maintainer asks for something else, every screenshot shows GAMA **as a fresh install looks**:
 default theme, default colours, default layout, no filters, no leftover editors. A capture taken under
 personal settings documents that person's configuration, not the product, and the prose checked against
-it will be wrong for the reader.
+it will be wrong for the reader. When the image must stay comparable from one build to the next, record the interaction as a [UI scenario](ui-scenarios.md): its `context` block is where this state (theme, locale, window size, display scale, fixture) is declared and held fixed.
 
 ### Put the application back to its defaults
 
