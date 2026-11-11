@@ -31,7 +31,19 @@ The file can be found in the `headless` directory located inside the [GAMA's ins
     * two options are read by the script itself:
         * `-m <memory>` the maximum memory allocated to GAMA (the value defined in `../Gama.ini` is used otherwise)
         * `-ws <workspace>` the workspace to run in
-    * every other argument is passed on to the headless application, which understands `-help`, `-version`, `-validate`, `-test`, `-xml`, `-batch`, `-write-xmi`, `-socket` and `-ssocket`.
+    * every other argument is passed on to the headless application itself (`gama.headless`), which reads them all.
+    * the parameters of the application worth knowing are (the full list is printed by `-help` and is
+      documented in [RunningHeadless](RunningHeadless)):
+        * `-c` starts the console, which lets you write the XML parameter file interactively
+        * `-v` verbose mode (forces the debug traces of the platform)
+        * `-hpc <cores>` limits the number of cores the experimentation plan may use
+        * `-steps <steps>` sets the number of steps to run
+        * `-p` starts a pipeline (tunneling) to interact with another framework
+        * `-socket <port>` / `-ssocket <port>` start an unencrypted / secure WebSocket server
+          (see [HeadlessServer](HeadlessServer) for these and for `-jks`, `-spwd`, `-kpwd`,
+          `-ping_interval`, `-server-log`)
+        * `-validate`, `-test`, `-xml`, `-check`, `-runLibrary`, `-write-xmi`, `-version`, `-help`
+          act on the model library rather than run an experiment
 
 * For example (using the provided sample), navigate in your terminal to the `headless` folder inside your GAMA root folder and type:
 
