@@ -67,13 +67,13 @@ préférée.
 | `navigator_tags.png` | remplacee | nœud `Tags` déplié, chaque étiquette suivie de « Double-click to search » | — |
 | `navigator_uses_correct_paths.png` | remplacee | nœud `Uses` avec les 4 ressources et leur chemin relatif | — |
 | `navigator_experiments.png` | remplacee | les 5 nœuds d'expérience, icône « lecture », suffixe « Double-click to run » | le texte dit « Experiment **buttons** … just click on it » ; ce sont des nœuds d'arbre, et l'interface dit **double-click** |
-| `navigator_uses_non_correct_paths.png` | a_reprendre | (après le texte) | même réclamation ; le chemin doit être cassé dans un modèle utilisateur |
+| `navigator_uses_non_correct_paths.png` | a_reprendre (moitie faite) | (après le texte) | même réclamation ; le chemin doit être cassé dans un modèle utilisateur |
 | `navigator_imports.png` | a_reprendre | — | coquille dans le texte : « The node _Impots_ lists… » |
-| `navigator_error.png` | a_reprendre | — | voir §3 E6 sur la signification réelle des pastilles |
+| `navigator_error.png` | remplacee | — | voir §3 E6 sur la signification réelle des pastilles |
 | `navigator_user_expanded.png` | remplacee | `Wiki_Captures > includes + models \| 2 models`, projet cree par l'assistant | — |
 | `navigator_models_library_expanded.png` | a_recycler | légende « Main projects in the Library models. » alors que la catégorie `Library` n'apparaît que si elle est non vide | à renommer/légender sur ce qu'il faudra montrer (catégorie dépliée) |
-| `navigator_update_library.png` | a_reprendre | — | **le menu contextuel de la catégorie `User` ne contient pas « Update library »** : `New…`, `Import…`, `Properties`, `Copy`, `Paste`, `Delete`, `Refresh`, `Clean and update workspace…`. À vérifier sur un nœud de catégorie de la bibliothèque |
-| `navigator_menu_copy_paste.png`, `navigator_delete_dialog.png` | remplacees | menus contextuels et dialogue de suppression, encadres | vocabulaire des categories corrige |\n| `navigator_menu_close.png`, `navigator_close_result.png` | a_reprendre | - | l'entree reelle est **Close Project** (dejà ecrite dans la page) ; il manque la capture de l'effet d'un projet ferme |
+| `navigator_update_library.png` | remplacee | — | **le menu contextuel de la catégorie `User` ne contient pas « Update library »** : `New…`, `Import…`, `Properties`, `Copy`, `Paste`, `Delete`, `Refresh`, `Clean and update workspace…`. À vérifier sur un nœud de catégorie de la bibliothèque |
+| `navigator_menu_copy_paste.png`, `navigator_delete_dialog.png` | remplacees | menus contextuels et dialogue de suppression, encadres | vocabulaire des categories corrige |\n| `navigator_menu_close.png`, `navigator_close_result.png` | remplacee | - | l'entree reelle est **Close Project** (dejà ecrite dans la page) ; il manque la capture de l'effet d'un projet ferme |
 | `import_menu_file_import.png`, `import_dialog_import.png`, `import_dialog_import_projects.png`, `import_dialog_import_external_files.png` | a_reprendre | — | à confronter aux libellés réels de l'assistant |
 | `changews_menu_switch.png`, `changews_dialog_switch_ok.png`, `changews_dialog_switch_clone.png`, `changews_clone_confirm_new.png`, `changews_clone_confirm_existing.png`, `changews_close_error_same.png`, `changews_close_error_subdir.png` | a_reprendre | — | — |
 | `navigator_library_2_folders_expanded.png`, `navigator_plugin_models.png` | a_supprimer | plus aucune page ne les référence (vérifié via le registre) | — |
