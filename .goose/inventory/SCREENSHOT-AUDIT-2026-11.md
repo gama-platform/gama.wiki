@@ -333,3 +333,65 @@ l'arbre. Or une capture destinee au wiki doit etre regardee **et** confrontee a 
 captures Eclipse) n'est realisable sur ce poste tant que la permission d'accessibilite n'est pas accordee a
 l'hote de HCU, puis l'hote redemarre. Conduite retenue : avancer les pages ou le texte et le code suffisent,
 ne pas publier une image non verifiee, et le signaler au mainteneur plutot que de substituer un faux positif.
+
+## Revue `InstallationAndLaunching` (2026-11-11, seconde machine)
+
+Trois pages vues : `InstallationAndLaunching.md` (9f40df1), `Installation.md` (94af532), `Launching.md`
+(a55b31c). Faits verifies sur la release installee et sur les canaux de distribution eux-memes, captures
+regardees une par une.
+
+### Ce que le texte affirmait et qui est faux
+
+| page | affirmation | preuve | correction |
+|---|---|---|---|
+| `Launching.md` | l'archive contient un dossier `GAMA_VERSION.NUMBER_YOUR_OS_NAME` (paragraphe 1) puis `main_YOUR_OS_NAME` (paragraphe 2) | `GAMA_2025.06.4_Linux.zip` telecharge et liste (6832 entrees) : racine = `Gama`, `Gama.ini`, `artifacts.xml`, `configuration/`, `features/`, `plugins/`, `p2/`, `dropins/`, `headless/` ; le zip Windows presente la meme arborescence | il n'y a **aucun** dossier englobant ; la page dit maintenant de creer soi-meme le dossier de destination |
+| `Launching.md` | « Click on OK to create the folder » | `2.workspace_choice2.png` : boite **New Directory**, boutons **No / Yes** | legende et texte corriges sur les vrais libelles |
+| `Launching.md` | l'avertissement d'ancien espace de travail « offre la possibilite de creer un nouvel espace de travail » | `2.workspace_choice3.png` : boite **Different version of the models library**, « Do you want to proceed anyway ? », **No / Yes** seulement | reformule ; No laisse l'utilisateur choisir un autre dossier |
+| `Launching.md` | « Navigator view », « Problems view » | la capture 1.8 montre deja **Models** et **Validation**, et `interface-state.md` confirme ces noms en 2026-11 | renommees en Models et Validation |
+| `Launching.md` | la page d'accueil se rouvre « from the Help menu » | 2026-11 n'a pas de menu Help (`interface-state.md`) ; dans le build installe, `openWelcomePage` n'est appele que par `org.eclipse.ui.actions.QuickStartAction` (le Welcome du menu Help d'Eclipse) et par `SwtGui`/`WebHelper` | la phrase et l'image (menu Help de 1.8) sont retirees ; marqueur `SCREENSHOT NEEDED` pose, **le point d'entree reel reste a observer dans l'application** |
+| `Installation.md` | `brew install gama` | l'API Homebrew ne connait aucun cask `gama` (404) ; les casks publies sont **`gama-platform`** et **`gama-jdk`**, tous deux a 2025.09.0 | commande corrigee |
+| `Installation.md` | « AUR packages with latest version of GAMA exists » | AUR : `gama-platform` 2025.06.4-1 (depend `jdk21-openjdk`), `gama-platform-jdk` 2025.06.4-3, mis a jour en juillet 2025 | la promesse de « latest version » est retiree (les canaux ne s'alignent pas au meme rythme) |
+| `Installation.md` | « approximately 540MB of disk space and a minimum of 2GB of RAM » | build installe (2026-11, macOS aarch64) : **738 MB**, dont **294 MB** de JDK embarque ; `Gama.ini` reclame `-Xms4G -Xmx16G` | chiffres mesures remplaces ; 2 GB est faux et le silence du JVM quand la memoire ne peut pas etre engagee est renvoye a Troubleshooting |
+| `Installation.md` | « zip archives » pour les trois systemes | les assets publies ne contiennent de `.zip` que pour Windows et Linux ; macOS n'est distribue qu'en `.dmg` | phrase restreinte |
+| toutes | `http://www.eclipse.org` | 301 vers `https://www.eclipse.org/` | passe en https (verifie : 200) |
+| `Home.md`, `WikiOnly/Overview.md` | lien `Troubleshooting#Submitting_an_Issue` | le titre est `## Submitting an Issue`, donc l'ancre est `#submitting-an-issue` ; `#Memory_problems` idem | ancres reparees (3ee259b, 94af532) |
+
+### Anomalies applicatives (a transmettre, pas des defauts de doc)
+
+1. **Le depot AUR `gama-platform` depend de `jdk21-openjdk`** alors que le produit refuse demarrer avec un
+   runtime plus ancien que Java 25 (`-Dosgi.requiredJavaVersion=25` dans `Gama.ini`, test de version dans
+   `gama-headless.sh`). La variante sans JDK embarque est donc installable avec un Java que le produit
+   rejette.
+2. **`welcome.html` clair et sombre ne portent pas le meme libelle** pour le quatrieme lien :
+   `gama.ui.shared/welcome/light/welcome.html` dit **User group**, `dark/welcome.html` dit **Newsgroup**.
+3. Le site de telechargement `https://gama-platform.org/download` propose encore la version **2025-06**,
+   la derniere release publique GitHub est **2025.06.4**, Homebrew est a **2025.09.0**, l'AUR et Docker a
+   **2025.06.4** : **la release 2026-11 documentee par ce wiki n'est disponible sur aucun canal public**.
+   Ce n'est pas un defaut de la documentation (le wiki prepare la sortie) mais cela doit etre su : toute
+   phrase du type « telechargez la derniere version » decrit un etat futur. A trancher par le mainteneur
+   (question D17 ci-dessous).
+
+### Decisions attendues du mainteneur
+
+- **D17** Faut-il, tant que 2026-11 n'est pas publiee, ecrire les pages d'installation au futur
+  (« when 2026-11 is released... »), les laisser au present, ou les marquer comme documentant une version
+  en preparation ? Les pages `Installation.md`, `Launching.md`, `Updating.md` et `InstallingDevVersion.md`
+  dependent de cette reponse.
+- **D18** `5.welcome_page.png` (menu Help de 1.8) n'est plus referencee par aucune page mais reste sur le
+  disque, et le point d'entree 2026-11 de la page d'accueil n'est pas connu. La supprimer, ou attendre la
+  capture qui la remplace ? Le marqueur `SCREENSHOT NEEDED` pose dans `Launching.md` dit quoi chercher.
+- **D19** Deux captures d'`Installation.md` viennent de GAMA 1.8.2 (`ubuntuinstall.png` : Version 1.8.2,
+  `GAMA_1.8.2_Linux_05.04.22_5b4ecd09.deb` ; `gamaInstall-windows1.png` : « App: GAMA Platform 1.8.2 », et
+  son cadre contient deux exemplaires superposes de la boite de dialogue). Elles ne peuvent pas etre reprises
+  que sous Ubuntu et sous Windows (D12). Les laisser en attendant, ou les remplacer par des marqueurs comme
+  pour la page d'accueil ?
+
+### Affirmations volontairement laissees sans verification
+
+- `Launching.md` : la forme `Gama path_to_a_model_file#experiment_name_or_number` et le comportement des
+  deux arguments optionnels. Elle exige de lancer l'interface ; sur ce poste l'outil d'accessibilite n'a pas
+  la permission, donc ni pilotage ni lecture d'arbre (voir la section precedente). Le texte d'origine est
+  conserve tel quel, sans etre affirme par une observation.
+- `Installation.md` : `C:\Program Files\Gama` comme installation par defaut sous Windows, et le fait que le
+  premier lancement doive se faire en mode graphique. Non verifiables depuis macOS ; conservees.
+- Les captures `windows_high_dpi_*.png` etaient deja jugees `ok` ; elles n'ont pas ete rouvertes ici.

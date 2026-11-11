@@ -7,14 +7,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 408 |
-| images referenced by a page | 405 |
+| images referenced by a page | 404 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 3 |
-| SCREENSHOT NEEDED markers | 22 |
+| on disk, referenced by nothing | 4 |
+| SCREENSHOT NEEDED markers | 23 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 43 |
-| examined by a human or an agent | 97 |
-| still unchecked | 311 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 48 |
+| examined by a human or an agent | 106 |
+| still unchecked | 302 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -35,6 +35,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:14)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
+- `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:46)
 - `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
@@ -43,6 +44,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 
 ## On disk, referenced by no page
 
+- `resources/images/installationAndLaunching/5.welcome_page.png`
 - `resources/images/preferences/pref_network_pane.png`
 - `resources/images/preferences/pref_open_mac.png`
 - `resources/images/preferences/pref_theme_pane.png`
@@ -54,10 +56,10 @@ nobody has looked at the picture yet.
 
 | image | size | verdict | used by | note |
 |---|---|---|---|---|
-| `resources/images/Installation/gamaInstall-windows1.png` | 475x448 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
-| `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
-| `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
-| `resources/images/Installation/ubuntuinstall.png` | 576x414 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Installation.md |  |
+| `resources/images/Installation/gamaInstall-windows1.png` | 475x448 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Windows Defender SmartScreen de "App: GAMA Platform 1.8.2" (2022) ; le cadre contient deux exemplaires superposes de la boite, dont un rogne, avec de larges marges blanches. Le type de dialogue reste celui que Windows affiche : a reprendre sur l'installeur 2026-11, sous Windows (D12) |
+| `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | dialogue Gatekeeper nommant "Gama.app" ("is an app downloaded from the internet") avec Open / Show Web Page / Cancel ; la phrase du texte cite desormais ce libelle |
+| `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | le raccourci Applications, qui est la destination nommee par la phrase, n'est pas dans le cadre : la fleche pointe hors de l'image, sur le fond d'ecran. La legende dit desormais ce que l'image montre (l'icone et le geste), pas ce qu'elle devrait montrer |
+| `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | page GNOME Software du paquet gama-platform, Version 1.8.2, source GAMA_1.8.2_Linux_05.04.22_5b4ecd09.deb, "Updated: Never" ; le bon controle (Install) est montre mais toutes les etiquettes viennent de 1.8.2 ; a reprendre sous Ubuntu |
 | `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | reshoot | CallingR.md | Eclipse Install dialog of GAMA 1.8.2 (update site .../experimental/1.8.2, 2022 build numbers); the page text is version neutral, only the picture is old |
 | `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | reshoot | CallingR.md | same period: the bundles listed are ummisco.gaml.extensions.rjava and ummisco.gaml.feature.rjava |
 | `resources/images/comodel/comodel_Flood_Evacuation.png` | 6696x876 | unchecked | Tutorials/Recipes/Comodel.md |  |
@@ -191,11 +193,11 @@ nobody has looked at the picture yet.
 | `resources/images/graphicalEditor/state.png` | 153x54 | unchecked | G__GraphicalEditor.md |  |
 | `resources/images/graphicalEditor/task.png` | 162x60 | unchecked | G__GraphicalEditor.md |  |
 | `resources/images/graphicalEditor/world.png` | 173x102 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/installationAndLaunching/1.workspace_choice.png` | 1288x712 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Launching.md |  |
-| `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Launching.md |  |
-| `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Launching.md |  |
-| `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Launching.md |  |
-| `resources/images/installationAndLaunching/5.welcome_page.png` | 1462x590 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Launching.md |  |
+| `resources/images/installationAndLaunching/1.workspace_choice.png` | 1288x712 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | dialogue GAMA Models Workspace (macOS) : champ GAMA Workspace avec son arrow-drop, case Remember, Browse..., Clone existing workspace, Cancel, OK ; le texte nomme desormais ces controles |
+| `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "New Directory" : "/Path/to/your/workspace does not exist. Would you like to create a new workspace here and proceed ?" avec No/Yes. La legende demandait de "cliquer sur OK" : ce bouton n'existe pas dans cette boite |
+| `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "Different version of the models library" : "The workspace contains a different version of the models library. Do you want to proceed anyway ?", No/Yes. Le texte affirmait que l'avertissement "offre la possibilite de creer un nouvel espace de travail" : il ne le fait pas |
+| `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | GAMA 1.8 macOS (titre "wsGamaRel_1.8 - /Applications/GAMA_1.8.app/...ummisco.gama.ui.shared_1.7.0.201908010650/welcome/welcome.html - Gama"), menu Help, categories Library models / Plugin models / Test models / User models, filtre "Find model...", barre "No simulation running", badge 1.8. Les parties que la legende nomme (Models, Validation, Interactive console) sont correctes et existent toujours ; les categories et le menu Help non plus |
+| `resources/images/installationAndLaunching/5.welcome_page.png` | 1462x590 | delete | - | menu Help de GAMA 1.8 avec l'entree "Welcome page" surmontee d'une fleche : 2026-11 n'a pas de menu Help et le point d'entree qui rouvre la page n'est pas connu. Retire de la page au profit d'un marqueur SCREENSHOT NEEDED ; orpheline jusqu'a ce que le mainteneur la supprime ou qu'une reprise la remplace |
 | `resources/images/installationAndLaunching/installPlugin_Licences.png` | 1940x898 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/installPlugin_Summary.png` | 1940x898 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 672x1112 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
