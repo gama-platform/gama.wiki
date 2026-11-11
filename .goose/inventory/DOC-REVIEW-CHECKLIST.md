@@ -65,7 +65,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 21 | 0 | 0 | Syntax errors view | partiel (assistant projet/fichier, vue Validation, menu Editor options) |
 | 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 15 | 0 | 0 | - | partiel (menu de l'editeur, gabarits, Toggle Comments, mini-map) |
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel (Clean and Validate All, nom des vues) |
-| 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | a faire |
+| 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait (5 pages listees dans le texte, 6 liens : Troubleshooting manquait de la liste ; plateformes et variantes verifiees sur le build installe et les artefacts publishes) |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | - | a faire |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Legacy/Plugin models | fait (49dee22 : sous-menu Installation GAMA extensions, site communautaire = baseline Eclipse et non version GAMA, Copilot, catalogue reel, deux captures) |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 0 | 0 | - | a faire |
