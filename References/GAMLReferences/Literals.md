@@ -2,13 +2,13 @@
 
 _(some literal expressions are also described in [data types](DataTypes))_
 
-A literal is a way to specify an unnamed constant value corresponding to a given data type. GAML supports various types of literals for often - or less often - used data types.
+A literal is an unnamed value written directly in the code, of a given data type. GAML provides literals for the types used most often; the other types are built through the constructors of the next section.
 
 ## Simple Types
-Values of simple (i.e. not composed) types can all be expressed using literal expressions. Namely:
+Values of simple (i.e. not composed) types are written directly:
 
 * **bool**: `true` and `false`.
-* **int**: decimal value, such as `100`, or hexadecimal value if preceded by `'#'` (e.g. `#AAAAAA`, which returns the int `11184810`)
+* **int**: decimal value, such as `100`, or hexadecimal value if preceded by `'#'` (e.g. `#AAAAAA`, which returns the int `11184810`).
 * **float**: the value in plain digits, using `'.'` for the decimal point (e.g. `123.297`)
 * **string**: a sequence of characters enclosed between quotes (`'my string'`) or double quotes (`"my string"`)
 
@@ -21,6 +21,6 @@ Although they are not strictly literals in the sense given above, some special c
 * **point**: 2 or 3 int or float ordinates enclosed inside curly brackets (e.g. `{10.0,10.0,10.0}`)
 
 ## Universal Literal
-Finally, a special literal, of type `unknown`, is shared between the data types and all the agent types (aka species). Only `bool`, `int` and `float`, which do not derive from `unknown`, do not accept this literal. All the others will accept it (e.g. `string s <- nil;` is ok).
+A last literal, `nil`, is of type `unknown` and is shared by the data types and by all the agent types (the species). Every type accepts it --- `string s <- nil;` is correct --- with the exception of `bool`, `int` and `float`, which do not derive from `unknown` and therefore reject it.
 
 * **unknown**: `nil`, which represents the non-initialized (or, literally, _unknown_) value.

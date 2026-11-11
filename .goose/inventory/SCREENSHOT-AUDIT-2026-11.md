@@ -276,3 +276,15 @@ Project, onglet Model du wizard, puis Copier/Coller et le dialogue _Name Conflic
   2026-11. Documenté d'après l'application.
 
 ## InstallingPlugins, suite (2026-11-11)\n\n- Nouvelle capture publiee et relue : manage_extensions_dialog.png (fenetre Gama Installation Details,\n  onglet Installed Software). Encadre bleu sur la rangee d'onglets, rouge sur Update.../Uninstall.../Properties ;\n  Uninstall... est grise car rien n'est selectionne, ce que la legende dit. Rien desinstalle : fenetre fermee\n  sans action.\n- Deux pages du wizard decrites mais non capturees (marqueurs SCREENSHOT NEEDED poses) : la liste des\n  fonctions a installer avec Show details, et la page des licences. Les images instPlugin_Summary/Licences\n  restent referencees en attendant mieux (elles viennent de la marche RJava et n'ont pas ete relues).\n- Fait verifie dans les sources : Install third-party extensions... declenche la commande p2\n  org.eclipse.equinox.p2.ui.sdk.install, Check for updates... la commande p2.ui.sdk.update, Manage\n  extensions... la commande p2.ui.sdk.installationDetails ; les deux premieres declenchent ensuite\n  forceWorkspaceRebuild (+ refreshNavigator pour l'installation), ce qui explique que le navigateur se\n  repeuple tout seul apres une installation.\n- Messages d'erreur cites dans la page, releves dans InstallExtension.java : Please finish the current\n  software installation..., The update site no longer publishes..., These plugins require changing GAMA's\n  Java execution environment...\n- A faire si l'on veut la totalite : capturer les pages du wizard depuis Install GAMA extensions... > Onnx,\n  et la page de confirmation d'uninstall (ne pas cliquer Finish).\n
+
+## Claims left unverified on purpose (2026-11-11, revue GAMLReferences)
+
+- `Literals.md` : « `#AAAAAA` returns the int 11184810 » et « `bool`, `int`, `float` reject `nil` because they do
+  not derive from `unknown` ». Reformulés pour être lisibles, mais **non vérifiés** dans la version installée :
+  aucun mot-clé `MY_LOCATION` ni traitement du préfixe `my_` dans le compilateur, et la règle nil/primitifs
+  n'apparaît pas dans les sources parcourues. À trancher dans la console interactive (`?`/évaluation) ou avec le
+  validateur sur un modèle de test, pas en réécrivant la phrase.
+- `PseudoVariables.md` : les trois actions de `experiment` (`update_outputs` avec `recompute`,
+  `update_parameters`, `compact_memory`) sont déclarées `@action` dans `ExperimentAgent.java` mais **sans
+  `@doc`** et sans aucun usage dans les modèles livrés : nommées dans la page, jamais décrites, parce que leur
+  effet n'est documenté nulle part.
