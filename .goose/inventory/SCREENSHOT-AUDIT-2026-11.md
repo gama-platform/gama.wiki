@@ -70,10 +70,10 @@ préférée.
 | `navigator_uses_non_correct_paths.png` | a_reprendre | (après le texte) | même réclamation ; le chemin doit être cassé dans un modèle utilisateur |
 | `navigator_imports.png` | a_reprendre | — | coquille dans le texte : « The node _Impots_ lists… » |
 | `navigator_error.png` | a_reprendre | — | voir §3 E6 sur la signification réelle des pastilles |
-| `navigator_user_expanded.png` | a_reprendre | — | — |
+| `navigator_user_expanded.png` | remplacee | `Wiki_Captures > includes + models \| 2 models`, projet cree par l'assistant | — |
 | `navigator_models_library_expanded.png` | a_recycler | légende « Main projects in the Library models. » alors que la catégorie `Library` n'apparaît que si elle est non vide | à renommer/légender sur ce qu'il faudra montrer (catégorie dépliée) |
 | `navigator_update_library.png` | a_reprendre | — | **le menu contextuel de la catégorie `User` ne contient pas « Update library »** : `New…`, `Import…`, `Properties`, `Copy`, `Paste`, `Delete`, `Refresh`, `Clean and update workspace…`. À vérifier sur un nœud de catégorie de la bibliothèque |
-| `navigator_menu_copy_paste.png`, `navigator_menu_close.png`, `navigator_close_result.png`, `navigator_menu_delete.png`, `navigator_delete_dialog.png` | a_reprendre | — | le vocabulaire du texte (« Models Library »/« Plugin Models »/« Users Models ») n'existe plus |
+| `navigator_menu_copy_paste.png`, `navigator_delete_dialog.png` | remplacees | menus contextuels et dialogue de suppression, encadres | vocabulaire des categories corrige |\n| `navigator_menu_close.png`, `navigator_close_result.png` | a_reprendre | - | l'entree reelle est **Close Project** (dejà ecrite dans la page) ; il manque la capture de l'effet d'un projet ferme |
 | `import_menu_file_import.png`, `import_dialog_import.png`, `import_dialog_import_projects.png`, `import_dialog_import_external_files.png` | a_reprendre | — | à confronter aux libellés réels de l'assistant |
 | `changews_menu_switch.png`, `changews_dialog_switch_ok.png`, `changews_dialog_switch_clone.png`, `changews_clone_confirm_new.png`, `changews_clone_confirm_existing.png`, `changews_close_error_same.png`, `changews_close_error_subdir.png` | a_reprendre | — | — |
 | `navigator_library_2_folders_expanded.png`, `navigator_plugin_models.png` | a_supprimer | plus aucune page ne les référence (vérifié via le registre) | — |
@@ -218,3 +218,38 @@ image.
    premier lancement d'une session (types WinRT non resolus) et le harnais de cette session refuse le parametre
    `actions` de `hybridcomputeruse__GUI` ainsi que l'objet `query` de `AX find`, ce qui contraint a
    `observe` + `ptr.ps1`.
+
+
+## 6. Seconde passe du 2026-11-11 (apres retour du mainteneur)
+
+Le premier lot a ete juge insuffisant et refait : cadrage mesure sur l'image regardee, encadrés de
+couleur et fleches (langage visuel des captures anterieures, cf. `git show
+917c21a:resources/images/workspaceProjectsAndModels/navigator_experiments.png`), sujet centre, aucune
+bande d'un panneau voisin, et verification visuelle de chaque resultat avant publication. Onze images
+sont publiees et validees a l'œil (voir le tableau §1 et `.goose/inventory/image-verdicts.md`).
+
+Corrections de texte ajoutees dans cette passe, dont **deux affirmations que j'avais ecrites la
+veille et qui etaient fausses** : l'experience isolee ne passe pas par `File > New > Other` (l'assistant
+`New GAML file` a deux onglets, **Model** et **Standalone experiment**) ; les champs reels du wizard sont
+Name / Container (+ Browse…) / File name / Skills / Control, avec les sections **Advanced**,
+**Attributes** (table Name/Type/From, Add/Remove, Redefine, Initial value, Update) et **Documentation**.
+Ajouts : **Close Project** dans le menu du projet, le dialogue **Delete Resources** et sa case
+« Delete project contents on disk (cannot be undone) », la regle complete des pastilles (vert = ni erreur
+ni warning, orange = warning, rouge = erreur, gris = ferme, pause = validation live desactivee ; lue dans
+`VirtualContent.DESCRIPTORS:84-96` et `GamlDecorator.java:44-55`), et le grisetage de Copy/Paste/Delete/Refresh
+sur les categories de la bibliotheque.
+
+Le projet de service `Wiki_Captures` est desormais construit **par l'interface** (assistant New GAMA
+Project, onglet Model du wizard, puis Copier/Coller et le dialogue _Name Conflict_), comme demande.
+
+### Lecons d'environnement a ne pas reperdre
+
+- **Le theme etait deja clair** : `Follow the theme of the OS` = Yes et le systeme est en clair. La
+  bascule en theme sombre que j'ai creee le 10-11 en editant le registre etait un contournement injustifie
+  alors que la fenetre **Support > Preferences** existe (elle est la seule bonne porte d'entree, et la page
+  le dit desormais). Ne plus toucher au registre pour l'apparence.
+- Ne pas deplacer les fenetres par `EnumWindows` + titre vide : cela a deplace 24 fenetres utilitaires
+  invisibles de GAMA.
+- `AX act` : un `type` place dans le meme lot qu'un `keypress` echoue (`desktop_input_failed`) ; envoyer
+  le texte dans un lot separé et verifier `/value` avant toute repetition.
+- `activate` la fenetre avant tout `click` AX, sinon `point_owner_mismatch`.
