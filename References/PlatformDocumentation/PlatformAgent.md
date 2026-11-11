@@ -26,12 +26,55 @@ Two consequences are worth knowing when a page of this documentation shows such 
   from outside, at launch, since a JVM system property of the same name takes precedence over every
   other source (see [Using GAMA flags](UsingGamaFlags)).
 
+## Read-only attributes
+
+The attributes below are declared by the species (as getters of `PlatformAgent`) and are the reason
+the agent is used in models: they give GAML code access to the machine and to the installation.
+
+| Attribute | Value |
+|---|---|
+| `machine_time` | current system time, in milliseconds since the UNIX epoch. The way to measure the wall-clock duration of a simulation |
+| `workspace_path` | absolute path of the workspace |
+| `version` | version of the GAMA bundle (e.g. `2026.11.0`) |
+| `platform` | name of the operating system |
+| `info` | complete system information, the block to paste in a bug report |
+| `plugins` | list of the symbolic names of every installed bundle |
+| `free_memory` | memory still available to the JVM, in bytes |
+| `max_memory` | maximum memory the JVM may allocate, in bytes |
+
+```gaml
+global {
+    float start_time;
+    init {
+        start_time <- gama.machine_time;
+        write gama.version + " on " + gama.platform;
+    }
+    reflex measure_time {
+        write "elapsed: " + (gama.machine_time - start_time) + " ms";
+    }
+}
+```
+
+`machine_time` is read from the system, so it moves even when the cycle of the experiment is frozen:
+a model that uses it (directly or through `machine_time`-based dates) is not reproducible on its own.
+The class documentation of the agent also advertises a `workspace` attribute (a file) and a `die`
+action; neither is declared in the class, which is worth reporting to the developers rather than
+documenting here.
+
 ## The only action of the species
 
 `platform` declares a single action, `send`, which takes one mandatory argument (`message`) and
 forwards its value to the clients connected to the headless server as a simulation output. It is meant
 for the remote drivers of a simulation (the Python and TypeScript clients), not for communication
-between agents. The signature shown by `?send` in the console is the reference for how to call it.
+between agents: for that, agents exchange messages through the network or FIPA skills.
+
+It only works while the experiment is driven by a server (started with `-socket`, see
+[HeadlessServer](HeadlessServer)): the action looks up the socket of the current server configuration
+and, when there is none, prints `No socket found, maybe the client is already disconnected. Unable to
+send message: …` as a debug trace and returns without raising an error — calling it from an ordinary
+GUI experiment therefore appears to do nothing. The Java method behind it also takes a message type
+(`MessageType`, defaulting to `SimulationOutput`), but that argument is not exposed to GAML: `message`
+is the only one the action declares.
 
 ## What is not part of GAML
 
