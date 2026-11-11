@@ -23,6 +23,13 @@ No credentials or browser session are used. Run inventory again after changing l
 
 Interpret results before editing pages:
 
+Two answers say more about the checker than about the site. `restricted` can be an anti-bot rule against
+the tool's user agent, so confirm in a browser before touching the page. And when **every** HTTPS URL comes
+back `unverified` with `CERTIFICATE_VERIFY_FAILED`, no link is broken: the interpreter running the tool has
+no certificate bundle. Run the checker with a Python that uses the system trust store (the one provided by
+the operating system, or a distribution build) or point it at a CA bundle through `SSL_CERT_FILE`, then check
+again before recording anything. A python.org build on macOS is a known way to hit this.
+
 - `reachable`: the server answered successfully. Check that the final page still supports the text;
   a successful response can be a login page or a soft 404. For images, inspect content-type warnings
   and verify that the image actually renders and illustrates the text.
