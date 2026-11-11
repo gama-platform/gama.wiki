@@ -60,7 +60,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | - | a faire |
 | 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | fait (357aebb : le deuxieme exemple ne se compilait pas, reecrit et execute ; les trois affirmations de portee sont desormais verifyes ; ancre et prose) |
 | 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait (076c1d2) |
-| 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | a faire |
+| 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait (457c4af : la page d'entree ne nommait que 5 des 22 pages de sa section ; reindexee ; URL Eclipse passe en https, verifiee) |
 | 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait (ed09d4e) |
 | 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 21 | 0 | 0 | Syntax errors view | partiel (assistant projet/fichier, vue Validation, menu Editor options) |
 | 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 15 | 0 | 0 | - | partiel (menu de l'editeur, gabarits, Toggle Comments, mini-map) |
@@ -321,3 +321,9 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
   ne seront pas publiees avec une image non regardee. A signaler au mainteneur : accorder l'accessibilite au
   fournisseur Computer Use puis le redemarrer debloque le lot de captures (`menuCommand_*`, `inspectMonitor_*`,
   `batch_*`, `launch_*`, les vues Tests et Validation, et les 18 captures Eclipse de T5).
+- 2026-11-11 : `PlatformDocumentation.md` (457c4af). Decouverte d'environnement importante pour les lots de
+  liens : sur ce poste, le `python3` du PATH (build python.org 3.13) n'a pas de magasin de certificats, et
+  `externallinks.py --check` repond alors `unverified` / `CERTIFICATE_VERIFY_FAILED` pour **toutes** les URLs
+  HTTPS — ce qui ne veut pas dire qu'un lien est mort. Relance avec `/usr/bin/python3` ou
+  `/opt/homebrew/bin/python3` : les deux formes de `www.eclipse.org` repondent 200. La regle est ecrite dans
+  `skills/gama-documentation/references/external-links.md`.
