@@ -1,37 +1,44 @@
 # Troubleshooting
 
-This page exposes some of the most common problems a user may encounter when running GAMA - and offers advices and workarounds for them. It will be regularly enriched with new contents. Note also that the [Issues section](https://github.com/gama-platform/gama/issues) of the website might contain precious information on crashes and bugs encountered by other users. If neither the workarounds described here nor the solutions provided by other users allow to solve your particular problem, please submit a new issue report to the developers.
+This page collects the problems users hit most often when running GAMA, with the workaround that solved them. The [issue tracker](https://github.com/gama-platform/gama/issues) holds the reports of everything else, and often the answer: if neither the workarounds below nor a search in the issues solves your problem, open a new issue (see [Submitting an Issue](#submitting-an-issue)).
 
 ## On Ubuntu (& Linux Systems)
 
-### Workaround if OpenGL display crash GAMA
-In case GAMA crashes whenever trying to display an OpenGL display or a Java2D, and you are running Ubuntu 21.10 (or earlier), it probably means that you're using **Wayland** as Display backend. You can fix it by running in a terminal `export GDK_BACKEND=x11` and launch GAMA from this same terminal. This workaround is described [here](https://bugs.eclipse.org/bugs/show_bug.cgi?id=577515) and in [Issue 3373](https://github.com/gama-platform/gama.old/issues/3373).
+### Workaround when an OpenGL display crashes GAMA
+
+GAMA can crash as soon as it opens an OpenGL or Java2D display when the desktop session runs on **Wayland** instead of X11. Forcing the X11 backend is enough: run `export GDK_BACKEND=x11` in a terminal and launch GAMA from that same terminal. The `gama-platform.desktop` entry installed by the `.deb` already starts the program with `GDK_BACKEND=x11`. The diagnosis is described upstream in [Eclipse bug 577515](https://bugs.eclipse.org/bugs/show_bug.cgi?id=577515) and in [issue 3373](https://github.com/gama-platform/gama.old/issues/3373).
 
 ### Wrong dark theme
 
-GAMA have trouble managing custom GTK theme (specially dark ones, see [this issue](https://github.com/gama-platform/gama.old/issues/3137#issuecomment-881300323)). The simplest solution is to explicit change the theme to the default Adwaita as an override of the environment variable.
+GAMA has trouble with custom GTK themes, especially dark ones (see [this issue](https://github.com/gama-platform/gama.old/issues/3137#issuecomment-881300323)). The simplest solution is to override the theme through the environment and force the default Adwaita one.
 
-#### Change desktop application
+#### In the desktop entry
 
-Simply edit the file at `/usr/share/applications/gama-platform.desktop` and add `GTK_THEME=Adwaita` on the line starting by `Exec=`. You should have something like this :
+Edit the file at `/usr/share/applications/gama-platform.desktop` and add `GTK_THEME=Adwaita` to the `env` command on the line starting with `Exec=`, keeping the variables that are already there. As installed by the `.deb`, that line reads:
 
 ```
-Exec=env GTK_THEME=Adwaita GDK_BACKEND=x11 /opt/gama-platform/Gama
+Exec=env GTK_OVERLAY_SCROLLING=0 GDK_BACKEND=x11 /opt/gama-platform/Gama
 ```
 
-Save the file wait a few seconds and restart GAMA normally.
+and becomes:
 
-Note, if you want to force the dark mode, add this instead `GTK_THEME=Adwaita:dark`
+```
+Exec=env GTK_OVERLAY_SCROLLING=0 GDK_BACKEND=x11 GTK_THEME=Adwaita /opt/gama-platform/Gama
+```
 
-#### From command line (hard)
+Save the file, wait a few seconds and restart GAMA normally.
 
-If you are starting GAMA from the command line, use this command :
+To force the dark mode instead, add `GTK_THEME=Adwaita:dark`.
+
+#### From the command line
+
+If you are starting GAMA from the command line, use this command:
 
 ```
 GTK_THEME=Adwaita /path/to/Gama
 ```
 
-or this one to use the dark theme variant :
+or this one to use the dark theme variant:
 
 ```
 GTK_THEME=Adwaita:dark /path/to/Gama
@@ -46,56 +53,58 @@ If it is first launched in the headless mode, GAMA will be damaged and the insta
 
 ### Detached displays "vanish" when moved to a secondary monitor (see #3670)
 
-This is a know bug in Eclipse as well, only on macOS. The only workaround consists in (1) detaching the display as usual on the same monitor than GAMA; (2) pressing F3 to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
+This is a known bug in Eclipse as well, only on macOS. The only workaround consists in (1) detaching the display as usual on the same monitor as GAMA; (2) pressing `F3` (Mission Control) to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
 
 ## On Windows
 
-### Problem with some Radeon graphics cards and Opengl display
+### Problem with some Radeon graphics cards and OpenGL display
 
-Some Radeon graphics cards may cause GAMA to crash when using Opengl displays. The best solutions in this case are either to switch to a 2D display or, if the computer is equipped with two graphics cards, to specify that the other graphics card should be used for GAMA (see [here](https://pureinfotech.com/set-gpu-app-windows-10/)).
-Sometimes just setting the second GPU as recommended for GAMA won't be enough and Windows will still try to run it from the Radeon chipset, you can try setting the second GPU as the default GPU for everything, for example with NVIDIA cards, in NVidia control panel you can set it as `prefered graphics processor` in the `Global settings` tab.
-Alternatively, it has been reported that installing the latest version of `AMD Software: Adrenalin edition` (last tried successfully with 22.10.1) solved the problem but at the cost of very slower rendering.
+Some Radeon graphics cards may cause GAMA to crash when using OpenGL displays. The best solutions in this case are either to switch to a 2D display or, if the computer is equipped with two graphics cards, to specify that the other graphics card should be used for GAMA (see [here](https://pureinfotech.com/set-gpu-app-windows-10/)).
+Sometimes just setting the second GPU as recommended for GAMA won't be enough and Windows will still try to run it from the Radeon chipset: you can try setting the second GPU as the default GPU for everything. For example with NVIDIA cards, in the NVIDIA Control Panel you can set it as `prefered graphics processor` in the `Global settings` tab.
+Alternatively, it has been reported that installing the latest version of `AMD Software: Adrenalin edition` (last tried successfully with 22.10.1) solved the problem, but at the cost of much slower rendering.
 
 ### Problem with 2D displays
 
-For high-DPI screens, it is possible to observe an offset in 2D displays (not centered, not taking the whole panel, with an erroneous mouse location) with some scaling ratios. [Changing the scaling factor](https://support.microsoft.com/en-us/windows/view-display-settings-in-windows-37f0e05e-98a9-474c-317a-e85422daa8bb#WindowsVersion=Windows_10) to 100%, 125%, 150% or 200% should solve the problem.
+For high-DPI screens, it is possible to observe an offset in 2D displays (not centered, not taking the whole panel, with an erroneous mouse location) with some scaling ratios. [Changing the scaling factor](https://support.microsoft.com/en-us/accessibility/windows/make-text-and-apps-bigger) to 100%, 125%, 150% or 200% should solve the problem.
 
 ### General display problems (blurry icons, strange experiment displays, dark icons, blurry text, different appearance on second screen etc.)
 
-In some computer we noticed numerous display problems those are hard to reproduce because they depend on a specific mix between hardware and software.
-If you ever encounter that kind of issue, there are two ways for you to try and act on them: the high DPI settings and the Windows scaling ratio.
+On some computers, a whole family of display problems has been observed - blurry icons, dark icons, unreadable text, an experiment display that does not look like anyone else's, a different appearance on the second screen. They are hard to reproduce because they depend on a specific mix of hardware and software. Two settings are worth acting on: the high DPI settings of the program, and the scaling ratio of Windows.
 
 #### High DPI settings
+
 Most of those problems can be solved by setting the right high DPI settings in Windows.
-To do so, go to your `Gama.exe` file and right click on it. There chose `Properties` and then click on the `Compatibility` tab. Finally click on the `Change high DPI settings` button:
+To do so, go to your `Gama.exe` file and right click on it. Then choose `Properties` and click on the `Compatibility` tab. Finally click on the `Change high DPI settings` button:
 
 ![The Compatibility tab of the properties of Gama.exe, with the Change high DPI settings button circled.](resources/images/installationAndLaunching/windows_high_dpi_properties.png)
 
-A new window opens, if you installed gama through the installer you should see the `High DPI scaling override` option checked and the `System` value selected.
+A new window opens. If you installed GAMA through the installer, you should find, in the "High DPI scaling override" section, the box "Override high DPI scaling behavior. Scaling performed by:" checked and the value `System` selected.
 
 ![The High DPI settings dialog of Gama.exe: Override high DPI scaling behavior is checked and scaling is performed by System.](resources/images/installationAndLaunching/windows_high_dpi_override.png)
 
-If it's not the case, you can try to set it and then in the properties window click on `Apply` and try to run gama again to see if there's some improvement. If not you can try with different values or to play with the `Program DPI` setting too.
+If it's not the case, you can try to set it and then, in the properties window, click on `Apply` and run GAMA again to see if there's some improvement. If not, you can try different values, or act on the "Program DPI" section as well (its box reads "Use this setting to fix scaling problems for this program instead of the one in Settings").
 
 #### Scaling ratio
-Many of those issues are related to the the scaling ratio you are using in your windows. If the previous tip didn't work, you can try to play a bit with your scaling ratios to see if there's any improvement. In general, if you have problems we recommend that you stick to the 100% or 200% as those are the values that works the best from our experience. If you have multiple displays and experience problems when  moving gama from one to another, we also recommend that you use the same scaling ratio for the two displays. If not possible, setting as you main monitor the one were gama is going to run could also solve some issues.
+
+Many of those issues are related to the scaling ratio of your displays. If the previous tip did not help, try a different ratio to see if the display improves. From experience, the values that behave best are 100% and 200%. If you have several displays and see problems when moving GAMA from one to the other, use the same scaling ratio on both; when that is not possible, make the display where GAMA is going to run your main monitor.
 
 ## Memory problems
-The most common causes of problems when running GAMA are memory problems. Depending on your activities, on the size of the models you are editing, on the size of the experiments you are running, etc., you have a chance to require more memory than what is currently allocated to GAMA. A typical GAMA installation will need between 2 and 4GB of memory to run "normally" and launch small models.
-Memory problems are easy to detect: in the bottom-right corner of its window, GAMA will always display the status of the current memory. The first number represents the memory currently used (in MB), the second (always larger) the memory currently allocated by the JVM. And the little trash icon allows to "garbage collect" the memory still used by agents that are not used anymore (if any). If GAMA appears to hang or crash and if you can see that the two numbers are very close, it means that the memory required by GAMA exceeds the memory allocated.
+The most common causes of problems when running GAMA are memory problems. Depending on your activities, on the size of the models you are editing, on the size of the experiments you are running, etc., you may require more memory than what is currently allocated to GAMA.
+
+Memory problems are easy to detect: in the bottom-right corner of its window, GAMA displays the status of the current memory (the bar itself can be hidden from the **Views** menu). The first number represents the memory currently used (in MB), the second (always larger) the memory currently allocated by the JVM. The little trash icon garbage-collects the memory still held by agents that are not used anymore (if any). If GAMA appears to hang or crash and the two numbers are very close, the memory required by GAMA exceeds the memory allocated to it.
 
 ![Memory bar status in GAMA.](resources/images/installationAndLaunching/trouble_memory_status.png)
 
-There are two ways to circumvent this problem: the first one is to increase the memory allocated to GAMA by the Java Virtual Machine. The second, detailed [on this page](OptimizingModels) is to try to optimize your models to reduce their memory footprint at runtime.
-To increase the memory allocated, first locate the file called `Gama.ini`. On Windows and Ubuntu, it is located next to the executable. On Mac OS X, you have to right-click on `Gama.app`, choose "Display Package Contents...", and you will find `Gama.ini` in `Contents/Eclipse`.
+There are two ways to circumvent this problem: the first one is to increase the memory allocated to GAMA by the Java Virtual Machine. The second, detailed [on this page](OptimizingModels), is to try to optimize your models to reduce their memory footprint at runtime.
+To increase the memory allocated, first locate the file called `Gama.ini`. On Windows and Linux, it is located next to the executable. On macOS, you have to right-click on `Gama.app`, choose "Show Package Contents", and you will find `Gama.ini` in `Contents/Eclipse`.
 This file typically looks like the following (some options/keywords may vary depending on the system), and we are interested in two JVM arguments:
 
 ![Gama.ini file: the place to allocate more memory to GAMA to deal with big projects.](resources/images/installationAndLaunching/trouble_gama_ini.png)
 
-`-Xms` supplies the minimal amount of memory the JVM should allocate to GAMA, `-Xmx` the maximal amount. By changing these values (esp. the second one, of course, for example to 4096M, or 4g, or more!), saving the file and relaunching GAMA, you can probably solve your problem. Note that 32 bits versions of GAMA will not accept to run with a value of `-Xmx` greater than 1500M. See [here](http://stackoverflow.com/questions/14763079/what-are-the-xms-and-xmx-parameters-when-starting-jvms) for additional information on these two options.
+`-Xms` supplies the minimal amount of memory the JVM should allocate to GAMA, `-Xmx` the maximal amount. The values shipped with the release differ per platform: the macOS build starts at `-Xms4G` and may grow to `-Xmx16G`, the Linux build at `-Xms2G` with the same maximum. By changing these values (especially the second one, of course, for example to 4096M, or 4g, or more!), saving the file and relaunching GAMA, you can probably solve your problem. See [here](https://stackoverflow.com/questions/14763079/what-are-the-xms-and-xmx-parameters-when-starting-jvm) for additional information on these two options.
 
 ## Charting problems
-By default the charts of a running experiment are only updated when you are in the experiment view. Therefore if you want to be able to run an experiment and plot its results while still working on the code of a model, you should make sure that the option `Continue to draw displays when in Modeling perspective` is set to true in the `Presentation and Behavior of Graphical Display Views` section of the `Display` tab in the settings.
+By default the charts of a running experiment are only updated when you are in the experiment view. Therefore, if you want to run an experiment and plot its results while still working on the code of a model, make sure that the option `Continue to draw displays when in Modeling perspective`, in the `Presentation and Behavior of Graphical Display Views` section of the `Display` tab of the preferences, is set to true.
 
 ## Installation is broken
 
@@ -103,15 +112,15 @@ It may happen that after switching from one GAMA version to another, or after in
 ```
 C:\Users\username\.eclipse
 ```
-There you will find a list of directories all starting with `org.` and one directory with the name starting with a number followed by the system you are using, for example for Windows it could be : `306334380_win32_win32_x86_64`, for linux `1164258503_linux_gtk_x86_64` etc.
-That directory contains the list of plugins and some config files that are persistent from one version to another, you can rename it (to `306334380_win32_win32_x86_64-backup` for example) to keep a track of what was your configuration before, and run GAMA again.
+There you will find a list of directories all starting with `org.` and one directory with the name starting with a number followed by the system you are using, for example for Windows it could be `306334380_win32_win32_x86_64`, for Linux `1164258503_linux_gtk_x86_64` and for macOS `1144564452_macosx_cocoa_x86_64`.
+That directory contains the list of plugins and some config files that are persistent from one version to another. You can rename it (to `306334380_win32_win32_x86_64-backup` for example) to keep a track of what your configuration was before, and run GAMA again.
 GAMA should then create a new clean directory with the basic configuration and no plugin installed, which should solve configuration related problems.
 
 ## Silent error when saving a file
 In certain configurations, when using the [save statement](Statements#save) an error can happen while the simulation is running and trying to perform the save. To prevent those, make sure that you specified the format in which to save your data (`csv`, `text`, `json` etc.) with the `format` facet.
 
 ## Saving SHP file raises an error
-If you encounter a runtime error while trying to save an SHP file multiple times, especially if the message is something like `Java error: I/O error ... FileNotFoundException...`, you can try going into your gama preferences and go to `Data and Operators` -> `Optimizations` -> `In-memory shapefile mapping [...]` and set it to false.
+If you encounter a runtime error while trying to save an SHP file multiple times, especially if the message is something like `Java error: I/O error ... FileNotFoundException...`, you can try to disable the in-memory caching of shapefiles. Open the preferences and look, in the **Experimental** section, for `pref_shapefiles_in_memory` ("Mapping and caching of shapefiles in memory (optimises access to shapefile data in exchange for increased memory usage). Disable this property if you are dealing with shapefiles that change frequently") and set it to false.
 
 ## Submitting an Issue
 If you think you have found a new bug/issue in GAMA, it is time to create an issue report [here](https://github.com/gama-platform/gama/issues/new)! Alternatively, you can click the [Issues](https://github.com/gama-platform/gama/issues) tab on the project site, search if a similar problem has already been reported (and, maybe, solved) and, if not, enter a new issue with as much information as possible:
@@ -120,22 +129,22 @@ If you think you have found a new bug/issue in GAMA, it is time to create an iss
 * The GAMA model or code you are having trouble with. If possible, attach a complete model.
 * Screenshots or other files that help describe the issue.
 
-Two files may be particularly interesting to attach to your issue: the **configuration details** and the **error log**. Both can be obtained quite easily from within GAMA itself in a few steps. First, click the "About GAMA..." menu item (under the "Gama Platform" menu on Mac OS X, "Help" menu on Linux & Windows)
+Two files may be particularly interesting to attach to your issue: the **configuration details** and the **error log**. Both can be obtained quite easily from within GAMA itself in a few steps. First, open the **Support** menu (on Linux and Windows) or the application menu that carries the name of the product, to the right of the apple (on macOS), and click the **About GAMA...** entry.
 
-![Open information about GAMA windows.](resources/images/installationAndLaunching/trouble_menu_about_gama.png)
+![The application menu of GAMA on macOS, opened on the About entry.](resources/images/installationAndLaunching/trouble_menu_about_gama.png)
 
 In the dialog that appears, you will find a button called "Installation Details".
 
-![images/dialog_about_gama.png](resources/images/installationAndLaunching/trouble_dialog_about_gama.png)
+![The About dialog of GAMA, with the Installation Details button.](resources/images/installationAndLaunching/trouble_dialog_about_gama.png)
 
 Click this button and a new dialog appears with several tabs.
 
-![images/dialog_configuration.png](resources/images/installationAndLaunching/trouble_dialog_configuration.png)
+![The Installation Details dialog, with its tabs.](resources/images/installationAndLaunching/trouble_dialog_configuration.png)
 
 To provide complete information about the status of your system at the time of the error, you can
 
-(1) copy and paste the text found in the tab "Configuration" into your issue. Although, it is preferable to attach it as a text file (using TextEdit, Notepad or Emacs e.g.) as it may be too long for the comment section of the issue form.
+(1) select the **Configuration** tab and press **Copy to Clipboard**, then paste the text into your issue. It is preferable to save it as a text file (using TextEdit, Notepad or Emacs e.g.) and attach that file, as it may be too long for the comment section of the issue form.
 
-(2) click the "View error log" button, which will bring you to the location, in your file system, of a file called "log", which you can then attach to your issue as well.
+(2) click the **View Error Log** button, which opens the log of the platform. The same content is the `.log` file kept in the `.metadata` folder of your workspace (the file is created as soon as the platform has something to record); attach it to your issue.
 
-![images/log_file.png](resources/images/installationAndLaunching/trouble_log_file.png)
+![The Error Log view, opened from the View error log button.](resources/images/installationAndLaunching/trouble_log_file.png)
