@@ -35,7 +35,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 > fins de ligne ; preserver les modifications concurrentes.
 
 
-**Avancement : 200 pages a examiner (hors 8 deja touchees partiellement, 19 generees, 9 meta).**
+**Avancement (comptes recalcules sur les 236 lignes de ce tableau) : 17 pages faites, 7 partielles, 20 generees, 9 meta, soit 183 pages editeables restant a examiner. 22 marqueurs `SCREENSHOT NEEDED` (registre `image-register.md`, a regenerer avec `imageinventory.py`).**
 
 | # | page | type | imgs | manq | chemins | traces perimees | statut |
 |---|---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 16 | `References/GAMLReferences/Statements.md` | generee | 0 | 0 | 0 | - | a faire |
 | 17 | `References/GAMLReferences/UnitsAndConstants.md` | generee | 0 | 0 | 0 | - | a faire |
 | 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | - | a faire |
-| 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | a faire |
+| 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | fait (357aebb : le deuxieme exemple ne se compilait pas, reecrit et execute ; les trois affirmations de portee sont desormais verifyes ; ancre et prose) |
 | 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait (076c1d2) |
 | 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | a faire |
 | 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait (ed09d4e) |
@@ -294,3 +294,28 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 - 2026-11-11 (suite) : `PlatformAgent.md` **reecrite** : la page inventait huit actions GAML (`gama.preferences()`, `set_preference`, `open`, `play_package`, `run_tests`, `validate_workspace`, `validate_code`) qui n'existent pas ; ce sont les commandes socket du serveur headless (`ISocketCommand.java:54-114`). Provenance : ajoutee d'un bloc par `fa374e8`, et referencee dans `_Sidebar.md:35`.
 - `InstallingPlugins.md` : le chemin d'entree etait "Help > Install new plugins ..." alors qu'il n'y a pas de menu Help ; remplace par **Support > Install third-party extensions...** (avec Install GAMA extensions... et Manage extensions..., lu dans gama.ui.navigator/plugin.xml:32-98 et InstallExtensionsContribution.java:84) ; categorie `Plugin models` obsolete remplacee par les categories reelles + `Clean and update workspace...` ; titre "HeadlessiInstallation" repare ; diagramme `dropins/` dont les caracteres de dessin etaient degrades en mojibake, reecrit en ASCII (verifie : UTF-8 sans BOM, 0 caractere de remplacement).
 - `GamlEditorGeneralities.md` (partiel ->) : deux captures d'erreur publiees depuis l'application en reglages d'usine (ruban rouge "Error(s) detected", marque de gouttiere + message en ligne) ; legende de `general_view_model_with_error_explanations.png` corrigee (elle promettait la vue Validation, qui n'y apparait pas) ; la phrase sur les erreurs enregistrees precise desormais les colonnes de la vue Validation et le ruban. **Reste a verifier** : l'affirmation "le gutter rapporte deux ou plus erreurs (une sur l'instruction definissant le modele)" n'a pas pu etre confirmeee (un seul marque observe sur l'erreur `;` parasite) ; a retester sur un modele a accolade non fermee.
+- 2026-11-11 (seconde machine, macOS) : le poste de ce lot n'est pas celui du prompt de passation. Release installee
+  dans le dossier d'applications, code source de reference dans un checkout a cote du wiki, espace de captures dedie
+  hors depot. Deux consequences materialisees dans le skill (commit `3e69ea6`) : `references/windows-capture-notes.md`
+  devient `references/capture-notes.md` avec des noms de placeholders (`<GAMA_INSTALL>`, `<GAMA_LAUNCHER>`,
+  `<CAPTURE_WORKSPACE>`, `<CAPTURE_DISPLAY>`, `<RAW_CAPTURES>`) que chaque agent remplit pour sa machine, et
+  `screenshots.md` ne dit plus d'editer le magasin de preferences du systeme. Le depot n'est **pas** en CRLF ici :
+  252 des 256 fichiers `*.md` suivis sont en LF pur, 4 sont mixtes, 0 en CRLF ; la regle vraie est « preserve the
+  file's current line endings » (`references/repository.md`), pas « ramener en CRLF ».
+- 2026-11-11 : **un oracle pour les exemples GAML des pages**, sans fenetre ni souris. La release embarque une
+  application headless ; en l'appelant en mode batch sur une experience `type: test`, `gama-headless.sh` sort 0 quand
+  le modele se compile et que les assertions passent, et non-zero sinon. `docs(VariablesAndAttributes)` (357aebb) a
+  ainsi ete verifie : les trois blocs de code de la page, extraits tels quels du Markdown, sont compiles et exerces ;
+  les affirmations negatives (variable temporaire inatteignable, attribut de macro-espece visible dans la
+  micro-espece, attribut `global` nommable depuis n'importe quelle espece) sont confirmees en placant l'expression
+  fautive dans une action **jamais appelee** — le modele est refuse a la compilation, donc pas a l'execution. Limite a
+  connaitre : le message d'echec est generique ("GAMA encountered an error and crashed"), la trace ne precise ni
+  fichier ni ligne ; l'oracle repond vrai/faux, pas pourquoi. Le detail de la methode est dans
+  `skills/gama-documentation/references/tools.md` ("Checking a fact against the installed release").
+- 2026-11-11 : **blocage des captures sur ce poste**. L'outil d'accessibilite (HCU `AX`) n'a pas la permission
+  d'accessibilite macOS : `apps`/`observe`/`act` echouent avec `Accessibility permission is unavailable`, donc aucun
+  libelle de menu ne peut etre lu, aucun element adressable, aucune capture verifiee par l'arbre. La capture d'ecran
+  seule (`GUI`) fonctionne. Conformement au skill, les pages qui exigent une route illustree restent en attente et
+  ne seront pas publiees avec une image non regardee. A signaler au mainteneur : accorder l'accessibilite au
+  fournisseur Computer Use puis le redemarrer debloque le lot de captures (`menuCommand_*`, `inspectMonitor_*`,
+  `batch_*`, `launch_*`, les vues Tests et Validation, et les 18 captures Eclipse de T5).

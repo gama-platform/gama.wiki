@@ -288,3 +288,48 @@ Project, onglet Model du wizard, puis Copier/Coller et le dialogue _Name Conflic
   `update_parameters`, `compact_memory`) sont déclarées `@action` dans `ExperimentAgent.java` mais **sans
   `@doc`** et sans aucun usage dans les modèles livrés : nommées dans la page, jamais décrites, parce que leur
   effet n'est documenté nulle part.
+
+## Revue `References/GAMLReferences/VariablesAndAttributes.md` (2026-11-11, commit 357aebb)
+
+Page sans dette d'image : elle ne decrit aucune route vers une fenetre de l'interface, donc aucune
+illustration n'y est due (la regle « toute route decrite dans le texte est une illustration due » n'est pas
+declenchee). Le desaccord etait ici entre le texte et le compilateur, pas entre le texte et une image.
+
+Le deuxieme bloc de code (`action feed` + `reflex`) etait du pseudo-GAML : parenthese non fermee,
+`agent_to_feed` nomme dans une action dont l'argument est `target`, `agents_overlapping (10 around
+agent.shape)` ou `agent` est le nom d'un type et `around` l'operateur d'anneau, une ligne
+`agent_to_feed value:` qui n'est pas du GAML, un commentaire sorti de son `//` (« gathers all the neighbors »
+etait du code vivant) et un `reflex` sans nom. Reecrit d'apres l'intention de l'auteur, puis **execute** :
+chaque bloc publie de la page est compile tel quel, extrait du Markdown, dans une experience `type: test`
+passee en mode batch a l'application headless embarquee par la release installee (sortie 0 = le modele se
+compile et les assertions sont vraies).
+
+| affirmation | comment elle a ete verifiee | resultat |
+|---|---|---|
+| un attribut d'espece est visible dans l'espece qui le declare | assertions sur `energy`, `age_in_years`, gain de `eat` | vrai |
+| ... et dans ses especes filles (`parent:`) | espece `cub parent: animal` avec une action lisant `energy` | vrai |
+| ... et dans ses micro-especes (espece declaree a l'interieur d'une autre) | `species micro_sp` nidie dans `macro_sp`, lisant `shared_attr` | vrai |
+| un attribut `global` est nommable depuis toute espece, toute espece nidiee et les sections d'une experience | modele `vglobal` | vrai — ajoute comme troisieme puce de l'introduction |
+| une variable temporaire n'est atteignable ni hors de son scope, ni a distance | expressions fautives placees dans une **action jamais appelee** : le modele est refuse | vrai ; et le refus a lieu a la compilation, pas a l'execution — c'est ce que dit la phrase ajoutee |
+| un attribut d'autrui s'atteint par la notation pointee, y compris en affectation | `one_agent.energy <- energy` puis permutation controlee par assertions | vrai |
+| `agents_overlapping (10 around agent.shape)` (texte d'origine) | `around` construit un anneau (`References/GAMLReferences/Operators.md`, rubrique `around`) et `agent` n'est pas une variable | remplace par `agents_at_distance (10) of_species animal`, forme utilisee par les modeles livres (`Recipes/Spatial Topology/Spatial Operators/models/Topologies.gaml:49`) |
+
+Prose : ancre `#Remote_Access` -> `#remote-access` (le rendu GitHub, et les autres pages du depot par exemple
+`](#the-load-command)`, ecrivent les ancres en minuscules separees par des tirets) ; titre
+``### `Eat` action declaration`` aligne sur celui du `feed` ; « the two species variables » -> « attributes » ;
+« cannot access to variables » -> « cannot access the variables » ; `remote\_agent` devient du code, et les
+pseudo-variables citees pointent vers `PseudoVariables`.
+
+**Limite assumee** : la puce « the scope of temporary variables is the one in which they have been declared,
+and all its sub-scopes » n'a pas ete testee dans le cas `ask` (variable declaree avant un `ask`, relue
+dedans). Elle reste en l'etat : c'est le texte existant, et l'usage des modeles livres.
+
+## Blocage des captures sur le poste macOS (2026-11-11)
+
+L'outil d'accessibilite (HCU `AX`) repond `Accessibility permission is unavailable` : la capture d'ecran
+(`GUI`) fonctionne, mais aucun libelle de menu, aucun etat de vue, aucune case cochee n'est lisible dans
+l'arbre. Or une capture destinee au wiki doit etre regardee **et** confrontee a l'arbre. Aucun des lots de T4
+(`menuCommand_*`, `inspectMonitor_*`, `batch_*`, `launch_*`, vues Tests et Validation) ni de T5 (les 18
+captures Eclipse) n'est realisable sur ce poste tant que la permission d'accessibilite n'est pas accordee a
+l'hote de HCU, puis l'hote redemarre. Conduite retenue : avancer les pages ou le texte et le code suffisent,
+ne pas publier une image non verifiee, et le signaler au mainteneur plutot que de substituer un faux positif.

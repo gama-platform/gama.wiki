@@ -16,15 +16,15 @@ examinée, poussé à chaque étape.**
 
 ## Point de départ
 
-- Dépôt : `C:\Users\baptiste\Documents\GitHub\gama.wiki`, branche `new-version-cleanup`, suivie par
-  `origin/new-version-cleanup`. Arbre de travail à toi de vérifier (`git status`) : un lot de modifications
-  du skill peut être en cours par quelqu'un d'autre (fichiers `SKILL.md`, `references/screenshots.md`,
-  `references/tools.md`, `references/portable-tools.md`, `scripts/wiki_tools.py`) — ne les committe pas à
-  leur place, travaille autour.
+- Dépôt : le clone de `gama-platform/gama.wiki` sur ta machine (appelons-le `<WIKI_CHECKOUT>`), branche
+  `new-version-cleanup`, suivie par `origin/new-version-cleanup`. Arbre de travail à toi de vérifier
+  (`git status`) : d'autres agents travaillent sur la même branche (le lot d'outils a été publié par
+  `88b18b8`, la neutralisation des notes de captures par `3e69ea6`). Ne committe jamais un fichier que tu
+  n'as pas modifié : `git add` avec des chemins explicites, et relis `git diff --cached` avant chaque commit.
 - **Lis ces quatre fichiers avant toute édition.** Ils portent l'état du chantier, les décisions déjà prises
   et les conventions, et sont ta source de vérité opérationnelle :
   - `skills/gama-documentation/SKILL.md` puis `skills/gama-documentation/references/`
-    (`screenshots.md`, `interface-state.md`, `ui-scenarios.md`, `windows-capture-notes.md`,
+    (`screenshots.md`, `interface-state.md`, `ui-scenarios.md`, `capture-notes.md`,
     `repository.md`, `writing.md`, `external-links.md`). C'est le workflow canonique.
   - `.goose/inventory/DOC-REVIEW-CHECKLIST.md` : les 236 lignes de revue, le protocole en 6 étapes, et le
     statut de chaque page. **C'est là que tu avances**, en mettant à jour la colonne `statut` à chaque page.
@@ -37,13 +37,16 @@ examinée, poussé à chaque étape.**
 
 1. **L'application lancée** (Hybrid Computer Use) : c'est elle qui tranche pour les menus, libellés,
    accélérateurs, contenus de vues, cases cochées.
-2. **Le build installé**, pas le checkout : `C:\gama versions\Gama-2026-11`. Les jar des plugins sont sous
-   `plugins/` (dézippe-les : le *constant pool* de `gaml/additions/**/GamlAdditions.class` donne la liste
-   exacte des opérateurs/enoncés/skills enregistrés, et `models/` du jar donne les chemins réels des modèles
-   fournis).
-3. **`tmp/gama`** (sources) pour comprendre un comportement. **Attention : ce checkout est plus ancien que le
-   build installé** — il contient des éléments absents de la version livrée (ex. « Choose plugins to
-   install... » du menu d'extension) et en ignore d'autres. Un nom absent de `tmp/gama` n'est pas un nom
+2. **Le build installé**, pas le checkout : `<GAMA_INSTALL>` (voir le tableau des noms à remplir dans
+   `references/capture-notes.md` : `<GAMA_INSTALL>`, `<GAMA_LAUNCHER>`, `<CAPTURE_WORKSPACE>`,
+   `<CAPTURE_DISPLAY>`, `<RAW_CAPTURES>` — chaque agent les renseigne pour sa machine, personne ne doit
+   recopier le chemin d'un autre). Les jar des plugins sont sous le dossier `plugins/` de l'installation
+   (dézippe-les : le *constant pool* de `gaml/additions/**/GamlAdditions.class` donne la liste exacte des
+   opérateurs/enoncés/skills enregistrés, et `models/` du jar donne les chemins réels des modèles fournis).
+3. **Le checkout des sources** (`<GAMA_CHECKOUT>`, ici `../gama`) pour comprendre un comportement.
+   **Attention : ce checkout peut être plus ancien que le build installé** — sur ce poste il accuse deux ans
+   de retard. Il contient des éléments absents de la version livrée (ex. « Choose plugins to
+   install... » du menu d'extension) et en ignore d'autres. Un nom absent de `<GAMA_CHECKOUT>` n'est pas un nom
    inexistant ; un nom présent n'est pas non plus garanti livré.
 4. `Changelog.md` et `Migrating-from-2025-06.md` : pièges récents, disséminés. Non exhaustifs : des parties
    du wiki sont bien plus vieilles.
@@ -61,15 +64,29 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
   d'annotation ; cadrer d'après l'image que tu viens de voir ; un rectangle par passe.
 - **Ne pas éditer à la main les pages générées** (liste dans `references/repository.md`) ; leur correction se
   fait côté générateur, à noter dans l'inventaire.
-- Préserve **CRLF et UTF-8 sans BOM** ; `git add` avec **chemins explicites** (jamais `tmp/`, jamais
-  `git add -A`).
+- Préserve **l'encodage UTF-8 sans BOM et les fins de ligne déjà présentes dans le fichier que tu touches**.
+  Attention à l'affirmation « le dépôt est en CRLF », héritée de l'ancienne machine : mesuré ici, 252 des 256
+  `*.md` suivis sont en LF pur, 4 sont mixtes, **0 en CRLF**. La règle est « ne pas normaliser », pas
+  « reconvertir » ; `wiki_tools.py eol <fichier>` te dit où tu en es, et n'écris que si tu le lui demandes.
+  `git add` avec **chemins explicites** (jamais `tmp/`, jamais `git add -A`).
 - **Valide avant de commiter** :
-  - `python -B skills/gama-documentation/scripts/docs.py check`
-  - `python -B skills/gama-documentation/scripts/imageinventory.py`
-  - `python -B skills/gama-documentation/scripts/externallinks.py` (inventaire des URLs distantes) et,
-    si les URLs citent le dépôt, `python skills/gama-documentation/scripts/wiki_tools.py source-links
-    --clone <checkout>` — plus aucun script PowerShell n'existe, remplace-les reflexes par `wiki_tools.py`
-  - `python -m pytest -q skills/gama-documentation/scripts/tests` (12 passed, 6 subtests au moment où ce prompt a été écrit ; le compte bouge avec la refactorisation des outils en cours — ce qui compte est qu'il n'y ait aucun echec)
+  - `python3 -B skills/gama-documentation/scripts/docs.py check --out tmp/documentation-check.json`
+  - `python3 -B skills/gama-documentation/scripts/imageinventory.py` (et `--out
+    .goose/inventory/image-register.md` quand tu régénères le registre)
+  - `python3 -B skills/gama-documentation/scripts/externallinks.py --out tmp/external-links.json`
+    (inventaire des URLs distantes) et, si les URLs citent le dépôt, `python3
+    skills/gama-documentation/scripts/wiki_tools.py source-links --clone <GAMA_CHECKOUT>` — les anciens
+    scripts d'aide, écrits pour une seule plateforme, n'existent plus : tout passe par `wiki_tools.py`
+    (`references/portable-tools.md`)
+  - les tests des outils : `python3 -B -m pytest -q skills/gama-documentation/scripts/tests`, ou, si pytest
+    n'est pas installé sur le poste, `python3 -B -m unittest discover -s
+    skills/gama-documentation/scripts/tests` — 12 tests, **aucun échec admis**
+  - **les exemples GAML que tu publies se compilent et s'exécutent** : la release embarque une application
+    headless, et son mode batch sur une expérience `type: test` sort 0 quand le modèle se compile et que les
+    assertions passent, non-zero sinon (`references/tools.md`, « Checking a fact against the installed
+    release »). C'est ce qui a servi à `VariablesAndAttributes.md` (`357aebb`) : les trois blocs de la page,
+    extraits tels quels du Markdown, et les affirmations négatives, vérifiées en plaçant l'expression fautive
+    dans une action jamais appelée
   - **Erreurs de référence préexistantes, à ne pas corriger et à ne pas confondre avec tes régressions** :
     `ambiguous-wiki-page` sur `References/GAMLReferences/Operators.md`, et `non-flat-wiki-link` ligne 9 de
     `References/Extension.md`. Toute nouvelle erreur est à toi.
@@ -79,32 +96,42 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
 
 ## Environnement
 
-- GAMA 2026-11 installé dans `C:\gama versions\Gama-2026-11` ; l'instance de captures tourne sur l'espace de
-  travail dédié `C:\Users\baptiste\gama-wiki-screenshots` (fenêtre titre
-  `gama-wiki-screenshots - ... - Gama`, app `javaw`). Cette fenêtre contient un projet fantaisie
+- GAMA 2026-11 installé dans `<GAMA_INSTALL>` (sur ce poste, l'application du dossier d'applications ; le
+  script headless est à l'intérieur du paquet) ; l'instance de captures tourne sur un espace de travail dédié
+  hors dépôt, `<CAPTURE_WORKSPACE>` (fenêtre titre
+  `<CAPTURE_WORKSPACE> - ... - Gama`). Cette fenêtre contient un projet fantaisie
   `Wiki_Captures` (dossier `models/` avec `Valid Model.gaml` sans erreur et `Broken Model.gaml` à pastille
   rouge) utilisé pour les captures du navigateur : garde-le, ne le casse pas, et **remets les pastilles
   vertes** si tu dois illustrer un modèle sans avertissement. Son onglet éditeur peut porter un `*`
   « non sauvegardé » herite de la session precedente : ferme-le sans sauvegarder.
-- Pour lancer GAMA, utilise `skills/gama-documentation/scripts/launchgama3.ps1` (le `-Xmx16G` de `Gama.ini`
-  fait mourir le JVM silencieusement quand la mémoire commise est basse ; ne passe jamais `-data` en ligne de
-  commande, l'espace de travail se choisit dans la boîte de dialogue).
-- **La couche d'outils est en train d'être remplacée sous tes pieds.** Les aides PowerShell du skill
-  (`cap.ps1`, `capmenu.ps1`, `imgops.ps1`, `crop.ps1`, `grid.ps1`, `ocr.ps1`, `oscheck.ps1`,
-  `pagelinks.ps1`, `launchgama3.ps1`...) ne sont plus sur le disque : tout passe désormais par un seul
-  script portable, `python skills/gama-documentation/scripts/wiki_tools.py <commande>`, documenté dans
-  `references/portable-tools.md`. Sous-commandes et options utiles, relevées dans le script :
+- Pour lancer GAMA, utilise `python3 skills/gama-documentation/scripts/wiki_tools.py launch <GAMA_LAUNCHER>`
+  (le `-Xmx` du fichier ini du produit fait mourir le JVM silencieusement quand la mémoire commise est basse ;
+  `--xms`/`--xmx` le remplacent ; ne passe jamais `-data` en ligne de commande, l'espace de travail se choisit
+  dans la boîte de dialogue).
+- **Les outils sont portables et déjà en place.** Un seul script, en Python :
+  `python3 skills/gama-documentation/scripts/wiki_tools.py <commande>`, documenté dans
+  `references/portable-tools.md` (avec la table des anciens scripts d'aide, retirés du disque, conservée
+  seulement pour que les journaux de sessions restent lisibles — ne les recrée pas, et ne réécris pas les
+  outils : ils marchent sur toutes les plateformes). Sous-commandes et options utiles :
   `image <in> <out> --crop X Y W H [--box X Y W H]... [--arrow X1 Y1 X2 Y2]... --color red --width 6 --scale N`
   (un seul appel peut poser plusieurs boîtes et flèches, contrairement à `imgops.ps1`), `size <dir> --glob *.png`,
-  `ocr <png> [--tile N --band N --contains texte --boxes]`, `eol <fichier> [--to crlf]` (à lancer après toute
-  écriture : le dépôt est en CRLF), `replace <fichier> <motif> <fichier-remplacement> --expected N [--dry-run]`,
-  `launch <Gama.exe> [--ini ... --xms ... --xmx ...]` et `desktop ...` (relais vers le CLI HCU natif).
-  Vérifie `ls skills/gama-documentation/scripts` au début : si ce lot n'est pas encore commité, les fichiers
-  sont sur le disque mais pas dans HEAD — travaille avec, sans les committer à la place de leur auteur.
-- Le plein écran fait 4480x1440 sur deux moniteurs : la fenêtre GAMA occupe le bord gauche, l'origine de la
-  zone utile est près de (144, 27).
-- HCU : `hybridcomputeruse__AX` pour tout (fenêtres `wN`, éléments `rN`, `observe`/`find`/`act`). Les pièges
-  qui coûtent des tours sont listés dans `references/windows-capture-notes.md` : les refs expirent dès que l'UI
+  `ocr <png> [--tile N --band N --contains texte --boxes]`, `eol <fichier>` (à lancer avant d'écrire : dis-le
+  franchement à toi-même, `--to crlf` ou `--to lf` n'écrit que si tu le demandes),
+  `replace <fichier> <motif> <fichier-remplacement> --expected N [--dry-run]`,
+  `launch <GAMA_LAUNCHER> [--ini ... --xms ... --xmx ...]` et `desktop ...` (relais vers le CLI HCU natif).
+  Vérifie `ls skills/gama-documentation/scripts` au début : si un lot d'outils n'est pas encore commité, les
+  fichiers sont sur le disque mais pas dans HEAD — travaille avec, sans les committer à la place de leur auteur.
+- Note **tes** valeurs d'affichage au lieu de recopier celles d'un autre : dimensions du plein écran,
+  origine et taille de la fenêtre GAMA, facteur d'échelle entre les pixels de l'écran et ceux de l'image
+  capturée. C'est `<CAPTURE_DISPLAY>` dans `references/capture-notes.md`, et c'est ce qui rend un rognage
+  mesurable plutôt que deviné.
+- HCU : l'outil d'accessibilité (`AX`, selon les postes `hcu__AX` ou `hybridcomputeruse__AX`) pour tout
+  (fenêtres `wN`, éléments `rN`, `observe`/`find`/`act`) ; l'outil d'image (`GUI`) pour les captures et les
+  clics au pixel. **Sur macOS, ces deux outils dépendent de permissions système distinctes** (Accessibilité
+  pour `AX`, Capture d'écran pour `GUI`) accordées à l'hôte, et l'hôte doit être redémarré après un accord.
+  `AX` refusé = aucune capture fiable possible (aucun libellé lisible dans l'arbre) : le consigner ici et
+  continuer les pages sans image plutôt que d'en publier une non regardée. Les pièges
+  qui coûtent des tours sont listés dans `references/capture-notes.md` : les refs expirent dès que l'UI
   change (`activate` la fenêtre avant un `click`, sinon `point_owner_mismatch`), un `type` ne partage pas un
   batch avec un `keypress`, une fenêtre de menu fermée par toute prise de premier plan (donc : activer →
   cliquer → `wait` sur l'item → capturer, sans rien d'autre entre les deux), les boutons d'icône seuls ne sont
@@ -123,13 +150,15 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
 
 ## Avancement
 
-Check-list : 236 lignes — **12 pages faites**, **7 partielles**, **20 générées** (hors édition manuelle),
-**188 pages éditables restantes**, **22 marqueurs `SCREENSHOT NEEDED`** (dont 10 dans
+Check-list : 236 lignes — **17 pages faites**, **7 partielles**, **20 générées** (hors édition manuelle),
+**183 pages éditables restantes**, **22 marqueurs `SCREENSHOT NEEDED`** (dont 10 dans
 `InstallingDevVersion.md` et 2 nouveaux dans `InstallingPlugins.md`).
 
 - Faites : `References/ExtensionBDI.md`, `ExtensionSound.md`, `ExtensionStats.md`, `GamlReference.md`,
   `EditingModels.md`, `InstallingPlugins.md`, `PlatformAgent.md`, `Preferences.md`, `RunningExperiments.md`,
-  `WorkspaceProjectsAndModels.md`, `Home.md`, `UsingGamaFlags.md`.
+  `WorkspaceProjectsAndModels.md`, `Home.md`, `UsingGamaFlags.md`, `Ensure-model-reproducibility.md`,
+  `References/GAMLReferences/Expressions.md`, `Literals.md`, `PseudoVariables.md`,
+  `VariablesAndAttributes.md`.
 - Partielles (à finir en priorité, le texte est corrigé mais les captures manquent ou sont inachevées) :
   `GamlEditorGeneralities.md` (21 images), `GamlEditorToolbar.md` (15), `ValidationOfModels.md` (16),
   `MenusAndCommands.md` (12 ; infobulles et états de chargement restants), `ParametersView.md`,
@@ -171,3 +200,11 @@ bloqué : consigne alors ce blocage dans l'inventaire et enchaîne sur la page s
 - 2026-11-11 15:38 : retire la puce sur la mise en ligne des paragraphes, que le mainteneur juge superflue puisque
   l'agent applique le skill (`writing.md#line-style`).
 
+- 2026-11-11 17:25 : ce prompt a été écrit sur un poste Windows ; un second agent travaille sur macOS. Les
+  chemins, le nom de l'exécutable, la géométrie d'écran et les scripts d'aide deviennent des noms à remplir
+  (`<GAMA_INSTALL>`, `<GAMA_LAUNCHER>`, `<CAPTURE_WORKSPACE>`, `<CAPTURE_DISPLAY>`, `<RAW_CAPTURES>`,
+  `<GAMA_CHECKOUT>`, `<WIKI_CHECKOUT>`), définis dans `references/capture-notes.md` (qui remplace
+  `windows-capture-notes.md`, `3e69ea6`). L'affirmation « le dépôt est en CRLF » est fausse sur ce dépôt (LF
+  partout) : la règle est de préserver les fins de ligne de chaque fichier. Ajouts : l'oracle headless pour les
+  exemples GAML (`references/tools.md`), la commande de tests sans pytest, et le blocage `AX` par manque de
+  permission d'accessibilité sur le poste macOS.
