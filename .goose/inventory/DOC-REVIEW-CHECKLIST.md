@@ -59,9 +59,9 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 17 | `References/GAMLReferences/UnitsAndConstants.md` | generee | 0 | 0 | 0 | - | a faire |
 | 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | - | a faire |
 | 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | a faire |
-| 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | a faire |
+| 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait (076c1d2) |
 | 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | a faire |
-| 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | a faire |
+| 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait (ed09d4e) |
 | 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 21 | 0 | 0 | Syntax errors view | partiel (assistant projet/fichier, vue Validation, menu Editor options) |
 | 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 15 | 0 | 0 | - | partiel (menu de l'editeur, gabarits, Toggle Comments, mini-map) |
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel (Clean and Validate All, nom des vues) |
@@ -73,7 +73,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | GAMA 1.8 | a faire |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | a faire |
 | 33 | `References/PlatformDocumentation/Preferences.md` | page | 10 | 1 | 0 | - | partiel (entree, onglets, 8 captures, portee des preferences) |
-| 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | a faire |
+| 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait (5dbcf6a) |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 3 | 0 | 0 | - | a faire |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | a faire |
 | 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | - | a faire |
@@ -82,7 +82,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 5 | 0 | 0 | - | a faire |
 | 41 | `References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md` | page | 12 | 0 | 0 | - | partiel (barre d'experience recapturee; infobulles et etats de chargement restants) |
 | 42 | `References/PlatformDocumentation/RunningExperiments/ParametersView.md` | page | 3 | 0 | 0 | - | partiel (boutons en haut a droite -> menu More...) |
-| 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | a faire |
+| 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait (28beb2a) |
 | 44 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md` | page | 7 | 0 | 0 | - | a faire |
 | 45 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md` | page | 4 | 0 | 0 | - | a faire |
 | 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 18 | 0 | 0 | library models | partiel (12 captures, menus contextuels, pastilles, vocabulaire des categories) |
@@ -246,7 +246,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | - | a faire |
 | 201 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Library models | a faire |
 | 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Modeling/ | a faire |
-| 203 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | a faire |
+| 203 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
 | 204 | `Exhaustive-list-of-GAMA-Keywords.md` | page | 0 | 0 | 0 | - | a faire |
 | 205 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | a faire |
 | 206 | `ExportPluginTechnicalDocumentation.md` | page | 0 | 0 | 0 | - | a faire |
@@ -256,7 +256,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 210 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | a faire |
 | 211 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | a faire |
 | 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | a faire |
-| 213 | `Home.md` | meta | 2 | 0 | 0 | - | a faire |
+| 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait (076c1d2) |
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | - | a faire |
 | 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel (en-tete vs corps, infobulle, message sans experience) |
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | - | a faire |
@@ -276,7 +276,18 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | a faire |
 | 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
 | 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | a faire |
-| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | a faire |
+| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait (7abee93, f090e83) |
 | 234 | `Writing_Tests.md` | page | 1 | 0 | 0 | - | a faire |
 | 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |
 | 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | a faire |
+
+
+## Journal
+
+- 2026-11-11 : revue de `EditingModels.md`, `WorkspaceProjectsAndModels.md`, `RunningExperiments.md`,
+  `GamlReference.md`, `Home.md`, `UsingGamaFlags.md`, `Ensure-model-reproducibility.md`. Validateurs : 0 lien
+  casse, 0 image manquante, `docs.py check` a 1 erreur (preexistante, page generee `Operators.md` ambigu).
+  Fait marquant : la section headless de `RunningExperiments.md` documentait des options `-c/-t/-hpc/-v`
+  qui n'existent pas dans `gama-headless.bat` (seuls `-m` et `-ws` sont parses) ; `UsingGamaFlags.md`
+  omettait trois drapeaux sur sept ; `Ensure-model-reproducibility.md` donnait un exemple qui
+  contredisait son propre conseil (`pref_parallel_simulations <- true` au lieu de `false`).
