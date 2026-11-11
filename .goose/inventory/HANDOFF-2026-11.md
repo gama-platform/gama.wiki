@@ -66,7 +66,9 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
 - **Valide avant de commiter** :
   - `python -B skills/gama-documentation/scripts/docs.py check`
   - `python -B skills/gama-documentation/scripts/imageinventory.py`
-  - les deux scripts PowerShell de liens/images sous `skills/gama-documentation/scripts/`
+  - `python -B skills/gama-documentation/scripts/externallinks.py` (inventaire des URLs distantes) et,
+    si les URLs citent le dépôt, `python skills/gama-documentation/scripts/wiki_tools.py source-links
+    --clone <checkout>` — plus aucun script PowerShell n'existe, remplace-les reflexes par `wiki_tools.py`
   - `python -m pytest -q skills/gama-documentation/scripts/tests` (12 passed, 6 subtests au moment où ce prompt a été écrit ; le compte bouge avec la refactorisation des outils en cours — ce qui compte est qu'il n'y ait aucun echec)
   - **Erreurs de référence préexistantes, à ne pas corriger et à ne pas confondre avec tes régressions** :
     `ambiguous-wiki-page` sur `References/GAMLReferences/Operators.md`, et `non-flat-wiki-link` ligne 9 de
