@@ -46,3 +46,25 @@ review evidence. Do not treat OCR guesses as manual approval.
 
 [Legacy Windows capture notes](windows-capture-notes.md) retain troubleshooting from an earlier
 session. They describe optional platform-specific fallbacks, not the standard workflow.
+
+
+## Annotate, and measure before you crop
+
+A screenshot is an argument, not a view. Three rules decide whether it is usable.
+
+1. **Subject first.** The element the sentence talks about occupies the image. A panel shown as a
+   strip, a view whose content is empty, or a crop that mostly shows the neighbouring pane does not
+   illustrate anything: discard it and change the state instead.
+2. **Measure the crop on the screenshot you have just looked at.** Never reuse an offset remembered
+   from a previous crop or taken from another capture: the panes move, the selection changes the row
+   heights, and the result is silently wrong. Capture, inspect the capture, then crop with those
+   coordinates, then inspect the cropped file before publishing it.
+3. **Annotate what the text claims.** Put a coloured box around the element the sentence names, and
+   when the claim is a *relationship* (a node in the navigator corresponds to a button in the editor,
+   a menu entry opens that dialog), draw an arrow between the two regions. One rectangle per tool
+   pass: apply the second box to the output of the first. Keep the box on the subject, not on the
+   whole column that happens to contain it.
+
+Name the file after what it shows, and make the caption say what the image proves. If the annotation
+would have to be invented because the interface does not show the claimed link, the text is the
+thing to fix — record it in the audit document rather than staging a misleading picture.

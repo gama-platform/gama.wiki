@@ -88,3 +88,57 @@ buttons, with optional `category:` and `color:` facets (see
 
 `#user_location` evaluates to `{0, 0, 0}` when the command is not called from a click in a display:
 agents created by such a call appear at the origin of the world, not at a random location.
+
+
+### States that have been reproduced in the application (2026-11, light theme, fresh workspace)
+
+How to get the interface into the shape an illustration needs, verified by doing it:
+
+- **Run an experiment.** Filter the navigator to the model, select the `Experiment <name> | Double-
+  click to run` node, press `SHIFT`+`F10` and choose **Run...**. The label promises a double-click;
+  two quick clicks are unreliable and the editor's run button is icon-only, so the context menu is
+  the path that works.
+- **Status circles of the navigator.** `VirtualContent.DESCRIPTORS` maps the highest problem severity
+  of a resource to the overlay: no problem **or** information -> green (`overlay.ok`), warning ->
+  orange (`overlay.warning`), error -> red (`overlay.error`), closed project -> grey, model with live
+  validation switched off -> the "paused" overlay. One warning is enough to lose the green.
+- **A red and a green circle side by side** requires a project of the `User` category, built through
+  the interface: right-click `User` > `New... > Project...` (dialog "New GAMA Project": `Project
+  name:`, `Group (optional):`, `Configure as a test project (located in the 'Tests' directory of the
+  workspace)`, `Create a new model file`), which yields `includes/` + `models/`; then right-click the
+  project > `New... > Model...` for the first model, and duplicate it with `Copy` / `Paste` (the
+  `Name Conflict` dialog proposes the next name). Type the error in the editor of the copy and save:
+  Validation then reports exactly one error ("Block definition does not begin or end correctly") on
+  that file only, and the two circles differ.
+- **Project context menu** (a project node): `New...`, `Import...`, `Export...`, `Reveal in OS`,
+  `Properties`, `Rename...`, `Copy`, `Paste`, `Delete`, `Close Project`, `Refresh`,
+  `Clean and update workspace...`, `Configure`, `Local history...`. A **model file** node instead
+  offers `Imported by...` and `Export as playable model...` and no `New...`; a **library category**
+  offers only `New...`-free items and greys out `Copy`, `Paste`, `Delete` and `Refresh`.
+- **Delete dialog** is titled `Delete Resources`, asks "Remove project '<name>' from the workspace?",
+  shows `Project location:` and a `Preview >` button, and its box `Delete project contents on disk
+  (cannot be undone)` is **unchecked by default**.
+- **New GAML file wizard**, page "New model": two tabs, **Model** and **Standalone experiment**. The
+  Model tab has `Name:` (model name), `Container:` with a browse button, `File name:`, `Skills:`,
+  `Control:` (default `reflex`), and the collapsible sections **Advanced**, **Attributes**,
+  **Documentation**. The Attributes section lists the built-in `agent`/`model` attributes (Name /
+  Type / From) with `Add...`, `Remove`, a `Redefine` box and `Name`, `Type`, `Initial value`,
+  `Update` editors. There is no "empty versus skeleton" choice on this page.
+- **Navigator view menu** (the `...` control at the right of the filter field, unreadable by
+  accessibility, reachable by a measured pixel click): `Show:` `Metadata`, `Hidden files`,
+  `Model elements`, `Plugin`, `Modification date` (then `Most recent first`), and `Search in:`
+  `Only titles`. The `Model elements` box is what adds the **Contents** node to a model, and all of
+  these are hidden preferences (`pref_navigator_display_*`, `.hidden()`), so they are reachable
+  nowhere else.
+- **The filter field is labelled `Search...`**, filters as you type over project names, model names
+  and tags, shows a cross to clear itself, and expands what it keeps.
+- **Preferences view**: eight tabs (`Interface`, `Theme`, `Editors`, `Execution`, `Displays`,
+  `Network`, `Data and Operators`, `Advanced`), collapsible named groups, one line per preference
+  with a Yes/No pair, a slider plus its numeric field, a text field with `+ - x`, a combo, a colour
+  chip, and a cross to drop the line from the view; the bottom bar holds `Revert to defaults`,
+  `Advanced...`, `Import...`, `Export to GAML`, `Export to preferences`, `Cancel`, `Save`. The entry
+  point is **Support > Preferences** on every OS.
+- **Interactive console**: the attachment to a running experiment is printed in the console body
+  (`Interacting with simulation Simulation 0`, or `Interacting with platform gama` without one), not
+  in the header; the reminder of the three inputs is the tooltip of the prompt line and the
+  `Console help` entry of the view menu; with no experiment the answer begins with `> `.

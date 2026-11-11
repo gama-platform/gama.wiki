@@ -268,3 +268,56 @@ painting. Do not keep capturing blank frames and do not publish them: verify the
 with `observe` (which proves it is a repaint problem, not a lost UI), then restart GAMA with
 `scripts/launchgama3.ps1` and re-do the setup. Keep captures cheap and incremental for this reason: a
 restart costs the whole navigation state.
+
+
+## Mechanics verified on the Windows workstation (2026-11)
+
+These are the concrete behaviours of the tools on this machine, learned by failing rather than by
+reading the documentation of the tools.
+
+### Capture
+
+- `cap.ps1 -ClientOnly` **drops the menu bar**: on Windows the menu bar belongs to the non-client
+  area of the shell, so a client-area capture never shows `File / Edit / Search / Views / Support`.
+  Use the full-window mode (no `-ClientOnly`) whenever the menu bar is part of the message, and
+  accept a few pixels of border.
+- `capmenu.ps1 -List` prints the geometry of the open menus but **does not write the `-Out` file**.
+  To capture a menu: open it, read its rectangle with `-List`, then take a `cap.ps1 -FullScreen
+  -NoFocus` and crop on that rectangle.
+- Move and size the workbench onto the capture monitor first (`-Bx -2560 -By 0 -Bw 2560 -Bh 1440`),
+  and capture the *client* region when the subject is inside a view.
+- Tooltips do appear and are capturable: park the pointer with `ptr.ps1` on the target, wait a few
+  seconds, then capture with `-NoFocus` (activating the window dismisses the tooltip). Budget time
+  for this; it is slower than every other kind of capture.
+- After a capture, move the pointer away from the subject: a tooltip left hovering over the area
+  silently becomes part of the published image.
+
+### Driving the interface
+
+- Send `activate` on the window ref **before** any `click`, otherwise the batch fails with
+  `point_owner_mismatch` and emits nothing.
+- Never put a `type` action in the same batch as a `keypress`: the queued key makes the text input
+  fail (`desktop_input_failed`). Send the text in its own batch and read the `/value` back before
+  retrying — a reported failure may still have typed the text.
+- Prefer the keyboard over unreachable pixels: `SHIFT`+`F10` opens the context menu and publishes
+  its items with refs in the accessibility tree (a menu opened with the mouse often does not),
+  `LEFT`/`RIGHT` collapse and expand tree nodes, `END` and `CTRL`+`HOME` jump inside the tree.
+- Icon-only toolbar buttons are `addressable=false`: no name, no ref, no click. Reach the command
+  through the view's own menu (the `...` control), through the menu bar, or by keyboard.
+- The navigator's filter field is the practical way to make deep nodes addressable: filtering
+  re-renders the tree and exposes refs for items that were invisible to accessibility, and it also
+  expands what it keeps. Clear it (set the value to `""`) before any capture of the whole tree.
+
+### Things not to do
+
+- **Do not edit the Windows registry (`HKCU\Software\JavaSoft\Prefs\gama`) to change the look of
+  the application.** GAMA preferences do live there and are shared by every version and workspace of
+  that user, which makes the edit effective — and it is still the wrong tool: it bypasses the restart
+  logic of `ThemeHelper`, it silently diverges from what a user sees, and it is easy to leave the
+  machine in a state its owner did not choose. Change appearance through `Support > Preferences`
+  (note that `Follow the theme of the OS` wins over `Theme to apply`: with follow enabled and a light
+  system theme, the application is already light and nothing needs changing).
+- **Do not reposition windows by enumerating untitled windows** (`EnumWindows` + empty title +
+  `MoveWindow`): SWT/Eclipse keeps many invisible helper windows with an empty title and they all
+  move together. Target the window whose ref you obtained from the accessibility tool, or set the
+  geometry of the one window you actually opened.
