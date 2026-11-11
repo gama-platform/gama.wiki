@@ -51,9 +51,9 @@ In its initial state, a model is always in the _Functional_ state (when it is em
 
 ![Display of a model _InError_.](resources/images/editingModels/general_view_model_with_error.png)
 
-While the file is not saved, these errors remain displayed in the editor and nowhere else. If you save the file, they are now considered as "workspace errors" and get displayed in the **Validation** view below the editor, and explanation is available on the error icon in the GAML editor.
+While the file is not saved, these errors remain displayed in the editor and nowhere else. If you save the file, they are now considered as "workspace errors": they are listed in the **Validation** view below the editor (grouped by severity, with a **Resource**, **Path** and **Location** column) and, in the GAML editor itself, each is marked in the gutter, with the message shown next to the offending line and the ribbon above the editing area turning red and reading "Error(s) detected".
 
-![Information about errors are available in the GAML editor and in the Syntax errors view.](resources/images/editingModels/general_view_model_with_error_explanations.png)
+![An error in the model is reported by a marker in the gutter of the editor, with the message of the problem next to the offending line and the ribbon above the editing area turning red.](resources/images/editingModels/general_view_model_with_error_explanations.png)
 
 Reaching the _Experimentable_ state requires that all errors are eliminated and that at least one experiment is defined in the model, which is the case now in our toy model. The experiment is immediately displayed as a button in the toolbar, and clicking on it will allow to launch this experiment on your model. See [the section about running experiments](RunningExperiments) for more information on this point.
 
