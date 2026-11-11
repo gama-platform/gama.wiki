@@ -253,3 +253,24 @@ Project, onglet Model du wizard, puis Copier/Coller et le dialogue _Name Conflic
 - `AX act` : un `type` place dans le meme lot qu'un `keypress` echoue (`desktop_input_failed`) ; envoyer
   le texte dans un lot separé et verifier `/value` avant toute repetition.
 - `activate` la fenetre avant tout `click` AX, sinon `point_owner_mismatch`.
+
+## InstallingPlugins (2026-11-11, commit 49dee22)
+
+- Deux captures publiées, vérifiées à l'œil après chaque passe d'annotation :
+  `install_gama_extensions_menu.png` (menu Support + sous-menu des extensions, sans infobulle),
+  `install_thirdparty_dialog.png` (dialogue *Available Software*, site communautaire saisi dans
+  **Work with**, encadré rouge sur le champ).
+- `installPlugin_choice.png` et `installPlugin_RJavaModels.png` supprimées (marche RJava, plugin classé
+  `Legacy`).
+- **À vérifier / à reprendre** : `installPlugin_Summary.png` et `installPlugin_Licences.png` sont restées
+  dans la page et sont référencées, mais leur contenu n'a pas été regardé dans cette session (elles
+  proviennent de la marche RJava). Si elles montrent RJava, les remplacer par les écrans du wizard
+  obtenus en installant Copilot ou Onnx.
+- Anomalie relevée : `Changelog.md` annonce **ROS** comme nouveau plugin
+  (`github.com/projet-tango/gama.plugin.ros`), mais il n'apparaît ni dans le sous-menu Observé, ni parmi
+  les 11 enfants de `https://updates.gama-platform.org/plugin/2026-06/compositeContent.xml`.
+- Le site `https://updates.gama-platform.org/plugin/2026-11/` répond 404 : l'ancienne page, qui demandait
+  de mettre la version de GAMA dans l'URL, était donc fausse. La page dit maintenant baseline Eclipse.
+- Le dépôt de source local (`tmp/gama`) est plus ancien que le build installé : `populate()` y ajoute
+  « Choose plugins to install... » en tête du sous-menu, entrée qui n'apparaît pas dans l'application
+  2026-11. Documenté d'après l'application.

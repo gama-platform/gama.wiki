@@ -67,7 +67,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel (Clean and Validate All, nom des vues) |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | a faire |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | - | a faire |
-| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Plugin models | fait (menu Support, Plugin models, titre, mojibake) |
+| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Legacy/Plugin models | fait (49dee22 : sous-menu Installation GAMA extensions, site communautaire = baseline Eclipse et non version GAMA, Copilot, catalogue reel, deux captures) |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 0 | 0 | - | a faire |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | - | a faire |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | GAMA 1.8 | a faire |
