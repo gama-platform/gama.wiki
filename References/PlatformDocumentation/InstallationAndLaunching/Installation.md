@@ -124,7 +124,7 @@ All the tags and more detailed documentation are on the [Docker Hub](https://hub
 
 ## System Requirements
 
-Measured on the 2026-11 release installed on macOS (Apple silicon), the application occupies 738 MB on disk, of which 294 MB is the Java runtime it embeds: expect something of the same order on the other platforms, and about 440 MB for the version without the runtime. The launch configuration of the product asks the Java virtual machine for 4 GB of heap to start and lets it grow to 16 GB (`-Xms4G`, `-Xmx16G`), so 2 GB of memory is not enough to run GAMA. When that memory cannot be committed, the virtual machine stops without opening a window and without writing a message: see [the instructions for the memory settings](Troubleshooting#memory-problems).
+Measured on the 2026-11 release installed on macOS (Apple silicon), the application occupies 738 MB on disk, of which 294 MB is the Java runtime it embeds. The published archives say the same thing: around 180 MB compressed without the runtime, 360 to 390 MB with it. The launch configuration of the product (`Gama.ini`, next to the executable) decides how much memory the Java virtual machine may take: the macOS build of 2026-11 ships `-Xms4G` and `-Xmx16G`, the Linux build published as 2025.06.4 `-Xms2G` with the same maximum. A machine that cannot provide the first figure will not get GAMA to start. When that memory cannot be committed, the virtual machine stops without opening a window and without writing a message: see [the instructions for the memory settings](Troubleshooting#memory-problems).
 
 ## Windows post-installation setting (only for `zip` install)
 
