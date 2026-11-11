@@ -38,7 +38,8 @@ Getting one is a short sequence, and each step is where these images are usually
    Nothing else in between, and no pointer resting on the entry that is the subject: a tooltip over it makes
    the image useless.
 3. Frame the popup with enough of the window around it for the reader to locate it, then crop against the
-   screenshot you have just looked at. A dialog can be captured as a client area; a menu cannot be found by
+   screenshot you have just looked at.
+   `scripts/crop.ps1 -In raw.png -Out shot.png -X 144 -Y 27 -W 672 -H 1112` crops from measured pixel A dialog can be captured as a client area; a menu cannot be found by
    its title, so it is captured with the window that owns it.
 4. Box what the sentence tells the reader to click or to type: one rectangle per pass, and look at the result
    of each pass. An image of the destination does not cover a sentence about the route, and an image of the
