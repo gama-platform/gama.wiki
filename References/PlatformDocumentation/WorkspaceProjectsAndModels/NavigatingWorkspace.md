@@ -6,7 +6,7 @@ All the models that you edit or run using GAMA are accessible from a central loc
 
 ## Status of projects and models
 
-Projects and models are drawn with their category icon over which a small coloured circle reports the state of their validation: a **green** circle means the file was validated without error, a **red** circle means it contains **compilation errors**. Categories carry the same circle to summarise their content, and may also show a **yellow** one, which means the state is simply unknown yet: this is what the Tests category displays, labelled "not yet run", until its tests have been run at least once (see [ValidationOfModels](ValidationOfModels)).
+Projects and models are drawn with their category icon over which a small coloured circle reports the highest severity of the problems recorded on the resource: a **green** circle means it was validated without error nor warning (informational markers do not change the colour), an **orange** one means it carries at least one **warning**, and a **red** one means it contains **compilation errors**. A closed project carries a grey circle, and a model whose live validation has been switched off carries a "paused" one. Categories summarise the state of their content with the same circles, which is why the Tests category shows an orange circle and the mention "not yet run" until its tests have been run at least once (see [ValidationOfModels](ValidationOfModels)).
 
 ![Projects with and without errors.](resources/images/workspaceProjectsAndModels/navigator_error.png)
 
@@ -28,7 +28,7 @@ The content of each category is:
 * **Tests**: unit tests of the GAML language. They aim at testing each element of the language to check whether it produces the expected result, so as to avoid regressions when the software evolves. [They can be run](ValidationOfModels) from the validation view. Besides the tests shipped with each plugin, this category contains the test projects of the workspace, which are stored in its `Tests` directory. For this reason, no user project can be named `Tests`.
 * **User**: all the projects that have been [created](GamlEditorGeneralities) or [imported](ImportingModels) in the workspace by the user. Each project is either a folder residing in the folder of the workspace (so that it can be located easily from the file system) or a link to a folder located anywhere in the file system (in the case of an import). Any modification (addition or removal of files) made to them in the file system, or using another application, is reflected immediately in the _Navigator_, and vice-versa.
 
-![Main projects in the Library models.](resources/images/workspaceProjectsAndModels/navigator_models_library_expanded.png)
+![The Demos category, expanded, listing the projects it contains.](resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png)
 
 Model files, although it is by no means mandatory, usually reside in a sub-folder of the project called `models`. Similarly, all the test models are located in the `tests` folder.
 
@@ -68,17 +68,17 @@ Each model is presented as a node in the navigation workspace, including _Experi
 ![Experiment buttons that can launch experiments from the Navigator.](resources/images/workspaceProjectsAndModels/navigator_experiments.png)
 
 ## Moving Models Around
-Model files, as well as resources, can be moved around between the categories of the _Navigator_ (Data, Demos, Recipes, Tests, Tutorials, User), or within them. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the Demos category, can perfectly be copied and then pasted in a project of the User category. This local copy in the workspace can then be further edited by the user without altering the original one.
+Model files, as well as resources, can be moved around within the categories of the _Navigator_ (Data, Demos, Recipes, Tests, Tutorials, User). Note that **Copy**, **Paste**, **Delete** and **Refresh** are greyed out on the categories of the library, whose files belong to the installation: move models between projects of the User category, or copy a model of the library into a user project. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the Demos category, can perfectly be copied and then pasted in a project of the User category. This local copy in the workspace can then be further edited by the user without altering the original one.
 
 ![Copy and paste a model anywhere in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png)
 
 ## Closing and Deleting Projects
-Users can choose to get rid of old projects by either **closing** or **deleting** them. Closing a project means that it will still reside in the workspace (and be still visible, although a bit differently, in the _Navigator_) but its model(s) won't participate to the build process and won't be displayable until the project is opened again.
+Users can choose to get rid of old projects by either **closing** or **deleting** them; both commands are in the contextual menu of the project, under the labels **Close Project** and **Delete**. (That menu also offers **New...**, **Import...**, **Export...**, **Reveal in OS**, **Properties**, **Rename...**, **Copy**, **Paste**, **Refresh**, **Clean and update workspace...**, **Configure** and **Local history...**.) Closing a project means that it will still reside in the workspace (and be still visible, although a bit differently, in the _Navigator_) but its model(s) won't participate to the build process and won't be displayable until the project is opened again.
 
 ![The contextual menu of a project in the navigator, from which the project can be closed.](resources/images/workspaceProjectsAndModels/navigator_menu_close.png)
 ![A closed project in the navigator: its icon is greyed out and its models are no longer built.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
 
-**Deleting** a project must be invoked when the user wants this project to not appear in the workspace anymore (unless that is, it is [imported](ImportingModels) again). Invoking this command will effectively make the workspace "forget" about this project, and this can be further doubled with a deletion of the project's resources and models from the filesystem.
+**Deleting** a project must be invoked when the user wants this project to not appear in the workspace anymore (unless that is, it is [imported](ImportingModels) again). The command opens a **Delete Resources** dialog asking "Remove project '<name>' from the workspace?", with a **Project location:** field, a **Preview >** button, and a box **Delete project contents on disk (cannot be undone)** which is left unchecked: without it the workspace simply forgets the project, with it the files are removed from the disk as well.
 
 ![The contextual menu of a project in the navigator, from which the project can be deleted.](resources/images/workspaceProjectsAndModels/navigator_menu_delete.png)
 ![The dialog asking whether the project should also be removed from the file system.](resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png)

@@ -19,17 +19,13 @@ If you want to create a new model file in your project, navigate to it, right-cl
 * **File...** and **Folder...**: to add a plain resource (data file, image, include) or a folder to the project.
 * **Project...** and **Group...**: to create a new project, respectively a new group of projects, under the category you clicked on.
 
-An experiment written on its own, as a separate file that reuses an existing model, is created from the **File > New > Other...** entry, which opens the list of all the wizards available in the workspace.
+The same dialog writes an experiment as a separate file: it holds two tabs, **Model** and **Standalone experiment**, the second one producing a file that contains only an experiment on an existing model.
 
 ![Choices of file types that can be created.](resources/images/editingModels/general_new_file.png)
 
 ### Create a new model or test file
 
-A new dialog is displayed, which asks for several required or optional information:
-
-1. The _Container_ is normally the name of the project you have selected, but you can choose to place the file elsewhere. An error will be displayed if the container does not exist (yet) in the workspace.
-2. You can then choose whether you want to create an _empty_ file, a file with already a _skeleton_ of model (with [the main needed elements of a model file](ModelOrganization)) or simply a test model.
-3. Finally, you are invited to give this file a name. An error is displayed if this name already exists in this project. The name of the model, which is by default computed with respect to the name of the file, can be actually completely different (but it may not contain white spaces or punctuation characters). The name of the author, as well as the textual description of the model and the creation of an HTML documentation, are optional.
+A dialog titled **New GAML file** (page "New model") is displayed. On its **Model** tab it asks for: a **Name** (the name of the model, which may differ from the name of the file but cannot contain white spaces or punctuation), a **Container** (pre-filled with the project you clicked on, e.g. `/Wiki_Captures/models`, changeable through **Browse...**; an error is reported if it does not exist) and a **File name** (an error is reported if it already exists in that container). Two further fields let you give the main species of the model the **Skills** you select and a **Control** architecture (the default being `reflex`). Three collapsible sections complete the page: **Advanced**, **Attributes** and **Documentation**. The Attributes section lists the attributes of the species (the built-in ones of `agent` and `model` are offered for redefinition, with their type and origin) and lets you **Add** or **Remove** entries and describe the selected one (**Name**, **Type**, **Initial value**, **Update**, and a **Redefine** box). The file is written when you press **Finish**.
 
 ![Dialog box to create a new model file (similar for a new test file.](resources/images/editingModels/general_new_model_file.png)
 
