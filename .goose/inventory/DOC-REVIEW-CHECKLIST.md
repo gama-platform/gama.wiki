@@ -42,8 +42,8 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | | **References** | | | | | | |
 | 1 | `References/Extension.md` | generee | 0 | 0 | 0 | - | generee (XmlToWiki.java:246 ; lien non plat a corriger dans le generateur, pas a la main) |
 | 2 | `References/ExtensionBDI.md` | page | 0 | 0 | 0 | - | fait (c09167b : eval_achieve/eval_reduce supprimes, modificateurs social_link + mental_state, intro, modeles fournis) |
-| 3 | `References/ExtensionSound.md` | page | 0 | 0 | 0 | - | a faire |
-| 4 | `References/ExtensionStats.md` | page | 0 | 0 | 0 | - | a faire |
+| 3 | `References/ExtensionSound.md` | page | 0 | 0 | 0 | - | fait (REWRITE : quatre enonces reels, pas de _sound_music ni de species sound_player/music_player, facet source, pool de 2 lecteurs, skill music sans action) |
+| 4 | `References/ExtensionStats.md` | page | 0 | 0 | 0 | - | fait (stddev supprime : seul standard_deviation existe ; distribution_of/2d, clustering spatial, statistics spatiales (moran, stochanalysis, IDW...), comparaison de cartes (kappa...), modeles fournis) |
 | 5 | `References/GAMLReferences/BuiltInArchitectures.md` | generee | 0 | 0 | 0 | - | a faire |
 | 6 | `References/GAMLReferences/BuiltInFIPA.md` | generee | 0 | 0 | 0 | - | a faire |
 | 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - | a faire |
