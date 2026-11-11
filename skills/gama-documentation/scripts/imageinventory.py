@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--verdicts", default="",
                     help="markdown table | image | verdict | note |, kept under version control")
-    ap.add_argument("--oscheck", default="", help="output of oscheck.ps1, to attach FOREIGN/STALE")
+    ap.add_argument("--oscheck", default="", help="legacy FOREIGN/STALE report (optional)")
     ap.add_argument("--check-links", action="store_true", dest="check_links")
     args = ap.parse_args()
     root = os.path.abspath(args.root)

@@ -20,7 +20,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
    defaut, sujet centre, encadre/flche), la regarder, et **verifier qu'elle dit ce que dit la phrase
    qui l'accompagne**. Desaccord = le texte est revise (et le desaccord note dans
    `SCREENSHOT-AUDIT-2026-11.md`).
-6. **Validation** : `pagelinks.ps1`, `imgs.ps1`, `docs.py check` sans nouvelle erreur ; puis commit
+6. **Validation** : `docs.py check --tracked` sans nouvelle erreur ; puis commit
    (chemins explicites) et push.
 
 ## Legendes

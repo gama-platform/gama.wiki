@@ -33,12 +33,14 @@ performs requests; `--url URL` can be repeated to check only affected URLs alrea
 The report retains all URL locations, but unchecked URLs remain clearly marked.
 HTTP checking does not validate page meaning, fragment targets or successful image rendering.
 
+See [portable tools](portable-tools.md) for the Python equivalents of the PowerShell helpers.
+
 ## Source links
 
-The older `validatelinks.ps1` checks paths in a working checkout, not the Git ref in an external URL.
+Run `wiki_tools.py source-links --clone ../gama` to check the locally available Git refs named in URLs.
 Use external HTTP checks as one signal. For version-specific claims, inspect the source at the named
 tag/commit (for example `git show <ref>:<path>` in a suitable checkout); don't silently substitute
-`main`. Record unavailable refs as unverified. These portable tools do not automate source-ref checks.
+`main`. Record unavailable refs as unverified. The check uses the refs available in the local checkout.
 
 ## Parser limits
 
@@ -53,9 +55,7 @@ comparing the inventory where relevant; check publication if paths differ only b
 
 `imageinventory.py` remains available for the old Markdown register and manual verdict table.
 Prefer `docs.py images` for new machine-readable audits; do not confuse a legacy verdict with a
-fresh inspection. The PowerShell capture/image helpers are optional Windows fallbacks documented
-in `windows-capture-notes.md`; they are not portable prerequisites. Old structural PowerShell scripts
-are superseded by `docs.py`. Vocabulary/emoji scanners have been removed: review writing in context.
+fresh inspection. Use the portable capture and image commands above. Vocabulary/emoji scanners have been removed: review writing in context.
 `PreferencesFromSource.java` supersedes the regex-based `prefsfromcode.py`; see
 [preferences.md](preferences.md) for the command, exported fields and source-only limitations.
 

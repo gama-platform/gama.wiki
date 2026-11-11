@@ -41,6 +41,9 @@ For preference keys, labels, categories and flags, use the
 [Java source catalogue](references/preferences.md) before reviewing the Preferences page.
 Distinguish source declarations from the initialized registry and the visible UI.
 
+For macOS, Linux or Windows, see the [portable tools](references/portable-tools.md) for
+image edits, OCR, source-link checks and the native HCU desktop backend.
+
 ## Validate and deliver
 
 Run commands from the wiki root; helper paths are relative to that root:

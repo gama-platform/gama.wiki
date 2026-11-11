@@ -39,10 +39,11 @@ Getting one is a short sequence, and each step is where these images are usually
    the image useless.
 3. Frame the popup with enough of the window around it for the reader to locate it, then crop against the
    screenshot you have just looked at.
-   `scripts/crop.ps1 -In raw.png -Out shot.png -X 144 -Y 27 -W 672 -H 1112` crops from measured pixel A dialog can be captured as a client area; a menu cannot be found by
+   `python3 skills/gama-documentation/scripts/wiki_tools.py image raw.png shot.png --crop 144 27 672 1112`
+   crops from measured pixels. A dialog can be captured as a client area; a menu cannot be found by
    its title, so it is captured with the window that owns it.
-4. Box what the sentence tells the reader to click or to type: one rectangle per pass, and look at the result
-   of each pass. An image of the destination does not cover a sentence about the route, and an image of the
+4. Box what the sentence tells the reader to click or to type, and look at the result of each pass: the
+   portable script accepts several `--box` and `--arrow` options in one call. An image of the destination does not cover a sentence about the route, and an image of the
    route does not cover a sentence about a field.
 5. When completing the route would change the machine (an installation, a deletion, a restart), open it as
    far as the last harmless page and cancel; say so in the caption. A captured route that was never
@@ -169,8 +170,7 @@ review evidence. Recheck decisions after changing an image or target release: a 
 identify immutable content. Record build/platform, reason and an image hash when maintaining new
 review evidence. Do not treat OCR guesses as manual approval.
 
-[Legacy Windows capture notes](windows-capture-notes.md) retain troubleshooting from an earlier
-session. They describe optional platform-specific fallbacks, not the standard workflow.
+Use the [portable tools](portable-tools.md) for capture and image processing.
 
 
 ## Annotate, and measure before you crop
@@ -186,8 +186,7 @@ A screenshot is an argument, not a view. Three rules decide whether it is usable
    coordinates, then inspect the cropped file before publishing it.
 3. **Annotate what the text claims.** Put a coloured box around the element the sentence names, and
    when the claim is a *relationship* (a node in the navigator corresponds to a button in the editor,
-   a menu entry opens that dialog), draw an arrow between the two regions. One rectangle per tool
-   pass: apply the second box to the output of the first. Keep the box on the subject, not on the
+   a menu entry opens that dialog), draw an arrow between the two regions. Inspect the result after adding the boxes and arrows. Keep the box on the subject, not on the
    whole column that happens to contain it.
 
 Name the file after what it shows, and make the caption say what the image proves. If the annotation

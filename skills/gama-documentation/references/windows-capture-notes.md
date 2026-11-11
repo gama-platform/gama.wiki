@@ -1,3 +1,5 @@
+Historical record. The PowerShell scripts cited below were removed. For current commands, see [portable tools](portable-tools.md).
+
 # Legacy Windows capture notes
 
 Historical environment-specific notes, not prerequisites or commands for every agent.
