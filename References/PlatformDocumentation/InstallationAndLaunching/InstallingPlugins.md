@@ -1,54 +1,119 @@
 # Installing Plugins
 
-Besides the plugins delivered by the developers of the GAMA platform, there are a number of additional plugins that can be installed to add new functionalities to GAMA or enhance the existing ones. GAMA being based on Eclipse, a number of plugins developed for Eclipse are then available (a complete listing of Eclipse plugins can be found in the so-called [Eclipse MarketPlace](http://marketplace.eclipse.org)).
+Besides the plugins delivered by the developers of the GAMA platform, additional plugins add new
+functionalities to GAMA or enhance the existing ones. GAMA being based on Eclipse, plugins developed for
+Eclipse are also available, subject to the restrictions listed at the end of this page.
 
-There are, however, some important restrictions:
+## Installing the plugins of the GAMA community
 
-1. The current version of GAMA is based on Eclipse, which excludes de facto all the plugins targeting solely a specific different version of the IDE. These will refuse to install anyway.
-2. The Eclipse foundations in GAMA are only a subset of the complete Eclipse platform, and a number of libraries or frameworks (for example the Java Development Toolkit) are not (and will never be) installed in GAMA. So plugins relying on their existence will refuse to install as well.
-3. Some components of GAMA rely on a specific version of other plugins and will refuse to work with other versions, essentially because their compatibility will not be ensured anymore. For instance, the parser and validator of the GAML language require [XText](https://www.eclipse.org/Xtext/) to be installed.
+Plugins published by the community are installed one at a time from the **Support** menu, without ever
+typing an address: **Support > Install GAMA extensions...** opens a submenu that lists what the platform
+has discovered on three update sites: the GAMA site, the community plugin site
+(`https://updates.gama-platform.org/plugin/<baseline>`) and the [Copilot](#installing-github-copilot) site.
 
-With these restrictions in mind, it is, however, possible to install interesting additional plugins. We propose here a list of some of these plugins (known to work with GAMA), but feel free to either add a comment if you have tested plugins not listed here or [create an issue](Troubleshooting) if a plugin does not work, in order for us to see what the requirements to make it work are and how we can satisfy them (or not) in GAMA.
+The submenu is grouped by the project that publishes the features. The entry of a plugin that is not
+installed yet reads **Install <name> extension...**, a newer version reads **Update <name> extension...**,
+and a plugin already at the current version reads **(Installed) <name> extension...** and is greyed out.
+**Refresh extension list**, at the bottom, reads the sites again; this also happens automatically one hour
+after the last reading. While a site is being read the submenu says how many are left, and a site that
+cannot be reached produces "Some update sites could not be read; refresh to retry."
 
-## Installation
+![The Support menu, with the extensions discovered on the update sites grouped by project.](resources/images/installationAndLaunching/install_gama_extensions_menu.png)
 
-### GUI Installation (Standard Method)
+Choosing one entry opens the installation wizard on that plugin alone, dependencies included: the wizard
+reports the features that will be installed, asks for the licences to be accepted, warns that the content
+is not signed, and offers to restart GAMA. **Restart now** is the only way to load a plugin: until then the
+new statements, operators and views are absent from the platform.
 
-Installing new plugins is a process identical to the one described when [updating GAMA](Updating), with one exception: the _update site_ to enter is normally provided by the vendor of the additional plugin and must be entered instead of GAMA's one in the dialog.
+### The plugins published on the community site
 
-Let suppose that we want to install a GAMA plugin developed in order to allow GAMA to ask [R](https://www.r-project.org/) to do some computations. This plugin is developed by the GAMA community, but the installation of any plugin will be similar, **only the address of the update site will change**. To install this plugin, open the pane that installs new software from an update site: **Support > Install third-party extensions...** (GAMA also offers **Support > Install GAMA extensions...** for the plugins of the community and **Support > Manage extensions...** to review, update or uninstall what is already installed; there is no `Help` menu in the application).
+The groups below are the ones the menu offered for GAMA 2026-11. The plugins of a group share a
+repository and are maintained by their own authors, not by the core team; check the
+[gama-platform-plugins organization](https://github.com/gama-platform-plugins) for their documentation and
+their status. The description of the best known of them:
 
-Choose in the "Work with..." text field:
-```
-GAMA Experimental Plugins - https://updates.gama-platform.org/plugin
-```
+| Plugin | Description |
+|---|---|
+| Copilot | GitHub Copilot in the GAML editor. See [below](#installing-github-copilot). |
+| Llm | Sends prompts to a large language model from a simulation and uses the answers to drive the agents. [Repository](https://github.com/gama-platform-plugins/gama.plugin.llm) |
+| Onnx | Loads and runs neural networks in ONNX format inside the simulation, natively in the JVM, without Python or an external service. [Repository](https://github.com/gama-platform-plugins/gama.plugin.onnx) |
+| Solvers | Mixed integer linear programming and constraint programming: state an objective and constraints, get the optimal solution. [Repository](https://github.com/gama-platform-plugins/gama.plugin.solvers) |
+| Graphical Modeling | A live, read-only diagram of the model being written: species, attributes, actions and display layers. [Repository](https://github.com/gama-platform-plugins/gama.graphical.modeling) |
+| Pmml | Loads and applies models saved in PMML by R, Python or commercial tools. [Repository](https://github.com/gama-platform-plugins/gama.plugin.across-lab) |
+| Flooding | A ready-to-use flood simulation spreading water over a digital elevation model. [Repository](https://github.com/gama-platform-plugins/gama.plugin.across-lab) |
+| Gamepad | Reads gamepad events as agent inputs. [Repository](https://github.com/gama-platform-plugins/gama.plugin.gamepad) |
+| Gampy, Matlab, Weka, Netcdf, Qrcode, Webcam, Markdown, Uml, Ifcfile, Imageanalysis, Bayesiannetwork, Argumentation, Fuzzylogic, Cim, Hydro, Camisole, Gaming, Remote Gui, Genstar, Switchproject | Bridges to an external library or tool, or additions to the interface, published by the laboratories maintaining the `Inrae`, `Irit`, `Femtost`, `Genstar` and `Legacy` groups. The `Legacy` group gathers the plugins which are no longer actively maintained, such as `Rjava`: they install and run, but nothing more is promised about them. |
 
-If it is not available, you can simply type the address of the update site in the text field:
-```
-https://updates.gama-platform.org/plugin/<GAMA-VERSION>
-```
+### Installing GitHub Copilot
+
+Copilot is not part of the platform: it is maintained separately in
+[gama.copilot](https://github.com/gama-platform/gama.copilot), with its own dependencies, its own build and
+its own p2 site at `https://gama-platform.org/gama.copilot/`. It is nevertheless offered directly by the
+menu: **Support > Install GAMA extensions... > Copilot > Install Copilot extension...**. GAMA adds the
+upstream Copilot repository to the resolution on its own, so nothing has to be typed.
+
+A GitHub account with an active Copilot subscription is required, together with the Java and Eclipse
+baseline the plugin declares on its site; signing in to GitHub is asked for by Copilot itself, the first
+time the editor needs it. Its completion proposals then appear in the GAML editor like any other content
+assistant.
+
+### The models provided by a plugin
+
+Plugins that extend GAMA usually ship example models. They appear in the
+[navigator](NavigatingWorkspace) under the category they are shipped in (`models/<Category>` inside the
+plugin, `Library` otherwise) — there is no separate `Plugin models` node any more. If they do not show
+up, use **Clean and update workspace...** from the contextual menu of a category to relink the library to
+the current installation.
+
+## Installing a plugin from any update site
+
+When a plugin is not published on the community sites, **Support > Install third-party extensions...**
+opens the standard Eclipse *Available Software* dialog. Type the address of its update site in the **Work
+with** field, or choose a site you have registered with **Add...** and **Manage...**, check the features to
+install in the list, and press **Next >**. The two options worth knowing are **Group items by category**
+(which turns the list into the categories declared by the site) and **Hide items that are already
+installed**.
+
+![The Available Software dialog, with the community plugin site entered in the "Work with" field.](resources/images/installationAndLaunching/install_thirdparty_dialog.png)
 
 > [!NOTE]
-> The `<GAMA-VERSION>` should be replaced by the version of GAMA you are using.
->
-> For example, if your version is _GAMA **2026-11**_, then the address is this : `https://updates.gama-platform.org/plugin/2026-11`
+> The address of the community site follows the **Eclipse release** GAMA is built on, not the version of
+> GAMA: `https://updates.gama-platform.org/plugin/2026-06` for GAMA 2026-11. Replacing `2026-06` with the
+> version of the platform answers "Not Found".
 
-Among all the plugins, select `RJava` in the category "Optional components of GAMA" and click on "Next >" button.
-
-![Selection of the plugin to install.](resources/images/installationAndLaunching/installPlugin_choice.png)
-
-The initial dialog is followed by two other ones, a first to report that the plugin satisfies all the dependencies, a second to ask the user to accept the license agreement.
+The initial dialog is followed by a first one reporting that the plugin satisfies all its dependencies and
+a second one asking the user to accept the licence agreement.
 
 ![List of plugins to be installed, including possible dependencies.](resources/images/installationAndLaunching/installPlugin_Summary.png)
 
 ![Licences of the plugin, that need to be accepted to install it.](resources/images/installationAndLaunching/installPlugin_Licences.png)
 
-Once we dismiss the warning that the plugin is not signed and accept to restart GAMA, we can test the new plugin.
-In the case of plugins extending the features of GAMA, some example models are often provided with the new plugins to illustrate its use (and it is the case for `RJava`). These new models appear in the [navigator](NavigatingWorkspace) under the category they are shipped in (`models/<Category>` inside the plugin, `Library` otherwise) — there is no separate `Plugin models` node any more. If they do not show up, use **Clean and update workspace...** from the contextual menu of a category to relink the library to the current installation. **Notice that you need [to configure GAMA to access R](CallingR) before running these models.**
+### Managing what is installed
 
-![Models provided with the RJava plugin](resources/images/installationAndLaunching/installPlugin_RJavaModels.png)
+**Support > Manage extensions...** opens the same machinery on the other side: it lists what the current
+installation contains and allows a plugin to be updated or uninstalled. **Support > Check for updates...**
+concerns the platform itself and is described in [Updating GAMA](Updating).
 
-### Headless installation using the `dropins` folder
+## Restrictions
+
+A plugin that targets a different version of Eclipse, or that relies on components GAMA does not ship,
+refuses to install:
+
+1. Only the plugins built for the Eclipse release underlying the current version of GAMA can be installed.
+   The others refuse to install anyway.
+2. The Eclipse foundations in GAMA are a subset of the complete platform: a number of libraries or
+   frameworks, the Java Development Toolkit among them, are not (and will never be) installed. Plugins
+   relying on their existence will be refused as well.
+3. A plugin that would require changing the Java execution environment of the platform is rejected with an
+   explicit message, rather than left to break the installation.
+
+With these restrictions in mind, it is possible to install interesting additional plugins. This page lists
+the ones published by the community, but plugins not listed here are welcome: if you have tested one,
+[create an issue](Troubleshooting) to let us know what its requirements are and how (or whether) they can be
+satisfied by GAMA.
+
+## Headless installation using the `dropins` folder
+
 
 For automated deployments, CI/CD pipelines, or when you need to install plugins without using the GUI, you can use Eclipse's `dropins` folder mechanism. This method allows GAMA to automatically detect and load plugins at startup.
 
