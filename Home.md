@@ -64,7 +64,7 @@ A complete list of references (papers and PhD theses on or using GAMA) is availa
 ## Contact Us
 To get in touch with the GAMA developers team, please sign in for the [gama-platform@googlegroups.com mailing list](http://groups.google.com/group/gama-platform). If you wish to contribute to the platform, you might want, instead or in addition, to sign in for the [gama-dev@googlegroups.com mailing list](http://groups.google.com/group/gama-dev). On both lists, we generally answer quite quickly to requests.
 
-Finally, to report bugs in GAMA or ask for a new feature, please refer to  [these instructions](Troubleshooting#Submitting_an_Issue) to do so.
+Finally, to report bugs in GAMA or ask for a new feature, please refer to  [these instructions](Troubleshooting#submitting-an-issue) to do so.
 
 ## Copyright Information
 This is a free software (distributed under the GNU GPL v3 license), so you can have access to the code, edit it and redistribute it under the same terms. Independently of the licensing issues, if you plan on reusing part of our code, we would be glad to know it !
