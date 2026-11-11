@@ -76,11 +76,6 @@ GUI experiment therefore appears to do nothing. The Java method behind it also t
 (`MessageType`, defaulting to `SimulationOutput`), but that argument is not exposed to GAML: `message`
 is the only one the action declares.
 
-Do not confuse this action with the `send` of the [messaging](UsingNetwork) and FIPA skills, which is a
-different action, declared with the arguments `to:` and `contents:` (its own example is
-`do send to: dest contents: "..."`). Writing `gama.send(contents: nil, to: simulation)` does not work:
-the platform agent knows only `message`, and those two arguments belong to the other action.
-
 ## What is not part of GAML
 
 The names `get_preferences`, `set_preference`, `validate`, `load`, `reload`, `play`, `pause`, `step`,
