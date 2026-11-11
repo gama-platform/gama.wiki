@@ -38,11 +38,11 @@ used when the flag is not set.
    be used together with the preferences `pref_workspace_remember`, `pref_workspace_path`,
    `pref_startup_model`, `pref_default_model` and `pref_default_experiment`.
 
-A JVM system property takes precedence over every other source when a preference is read, so the same
-file can also carry preferences: `-Dpref_parallel_simulations=false` overrides the preference of that
-name, whether it had been set from the preference view, from a workspace or from a model. The key of a
-preference is given by the contextual menu of its line in the preference view, and
-[Preferences](Preferences) lists them all.
+The same file can also carry preferences: a JVM system property such as
+`-Dpref_parallel_simulations=false` has the highest priority when a preference is read. The three
+sources of a preference, their order of precedence and the way an assignment made from GAML is restored
+when the experiment closes are described in [Preferences](Preferences#manage-preferences); this page
+keeps only the flags which are not preferences.
 
 ## Using Eclipse and SWT flags
 

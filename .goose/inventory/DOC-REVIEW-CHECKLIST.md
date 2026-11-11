@@ -72,7 +72,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | - | a faire |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | GAMA 1.8 | a faire |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait (883a8e7, page reecrite : API inventee) |
-| 33 | `References/PlatformDocumentation/Preferences.md` | page | 10 | 1 | 0 | - | partiel (entree, onglets, 8 captures, portee des preferences) |
+| 33 | `References/PlatformDocumentation/Preferences.md` | page | 10 | 1 | 0 | - | fait (centralise les trois sources de preference, ordre de lecture, restauration a la fermeture de l'experience ; prose de Manage preferences reprise) |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait (5dbcf6a) |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 3 | 0 | 0 | - | a faire |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | a faire |
@@ -276,7 +276,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | a faire |
 | 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
 | 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | a faire |
-| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait (7abee93, f090e83) |
+| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait (7abee93, f090e83 + doublon sur la priorite des proprietes JVM supprime : renvoie a Preferences#manage-preferences) |
 | 234 | `Writing_Tests.md` | page | 1 | 0 | 0 | - | a faire |
 | 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |
 | 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | a faire |
