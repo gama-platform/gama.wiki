@@ -21,6 +21,6 @@ Although they are not strictly literals in the sense given above, some special c
 * **point**: 2 or 3 int or float ordinates enclosed inside curly brackets (e.g. `{10.0,10.0,10.0}`)
 
 ## Universal Literal
-A last literal, `nil`, is of type `unknown` and is shared by the data types and by all the agent types (the species). Every type accepts it --- `string s <- nil;` is correct --- with the exception of `bool`, `int` and `float`, which do not derive from `unknown` and therefore reject it.
+A last literal, `nil`, is of type `unknown` and is shared by the data types and by all the agent types (the species). Every type accepts it — `string s <- nil;` is correct — with the exception of `bool`, `int` and `float`, which do not derive from `unknown` and therefore reject it.
 
 * **unknown**: `nil`, which represents the non-initialized (or, literally, _unknown_) value.

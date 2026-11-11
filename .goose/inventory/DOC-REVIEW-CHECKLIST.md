@@ -49,12 +49,12 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - | a faire |
 | 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - | a faire |
 | 9 | `References/GAMLReferences/DataTypes.md` | generee | 1 | 0 | 0 | - | a faire |
-| 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait (definition d'une expression, lien variable->VariablesAndAttributes corrige (PseudoVariables ne documente que les pseudo-variables), distinction expression/statement, type statique et cast renvoyant a DataTypes) |
+| 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait (19787d9 + 1bacc20 : definition, lien variables corrige, types/casts, pseudo-variables de l'exemple) |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |
-| 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | a faire |
+| 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | fait (8e36fd9 + dashes : prose ; 2 affirmations signalees non verifiees dans l'audit) |
 | 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | - | a faire |
 | 14 | `References/GAMLReferences/OperatorsSplitted.md` | generee | 0 | 0 | 0 | - | a faire |
-| 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | a faire |
+| 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | fait (a77237f : experiment ajoute, ensemble ferme a cinq + @, precision sur my_...) |
 | 16 | `References/GAMLReferences/Statements.md` | generee | 0 | 0 | 0 | - | a faire |
 | 17 | `References/GAMLReferences/UnitsAndConstants.md` | generee | 0 | 0 | 0 | - | a faire |
 | 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | - | a faire |
