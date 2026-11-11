@@ -13,14 +13,15 @@ The Stats extension provides statistical operators for analysis, regression, ANO
 | `mean` | Returns the arithmetic mean of all numeric elements in the operand |
 | `mean_of(e)` | Returns the mean of expression `e` evaluated on each element of a collection |
 | `median` | Returns the median value of all elements (supports numbers, points, colors) |
-| `stddev` / `standard_deviation` | Returns the population standard deviation of all elements |
+| `standard_deviation(data)` | Returns the population standard deviation of the numeric elements of a container |
 | `variance` | Returns the variance from a container, a list, or from size/mean/stddev |
 | `variance_of(e)` | Returns the variance of expression `e` evaluated on each element |
 | `moment(data, k, c)` | Returns the k-th order moment of a data sequence with constant c |
-| `stddev(data)` | Returns the standard deviation of a data sequence |
 | `skewness` / `skew` | Returns the skewness (asymmetry) of a list of values |
 | `kurtosis` | Returns kurtosis (excess) from a list of values, from moment/stddev, or from size/moments |
 | `mean_deviation` | Returns the mean absolute deviation from the mean |
+| `distribution_of(values, nbbars)` | Builds a histogram of the values: a map with `values` (the number of elements of each bar), `legend` (the `[min:max]` label of each bar) and `parlist` (the two parameters used to compute the bars) |
+| `distribution2d_of(valuesx, valuesy, nbbarsx, nbbarsy)` | The same histogram for two series of values |
 | `gini(data)` | Returns the Gini index measuring inequality in a list of values |
 
 ### Aggregation (for lists/matrix/maps)
@@ -86,6 +87,8 @@ The Stats extension provides statistical operators for analysis, regression, ANO
 | `kmeans(data, k)` | Clusters data using the K-means++ algorithm (k clusters) |
 | `kmeans(data, k, max_iterations)` | K-means++ with optional maximum iterations |
 | `dbscan(data, eps, min_samples)` | Clusters data using DBSCAN density-based spatial clustering |
+| `simple_clustering_by_distance(agents, distance)` / `simple_clustering_by_envelope_distance(...)` | Groups the agents whose locations are separated by less than `distance` (in meters), as a list of lists of agents |
+| `hierarchical_clustering(agents, distance)` | Builds the same groups as a hierarchy of clusters |
 
 ### Probability Distributions
 
@@ -141,12 +144,47 @@ The Stats extension provides statistical operators for analysis, regression, ANO
 | `hsic(x, y)` | Computes the normalized Hilbert-Schmidt Independence Criterion between two variables (returns 0-1) |
 | `hsic_p_value(x, y, n_permutations)` | Computes the p-value for the HSIC independence test using permutation testing |
 
+### Spatial Statistics
+
+| Operator | Description |
+|---|---|
+| `moran(vals, weightMatrix)` | Moran index of a list of values, with the matrix of weights that describes their neighborhood |
+| `stochanalysis(replicat, threshold, data, nb_parameters)` | Stochasticity analysis of the data (a file, a map or a matrix of results), returned as a readable string |
+| `k_nearest_neighbors(agent, agents, k)` | The `k` agents of the map `agents` closest to the given agent |
+| `IDW(geometries, points, power)` / `inverse_distance_weighting(...)` | Interpolates the values of the points over the geometries by inverse distance weighting; returns a map from geometry to float |
+
+### Comparison of Two Maps
+
+These operators take the values of two rasters (or of two simulations) as lists of the same length and return an index. They are illustrated by [Exploration Methods](ExplorationMethods).
+
+| Operator | Description |
+|---|---|
+| `kappa(vals1, vals2, categories)` | Cohen's kappa between two lists of values, restricted to the given categories |
+| `kappa_sim(valsInit, valsObs, valsSim, categories)` | The same index between an observed map and a map simulated from a common initial state |
+| `fuzzy_kappa(agents, vals1, vals2, similarities, categories, fuzzyCategories, distance)` | Kappa computed on membership values, for fuzzy classifications |
+| `fuzzy_kappa_sim(agents, valsInit, valsObs, valsSim, similarities, categories, fuzzyTransitions, distance)` | The same for a simulated map |
+| `percent_absolute_deviation(valsObserved, valsSimulated)` | Percent absolute deviation between an observed and a simulated series |
+
 ### Sampling
 
 | Operator | Description |
 |---|---|
 | `sobol_analysis(file/agent, parameters, n, outputs)` | Returns a report string containing Sobol sensitivity indices analysis results and saves to file |
 | `morris_analysis(agent, parameters, n, group_number, outputs)` | Returns a report string containing Morris (Elementary Effects) sensitivity analysis results |
+
+## Runnable models
+
+The extension ships the following projects, visible in the Models navigator by category:
+
+| Category | Project | Models |
+|---|---|---|
+| Recipes | `Statistics` | `Statistic Operators.gaml`, `Regression.gaml` |
+| Recipes | `Clustering Algorithms` | `Clustering.gaml`, `Spatial Clustering.gaml` |
+| Recipes | `Spatial Statistics` | `models/Raster Map Comparison.gaml`, `models/Vector Map Comparison.gaml` |
+| Tests | `Statistical Tests` | `models/StatsOperatorsTest.gaml`, `models/Sensitivity Tools Tests.gaml`, `models/HSICRobustnessTest.gaml`, `models/StatsInputRobustnessTest.gaml` |
+
+`Statistic Operators.gaml` exercises most of the tables above and is the fastest way to see what an
+operator returns.
 
 ## See Also
 
