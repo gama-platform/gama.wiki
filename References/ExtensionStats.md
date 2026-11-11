@@ -146,11 +146,13 @@ The Stats extension provides statistical operators for analysis, regression, ANO
 
 ### Spatial Statistics
 
+The operators of this group are the ones GAMA declares in the `spatial` category: they work on geometries or
+on the locations of agents, not on bare lists of numbers.
+
 | Operator | Description |
 |---|---|
 | `moran(vals, weightMatrix)` | Moran index of a list of values, with the matrix of weights that describes their neighborhood |
-| `stochanalysis(replicat, threshold, data, nb_parameters)` | Stochasticity analysis of the data (a file, a map or a matrix of results), returned as a readable string |
-| `k_nearest_neighbors(agent, agents, k)` | The `k` agents of the map `agents` closest to the given agent |
+| `k_nearest_neighbors(agent, agents, k)` | The `k` agents of the map `agents` nearest the given agent, ranked by the distance between their locations |
 | `IDW(geometries, points, power)` / `inverse_distance_weighting(...)` | Interpolates the values of the points over the geometries by inverse distance weighting; returns a map from geometry to float |
 
 ### Comparison of Two Maps
@@ -171,6 +173,7 @@ These operators take the values of two rasters (or of two simulations) as lists 
 |---|---|
 | `sobol_analysis(file/agent, parameters, n, outputs)` | Returns a report string containing Sobol sensitivity indices analysis results and saves to file |
 | `morris_analysis(agent, parameters, n, group_number, outputs)` | Returns a report string containing Morris (Elementary Effects) sensitivity analysis results |
+| `stochanalysis(replicat, threshold, data, nb_parameters)` | Stochasticity analysis of the data (a file, a map or a matrix of results), returned as a readable string |
 
 ## Runnable models
 
