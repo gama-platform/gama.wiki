@@ -81,18 +81,71 @@ installed**.
 > GAMA: `https://updates.gama-platform.org/plugin/2026-06` for GAMA 2026-11. Replacing `2026-06` with the
 > version of the platform answers "Not Found".
 
-The initial dialog is followed by a first one reporting that the plugin satisfies all its dependencies and
-a second one asking the user to accept the licence agreement.
+Nothing happens before you press **Next >**: the button stays greyed while no feature is checked. The wizard
+then walks through three more pages, the same whether you came from the community menu or typed an address:
 
-![List of plugins to be installed, including possible dependencies.](resources/images/installationAndLaunching/installPlugin_Summary.png)
+1. a page listing the features that will be installed, the selected plugin together with the dependencies it
+   brings in; **Show details** expands that list, which is where you check that nothing unexpected is about
+   to land in the installation;
+2. a page asking you to accept the licence of every feature listed above; **Finish** stays unavailable until
+   each licence is accepted;
+3. a warning telling you that the content is not signed, then the offer to restart GAMA. Accept it: a plugin
+   which is installed but not loaded is invisible, and none of its statements, operators or views exist
+   before the restart.
 
-![Licences of the plugin, that need to be accepted to install it.](resources/images/installationAndLaunching/installPlugin_Licences.png)
+![The features to be installed, with their dependencies.](resources/images/installationAndLaunching/installPlugin_Summary.png)
 
-### Managing what is installed
+![The licences of those features, which must be accepted to proceed.](resources/images/installationAndLaunching/installPlugin_Licences.png)
 
-**Support > Manage extensions...** opens the same machinery on the other side: it lists what the current
-installation contains and allows a plugin to be updated or uninstalled. **Support > Check for updates...**
-concerns the platform itself and is described in [Updating GAMA](Updating).
+<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/installPlugin_details.png
+     Shows: page 1 above ("the features to be installed") of the install wizard on a plugin published for the
+       release being documented (for instance Onnx or Llm from the community menu), with Show details
+       expanded so that the dependency list is visible. The picture it replaces was taken during an install
+       of the RJava plugin, which now belongs to the Legacy group and is no longer used as an example.
+     How: Support > Install GAMA extensions... > Onnx > Install Onnx extension..., then Next > and
+       Show details. Capture the page, then Cancel: nothing must be installed on the capture machine.
+     When the image is added, replace this comment with: ![The features to be installed, with their dependencies.](resources/images/installationAndLaunching/installPlugin_details.png)
+-->
+
+<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/installPlugin_licences_current.png
+     Shows: the licence page of the same wizard, with one licence selected and its text readable, plus the
+       Accept licence radio buttons. Replaces installPlugin_Licences.png, taken from the RJava walkthrough.
+     How: continue to the next page from the capture above, capture it, then Cancel.
+     When the image is added, replace this comment with: ![The licences to accept before installing.](resources/images/installationAndLaunching/installPlugin_licences_current.png)
+-->
+
+If the resolution fails --- a dependency published on another site, a plugin demanding another Java
+environment --- the wizard says so on that first page and **Finish** never becomes available: nothing is
+half-installed. Two messages of this path are worth recognising: "Please finish the current software
+installation or update before installing plugins." (a second installation was started while one was pending)
+and "The update site no longer publishes <plugin> <version>. Refresh the list and try again." (the catalogue
+shown in the menu is older than the site; use **Refresh extension list**).
+
+### Removing or updating a plugin
+
+**Support > Manage extensions...** opens the *Gama Installation Details* window. Its **Installed Software**
+tab lists everything the current installation contains, with the version and the identifier p2 knows it by,
+and gives four buttons at the bottom:
+
+* **Uninstall...** removes the selected feature. The button is greyed while nothing is selected, which is the
+  state in the picture below: click a row first. A page then lists what will be taken out --- the plugin and
+  the features that depended on it --- and **Finish** performs the removal, followed by the offer to restart.
+* **Update...** does the same in the other direction for a selected feature whose site publishes a newer
+  version.
+* **Properties** shows, for the selection, the properties p2 recorded at install time.
+* **Close** leaves everything untouched.
+
+The other tabs help when an installation went wrong: **Installation History** keeps a record of the states
+the installation has gone through, **Features** and **Plug-ins** list the same content at the two levels of
+granularity (a feature being the unit you install, the plug-ins being the bundles it contains), and
+**Configuration** shows how the platform is currently assembled.
+
+![The Gama Installation Details window on the Installed Software tab; Uninstall... stays greyed until a row is selected.](resources/images/installationAndLaunching/manage_extensions_dialog.png)
+
+Uninstalling does not clean the workspace: the models a plugin shipped stay visible in the navigator until
+the library is relinked, so finish with **Clean and update workspace...** from the contextual menu of the
+category, as described above. **Support > Check for updates...** concerns the platform itself and is
+described in [Updating GAMA](Updating).
 
 ## Restrictions
 
