@@ -71,7 +71,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 0 | 0 | - | a faire |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | - | a faire |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | GAMA 1.8 | a faire |
-| 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | a faire |
+| 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait (883a8e7, page reecrite : API inventee) |
 | 33 | `References/PlatformDocumentation/Preferences.md` | page | 10 | 1 | 0 | - | partiel (entree, onglets, 8 captures, portee des preferences) |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait (5dbcf6a) |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 3 | 0 | 0 | - | a faire |
@@ -291,3 +291,4 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
   qui n'existent pas dans `gama-headless.bat` (seuls `-m` et `-ws` sont parses) ; `UsingGamaFlags.md`
   omettait trois drapeaux sur sept ; `Ensure-model-reproducibility.md` donnait un exemple qui
   contredisait son propre conseil (`pref_parallel_simulations <- true` au lieu de `false`).
+- 2026-11-11 (suite) : `PlatformAgent.md` **reecrite** : la page inventait huit actions GAML (`gama.preferences()`, `set_preference`, `open`, `play_package`, `run_tests`, `validate_workspace`, `validate_code`) qui n'existent pas ; ce sont les commandes socket du serveur headless (`ISocketCommand.java:54-114`). Provenance : ajoutee d'un bloc par `fa374e8`, et referencee dans `_Sidebar.md:35`.
