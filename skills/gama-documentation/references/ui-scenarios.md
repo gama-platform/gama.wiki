@@ -6,7 +6,7 @@ to review if it changes. Start with [creating a first model](scenarios/create-fi
 
 ## Replay with Hybrid Computer Use
 
-1. Open the target build in a dedicated workspace and apply the scenario's setup. Use stable fixture
+1. Open the target build in a dedicated workspace and apply the scenario's setup. Unless the scenario says otherwise the setup means the **default settings** of the application: see [screenshots](screenshots.md) for how to revert to them, for the least invasive way to reach a single non-default preference, and for the state to verify immediately before capturing. Use stable fixture
    names and an equivalent initial state for each run. Record the build and capture context.
 2. For each step, observe the current accessibility tree, locate the control by role, label and
    parent, then perform the action with Hybrid Computer Use. Read a fresh tree after transitions.
