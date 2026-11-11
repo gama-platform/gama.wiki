@@ -52,6 +52,9 @@ The view's bottom bar also holds **Advanced...** (the preferences inherited from
 **Import...** and **Export to GAML / Export to preferences** — the last one is a cheap way to leave a
 readable trace of the exact set of values a campaign of captures was made with.
 
+Before clicking through a menu to reach a state, check the [table of verified shortcuts](interface-state.md#keyboard-shortcuts-worth-using-instead-of-clicking):
+a key press is one call, a menu is a click, an observation and an image to read.
+
 Know where those values live before touching them: GAMA keeps its preferences in the **user node of the
 Java runtime** (`JREPreferenceStore`), i.e. `HKCU\Software\JavaSoft\Prefs\gama` on Windows, and they
 are therefore shared by every workspace *and every installed version* of GAMA of that account. A
@@ -68,26 +71,42 @@ reg import gama-prefs-backup.reg
 ### Change one setting for a given capture
 
 Some illustrations legitimately require a non-default state (a preference that hides a panel by default,
-the dark theme, a visible seed, monitors in the parameters view). Prefer the least invasive route that
-reaches it, and say in the caption which state is shown:
+the dark theme, a visible seed, monitors in the parameters view). Reach it through the least invasive route
+that produces it, and say in the caption which state is shown.
 
-1. **The preference view**, for a value the user can see anyway: open `Support > Preferences`, pick the
-   tab and the group, and use the control of the line (a Yes/No pair, a field, a slider, a combo). The
-   cross at the right of a line only removes it from the view; it does not reset it. The contextual menu
-   of a line shows the GAML name of the preference, which is what you need for the routes below.
-2. **A JVM system property**, for a one-off value that must **not** end up in the user's store: a system
-   property has the highest priority when a preference is read (`GamaPreferenceStore`), so adding
-   `-Dpref_<name>=<value>` to the VM arguments (or to `Gama.ini` for a run) produces the state for that
-   launch only. This is the recommended route for captures: the machine keeps its owner's settings.
-3. **The view's own `...` menu**, for what the preference view does not expose at all: the navigator
+1. **From GAML**, when the state concerns a running experiment. Every preference of the store is published as
+   a variable of the `gama` species, so a model can write:
+
+   ```gaml
+   experiment Demo target: sim {
+      init {
+         do gama.pref_monitors_in_parameters <- true;
+      }
+   }
+   ```
+
+   The assignment snapshots the value the preference had beforehand and applies the new one in memory only
+   (`Pref.set`, no call to the store, which would need `Pref.save`); closing the experiment restores the
+   snapshot (`ExperimentSpecies.dispose` to `PlatformAgent.restorePrefs`). It is therefore the recommended
+   way to show what a parameter does to the interface: the capture gets its state, the machine keeps its
+   owner's settings, and no restart is involved. Two limits: a preference whose effect is applied at launch
+   (marked "requires restart") will not react, and a view already open may need a refresh to show the
+   restored value. Use the contextual menu of a line in the preference view to read the exact GAML name.
+2. **The preference view**, when the state must be visible *in* the view itself (a capture of a pane, a ticked
+   box). Open `Support > Preferences`, pick the tab and the group, and use the control of the line (a Yes/No
+   pair, a field, a slider, a combo). The cross at the right of a line only removes it from the view; it does
+   not reset it. This route persists: the value lands in the user node and survives the session, so restore it
+   when the campaign ends.
+3. **A JVM system property**, when the value must exist *before* the platform starts: a system property has the
+   highest priority when a preference is read (`GamaPreferenceStore`), so `-Dpref_<name>=<value>` in the VM
+   arguments (or in `Gama.ini`) produces the state for that launch only, without touching the store. Costs an
+   edit and a restart.
+4. **The view's own `...` menu**, for what the preference view does not expose at all: the navigator
    toggles `Metadata`, `Hidden files`, `Model elements`, `Plugin`, `Modification date` and `Only titles`
    are hidden preferences (`.hidden()` in the source) reachable only there — `Model elements` is the one
    that adds the `Contents` node to a model, so a capture of that node needs it, and the caption must
    then say the box was ticked. That control is icon-only and invisible to accessibility, so it takes a
    measured pixel click.
-4. From GAML (`gama.pref_<name> <- value`) the assignment exists for the preferences exposed to GAML,
-   but its persistence semantics are not documented here: check them in the code or in the application
-   before relying on it for a capture.
 
 Whatever the route, remember that settings marked **"(requires restart)"** (the theme and its
 backgrounds, among others) only take effect after GAMA is restarted, and that a restart costs the whole

@@ -84,9 +84,12 @@ keyboard:
 - Menu bar: `click` on the `menuitem` (File/Edit/...) opens the menu; clicking a neighbouring
   `menuitem` walks across the menus; `ESCAPE` closes.
 - **Icon-only toolbar buttons** (for instance the run button of the editor) are not exposed to
-  accessibility (`addressable=false`), and the modeling perspective registers **no keyboard shortcut**
-  to start an experiment. Once an experiment runs, the **Experiment** menu does provide them
-  (Run Ctrl+P, Step Ctrl+Shift+P, Reload Ctrl+R, Close Ctrl+Shift+X).
+  accessibility (`addressable=false`), and no key **launches** an experiment when none is open: use the
+  `Experiment <name> | Double-click to run` node of the navigator. Once one is open, however, the
+  display-wide filter of `GamaKeyBindings` answers `Ctrl+P` (run/pause), `Ctrl+Shift+P` (step),
+  `Ctrl+Shift+X` (close) in any perspective; `Ctrl+R` and `Ctrl+Shift+R` (reload, relaunch) are
+  deliberately ignored while the modelling perspective is active. See the table in
+  [interface-state](interface-state.md).
 - **Starting an experiment**: expand the `.gaml` file in the navigator - it exposes child nodes `Tags`
   and `Experiment <name> | Double-click to run`. A double-click on that node runs the experiment (the
   hint is written in the label itself). In practice, sending two AX `click` actions on the node in the

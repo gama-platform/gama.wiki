@@ -26,6 +26,42 @@ the interface.
   experiment before evaluating a command."; `?distance_to` prints the operator documentation with its
   signatures.
 
+### Keyboard shortcuts worth using instead of clicking
+
+`GamaKeyBindings` installs a display-wide filter, so these work whatever has the focus, the modelling
+perspective included. They save a click plus a round of image analysis:
+
+| Keys | Effect |
+| --- | --- |
+| `Ctrl+P` | run or pause the frontmost experiment |
+| `Ctrl+Shift+P` | one step of the frontmost experiment |
+| `Ctrl+R` | reload it (ignored while the modelling perspective is active, issue #2741) |
+| `Ctrl+Shift+R` | relaunch it (same restriction) |
+| `Ctrl+Shift+X` | close all the experiments |
+| `Esc` | toggle fullscreen on a display |
+| `Ctrl+T` | show or hide the toolbar of a display |
+| `Ctrl+F` | find in a view holding a text widget (console, editor) |
+| `F6` | move to the next part |
+| `Shift+F10` | context menu of the focused element |
+| `Alt+Shift+N` | New |
+| `Ctrl+N` / `Ctrl+Shift+D` | new model / GAMA documentation, as advertised by the welcome page |
+
+Four absences, checked in the sources rather than guessed, so that no time is spent hunting a key:
+
+- **Preferences has no accelerator.** No `<keyBinding>` exists in the product and the `Support` menu shows
+  none on its items. `Support > Preferences` stays a click, and the dialog reuses the window title
+  `<workspace> - Preferences - Gama`. To reach a non-default value without that click (and without
+  disturbing the user's store), assign the preference from GAML instead: see
+  [screenshots](screenshots.md).
+- **Nothing launches an experiment from the keyboard** when none is open: the bindings above act on the
+  *frontmost* experiment and do nothing when there is none. Use the `Experiment <name> | Double-click to
+  run` node of the navigator.
+- `Ctrl+Shift+H` is still printed as the hint of the navigator search field, but its handler is commented
+  out in `GamaKeyBindings`: pressing it does nothing. Set the value of the field instead, which also makes
+  the filtered nodes addressable.
+- The Eclipse quick access (`Ctrl+3`) opens only when the focus is not in a text field: nothing happened
+  with the GAML editor focused. Move the focus with `F6` first, as the Windows notes explain.
+
 ### Running an experiment (Simulation perspective)
 
 Launching an experiment switches the same window to the perspective titled
