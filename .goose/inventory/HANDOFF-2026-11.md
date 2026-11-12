@@ -1,5 +1,10 @@
 # Prompt de passation — revue du wiki GAMA (2026-11-11)
 
+> **Complété par `HANDOFF-2026-11-12.md`** (état du chantier, captures à reprendre et leur faisabilité, leçons
+> de pilotage de l'application). Les valeurs d'environnement et la liste des blocages de ce fichier sont
+> périmées ; l'énoncé de la mission et le protocole restent valables.
+
+
 Fichier de travail. Le bloc `~~~~text` ci-dessous est le prompt à coller tel quel à l'agent qui reprend la
 tâche. Il a été rédigé à 15:27,HEAD = `f695502`, arbre de travail propre hors le lot d'un autre agent
 (`SKILL.md`, `references/screenshots.md`, `references/tools.md` modifiés ; `references/portable-tools.md` et
