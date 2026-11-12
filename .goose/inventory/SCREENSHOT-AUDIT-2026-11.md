@@ -299,19 +299,23 @@ Le deuxieme bloc de code (`action feed` + `reflex`) etait du pseudo-GAML : paren
 `agent_to_feed` nomme dans une action dont l'argument est `target`, `agents_overlapping (10 around
 agent.shape)` ou `agent` est le nom d'un type et `around` l'operateur d'anneau, une ligne
 `agent_to_feed value:` qui n'est pas du GAML, un commentaire sorti de son `//` (« gathers all the neighbors »
-etait du code vivant) et un `reflex` sans nom. Reecrit d'apres l'intention de l'auteur, puis **execute** :
-chaque bloc publie de la page est compile tel quel, extrait du Markdown, dans une experience `type: test`
-passee en mode batch a l'application headless embarquee par la release installee (sortie 0 = le modele se
-compile et les assertions sont vraies).
+etait du code vivant) et un `reflex` sans nom. Reecrit d'apres l'intention de l'auteur, puis **compile** :
+chaque bloc publie de la page est extrait du Markdown tel quel, place dans une experience `type: test` et
+passe en mode batch a l'application headless embarquee par la release installee. **Portee exacte de ce
+test** (mesuree sur ce build, voir `tools.md`) : sortie 0 = le modele se compile ; le mode batch ne rend
+aucun compte rendu d'execution - une assertion fausse, une division par zero, un `write` et un `save` en
+  chemin absolu dans un bloc `test` laissent tous la sortie a 0 et ne produisent ni sortie stdout ni fichier.
+Les lignes du tableau qui suivent portent donc sur la **resolution statique des noms** (scopes, operateurs,
+facettes), qui elle est bien verifiee par le compilateur - et non sur les valeurs calculees.
 
 | affirmation | comment elle a ete verifiee | resultat |
 |---|---|---|
-| un attribut d'espece est visible dans l'espece qui le declare | assertions sur `energy`, `age_in_years`, gain de `eat` | vrai |
+| un attribut d'espece est visible dans l'espece qui le declare | lecture de `energy` et `age_in_years` dans le corps de l'espece : le modele se compile (les valeurs elles-memes ne sont pas observables en batch) | vrai (statique) |
 | ... et dans ses especes filles (`parent:`) | espece `cub parent: animal` avec une action lisant `energy` | vrai |
 | ... et dans ses micro-especes (espece declaree a l'interieur d'une autre) | `species micro_sp` nidie dans `macro_sp`, lisant `shared_attr` | vrai |
-| un attribut `global` est nommable depuis toute espece, toute espece nidiee et les sections d'une experience | modele `vglobal` | vrai — ajoute comme troisieme puce de l'introduction |
+| un attribut `global` est nommable depuis toute espece, toute espece nidiee et les sections d'une experience | trois lectures `g_attr`/`g_list` placees dans ces trois scopes : le modele se compile | vrai (statique) — ajoute comme troisieme puce de l'introduction |
 | une variable temporaire n'est atteignable ni hors de son scope, ni a distance | expressions fautives placees dans une **action jamais appelee** : le modele est refuse | vrai ; et le refus a lieu a la compilation, pas a l'execution — c'est ce que dit la phrase ajoutee |
-| un attribut d'autrui s'atteint par la notation pointee, y compris en affectation | `one_agent.energy <- energy` puis permutation controlee par assertions | vrai |
+| un attribut d'autrui s'atteint par la notation pointee, y compris en affectation | `one_agent.energy <- energy` accepte a la compilation (la permutation elle-meme n'a pas pu etre observee : voir la portee du test ci-dessus) | vrai (statique) |
 | `agents_overlapping (10 around agent.shape)` (texte d'origine) | `around` construit un anneau (`References/GAMLReferences/Operators.md`, rubrique `around`) et `agent` n'est pas une variable | remplace par `agents_at_distance (10) of_species animal`, forme utilisee par les modeles livres (`Recipes/Spatial Topology/Spatial Operators/models/Topologies.gaml:49`) |
 
 Prose : ancre `#Remote_Access` -> `#remote-access` (le rendu GitHub, et les autres pages du depot par exemple

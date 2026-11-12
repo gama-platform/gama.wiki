@@ -57,13 +57,21 @@ in increasing cost, none of them specific to an operating system:
   Unzip it to a scratch folder and grep it: that is the authority for a category name, a project name, a
   file quoted by an `import`, or a model a page tells the reader to open. It is also where a correct usage
   of a difficult operator can be found, in code that compiles in this release.
-- **Running an example.** The release ships a headless application. Wrapping the example in an
+- **Compiling an example.** The release ships a headless application. Wrapping the example in an
   `experiment ... type: test` block and passing it to the batch mode of the headless launcher exits `0`
-  when the model compiles and the assertions hold, and non-zero when either fails. Give it a scratch
-  workspace with `-ws`, outside the repository; a `gui` experiment does not terminate on its own, so use
-  `test`. The message is generic (a compile error and a failed assertion look alike), so treat the exit
-  code as a boolean oracle and use the two routes above, or the generated operator reference, for the
-  reason.
+  when the model parses and passes the static validation of that build, and non-zero when it does not.
+  Give it a scratch workspace with `-ws`, outside the repository; a `gui` experiment does not terminate on
+  its own, so use `test`. The message is generic ("GAMA encountered an error and crashed", with no file,
+  no line, no cause), so treat the exit code as a boolean oracle and use the two routes above, or the
+  generated operator reference, for the reason.
+- **What that oracle does not prove.** It answers "does this compile?", never "does this run?". Observed on
+  the installed build: a test block whose `assert` is false exits `0`; a division by zero inside a test
+  block exits `0`; `write` in a test block produces nothing on stdout; `save ... to: "<absolute path>"` in
+  `init` or in a test block leaves no file anywhere; and an undefined preference name
+  (`gama.pref_shapefiles_in_memoryx`) compiles although the key does not exist. Scope, syntax, operator
+  names and facets are checked statically - an attribute read from the wrong species really is refused -
+  but values, effects and output are not observable this way. Do not cite a `0` as evidence that a listing
+  behaves as written; say only that it compiles.
 
 ## Parser limits
 

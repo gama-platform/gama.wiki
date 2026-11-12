@@ -304,10 +304,15 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
   `506cc87` ne sont donc plus dans l'histoire de la branche. Le depot n'est **pas** en CRLF ici :
   252 des 256 fichiers `*.md` suivis sont en LF pur, 4 sont mixtes, 0 en CRLF ; la regle vraie est « preserve the
   file's current line endings » (`references/repository.md`), pas « ramener en CRLF ».
-- 2026-11-11 : **un oracle pour les exemples GAML des pages**, sans fenetre ni souris. La release embarque une
-  application headless ; en l'appelant en mode batch sur une experience `type: test`, `gama-headless.sh` sort 0 quand
-  le modele se compile et que les assertions passent, et non-zero sinon. `docs(VariablesAndAttributes)` (357aebb) a
-  ainsi ete verifie : les trois blocs de code de la page, extraits tels quels du Markdown, sont compiles et exerces ;
+- 2026-11-11 : **un oracle de compilation pour les exemples GAML des pages**, sans fenetre ni souris. La release
+  embarque une application headless ; en l'appelant en mode batch sur une experience `type: test`, `gama-headless.sh`
+  sort 0 quand le modele se compile, et non-zero sinon. **Rien de plus** : le 11 au soir, des sondes ont montre qu'une
+  `assert` fausse, une division par zero, un `write` et un `save` en chemin absolu dans un bloc `test` laissent tous
+  la sortie a 0, sans stdout ni fichier. La page `tools.md` porte desormais la portee exacte de l'outil ; les
+  affirmations comportementales d'une page ne peuvent pas s'appuyer sur ce test, seulement sur le code livre, les
+  references generees ou l'observation de l'application. `docs(VariablesAndAttributes)` (357aebb) a
+  ainsi ete verifie : les trois blocs de code de la page, extraits tels quels du Markdown, sont compiles (leur
+  comportement n'est pas observable par cette voie) ;
   les affirmations negatives (variable temporaire inatteignable, attribut de macro-espece visible dans la
   micro-espece, attribut `global` nommable depuis n'importe quelle espece) sont confirmees en placant l'expression
   fautive dans une action **jamais appelee** — le modele est refuse a la compilation, donc pas a l'execution. Limite a
