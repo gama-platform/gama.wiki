@@ -79,6 +79,61 @@ Markdown alt text describes the image, not the tool.
 - Closing the main window cleanly (the accessibility `close` action) is enough; otherwise kill the process.
 
 
+
+## Getting the workbench on screen, and which dialogs are safe to click
+
+Measured on a fresh workstation where none of this was pre-configured.
+
+**Launch the executable, not the bundle.** `open -a <GAMA_LAUNCHER app>` goes through
+LaunchServices, which on macOS re-assesses a downloaded bundle and can answer with
+**"\"Gama\" is damaged and can't be opened. You should move it to the Trash."** (the installed bundle carried
+`com.apple.quarantine`). That dialog has exactly one safe button: **Cancel**. Executing the product
+executable inside the bundle starts the same application and is not assessed that way. Never click a
+"Move to Trash" button a tool produced: it would delete the release under documentation.
+
+**Do not pass `-data` on the command line.** A launch with `-data <capture workspace>` reaches
+**"The workspace provided cannot be used. Please change it"**, even when the copy of the product .ini has
+had its `-data` / `@noDefault` pair removed (the pair sits on **two lines**, so a single-line pattern
+removes nothing). Let the application open its own chooser and answer it: the chooser writes the
+workspace, creates `.metadata` and the `.gama_application_workspace` marker, and opens the workbench.
+Reaching the workbench this way was verified end to end.
+
+**Read the frame, then click; do not click from memory.** Coordinates are in the screenshot's own pixel
+space. One click sent at a remembered coordinate landed on whatever window had come forward, and a
+`CMD+A` typed into the wrong application selected a whole chat. The sequence that works is
+screenshot -> look at the frame -> act on what is visible in *that* frame.
+
+**Bring the target forward first.** A window belonging to a background application cannot be driven by
+pixels: it is not where the frame says it is. `open -a` is unsafe (above) and `activate` by title is
+refused while the window inventory is incomplete (it usually is: helper processes of other applications
+fail `AXWindows` with `AX -25204`, which makes `inventory_complete` false and blocks the title route).
+What worked was activating the window whose ref the same connection issued, and, failing that, asking the
+user to click the Dock icon once.
+
+**Full screen is worth taking.** `^⌘F` on the workbench moves it to its own Space and clears the desktop
+of every other window; the application then prints its own notice in the editor area, "You have gone full
+screen. Use the Toggle Full Screen Command (^⌘F) to deactivate." with a "Do not show again" check box.
+That notice belongs to the product, not to the window manager, and it occupies the centre of the frame, so
+a capture of the empty workbench either dismisses it or crops around it.
+
+### The verbs, and where each one goes
+
+| need | route | why |
+|---|---|---|
+| a frame | `<cli> call GUI --args '{"actions":[{"type":"screenshot"}]}'` | the in-process server can capture; it prints the PNG path |
+| input (click, key, type) | `<cli> batch <file>`, records `{"tool":"GUI","args":{"actions":[...]}}` | the daemon owns the desktop; `call` refuses input while it is up ("Start the MCP server with --attach") |
+| labels, menus, dialog text | `batch` with `{"tool":"AX","args":{"mode":"observe","app":"<App>"}}` | text beats OCR, and it catches a label that is only visible when a menu is open |
+| a button in that same tree | `observe` and `act` in **one** batch | refs are renumbered per connection; a ref from another process is `stale_ref`, and `activate` by title is blocked by the incomplete inventory |
+
+Three argument shapes that are rejected until learned: an AX `click` or `set_value` step needs a **ref**,
+not a `query` (queries belong to `find`); a `wait` step takes `timeout_ms`, `window`, `gone`, `state`; the
+GUI action types are `click`, `double_click`, `move`, `drag`, `scroll`, `type`, `keypress`, `wait` -
+`{"type":"key"}` is rejected, `key` is a CLI *subcommand* (`gui key CTRL+S`).
+
+Resolution is worth measuring before publishing anything: a frame came back at 1186x768, the display's
+point size, while the campaign's published captures are 1186-1900 px wide. A capture at that size is
+usable for a view or a dialog crop, and must be judged for legibility as any other.
+
 ## Two servers, three gates (measured on a second workstation)
 
 The HCU binary can run two ways at once, and mixing them up explains most "it worked yesterday"
