@@ -110,6 +110,63 @@ categories; the other folders (such as `Library models`) go to the *Library* cat
 models that show modelers how to use the new keywords, and put GAML test models (experiments of type `test`)
 in `models/Tests`. Make sure `models/` is in `bin.includes` (the wizard and the configuration checks do it).
 
+### Package an existing GAMA project
+
+The project must contain its `.project`, GAML files and all the data and imported models it needs. Keep
+resource paths relative to the project when possible: paths to files outside the project will not become
+portable just by packaging it. A plugin created as described above already declares `gaml.extension` and
+has the annotation processor configured. GAMA discovers models in bundles declaring that extension, as
+well as in `gama.core` and `gama.library`; simply adding `models/` to an arbitrary Eclipse plugin is not
+enough.
+
+**Using GAMA Developer Tools:** in an Eclipse workspace with the target plugin open, choose **GAMA >
+Import GAMA project into plugin...**. Select the directory containing the source project's `.project`,
+the target plugin, and `Data`, `Demos`, `Library`, `Recipes`, `Tutorials` or `Tests`. Finish creates:
+
+```
+gama.extension.foo/
+  models/Recipes/My Project/
+    .project
+    models/...
+    includes/...
+```
+
+The source is copied, not moved or modified. The destination folder uses the name in `.project`; an
+existing destination is not overwritten. The copy's GAMA and Xtext natures and Xtext builder are
+normalized, obsolete GAMA classification natures are removed, and its comment is set to the target
+bundle symbolic name. The assistant adds `models/` to `bin.includes` in `build.properties`. It excludes
+Git metadata and rejects symbolic links and Eclipse linked resources; copy their contents into the source
+project first. The command is available in versions of GAMA Developer Tools that include this assistant.
+
+**Manually:** copy the complete project directory, including `.project`, into
+`models/<category>/<project name>/` in the plugin. For example, use `models/Recipes/My Project/` as above.
+Do not copy external links or Git metadata in place of the files needed by the models. In the copied
+`.project`, use the Xtext builder `org.eclipse.xtext.ui.shared.xtextBuilder` and the natures
+`org.eclipse.xtext.ui.shared.xtextNature` and `gama.workspace.nature`; remove obsolete classification
+natures such as `gama.workspace.recipeNature`. Set the project comment to the plugin's
+`Bundle-SymbolicName`. Classification is determined by the containing folder, not the nature. In the
+plugin's `build.properties`, add `models/` to the existing `bin.includes`, for example:
+
+```properties
+bin.includes = META-INF/,\
+               .,\
+               plugin.xml,\
+               models/
+```
+
+Preserve any other entries already required by the plugin. Refresh the plugin in Eclipse and verify that
+the copied files, including `.project`, are included in the exported bundle.
+
+**Run and distribute:** adding a project to the bundle does not by itself install that bundle in GAMA.
+For a workspace launch, include the plugin in a feature reachable from `gama.product` (use **GAMA > Add to
+GAMA build...** if needed), then launch the UI and open the project in its library category. For a full
+release, build the product with that feature included. For separate installation, publish a compatible
+feature containing the plugin in a p2 update site, then install the feature in the matching GAMA version
+and restart GAMA. See [section 6](#6-run-the-plugin-in-gama), [section 8](#8-distribution) and
+[Creating a release of GAMA](CreatingAReleaseOfGama). Check the packaged bundle and the resulting
+installation, not just the source workspace; project names that collide with existing projects can be
+renamed by GAMA when imported into its workspace.
+
 The example created by the wizard contains `models/Tests/<shortcut>_doubleTests.gaml`, which tests the example
 operator. Tests can also be written in Java annotations (`@example`, `@test`): the processor generates
 the corresponding test models in `gaml/models`. **GAMA > Repair GAMA plugins > Generate missing tests** writes
