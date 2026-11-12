@@ -11,23 +11,23 @@ For each of those launching buttons, you can see different pictograms, showing t
 
 ![Each experiment type is illustrated by a dedicated pictogram.](resources/images/runningExperiments/launch_editor_different_types_of_experiment.png)
 
-## From the Navigator
-You can also launch your experiments from the navigator, by expanding a model and double-clicking on one of the experiments available (the number of experiments for each model is visible also in the navigator). As for the editor, the various types of experimentations are differentiated by a pictogram.
+## From the Models view
+You can also launch your experiments from the [Models view](NavigatingWorkspace): expanding a model lists one node per experiment it declares, next to its `Uses`, `Tags` and `Contents` nodes, and the model itself shows how many experiments it contains. Double-clicking the node of an experiment launches it. As in the editor, the type of the experiment is shown by the pictogram of its node.
 
-![Experiments can be also be launched directly from the Navigator.](resources/images/runningExperiments/launch_navigator_launch.png)
+![Experiments can also be launched directly from the Models view, where each model lists its own experiment nodes.](resources/images/runningExperiments/launch_navigator_launch.png)
 
 ## Running Experiments Automatically
-Once an experiment has been launched (unless it is run in [headless](RunningHeadless) mode, of course), it normally displays its views and waits from an input from the user, usually a click on the "Run" or "Step" buttons (see [here](MenusAndCommands)).
+Once an experiment has been launched (unless it is run in [headless](RunningHeadless) mode, of course), it displays its views and waits for an input from the user, usually a click on the "Run" or "Step" buttons (see [here](MenusAndCommands)).
 
-It is, however, possible to make experiments run directly once launched, without requiring any intervention from the user.  To activate this feature, [open the preferences of GAMA](Preferences). In the "Execution" tab, simply check "Auto-run experiments when they are launched" (which is unchecked by default) and hit "Save" to dismiss the dialog. Next time you will launch an experiment, it will run automatically (this option also applies to experiments launched from the command line).
+It is, however, possible to make experiments run directly once launched, without requiring any intervention from the user.  To activate this feature, [open the preferences of GAMA](Preferences). In the "Execution" tab, in the "Experiments" group, check "Auto-run experiments when they are launched" (`pref_experiment_auto_run`, off by default) and hit "Save" to dismiss the dialog. Next time you will launch an experiment, it will run automatically (this option also applies to experiments launched from the command line).
 
 ![Preferences to activate the auto-run of experiments.](resources/images/runningExperiments/launch_prefs_auto_run.png)
 
-When the autorun is set in the Preferences, all the experiments in the workspace will be in autorun mode. If you want to activate this option only for a single experiment, it can be done programmatically by adding the `autorun:` to the `experiment` statement [as detailed in this page](DefiningGUIExperiment).
+The preference acts on every experiment of the workspace. To run only one of them that way, declare it: the `autorun:` facet of the `experiment` statement [is described on this page](DefiningGUIExperiment).
 
 ## Running Several Simulations
 
-It is possible in GAMA to run several simulations (multi-simulation feature). Each simulation will be launched with the same seed (which means that if the parameters are the same, then the result will be exactly the same). All those simulations are synchronized in the same cycle.
+GAMA can run several simulations of the same model at once (the multi-simulation feature): each simulation gets its own displays and its own agents, while a single experiment drives them all, advancing them one cycle at a time. The simulations do not share a seed - the same experiment, launched twice with the same parameters, gives different trajectories - so pinning the seed is something the modeler asks for, either when creating the simulation (`create simulation with: (seed: 10.0);`) or, for a batch experiment, with the `keep_seed:` facet. [This page](RunSeveralSimulations) explains how to write such an experiment.
 
 To run several simulations, you have to [write it directly in your model](RunSeveralSimulations).
 

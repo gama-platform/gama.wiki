@@ -1,13 +1,19 @@
 # Errors View
 
-Whenever a runtime error, or a warning, is issued by the currently running experiment, a view called "Errors" is opened automatically. This view provides, together with the error/warning itself, some contextual information about who raised the error (i.e. which agent(s)) and where (i.e. in which portion of the model code). As with other "status" in GAMA, errors will appear in red color and warnings in orange.
+Whenever a runtime error, or a warning, is issued by the currently running experiment, a view called **Errors** is opened automatically. It provides, together with the error or warning itself, the contextual information needed to place it: who raised it (which agent, at which cycle) and where (which portion of the model code). As with other statuses in GAMA, errors are written in red and warnings in orange; the two colours are themselves preferences, `Text color of errors` and `Text color of warnings`, in the "Runtime errors" group of the "Execution" tab of the [preferences](Preferences).
 
-Since an error appearing in the code is likely to be raised by several agents at once, GAMA groups similar errors together, simply indicating which agent(s) raised them. Note that, unless the error is raised by the experiment agent itself, its message will indicate that at least 2 agents raised it: the original agent and the experiment in which it is plunged.
+Since an error lying in the code is likely to be raised by several agents at once, GAMA groups similar errors together, indicating which agent raised them. The header of an entry names that agent and the cycle at which the message appeared, followed by the message itself:
 
-When we unfold the error, to have an idea of its location in the code. In addition clicking on one of the lines should highlight the corresponding line in the code.
+    1 occurence in ant_grid6356 at cycle 0:  Division by zero
 
-![Error view in the case of an arithmetic error: division by 0.](resources/images/runningExperiments/errors_view_div0.png)
+Unfolding the entry lists the statements that led to it, from the failing expression down to the `init` or `step` block that reached it, each line prefixed by its depth in that path. Clicking one of these lines opens the model and highlights the corresponding statement - the behaviour the "Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown" preference controls.
 
-One of the most current (and sometimes the most mysterious) error is linked to an empty agent (with the value `nil`) on which we want to access to one of its attributes. It is expressed by `Cannot evaluate ATTRIBUTE_NAME as the target agent is nil` or `Java nil`. In this case, modelers have to check carefully their codes to be sure that all the agent variables have a not nil value.
+![The Errors view, unfolded, for an arithmetic error: the header names the agent and the cycle, "Division by zero" is written in red, and the list below gives the statements that led to it.](resources/images/runningExperiments/errors_view_div0.png)
 
-![Error view in the case of access to an attribute value of a nil agent.](resources/images/runningExperiments/errors_view_nilagent.png)
+One of the most common (and sometimes the most mysterious) problems is accessing an attribute of an agent that does not exist, that is, of an agent whose value is `nil`. GAMA reports it in orange, naming the attribute that could not be read:
+
+    Cannot evaluate name as the target agent is nil
+
+Modelers then have to check that every agent variable they read holds an agent: testing the value against `nil` before accessing its attributes is what usually makes the message disappear.
+
+![The Errors view showing a nil access: the message is written in orange, as a warning, and names the attribute that could not be evaluated.](resources/images/runningExperiments/errors_view_nilagent.png)
