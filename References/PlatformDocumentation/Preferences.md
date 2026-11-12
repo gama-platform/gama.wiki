@@ -26,7 +26,7 @@ Every preference published by the platform is a variable of the `gama` species, 
 ```gaml
 experiment Demo target: sim {
    init {
-      do gama.pref_parallel_simulations_all <- true;
+      gama.pref_parallel_simulations_all <- true;
    }
 }
 ```
