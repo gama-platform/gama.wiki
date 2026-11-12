@@ -115,6 +115,12 @@ Markdown alt text describes the image, not the tool.
   platform identifies applications by code signature, an ad-hoc signed build loses its grant silently when
   it is rebuilt: the entry remains enabled while every call is refused, and it has to be removed and added
   again rather than merely re-ticked.
+- **An accepted action is not an action that reached the right window.** The tools report input as
+  emitted; they do not say which widget consumed it. Before any sequence, confirm the target is the active
+  window (list the windows and check the one marked active), and confirm no dialog is open. A modal left
+  standing from a previous step swallows every click, and hours can go by concluding that a button "does
+  nothing" when in fact nothing was ever delivered to the window underneath. `ESCAPE` closes what the frame
+  shows as a dialog; re-read the frame afterwards rather than assuming it did.
 - Take a frame, look at it, then act on coordinates taken from that same frame. Coordinates belong to the
   frame; a click sent from memory reaches whichever window came forward in the meantime, and a key
   combination sent without checking selects text in someone else's application.
@@ -189,6 +195,34 @@ python3 skills/gama-documentation/scripts/wiki_tools.py image <RAW_CAPTURES>/raw
 python3 skills/gama-documentation/scripts/wiki_tools.py size out.png --glob '*.png'
 ```
 
+### Shoot text with `zoom`, not with the desktop frame
+
+A desktop frame is taken in *points*, not in physical pixels: on the machine used for these notes a
+2880x1864 Retina panel comes back 1186x768. Menu items, dialog labels and console text are unreadable at
+that scale, and no amount of cropping recovers detail that was never captured. The action that does is
+`zoom` with a `region`:
+
+```sh
+# the region is in desktop (point) coordinates, [x0, y0, x1, y1], and it must be the only action
+printf '[{"tool":"GUI","args":{"actions":[{"type":"zoom","region":[852,637,975,768]}]}}]' > /tmp/z.json
+<the desktop tool> batch /tmp/z.json --text      # through the batch verb, not the single-call one
+```
+
+- **Magnification comes from the size of the region**, and the output is capped near 1366x768. A region
+  123 points wide comes back 721 px across (~6x, crisp); a region spanning the whole desktop comes back
+  barely larger than the desktop frame and is no clearer. So shoot a control, a menu, a view - not the
+  window - and take the surrounding context from a separate, deliberate full-window shot.
+- **Crop before the zoom, never after.** Choosing the region in desktop coordinates is what earns the
+  resolution; cropping the returned file afterwards throws most of it away (a 1366x768 zoom cropped to
+  268x288 is worse than the same crop taken as a 118-point region).
+- **The region must lie inside the desktop.** Asking for a row below the last one returns nothing at all,
+  with no error to read - a missing file, not a complaint.
+- Send `zoom` **alone** in its own call and through the batch verb; asked of the single-call route it
+  silently answers with the whole desktop frame, which looks like success.
+- Read labels off the zoom, and never off a downsampled frame. A page was "corrected" from a nine-pixel
+  label that turned out to be read wrongly; the zoom showed the original text had been right all along.
+  When a picture and a page disagree, re-measure the picture before editing the page.
+
 Practical rules:
 
 - Capture the region you can justify. A full-window frame is what lets the reader locate a control; a
@@ -227,6 +261,10 @@ git status --short                      # only the paths of this batch
 - Capturing a view that was maximised by accident (the view's expand button left clicked).
 - Capturing a console that still holds an error line or a failed command.
 - Relying on an interface element "being visible" without having found it in the accessibility tree.
+- Publishing an image under a caption that describes another state. A picture of a layer's menu does not
+  belong where the text promises the menu of the display itself: restore the file that did, and give the new
+  one a name that says what it shows.
+- Taking a label, a value or a line of code from a downsampled frame and editing a page to match it.
 - Editing a generated file; typing into the editor believing one is talking to the command palette.
 
 ## Verifying an image without eyes
@@ -331,9 +369,15 @@ whole navigation state.
   application.** GAMA preferences do live in the user node of the Java runtime, which makes such an edit
   effective - and it is still the wrong tool: it bypasses the restart logic of `ThemeHelper`, it silently
   diverges from what a user sees, and it is easy to leave the machine in a state its owner did not choose.
-  Change appearance through `Support > Preferences` (note that `Follow the theme of the OS` wins over
-  `Theme to apply`: with follow enabled and a light system theme, the application is already light and
-  nothing needs changing).
+  Change appearance through the preferences of the product: **Support > Preferences** on Linux and
+  Windows, and on macOS the menu that carries the name of the product, **Settings...** (`Cmd+,`) - the
+  Support menu there holds Documentation, the extension commands and the update commands, but neither
+  Preferences nor About. Note that `Follow the theme of the OS` wins over `Theme to apply`: with follow
+  enabled and a light system theme, the application is already light and nothing needs changing. The
+  appearance of the editor is set in the **Theme** tab, whose two colour tables are independent of the
+  interface theme: a dark background typed into the *light* table yields a light application with an
+  unreadable editor, and **Revert to defaults** (which warns that a restart follows immediately) is the
+  way back.
 - **Do not reposition windows by enumerating untitled windows**: SWT/Eclipse keeps many invisible helper
   windows with an empty title and they all move together. Target the window whose ref you obtained from the
   accessibility tool, or set the geometry of the one window you actually opened.
