@@ -35,7 +35,7 @@ perspective included. They save a click plus a round of image analysis:
 
 | Keys | Effect |
 | --- | --- |
-| `Ctrl+P` | run or pause the frontmost experiment |
+| `Ctrl+P` | the product binds it to Run Experiment, but with the GAML editor in front on macOS it prints: the printing dialog answers "Cannot print: there are no printers available." Observe which command wins before telling a reader to use it |
 | `Ctrl+Shift+P` | one step of the frontmost experiment |
 | `Ctrl+R` | reload it (ignored while the modelling perspective is active, issue #2741) |
 | `Ctrl+Shift+R` | relaunch it (same restriction) |

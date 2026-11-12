@@ -710,3 +710,38 @@ Two files were left alone deliberately:
 
 The same rule that sent the architecture typos upstream applies to these: a generated page is corrected
 in its generator or in the annotated Java, and the wiki keeps only the note.
+
+
+## What the running application settled on 2026-11-12 (second half of the day)
+
+- The preferences were opened with `Cmd+,` from the menu that carries the name of the product. All eight
+  tabs were photographed at a legible size and seven are published with the page. The **Theme** tab had no
+  section in `Preferences.md` at all and has one now.
+- The editor was dark while the rest of the interface was light because the *light* colour table of the
+  Theme tab had been given a dark background (`47, 47, 47`) with a dark default text (`31, 35, 40`), and
+  the configuration field read `Custom` rather than the shipped `GAMA 2026`. **Revert to defaults** was
+  used, and the application asked, in its own words: "Do you want to revert all preferences to their
+  default values ? A restart of the platform will be performed immediately", with **No** and **Yes**.
+  That is the text the page must quote; it previously quoted another dialog's wording. After the restart
+  the editor is light and the configuration is `GAMA 2026` again.
+- Three labels the page had wrong are corrected: the seed field is **Default seed value (8 is undefined)**
+  (not 0); the editor font is a single string `AppleSystemUIFont-plain-11` (the 12-point font belongs to
+  `draw`, `Helvetica-plain-12`, on the Displays tab); and the **Advanced** tab shows the same five data
+  groups as **Data and Operators** (random numbers, GIS, CSV, JSON, dates), not the three groups about
+  untested features and safe optimisations that the older pictures showed.
+- The contextual menu of a model in the Models view is published. It offers Reveal in OS, Properties,
+  Imported by..., Open, Rename, Copy, Paste (greyed with an empty clipboard), Delete, Refresh, Clean and
+  update workspace..., Local history..., Export as playable model... It has **no entry that runs the
+  model**, which contradicts the sentences in the pages that send readers there to start a simulation.
+- `Cmd+P` does not run anything while the editor is in front: it prints, and macOS has no printer here.
+  The product does bind Ctrl+P to Run Experiment, so which command wins is a fact to observe, not to
+  assume; the reference says so now.
+- The file the editor opened is `/Users/across/.eclipse/<hash>/configuration/org.eclipse.osgi/29/0/.cp/models/Toy Models/Predator Prey/Lotka-Volterra (Simple).gaml`, while the navigator shows the same model under
+  **Demos > Predator Prey**. The configuration area keeps an **older extraction** of the models bundle
+  (`Toy Models` is the layout of earlier releases) and is consulted because `library.txt` points at a
+  `target/GAMA/models` directory that no longer exists. This is the situation **Clean and update
+  workspace...** exists for, and worth a sentence in the troubleshooting page.
+- Still not done: launching an experiment from the interface (the two controls tried do nothing), and so
+  the whole set of captures that need a running simulation: the Parameters, Console, Display, Monitors,
+  Inspector views, the Agents and Experiment menus, the Add Monitor entry, and the batch information bar
+  and parameters pane.

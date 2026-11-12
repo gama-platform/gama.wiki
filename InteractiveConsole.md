@@ -5,10 +5,10 @@ GAMA ships a view called _Interactive console_, recognisable to its `gaml>` prom
 
 ![The interactive console evaluating an expression and displaying the documentation of an operator.](resources/images/runningExperiments/interactive-console.png)
 
-The view is available from **Views > Show View...**. When it is attached to a running experiment, it prints a first line naming that experiment (`Interacting with simulation Simulation 0`); without any experiment it interacts with the platform itself (`Interacting with platform gama`). The reminder of the three available inputs - an expression to evaluate, `?keyword` to look up documentation, and the arrow keys to browse the history - is not printed in the view but given as a tooltip on the prompt line, and in the **Console help** entry of the menu of the view.
+The view is available from **Views > Show View...**. When it is attached to a running experiment, it prints a first line naming that experiment (`Interacting with simulation Simulation 0`); without any experiment it interacts with the platform itself (`Interacting with platform gama`). The view does not print the reminder of its three inputs (an expression to evaluate, `?keyword` to look up documentation, and the arrow keys to browse the history): it is given as a tooltip on the prompt line, and in the **Console help** entry of the menu of the view.
 
 <!-- SCREENSHOT NEEDED: resources/images/platformDocumentation/views_show_view_submenu.png
-     Shows: the Views menu open on "Show View..." with the submenu beside it: Console, Interactive Console, Server Console, Models, Navigation, Outline, Validation and Other... (Cmd+Shift+Q) - the last entry fully visible, not clipped.
+     Shows: the Views menu open on "Show View..." with the submenu beside it: Console, Interactive Console, Server Console, Models, Navigation, Outline, Validation and Other... (Cmd+Shift+Q), the last entry fully visible, not clipped.
      Why: the page sends the reader along this route; the route needs a legible picture.
      How: largest scaled resolution first; open Views, then hover Show View... so the submenu is drawn, capture both columns in one crop with margins, and place the frame inside the crop.
 -->
