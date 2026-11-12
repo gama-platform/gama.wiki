@@ -41,6 +41,11 @@ repository and out of the published set.
    (b) from that same capture, take a tight **crop** of the area of interest when the detail matters
    more than the context. A "zoom on a button with no context" image is only acceptable when the
    text already explains where that button is.
+   (a) is **the illustration**; (b) is a **companion** that may only be published next to it. A bare
+   menu, a bare toolbar strip, a bare view is never an illustration of a state, however sharp its
+   pixels: what a reader learns from a 222x316 picture of a context menu is that some menu exists.
+   When a page already has a whole-window picture, do not replace it with a crop of the same subject -
+   the crop is what was missing, not what was there.
 
 Name the file after what it shows (`navigator_categories.png`, `user_command_inside_expe.png`); the
 Markdown alt text describes the image, not the tool.
@@ -258,6 +263,12 @@ git status --short                      # only the paths of this batch
 ## Known defects not to repeat
 
 - Capturing with the navigator search filter still active (the tree shows a single branch).
+- Publishing the detail without the host. Three images were taken this way on 2026-11-12 (a context
+  menu at 222x316, a layer menu at 721x768, two toolbar strips 26 points tall), and all three were
+  withdrawn the same day: they were sharp, and useless. Two of them had also been written over older
+  whole-window pictures, which were blurrier but showed where the thing was.
+- Slicing the subject: a region that starts mid-toolbar or ends mid-menu. Frame the whole element with
+  a margin, including the bar it belongs to, and read the result before publishing.
 - Capturing a view that was maximised by accident (the view's expand button left clicked).
 - Capturing a console that still holds an error line or a failed command.
 - Relying on an interface element "being visible" without having found it in the accessibility tree.
