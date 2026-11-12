@@ -7,14 +7,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 408 |
-| images referenced by a page | 404 |
+| images referenced by a page | 403 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 4 |
-| SCREENSHOT NEEDED markers | 23 |
+| on disk, referenced by nothing | 5 |
+| SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 48 |
-| examined by a human or an agent | 106 |
-| still unchecked | 302 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 57 |
+| examined by a human or an agent | 121 |
+| still unchecked | 287 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -35,6 +35,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:14)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
+- `resources/images/installationAndLaunching/support_menu_check_updates.png`  (References/PlatformDocumentation/InstallationAndLaunching/Updating.md:14)
 - `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:46)
 - `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
@@ -45,6 +46,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 ## On disk, referenced by no page
 
 - `resources/images/installationAndLaunching/5.welcome_page.png`
+- `resources/images/installationAndLaunching/up1.menu_install.png`
 - `resources/images/preferences/pref_network_pane.png`
 - `resources/images/preferences/pref_open_mac.png`
 - `resources/images/preferences/pref_theme_pane.png`
@@ -203,21 +205,21 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 672x1112 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
-| `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
-| `resources/images/installationAndLaunching/up1.menu_install.png` | 1470x594 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up2.dialog_install.png` | 1940x1426 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up3.dialog_install_2.png` | 1940x1690 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up3.dialog_install_3.png` | 1940x1432 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up4.dialog_install_4_licence.png` | 1940x956 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up5.warning_install.png` | 1288x508 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
-| `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
+| `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | boete « About Gama » de « GAMA Platform - V1.8.0 » (copyrights jusqu'en 2019). Le bouton Installation Details y est bien montre mais le numero de version publie la capture |
+| `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | review | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | « Gama Installation Details » de 2015 (Windows, -product ms1.gama.application.product, runtime-time-gama1.7.Eclipse3_8_2.product, win32/x86_64, date du 6 novembre 2015). Les onglets et les deux boutons (Copy to Clipboard, View Error Log) correspondent encore a ce que decrit le texte, qui les nomme desormais ; la capture reste de 2015 |
+| `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Gama.ini du build macOS x86_64 de 2019 : equinox.launcher_1.5.300.v20190213-1655, launcher cocoa.macosx.x86_64_1.1.1000, -nl ${target.nl}, -noverify, -Xms256m/-Xmx2048m. Le build documente a gama-launcher.jar, launcher 1.2.1400 aarch64, -Xms4G/-Xmx16G, -Dosgi.requiredJavaVersion=25 et pas de -noverify : la capture montre aux lecteurs des lignes que leur fichier ne contient plus |
+| `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | delete | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Explorateur Windows de 2015 montrant un fichier `log` dans .metadata/.plugins/org.eclipse.ui.workbench/. Sur deux espaces de travail reels de cette release, ce dossier ne contient aucun `log` (dialog_settings.xml, workingsets.xml seulement) : le journal est .metadata/.log, qui existe la ou des erreurs ont ete enregistrees. L'image enseigne un chemin faux ; remplacee par la phrase correcte, a reprendre ou supprimer |
+| `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | « 212M of 2048M » avec l'icone corbeille : exactement les deux nombres et le bouton que decrit le paragraphe |
+| `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | menu application de GAMA 1.8 macOS (« Gama Platform » avec About Gama Platform, Preferences ⌘,, Services, Hide, Quit) sur un workbench 1.8 (menu Help, « Find model... », Library/Plugin/Test/User models). Sur le build installe, CFBundleName = « Gama » et l'entree About est contribuee dans menu:support (plugin.xml de gama.ui.shared) uniquement hors macOS. A reprendre sur 2026-11, macOS et Linux/Windows |
+| `resources/images/installationAndLaunching/up1.menu_install.png` | 1470x594 | delete | - | menu Help de GAMA 1.8 macOS (Check for updates, Install new plugins..., Installation details, Welcome page, Preferences) sur le navigateur 1.8. La barre de menus 2026-11 n'a pas de menu Help et ces entrees vivent dans Support. Retire de la page au profit d'un marqueur SCREENSHOT NEEDED ; orpheline jusqu'a decision du mainteneur |
+| `resources/images/installationAndLaunching/up2.dialog_install.png` | 1940x1426 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | premiere page du wizard Install (Available Software) : champ Work with, Add..., Manage..., Select All/Deselect All, les cinq cases d'options et « There is no site selected. » |
+| `resources/images/installationAndLaunching/up3.dialog_install_2.png` | 1940x1690 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | liste des features du noyau en version 1.7.0.201908120656 avec « Work with: ummisco.gama.product - http://updates.gama-platform.org » (http, ancien id de produit). La case « Group items by category » decochee et encadree illustre bien le conseil, mais tout le reste vient de 1.7 (2019) |
+| `resources/images/installationAndLaunching/up3.dialog_install_3.png` | 1940x1432 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Install Details (« Your original request has been modified ») avec les memes features 1.7.0.201908... et les id ummisco.gama.feature.* ; le mecanisme decrit par le texte est bon, les donnees non |
+| `resources/images/installationAndLaunching/up4.dialog_install_4_licence.png` | 1940x956 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Review Licenses, bouton radio « I accept the terms of the license agreements » encadre ; la liste des licences montre « [Enter License Description here.] », le libelle vide par defaut de p2 — a verifier sur la release documentee (anomalie produit, voir audit) |
+| `resources/images/installationAndLaunching/up5.warning_install.png` | 1288x508 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | boiete « Security Warning » : « Warning: You are installing software that contains unsigned content... », boutons **Install anyway / Details >> / Cancel**. Le texte disait « click OK » : ce bouton n'existe pas dans cette boite |
+| `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | « Software Updates : Would you like to restart Gama to apply the changes? » avec No / **Restart Now** ; le nom du produit y est « Gama », coherent avec le build installe |
+| `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | barre basse du panneau de preferences 2026-11 : Revert to default, **Advanced...** encadre, Import..., Export..., Cancel, Save ; les onglets Interface/Editors/Execution/Displays/Data and Operators |
+| `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Automatic Updates des preferences Eclipse : « Automatically find new updates and notify me » encadree, Update schedule (last check: never), Look for updates each time Gama is started, Download options, When updates are found, Directly show update wizard, **Apply and Close** encadre — chaque libelle correspond exactement aux chaines du paquet p2 installe |
 | `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | matches the sentence: Override high DPI scaling behavior checked, System selected |
 | `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | matches the sentence: properties, Compatibility tab, Change high DPI settings circled |
 | `resources/images/introduction/framework.png` | 320x183 | unchecked | Tutorials/LearnGAMLStepByStep/Introduction.md |  |

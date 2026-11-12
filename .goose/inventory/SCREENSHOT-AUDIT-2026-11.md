@@ -430,3 +430,29 @@ Anomalie deja signalee et confirmee ici : la contribution `Preferences` du menu 
 `visibleWhen` excluant macOS que `About GAMA...`. `Preferences.md` ecrit pourtant que « the entry is the
 same on every operating system ». Sur macOS l'entree passe par le menu application. A corriger a la
 prochaine passe sur cette page.
+
+
+## Revue `Updating.md` (2026-11-12)
+
+| affirmation du texte | verification | suite |
+|---|---|---|
+| « invoke the "Check for Updates" or "Install New Software..." menu commands in the **"Help" menu** » | `gama.ui.shared/plugin.xml` contribue dans `menu:support` les entrees **Check for updates...** (`gama.ui.update`), **Install third-party extensions...** (`gama.ui.install`), **Manage extensions...** (`gama.ui.details`) ; les commandes Eclipse `p2.ui.sdk.update`/`.install` sont bien declarees mais sous `menu:help`, que la barre 2026-11 n'a pas | la page nomme desormais les trois entrees Support, avec leurs vrais libelles (et le lien `InstallingPlugins.md`, deja revu, qui couvre `Manage extensions...` pour la desinstallation) |
+| « GAMA expects the user to enter ... `https://updates.gama-platform.org` » | `curl` sur le site : la racine repond 200 mais **404 sur `/artifacts.xml`** — c'est un listing Apache (`1.9.3/ 2025-06/ 2025.6.4/ 2026-06/ experimental/ graphical_modeling/ plugin/ plugins/`) ; les vrais sites p2 sont les dossiers de release (`2026-06/` et `0.0.0/` portent `content.xml`, `artifacts.xml`, `content.jar`, `artifacts.jar`) | la page explique la distinction et donne la forme complete ; elle signale aussi que les builds `SNAPSHOT` se rattachent a `0.0.0/`, l'adresse que porte le `feature.xml` installe |
+| « this address is built inside GAMA » (le menu deroulant le contiendrait) | le seul site codé en dur dans le produit est `updates.gama-platform.org/plugin/2026-06/`, dans `InstallExtensionsContribution.class` — c'est le site des **extensions communaute**, pas celui du noyau | phrase retiree ; la page renvoie vers **Install GAMA extensions...** pour ce site, comme `InstallingPlugins.md` |
+| « you can dismiss [the warning] by clicking **OK** » | `up5.warning_install.png` montre « Security Warning » avec **Install anyway / Details >> / Cancel** ; la chaine embarquee `ServiceUI_unsigned_message` dit « ...Continue with the installation? » | texte aligne sur les vrais boutons ; « Details >> » nomme bien les plugins non signes |
+| « select "Restart now" » | `up6.install_restart.png` : « Software Updates — Would you like to restart Gama to apply the changes? », **No / Restart Now** | confirme, legende ecrite |
+| la page Automatic Updates | les chaines du paquet `p2.ui.sdk.scheduler` installe donnent mot pour mot « Automatically &find new updates and notify me », « Look for updates each time {0} is started », « Look for updates on the following schedule: », « Update schedule (last check: {0}) », « Search for updates and notify me when they are available », « Download new updates automatically and notify me when ready to install them », « Notify me once about updates », « Remind me about updates every: » (30 minutes / Hour / 4 Hours), « &Directly show update wizard », et le titre « Updates Available » + « Updates are available. Click here to review and install them. » | paragraphe reecrit avec ces libelles ; la phrase finale (« continuously support you ») remplacee par le comportement reel de la notification |
+| « a summary page will appear » | `up3.dialog_install_3.png` : titre reel **« Install Details »**, message « Your original request has been modified. See the details. », et dans les details « "X" is already installed, so an update will be performed instead » | nomme dans le texte |
+
+Images : neuf references, huit fichiers, tous ouverts. Trois sont des captures de **GAMA 1.7 (aout 2019)**
+(features `1.7.0.201908120656`, id `ummisco.gama.feature.*`, `Work with: ummisco.gama.product -
+http://updates.gama-platform.org` en http) ; une est le **menu Help de 1.8** et a ete retiree de la page au
+profit d'un marqueur. Cinq sont justes, dont deux dans le style de annotations 2026-11 (cadres rouges) :
+la page Automatic Updates et le bouton Advanced...
+
+### Anomalie produit ajoutee a la liste
+
+Le wizard de licences affiche, parmi les licences a accepter, une entree nommee
+**« [Enter License Description here.] »** — le libelle vide par defaut de p2, signe qu'une feature est
+publiee sans description de licence. Vu sur une capture de 1.7 ; a confirmer sur la release documentee avant
+de le signaler aux developpeurs (cosmetique, mais le lecteur qui suit la page tombe dessus).
