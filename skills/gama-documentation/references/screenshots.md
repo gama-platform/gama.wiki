@@ -111,7 +111,7 @@ that produces it, and say in the caption which state is shown.
    ```gaml
    experiment Demo target: sim {
       init {
-         do gama.pref_monitors_in_parameters <- true;
+         gama.pref_monitors_in_parameters <- true;
       }
    }
    ```

@@ -57,7 +57,7 @@ Ne déduis jamais un fait de ce que « GAMA devrait faire » ni de la documentat
 ## Règles non négociables (le détail est dans le skill, applique-le)
 
 - **Réglages par défaut** sur toutes les captures ; pour un seul réglage non par défaut sans rien casser,
-  **l'affectation GAML** `do gama.pref_x <- value;` dans l'`init` (restaurée à la fermeture de l'expérience).
+  **l'affectation GAML** `gama.pref_x <- value;` (sans `do` : la forme prefixee par `do` est refusee a la compilation, verifie sur `pref_shapefiles_in_memory` et `pref_parallel_simulations_all`) dans l'`init` (restaurée à la fermeture de l'expérience).
 - **Toute route décrite dans le texte est une illustration due** : le menu ouvert, puis la boîte de dialogue
   avec le champ cité.
 - **Regarde chaque image** avant publication (tu as la vision) : crude, après rognage, après chaque passe
