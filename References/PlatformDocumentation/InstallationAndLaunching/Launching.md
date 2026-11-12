@@ -22,17 +22,19 @@ GAMA can also be started in two other ways:
 ## Choosing a Workspace
 Past the splash screen, GAMA will ask you to choose a workspace in which to store your models and their associated data and settings. The workspace can be any folder in your filesystem on which you have read/write privileges. The dialog offers a `GAMA Workspace` field, which you can type into or fill with `Browse...`, a `Remember` checkbox, and a `Clone existing workspace` button that copies the content of another workspace into the one you are choosing. If you want GAMA to remember your choice next time you run it (it can be handy if you run Gama from the command line), check that box. If this dialog does not show up when launching GAMA, it probably means that you inherit from an older workspace used with a previous GAMA version (and still "remembered").
 
-![The GAMA Models Workspace dialog: the GAMA Workspace field, the Remember checkbox, Browse..., Clone existing workspace, Cancel and OK.](resources/images/installationAndLaunching/1.workspace_choice.png)
+![The GAMA Models Workspace dialog, as captured on GAMA 1.8: the GAMA Workspace field, the Remember checkbox, Browse..., Cancel and OK.](resources/images/installationAndLaunching/1.workspace_choice.png)
 
-You can enter its address or browse your filesystem using the appropriate button. If the folder already exists, it will be reused (after a warning if it is not already a workspace). If not, it will be created. It is always a good idea, when you launch a new version of GAMA for the first time, to create a new workspace. You will then, later, be able to [import your existing models](ImportingModels) into it. Failing to do so might lead to odd errors in the various validation processes.
+The dialog the current release opens is titled **GAMA Models Workspace**. It says "Choose a Workspace to store your models, settings, etc.", offers one field labelled "GAMA Workspace" with a menu of the recently used locations, a **Remember** check box, a **Browse...** button, and **Cancel** and **OK** - there is no option there to clone another workspace.
+
+You can enter its address or browse your filesystem using the appropriate button. A workspace is a folder GAMA marks with a `.gama_application_workspace` directory; pointing GAMA at a folder that exists but carries no such marker brings up a dialog titled **New Workspace**, which names the directory it looked for and asks "Would you like to use it anyway ?" with **No** and **Yes** - answering No leaves the choice open. It is always a good idea, when you launch a new version of GAMA for the first time, to create a new workspace. You will then, later, be able to [import your existing models](ImportingModels) into it. Failing to do so might lead to odd errors in the various validation processes.
 
 When you try to choose a workspace used with a previous version of GAMA, the dialog titled "Different version of the models library" asks whether to proceed anyway; answering No leaves the workspace alone and lets you pick another one.
 
 ![The "Different version of the models library" message, with its No and Yes buttons.](resources/images/installationAndLaunching/2.workspace_choice3.png)
 
-Choosing a folder that does not exist brings up the "New Directory" dialog, which names the folder and asks whether to create a new workspace there. Answer Yes: the folder is created and becomes the GAMA workspace.
+Answering OK with a folder that does not exist yet raises the same kind of confirmation, which names the folder and asks whether to create the workspace there; answering Yes creates it and GAMA opens on it.
 
-![The "New Directory" message offering to create /Path/to/your/workspace, with its No and Yes buttons.](resources/images/installationAndLaunching/2.workspace_choice2.png)
+![A workspace confirmation raised from the chooser, with its No and Yes buttons.](resources/images/installationAndLaunching/2.workspace_choice2.png)
 
 ## Welcome Page
 As soon as the workspace is created, GAMA will open and you will be presented with its **first window**. GAMA is based on [Eclipse](https://www.eclipse.org) and reuses most of its visual metaphors for organizing the work of the modeler. The main window is then composed of several **parts**, which can be **views** or **editors**, and are organized in a **perspective**. GAMA proposes 2 main perspectives: _Modeling_, dedicated to the creation of models, and _Simulation_, dedicated to their execution and exploration.
