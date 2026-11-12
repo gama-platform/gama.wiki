@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 413 |
-| images referenced by a page | 409 |
+| images on disk | 414 |
+| images referenced by a page | 410 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 4 |
 | SCREENSHOT NEEDED markers | 26 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 0 |
 | examined by a human or an agent | 0 |
-| still unchecked | 413 |
+| still unchecked | 414 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -350,6 +350,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/built-in_shape.png` | 1950x838 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
+| `resources/images/runningExperiments/display_layer_actions.png` | 721x768 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1500x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |

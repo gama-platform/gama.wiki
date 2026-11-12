@@ -39,6 +39,8 @@ In addition to these commands, the contextual menu of a display provides three m
 
 The same menu also offers a "World" submenu and lists one entry per layer of the display ("Image layer: terrain", "Agents layer: Grid", "Species layer: ant" on the model shown below), each with its own submenu.
 
+![The menu a layer answers with, opened from the arrow at the end of the display's toolbar: Actions, with Hide, Transparency (a submenu), Properties, Save history..., and Agents (a submenu).](resources/images/runningExperiments/display_layer_actions.png)
+
 ![The contextual menu of a display: Presentation, World, and the layers of the display; the Presentation submenu is open on Toggle overlay, Toggle toolbar and Background.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
 When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
