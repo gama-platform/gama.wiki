@@ -279,10 +279,6 @@ Confirmations that can come after it, both with **No** and **Yes**:
 
 - **New Workspace** - "The directory '<path>/.gama_application_workspace' exists but is not identified
   as a GAMA workspace. Would you like to use it anyway ?"
-- **Corrupted workspace** - "The workspace appears to be corrupted (due to a previous crash) or it is
-  currently used by another instance of the platform. Would you like GAMA to clean it ?", with a
-  **Don't ask again (can be changed in the preferences)** check box. The default button is Yes.
-
 A workspace GAMA accepts contains `.metadata` and a `.gama_application_workspace` marker directory.
 On a workspace created by GAMA itself the workbench opens on the empty-editor hint ("Select a model in
 the navigator, create a new model file or consult the documentation to get started !", with Show Key

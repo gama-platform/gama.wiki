@@ -11,7 +11,11 @@ Three sources can give a value to a preference, and this is the order in which t
 ### Preferences panel
 To open the preferences of GAMA, use the **Support** menu on Linux and Windows; on macOS the system takes that entry out of the Support menu and places it in the menu that carries the name of the product, next to the apple, under the name **Settings...** (`Cmd+,`). Whichever you use, you reach the same view: GAMA ships its own preference view, which is not the Eclipse "Window > Preferences" dialog - the Eclipse preferences remain reachable from the **Advanced...** button at the bottom of that view.
 
-![On macOS the preferences open from "Settings..." in the application menu; the Support menu holds neither that entry nor About.](resources/images/platformDocumentation/gama_app_menu_macos.png)
+<!-- SCREENSHOT NEEDED: resources/images/platformDocumentation/gama_app_menu_macos.png
+     Shows: the menu that carries the name of the product, open, with "Settings..." (Cmd+,) and "About Gama" readable and inside the frame.
+     Why: the sentence routes macOS readers to that menu; it must be shown, and the picture has to be legible at the size the menu really occupies.
+     How: largest scaled resolution first; reveal the menu bar, open the application menu, capture, crop with a margin, frame the two entries from inside the crop.
+-->
 
 <!-- SCREENSHOT NEEDED: resources/images/preferences/pref_open_support_menu.png
      Shows: the Support menu opened on Linux or Windows with the "Preferences" entry, the route the

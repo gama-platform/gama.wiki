@@ -584,13 +584,28 @@ What they settle, and what they contradict:
 | Launching.md: the workspace chooser offers "Clone existing workspace" | the dialog offers the GAMA Workspace combo, Remember, Browse..., Cancel, OK - no clone control | caption attributes the control to the 1.8 picture; the current dialog is described |
 | Launching.md: "GAMA will display a Welcome page" on a first launch | on a workspace GAMA created itself, the workbench opened on the empty-editor hint; no welcome page appeared | left open: the page may depend on the startup preference for the Welcome page; not asserted either way until observed with that preference on |
 
-New product behaviour recorded rather than documented, because a reader will meet it: the **New
-Workspace** confirmation naming `.gama_application_workspace`, and the **Corrupted workspace**
-confirmation ("due to a previous crash ... or it is currently used by another instance of the
-platform. Would you like GAMA to clean it ?") with a "Don't ask again (can be changed in the
-preferences)" box. Both appear with No/Yes, Yes default.
+The **New Workspace** confirmation names the `.gama_application_workspace` marker directory and asks
+"Would you like to use it anyway ?" with No and Yes, Yes default.
 
 Still owed from this application: the **File** and **Search** menus (the click kept landing after the
 menu closed), every menu of a **running experiment** (Experiment, Agents, the Views entries guarded by
 "simulation ready", Add Monitor), the Preferences view's panes, the welcome page with its opening
 preference on, and the batch/inspection states that need an experiment on screen.
+
+
+## The four menu captures were withdrawn (2026-11-12)
+
+They were published after being looked at rather than read, and they failed the review the rule asks
+for: the desktop was running a "larger text" scaled preset (1186x768 points on a 2880x1864 Retina
+panel) and the tool captures in points, so menu text came out blurry; and the red frames were placed
+by arithmetic instead of on the crop, clipping the menu titles and the last submenu entry
+("Other... Cmd+Shift+Q"). All four images are removed and their markers restored.
+
+The prose corrections they accompanied stand, because they rest on the control tree: the preferences
+and the About dialog are in the application menu on macOS ("Settings..." Cmd+,), not in Support; the
+Views menu offers Show View... and carries Add Monitor only while a simulation runs; Show View...
+lists Console, Interactive Console, Server Console, Models, Navigation, Outline, Validation, Other...
+
+Before any of these is shot again: raise the display to its largest scaled resolution, capture, then
+verify the finished file by reading its text at 1:1 - a capture whose labels cannot be read is not
+published. Frames go inside the crop, with a margin, and no item may be cut.
