@@ -6,7 +6,7 @@ Since an error lying in the code is likely to be raised by several agents at onc
 
     1 occurence in ant_grid6356 at cycle 0:  Division by zero
 
-Unfolding the entry lists the statements that led to it, from the failing expression down to the `init` or `step` block that reached it, each line prefixed by its depth in that path. Clicking one of these lines opens the model and highlights the corresponding statement - the behaviour the "Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown" preference controls.
+Unfolding the entry lists the statements that led to it, from the failing expression down to the `init` or `step` block that reached it, each line prefixed by its depth in that path. Clicking one of these lines opens the model and highlights the corresponding statement, which is the behaviour the "Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown" preference controls.
 
 ![The Errors view, unfolded, for an arithmetic error: the header names the agent and the cycle, "Division by zero" is written in red, and the list below gives the statements that led to it.](resources/images/runningExperiments/errors_view_div0.png)
 

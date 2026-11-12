@@ -27,7 +27,7 @@ GAMA expects the user to enter a so-called _update site_: the address of the fol
 https://updates.gama-platform.org/2026-06/
 ```
 
-The root of the server is not itself a site - it holds no `artifacts.xml` and simply lists the folders that do (`1.9.3/`, `2025-06/`, `2025.6.4/`, `2026-06/`, `experimental/`, `graphical_modeling/`, and the community `plugin/` tree), so typing the bare domain finds nothing. A build that carries `SNAPSHOT` in its version numbers itself against `0.0.0/`, which is the address its own features name. The community plugins sit under `https://updates.gama-platform.org/plugin/<baseline>` and do not belong here: they are installed from the **Install GAMA extensions...** submenu, as [the plugins page](InstallingPlugins) explains.
+The root of the server is not itself a site: it holds no `artifacts.xml` and simply lists the folders that do (`1.9.3/`, `2025-06/`, `2025.6.4/`, `2026-06/`, `experimental/`, `graphical_modeling/`, and the community `plugin/` tree), so typing the bare domain finds nothing. A build that carries `SNAPSHOT` in its version numbers itself against `0.0.0/`, which is the address its own features name. The community plugins sit under `https://updates.gama-platform.org/plugin/<baseline>` and do not belong here: they are installed from the **Install GAMA extensions...** submenu, as [the plugins page](InstallingPlugins) explains.
 
 GAMA then scans the site, looking both for new plugins of the GAMA kernel and updates to existing plugins. The list available in your installation will, of course, be different from the one displayed here.
 
@@ -54,7 +54,7 @@ Once the plugins are installed, GAMA asks whether it should restart. It is alway
 ![The Software Updates dialog asking whether to restart Gama to apply the changes, with No and Restart Now.](resources/images/installationAndLaunching/up6.install_restart.png)
 
 ## Automatic Update
-GAMA can watch the update sites for you and tell you when something newer is available. To set this up, [open the preferences of GAMA](Preferences) and press the "Advanced..." button at the bottom of the panel, which gives access to the underlying Eclipse preferences.
+GAMA can watch the update sites for you and tell you when something newer is available. To set this up, [open the preferences of GAMA](Preferences) and press the "Advanced..." button at the bottom of the panel. It opens the settings GAMA inherits from the workbench it is built on: the general look of the application, its keys, and the software it has installed with the sites it is updated from. They concern GAMA itself rather than your models, and are mostly of use when developing the platform or one of its plugins.
 
 ![The bottom bar of the preferences panel, with the "Advanced..." button circled.](resources/images/installationAndLaunching/up7.open_advanced.png)
 

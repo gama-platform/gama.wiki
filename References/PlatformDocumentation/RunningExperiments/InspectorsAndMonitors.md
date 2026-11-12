@@ -9,7 +9,7 @@ GAMA offers as well a tool to follow the value of a specific expression: monitor
 
 ## Agent Browser
 
-The browser provides information about all - or a selection of - the agents of a species. It is opened from the **Agents** menu, through the submenu of the simulation, one entry per species: "Population of prey" offers "Browse prey population...".
+The browser provides information about all the agents of a species, or about a selection of them. It is opened from the **Agents** menu, through the submenu of the simulation, one entry per species: "Population of prey" offers "Browse prey population...".
 
 ![The Agents menu, opened on the population of a species, with the entry that browses it.](resources/images/runningExperiments/inspectMonitor_browse_menu.png)
 
@@ -42,7 +42,7 @@ Monitors let the user follow the value of a GAML expression. The two first ones 
 
 A monitor can be defined inside a model (see [this page](DefiningMonitorsAndInspectors)) or through the interface.
 
-To define one in the interface, first make sure the Monitors view is open: the **Views** menu holds **Show View...**, which lists the views available at that moment. Then choose **Add Monitor** in the **Views** menu - the entry is only offered while a simulation is running - or click the corresponding icon in the toolbar of the Monitors view, and give the monitor a title and the expression to monitor. The expression is compiled as it is written: as long as the field is surrounded by a red rectangle, it is incorrect. When the surrounding becomes green, GAMA has accepted the expression and its value is displayed in the monitor.
+To define one in the interface, first make sure the Monitors view is open: the **Views** menu holds **Show View...**, which lists the views available at that moment. Then choose **Add Monitor** in the **Views** menu (the entry is offered only while a simulation is running) or click the corresponding icon in the toolbar of the Monitors view, and give the monitor a title and the expression to monitor. The expression is compiled as it is written: as long as the field is surrounded by a red rectangle, it is incorrect. When the surrounding becomes green, GAMA has accepted the expression and its value is displayed in the monitor.
 
 ![Addition of a monitor: the Views menu open on Add Monitor, and, at the far right of the frame, the Monitors view with its own toolbar. The menu bar of this picture still carries a Help menu.](resources/images/runningExperiments/inspectMonitor_add_monitor.png)
 

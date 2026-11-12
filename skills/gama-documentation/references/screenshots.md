@@ -78,13 +78,13 @@ it will be wrong for the reader. When the image must stay comparable from one bu
 1. `Support > Preferences` (there is no `Window` or `Help` menu entry).
 2. Press **Revert to defaults** in the bottom bar. The view asks
    "Do you want to revert all preferences to their default values ? A restart of the platform will be
-   performed immediately" — confirm; GAMA restarts and reopens the workspace selector.
+   performed immediately". Confirm; GAMA restarts and reopens the workspace selector.
 3. Re-enter the capture workspace in the "GAMA Models Workspace" dialog (leave **Remember** unchecked so
    the user's own last workspace is not disturbed) and confirm any "the workspace appears to be
    corrupted" prompt: cleaning touches only the workspace metadata.
 
 The view's bottom bar also holds **Advanced...** (the preferences inherited from Eclipse),
-**Import...** and **Export to GAML / Export to preferences** — the last one is a cheap way to leave a
+**Import...** and **Export to GAML / Export to preferences**. The last one is a cheap way to leave a
 readable trace of the exact set of values a campaign of captures was made with.
 
 Before clicking through a menu to reach a state, check the [table of verified shortcuts](interface-state.md#keyboard-shortcuts-worth-using-instead-of-clicking):
@@ -134,7 +134,7 @@ that produces it, and say in the caption which state is shown.
    edit and a restart.
 4. **The view's own `...` menu**, for what the preference view does not expose at all: the navigator
    toggles `Metadata`, `Hidden files`, `Model elements`, `Plugin`, `Modification date` and `Only titles`
-   are hidden preferences (`.hidden()` in the source) reachable only there — `Model elements` is the one
+   are hidden preferences (`.hidden()` in the source) reachable only there; `Model elements` is the one
    that adds the `Contents` node to a model, so a capture of that node needs it, and the caption must
    then say the box was ticked. That control is icon-only and invisible to accessibility, so it takes a
    measured pixel click.
@@ -187,4 +187,4 @@ A screenshot is an argument, not a view. Three rules decide whether it is usable
 
 Name the file after what it shows, and make the caption say what the image proves. If the annotation
 would have to be invented because the interface does not show the claimed link, the text is the
-thing to fix — record it in the audit document rather than staging a misleading picture.
+thing to fix: record it in the audit document rather than staging a misleading picture.

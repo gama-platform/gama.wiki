@@ -36,7 +36,7 @@ A GitHub account with an active Copilot subscription is required, together with 
 
 ### The models provided by a plugin
 
-Plugins that extend GAMA usually ship example models. They appear in the [navigator](NavigatingWorkspace) under the category they are shipped in (`models/<Category>` inside the plugin, `Library` otherwise) — there is no separate `Plugin models` node any more. If they do not show up, use **Clean and update workspace...** from the contextual menu of a category to relink the library to the current installation.
+Plugins that extend GAMA usually ship example models. They appear in the [navigator](NavigatingWorkspace) under the category they are shipped in (`models/<Category>` inside the plugin, `Library` otherwise); there is no separate `Plugin models` node any more. If they do not show up, use **Clean and update workspace...** from the contextual menu of a category to relink the library to the current installation.
 
 ## Installing a plugin from any update site
 
@@ -76,13 +76,13 @@ Nothing happens before you press **Next >**: the button stays greyed while no fe
      When the image is added, replace this comment with: ![The licences to accept before installing.](resources/images/installationAndLaunching/installPlugin_licences_current.png)
 -->
 
-If the resolution fails — a dependency published on another site, a plugin demanding another Java environment — the wizard says so on that first page and **Finish** never becomes available: nothing is half-installed. Two messages of this path are worth recognising: "Please finish the current software installation or update before installing plugins." (a second installation was started while one was pending) and "The update site no longer publishes <plugin> <version>. Refresh the list and try again." (the catalogue shown in the menu is older than the site; use **Refresh extension list**).
+If the resolution fails (a dependency published on another site, a plugin asking for another Java environment), the wizard says so on that first page and **Finish** never becomes available: nothing is half-installed. Two messages of this path are worth recognising: "Please finish the current software installation or update before installing plugins." (a second installation was started while one was pending) and "The update site no longer publishes <plugin> <version>. Refresh the list and try again." (the catalogue shown in the menu is older than the site; use **Refresh extension list**).
 
 ### Removing or updating a plugin
 
 **Support > Manage extensions...** opens the *Gama Installation Details* window. Its **Installed Software** tab lists everything the current installation contains, with the version and the identifier p2 knows it by, and gives four buttons at the bottom:
 
-* **Uninstall...** removes the selected feature. The button is greyed while nothing is selected, which is the state in the picture below: click a row first. A page then lists what will be taken out — the plugin and the features that depended on it — and **Finish** performs the removal, followed by the offer to restart.
+* **Uninstall...** removes the selected feature. The button is greyed while nothing is selected, which is the state in the picture below: click a row first. A page then lists what will be taken out, that is the plugin and the features that depended on it, and **Finish** performs the removal, followed by the offer to restart.
 * **Update...** does the same in the other direction for a selected feature whose site publishes a newer version.
 * **Properties** shows, for the selection, the properties p2 recorded at install time.
 * **Close** leaves everything untouched.

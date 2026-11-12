@@ -1,6 +1,6 @@
 # Platform
 
-GAMA is a single application, built on the RCP architecture provided by [Eclipse](https://www.eclipse.org). That application is called the _**platform**_, and within it a modeler carries out, without installing anything else, most of the work of modeling and simulation: [editing models](EditingModels) in an editor that validates them as they are written, then [simulating, visualizing and exploring them](RunningExperiments) with the views the same application provides.
+GAMA is a single application, built on [Eclipse](https://www.eclipse.org), the open-source environment that provides its windows, its views and its editors. That application is called the _**platform**_, and within it a modeler carries out, without installing anything else, most of the work of modeling and simulation: [editing models](EditingModels) in an editor that validates them as they are written, then [simulating, visualizing and exploring them](RunningExperiments) with the views the same application provides.
 
 The documentation of the platform follows the tasks a modeler has to complete, in the order in which they come, rather than the menus of the interface: get the application, find a model, edit it, run it, read what it produces, and change what it shows when it does not show what was wanted.
 

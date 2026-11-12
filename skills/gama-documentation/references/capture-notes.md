@@ -1,7 +1,7 @@
 # Capture workstation notes
 
 Dated operational evidence from the GAMA 2026-11 capture campaigns: what the tools really do when driving
-the product. It is not a command reference — the commands are in [portable tools](portable-tools.md) and the
+the product. It is not a command reference: the commands are in [portable tools](portable-tools.md) and the
 workflow in [screenshots](screenshots.md). Load this file when producing illustrations.
 
 The notes come from **one** workstation. Anything that concerns the window system, the pointer, the

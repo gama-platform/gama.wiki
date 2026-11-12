@@ -51,7 +51,7 @@ a model that uses it (directly or through `machine_time`-based dates) is not rep
 
 `platform` declares a single action, `send`, which takes one mandatory argument (`message`) and forwards its value to the clients connected to the headless server as a simulation output. It is meant for the remote drivers of a simulation (the Python and TypeScript clients), not for communication between agents: for that, agents exchange messages through the network or FIPA skills.
 
-It only works while the experiment is driven by a server (started with `-socket`, see [HeadlessServer](HeadlessServer)): the action looks up the socket of the current server configuration and, when there is none, prints `No socket found, maybe the client is already disconnected. Unable to send message: …` as a debug trace and returns without raising an error — calling it from an ordinary GUI experiment therefore appears to do nothing. The Java method behind it also takes a message type (`MessageType`, defaulting to `SimulationOutput`), but that argument is not exposed to GAML: `message` is the only one the action declares.
+It only works while the experiment is driven by a server (started with `-socket`, see [HeadlessServer](HeadlessServer)): the action looks up the socket of the current server configuration and, when there is none, prints `No socket found, maybe the client is already disconnected. Unable to send message: …` as a debug trace and returns without raising an error, so calling it from an ordinary GUI experiment appears to do nothing. The Java method behind it also takes a message type (`MessageType`, defaulting to `SimulationOutput`), but that argument is not exposed to GAML: `message` is the only one the action declares.
 
 ## What is not part of GAML
 

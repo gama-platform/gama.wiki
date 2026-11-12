@@ -53,7 +53,7 @@ If it is first launched in the headless mode, GAMA will be damaged and the insta
 
 ### Detached displays "vanish" when moved to a secondary monitor (see #3670)
 
-This is a known bug in Eclipse as well, only on macOS. The only workaround consists in (1) detaching the display as usual on the same monitor as GAMA; (2) pressing `F3` (Mission Control) to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
+The bug comes from the workbench GAMA is built on and shows on macOS only. The only workaround consists in (1) detaching the display as usual on the same monitor as GAMA; (2) pressing `F3` (Mission Control) to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
 
 ## On Windows
 
@@ -69,7 +69,7 @@ For high-DPI screens, it is possible to observe an offset in 2D displays (not ce
 
 ### General display problems (blurry icons, strange experiment displays, dark icons, blurry text, different appearance on second screen etc.)
 
-On some computers, a whole family of display problems has been observed - blurry icons, dark icons, unreadable text, an experiment display that does not look like anyone else's, a different appearance on the second screen. They are hard to reproduce because they depend on a specific mix of hardware and software. Two settings are worth acting on: the high DPI settings of the program, and the scaling ratio of Windows.
+On some computers, a whole family of display problems has been observed: blurry icons, dark icons, unreadable text, an experiment display that does not look like anyone else's, a different appearance on the second screen. They are hard to reproduce because they depend on a specific mix of hardware and software. Two settings are worth acting on: the high DPI settings of the program, and the scaling ratio of Windows.
 
 #### High DPI settings
 

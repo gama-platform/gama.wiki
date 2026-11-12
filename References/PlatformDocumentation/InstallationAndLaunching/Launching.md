@@ -24,9 +24,9 @@ Past the splash screen, GAMA will ask you to choose a workspace in which to stor
 
 ![The GAMA Models Workspace dialog, as captured on GAMA 1.8: the GAMA Workspace field, the Remember checkbox, Browse..., Cancel and OK.](resources/images/installationAndLaunching/1.workspace_choice.png)
 
-The dialog the current release opens is titled **GAMA Models Workspace**. It says "Choose a Workspace to store your models, settings, etc.", offers one field labelled "GAMA Workspace" with a menu of the recently used locations, a **Remember** check box, a **Browse...** button, and **Cancel** and **OK** - there is no option there to clone another workspace.
+The dialog the current release opens is titled **GAMA Models Workspace**. It says "Choose a Workspace to store your models, settings, etc.", offers one field labelled "GAMA Workspace" with a menu of the recently used locations, a **Remember** check box, a **Browse...** button, and **Cancel** and **OK**. It offers no option to clone another workspace.
 
-You can enter its address or browse your filesystem using the appropriate button. A workspace is a folder GAMA marks with a `.gama_application_workspace` directory; pointing GAMA at a folder that exists but carries no such marker brings up a dialog titled **New Workspace**, which names the directory it looked for and asks "Would you like to use it anyway ?" with **No** and **Yes** - answering No leaves the choice open. It is always a good idea, when you launch a new version of GAMA for the first time, to create a new workspace. You will then, later, be able to [import your existing models](ImportingModels) into it. Failing to do so might lead to odd errors in the various validation processes.
+You can enter its address or browse your filesystem using the appropriate button. A workspace is a folder GAMA marks with a `.gama_application_workspace` directory; pointing GAMA at a folder that exists but carries no such marker brings up a dialog titled **New Workspace**, which names the directory it looked for and asks "Would you like to use it anyway ?" with **No** and **Yes**; answering No leaves the choice open. It is always a good idea, when you launch a new version of GAMA for the first time, to create a new workspace. You will then, later, be able to [import your existing models](ImportingModels) into it. Failing to do so might lead to odd errors in the various validation processes.
 
 When you try to choose a workspace used with a previous version of GAMA, the dialog titled "Different version of the models library" asks whether to proceed anyway; answering No leaves the workspace alone and lets you pick another one.
 
@@ -37,7 +37,7 @@ Answering OK with a folder that does not exist yet raises the same kind of confi
 ![A workspace confirmation raised from the chooser, with its No and Yes buttons.](resources/images/installationAndLaunching/2.workspace_choice2.png)
 
 ## Welcome Page
-As soon as the workspace is created, GAMA will open and you will be presented with its **first window**. GAMA is based on [Eclipse](https://www.eclipse.org) and reuses most of its visual metaphors for organizing the work of the modeler. The main window is then composed of several **parts**, which can be **views** or **editors**, and are organized in a **perspective**. GAMA proposes 2 main perspectives: _Modeling_, dedicated to the creation of models, and _Simulation_, dedicated to their execution and exploration.
+As soon as the workspace is created, GAMA will open and you will be presented with its **first window**. GAMA reuses the visual metaphors of [Eclipse](https://www.eclipse.org), the open-source workbench it is built on, for organizing the work of the modeler. The main window is then composed of several **parts**, which can be **views** or **editors**, and are organized in a **perspective**. GAMA proposes 2 main perspectives: _Modeling_, dedicated to the creation of models, and _Simulation_, dedicated to their execution and exploration.
 
 The default perspective in which GAMA opens is _Modeling_. It is composed of a central area where [GAML editors](GamlEditorGeneralities) are displayed, which is surrounded by the [Models view](NavigatingWorkspace) on the left-hand side of the window, an Outline view (linked with the open editor), the Validation view, which indicates errors and warnings present in the models stored in the workspace, and an interactive console, which allows the modeler to try some expressions and get an immediate result.
 
@@ -47,7 +47,7 @@ In the absence of previously open models, GAMA will display a _Welcome page_ (ac
 
 <!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/welcome_page_2026_11.png
      Shows: the welcome page of the release being documented, in the editor area, with its four links
-       visible - Website, Documentation, Tutorials and the user group. Those are the links named by the
+       visible: Website, Documentation, Tutorials and the user group. Those are the links named by the
        sentence above, taken from the page shipped with the product
        (gama.ui.shared/welcome/light/welcome.html); the light and dark variants do not use the same label
        for the last one ("User group" against "Newsgroup"), which the capture should settle.

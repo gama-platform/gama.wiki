@@ -51,7 +51,7 @@ The file can be found in the `headless` directory located inside the [GAMA's ins
 bash gama-headless.sh samples/predatorPrey.xml outputHeadLess
 ```
 
-As specified in **predatorPrey.xml**, this command runs the prey - predator model for 1000 steps and record a screenshot of the main display every 5 steps. The screenshots are recorded in the directory `outputHeadLess` (under the GAMA root folder).
+As specified in **predatorPrey.xml**, this command runs the predator and prey model for 1000 steps and record a screenshot of the main display every 5 steps. The screenshots are recorded in the directory `outputHeadLess` (under the GAMA root folder).
 
 The script looks for the launcher and the configuration **relative to its own folder**, so it must be run from `GAMA/headless`. Without a parameter file it prints the help. Unless `-ws` is given, it runs in a **temporary workspace that is deleted when the command ends** (after the log has been printed, should the run have failed): pass `-ws` to keep the results and the markers of the run. See [RunningHeadless](RunningHeadless) for the direct Java invocation and for the description of the XML files.
 

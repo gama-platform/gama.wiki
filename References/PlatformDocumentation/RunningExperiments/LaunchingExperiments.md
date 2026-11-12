@@ -27,7 +27,7 @@ The preference acts on every experiment of the workspace. To run only one of the
 
 ## Running Several Simulations
 
-GAMA can run several simulations of the same model at once (the multi-simulation feature): each simulation gets its own displays and its own agents, while a single experiment drives them all, advancing them one cycle at a time. The simulations do not share a seed - the same experiment, launched twice with the same parameters, gives different trajectories - so pinning the seed is something the modeler asks for, either when creating the simulation (`create simulation with: (seed: 10.0);`) or, for a batch experiment, with the `keep_seed:` facet. [This page](RunSeveralSimulations) explains how to write such an experiment.
+GAMA can run several simulations of the same model at once (the multi-simulation feature): each simulation gets its own displays and its own agents, while a single experiment drives them all, advancing them one cycle at a time. The simulations do not share a seed: the same experiment, launched twice with the same parameters, gives different trajectories. Pinning the seed is therefore something the modeler asks for, either when creating the simulation (`create simulation with: (seed: 10.0);`) or, for a batch experiment, with the `keep_seed:` facet. [This page](RunSeveralSimulations) explains how to write such an experiment.
 
 To run several simulations, you have to [write it directly in your model](RunSeveralSimulations).
 
