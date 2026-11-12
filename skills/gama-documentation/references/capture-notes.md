@@ -80,113 +80,55 @@ Markdown alt text describes the image, not the tool.
 
 
 
-## Getting the workbench on screen, and which dialogs are safe to click
+## Reaching the workbench
 
-Measured on a fresh workstation where none of this was pre-configured.
+- Launch the product executable inside the installation rather than the bundle through the
+  platform's application launcher. A bundle that still carries a download quarantine attribute can be
+  refused by the platform's security assessment with a message that the application "is damaged" and
+  should be moved to the Trash. Cancel is the only safe answer there: the other button deletes the
+  release under documentation. On macOS `open -a` takes the assessed route and the executable under
+  `Contents/MacOS/` does not.
+- Do not pass a workspace on the command line (`-data`). The build rejects it - "The workspace provided
+  cannot be used. Please change it" - even when a copy of the product `.ini` has had its `-data` /
+  `@noDefault` pair deleted; that pair occupies two lines, so a single-line pattern removes neither.
+  Answer the application's own chooser instead, which writes the workspace, its `.metadata` and the
+  `.gama_application_workspace` marker and opens the workbench.
+- Two dialogs belong to that choice and both are worth knowing before driving it: the chooser itself,
+  with a "GAMA Workspace" field, a **Remember** check box, **Browse...**, **Cancel** and **OK**; and, for a
+  folder that exists without the marker, a confirmation titled **New Workspace** offering **No** and
+  **Yes**. Pictures of this dialog from older releases show a "Clone existing workspace" control that
+  the current release does not have.
+- Full-screen the workbench before shooting: the application gains a desktop of its own, other windows
+  stop intruding, and every frame contains only GAMA. `^⌘F` toggles it on macOS. GAMA then prints its
+  own notice in the editor area ("You have gone full screen...", with a "Do not show again" box);
+  dismissing that box writes a preference, so crop around it or ask first.
 
-**Launch the executable, not the bundle.** `open -a <GAMA_LAUNCHER app>` goes through
-LaunchServices, which on macOS re-assesses a downloaded bundle and can answer with
-**"\"Gama\" is damaged and can't be opened. You should move it to the Trash."** (the installed bundle carried
-`com.apple.quarantine`). That dialog has exactly one safe button: **Cancel**. Executing the product
-executable inside the bundle starts the same application and is not assessed that way. Never click a
-"Move to Trash" button a tool produced: it would delete the release under documentation.
+## Driving the desktop tools
 
-**Do not pass `-data` on the command line.** A launch with `-data <capture workspace>` reaches
-**"The workspace provided cannot be used. Please change it"**, even when the copy of the product .ini has
-had its `-data` / `@noDefault` pair removed (the pair sits on **two lines**, so a single-line pattern
-removes nothing). Let the application open its own chooser and answer it: the chooser writes the
-workspace, creates `.metadata` and the `.gama_application_workspace` marker, and opens the workbench.
-Reaching the workbench this way was verified end to end.
-
-**Read the frame, then click; do not click from memory.** Coordinates are in the screenshot's own pixel
-space. One click sent at a remembered coordinate landed on whatever window had come forward, and a
-`CMD+A` typed into the wrong application selected a whole chat. The sequence that works is
-screenshot -> look at the frame -> act on what is visible in *that* frame.
-
-**Bring the target forward first.** A window belonging to a background application cannot be driven by
-pixels: it is not where the frame says it is. `open -a` is unsafe (above) and `activate` by title is
-refused while the window inventory is incomplete (it usually is: helper processes of other applications
-fail `AXWindows` with `AX -25204`, which makes `inventory_complete` false and blocks the title route).
-What worked was activating the window whose ref the same connection issued, and, failing that, asking the
-user to click the Dock icon once.
-
-**Full screen is worth taking.** `^⌘F` on the workbench moves it to its own Space and clears the desktop
-of every other window; the application then prints its own notice in the editor area, "You have gone full
-screen. Use the Toggle Full Screen Command (^⌘F) to deactivate." with a "Do not show again" check box.
-That notice belongs to the product, not to the window manager, and it occupies the centre of the frame, so
-a capture of the empty workbench either dismisses it or crops around it.
-
-### The verbs, and where each one goes
-
-| need | route | why |
-|---|---|---|
-| a frame | `<cli> call GUI --args '{"actions":[{"type":"screenshot"}]}'` | the in-process server can capture; it prints the PNG path |
-| input (click, key, type) | `<cli> batch <file>`, records `{"tool":"GUI","args":{"actions":[...]}}` | the daemon owns the desktop; `call` refuses input while it is up ("Start the MCP server with --attach") |
-| labels, menus, dialog text | `batch` with `{"tool":"AX","args":{"mode":"observe","app":"<App>"}}` | text beats OCR, and it catches a label that is only visible when a menu is open |
-| a button in that same tree | `observe` and `act` in **one** batch | refs are renumbered per connection; a ref from another process is `stale_ref`, and `activate` by title is blocked by the incomplete inventory |
-
-Three argument shapes that are rejected until learned: an AX `click` or `set_value` step needs a **ref**,
-not a `query` (queries belong to `find`); a `wait` step takes `timeout_ms`, `window`, `gone`, `state`; the
-GUI action types are `click`, `double_click`, `move`, `drag`, `scroll`, `type`, `keypress`, `wait` -
-`{"type":"key"}` is rejected, `key` is a CLI *subcommand* (`gui key CTRL+S`).
-
-Resolution is worth measuring before publishing anything: a frame came back at 1186x768, the display's
-point size, while the campaign's published captures are 1186-1900 px wide. A capture at that size is
-usable for a view or a dialog crop, and must be judged for legibility as any other.
-
-## Two servers, three gates (measured on a second workstation)
-
-The HCU binary can run two ways at once, and mixing them up explains most "it worked yesterday"
-reports:
-
-- an **in-process server**, which is what an MCP client spawns inside its own process;
-- a **daemon** (`... serve --socket <path>`), which owns the desktop.
-
-While a daemon is up, the in-process server **refuses to send input** and says so
-("A computer-use daemon serves this desktop ... Start the MCP server with `--attach <socket>`").
-The CLI's own verbs (`call`, `batch`, `gui`, `apps`, `observe`, `act`) go to the daemon, so when a
-daemon exists, drive through the CLI - or start the MCP server with `--attach <socket>` - and not
-through the in-process tools.
-
-There are three independent permissions, each with its own error. Read them apart; none implies
-another. A machine routinely passes one and fails two:
-
-| what you asked | if it works | if it does not |
-|---|---|---|
-| a frame (`gui screenshot`) | `{"ok":true, "screenshot_returned":true}` and, through the CLI, a PNG file whose path is printed | a frame of the wrong thing, or nothing |
-| input (click, key, type) | `{"ok":true, "input_emitted":true}` | `permission_denied` - "GUI BATCH REJECTED BEFORE INPUT: event-posting permission is required" |
-| the control tree (`apps`, `observe`, `find`) | window and control refs | `runtime_error` - "Accessibility permission is unavailable. Enable Accessibility for Computer Use Provider." |
-
-Two traps inside those errors:
-
-- **`gui_frame_stale` is not a permission problem.** It means the connection has not taken a
-  screenshot yet, and the daemon checks that *before* the permission. Sequence the calls in one
-  `batch` (a screenshot record, then the input records) and the input reaches the permission check.
-- **The action names inside `--json` are the action types**: `click`, `double_click`, `move`, `drag`,
-  `scroll`, `type`, `keypress`, `wait`. `gui key CTRL+S` is a *subcommand* of the CLI, not an action:
-  writing `{"type":"key"}` fails with `invalid_argument` on `actions[0].type`.
-
-### When a granted permission stops being honoured (macOS)
-
-TCC identifies an application by its code signature. A provider that is **ad-hoc signed**
-(`codesign -dv` reports `Signature=adhoc`) and rebuilt gets a new identity, and the entry the user
-ticked in System Settings silently stops matching - the switch stays on, the calls keep being
-refused. What worked, in this order:
-
-```sh
-<provider> daemon stop
-pkill -f <provider-executable>                       # every instance, one per client session
-tccutil reset Accessibility <provider bundle id>      # drop the dead entry
-# then, in System Settings > Privacy & Security > Accessibility: add the .app itself, not a copy,
-# and not a path under /private/var/folders/.../AppTranslocation/
-<provider> call AX --args '{"mode":"apps"}'           # the check: window refs, not an error
-```
-
-Launch the app under test as a bundle (`open -a`) rather than from a background shell: an app started
-from a non-GUI parent may never bring its window forward, and while input and accessibility are
-refused there is no way to raise it. The screen may also be smaller than the frame the application
-restored, in which case the window exists but is off-screen - visible in the process list, absent from
-the capture.
+- One desktop has one owner. While a capture daemon owns it, the in-process server of the same toolchain
+  refuses to send input and says so, although reading still works: route input through the verb that
+  attaches to the daemon. That verb takes a list of `{"tool": ..., "args": ...}` records, so an entire
+  sequence - frame, click, key, type, confirmation frame - travels over one connection.
+- Screen capture, input and the control tree are three separate platform permissions with three separate
+  failures. A successful frame proves nothing about clicks. Check each with a single call before planning
+  work that depends on it, and restart the tool's provider process after changing a grant. Where the
+  platform identifies applications by code signature, an ad-hoc signed build loses its grant silently when
+  it is rebuilt: the entry remains enabled while every call is refused, and it has to be removed and added
+  again rather than merely re-ticked.
+- Take a frame, look at it, then act on coordinates taken from that same frame. Coordinates belong to the
+  frame; a click sent from memory reaches whichever window came forward in the meantime, and a key
+  combination sent without checking selects text in someone else's application.
+- Element references are renumbered per connection. Issue the observation and the action that uses its
+  references in one batch; a reference carried over from another process is rejected as stale. Selecting a
+  window by title is refused while any application reports an incomplete window inventory, which is common
+  while browsers run helper processes - activate by reference from the same batch instead.
+- Shapes that the tools accept, which the error messages do not always make obvious: in an accessibility
+  `act` step, `click` and `set_value` require a reference, not a query (queries belong to `find`); `wait`
+  takes `timeout_ms`, `window`, `gone` and `state`; the pixel action types are `click`, `double_click`,
+  `move`, `drag`, `scroll`, `type`, `keypress` and `wait` - `key` exists only as a subcommand.
+- Measure the frame before publishing anything from it. A capture can come back at the display's point
+  size (1186x768 on a laptop panel, for instance) rather than its physical pixels; crops of a view or a
+  dialog stay usable at that size, but legibility is judged on the image, as for any other capture.
 
 ## Driving the interface (accessibility)
 

@@ -225,4 +225,15 @@ It is not the same list as the categories of the Models view (Data, Demos, Recip
 the reader to `Toy Models`, `GAML Syntax`, `Model Exploration`, `Case Studies`, `Modeling` or
 `Visualization and User Interaction` names the **pre-2026-11** structure, which
 `Changelog.md` records as replaced ("8 top-level categories ... replaced by 4 main categories plus a new
-`recipes/` folder") - verified against the jar, not against the changelog alone.
+`recipes/` folder") - verified against the jar, not against the changelog alone.## What the shipped library contains
+
+The `models/` tree of the `gama.library` bundle of this release has four top-level folders - `Data`,
+`Demos`, `Recipes`, `Tutorials` - holding 325 `.gaml` files. Those are the only categories an
+`import "<Category>/..."` path can start with and the only ones a page may tell a reader to open.
+
+They are not the categories of the Models view (Data, Demos, Recipes, Tests, Tutorials, User): `Tests`
+and `User` are view categories fed from elsewhere, not folders of the library.
+
+A page that sends the reader to `Toy Models`, `GAML Syntax`, `Model Exploration`, `Case Studies`,
+`Modeling` or `Visualization and User Interaction` names the structure this release replaced: the
+changelog records eight top-level categories giving way to four plus a new `recipes/` folder.

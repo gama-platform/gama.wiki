@@ -7,7 +7,7 @@ GAMA allows modelers to [define two kinds of displays](DefiningDisplaysGeneralit
 
 Both draw the same objects - agents, charts, texts, shapes - but the 3D display adds what a 3D environment implies (a camera, an elevation, a light) and keeps up better with large simulations.
 
-The 3D displays of this release are rendered by a new engine built on the **OpenGL 4.1 Core Profile** (the `gama.ui.display.opengl4` plugin, whose shaders declare `#version 410 core`): rendering is entirely shader-based, which brings higher frame rates, better polygon throughput and lower GPU memory usage. The change is transparent for modelers - no model modification is required; the older spelling `type: opengl` keeps resolving to a 3D display, as the engine of previous versions is still shipped beside the new one.
+The 3D displays of this release are rendered by a new engine built on the **OpenGL 4.1 Core Profile**: rendering is entirely shader-based, which brings higher frame rates, better polygon throughput and lower GPU memory usage. The change is transparent for modelers - no model modification is required; the older spelling `type: opengl` keeps resolving to a 3D display, as the engine of previous versions is still shipped beside the new one.
 
 ## Classical displays (2d)
 
