@@ -53,7 +53,7 @@ If it is first launched in the headless mode, GAMA will be damaged and the insta
 
 ### Detached displays "vanish" when moved to a secondary monitor (see #3670)
 
-The bug comes from the workbench GAMA is built on and shows on macOS only. The only workaround consists in (1) detaching the display as usual on the same monitor as GAMA; (2) pressing `F3` (Mission Control) to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
+This is a known bug in Eclipse as well, only on macOS. The only workaround consists in (1) detaching the display as usual on the same monitor as GAMA; (2) pressing `F3` (Mission Control) to display all active windows on screen; (3) grabbing and moving "by hand" the window corresponding to the detached display to the second monitor. It will then work as usual.
 
 ## On Windows
 

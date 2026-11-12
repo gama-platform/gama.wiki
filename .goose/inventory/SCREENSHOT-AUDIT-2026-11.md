@@ -745,3 +745,22 @@ in its generator or in the annotated Java, and the wiki keeps only the note.
   the whole set of captures that need a running simulation: the Parameters, Console, Display, Monitors,
   Inspector views, the Agents and Experiment menus, the Add Monitor entry, and the batch information bar
   and parameters pane.
+
+
+## The capture method, and two claims it withdrew (2026-11-12, late)
+
+`zoom` is the action to publish from: `screenshot` returns the desktop downsampled to points (1186 x 768
+here), which turns the small text of dialogs and menus into unreadable mush, while `zoom` with a region
+returns that region enlarged (a pane of the preferences came back 1343 x 768, every label crisp). The
+eight tabs of the preferences were re-shot this way and published at that size, framed on the dialog itself
+instead of the desktop around it. Two facts about the tool, both measured: `zoom` must be the only action
+in its call and must go through `batch` (through `call` it silently returns the whole desktop), and the
+tab strip of the preferences had to be re-measured, since clicking the centres read from a downsampled
+frame selects the neighbour.
+
+Two of my own corrections were wrong and are withdrawn. The seed field reads **Default seed value (0 is
+undefined)**, as the page always said; a label of nine pixels in a downsampled frame had made it look like
+an 8. And the sentence about the macOS bug named Eclipse correctly the first time; replacing it with "the
+workbench GAMA is built on" was a worse service to both readers, the curious and the expert, so the pages
+say **Eclipse** again, and add what it brings rather than gesturing at it: the preferences behind
+**Advanced...** are those of Eclipse, its general settings and its Install/Update pages.

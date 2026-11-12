@@ -1,6 +1,6 @@
 # Preferences
 
-Various preferences are accessible in GAMA to allow users and modelers to personalize their working environment, runtime options and simulation displays. The view is organised in eight tabs, from left to right: **Interface**, **Theme**, **Editors**, **Execution**, **Displays**, **Network**, **Data and Operators**, **Advanced**. Each tab gathers its preferences in named, collapsible groups; every line shows the label of the preference, its editor, and a small cross to remove it from the view, while its contextual menu gives the name to use to read or set it from GAML. The bottom of the window offers **Revert to defaults**, **Advanced...**, **Import...**, **Export to GAML** and **Export to preferences**, plus **Cancel** and **Save**. **Advanced...** opens the settings GAMA inherits from the workbench it is built on: the general look of the application, its keys, and the software installed in it with the sites it is updated from. Those concern GAMA rather than your models and are mostly of use when developing the platform or one of its plugins; they are described at the end of this page, after the tabs of the current version of GAMA.
+Various preferences are accessible in GAMA to allow users and modelers to personalize their working environment, runtime options and simulation displays. The view is organised in eight tabs, from left to right: **Interface**, **Theme**, **Editors**, **Execution**, **Displays**, **Network**, **Data and Operators**, **Advanced**. Each tab gathers its preferences in named, collapsible groups; every line shows the label of the preference, its editor, and a small cross to remove it from the view, while its contextual menu gives the name to use to read or set it from GAML. The bottom of the window offers **Revert to defaults**, **Advanced...**, **Import...**, **Export to GAML** and **Export to preferences**, plus **Cancel** and **Save**. **Advanced...** opens the preferences of [Eclipse](https://www.eclipse.org), the development environment GAMA is built on: its general settings (appearance, keys, startup), and the **Install/Update** pages that manage the software installed in the platform. Modelers seldom need them; they matter when GAMA itself, or one of its plugins, is being developed. They are described at the end of this page.
 
 By default, the preferences specific to GAMA are shared, on the same machine and for the same user, among all the workspaces **and all the installed versions** of GAMA: they are kept in the user preferences of the Java runtime (`HKCU\Software\JavaSoft\Prefs\gama` on Windows, `~/.java/.userPrefs` on Linux and macOS), not in the workspace. To get preferences that belong to a single installation, start GAMA with the Java flag `-Duse_global_preference_store=false` (see [tags](#tags)), which stores them in the configuration of that installation instead. This flag is a startup property read by `gama.dev.FLAGS`, not a preference: it cannot be changed from the preference view, nor from GAML.
 
@@ -9,7 +9,7 @@ By default, the preferences specific to GAMA are shared, on the same machine and
 Three sources can give a value to a preference, and this is the order in which they are read: a tag passed to the virtual machine when GAMA starts, an assignment made from the model, and the value stored for the user. Only the last one persists: the preference panel is what writes the store, while the two others change the value for a single launch or a single experiment. This section describes the three, from the most common to the most exceptional.
 
 ### Preferences panel
-To open the preferences of GAMA, use the **Support** menu on Linux and Windows; on macOS the system takes that entry out of the Support menu and places it in the menu that carries the name of the product, next to the apple, under the name **Settings...** (`Cmd+,`). Whichever you use, you reach the same view: GAMA ships its own preference view. The settings it inherits from the workbench it is built on are not mixed into it: they stay behind the **Advanced...** button at the bottom of that view.
+To open the preferences of GAMA, use the **Support** menu on Linux and Windows; on macOS the system takes that entry out of the Support menu and places it in the menu that carries the name of the product, next to the apple, under the name **Settings...** (`Cmd+,`). Whichever you use, you reach the same view: GAMA ships its own preference view, which is not the general settings dialog of Eclipse: the preferences that come from Eclipse itself stay behind the **Advanced...** button at the bottom of that view.
 
 <!-- SCREENSHOT NEEDED: resources/images/platformDocumentation/gama_app_menu_macos.png
      Shows: the menu that carries the name of the product, open, with "Settings..." (Cmd+,) and "About Gama" readable and inside the frame.
@@ -166,13 +166,6 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Number under which agents are executed sequentially**
   * **Max. number of threads to use (available processors: 8)**
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_network_pane.png
-     Shows: the Network tab of the preferences of the release, with the group of http connections
-       (the timeout and retry preferences) named as the dialog names them.
-     Why: the tab is one of the eight the page promises to review, and no picture of it has been
-       taken on the release being documented.
--->
-
 ## Displays
 
 ![The Displays pane, with its groups Presentation and Behavior of Graphical Display Views, Default Chart Properties, Default Rendering Properties and OpenGL Rendering Properties.](resources/images/preferences/pref_displays_pane.png)
@@ -216,21 +209,40 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Use GAMA image cache when building textures in OpenGL (potentially faster when running several simulations, but uses more memory)**
   * **Set the default intensity of the ambient and default lights (from 0, completely dark, to 255, completely light)**
 
+## Network
+
+The Network tab covers two things GAMA does outside of itself: acting as a server that other programs
+drive, and fetching files from the web.
+
+* **Server mode**: the settings of the server described on [Headless Server](HeadlessServer).
+  * **Enable GAMA server mode**: whether the platform listens for clients at startup.
+  * **Port to which GAMA server is listening**: the port a client connects to.
+  * **Interval between two pings (-1 to disable)**: how often the server checks that its clients are alive.
+  * **Sets the TCP_NODELAY option to true for GAMA server**: send small messages at once instead of waiting for a full packet.
+  * **Send console outputs to clients**: forward what a simulation writes with `write`.
+  * **Log all GAMA server exchanges**: keep every command and answer on disk, for post-mortem.
+  * **Server exchange log directory (restart required)**: the folder receiving those logs.
+  * **Maximum number of simultaneous commands an experiment can accept through GAMA server**: how many commands may be queued for one experiment.
+* **Web access**
+  * **Browser to open to display web links (in documentation or text statements)**: Internal shows the page inside GAMA, System hands it to your own browser.
+* **Http connections**: what GAMA does when a model asks for a file over the web.
+  * **Connection timeout (in ms)**: how long it waits to reach the server.
+  * **Read timeout (in ms)**: how long it waits for the answer once connected.
+  * **Number of times to retry if connection cannot be established**
+  * **Empty the local cache of files downloaded from the web**: delete the downloaded files after the model has used them.
+
+![The Network pane of the release: the server mode settings, the browser used for web links, and the http timeouts.](resources/images/preferences/pref_network_pane.png)
+
 ## Data and Operators
 
 These preferences pertain to the use of external libraries or data with GAMA.
 
 ![The Data and Operators pane of the release: random number generation, GIS coordinate reference systems, CSV files, JSON format, management of dates.](resources/images/preferences/pref_data_and_operators_pane.png)
 
-* **Http connections**
-  * **Connection timeout (in ms)**: set the connection timeout when the model tries to access a resource on the web. This value is used to decide when to give up trying to connect to an HTTP server in case of absent response.
-  * **Read timeout (in ms)**: similar to connection timeout, but related to the time GAMA will wait for a response in case of reading demand.
-  * **Number of times to retry if connection cannot be established**
-  * **Empty the local cache of files downloaded from the web**: if true, after having downloaded the files and used them in the model, the files will be deleted.
 * **Random number generation**: all the options pertaining to generating random numbers in simulations
   * **Default random number generator**: the name of the generator to use by default (if none is specified in the model).
   * **Define a default seed**: whether or not a default seed should be used if none is specified in the model  (otherwise it is chosen randomly by GAMA)
-  * **Default seed value (8 is undefined)**: the value of this default seed. The field is greyed while "Define a default seed" is No, and the number in its label is the value that means "no seed"
+  * **Default seed value (0 is undefined)**: the value of this default seed. The field is greyed while "Define a default seed" is No, and the number in its label is the value that means "no seed"
 * **Optimizations**
   * **Optimize the 'at_distance' operator**: an optimisation that considers the number of elements on each side and changes the loop to consider the fastest case.
   * **Optimize the path computation operators and goto action (but with possible 'jump' issues)**: when an agent is not already on a path, simplifies its choice of the closest segment to choose and makes it jump directly on it rather than letting it move towards the segment.
@@ -290,7 +302,7 @@ write sample(gama.pref_date_custom_formatter);
 
 ## Advanced Preferences
 
-The preferences described above are specific to GAMA. Behind the **Advanced...** button are others, inherited from the workbench GAMA is built on: the general behaviour of the application (its workspace, its editors, the keys), the look of its windows, and the software installed in it together with the sites it is updated from. Some belong to plugins shipped with GAMA. Readers who only write models rarely need them; they matter when the application itself has to be tuned or extended.
+The preferences described above are specific to GAMA. Behind the **Advanced...** button are the preferences of Eclipse itself: its general settings (workspace, editors, keys), the appearance of its windows, and the Install/Update pages that handle the software installed in the platform and the sites it is updated from. Some belong to plugins shipped with GAMA. Readers who only write models rarely need them; they matter when the application itself has to be tuned or extended.
 
 These "advanced" preferences are accessible by clicking on the "Advanced..." button in the Preferences view.
 

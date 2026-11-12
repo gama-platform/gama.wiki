@@ -54,7 +54,7 @@ Once the plugins are installed, GAMA asks whether it should restart. It is alway
 ![The Software Updates dialog asking whether to restart Gama to apply the changes, with No and Restart Now.](resources/images/installationAndLaunching/up6.install_restart.png)
 
 ## Automatic Update
-GAMA can watch the update sites for you and tell you when something newer is available. To set this up, [open the preferences of GAMA](Preferences) and press the "Advanced..." button at the bottom of the panel. It opens the settings GAMA inherits from the workbench it is built on: the general look of the application, its keys, and the software it has installed with the sites it is updated from. They concern GAMA itself rather than your models, and are mostly of use when developing the platform or one of its plugins.
+GAMA can watch the update sites for you and tell you when something newer is available. To set this up, [open the preferences of GAMA](Preferences) and press the "Advanced..." button at the bottom of the panel. It opens the preferences of [Eclipse](https://www.eclipse.org), the development environment GAMA is built on, whose **Install/Update** pages are the ones that manage software and update sites. They concern GAMA itself rather than your models, and are mostly of use when developing the platform or one of its plugins.
 
 ![The bottom bar of the preferences panel, with the "Advanced..." button circled.](resources/images/installationAndLaunching/up7.open_advanced.png)
 
