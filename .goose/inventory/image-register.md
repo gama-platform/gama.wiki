@@ -352,7 +352,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/display_layer_actions.png` | 721x768 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1208x172 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
-| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
+| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1366x455 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | unchecked | References/PlatformDocumentation/RunningExperiments/ErrorsView.md |  |
 | `resources/images/runningExperiments/errors_view_nilagent.png` | 1134x360 | unchecked | References/PlatformDocumentation/RunningExperiments/ErrorsView.md |  |

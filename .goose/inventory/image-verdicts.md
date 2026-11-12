@@ -23,7 +23,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | macOS GAMA 1.8, Toy Models path |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | reshoot | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
 | resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | reshoot | macOS GAMA 1.8, Tutorials/Prey-Predator |
-| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | toujours du : doit montrer le menu contextuel d'un affichage (Presentation, World, couches) et non le menu d'une couche |
+| resources/images/runningExperiments/displays_java2D_more_commands.png | new | menu contextuel du corps d'un affichage, Presentation ouvre Exit fullscreen/Toggle overlay/Toggle toolbar/Background, avec World sous Presentation ; les accelerateurs reels sont Cmd+O et Cmd+T (la page disait Shift+Cmd) |
 | resources/images/runningExperiments/display_layer_actions.png | new | menu Actions d'une couche, zoom natif (Hide, Transparency >, Properties, Save history..., Agents >) ; publie sous un nom distinct pour ne pas mentir a la legende de l'autre image | macOS, msi.gama.models and Toy Models; content of the Presentation submenu is still correct |
 | resources/images/runningExperiments/batch_Information_bar.png | reshoot | macOS, msi.gama.models |
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | reshoot | macOS, msi.gama.models |
