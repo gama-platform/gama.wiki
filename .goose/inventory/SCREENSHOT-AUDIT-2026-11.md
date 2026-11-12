@@ -456,3 +456,27 @@ Le wizard de licences affiche, parmi les licences a accepter, une entree nommee
 **« [Enter License Description here.] »** — le libelle vide par defaut de p2, signe qu'une feature est
 publiee sans description de licence. Vu sur une capture de 1.7 ; a confirmer sur la release documentee avant
 de le signaler aux developpeurs (cosmetique, mais le lecteur qui suit la page tombe dessus).
+
+
+## Capture, 2026-11-12 : ce qui bloque exactement (seconde machine, macOS)
+
+Les permissions ont ete accordees partiellement. Mesures, pas suppositions :
+
+| capacité | etat | message reel |
+|---|---|---|
+| capture d'ecran via `hcu__GUI` | accordee, **mais inutilisable** | renvoie `{ok, screen:{width,height}, screenshot_returned:true}` ; aucun fichier ecrit, aucune image transmise au modele via `tools.call` |
+| clic / frappe via `hcu__GUI` | refusee avant emission | `permission_denied` - « event-posting permission is required » |
+| arbre d'accessibilite via `hcu__AX` | refusee | « Accessibility permission is unavailable. Enable Accessibility for Computer Use Provider » |
+| `screencapture` depuis le shell | refusee | « could not create image from display » |
+
+Il manque donc les deux tiers qui comptent : **voir** (l'image ne parvient nulle part où je puisse la lire) et
+**agir** (events refusés). Sans eux, produire une capture revient a cliquer a l'aveugle sur l'ordinateur de
+quelqu'un d'autre, ce que les regles de ce depot interdisent.
+
+Ce qui dérègle probablement l'accord des permissions : le shell et goose tournent depuis
+`/private/folders/.../T/AppTranslocation/<hasard>/Goose.app` (Gatekeeper translocate les apps lancees depuis
+Telechargements). La voie TCC est attachee a ce chemin ephemere, donc ne survit pas au redemarrage.
+**A faire par le proprietaire : deplacer Goose.app dans /Applications, le relancer, puis cocher Accessibilite
+et Capture d'ecran pour cette app.** Des que c'est fait, les lots `menuCommand_*`, `inspectMonitor_*`,
+`batch_*`, `launch_*`, la page d'accueil, le menu Support, les vues Tests/Validation et les captures Eclipse
+peuvent etre pris dans l'ordre du fichier de plan.
