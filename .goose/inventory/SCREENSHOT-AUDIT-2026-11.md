@@ -609,3 +609,45 @@ lists Console, Interactive Console, Server Console, Models, Navigation, Outline,
 Before any of these is shot again: raise the display to its largest scaled resolution, capture, then
 verify the finished file by reading its text at 1:1 - a capture whose labels cannot be read is not
 published. Frames go inside the crop, with a margin, and no item may be cut.
+
+
+## Built-in architectures (row 5): a generated page, checked against the build
+
+`References/GAMLReferences/BuiltInArchitectures.md` is generated from the Java files and says so at the
+top, so it was verified rather than edited.
+
+The eleven names its table of contents lists were searched for in the strings of every jar of the
+installed release, with `no_such_architecture` and `user_control` as negative controls (both absent, as
+expected): `fsm`, `reflex`, `rules`, `simple_bdi`, `parallel_bdi`, `weighted_tasks`, `sorted_tasks`,
+`probabilistic_tasks`, `user_first`, `user_last`, `user_only` all occur as registered names. Two facts
+the page does not convey and cannot, being generated:
+
+- `simple_bdi` and `parallel_bdi` are registered by **gama.extension.bdi**, not by the platform core
+  (`gama.core` holds the task architectures and the FSM ones). A reader without that extension has nine
+  architectures, not eleven.
+- Ten of the eleven sections print an empty "Actions" list, because the generator emits only the members
+  a class declares itself and these architectures inherit (the page says so in their descriptions). Only
+  `simple_bdi` lists actions. An empty list is therefore not evidence that the architecture does nothing.
+
+What is wrong with the page is wrong upstream, in the `@description` strings the generator copies. The
+list below was read off the current release; each belongs in the Java source, not in the wiki:
+
+| where | the generated text says | should say |
+|---|---|---|
+| `add_intention`, `add_intention_emotion`, `add_intention_mental_state` | "check if the predicates is in the desire base." | these add an intention; the description was copied from a `has_*` operator |
+| `add_obligation` | "add a predicate in the ideal base." | the obligation base (its own parameters say so) |
+| `clear_social_links` | "clear the intention base" | the social link base |
+| `add_directly_belief`, `add_directly_desire` | "belief to add in th belief base" / "desire to add in th belief base" | "the belief base" / "the desire base" |
+| `get_beliefs_metal_state`, `remove_ideal_mental_state` | operator named `..._metal_state`; "metal state to remove" | `mental_state` |
+| `has_desire_with_name` | "check if the prediate is in the desire base" | predicate |
+| many `add_*`/`get_*` parameters | "the stregth of the belief" | strength |
+| `use_emotions_architecture`, `use_social_architecture` | "automaticaly computed" | automatically |
+| `use_personality` | "indicates if the personnality is used" | personality |
+| `current_plan` variable | "thecurrent plan of the agent" | the current plan |
+| `parallel_bdi`, `probabilistic_tasks`, `sorted_tasks`, `user_*` | "This skill inherit all actions", "have all his actions and variables", "take all his actions" | inherits all its actions and variables (from the named architecture) |
+| `get_current_plan`, `get_plan`, `get_plans` | "returns: BDIPlan" / "list<BDIPlan>" | a Java class name leaking into a reader's reference; a GAMA-facing type or a description is needed |
+| `change_*`, `get_social_link_with_agent` | "an agent with who I get a social link" | an agent with whom the agent has a social link |
+
+The last two groups matter most for a reader: a description that says "check" under a command that
+adds, and a base named wrongly, are not style problems but wrong facts - and only the Java source can
+fix them. No change was made to the generated page.
