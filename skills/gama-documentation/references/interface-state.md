@@ -180,3 +180,36 @@ How to get the interface into the shape an illustration needs, verified by doing
   (`Interacting with simulation Simulation 0`, or `Interacting with platform gama` without one), not
   in the header; the reminder of the three inputs is the tooltip of the prompt line and the
   `Console help` entry of the view menu; with no experiment the answer begins with `> `.
+
+## The views the release registers (read from the installed plugin.xml)
+
+Source: every `org.eclipse.ui.views` contribution in the `plugin.xml` of the `gama.*` plugins of the
+installed build (`gama.api`/`gama.ui.*`, 2026.11.0). This is the authoritative list of what **Views > Show
+View** can offer; a view absent from it is not a view of this release, whatever an older manual says.
+
+| plugin | view label | class |
+|---|---|---|
+| gama.ui.navigator | Models | `gama.ui.navigator.view.GamaNavigator` |
+| gama.ui.editor | Outline | `gama.ui.views.GamaOutlineView` |
+| gama.ui.editor | Validation | `org.eclipse.ui.internal.views.markers.SyntaxErrors` |
+| gama.ui.editor | Templates | `gaml.compiler.ui.templates.TemplatesView` |
+| gama.ui.editor | Navigation | `gama.ui.views.GamaMinimapView` |
+| gama.ui.shared | Interactive console | `gama.ui.shared.views.InteractiveConsoleView` |
+| gama.ui.shared | Tests | `gama.ui.shared.views.TestView` |
+| gama.ui.experiment | Console | `gama.ui.experiment.views.console.ConsoleView` |
+| gama.ui.experiment | Server Console | `gama.ui.experiment.views.console.ServerConsoleView` |
+| gama.ui.experiment | Errors | `gama.ui.experiment.views.ErrorView` |
+| gama.ui.experiment | Parameters | `gama.ui.experiment.views.inspectors.ExperimentParametersView` |
+| gama.ui.experiment | Inspector | `gama.ui.experiment.views.inspectors.AgentInspectView` |
+| gama.ui.experiment | Monitors | `gama.ui.experiment.views.inspectors.MonitorView` |
+| gama.ui.experiment | Browser | `gama.ui.experiment.views.inspectors.PopulationInspector` |
+| gama.ui.experiment | User Control | `gama.ui.shared.views.UserControlView` |
+| gama.ui.display.java2d | Display | `gama.ui.display.java2d.AWTDisplayView` |
+| gama.ui.display.opengl4 | 3D | `gama.ui.display.opengl4.view.OpenGLDisplayView` |
+| gama.ui.export | Home | `gama.ui.export.launcher.LauncherHomeView` |
+
+Consequences already used on the pages: the navigator of the documentation is the **Models** view (never
+"Project Explorer"/"Package Explorer"); the errors of a running experiment belong to the **Errors** view of
+`gama.ui.experiment`, distinct from **Validation** (which is the marker view of the modelling perspective);
+inspectors and monitors are two views, not one; a Java2D display and an OpenGL display are different
+contributions of the same class of output ("Display" and "3D").

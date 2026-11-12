@@ -480,3 +480,42 @@ Telechargements). La voie TCC est attachee a ce chemin ephemere, donc ne survit 
 et Capture d'ecran pour cette app.** Des que c'est fait, les lots `menuCommand_*`, `inspectMonitor_*`,
 `batch_*`, `launch_*`, la page d'accueil, le menu Support, les vues Tests/Validation et les captures Eclipse
 peuvent etre pris dans l'ordre du fichier de plan.
+
+
+## Trois pages de `RunningExperiments` (2026-11-12)
+
+`ErrorsView.md`, `ExperimentsUserInterface.md`, `LaunchingExperiments.md`. Les noms de vues viennent
+desormais du registre `org.eclipse.ui.views` des plugin.xml installes (consigne dans
+`interface-state.md`) ; les chaines d'erreur, les facettes et les valeurs par defaut viennent des classes du
+build ; les captures ont ete lues.
+
+| affirmation | verification | decision |
+|---|---|---|
+| « a view called "Errors" » | `gama.ui.experiment` enregistre **Errors** (`views.ErrorView`) ; **Validation** est une vue distincte, du cote de la perspective de modelisation | confirme, et la distinction est explicitee |
+| « errors in red, warnings in orange » | `launch_prefs_auto_run.png` (courante) montre « Text color of errors » = 210,155,156 et « Text color of warnings » = 255,201,162, dans le groupe Runtime errors de l'onglet Execution | confirme et nomme, avec le chemin des preferences |
+| le message `Cannot evaluate ATTRIBUTE_NAME as the target agent is nil` | les deux chaines sont dans `System.class` ; la capture affiche « Cannot evaluate **name** as the target agent is nil » en **orange** | cite au mot pres ; la page precise desormais que ce cas est rapporte comme avertissement |
+| « or `Java nil` » | 0 occurrence de « Java nil » (toutes casse) dans les plugins `gama*` | supprime |
+| « unless the error is raised by the experiment agent itself, its message will indicate that at least 2 agents raised it » | les deux captures portent « **1 occurence** in <agent> at cycle 0: » ; les lignes en double du developpement sont le **chemin d'appel**, pas des agents distincts | remplace par la description reelle (en-tete + developpement numerote) |
+| « clicking on one of the lines should highlight the corresponding line » | la preference « Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown » (True sur la capture) en est le reglage | formule rattachee a sa preference |
+| « Check "Auto-run experiments when they are launched" (**unchecked by default**) » | constant pool de `GamaPreferences$Runtime` : cle `pref_experiment_auto_run`, libelle exact, **iconst_0** = false par defaut, declaree `.in("Execution","Experiments")` — onglet et groupe visibles sur la capture | confirme ; la cle est ajoutee dans le texte |
+| « the number of experiments for each model is visible also in the navigator » | `launch_navigator_launch.png` : « Ant Foraging.gaml **(5 experiments)** » et cinq noeuds `Experiment <name>` a cote de Uses/Tags/Contents | confirme ; « Navigator » renomme en Models view |
+| « Each simulation will be launched with **the same seed** » | `keep_seed:` est decrite dans `ExperimentSpecies` comme permettant (« Allows to keep the same seed between simulations ») — donc une option ; `RunSeveralSimulations.md` fait reclamer le seed (`create simulation with: (seed: 10.0);`) ; la capture montre trois fourmieres distinctes | **contrefait** — remplace par la regle reelle |
+| facettes `autorun:` et `keep_seed:` | presentes dans `IKeyword`, `ExperimentSpecies`, `GamlAdditions` ; `autorun: true` employe tel quel par les modeles livres | confirmees |
+| legende « GUI exp / Batch exp / Memorize exp » | `memorize` est une **facette** (Statements.md:885, `ChartLayerStatement.class`) ; son statut de *type d'experience* en 2026-11 n'a pas pu etre tranche (voir la limite du mode batch ci-dessous) | image passee a `review`, question ouverte pour `ModelOrganization` |
+
+### Limite nouvelle du mode batch, a retenir
+
+`gama-headless.sh -batch <nom> <fichier.gaml>` **refuse toute experience qui porte un display** :
+`type: step`, `type: batch`, `type: record`, `type: memorize` et meme un `type: memorized` invente sortent
+tous 1 avec le meme message generique. Seules les experiences `type: test` (sans output) sont utilisables
+comme oracle. Autrement dit : le test ne peut ni valider un type d'experience, ni un output, ni une display.
+`tools.md` porte desormais cette reserve, a cote de celle sur l'execution.
+
+### Typos du produit (signaler, ne pas corriger dans le wiki)
+
+1. L'en-tete de la vue Errors ecrit « **1 occurence** in ... » : il manque un `r`, et le mot ne prend pas la
+   marque du pluriel. Les pages citent ce texte tel qu'il apparait — le corriger le rendrait introuvable.
+2. La documentation de la facette `repeat` dans `ExperimentSpecies` : « expresses **hom** many times the
+   simulations must be repeated » (pour *how*).
+3. `welcome.html` clair et sombre intitulent differemment le quatrieme lien (« User group » / « Newsgroup »).
+4. Le paquet AUR `gama-platform` depend de `jdk21-openjdk` alors que le build 2026-11 exige Java 25.

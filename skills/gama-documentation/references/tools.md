@@ -63,7 +63,10 @@ in increasing cost, none of them specific to an operating system:
   Give it a scratch workspace with `-ws`, outside the repository; a `gui` experiment does not terminate on
   its own, so use `test`. The message is generic ("GAMA encountered an error and crashed", with no file,
   no line, no cause), so treat the exit code as a boolean oracle and use the two routes above, or the
-  generated operator reference, for the reason.
+  generated operator reference, for the reason. The experiment must be `type: test` and carry no output:
+  an experiment that declares a `display` exits 1 whatever its type (`step`, `batch`, `record`, `memorize`
+  and a deliberately invented type all behave alike), so the batch can never decide whether an experiment
+  type, an output or a display is valid.
 - **What that oracle does not prove.** It answers "does this compile?", never "does this run?". Observed on
   the installed build: a test block whose `assert` is false exits `0`; a division by zero inside a test
   block exits `0`; `write` in a test block produces nothing on stdout; `save ... to: "<absolute path>"` in
