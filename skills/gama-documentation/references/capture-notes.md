@@ -126,9 +126,17 @@ Markdown alt text describes the image, not the tool.
   `act` step, `click` and `set_value` require a reference, not a query (queries belong to `find`); `wait`
   takes `timeout_ms`, `window`, `gone` and `state`; the pixel action types are `click`, `double_click`,
   `move`, `drag`, `scroll`, `type`, `keypress` and `wait` - `key` exists only as a subcommand.
-- Measure the frame before publishing anything from it. A capture can come back at the display's point
-  size (1186x768 on a laptop panel, for instance) rather than its physical pixels; crops of a view or a
-  dialog stay usable at that size, but legibility is judged on the image, as for any other capture.
+- Check the size of the desktop before planning any menu or dialog capture. Compare the frame the tool
+  returns with the panel's native resolution: a laptop reporting 2880x1864 Retina while every frame comes
+  back 1186x768 is running a "larger text" scaled preset, and tools that capture in points rather than
+  physical pixels will deliver menu text too small to read. Ask for the largest scaled resolution (the
+  display settings' "More Space" end of the range) before shooting; it changes the reader's own screen, so
+  it is a request, not a setting to change unasked.
+- Review the finished file, not the frame it came from. After the last crop, frame and arrow, open the
+  published image and read its labels at 1:1: text that cannot be read, a menu title cut in half, a last
+  item missing from the list or a red frame sitting outside the image are all reasons to redo the capture.
+  Place frames from the crop with a margin of at least 8 px, never by arithmetic on the original frame, and
+  keep the whole element - including the bar or title it belongs to - inside the crop.
 
 ## Driving the interface (accessibility)
 
