@@ -543,3 +543,25 @@ confrontees au build installe (chaînes des classes) et au zip publie de la rele
 Prose : « These 2 displays allow modeler to display », « same behaviors ... than in », « It opens many ways »,
 « Antialising », « frame per second », « Opengl display », « can be use to project », « ones the keystone is
 done repress », « toogle ROI ».
+
+
+## `InspectorsAndMonitors.md` (2026-11-12)
+
+Neuf captures ouvertes ; six sont courantes et exactes, trois viennent de GAMA 1.8 (titre de fenetre
+`/Applications/GAMA1.8.app/...`, ou un menu **Help** a cote de Experiment/Agents/Views).
+
+| affirmation de la page | verification dans le build | decision |
+|---|---|---|
+| « The agent browser is available through the **Agents** menu » | la capture 1.8 montre le chemin complet Agents > Simulation 0 > Population of prey > **Browse prey population...** ; la vue est enregistree sous le nom **Browser** (`PopulationInspectView`) et sa barre porte « **Browse a species** » et « **Save as CSV** » (chaines de la classe) | menu confirme ; les deux commandes sont nommees par leurs vrais libelles ; capture a reprendre |
+| « each line corresponding to an agent... select the attributes... by clicking on it (Ctrl + Click...) » | `inspectMonitor_browse_result.png` (courante) : colonne « Attributes » avec cases vertes/rouges, onglet « Browse(0): population of prey », colonnes affichees = attributs coches | confirme, et le titre reel de l'onglet est cite |
+| « right-click on a line performs the same actions as right-click on it in a display » | le menu Actions vu sur l'agent dans le display : Inspect, Focus on all displays, Highlight, Focus on this display, Kill | garde, les cinq actions sont desormais nommees |
+| « The agent inspector... available from the Agents menu, by right_clicking on a display, **in the species inspector** or when inspecting another agent » | les routes visibles : menu contextuel du display > *Species layer: prey* > *prey166* > Inspect ; en-tete « Agent: prey166 » ; champs d'attributs edibles | « species inspector », qui n'est le nom de rien, remplace par la route reelle ; l'echappement `right\_clicking` disparait |
+| « go to Preferences/Display » | `pref_display_highlight_color`, libelle « Default highlight color », dans `GamaPreferences$Displays` ; la capture courante montre l'onglet **Displays**, groupe Default Rendering Properties | chemin corrige, cle nommee |
+| « choose **Add Monitor** in the **Views** menu (or the icon in the Monitor view) » | commande `gama.application.commands.AddMonitor`, libelle « Add Monitor », dans le menu `viewMenu = Views` avec `visibleWhen isSimulationReady` ; les outils de `MonitorView` sont « Add new monitor », « Copy to clipboard », « Save as CSV » | confirme ; la page dit que la commande n'apparait qu'une simulation lancee |
+| « red rectangle while incorrect, green when accepted » | `inspectMonitor_monitor_definition.png` montre le liseret **vert** autour de `length(prey) + length(predator)` | confirme par l'image |
+| « the model is available in the Prey Predator tutorial » | la librairie livre `Tutorials/Predator Prey Tutorial/models/Model NN.gaml` avec `monitor "Number of preys" value: nb_preys;` et `"Number of predators"` ; les expressions `int nb_preys -> length(prey);` | le nom correct du tutoriel est **Predator Prey** ; les deux monitors cites mot pour mot |
+
+Faille de methode signalee au passage : une de mes sondes `type: test` a echoue (exit 1) pour une raison de
+syntaxe de ma part (`loop 5 times:` dans `init`), ce qui montre que l'oracle de compilation signale aussi mes
+propres erreurs. La verification de l'expression `length(prey) + length(predator)` a donc ete faite autrement :
+par sa presence litterale dans les modeles livres.
