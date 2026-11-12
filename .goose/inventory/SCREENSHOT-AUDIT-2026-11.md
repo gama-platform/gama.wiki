@@ -764,3 +764,22 @@ an 8. And the sentence about the macOS bug named Eclipse correctly the first tim
 workbench GAMA is built on" was a worse service to both readers, the curious and the expert, so the pages
 say **Eclipse** again, and add what it brings rather than gesturing at it: the preferences behind
 **Advanced...** are those of Eclipse, its general settings and its Install/Update pages.
+
+
+## The experiment finally runs, and what that unblocked (2026-11-12, end of day)
+
+An experiment is launched by **double-clicking the experiment node in the Models view** ("Experiment maths |
+Double-click to run", the label says it). The green control in the editor toolbar did nothing when clicked,
+and no key did either; what had blocked every attempt was the Preferences dialog, which was still open and
+modal and swallowed the clicks. Closing it with Escape made the route work at once.
+
+That state produced the first captures of the release taken with `zoom`: the simulation perspective (two
+displays, TimeSeries and PhasePortrait, Parameters on the left, Console below), the control bar (the
+simulation selector reading "Simulation 0: 0 cycle elapsed [00:00:00]", run, step, the duration slider,
+reload, kill), and the Parameters view showing the three categories the model declares. The Parameters
+groups are published **collapsed**: two attempts to open "Prey" left it closed, the expander being the
+chevrons at the far left of the row, so the caption says what is shown and does not describe fields that
+were never seen.
+
+Still owed from this state, and now reachable: the Agents and Experiment menus, Add Monitor, the Inspector
+and the Browser, the errors view with a failing cycle, and the batch information bar and parameters pane.

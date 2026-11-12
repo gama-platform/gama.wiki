@@ -147,4 +147,6 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png | ok | onglet **Displays** des preferences, groupe Default Rendering Properties, « Default highlight color » = 0,200,200 encadre et fleche — la ou la page envoyait le lecteur vers « Preferences/Display » |
 | resources/images/runningExperiments/inspectMonitor_monitor.png | ok | vue Monitors avec « Number of preys: 192 » et « Number of predators: 1 », chacun ses boutons pause et suppression, et la barre pause/recharger/ajouter |
 | resources/images/runningExperiments/inspectMonitor_monitor_definition.png | ok | champ Title « Total number of agents » et champ Expression « length(prey) + length(predator) » entoure du rectangle **vert** d'expression acceptee — verifie la regle rouge/vert decrite par la page |
-
+| resources/images/runningExperiments/launch_experiment_running.png | new | perspective Simulation de la release avec les deux displays TimeSeries et PhasePortrait, Parameters a gauche, Console en bas (zoom natif) |
+| resources/images/runningExperiments/launch_experiment_toolbar.png | new | barre de controle d'une experience en cours: selecteur "Simulation 0: 0 cycle elapsed [00:00:00]", run, step, curseur de duree, reload, kill |
+| resources/images/runningExperiments/launch_experiment_param.png | new | vue Parameters, trois categories declarees par le modele (Prey, Predator, Integration method), repliees; les deux icones ronds et le menu a trois points en haut |

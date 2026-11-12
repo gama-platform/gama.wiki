@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 410 |
-| images referenced by a page | 406 |
+| images on disk | 413 |
+| images referenced by a page | 409 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 4 |
 | SCREENSHOT NEEDED markers | 26 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 0 |
 | examined by a human or an agent | 0 |
-| still unchecked | 410 |
+| still unchecked | 413 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -369,6 +369,9 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | unchecked | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md |  |
 | `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | unchecked | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md |  |
 | `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | unchecked | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md |  |
+| `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | unchecked | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md |  |
+| `resources/images/runningExperiments/launch_experiment_running.png` | 1186x768 | unchecked | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md |  |
+| `resources/images/runningExperiments/launch_experiment_toolbar.png` | 1366x103 | unchecked | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md |  |
 | `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | unchecked | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md |  |
 | `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | unchecked | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md |  |
 | `resources/images/runningExperiments/launch_run_several_simulations.png` | 2990x1748 | unchecked | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md |  |
