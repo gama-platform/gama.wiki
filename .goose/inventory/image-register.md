@@ -6,20 +6,21 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 412 |
-| images referenced by a page | 406 |
+| images on disk | 409 |
+| images referenced by a page | 404 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 6 |
-| SCREENSHOT NEEDED markers | 23 |
+| on disk, referenced by nothing | 5 |
+| SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 0 |
 | examined by a human or an agent | 0 |
-| still unchecked | 412 |
+| still unchecked | 409 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
 - `resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png`  (Developing-Plugins.md:22)
 - `resources/images/developingGAMA/developing-plugins-new-plugin-layout.png`  (Developing-Plugins.md:43)
+- `resources/images/platformDocumentation/views_show_view_submenu.png`  (InteractiveConsole.md:10)
 - `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:39)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
 - `resources/images/developingGAMA/installingdevversion-execution-environments.png`  (InstallingDevVersion.md:29)
@@ -32,9 +33,12 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
-- `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:16)
+- `resources/images/platformDocumentation/gama_app_menu_macos.png`  (References/PlatformDocumentation/Preferences.md:14)
+- `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:20)
+- `resources/images/preferences/pref_network_pane.png`  (References/PlatformDocumentation/Preferences.md:169)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
+- `resources/images/installationAndLaunching/support_menu_updates.png`  (References/PlatformDocumentation/InstallationAndLaunching/Updating.md:14)
 - `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:48)
 - `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
@@ -46,10 +50,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 
 - `resources/images/installationAndLaunching/5.welcome_page.png`
 - `resources/images/installationAndLaunching/up1.menu_install.png`
-- `resources/images/platformDocumentation/views_menu.png`
 - `resources/images/preferences/pref_network_pane.png`
 - `resources/images/preferences/pref_open_mac.png`
-- `resources/images/preferences/pref_theme_pane.png`
+- `resources/images/preferences/pref_revert_confirm.png`
 
 ## Per image
 
@@ -205,7 +208,6 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 672x1112 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
-| `resources/images/installationAndLaunching/support_menu_updates.png` | 200x218 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Updating.md |  |
 | `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
 | `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
 | `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md |  |
@@ -267,21 +269,19 @@ nobody has looked at the picture yet.
 | `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
 | `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
 | `resources/images/optimizingModels/string_building_durations.png` | 481x288 | unchecked | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md |  |
-| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 128x176 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/platformDocumentation/views_menu.png` | 200x136 | unchecked | - |  |
-| `resources/images/platformDocumentation/views_show_view_submenu.png` | 350x232 | unchecked | InteractiveConsole.md |  |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_advanced_pane.png` | 1750x1250 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_data_and_operators_pane.png` | 1750x1250 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_displays_pane.png` | 1750x1250 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_editors_pane.png` | 1750x1250 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_execution_pane.png` | 1750x1250 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_interface_pane.png` | 1750x1250 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_network_pane.png` | 1750x1250 | unchecked | - |  |
+| `resources/images/preferences/pref_advanced_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_data_and_operators_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_displays_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_editors_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_execution_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_interface_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_network_pane.png` | 1064x606 | unchecked | - |  |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_open_mac.png` | 1610x676 | unchecked | - |  |
 | `resources/images/preferences/pref_other_options.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_theme_pane.png` | 1215x655 | unchecked | - |  |
+| `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | - |  |
+| `resources/images/preferences/pref_theme_pane.png` | 1064x606 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | unchecked | Community/Projects.md |  |
 | `resources/images/project/GENSTAR_poc.png` | 1792x1139 | unchecked | Community/Projects.md |  |
 | `resources/images/project/HKA_visual.JPG` | 4608x2592 | unchecked | Community/Projects.md |  |

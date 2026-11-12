@@ -28,8 +28,7 @@ To open the preferences of GAMA, use the **Support** menu on Linux and Windows; 
 
 Every preference published by the platform is a variable of the `gama` species, so a model can read it and assign it. Doing so in the `init` block of an experiment changes its value for that experiment only:
 
-```gaml
-experiment Demo target: sim {
+```gaml experiment Demo target: sim {
    init {
       gama.pref_parallel_simulations_all <- true;
    }
@@ -46,9 +45,11 @@ Such tags are passed on the command line, or in the `Arguments` tab of a launch 
 
 ## Interface
 
+![The Interface pane of the release: Startup, Menus, Console, Simulations and Navigator.](resources/images/preferences/pref_interface_pane.png)
+
 The Interface pane gathers all the preferences related to the appearance and behavior of the elements of the Graphical User Interface of GAMA.
 
-![The Interface pane, with its groups Startup, Menus, Console, Simulations and Navigator.](resources/images/preferences/pref_interface_pane.png)
+![The Interface pane of the release: Startup, Menus, Console, Simulations and Navigator, with the default values as the release ships them.](resources/images/preferences/pref_interface_pane.png)
 
 * **Startup**
   * **Display welcome page**: if true, and if no editors are opened, the [welcome page](Launching#Welcome_Page) is displayed when opening GAMA.
@@ -81,11 +82,21 @@ The Interface pane gathers all the preferences related to the appearance and beh
   * **Image viewer background color**: Background color for the image viewer (when you select an image from the model explorer for example)
   * **Display metadata in navigator**: if true, GAMA provides some metadata (orange, in parenthesis) after the name of files in the navigator: for a GAML model, it is the number of experiments; for data files, it depends on the kind of data: (for shapefiles) number of objects, CRS and dimensions of the bounding box, (for csv) the dimensions of the table, the delimiter, the data type ...
 
+## Theme
+
+The Theme tab decides how GAMA and its editor are coloured. Three preferences of the group **UI** set the principle: **Follow the theme of the OS (currently light)** and **Theme to apply (requires restart)**, which together decide whether GAMA draws itself in its light or dark appearance, and **Use custom theme backgrounds (requires restart)**, which, when left at System, greys out the two fields that let you type a background of your own for each appearance (**Light theme background** and **Dark theme background (requires restart)**, both given as three numbers).
+
+The group **Syntax highlighting configurations** holds one field, **Configuration**, naming the colour set in use; the release ships one called `GAMA 2026`, and the buttons **Load...** and **Save as...** read and write those sets as files under `~/.gama/themes/`, which is where a set you save will appear in the menu after a restart.
+
+Below, two tables list the colours of the editor, one for each appearance: **Syntax coloring (light theme)** and **Syntax coloring (dark theme)**. Each row is an element of the language, given a colour as three numbers and the usual **Bold** and **Italic** boxes: Background, Default, Statement keyword, Punctuation character, Operator action call, Reserved symbol, Comment, String, Literal constant, and on the other column Facet key, Variable, Variable definition, Type, Assignment sign, Unit constant, Task, Pragma, Field. Changing the Background of the light table to a dark value is the quickest way to end up with an editor whose text cannot be read against it, as the two are chosen independently.
+
+![The Theme pane of the release: the UI group, the syntax highlighting configuration (GAMA 2026), and the two tables of editor colours, light and dark.](resources/images/preferences/pref_theme_pane.png)
+
 ## Editors
 
 Most of the settings and preferences regarding editors can also be found in the [advanced preferences](#advanced-preferences).
 
-![The Editors pane in Preferences.](resources/images/preferences/pref_editors_pane.png)
+![The Editors pane of the release: the Options group and the Edition group, with the font of editors and how experiments are displayed.](resources/images/preferences/pref_editors_pane.png)
 
 * **Options**
   * **Show warning markers in the editor**: if false, the warning will only be available from the Validation View.
@@ -103,13 +114,15 @@ Most of the settings and preferences regarding editors can also be found in the 
   * **Automatically close square brackets [..]**
   * **Automatically close parentheses (..)**
   * **Turn on colorization of code sections**: if true, it activates the colorization of code blocks in order to improve the visual understanding of the code structure.
-  * **Font of editors**
+  * **Font of editors**: the font of the GAML editor, given as one string of the form `family-style-size`; on the release examined here it reads `AppleSystemUIFont-plain-11`. It is not the font used by `draw`, which has its own default (see the Displays tab)
   * **Background color of editors**
   * **Mark occurrences of symbols**: if true, when a symbol is selected, all its other occurrences are also highlighted.
   * **Always display experiments as a menu bar rather than button**: if true, all experiment will be displayed in a single menu bar rather than having a button for each experiment.
   * **Display experiments as a menu bar when the combined width of the buttons exceed the width of the toolbar**: if true, display a menu bar instead of having a button for each experiment when the total width of the buttons exceed the width of the toolbar.
 
 ## Execution
+
+![The Execution pane of the release: Experiments, Parameters, Tests, Memory, Runtime errors, Parallelism.](resources/images/preferences/pref_execution_pane.png)
 
 This pane gathers all the preferences related to the execution of experiments, memory management, the errors management, and the parallelism.
 
@@ -152,6 +165,13 @@ This pane gathers all the preferences related to the execution of experiments, m
   * **Make species schedule their agents in parallel**
   * **Number under which agents are executed sequentially**
   * **Max. number of threads to use (available processors: 8)**
+
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_network_pane.png
+     Shows: the Network tab of the preferences of the release, with the group of http connections
+       (the timeout and retry preferences) named as the dialog names them.
+     Why: the tab is one of the eight the page promises to review, and no picture of it has been
+       taken on the release being documented.
+-->
 
 ## Displays
 
@@ -200,7 +220,7 @@ This pane gathers all the preferences related to the execution of experiments, m
 
 These preferences pertain to the use of external libraries or data with GAMA.
 
-![The Data and Operators pane in Preferences.](resources/images/preferences/pref_data_and_operators_pane.png)
+![The Data and Operators pane of the release: random number generation, GIS coordinate reference systems, CSV files, JSON format, management of dates.](resources/images/preferences/pref_data_and_operators_pane.png)
 
 * **Http connections**
   * **Connection timeout (in ms)**: set the connection timeout when the model tries to access a resource on the web. This value is used to decide when to give up trying to connect to an HTTP server in case of absent response.
@@ -210,7 +230,7 @@ These preferences pertain to the use of external libraries or data with GAMA.
 * **Random number generation**: all the options pertaining to generating random numbers in simulations
   * **Default random number generator**: the name of the generator to use by default (if none is specified in the model).
   * **Define a default seed**: whether or not a default seed should be used if none is specified in the model  (otherwise it is chosen randomly by GAMA)
-  * **Default seed value (0 is undefined)**: the value of this default seed
+  * **Default seed value (8 is undefined)**: the value of this default seed. The field is greyed while "Define a default seed" is No, and the number in its label is the value that means "no seed"
 * **Optimizations**
   * **Optimize the 'at_distance' operator**: an optimisation that considers the number of elements on each side and changes the loop to consider the fastest case.
   * **Optimize the path computation operators and goto action (but with possible 'jump' issues)**: when an agent is not already on a path, simplifies its choice of the closest segment to choose and makes it jump directly on it rather than letting it move towards the segment.
@@ -234,9 +254,10 @@ These preferences pertain to the use of external libraries or data with GAMA.
 
 ## Advanced
 
-These features have not been fully tested. Enable them at your own risks.
+The Advanced tab of the view gathers the preferences that concern the reading and writing of data rather than the look of the application: **Random number generation**, **GIS Coordinate Reference Systems**, **CSV Files**, **JSON Format**, **Management of dates**. In the release examined here it shows the same five
+groups as the Data and Operators tab; the groups the older pictures of this page showed under headings such as "These features have not been fully tested. Enable them at your own risks." are not displayed. The preferences behind those headings are still in the product, but they are hidden from the view, and the contextual menu of a line remains the way to learn the name to use from GAML.
 
-![The Advanced pane: graphics optimisations, Tests, features not fully tested and optimisations considered safe.](resources/images/preferences/pref_advanced_pane.png)
+![The Advanced pane of the release: random number generation, GIS coordinate reference systems, CSV files, JSON format, management of dates.](resources/images/preferences/pref_advanced_pane.png)
 
 The options of this pane are gathered in three groups, whose titles are displayed in the dialog: "These features have not been fully tested. Enable them at your own risks.", "These optimizations are considered safe" and "Various graphics optimizations to speed up displays and/or reduce memory usage. Some can produce visual oddities".* **Optimize spatial queries: add agents only when necessary in the quadtree (still experimental)*** **Use object pooling to reduce memory usage (still experimental)*** **Run tests in a separate headless process*** **Show test output in the UI console*** **Cast the elements of a container to its declared type**
 ## Manage preferences in GAML
@@ -247,31 +268,22 @@ All these preferences can be accessed (set or read) directly in a GAML model. To
 
 When you export your preferences, the GAML file will look like the following code. It contains 2 experiments: one to display all the preferences in the console and the other one to set your preferences will the values written in the model.
 
-```
-model preferences
+``` model preferences
 
-experiment Display_Preferences title: "Display Preferences" type: gui {
-init {
-	//Append the name of simulations to their outputs
-	write sample(gama.pref_append_simulation_name);
+experiment Display_Preferences title: "Display Preferences" type: gui { init { //Append the name of simulations to their outputs write sample(gama.pref_append_simulation_name);
 
-	//Display grid lines
-	write sample(gama.pref_chart_display_gridlines);
+//Display grid lines write sample(gama.pref_chart_display_gridlines);
 
-	//Monitor memory and emit a warning if it is low
-	write sample(gama.pref_check_memory);
+//Monitor memory and emit a warning if it is low write sample(gama.pref_check_memory);
 
-	//Max. number of characters to keep when paused (-1 = unlimited)
-	write sample(gama.pref_console_buffer);
+//Max. number of characters to keep when paused (-1 = unlimited) write sample(gama.pref_console_buffer);
 
-	//Max. number of characters to display (-1 = unlimited)
-	write sample(gama.pref_console_size);
+//Max. number of characters to display (-1 = unlimited) write sample(gama.pref_console_size);
 
-	//Wrap long lines (can slow down output)
-	write sample(gama.pref_console_wrap);
+//Wrap long lines (can slow down output) write sample(gama.pref_console_wrap);
 
 	//Custom date pattern (https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns)
-	write sample(gama.pref_date_custom_formatter);
+write sample(gama.pref_date_custom_formatter);
 
 // ...
 ```
