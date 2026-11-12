@@ -9,13 +9,14 @@ By default, the preferences specific to GAMA are shared, on the same machine and
 Three sources can give a value to a preference, and this is the order in which they are read: a tag passed to the virtual machine when GAMA starts, an assignment made from the model, and the value stored for the user. Only the last one persists: the preference panel is what writes the store, while the two others change the value for a single launch or a single experiment. This section describes the three, from the most common to the most exceptional.
 
 ### Preferences panel
-To open the preferences of GAMA, select **Preferences** from the **Support** menu, the last one on the right of the menu bar. The entry is the same on every operating system: GAMA ships its own preference view, which is not the Eclipse "Window > Preferences" dialog (the Eclipse preferences remain reachable from the **Advanced...** button at the bottom of that view).
+To open the preferences of GAMA, use the **Support** menu on Linux and Windows; on macOS the system takes that entry out of the Support menu and places it in the menu that carries the name of the product, next to the apple, under the name **Settings...** (`Cmd+,`). Whichever you use, you reach the same view: GAMA ships its own preference view, which is not the Eclipse "Window > Preferences" dialog - the Eclipse preferences remain reachable from the **Advanced...** button at the bottom of that view.
+
+![On macOS the preferences open from "Settings..." in the application menu; the Support menu holds neither that entry nor About.](resources/images/platformDocumentation/gama_app_menu_macos.png)
 
 <!-- SCREENSHOT NEEDED: resources/images/preferences/pref_open_support_menu.png
-     Shows: the Support menu of GAMA 2026-11 opened, with the "Preferences" entry highlighted. The
-       previous illustration (pref_open_mac.png) came from a macOS installation and showed a "Help" menu
-       that no longer exists: capture the Support menu from the running application on the release
-       being documented and delete the macOS picture.
+     Shows: the Support menu opened on Linux or Windows with the "Preferences" entry, the route the
+       sentence above gives for those platforms. The macOS half is already illustrated by
+       gama_app_menu_macos.png, taken on the release being documented.
      When the image is added, replace this comment with: ![The Support menu, which opens the preferences.](resources/images/preferences/pref_open_support_menu.png)
 -->
 

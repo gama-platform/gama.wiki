@@ -11,14 +11,7 @@ The two commands that matter are entries of the **Support** menu, the last one o
 * **Check for updates...** looks only for newer versions of the plugins your installation already contains, on the update sites it already knows.
 * **Install third-party extensions...** opens the install dialog, which in addition scans a site of your choosing for plugins that are not installed yet. Removing an extension is done elsewhere, from **Support > Manage extensions...**, as [the plugins page](InstallingPlugins) describes.
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/support_menu_check_updates.png
-     Shows: the Support menu of the release being documented, open on "Check for updates...", with the
-       entries that surround it visible (Install third-party extensions..., Manage extensions...,
-       Documentation..., Preferences, About GAMA...). The picture that stood here (up1.menu_install.png)
-       shows the Help menu of GAMA 1.8 with "Install new plugins..." and "Welcome page": the 2026-11 menu
-       bar has no Help menu and no such entry, so the route named above had no illustration.
-     How: launch GAMA, open the Support menu without selecting anything, capture the open menu.
--->
+![The Support menu of the release, with the two commands this page is about: "Check for updates..." and "Manage extensions...". On macOS the preferences and the About dialog are not in this menu but in the menu that carries the name of the product.](resources/images/installationAndLaunching/support_menu_updates.png)
 
 In general it is preferable to use the second command, as more options (including that of _uninstalling_ some plugins) are provided. Once invoked, it makes the following dialog appear:
 
