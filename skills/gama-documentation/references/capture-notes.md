@@ -78,6 +78,61 @@ Markdown alt text describes the image, not the tool.
 - If a previous attempt left an orphaned process of that installation, kill it before relaunching.
 - Closing the main window cleanly (the accessibility `close` action) is enough; otherwise kill the process.
 
+
+## Two servers, three gates (measured on a second workstation)
+
+The HCU binary can run two ways at once, and mixing them up explains most "it worked yesterday"
+reports:
+
+- an **in-process server**, which is what an MCP client spawns inside its own process;
+- a **daemon** (`... serve --socket <path>`), which owns the desktop.
+
+While a daemon is up, the in-process server **refuses to send input** and says so
+("A computer-use daemon serves this desktop ... Start the MCP server with `--attach <socket>`").
+The CLI's own verbs (`call`, `batch`, `gui`, `apps`, `observe`, `act`) go to the daemon, so when a
+daemon exists, drive through the CLI - or start the MCP server with `--attach <socket>` - and not
+through the in-process tools.
+
+There are three independent permissions, each with its own error. Read them apart; none implies
+another. A machine routinely passes one and fails two:
+
+| what you asked | if it works | if it does not |
+|---|---|---|
+| a frame (`gui screenshot`) | `{"ok":true, "screenshot_returned":true}` and, through the CLI, a PNG file whose path is printed | a frame of the wrong thing, or nothing |
+| input (click, key, type) | `{"ok":true, "input_emitted":true}` | `permission_denied` - "GUI BATCH REJECTED BEFORE INPUT: event-posting permission is required" |
+| the control tree (`apps`, `observe`, `find`) | window and control refs | `runtime_error` - "Accessibility permission is unavailable. Enable Accessibility for Computer Use Provider." |
+
+Two traps inside those errors:
+
+- **`gui_frame_stale` is not a permission problem.** It means the connection has not taken a
+  screenshot yet, and the daemon checks that *before* the permission. Sequence the calls in one
+  `batch` (a screenshot record, then the input records) and the input reaches the permission check.
+- **The action names inside `--json` are the action types**: `click`, `double_click`, `move`, `drag`,
+  `scroll`, `type`, `keypress`, `wait`. `gui key CTRL+S` is a *subcommand* of the CLI, not an action:
+  writing `{"type":"key"}` fails with `invalid_argument` on `actions[0].type`.
+
+### When a granted permission stops being honoured (macOS)
+
+TCC identifies an application by its code signature. A provider that is **ad-hoc signed**
+(`codesign -dv` reports `Signature=adhoc`) and rebuilt gets a new identity, and the entry the user
+ticked in System Settings silently stops matching - the switch stays on, the calls keep being
+refused. What worked, in this order:
+
+```sh
+<provider> daemon stop
+pkill -f <provider-executable>                       # every instance, one per client session
+tccutil reset Accessibility <provider bundle id>      # drop the dead entry
+# then, in System Settings > Privacy & Security > Accessibility: add the .app itself, not a copy,
+# and not a path under /private/var/folders/.../AppTranslocation/
+<provider> call AX --args '{"mode":"apps"}'           # the check: window refs, not an error
+```
+
+Launch the app under test as a bundle (`open -a`) rather than from a background shell: an app started
+from a non-GUI parent may never bring its window forward, and while input and accessibility are
+refused there is no way to raise it. The screen may also be smaller than the frame the application
+restored, in which case the window exists but is off-screen - visible in the process list, absent from
+the capture.
+
 ## Driving the interface (accessibility)
 
 Use the accessibility tool (`hcu__AX` where available; see [portable tools](portable-tools.md) for the CLI
