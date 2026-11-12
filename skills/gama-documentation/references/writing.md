@@ -8,12 +8,29 @@ Do not scan vocabulary, punctuation, emoji or Unicode to generate mandatory rewr
 
 ## Review the reader's task
 
+Write documentation for an ordinary GAMA user. Use neutral wording and explain what the reader
+needs to know or do. Describe a reproducible procedure, its result and the relevant conditions.
+Use standard settings and portable examples. Mention platform, version or configuration
+differences when they affect the result. Keep personal paths, workspaces and settings out of
+general guidance.
+
+Omit session and tool-use narratives from every deliverable, including commit messages and
+edits to the skill. In commits, describe the change and why it matters. In the skill and its
+references, write reusable guidance. In an audit or handover, record the finding, evidence and
+open question directly.
+
 For instructions, identify the starting state, prerequisites, actions and expected result.
 For reference material, explain the concept, accepted values or inputs, behavior and limitations.
 Use examples appropriate to the intended audience; do not force every page into a tutorial template.
 Keep warnings and exceptions when they help the reader make a decision.
 
 ## Technical evidence
+
+Ground every factual statement in the target GAMA source or in direct observation of the target
+build. Recheck remembered details and claims from prior sessions before using them. Prefer direct
+verification in the graphical interface for UI behavior and execution in graphical or headless
+mode for model behavior. Record the build and observed result, or the source ref and relevant
+file or symbol. Leave unsupported claims out and record the question as unresolved.
 
 Check model paths and examples against the target release's library or source. Distinguish an
 example found in source from one actually validated or executed. When possible, run a changed GAML

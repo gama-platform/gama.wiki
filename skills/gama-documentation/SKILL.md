@@ -24,8 +24,16 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
 
 ## Write and verify
 
-- Verify behavior, syntax, menu labels, shortcuts and example paths against the appropriate source,
-  application or release material. If evidence is unavailable or conflicting, report the open point.
+- Base every factual claim on the relevant GAMA source or direct use of the target build. Prefer
+  the graphical application for UI behavior and graphical or headless execution for GAML behavior.
+  Verify before writing. If evidence is unavailable or conflicting, flag the point as unresolved
+  and leave the claim out of the documentation.
+- Keep session and tool-use narratives out of every deliverable, including wiki pages, captions,
+  audits, handovers, summaries, commit messages and edits to this skill or its references.
+  Commit messages describe the change and its purpose. Skill edits state reusable guidance.
+- Write documentation for an ordinary GAMA user. Use a neutral, general approach and explain
+  what the reader needs to know or do. Use standard settings and reproducible examples.
+  Specify a platform, configuration or version when it affects the result.
 - Read the changed explanation as a reader: purpose, prerequisites, steps, expected result and
   relevant limitations. Use [writing guidance](references/writing.md) for prose and examples.
 - Update related links, captions and navigation when a page or feature changes. Change generated
