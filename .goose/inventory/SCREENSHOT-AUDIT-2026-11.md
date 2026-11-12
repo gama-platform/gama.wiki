@@ -783,3 +783,15 @@ were never seen.
 
 Still owed from this state, and now reachable: the Agents and Experiment menus, Add Monitor, the Inspector
 and the Browser, the errors view with a failing cycle, and the batch information bar and parameters pane.
+
+
+## Console of a running experiment: not publishable, and why (2026-11-12)
+
+The interactive console attached to Simulation 0 accepted the typed lines (`1 + 2 * 3`, `?circle`,
+`ask number_of_agents(prey);`) and never evaluated them: the buffer grew by one line per ENTER with no
+`gaml>` prompt and no answer beneath. A capture of that is a record of a failed interaction, which the
+quality rules throw away, so the console was cleared and the image left out. The state is plausible - the
+simulation is stopped at cycle 0 and the console may be waiting on it - but that is a hypothesis, not
+something the screen showed, and it is written here as such. The console illustration already on the page
+comes from the modelling perspective ("Interacting with platform gama"), where evaluation was observed to
+work, and remains `ok`.
