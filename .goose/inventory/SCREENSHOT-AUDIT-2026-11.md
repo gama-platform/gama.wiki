@@ -565,3 +565,32 @@ Faille de methode signalee au passage : une de mes sondes `type: test` a echoue 
 syntaxe de ma part (`loop 5 times:` dans `init`), ce qui montre que l'oracle de compilation signale aussi mes
 propres erreurs. La verification de l'expression `length(prey) + length(predator)` a donc ete faite autrement :
 par sa presence litterale dans les modeles livres.
+
+
+## Menus and workspace dialogs, opened on the installed build (2026-11-12)
+
+Five captures taken from the running application, published after being read:
+`support_menu_updates.png`, `gama_app_menu_macos.png`, `views_menu.png`,
+`views_show_view_submenu.png`, plus the Splash/chooser frames kept for the workspace section.
+
+What they settle, and what they contradict:
+
+| claim | observation | decision |
+|---|---|---|
+| Updating.md: "the two commands are entries of the **Support** menu, the last one on the right of the menu bar" | Support is indeed last, and holds Documentation... `Cmd+Shift+D`, Install GAMA extensions... ▸, Install third-party extensions..., Check for updates..., Manage extensions..., Toggle Command Descriptions, Show Command Shortcuts... `Cmd+Shift+L` | kept; the menu is published, the two commands framed |
+| Preferences.md: "select **Preferences** from the **Support** menu ... The entry is the same on every operating system" | the Support menu has no Preferences and no About; the application menu carries **About Gama** and **Settings... `Cmd+,`** | sentence replaced by both routes; application menu published; marker narrowed to Linux/Windows |
+| InspectorsAndMonitors.md: "choose **Add Monitor** in the **Views** menu" | the Views menu holds Window, Reset Perspective (restart required)..., Show View..., Hide Toolbar, Show Status Bar, Hide/Show Editor Area - no Add Monitor | the entry exists in that menu but only while a simulation runs (its contribution is guarded by "simulation ready"); the sentence says so and sends the reader to Show View... for the view |
+| InteractiveConsole.md: "available from **Views > Show View...**" | the submenu lists Console, Interactive Console, Server Console, Models, Navigation, Outline, Validation, Other... `Cmd+Shift+Q` | verified on screen and illustrated |
+| Launching.md: the workspace chooser offers "Clone existing workspace" | the dialog offers the GAMA Workspace combo, Remember, Browse..., Cancel, OK - no clone control | caption attributes the control to the 1.8 picture; the current dialog is described |
+| Launching.md: "GAMA will display a Welcome page" on a first launch | on a workspace GAMA created itself, the workbench opened on the empty-editor hint; no welcome page appeared | left open: the page may depend on the startup preference for the Welcome page; not asserted either way until observed with that preference on |
+
+New product behaviour recorded rather than documented, because a reader will meet it: the **New
+Workspace** confirmation naming `.gama_application_workspace`, and the **Corrupted workspace**
+confirmation ("due to a previous crash ... or it is currently used by another instance of the
+platform. Would you like GAMA to clean it ?") with a "Don't ask again (can be changed in the
+preferences)" box. Both appear with No/Yes, Yes default.
+
+Still owed from this application: the **File** and **Search** menus (the click kept landing after the
+menu closed), every menu of a **running experiment** (Experiment, Agents, the Views entries guarded by
+"simulation ready", Add Monitor), the Preferences view's panes, the welcome page with its opening
+preference on, and the batch/inspection states that need an experiment on screen.

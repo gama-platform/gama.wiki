@@ -237,3 +237,54 @@ and `User` are view categories fed from elsewhere, not folders of the library.
 A page that sends the reader to `Toy Models`, `GAML Syntax`, `Model Exploration`, `Case Studies`,
 `Modeling` or `Visualization and User Interaction` names the structure this release replaced: the
 changelog records eight top-level categories giving way to four plus a new `recipes/` folder.
+
+## The menu bar of the modelling perspective, read on screen (2026-11, macOS)
+
+Observed by opening each menu of the installed build on a fresh workspace. The bar reads
+`Gama · File · Edit · Search · Views · Support` - no Run, Project, Window or Help.
+
+| menu | entries, in order |
+|---|---|
+| Gama (application) | About Gama · **Settings...** `Cmd+,` · Services ▸ · Hide Gama `Cmd+H` · Hide Others `Cmd+Opt+H` · Show All · Quit Gama `Cmd+Q` |
+| Edit | Undo `Cmd+Z` · Redo `Cmd+Shift+Z` · Cut `Cmd+X` · Copy `Cmd+C` · Paste `Cmd+V` · Delete · Select All `Cmd+A` · Find |
+| Views | Window ▸ · Reset Perspective (restart required)... · **Show View... ▸** · Hide Toolbar · Show Status Bar · Hide/Show Editor Area |
+| Views ▸ Show View... | Console · Interactive Console · Server Console · Models · Navigation · Outline · Validation · Other... `Cmd+Shift+Q` |
+| Support | Documentation... `Cmd+Shift+D` · Install GAMA extensions... ▸ · Install third-party extensions... · Check for updates... · Manage extensions... · Toggle Command Descriptions · Show Command Shortcuts... `Cmd+Shift+L` |
+
+Three consequences for the documentation:
+
+- The preferences and the About dialog are **not** in the Support menu on macOS: the system moves them
+  to the application menu, where the entry is labelled **Settings...**. A page that tells a reader to
+  open "Support > Preferences" is wrong on this platform.
+- The Views menu holds **Show View...**, not the views themselves; on a quiet workbench the submenu
+  lists only the seven entries above. The views of a running experiment (Display, Parameters, Console,
+  Monitors, Inspector, Browser, User Control) and commands tied to a simulation - the `Add Monitor`
+  entry of the Views menu, which the product contributes under a "simulation ready" condition - appear
+  only while a simulation runs. Capture them from a running experiment, not from this state.
+- `File` and `Search` were not opened successfully (the click kept landing after the menu had closed);
+  their contents are still to be read on screen. The application's own description of them is in
+  `gama.ui.shared`, and the earlier menu-contribution reading lists File as New, Open File, Import,
+  Save, Clean and Validate All, Restart GAMA, Play model, Export as playable model, Properties, Exit.
+
+## The workspace dialogs, read on screen (2026-11, macOS)
+
+Launch shows a splash ("GAMA 2026-11", "26 GAMA extensions loaded", the project URL, "© UMMISCO")
+behind a modal titled **GAMA Models Workspace**: the line "Choose a Workspace to store your models,
+settings, etc.", the line "Your workspace is where settings and files of your Gama models will be
+stored.", a **GAMA Workspace** combo box pre-filled with the last workspace and a menu of recent ones,
+a **Remember** check box, **Browse...**, **Cancel** and **OK**. There is no "Clone existing workspace"
+control; older pictures show one.
+
+Confirmations that can come after it, both with **No** and **Yes**:
+
+- **New Workspace** - "The directory '<path>/.gama_application_workspace' exists but is not identified
+  as a GAMA workspace. Would you like to use it anyway ?"
+- **Corrupted workspace** - "The workspace appears to be corrupted (due to a previous crash) or it is
+  currently used by another instance of the platform. Would you like GAMA to clean it ?", with a
+  **Don't ask again (can be changed in the preferences)** check box. The default button is Yes.
+
+A workspace GAMA accepts contains `.metadata` and a `.gama_application_workspace` marker directory.
+On a workspace created by GAMA itself the workbench opens on the empty-editor hint ("Select a model in
+the navigator, create a new model file or consult the documentation to get started !", with Show Key
+Assist `Cmd+Shift+?`, New `Cmd+N`, Documentation `Cmd+Shift+D`); no welcome page was observed opening
+by itself.
