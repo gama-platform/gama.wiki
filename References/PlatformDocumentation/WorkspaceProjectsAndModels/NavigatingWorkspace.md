@@ -38,6 +38,8 @@ It may happen, on some occasions, that the library of models is not synchronized
 
 ![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
+![The contextual menu of a model in the Models view of the release. Among the entries it holds: Reveal in OS, Properties, Imported by..., Open, Rename, Copy, Paste (greyed while nothing is in the clipboard), Delete, Refresh, Clean and update workspace..., Local history..., and Export as playable model.... There is no entry to run the model from here: running goes through the editor or the menu of the file.](resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png)
+
 To look up a particular model in the library, users can type in the **Search...** field placed above the navigator. The tree is filtered as you type, keeping the projects and the models whose name (or tag) matches, and expands what it keeps. A cross in the field clears the filter. By default the search looks only at titles; uncheck **Only titles** in the **More...** menu of the view (`...`, at the right of the field) to search inside the source of the models as well.
 
 ![Search for models containing BDI in their name.](resources/images/workspaceProjectsAndModels/navigator_menu_search.png)

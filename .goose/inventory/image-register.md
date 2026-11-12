@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 409 |
-| images referenced by a page | 404 |
+| images on disk | 410 |
+| images referenced by a page | 405 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 5 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 0 |
 | examined by a human or an agent | 0 |
-| still unchecked | 409 |
+| still unchecked | 410 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -465,6 +465,7 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 305x370 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png` | 1022x1136 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 700x700 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
+| `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png` | 222x316 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_tags.png` | 450x245 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 315x210 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 560x160 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
