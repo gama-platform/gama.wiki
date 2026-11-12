@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 414 |
-| images referenced by a page | 410 |
+| images on disk | 412 |
+| images referenced by a page | 408 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 4 |
-| SCREENSHOT NEEDED markers | 26 |
+| SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 0 |
 | examined by a human or an agent | 0 |
-| still unchecked | 414 |
+| still unchecked | 412 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -35,6 +35,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/platformDocumentation/gama_app_menu_macos.png`  (References/PlatformDocumentation/Preferences.md:14)
 - `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:20)
+- `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
 - `resources/images/installationAndLaunching/support_menu_updates.png`  (References/PlatformDocumentation/InstallationAndLaunching/Updating.md:14)
@@ -350,9 +351,8 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/built-in_shape.png` | 1950x838 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
-| `resources/images/runningExperiments/display_layer_actions.png` | 721x768 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
-| `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1208x172 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
-| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1366x455 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
+| `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1500x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
+| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | unchecked | References/PlatformDocumentation/RunningExperiments/ErrorsView.md |  |
 | `resources/images/runningExperiments/errors_view_nilagent.png` | 1134x360 | unchecked | References/PlatformDocumentation/RunningExperiments/ErrorsView.md |  |
@@ -386,7 +386,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/menuCommand_toolbar.png` | 660x40 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_building_outputs.png` | 339x32 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 338x33 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
-| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 1168x172 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md, References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
+| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 1518x496 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md, References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 1924x486 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 1268x408 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 1924x1312 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
@@ -467,7 +467,6 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 305x370 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png` | 1022x1136 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 700x700 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png` | 222x316 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_tags.png` | 450x245 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 315x210 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
 | `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 560x160 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |

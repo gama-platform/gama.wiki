@@ -15,16 +15,15 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/definingGUIExperiment/user_command_inside_species2.png | ok | two-level pop-up menu of a display, agents visible |
 | resources/images/runningExperiments/display_java2D.png | ok | Java2D display, recent Windows capture |
 | resources/images/runningExperiments/displays_opengl.png | ok | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
-| resources/images/runningExperiments/displays_fullscreen_toolbar.png | new | controles de l'affichage a droite (pause, zoom +, ajuster, zoom -, capture, deux controles non nommes, menu des couches) - zoom natif |
+| resources/images/runningExperiments/displays_fullscreen_toolbar.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
 | resources/images/runningExperiments/menuCommand_toolbar.png | reshoot | macOS, /Applications/GAMA1.8.app: status bar, buttons and theme are from 1.8 |
-| resources/images/runningExperiments/menuCommand_toolbar_running.png | new | controles de l'experience en bas d'un affichage qui remplit la fenetre (overlay, run, step, curseur de duree, reload, kill) - zoom natif |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png | reshoot | macOS GAMA 1.8, tooltip of the internal clock |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png | reshoot | macOS GAMA 1.8, cycle-delay slider and tooltip |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | macOS GAMA 1.8, Toy Models path |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | reshoot | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
 | resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | reshoot | macOS GAMA 1.8, Tutorials/Prey-Predator |
-| resources/images/runningExperiments/displays_java2D_more_commands.png | new | menu contextuel du corps d'un affichage, Presentation ouvre Exit fullscreen/Toggle overlay/Toggle toolbar/Background, avec World sous Presentation ; les accelerateurs reels sont Cmd+O et Cmd+T (la page disait Shift+Cmd) |
-| resources/images/runningExperiments/display_layer_actions.png | new | menu Actions d'une couche, zoom natif (Hide, Transparency >, Properties, Save history..., Agents >) ; publie sous un nom distinct pour ne pas mentir a la legende de l'autre image | macOS, msi.gama.models and Toy Models; content of the Presentation submenu is still correct |
+| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
 | resources/images/runningExperiments/batch_Information_bar.png | reshoot | macOS, msi.gama.models |
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | reshoot | macOS, msi.gama.models |
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
@@ -98,7 +97,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Uses node with ant.png/ant.svg/fire-ant.obj/soil.jpg and their relative paths |
 | resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | the five experiment nodes with their run icon; not buttons, and the label says double-click |
 | resources/images/runningExperiments/menuCommand_toolbar.png | ok | 2026-11 experiment toolbar: pencil, green status pill 'Simulation 2: 0 cycle elapsed [00:00:00] (3 threa...' with its dropdown, run, step, cycle-delay slider, reload, step back, close (replaces macOS GAMA 1.8) |
-| resources/images/runningExperiments/menuCommand_toolbar_running.png | new | controles de l'experience en bas d'un affichage qui remplit la fenetre (overlay, run, step, curseur de duree, reload, kill) - zoom natif |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Parameters view of the '3 Simulations' experiment: header 'Parameters for simulation Simulation 2', groups Environment and Population, Signals, the two group arrows and the More... menu |
 | resources/images/preferences/pref_interface_pane.png | ok | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
 | resources/images/preferences/pref_theme_pane.png | ok | new: Theme tab (never documented until now) |
@@ -151,3 +150,5 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/launch_experiment_running.png | new | perspective Simulation de la release avec les deux displays TimeSeries et PhasePortrait, Parameters a gauche, Console en bas (zoom natif) |
 | resources/images/runningExperiments/launch_experiment_toolbar.png | new | barre de controle d'une experience en cours: selecteur "Simulation 0: 0 cycle elapsed [00:00:00]", run, step, curseur de duree, reload, kill |
 | resources/images/runningExperiments/launch_experiment_param.png | new | vue Parameters, trois categories declarees par le modele (Prey, Predator, Integration method), repliees; les deux icones ronds et le menu a trois points en haut |
+| resources/images/runningExperiments/display_layer_actions.png | delete | retiree le 12 nov.: image sans contexte (menu seul 222x316 / 721x768), remplacee par un marqueur qui dit comment la refaire |
+| resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png | delete | retiree le 12 nov.: image sans contexte (menu seul 222x316 / 721x768), remplacee par un marqueur qui dit comment la refaire |

@@ -38,7 +38,11 @@ It may happen, on some occasions, that the library of models is not synchronized
 
 ![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
-![The contextual menu of a model in the Models view of the release. Among the entries it holds: Reveal in OS, Properties, Imported by..., Open, Rename, Copy, Paste (greyed while nothing is in the clipboard), Delete, Refresh, Clean and update workspace..., Local history..., and Export as playable model.... There is no entry to run the model from here: running goes through the editor or the menu of the file.](resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png)
+<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png
+     Shows: the Models view with a model selected and its contextual menu open beside it - the whole view, so the reader sees where the menu comes from, and the whole menu, so no entry is cut. Among the entries: Reveal in OS, Properties, Imported by..., Open, Rename, Copy, Paste (greyed with an empty clipboard), Delete, Refresh, Clean and update workspace..., Local history..., Export as playable model.... Nothing here runs the model.
+     Why: an earlier version of this image was a 222 x 316 strip of the menu alone, which showed nothing a reader could locate; a menu without the view that hosts it is not an illustration.
+     How: zoom a region that contains the Models view and the open menu with a margin; check the frame contains the view title bar and that no menu entry is sliced; if the menu overflows the view, capture the window instead.
+-->
 
 To look up a particular model in the library, users can type in the **Search...** field placed above the navigator. The tree is filtered as you type, keeping the projects and the models whose name (or tag) matches, and expands what it keeps. A cross in the field clears the filter. By default the search looks only at titles; uncheck **Only titles** in the **More...** menu of the view (`...`, at the right of the field) to search inside the source of the models as well.
 
