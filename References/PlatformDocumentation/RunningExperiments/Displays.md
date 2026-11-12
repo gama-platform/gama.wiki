@@ -5,55 +5,58 @@ GAMA allows modelers to [define two kinds of displays](DefiningDisplaysGeneralit
 * 2D displays (`type: 2d`), rendered with Java2D
 * 3D displays (`type: 3d`), rendered with OpenGL
 
-These 2 displays allow modeler to display the same objects (agents, charts, texts ...). However, the 3D display offers extended features in particular in terms of 3D visualization and provides better performance for large scale simulation.
+Both draw the same objects - agents, charts, texts, shapes - but the 3D display adds what a 3D environment implies (a camera, an elevation, a light) and keeps up better with large simulations.
 
-Since GAMA 2026-11, 3D displays are rendered by a new engine built on the **OpenGL 4.1 Core Profile** (the `gama.ui.display.opengl4` plugin): rendering is entirely shader-based, which brings higher frame rates, better polygon throughput and lower GPU memory usage. This change is transparent for modelers - no model modification is required.
+The 3D displays of this release are rendered by a new engine built on the **OpenGL 4.1 Core Profile** (the `gama.ui.display.opengl4` plugin, whose shaders declare `#version 410 core`): rendering is entirely shader-based, which brings higher frame rates, better polygon throughput and lower GPU memory usage. The change is transparent for modelers - no model modification is required; the older spelling `type: opengl` keeps resolving to a 3D display, as the engine of previous versions is still shipped beside the new one.
 
 ## Classical displays (2d)
 
-The classical displays displaying any kind of content can be manipulated via the mouse (if no mouse event has been defined):
+The classical displays showing any kind of content can be manipulated with the mouse (as long as the model defines no mouse event of its own):
 
-* the **mouse left** press and move allows to move the camera (in 2D),
-* the **mouse right** click opens a context menu allowing the modeler to inspect displayed agents,
-* the **wheel** allows the modeler to zoom in or out.
+* holding the **left button** and moving the pointer pans the view,
+* the **right button** opens the contextual menu of the display, which inspects what is under the pointer,
+* the **wheel** zooms in and out.
 
-![Java2D display.](resources/images/runningExperiments/display_java2D.png)
+![A Java2D display, maximised, with its toolbar along the top right.](resources/images/runningExperiments/display_java2D.png)
 
-Each display provides several buttons to manipulate the display (from left to right):
+Each display provides several buttons to manipulate it (from left to right):
 
-* **Pause or resume the current view**: when pressed, the display will not be displayed anymore while the simulation is still running,
-* **Synchronize**, when pressed, the display and the execution of the model are synchronized. Most of the time, this will reduce the speed of the simulation.
+* **Pause or resume the current view**: when pressed, the display stops being redrawn while the simulation keeps running,
+* **Synchronize**: when pressed, the redrawing of the display and the execution of the model are synchronized. Most of the time, this reduces the speed of the simulation.
 * **Zoom in**,
 * **Zoom to fit view**,
 * **Zoom out**,
-* **Take a snapshot**: take a snapshot saved as a png image in the `snapshots` folder of the model folder.
-* **Toggle antialias**: Antialising produces smoother outputs, but comes with a cost in terms of speed and memory used.
-* **Toggle fullscreen ESC**: when pressed, the current view will be displayed in fullscreen. To exit this mode, press `ESC` key.
-* **Browse through all displayed agents**: when pressed [a browse view will be open](InspectorsAndMonitors#agent-browser). Only the species displayed can be browsed.
+* **Take a snapshot**: saves the current view as a PNG image in the `snapshots` folder, created next to the model.
+* **Toggle antialias**: antialiasing produces smoother outputs, but costs speed and memory.
+* **Toggle fullscreen**: displays the view in fullscreen. `ESC` leaves that mode.
+* **Browse agents**: opens the [Browser view](InspectorsAndMonitors#agent-browser), which lists the agents the display shows. Only the species that appear in the display can be browsed.
 
-![The contextual menu of a display, with the entries of the Presentation submenu: Toggle overlay, Toggle toolbar, Background.](resources/images/runningExperiments/displays_java2D_more_commands.png)
+In addition to these commands, the contextual menu of a display provides three more commands, under "Presentation":
 
-In addition to these commands, the contextual menu on the display provides three more commands (in "Presentation"):
+* **Toggle overlay** (`⇧⌘O` on macOS): shows or hides a semi-transparent toolbar at the bottom of the display, giving the coordinates of the mouse, the zoom, the number of frames per second of the simulation, and a scale that follows the zoom level.
+* **Toggle toolbar** (`⇧⌘T` on macOS): shows or hides the toolbar at the top of the display.
+* **Background**: changes the background color.
 
-* **Toggle overlay**: display/hide a semi-transparent toolbar on the bottom of the display, showing the coordinates of the mouse, the zoom, the number of fps (frame per second) of the simulation, and a scale (taking into account the zoom level).
-* **Toggle toolbar**: display/hide the toolbar on the top of the display.
-* **Background**: Change the background color.
+The same menu also offers a "World" submenu and lists one entry per layer of the display ("Image layer: terrain", "Agents layer: Grid", "Species layer: ant" on the model shown below), each with its own submenu.
 
-When the View is displayed in **fullscreen mode**, the toolbar is now located in the bottom of the View and contain in addition to the previously detailed toolbar, the toggle side-control, and overlay controls and [controls of the experiment (run, pause, step...)](MenusAndCommands).
+![The contextual menu of a display: Presentation, World, and the layers of the display; the Presentation submenu is open on Toggle overlay, Toggle toolbar and Background.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
-![Toolbar in a fullscreen mode display.](resources/images/runningExperiments/displays_fullscreen_toolbar.png)
+When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
+
+![A display in fullscreen mode: the experiment controls at the bottom left, the controls of the display at the bottom right.](resources/images/runningExperiments/displays_fullscreen_toolbar.png)
 
 ## 3D displays
 
-The 3D displays offer all the features provided by 2D displays, but in a 3D environment:
-  * same behaviors with left-click, right-click and wheel than in the 2D displays.
-  * `command` pressed (on Mac OS) or `Ctrl` (on Windows and Linux) + `Left-Click` pressed + mouse move: it controls the camera and modify its location/target/orientation.
+The 3D displays offer all the features provided by 2D displays, in a 3D environment:
 
-It opens many ways to visualize and understand your simulation(s) with most of the classical features provided by a 3D environment. More details and illustrations of those features can be found [here](Defining3DDisplays)
+  * the same behaviour with the left button, the right button and the wheel as in the 2D displays;
+  * holding `command` (on macOS) or `Ctrl` (on Windows and Linux) with the left button and moving the pointer controls the camera: its location, its target, its orientation.
 
-Any 3D display has the same menu and buttons as the classical 2D displays. Nevertheless, the sidebar provides more options to manage camera and other options related to 3D displays management.
+They open many ways to visualise and understand a simulation, with the features a 3D environment usually provides. The details and illustrations of those features are [on this page](Defining3DDisplays).
 
-![Opengl display.](resources/images/runningExperiments/displays_opengl.png)
+A 3D display carries the same menus and the same buttons as a classical display, and adds two: the padlock that locks the camera so that it stops following the agents, and the camera menu, which names the cameras of the display, lets one be chosen and copies its definition to the clipboard. An axis triad (X, Y, Z) indicates the orientation of the environment in the corner of the view. The sidebar provides yet more options related to 3D displays.
+
+![An OpenGL display: the terrain seen from an angle, the agents drawn with their headings, the axis triad at the top left, and the toolbar of a 3D display at the top right.](resources/images/runningExperiments/displays_opengl.png)
 
 ### Camera commands
 
@@ -73,9 +76,9 @@ Any 3D display has the same menu and buttons as the classical 2D displays. Never
 | **SPACE** | Reset the pivot to the center of the envelope |
 | **KEYPAD 2,4,6,8**| Quick rotation (increase/decrease phi/theta by 30°)|
 | **CTRL or CMD + LEFT_MOUSE** | Makes the camera rotate around the model |
-| **ALT+LEFT_MOUSE**| Begins Agent Selection using an ROI (Region of Interest) |
-| **SHIFT+LEFT_MOUSE**| Draws an ROI on the display, allowing to maintain it across frames |
-| **SCROLL**| Zoom-in/out to the current target (center of the sphere)|
+| **ALT+LEFT_MOUSE**| Begins agent selection using an ROI (Region of Interest) |
+| **SHIFT+LEFT_MOUSE**| Draws a sticky ROI on the display, one that is kept from frame to frame |
+| **SCROLL**| Zoom in/out on the current target (the center of the sphere)|
 | **WHEEL CLICK** | Reset the pivot to the center of the envelope |
 
-* **Keystone**: the keystone allows to modify the location of the 4 corner points of the environment bounding box. It can be use to project a simulation on a physical model as the projector can introduce some image distortions. Press ```k``` to enter in keystone mode, ones the keystone is done repress ```k``` to copy the facet in the clipboard. You can now paste your keystone value as a facet in the display.
+* **Keystone**: the keystone moves the four corner points of the environment bounding box. It can be used to project a simulation onto a physical model, as the projector introduces distortions of its own. Press `k` to enter keystone mode and drag the corners; press `k` again once the adjustment is right, which copies the corresponding facet to the clipboard. It can then be pasted in the model as the `keystone:` facet of the display, so that the geometry is kept from one run to the next.
