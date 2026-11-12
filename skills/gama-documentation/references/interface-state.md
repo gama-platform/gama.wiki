@@ -213,3 +213,16 @@ Consequences already used on the pages: the navigator of the documentation is th
 `gama.ui.experiment`, distinct from **Validation** (which is the marker view of the modelling perspective);
 inspectors and monitors are two views, not one; a Java2D display and an OpenGL display are different
 contributions of the same class of output ("Display" and "3D").
+
+## What the shipped library actually contains (read from `gama.library` jar, 2026-11)
+
+Extracting `models/` from the library jar of the installed build gives **four** top-level folders:
+`Data`, `Demos`, `Recipes`, `Tutorials` (325 `.gaml` files). This is what a `import "<Category>/..."` path
+must start with, and what a page may tell a reader to open.
+
+It is not the same list as the categories of the Models view (Data, Demos, Recipes, Tests, Tutorials, User):
+`Tests` and `User` are view categories fed by other sources, not folders of the library. A page that sends
+the reader to `Toy Models`, `GAML Syntax`, `Model Exploration`, `Case Studies`, `Modeling` or
+`Visualization and User Interaction` names the **pre-2026-11** structure, which
+`Changelog.md` records as replaced ("8 top-level categories ... replaced by 4 main categories plus a new
+`recipes/` folder") - verified against the jar, not against the changelog alone.

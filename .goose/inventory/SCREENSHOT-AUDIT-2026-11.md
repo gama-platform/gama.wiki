@@ -476,8 +476,12 @@ quelqu'un d'autre, ce que les regles de ce depot interdisent.
 Ce qui dérègle probablement l'accord des permissions : le shell et goose tournent depuis
 `/private/folders/.../T/AppTranslocation/<hasard>/Goose.app` (Gatekeeper translocate les apps lancees depuis
 Telechargements). La voie TCC est attachee a ce chemin ephemere, donc ne survit pas au redemarrage.
-**A faire par le proprietaire : deplacer Goose.app dans /Applications, le relancer, puis cocher Accessibilite
-et Capture d'ecran pour cette app.** Des que c'est fait, les lots `menuCommand_*`, `inspectMonitor_*`,
+**A faire par le proprietaire : (1) deplacer `~/Downloads/Goose.app` dans `/Applications` et relancer — c'est
+le shell de goose, donc le processus responsable de `screencapture` ; (2) cocher **Accessibilite** pour le
+fournisseur deja installe, `/Users/across/GitHub/Hybrid-Computer-Use/artifacts/macos/ComputerUseProvider.app`
+(executable `Contents/MacOS/computer-use-macos-provider`), qui a la capture d'ecran mais pas l'accessibilite —
+c'est exactement ce qui explique le couple `hcu__AX` refuse / `hcu__GUI` capture seulement. (3) Redemarrer le
+fournisseur apres le changement.** Des que c'est fait, les lots `menuCommand_*`, `inspectMonitor_*`,
 `batch_*`, `launch_*`, la page d'accueil, le menu Support, les vues Tests/Validation et les captures Eclipse
 peuvent etre pris dans l'ordre du fichier de plan.
 
@@ -519,3 +523,23 @@ comme oracle. Autrement dit : le test ne peut ni valider un type d'experience, n
    simulations must be repeated » (pour *how*).
 3. `welcome.html` clair et sombre intitulent differemment le quatrieme lien (« User group » / « Newsgroup »).
 4. Le paquet AUR `gama-platform` depend de `jdk21-openjdk` alors que le build 2026-11 exige Java 25.
+
+
+## `Displays.md` (2026-11-12) — la premiere page close avec ses captures
+
+Les quatre illustrations sont courantes et justes : la page passe a « fait ». Les affirmations ont ete
+confrontees au build installe (chaînes des classes) et au zip publie de la release precedente.
+
+| affirmation | verification | decision |
+|---|---|---|
+| « Since GAMA 2026-11, 3D displays are rendered by a new engine ... `gama.ui.display.opengl4` ... **OpenGL 4.1 Core Profile** » | le `GAMA_2025.06.4_Linux.zip` officiel (230 ids de plugins) ne contient **ni** `gama.ui.display.opengl4` **ni** opengl4 sous quelque forme : seulement `gama.ui.display.java2d` et `gama.ui.display.opengl` ; les shaders du plugin installe commencent par `#version 410 core` ; la classe `OpenGL` du meme plugin utilise `com.jogamp.opengl.GLProfile`/`GL2GL3` | confirme — et l'affirmation devient mesuree au lieu d'etre annoncee |
+| les neuf boutons de la barre d'outils, « from left to right » | tooltips reels trouves dans `gama.ui.shared` : « Pause or resume the current view », « Zoom to fit view », « Zoom in », « Zoom out », « Browse the list of agents » / « Browse agents » ; `isSynchronized`/`synchronizer`, `isAntialias`/`lastAntiAliasSetting`, `getBoundsForRegularSnapshot`, `toggleFullScreen` ; et l'ordre de l'image (display_java2D.png) est exactement celui de la liste | conserve ; le nom du dernier bouton corrige (« Browse through all displayed agents » n'est le libelle de rien du tout) |
+| « Toggle overlay / Toggle toolbar / Background » avec « coordinates, zoom, fps, scale » | `toggleOverlay`, `toggleToolbar`, la chaine « Background », et dans l'overlay « (computing FPS...) », « Device Zoom = », « AutoScale down = » ; la capture montre les trois entrees **avec leurs accelerateurs** (⇧⌘O, ⇧⌘T) | confirme, accelerateurs ajoutes, et la page dit aussi desormais que le menu contient « World » et une entree par layer |
+| « Any 3D display has the same menu and buttons as the classical 2D displays » | contredit par `displays_opengl.png` : la barre 3D porte **deux boutons de plus** — le cadenas (`toggleCameraLock`, `setCameraLocked`) et le menu camera (« Choose a camera... », « Copy current camera », `hasCameras`) — plus la triade d'axes | remplace par la description juste |
+| « a snapshot saved as a png image in the `snapshots` folder of the model folder » | les chaines « snapshots » et « snapshots/ » sont dans `gama.extension.image` (avec « Impossible to create folder snapshots ») ; `gama.core` documente `save snapshot('my_display') to: 'frame.png' format: 'png';` | confirme |
+| keystone : « Press ```k``` ... repress ```k``` to copy the facet in the clipboard » | `keystoneMode`, `clickOnKeystone`, `hoverOnKeystone`, `drawKeystoneMarks`, la chaine « keystone: » (le nom de la facette) et `setKeystoneCoordinates` dans les deux moteurs | confirme ; la phrase est reecrite sans fautes (« can be use », « ones ») |
+| `type: 2d` / `type: 3d` | 125 et 132 occurrences dans la librairie livree ; le plugin java2d enregistre « 2d », le plugin opengl enregistre « 3d » et « opengl » | confirme ; la page note que l'orthographe heritee `type: opengl` reste acceptee |
+
+Prose : « These 2 displays allow modeler to display », « same behaviors ... than in », « It opens many ways »,
+« Antialising », « frame per second », « Opengl display », « can be use to project », « ones the keystone is
+done repress », « toogle ROI ».
