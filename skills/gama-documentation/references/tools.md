@@ -101,3 +101,15 @@ python -B -m unittest discover -s skills/gama-documentation/scripts/tests
 
 Tests use temporary repositories, Java source fixtures and mocked HTTP responses; they do not
 contact external sites. Java extraction tests require a full JDK and are skipped if it is absent.
+
+## Reading an installed product
+
+A plugin of an installed Eclipse product may sit in the `plugins` folder as an **unpacked directory**
+beside the jars - a release examined here ships five, including its physics extension and its shared UI
+plugin. A scan restricted to `*.jar` therefore reports the contents of those plugins as absent, which
+reads as evidence that a documented name, string or resource does not exist in the release. Walk both
+forms (directories and jars) before declaring anything missing, and treat a negative result as provisional
+until the folder layout has been checked.
+
+Prefer a positive control next to a negative one: a search that finds the expected names but not the
+unexpected one is credible, while an unexplained absence is usually the scan, not the product.

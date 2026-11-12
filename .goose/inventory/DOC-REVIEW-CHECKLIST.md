@@ -46,8 +46,8 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 4 | `References/ExtensionStats.md` | page | 0 | 0 | 0 | - | fait (stddev supprime : seul standard_deviation existe ; distribution_of/2d, clustering spatial, statistics spatiales (moran, stochanalysis, IDW...), comparaison de cartes (kappa...), modeles fournis) |
 | 5 | `References/GAMLReferences/BuiltInArchitectures.md` | generee | 0 | 0 | 0 | - | fait (generee, non editee ici : les 11 noms d'architecture verifies contre le build installe ; les defauts de prose viennent des annotations Java, liste transmise a l'amont) ||
 | 6 | `References/GAMLReferences/BuiltInFIPA.md` | generee | 0 | 0 | 0 | - | a faire |
-| 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - | a faire |
-| 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - | a faire |
+| 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - |  fait (generee, non editee : les 13 noms de skills verifies contre le build installe ; six proviennent de plugins optionnels, ce que la page ne peut pas dire) ||
+| 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - |  fait (generee, non editee : les 7 noms d'especes verifies ; AgentDB vient de gama.extension.database et physical_world de gama.extension.physics, tous deux optionnels) ||
 | 9 | `References/GAMLReferences/DataTypes.md` | generee | 1 | 0 | 0 | - | a faire |
 | 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait (19787d9 + 1bacc20 : definition, lien variables corrige, types/casts, pseudo-variables de l'exemple) |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |

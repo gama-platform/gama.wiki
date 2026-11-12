@@ -616,9 +616,9 @@ published. Frames go inside the crop, with a margin, and no item may be cut.
 `References/GAMLReferences/BuiltInArchitectures.md` is generated from the Java files and says so at the
 top, so it was verified rather than edited.
 
-The eleven names its table of contents lists were searched for in the strings of every jar of the
-installed release, with `no_such_architecture` and `user_control` as negative controls (both absent, as
-expected): `fsm`, `reflex`, `rules`, `simple_bdi`, `parallel_bdi`, `weighted_tasks`, `sorted_tasks`,
+The eleven names its table of contents lists were searched for in the strings of the installed
+release - jars and unpacked plugin directories both, since a jar-only scan reports the contents of the
+five directory plugins as absent. `no_such_architecture` stays absent as the negative control: `fsm`, `reflex`, `rules`, `simple_bdi`, `parallel_bdi`, `weighted_tasks`, `sorted_tasks`,
 `probabilistic_tasks`, `user_first`, `user_last`, `user_only` all occur as registered names. Two facts
 the page does not convey and cannot, being generated:
 
@@ -651,3 +651,37 @@ list below was read off the current release; each belongs in the Java source, no
 The last two groups matter most for a reader: a description that says "check" under a command that
 adds, and a base named wrongly, are not style problems but wrong facts - and only the Java source can
 fix them. No change was made to the generated page.
+
+
+## Built-in skills and species (rows 7 and 8): names confirmed, provenance added
+
+Both pages are generated and were checked rather than edited. Every name they list was found in the
+installed build, each in the plugin that owns it:
+
+| page | names | where the build keeps them |
+|---|---|---|
+| BuiltInSkills | `static_body`, `dynamic_body` | gama.extension.physics |
+| | `fipa` | gama.extension.fipa |
+| | `intersection_skill`, `road_skill` | gama.extension.traffic |
+| | `pedestrian`, `pedestrian_road` | gama.extension.pedestrian |
+| | `sql` | gama.extension.database |
+| | `messaging`, `moving`, `moving3D`, `network`, `thread` | gama.core (the words are too common for the match to be informative on its own) |
+| BuiltInSpecies | `AgentDB` | gama.extension.database |
+| | `physical_world` | gama.extension.physics |
+| | `base_edge`, `graph_edge`, `graph_node` | gama.core |
+| | `agent`, `experiment` | gama.core (again, common words) |
+
+An earlier pass over `plugins/*.jar` alone announced `static_body`, `dynamic_body` and `physical_world`
+as missing: they are not, the physics plugin is simply shipped as a directory. The rule now lives in
+[the tool limits](../skills/gama-documentation/references/tools.md).
+
+Two things the generated pages cannot say, recorded here instead:
+
+- Six of the thirteen skills and two of the seven species come from **optional extension plugins**
+  (physics, fipa, traffic, pedestrian, database). A reader whose installation lacks one of them does not
+  have that skill or species at all, and a model naming it will not compile. The pages list them as
+  though they were always present.
+- `UserControlArchitecture` exists in the build and the string `user_control` appears in gama.annotations,
+  yet no `user_control` section appears in BuiltInArchitectures.md (its three variants - `user_first`,
+  `user_last`, `user_only` - do). Whether the base is meant to be selectable by name is a question for the
+  generator's source, not something to assert from a string.
