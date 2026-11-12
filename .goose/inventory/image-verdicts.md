@@ -23,7 +23,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | macOS GAMA 1.8, Toy Models path |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | reshoot | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
 | resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | reshoot | macOS GAMA 1.8, Tutorials/Prey-Predator |
-| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | macOS, msi.gama.models and Toy Models; content of the Presentation submenu is still correct |
+| resources/images/runningExperiments/displays_java2D_more_commands.png | new | menu Actions d'une couche d'affichage, capture zoom native (Hide, Transparency >, Properties, Save history..., Agents >) | macOS, msi.gama.models and Toy Models; content of the Presentation submenu is still correct |
 | resources/images/runningExperiments/batch_Information_bar.png | reshoot | macOS, msi.gama.models |
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | reshoot | macOS, msi.gama.models |
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
