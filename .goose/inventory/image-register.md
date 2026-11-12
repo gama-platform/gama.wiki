@@ -351,7 +351,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/display_layer_actions.png` | 721x768 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
-| `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1500x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
+| `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1208x172 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md |  |
 | `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | unchecked | References/PlatformDocumentation/RunningExperiments/ErrorsView.md |  |
@@ -386,7 +386,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/menuCommand_toolbar.png` | 660x40 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_building_outputs.png` | 339x32 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 338x33 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
-| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 660x40 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
+| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 1168x172 | unchecked | References/PlatformDocumentation/RunningExperiments/Displays.md, References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 1924x486 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 1268x408 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 1924x1312 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |

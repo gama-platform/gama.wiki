@@ -15,9 +15,9 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/definingGUIExperiment/user_command_inside_species2.png | ok | two-level pop-up menu of a display, agents visible |
 | resources/images/runningExperiments/display_java2D.png | ok | Java2D display, recent Windows capture |
 | resources/images/runningExperiments/displays_opengl.png | ok | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
-| resources/images/runningExperiments/displays_fullscreen_toolbar.png | ok | fullscreen with experiment and display toolbars at the bottom |
+| resources/images/runningExperiments/displays_fullscreen_toolbar.png | new | controles de l'affichage a droite (pause, zoom +, ajuster, zoom -, capture, deux controles non nommes, menu des couches) - zoom natif |
 | resources/images/runningExperiments/menuCommand_toolbar.png | reshoot | macOS, /Applications/GAMA1.8.app: status bar, buttons and theme are from 1.8 |
-| resources/images/runningExperiments/menuCommand_toolbar_running.png | reshoot | macOS GAMA 1.8 |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | new | controles de l'experience en bas d'un affichage qui remplit la fenetre (overlay, run, step, curseur de duree, reload, kill) - zoom natif |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png | reshoot | macOS GAMA 1.8, tooltip of the internal clock |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png | reshoot | macOS GAMA 1.8, cycle-delay slider and tooltip |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | macOS GAMA 1.8, Toy Models path |
@@ -98,7 +98,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Uses node with ant.png/ant.svg/fire-ant.obj/soil.jpg and their relative paths |
 | resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | the five experiment nodes with their run icon; not buttons, and the label says double-click |
 | resources/images/runningExperiments/menuCommand_toolbar.png | ok | 2026-11 experiment toolbar: pencil, green status pill 'Simulation 2: 0 cycle elapsed [00:00:00] (3 threa...' with its dropdown, run, step, cycle-delay slider, reload, step back, close (replaces macOS GAMA 1.8) |
-| resources/images/runningExperiments/menuCommand_toolbar_running.png | ok | same toolbar paused after 1 cycle; status pill text is truncated by the widget itself |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | new | controles de l'experience en bas d'un affichage qui remplit la fenetre (overlay, run, step, curseur de duree, reload, kill) - zoom natif |
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Parameters view of the '3 Simulations' experiment: header 'Parameters for simulation Simulation 2', groups Environment and Population, Signals, the two group arrows and the More... menu |
 | resources/images/preferences/pref_interface_pane.png | ok | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
 | resources/images/preferences/pref_theme_pane.png | ok | new: Theme tab (never documented until now) |
