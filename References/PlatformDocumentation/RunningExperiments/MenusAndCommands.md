@@ -5,7 +5,9 @@ The simulation perspective adds on the user interface a number of new menus and 
 ## Experiment Menu
 A menu, called "**Experiment**", allows controlling the current experiment. It shares some of its commands with the general toolbar (see [below](#general-toolbar)).
 
-![The Experiment menu available in the Simulation perspective.](resources/images/runningExperiments/menuCommand_menu_experiment.png)
+The accelerators are written below with `Ctrl`, the spelling of Windows and Linux; on macOS the menu displays the command glyph in their place - `⌘P`, `⇧⌘P`, `⌘R`, `⇧⌘X` - and GAMA's own dialogs follow the same convention.
+
+![The Experiment menu available in the Simulation perspective. The two ticked entries are Stop at First Error and Treat Warnings Like Errors.](resources/images/runningExperiments/menuCommand_menu_experiment.png)
 
 * **Run Experiment** (Ctrl+P): runs the experiment, or pauses it when it is already running.
 * **Step Experiment** (Ctrl+Shift+P): runs the experiment for one cycle and pauses it after.
@@ -16,7 +18,7 @@ A menu, called "**Experiment**", allows controlling the current experiment. It s
 * **Simulations...**: a submenu listing the simulations currently managed by the experiment, providing access to the same controls for each of them (see [the agents menu](#agents-menu)).
 * **Close Experiment** (Ctrl+Shift+X): forces the experiment to stop, whatever it is currently doing, purges the memory from it, and switches to the modeling perspective. **Use this command with caution**, as it can have undesirable effects depending on the state of the experiment (for example, if it is reading files, or outputting data, etc.).
 
-The release defines one further command in this menu, **Step Back Experiment** (the toolbar carries its icon and a companion command named "Previous Step"), for returning an experiment from a step to the one before it. It was not among the entries offered by the menu in any of the passes made for this page, whether the experiment was loaded, running or paused after a step, so this page does not describe what it does: it belongs to the step-by-step work described in [the experiments interface page](ExperimentsUserInterface), and it may depend on the experiment being in that mode.
+The release defines one further command in this menu, **Step Back Experiment** (the toolbar carries its icon and a companion command named "Previous Step"), for returning an experiment from a step to the one before it. It is not among the entries the menu offers in the simulation perspective, whether the experiment is loaded, running, or paused after a step, so this page does not describe what it does. It appears to belong to the step-by-step work described in [the experiments interface page](ExperimentsUserInterface) and may depend on the experiment being in that mode.
 
 ## Agents Menu
 
@@ -70,16 +72,18 @@ The bar at the left of the toolbar is the counter of the experiment. It names th
 
 ![The information bar of a running experiment, teal, with the pause button in place of run and the step button greyed.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
 
-The arrow at the right of the bar opens a small panel listing **one row per agent that has a clock**: the experiment itself and each of its simulations. Each row gives, on two lines, the number of cycles elapsed, the simulated time between brackets for the simulation agents only, and the time the machine spends on those cycles - `Durations: cycle 67ms; average 26ms; total 8873` - the time a cycle takes, the average over the cycles elapsed, and the total so far. The selected row is the agent the bar and the buttons act on, and the panel carries a row of buttons for that simulation. An experiment agent therefore reports its own clock, which is not the same as the clock of the simulations it has launched: in the frame below the experiment has stepped 3300 cycles and simulation 0 as many, but a batch that runs several simulations keeps separate counts for each of them.
+The arrow at the right of the bar opens a small panel listing **one row per agent that has a clock**: the experiment itself and each of its simulations. Each row gives, on two lines, the number of cycles elapsed, the simulated time between brackets for the simulation agents only, and the time the machine spends on those cycles - `Durations: cycle 67ms; average 26ms; total 8873` - the time a cycle takes, the average over the cycles elapsed, and the total so far. Each simulation carries the coloured disc it is drawn with on the displays. The row under the cursor is the agent the bar and the buttons act on, and the panel carries a row of buttons for that simulation. An experiment agent therefore reports its own clock, which is not the same as the clock of the simulations it has launched.
 
 ![The panel opened from the information bar: the experiment and simulation 0, each with its cycles, its simulated time and its durations.](resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png)
 
-<!-- SCREENSHOT NEEDED: the same panel with several simulations alive, to confirm the claim that each simulation gets its own row. The published figure is from the 1.8 release and its wording (a "block" per simulation) predates this panel. Open Tests/Batch Tests/Batch Regression.gaml, run "Experiment many_not_kept" (it declares parallel: 4), press Run, and while the batch is stepping click the arrow at the right of the information bar; the panel should list the experiment and the four live simulations. Path: resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png -->
+With an experiment that runs several simulations at once, the panel gives each of them a row of its own, so the four simulations alive at the same moment of a batch can be compared as they advance:
+
+![The same panel while a batch runs four simulations in parallel, one row for the experiment and one for each simulation.](resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png)
 
 ### The cycle-delay slider
 
-How fast those cycles follow one another depends on the speed of the simulation engine and on the number of agents and their behaviours. The slider between the step button and the synchronize button lets the user slow the experiment down by imposing a *minimum* duration on each cycle; its tooltip reads `Minimum duration of a cycle`. Dragging it towards the left increases that minimum: at one end of its travel a simulation of this model steps as fast as the machine allows (2 ms of work per cycle), at the other it is paced to about one cycle per second - 96 cycles counted 1 min 36 s after the start, with the bar reporting `Durations: cycle 887ms`.
+The slider between the step button and the synchronize button sets the **minimum duration of a step**, and its only purpose is to give the visualisation a pace a reader can follow: it never makes a simulation go faster than the engine can. Left at 0, which is its default and its right-hand position, the steps follow one another as fast as the machine allows. Dragging it to the left imposes a floor on each step. At the far end of its travel this model was paced to about one cycle per second - 96 cycles counted 1 min 36 s after the start, the bar reporting `Durations: cycle 887ms` - a pace slow enough for the four simulations of a batch to be caught alive in the panel above.
 
 ![The cycle-delay slider drawn to its leftmost position, slowing the experiment to about one cycle per second.](resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png)
 
-The travel of the slider ends where the experiment says it should: the ceiling it offers is the maximum duration the [experiment](BuiltInSpecies#experiment) reports, so a delay longer than about a second per cycle has to be asked of the experiment itself, as an attribute, rather than dragged out of the slider.
+The same floor can be given to the [experiment](BuiltInSpecies#experiment) itself as an attribute, which is what the slider reads and what sets the ceiling of its travel: a simulation whose steps must never be shorter than two seconds is written that way in the model rather than left to each user's mouse.

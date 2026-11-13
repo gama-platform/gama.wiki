@@ -1,4 +1,4 @@
-# Audit des captures d'écran du wiki — GAMA 2026-11
+# Audit des captures d'écran du wiki - GAMA 2026-11
 
 Document de travail de la session autonome du 2026-11-10. But : reprendre les captures publiées,
 vérifier qu'elles montrent l'interface réelle de GAMA 2026-11, et signaler pour chacune **l'écart entre
@@ -49,34 +49,34 @@ ici, raison indiquée).
    transmettre aux développeurs avec le cas de reproduction (espace de travail nettoyé, éditeur restauré).
 
 Autres observations d'infrastructure : `hybridcomputeruse__GUI` est inutilisable ici (son paramètre
-`actions` est rejeté) et `AX find` avec `query` objet aussi — tout le pilotage passe donc par
+`actions` est rejeté) et `AX find` avec `query` objet aussi - tout le pilotage passe donc par
 `observe`/`act` + `ptr.ps1`. `oscheck.ps1` ne fonctionne plus au premier lancement (types WinRT non
 résolus) mais rend service ensuite ; avec la vision disponible, l'inspection directe des PNG lui est
 préférée.
 
 ## 1. Registre des captures reprises
 
-### 1.1 `resources/images/workspaceProjectsAndModels/` — page `NavigatingWorkspace.md`
+### 1.1 `resources/images/workspaceProjectsAndModels/` - page `NavigatingWorkspace.md`
 
 | image | verdict | ce qu'elle montre maintenant | écart avec le texte |
 |---|---|---|---|
 | `navigator_categories.png` | remplacee | les six catégories, reliées, avec leur explication et leur compteur | le texte dit « A seventh category, _Library_ … » (juste) mais l'ancienne image datait de l'époque « Library models » |
-| `navigator_first.png` | remplacee | fenêtre entière, cadre rouge sur la vue Models | — |
+| `navigator_first.png` | remplacee | fenêtre entière, cadre rouge sur la vue Models | - |
 | `navigator_menu_search.png` | remplacee | champ de filtre rempli de `bdi`, arbre filtré sur les projets et modèles correspondants | le texte appelle le champ « the "Find model..." search bar » ; l'interface nomme le champ **Search...** |
 | `navigator_inspect_model.png` | remplacee | nœud `Ant Foraging.gaml` déplié : `Uses` (4 fichiers), `Tags` (9), 5 × `Experiment … \| Double-click to run` | le texte annonce aussi un nœud `Contents`, **absent par défaut** : il dépend de la case « Model elements » du menu de la vue (préférence cachée `pref_navigator_display_outline`, défaut `false`) |
-| `navigator_tags.png` | remplacee | nœud `Tags` déplié, chaque étiquette suivie de « Double-click to search » | — |
-| `navigator_uses_correct_paths.png` | remplacee | nœud `Uses` avec les 4 ressources et leur chemin relatif | — |
+| `navigator_tags.png` | remplacee | nœud `Tags` déplié, chaque étiquette suivie de « Double-click to search » | - |
+| `navigator_uses_correct_paths.png` | remplacee | nœud `Uses` avec les 4 ressources et leur chemin relatif | - |
 | `navigator_experiments.png` | remplacee | les 5 nœuds d'expérience, icône « lecture », suffixe « Double-click to run » | le texte dit « Experiment **buttons** … just click on it » ; ce sont des nœuds d'arbre, et l'interface dit **double-click** |
 | `navigator_uses_non_correct_paths.png` | a_reprendre (moitie faite) | (après le texte) | même réclamation ; le chemin doit être cassé dans un modèle utilisateur |
-| `navigator_imports.png` | a_reprendre | — | coquille dans le texte : « The node _Impots_ lists… » |
-| `navigator_error.png` | remplacee | — | voir §3 E6 sur la signification réelle des pastilles |
-| `navigator_user_expanded.png` | remplacee | `Wiki_Captures > includes + models \| 2 models`, projet cree par l'assistant | — |
+| `navigator_imports.png` | a_reprendre | - | coquille dans le texte : « The node _Impots_ lists… » |
+| `navigator_error.png` | remplacee | - | voir §3 E6 sur la signification réelle des pastilles |
+| `navigator_user_expanded.png` | remplacee | `Wiki_Captures > includes + models \| 2 models`, projet cree par l'assistant | - |
 | `navigator_models_library_expanded.png` | a_recycler | légende « Main projects in the Library models. » alors que la catégorie `Library` n'apparaît que si elle est non vide | à renommer/légender sur ce qu'il faudra montrer (catégorie dépliée) |
-| `navigator_update_library.png` | remplacee | — | **le menu contextuel de la catégorie `User` ne contient pas « Update library »** : `New…`, `Import…`, `Properties`, `Copy`, `Paste`, `Delete`, `Refresh`, `Clean and update workspace…`. À vérifier sur un nœud de catégorie de la bibliothèque |
+| `navigator_update_library.png` | remplacee | - | **le menu contextuel de la catégorie `User` ne contient pas « Update library »** : `New…`, `Import…`, `Properties`, `Copy`, `Paste`, `Delete`, `Refresh`, `Clean and update workspace…`. À vérifier sur un nœud de catégorie de la bibliothèque |
 | `navigator_menu_copy_paste.png`, `navigator_delete_dialog.png` | remplacees | menus contextuels et dialogue de suppression, encadres | vocabulaire des categories corrige |\n| `navigator_menu_close.png`, `navigator_close_result.png` | remplacee | - | l'entree reelle est **Close Project** (dejà ecrite dans la page) ; il manque la capture de l'effet d'un projet ferme |
-| `import_menu_file_import.png`, `import_dialog_import.png`, `import_dialog_import_projects.png`, `import_dialog_import_external_files.png` | a_reprendre | — | à confronter aux libellés réels de l'assistant |
-| `changews_menu_switch.png`, `changews_dialog_switch_ok.png`, `changews_dialog_switch_clone.png`, `changews_clone_confirm_new.png`, `changews_clone_confirm_existing.png`, `changews_close_error_same.png`, `changews_close_error_subdir.png` | a_reprendre | — | — |
-| `navigator_library_2_folders_expanded.png`, `navigator_plugin_models.png` | a_supprimer | plus aucune page ne les référence (vérifié via le registre) | — |
+| `import_menu_file_import.png`, `import_dialog_import.png`, `import_dialog_import_projects.png`, `import_dialog_import_external_files.png` | a_reprendre | - | à confronter aux libellés réels de l'assistant |
+| `changews_menu_switch.png`, `changews_dialog_switch_ok.png`, `changews_dialog_switch_clone.png`, `changews_clone_confirm_new.png`, `changews_clone_confirm_existing.png`, `changews_close_error_same.png`, `changews_close_error_subdir.png` | a_reprendre | - | - |
+| `navigator_library_2_folders_expanded.png`, `navigator_plugin_models.png` | a_supprimer | plus aucune page ne les référence (vérifié via le registre) | - |
 
 ## 2. Constats d'interface vérifiés dans l'application (source de vérité des corrections)
 
@@ -85,7 +85,7 @@ Menu **File** (lu dans l'arbre d'accessibilité, accélérateurs compris) :
 (Ctrl+Shift+W)`, `Save (Ctrl+S)`, `Save As...`, `Save All (Ctrl+Shift+S)`, `Move... (F5? non : sans)`,
 `Rename...`, `Refresh (F5)`, `Clean and Validate All`, `Print (Ctrl+P)`, `Switch Workspace...`,
 `Restart GAMA`, `Play model...`, `Export as playable model...`, `Properties (Alt+Enter)`, `Exit`.
-Sous-menu `New` : **`GAML file...`, `Test experiment file...`, `Other... (Ctrl+N)`** — il n'y a pas de
+Sous-menu `New` : **`GAML file...`, `Test experiment file...`, `Other... (Ctrl+N)`** - il n'y a pas de
 « Project... » ici (la création de projet passe par le menu contextuel de la catégorie `User`).
 
 Menu contextuel de la catégorie **User** : `New… ▸ (Group... | Project...)`, `Import…`, `Properties`,
@@ -149,7 +149,7 @@ image.
 | # | page | correction |
 |---|---|---|
 | E1 | `Preferences.md` | remplace par une formulation juste : les preferences vivent dans les preferences utilisateur de la JVM (`HKCU\\Software\\JavaSoft\\Prefs\\gama`), donc **par utilisateur, toutes versions et tous espaces de travail confondus** ; `use_global_preference_store` est un **drapeau de demarrage** `-D…`, pas une preference |
-| — | `Preferences.md` | point d'entree corrige : **Support > Preferences** (la page renvoyait a un bouton « form » en haut a gauche et aux menus Gama/Help/Views) ; inventaire des huit onglets, des groupes repliables, des boutons du bas (Revert to defaults, Advanced..., Import..., Export to GAML, Export to preferences, Cancel, Save) ; les six marqueurs d'image remplaces par les captures des panneaux ; l'image macOS du menu Help devient un marqueur SCREENSHOT NEEDED |
+| - | `Preferences.md` | point d'entree corrige : **Support > Preferences** (la page renvoyait a un bouton « form » en haut a gauche et aux menus Gama/Help/Views) ; inventaire des huit onglets, des groupes repliables, des boutons du bas (Revert to defaults, Advanced..., Import..., Export to GAML, Export to preferences, Cancel, Save) ; les six marqueurs d'image remplaces par les captures des panneaux ; l'image macOS du menu Help devient un marqueur SCREENSHOT NEEDED |
 | E2 | `NavigatingWorkspace.md` | « Find model... » -> champ **Search...**, avec son comportement (filtre en direct, croix d'effacement, case **Only titles** du menu More...) |
 | E3 | `NavigatingWorkspace.md` | « Experiment buttons ... just click on it » -> nœuds `Experiment <name> \| Double-click to run`, double-clic, menu contextuel Run.../Set as startup.../Export as playable model... ; les experiences `virtual: true` ne sont pas listees |
 | E4 | `NavigatingWorkspace.md` | nœud Contents conditionne a la case **Model elements** du menu More... de la vue |
@@ -162,10 +162,10 @@ image.
 | E11 | `GamlEditorGeneralities.md` | les trois « kinds of file » corriges d'apres `NewMenuContribution.java:34-43` : **Model...**, **Test...**, **File...**, **Folder...**, **Project...**, **Group...** selon l'element clique ; l'experiment isole passe par File > New > Other... |
 | E12 | `GamlEditorGeneralities.md`, `ValidationOfModels.md` | « Syntax errors view » -> vue **Validation** |
 | E13 | `GamlEditorGeneralities.md`, `GamlEditorToolbar.md` | menu « Model » inexistant -> **Editor options** (trois points de la barre de l'editeur), sous-menus Presentation et Edition (`EditorToolbar.java:144,169,229`) |
-| — | `GamlEditorToolbar.md` | `Template > Species > grid > insert` remplace par la realite des gabarits (`templates.xml:24-26`, un seul contexte `gaml.compiler.Gaml.Model`) ; `Source > Comment` -> **Toggle Comments** (`gama.ui.editor/plugin.xml:303`) ; `Source > Format` -> **Format the text** ; mini-map activee par Show minimap, pas par un menu View |
-| — | `ParametersView.md` | les trois « top-right button » (reload, +, fleche rouge) n'existent pas : la vue n'a que deux fleches de navigation entre groupes et un menu **More...** (`ExperimentParametersView.java:352-377`) ; recharger = Reload Experiment (Ctrl+R), ajouter = **Add Simulation...** (`SimulationsMenu.java:62`), reinitialiser = **Revert parameter values** |
-| — | `ValidationOfModels.md` | « Clear and validate all projects » (inexistant) -> **File > Clean and Validate All** ; le chemin « General > Editors > Text Editors > Annotations » est passe par le bouton **Advanced...** |
-| — | `InteractiveConsole.md` | l'attachement a la simulation s'affiche **dans le corps** de la console (`Interacting with simulation Simulation 0` / `Interacting with platform gama`), pas dans l'en-tete ; le rappel des trois entrees est une **infobulle** de la ligne d'invite + l'entree Console help ; le message d'absence d'experience commence par `> ` ; `?keyword` fonctionne sans experience |
+| - | `GamlEditorToolbar.md` | `Template > Species > grid > insert` remplace par la realite des gabarits (`templates.xml:24-26`, un seul contexte `gaml.compiler.Gaml.Model`) ; `Source > Comment` -> **Toggle Comments** (`gama.ui.editor/plugin.xml:303`) ; `Source > Format` -> **Format the text** ; mini-map activee par Show minimap, pas par un menu View |
+| - | `ParametersView.md` | les trois « top-right button » (reload, +, fleche rouge) n'existent pas : la vue n'a que deux fleches de navigation entre groupes et un menu **More...** (`ExperimentParametersView.java:352-377`) ; recharger = Reload Experiment (Ctrl+R), ajouter = **Add Simulation...** (`SimulationsMenu.java:62`), reinitialiser = **Revert parameter values** |
+| - | `ValidationOfModels.md` | « Clear and validate all projects » (inexistant) -> **File > Clean and Validate All** ; le chemin « General > Editors > Text Editors > Annotations » est passe par le bouton **Advanced...** |
+| - | `InteractiveConsole.md` | l'attachement a la simulation s'affiche **dans le corps** de la console (`Interacting with simulation Simulation 0` / `Interacting with platform gama`), pas dans l'en-tete ; le rappel des trois entrees est une **infobulle** de la ligne d'invite + l'entree Console help ; le message d'absence d'experience commence par `> ` ; `?keyword` fonctionne sans experience |
 
 ## 5. Restant a faire, et pourquoi
 
@@ -206,7 +206,7 @@ image.
    moyenne et le total annonces par `MenusAndCommands.md`.
 4. **Defaut de la doc** : `Preferences.md` faisait croire que les panneaux documentes (Interface, Editors,
    Execution, Displays, Data and Operators, Advanced) etaient toute la fenetre ; il y a **huit** onglets, et
-   les deux absents de la page — **Theme** et **Network** — contiennent des reglages qui changent le rendu
+   les deux absents de la page - **Theme** et **Network** - contiennent des reglages qui changent le rendu
    (theme clair/sombre, fonds personnalises) et le mode serveur. La page n'existe toujours pas pour ces deux
    onglets : les captures sont fournies, le texte reste a ecrire.
 5. **Defaut de la doc** : les preferences `pref_navigator_display_*` (« Metadata », « Hidden files », « Model
@@ -313,8 +313,8 @@ facettes), qui elle est bien verifiee par le compilateur - et non sur les valeur
 | un attribut d'espece est visible dans l'espece qui le declare | lecture de `energy` et `age_in_years` dans le corps de l'espece : le modele se compile (les valeurs elles-memes ne sont pas observables en batch) | vrai (statique) |
 | ... et dans ses especes filles (`parent:`) | espece `cub parent: animal` avec une action lisant `energy` | vrai |
 | ... et dans ses micro-especes (espece declaree a l'interieur d'une autre) | `species micro_sp` nidie dans `macro_sp`, lisant `shared_attr` | vrai |
-| un attribut `global` est nommable depuis toute espece, toute espece nidiee et les sections d'une experience | trois lectures `g_attr`/`g_list` placees dans ces trois scopes : le modele se compile | vrai (statique) — ajoute comme troisieme puce de l'introduction |
-| une variable temporaire n'est atteignable ni hors de son scope, ni a distance | expressions fautives placees dans une **action jamais appelee** : le modele est refuse | vrai ; et le refus a lieu a la compilation, pas a l'execution — c'est ce que dit la phrase ajoutee |
+| un attribut `global` est nommable depuis toute espece, toute espece nidiee et les sections d'une experience | trois lectures `g_attr`/`g_list` placees dans ces trois scopes : le modele se compile | vrai (statique) - ajoute comme troisieme puce de l'introduction |
+| une variable temporaire n'est atteignable ni hors de son scope, ni a distance | expressions fautives placees dans une **action jamais appelee** : le modele est refuse | vrai ; et le refus a lieu a la compilation, pas a l'execution - c'est ce que dit la phrase ajoutee |
 | un attribut d'autrui s'atteint par la notation pointee, y compris en affectation | `one_agent.energy <- energy` accepte a la compilation (la permutation elle-meme n'a pas pu etre observee : voir la portee du test ci-dessus) | vrai (statique) |
 | `agents_overlapping (10 around agent.shape)` (texte d'origine) | `around` construit un anneau (`References/GAMLReferences/Operators.md`, rubrique `around`) et `agent` n'est pas une variable | remplace par `agents_at_distance (10) of_species animal`, forme utilisee par les modeles livres (`Recipes/Spatial Topology/Spatial Operators/models/Topologies.gaml:49`) |
 
@@ -415,13 +415,13 @@ dont six de 2015 (Eclipse 3.8, « Gama Installation Details », `-product ms1.ga
 | « About GAMA... » se trouve dans le menu **Help** sur Linux et Windows | `gama.ui.shared/plugin.xml` : la contribution est `menu:support?after=group.about.ext` (Documentation..., Toggle Command Descriptions, Show Command Shortcuts..., Preferences, **About GAMA...**) avec un `visibleWhen` **excluant macosx** ; sur macOS c'est le menu application, nomme d'apres `CFBundleName` = `Gama` | route corrigee ; la capture (menu « Gama Platform » de 1.8) est marquee reshoot |
 | la barre memoire affiche « le premier nombre utilise, le second alloue » + icone corbeille | `trouble_memory_status.png` : « 212M of 2048M » + corbeille | confirme ; « always » adouci, le menu Views peut masquer la barre d'etat |
 | « les versions 32 bits refusent un `-Xmx` superieur a 1500M » | aucun build 32 bits n'est publie (`.deb` Architecture amd64 ; lanceur `cocoa.macosx.aarch64` ; `gtk.linux.x86_64`) | phrase retiree |
-| `-Xms`/`-Xmx` « typiquement 2 a 4GB suffisent » | `Gama.ini` du build installe (macOS 2026-11) : `-Xms4G -Xmx16G` ; celui du build Linux 2025.06.4 : `-Xms2G -Xmx16G` | remplace par les valeurs reelles, **par plateforme** — et la meme correction a ete reportee dans `Installation.md`, ou j'avais ecrit « 2 GB is not enough » d'apres le seul build macOS |
+| `-Xms`/`-Xmx` « typiquement 2 a 4GB suffisent » | `Gama.ini` du build installe (macOS 2026-11) : `-Xms4G -Xmx16G` ; celui du build Linux 2025.06.4 : `-Xms2G -Xmx16G` | remplace par les valeurs reelles, **par plateforme** - et la meme correction a ete reportee dans `Installation.md`, ou j'avais ecrit « 2 GB is not enough » d'apres le seul build macOS |
 | le bouton « View error log » mene a « un fichier appele log » (image : `.metadata/.plugins/org.eclipse.ui.workbench/log`) | deux espaces de travail reels de la release sur ce poste : `.metadata/.log` present (59 Ko) la ou il y a eu des erreurs, absent ailleurs ; le dossier `org.eclipse.ui.workbench` ne contient **jamais** de `log` | phrase reecrite sur `.metadata/.log` ; la capture de 2015, qui montre un chemin faux, est marquee delete |
-| liens sortants | les 8 sont vivants ; StackOverflow repond 403 (« Just a moment... », Cloudflare) mais l'API confirme l'existence de la question 14763079 — et le **slug du wiki etait faux** (`-starting-jvms`, l'officiel est `-starting-jvm`) ; le lien Microsoft redirigeait vers « Change display brightness and color », remplace par « Make text and apps bigger » (200, contient « Scale and layout ») | URLs corrigees |
+| liens sortants | les 8 sont vivants ; StackOverflow repond 403 (« Just a moment... », Cloudflare) mais l'API confirme l'existence de la question 14763079 - et le **slug du wiki etait faux** (`-starting-jvms`, l'officiel est `-starting-jvm`) ; le lien Microsoft redirigeait vers « Change display brightness and color », remplace par « Make text and apps bigger » (200, contient « Scale and layout ») | URLs corrigees |
 
 Faits nouveaux verifies au passage, a recycler plus tard : le `.deb` fait un `ln -s
 /opt/gama-platform/headless/gama-headless.sh /usr/sbin/gama-headless` (donc `gama-headless` en PATH sur
-Debian/Ubuntu, defait par le postrm), et il fait un `chmod a+rw -R /opt/gama-platform` — large, a signaler.
+Debian/Ubuntu, defait par le postrm), et il fait un `chmod a+rw -R /opt/gama-platform` - large, a signaler.
 Le `control` du paquet declare `Depends: openjdk-21-jdk`, coherant avec `-Dosgi.requiredJavaVersion=21` du
 build 2025.06.4 et avec la dependance du paquet AUR : l'exigence Java 25 n'apparait que dans le build
 2026-11. A rappeler quand la release sera publiee.
@@ -437,10 +437,10 @@ prochaine passe sur cette page.
 | affirmation du texte | verification | suite |
 |---|---|---|
 | « invoke the "Check for Updates" or "Install New Software..." menu commands in the **"Help" menu** » | `gama.ui.shared/plugin.xml` contribue dans `menu:support` les entrees **Check for updates...** (`gama.ui.update`), **Install third-party extensions...** (`gama.ui.install`), **Manage extensions...** (`gama.ui.details`) ; les commandes Eclipse `p2.ui.sdk.update`/`.install` sont bien declarees mais sous `menu:help`, que la barre 2026-11 n'a pas | la page nomme desormais les trois entrees Support, avec leurs vrais libelles (et le lien `InstallingPlugins.md`, deja revu, qui couvre `Manage extensions...` pour la desinstallation) |
-| « GAMA expects the user to enter ... `https://updates.gama-platform.org` » | `curl` sur le site : la racine repond 200 mais **404 sur `/artifacts.xml`** — c'est un listing Apache (`1.9.3/ 2025-06/ 2025.6.4/ 2026-06/ experimental/ graphical_modeling/ plugin/ plugins/`) ; les vrais sites p2 sont les dossiers de release (`2026-06/` et `0.0.0/` portent `content.xml`, `artifacts.xml`, `content.jar`, `artifacts.jar`) | la page explique la distinction et donne la forme complete ; elle signale aussi que les builds `SNAPSHOT` se rattachent a `0.0.0/`, l'adresse que porte le `feature.xml` installe |
-| « this address is built inside GAMA » (le menu deroulant le contiendrait) | le seul site codé en dur dans le produit est `updates.gama-platform.org/plugin/2026-06/`, dans `InstallExtensionsContribution.class` — c'est le site des **extensions communaute**, pas celui du noyau | phrase retiree ; la page renvoie vers **Install GAMA extensions...** pour ce site, comme `InstallingPlugins.md` |
+| « GAMA expects the user to enter ... `https://updates.gama-platform.org` » | `curl` sur le site : la racine repond 200 mais **404 sur `/artifacts.xml`** - c'est un listing Apache (`1.9.3/ 2025-06/ 2025.6.4/ 2026-06/ experimental/ graphical_modeling/ plugin/ plugins/`) ; les vrais sites p2 sont les dossiers de release (`2026-06/` et `0.0.0/` portent `content.xml`, `artifacts.xml`, `content.jar`, `artifacts.jar`) | la page explique la distinction et donne la forme complete ; elle signale aussi que les builds `SNAPSHOT` se rattachent a `0.0.0/`, l'adresse que porte le `feature.xml` installe |
+| « this address is built inside GAMA » (le menu deroulant le contiendrait) | le seul site codé en dur dans le produit est `updates.gama-platform.org/plugin/2026-06/`, dans `InstallExtensionsContribution.class` - c'est le site des **extensions communaute**, pas celui du noyau | phrase retiree ; la page renvoie vers **Install GAMA extensions...** pour ce site, comme `InstallingPlugins.md` |
 | « you can dismiss [the warning] by clicking **OK** » | `up5.warning_install.png` montre « Security Warning » avec **Install anyway / Details >> / Cancel** ; la chaine embarquee `ServiceUI_unsigned_message` dit « ...Continue with the installation? » | texte aligne sur les vrais boutons ; « Details >> » nomme bien les plugins non signes |
-| « select "Restart now" » | `up6.install_restart.png` : « Software Updates — Would you like to restart Gama to apply the changes? », **No / Restart Now** | confirme, legende ecrite |
+| « select "Restart now" » | `up6.install_restart.png` : « Software Updates - Would you like to restart Gama to apply the changes? », **No / Restart Now** | confirme, legende ecrite |
 | la page Automatic Updates | les chaines du paquet `p2.ui.sdk.scheduler` installe donnent mot pour mot « Automatically &find new updates and notify me », « Look for updates each time {0} is started », « Look for updates on the following schedule: », « Update schedule (last check: {0}) », « Search for updates and notify me when they are available », « Download new updates automatically and notify me when ready to install them », « Notify me once about updates », « Remind me about updates every: » (30 minutes / Hour / 4 Hours), « &Directly show update wizard », et le titre « Updates Available » + « Updates are available. Click here to review and install them. » | paragraphe reecrit avec ces libelles ; la phrase finale (« continuously support you ») remplacee par le comportement reel de la notification |
 | « a summary page will appear » | `up3.dialog_install_3.png` : titre reel **« Install Details »**, message « Your original request has been modified. See the details. », et dans les details « "X" is already installed, so an update will be performed instead » | nomme dans le texte |
 
@@ -453,7 +453,7 @@ la page Automatic Updates et le bouton Advanced...
 ### Anomalie produit ajoutee a la liste
 
 Le wizard de licences affiche, parmi les licences a accepter, une entree nommee
-**« [Enter License Description here.] »** — le libelle vide par defaut de p2, signe qu'une feature est
+**« [Enter License Description here.] »** - le libelle vide par defaut de p2, signe qu'une feature est
 publiee sans description de licence. Vu sur une capture de 1.7 ; a confirmer sur la release documentee avant
 de le signaler aux developpeurs (cosmetique, mais le lecteur qui suit la page tombe dessus).
 
@@ -476,10 +476,10 @@ quelqu'un d'autre, ce que les regles de ce depot interdisent.
 Ce qui dérègle probablement l'accord des permissions : le shell et goose tournent depuis
 `/private/folders/.../T/AppTranslocation/<hasard>/Goose.app` (Gatekeeper translocate les apps lancees depuis
 Telechargements). La voie TCC est attachee a ce chemin ephemere, donc ne survit pas au redemarrage.
-**A faire par le proprietaire : (1) deplacer `~/Downloads/Goose.app` dans `/Applications` et relancer — c'est
+**A faire par le proprietaire : (1) deplacer `~/Downloads/Goose.app` dans `/Applications` et relancer - c'est
 le shell de goose, donc le processus responsable de `screencapture` ; (2) cocher **Accessibilite** pour le
 fournisseur deja installe, `/Users/across/GitHub/Hybrid-Computer-Use/artifacts/macos/ComputerUseProvider.app`
-(executable `Contents/MacOS/computer-use-macos-provider`), qui a la capture d'ecran mais pas l'accessibilite —
+(executable `Contents/MacOS/computer-use-macos-provider`), qui a la capture d'ecran mais pas l'accessibilite -
 c'est exactement ce qui explique le couple `hcu__AX` refuse / `hcu__GUI` capture seulement. (3) Redemarrer le
 fournisseur apres le changement.** Des que c'est fait, les lots `menuCommand_*`, `inspectMonitor_*`,
 `batch_*`, `launch_*`, la page d'accueil, le menu Support, les vues Tests/Validation et les captures Eclipse
@@ -501,9 +501,9 @@ build ; les captures ont ete lues.
 | « or `Java nil` » | 0 occurrence de « Java nil » (toutes casse) dans les plugins `gama*` | supprime |
 | « unless the error is raised by the experiment agent itself, its message will indicate that at least 2 agents raised it » | les deux captures portent « **1 occurence** in <agent> at cycle 0: » ; les lignes en double du developpement sont le **chemin d'appel**, pas des agents distincts | remplace par la description reelle (en-tete + developpement numerote) |
 | « clicking on one of the lines should highlight the corresponding line » | la preference « Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown » (True sur la capture) en est le reglage | formule rattachee a sa preference |
-| « Check "Auto-run experiments when they are launched" (**unchecked by default**) » | constant pool de `GamaPreferences$Runtime` : cle `pref_experiment_auto_run`, libelle exact, **iconst_0** = false par defaut, declaree `.in("Execution","Experiments")` — onglet et groupe visibles sur la capture | confirme ; la cle est ajoutee dans le texte |
+| « Check "Auto-run experiments when they are launched" (**unchecked by default**) » | constant pool de `GamaPreferences$Runtime` : cle `pref_experiment_auto_run`, libelle exact, **iconst_0** = false par defaut, declaree `.in("Execution","Experiments")` - onglet et groupe visibles sur la capture | confirme ; la cle est ajoutee dans le texte |
 | « the number of experiments for each model is visible also in the navigator » | `launch_navigator_launch.png` : « Ant Foraging.gaml **(5 experiments)** » et cinq noeuds `Experiment <name>` a cote de Uses/Tags/Contents | confirme ; « Navigator » renomme en Models view |
-| « Each simulation will be launched with **the same seed** » | `keep_seed:` est decrite dans `ExperimentSpecies` comme permettant (« Allows to keep the same seed between simulations ») — donc une option ; `RunSeveralSimulations.md` fait reclamer le seed (`create simulation with: (seed: 10.0);`) ; la capture montre trois fourmieres distinctes | **contrefait** — remplace par la regle reelle |
+| « Each simulation will be launched with **the same seed** » | `keep_seed:` est decrite dans `ExperimentSpecies` comme permettant (« Allows to keep the same seed between simulations ») - donc une option ; `RunSeveralSimulations.md` fait reclamer le seed (`create simulation with: (seed: 10.0);`) ; la capture montre trois fourmieres distinctes | **contrefait** - remplace par la regle reelle |
 | facettes `autorun:` et `keep_seed:` | presentes dans `IKeyword`, `ExperimentSpecies`, `GamlAdditions` ; `autorun: true` employe tel quel par les modeles livres | confirmees |
 | legende « GUI exp / Batch exp / Memorize exp » | `memorize` est une **facette** (Statements.md:885, `ChartLayerStatement.class`) ; son statut de *type d'experience* en 2026-11 n'a pas pu etre tranche (voir la limite du mode batch ci-dessous) | image passee a `review`, question ouverte pour `ModelOrganization` |
 
@@ -518,24 +518,24 @@ comme oracle. Autrement dit : le test ne peut ni valider un type d'experience, n
 ### Typos du produit (signaler, ne pas corriger dans le wiki)
 
 1. L'en-tete de la vue Errors ecrit « **1 occurence** in ... » : il manque un `r`, et le mot ne prend pas la
-   marque du pluriel. Les pages citent ce texte tel qu'il apparait — le corriger le rendrait introuvable.
+   marque du pluriel. Les pages citent ce texte tel qu'il apparait - le corriger le rendrait introuvable.
 2. La documentation de la facette `repeat` dans `ExperimentSpecies` : « expresses **hom** many times the
    simulations must be repeated » (pour *how*).
 3. `welcome.html` clair et sombre intitulent differemment le quatrieme lien (« User group » / « Newsgroup »).
 4. Le paquet AUR `gama-platform` depend de `jdk21-openjdk` alors que le build 2026-11 exige Java 25.
 
 
-## `Displays.md` (2026-11-12) — la premiere page close avec ses captures
+## `Displays.md` (2026-11-12) - la premiere page close avec ses captures
 
 Les quatre illustrations sont courantes et justes : la page passe a « fait ». Les affirmations ont ete
 confrontees au build installe (chaînes des classes) et au zip publie de la release precedente.
 
 | affirmation | verification | decision |
 |---|---|---|
-| « Since GAMA 2026-11, 3D displays are rendered by a new engine ... `gama.ui.display.opengl4` ... **OpenGL 4.1 Core Profile** » | le `GAMA_2025.06.4_Linux.zip` officiel (230 ids de plugins) ne contient **ni** `gama.ui.display.opengl4` **ni** opengl4 sous quelque forme : seulement `gama.ui.display.java2d` et `gama.ui.display.opengl` ; les shaders du plugin installe commencent par `#version 410 core` ; la classe `OpenGL` du meme plugin utilise `com.jogamp.opengl.GLProfile`/`GL2GL3` | confirme — et l'affirmation devient mesuree au lieu d'etre annoncee |
+| « Since GAMA 2026-11, 3D displays are rendered by a new engine ... `gama.ui.display.opengl4` ... **OpenGL 4.1 Core Profile** » | le `GAMA_2025.06.4_Linux.zip` officiel (230 ids de plugins) ne contient **ni** `gama.ui.display.opengl4` **ni** opengl4 sous quelque forme : seulement `gama.ui.display.java2d` et `gama.ui.display.opengl` ; les shaders du plugin installe commencent par `#version 410 core` ; la classe `OpenGL` du meme plugin utilise `com.jogamp.opengl.GLProfile`/`GL2GL3` | confirme - et l'affirmation devient mesuree au lieu d'etre annoncee |
 | les neuf boutons de la barre d'outils, « from left to right » | tooltips reels trouves dans `gama.ui.shared` : « Pause or resume the current view », « Zoom to fit view », « Zoom in », « Zoom out », « Browse the list of agents » / « Browse agents » ; `isSynchronized`/`synchronizer`, `isAntialias`/`lastAntiAliasSetting`, `getBoundsForRegularSnapshot`, `toggleFullScreen` ; et l'ordre de l'image (display_java2D.png) est exactement celui de la liste | conserve ; le nom du dernier bouton corrige (« Browse through all displayed agents » n'est le libelle de rien du tout) |
 | « Toggle overlay / Toggle toolbar / Background » avec « coordinates, zoom, fps, scale » | `toggleOverlay`, `toggleToolbar`, la chaine « Background », et dans l'overlay « (computing FPS...) », « Device Zoom = », « AutoScale down = » ; la capture montre les trois entrees **avec leurs accelerateurs** (⇧⌘O, ⇧⌘T) | confirme, accelerateurs ajoutes, et la page dit aussi desormais que le menu contient « World » et une entree par layer |
-| « Any 3D display has the same menu and buttons as the classical 2D displays » | contredit par `displays_opengl.png` : la barre 3D porte **deux boutons de plus** — le cadenas (`toggleCameraLock`, `setCameraLocked`) et le menu camera (« Choose a camera... », « Copy current camera », `hasCameras`) — plus la triade d'axes | remplace par la description juste |
+| « Any 3D display has the same menu and buttons as the classical 2D displays » | contredit par `displays_opengl.png` : la barre 3D porte **deux boutons de plus** - le cadenas (`toggleCameraLock`, `setCameraLocked`) et le menu camera (« Choose a camera... », « Copy current camera », `hasCameras`) - plus la triade d'axes | remplace par la description juste |
 | « a snapshot saved as a png image in the `snapshots` folder of the model folder » | les chaines « snapshots » et « snapshots/ » sont dans `gama.extension.image` (avec « Impossible to create folder snapshots ») ; `gama.core` documente `save snapshot('my_display') to: 'frame.png' format: 'png';` | confirme |
 | keystone : « Press ```k``` ... repress ```k``` to copy the facet in the clipboard » | `keystoneMode`, `clickOnKeystone`, `hoverOnKeystone`, `drawKeystoneMarks`, la chaine « keystone: » (le nom de la facette) et `setKeystoneCoordinates` dans les deux moteurs | confirme ; la phrase est reecrite sans fautes (« can be use », « ones ») |
 | `type: 2d` / `type: 3d` | 125 et 132 occurrences dans la librairie livree ; le plugin java2d enregistre « 2d », le plugin opengl enregistre « 3d » et « opengl » | confirme ; la page note que l'orthographe heritee `type: opengl` reste acceptee |
@@ -911,13 +911,12 @@ promise is real and now observed on screen, with the numbers filled in:
 counters - `Initializing simulations`, `Instantiating agents`, `Disposing Simulation 14`,
 `infection_rate -: 0.22 dying_proba -: 0.1` - and how it ended: `Batch over. 54 runs, 3 simulations.`
 
-That last line corrected a paragraph I had written an hour earlier. Fifty-four candidate solutions
+The wording of that closing line is what decides the surrounding text. Fifty-four candidate solutions
 were examined three times each (`pop_dim: 3`, `repeat: 3`), so *here* a run is a parameter set and the
 simulations are its repetitions - the inverse of the parameters view, which labels the 300 simulations
-of `many_not_kept` **Simulation runs** and its three sets **Sampled points**. The page had noted the
-collision from the console alone; it now cites both wordings, because both were seen.
+of `many_not_kept` **Simulation runs** and its three sets **Sampled points**. Both wordings are the product's, so the page cites both rather than choosing one.
 
-Two things assumed and then refused by the screen, which is why they are recorded rather than repeated
+Two claims that the screen refused, recorded rather than repeated
 elsewhere. The bin at the right of the field does not clear the journal: it asks the virtual machine to
 release memory - its tooltip reads `Memory used: 102M over 14564M. Click to free unused memory` - and
 answers by posting `Memory after garbage collection: 287M` as a new row. And the field is not in the
@@ -950,15 +949,11 @@ detected by reading - each needed the screen or the bytecode.
 
 **The third circular button is Synchronize, not a restart.** `gama.ui.experiment/plugin.xml` contributes
 `gama.application.commands.SynchronizeExperiment` (label `Synchronize Experiment`, icon
-`experiment.sync.svg`) to `gama.ui.toolbar`; its tooltip, caught on the seventh hover attempt, reads
-`Synchronizes the experiment with its outputs`. There is no restart command in the release, yet both the
-page and my own batch text of an hour earlier said "Restart" - a name invented from the look of a
-circular arrow. The same word had already been written into `interface-state.md`; all three are corrected.
+`experiment.sync.svg`) to `gama.ui.toolbar`; its tooltip reads
+`Synchronizes the experiment with its outputs`. No restart command exists in the release: the name "Restart" carried by the earlier drafts of both pages and of `interface-state.md` came from the look of a circular arrow, and all three now read Synchronize.
 
 **The durations come from a panel, not from a hover.** The page promised that hovering the status reveals
-the internal clock, and the old figure showed a tooltip. Eight seconds of hovering the bar produced
-nothing, and the same holds for the buttons: across the session only about one hover in six showed a
-tooltip at all. The information does exist, in `SimulationPopupMenu`, opened by the arrow at the right of
+the internal clock, and the old figure showed a tooltip. Eight seconds of hovering the bar produces nothing, and the buttons are no better: a tooltip shows on only a minority of hovers, so the accessibility names give the same words faster. The information does exist, in `SimulationPopupMenu`, opened by the arrow at the right of
 the bar - and the class confirms the wording, holding the fragment `Durations: cycle ` next to
 `getAverageDuration`, `getTotalDuration`, `getNumberOfActiveThreads` and `getClockMessage`. So the five
 bullets were true in substance and wrong about the gesture; they are now written against the panel.

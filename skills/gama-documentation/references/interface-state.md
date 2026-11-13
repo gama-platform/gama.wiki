@@ -182,16 +182,30 @@ How to get the interface into the shape an illustration needs, verified by doing
   26ms; total 8873`. Hovering the bar for eight seconds produces no tooltip: the durations live in that
   panel, not in a tooltip, and the same is true of the buttons (only ~1 in 6 hovers shows a tooltip at
   all, so capture tooltips by hovering twice and comparing, or fall back to the accessibility names).
-  The cycle-delay slider is at its **right** end for no delay and must be dragged **left** to slow the
-  experiment; at the left end this model paced one cycle per second (`cycle 887ms`). The bar is teal
-  while a simulation is being stepped and black at rest, but a *running* single-simulation experiment
-  was also seen black, so do not document the colour as a state machine until the rule is pinned down.
-  The third circular button is **Synchronize** (`Synchronizes the experiment with its outputs`), not a
-  restart; `Restart` is not a command of this release.
+  With a batch running four simulations in parallel the panel was seen holding one row for the experiment
+  and one per live simulation, each with its own coloured disc, so the per-simulation rows are confirmed,
+  not inferred. The cycle-delay slider is at its **right** end for no delay (the default, 0) and must be
+  dragged **left** to slow the experiment; at the left end this model paced one cycle per second
+  (`cycle 887ms`). That floor is what a `step` may not go below, which makes it a control on the reading
+  of the visualisation rather than on the simulation, and the same value can be set on the experiment in
+  the model. The bar is teal at times and black at others - both were seen while an experiment was
+  running - so do not document the colour as a state machine until the rule is pinned down. The third
+  circular button is **Synchronize** (`Synchronizes the experiment with its outputs`), not a restart;
+  `Restart` is not a command of this release.
+- **The toolbar collapses, and its buttons move.** When nothing is stepping, run, step and the delay
+  slider are withdrawn from the toolbar rather than greyed out, and the remaining `Synchronize`, `Reload`
+  and `Close` slide left into their positions. Measured at the loaded state, run ≈ x 234, step ≈ 256,
+  slider 270-335, the three circular buttons ≈ 345/365/385; on a finished batch the same three sat at
+  ≈ 236/260/273. A click aimed from memory of the first layout therefore hits the wrong control, which is
+  how a `Close` was taken for a `Reload`. Re-measure the toolbar from the current frame before any click
+  on it.
 - **Status circles of the navigator.** `VirtualContent.DESCRIPTORS` maps the highest problem severity
   of a resource to the overlay: no problem **or** information -> green (`overlay.ok`), warning ->
   orange (`overlay.warning`), error -> red (`overlay.error`), closed project -> grey, model with live
-  validation switched off -> the "paused" overlay. One warning is enough to lose the green.
+  validation switched off -> the "paused" overlay. Severity propagates upwards: a single error anywhere
+  turns its project's circle red and the folders above it as well, and one warning is enough to lose the
+  green, so a red category node says only that *something* below it fails. Red means a compilation error,
+  orange warnings, green nothing reported.
 - **A red and a green circle side by side** requires a project of the `User` category, built through
   the interface: right-click `User` > `New... > Project...` (dialog "New GAMA Project": `Project
   name:`, `Group (optional):`, `Configure as a test project (located in the 'Tests' directory of the

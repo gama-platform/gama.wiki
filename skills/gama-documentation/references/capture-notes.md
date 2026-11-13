@@ -344,17 +344,28 @@ python3 skills/gama-documentation/scripts/wiki_tools.py ocr <RAW_CAPTURES> --ban
   tree refreshes on the key, not on the text. Sections of the parameters view open on their own `>>`
   glyph; the two round buttons of the header toggle *all* of them and can collapse what you just opened.
 - Never send text to a widget you have not read back. The pencil at the far left of the experiment
-  toolbar (x≈11, y≈51) is **not** Eclipse's quick access: clicking it brings the GAML editor of the last
-  opened model to the front and takes focus, so a `type` meant for a search box lands in the source.
-  This happened and put `>Monitors` into a library model; three `Cmd+Z` restored the line, and the file
-  was verified untouched - library models open read-only from the plugin jar, and `find` in the capture
-  workspace showed no `.gaml` at all, so nothing reached disk. After any stray keystroke: undo, compare
-  the affected lines against the jar's copy (`unzip -p <plugin jar> 'models/<path>'`), and confirm no
-  save dialog appeared.
-- The macOS menu bar is not in the desktop capture, and clicking a menu in the AX tree (`Views`, `Agents`
-  appear with role `generic`, not `menu item`, under a single `menubar`) reports success without opening
-  anything. Figures that show an open menu therefore need a different route than the one used for the
-  toolbar buttons; treat "capture this menu open" as unsolved until a working recipe is recorded here.
+  toolbar (x≈11, y≈51) is the perspective toggle: it switches to the modelling perspective (accessibility
+  names it `Open modeling perspective`) and the editor of the last opened model takes focus, so a `type`
+  aimed at a search box goes into the source instead. The same position in the modelling perspective
+  carries the reverse button, `Open simulation perspective`. Library models are read from inside the
+  installed bundle - the window title of a running one shows the path
+  `.../configuration/org.eclipse.osgi/<n>/0/.cp/models/...` - and the capture workspace holds no `.gaml`,
+  so such an edit cannot reach disk, but it does dirty the editor. After a stray keystroke: undo, compare
+  the affected lines against the jar's copy (`unzip -p <plugin jar> 'models/<path>'`), and confirm no save
+  dialog appeared.
+- **Reaching the macOS menus.** The menu bar is auto-hidden: park the pointer on the topmost pixel row
+  (`move` to x anywhere, y=1) and wait four to five seconds, and it slides in and stays in the desktop
+  capture. Menu titles then take ordinary pixel clicks (with an experiment running the bar reads
+  `Gama File Edit Search Experiment Agents Views Support`; `Agents` ≈ x 230, `Views` ≈ x 268, both at
+  y≈13). Accessibility is the wrong tool here: the entries appear with role `generic` under a single
+  `menubar`, and an accessibility click on one completes without opening anything. Once a menu is open,
+  a submenu needs the pointer held on its parent row for three to five seconds, and a second `click` on
+  the menu title closes the menu instead of re-opening it. Native menus are separate windows, so crop the
+  figure from a full-desktop screenshot rather than a window-scoped observation.
+- **Publish nothing that was enlarged on the way in.** A crop of a `zoom` result is an upscale of a
+  region the tool already interpolated, and it reads as blur in the wiki. Take the full-desktop screenshot
+  and crop that, at 1:1. Text that is too small to read at 1:1 is a framing problem (crop tighter), not a
+  reason to upscale.
 - A keystroke that is accepted is not a keystroke that arrived. Text sent to a widget through the desktop
   tool can lose close to half of its characters while every call reports success, and a small icon button
   (the cross that clears a filter field) can sit exactly under the pointer and never answer a click. Read
