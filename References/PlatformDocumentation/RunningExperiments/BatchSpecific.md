@@ -28,7 +28,7 @@ The arrow at the right of the field opens it as a **journal**: every message the
 
 The two buttons beside it belong to the workbench rather than to the experiment: the magnifier is the *Search GAML reference* action, and the bin asks the virtual machine to release memory - its tooltip reads `Memory used: 102M over 14564M. Click to free unused memory` - which posts `Memory after garbage collection: 287M` as a new entry of the journal.
 
-![The status field opened as a journal during the exploration experiment many_not_kept: its counters at the top, then the messages of the batch with their timestamps, down to Batch over. 300 runs, 100 simulations.](resources/images/runningExperiments/batch_Status_field_expanded.png)
+![The status field journal for the many_not_kept batch, showing progress entries and the final count: 300 runs and 100 simulations.](resources/images/runningExperiments/batch_Status_field_expanded.png)
 
 ## Parameters view
 
