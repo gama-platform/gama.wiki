@@ -894,3 +894,38 @@ plainly which lines were seen.
 
 The bar truncates: the frame ends mid-parenthesis at `(3` because the widget clips its own text, which the
 page states instead of hiding behind a wider crop.
+
+## The status field opens as a journal (2026-11-13, second pass)
+
+Asked for a picture of the status bar "expanded" during a batch, and asked whether it is explained
+anywhere: it is only *mentioned*. `MenusAndCommands.md` documents the control (its "Experiment status"
+and "Cycle Delay" bullets, with three figures marked `reshoot`), but never says the field opens, and
+`BatchSpecific.md` quoted the progress wording from the extension's regression notes without having
+seen it. Both gaps are now closed on the batch side.
+
+`batch_Status_field_expanded.png` was shot mid-calibration
+(`Recipes/Define Batch Experiments/Calibration.gaml > Genetic`, 15 of the simulations counted, three
+running), so the frame holds the field header and a dozen rows of the journal beneath it. The notes'
+promise is real and now observed on screen, with the numbers filled in:
+`15 simulations finished | 3 running | 0 waiting (…`. The batch also says what it is doing between the
+counters - `Initializing simulations`, `Instantiating agents`, `Disposing Simulation 14`,
+`infection_rate -: 0.22 dying_proba -: 0.1` - and how it ended: `Batch over. 54 runs, 3 simulations.`
+
+That last line corrected a paragraph I had written an hour earlier. Fifty-four candidate solutions
+were examined three times each (`pop_dim: 3`, `repeat: 3`), so *here* a run is a parameter set and the
+simulations are its repetitions - the inverse of the parameters view, which labels the 300 simulations
+of `many_not_kept` **Simulation runs** and its three sets **Sampled points**. The page had noted the
+collision from the console alone; it now cites both wordings, because both were seen.
+
+Two things assumed and then refused by the screen, which is why they are recorded rather than repeated
+elsewhere. The bin at the right of the field does not clear the journal: it asks the virtual machine to
+release memory - its tooltip reads `Memory used: 102M over 14564M. Click to free unused memory` - and
+answers by posting `Memory after garbage collection: 287M` as a new row. And the field is not in the
+accessibility tree at all (`find` on role `combo box`, or on the visible text `Idle`, returns nothing),
+so the only way to open it is a measured pixel click on its arrow; the buttons that surround it are
+reachable by ref because they are ordinary toolbar buttons, unlike the field.
+
+A first attempt at re-running a finished batch cost the perspective: `Cmd+R`, taken from the reload
+button's tooltip, was swallowed by the GAML editor and reverted a file, dropping the workbench back to
+the modelling layout. A finished batch is relaunched by closing the experiment and double-clicking its
+node, not by a keyboard shortcut borrowed from a tooltip that never had the focus.

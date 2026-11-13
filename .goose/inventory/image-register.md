@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 412 |
-| images referenced by a page | 408 |
+| images on disk | 413 |
+| images referenced by a page | 409 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 4 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 60 |
-| examined by a human or an agent | 129 |
+| examined by a human or an agent | 130 |
 | still unchecked | 283 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -347,6 +347,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/batch_Information_bar.png` | 1150x83 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11 native-density crop, mid-run: teal bar "Simulation 77: 22 cycles elapsed [00:00:22] (3" with pause, step, delay slider, reload, restart, close. The bar truncates its own text at the right edge; that is the product's behaviour, not a crop defect |
 | `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Tests/Batch Tests/Batch Regression.gaml > many_not_kept: Parameters to explore (P 1.0), Batch experiment (Stop condition world.stop_sim()), Exploration experiment (exploration / Exhaustive / 3 / 300) - the four numbers agree with repeat: 100 over three sampled points |
 | `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 517x545 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Recipes/Define Batch Experiments/Calibration.gaml > Genetic: Parameter space "infection_rate (41) * dying_proba (20) = 820", Calibration method "Method genetic, fitness = minimize nu…, min of 3 simulations for each solution", Best fitness 6.0, plus the five genetic facets. "Last fitness" of the previous capture does not exist in the build |
+| `resources/images/runningExperiments/batch_Status_field_expanded.png` | 544x736 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, status field opened as a journal during Recipes/Define Batch Experiments/Calibration.gaml > Genetic: header "15 simulations finished, 3 running, 0 waiting (" with the green arrows, then timestamped rows "Initializing simulations", "Instantiating agents", "Disposing Simulation 14", "infection_rate -: 0.22 dying_proba -: 0.1", "Reveal End of Document (finished)". The separators of the counter line are vertical bars in the product. Rows and field clip their own text at the panel width |
 | `resources/images/runningExperiments/building_elevation.png` | 1994x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/built-in_shape.png` | 1950x838 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |

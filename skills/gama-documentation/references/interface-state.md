@@ -150,14 +150,32 @@ How to get the interface into the shape an illustration needs, verified by doing
 - **Run a batch experiment, and start it.** A batch does not begin when it is opened. Double-clicking
   its experiment node loads it into the simulation perspective with the status field reading
   **Batch ready. Click run to begin.** and the information bar `Experiment: 0 cycle elapsed`; the
-  parameters view then holds a single collapsed section, `Parameters to explore`. Nothing advances
+  parameters view then holds three collapsed sections - `Parameters to explore`, `Batch experiment`,
+  and `Exploration experiment` or `Calibration experiment` after the method - which expand on their
+  `>>` glyph even before the run, so the *plan* lines (stop condition, sampling, space) are readable
+  while the *result* lines (fitness, best set) are not. Nothing advances
   until **Run** (the green triangle of the experiment toolbar) is pressed. A capture of a batch taken
-  before that click documents a stopped experiment - the cycle counter, the method lines and any
-  fitness are all absent. Once running, the bar names the simulation being stepped,
-  `Simulation 218: 16 cycles elapsed [00:00:16]`, and the toolbar shows **Pause** where **Run** was
-  while **Step** greys out; at the end, **Run**, **Step** and the delay slider grey out and only
-  **Reload**, **Restart** and **Close** stay live. `Ctrl+Shift+R` did not relaunch a finished batch
-  whose editor tab was in front.
+  before that click documents a stopped experiment - the cycle counter and any fitness are absent.
+  Once running, the bar names the simulation being stepped,
+  `Simulation 77: 22 cycles elapsed [00:00:22]`, turns teal, and the toolbar shows **Pause** where
+  **Run** was while **Step** greys out. When the batch ends the bar goes black and reads
+  `Experiment: <c> cycles elapsed`, and **Run**, **Step** and the delay slider are *withdrawn*, not
+  greyed: only **Reload**, **Restart** and **Close** remain, at the positions Run/Step/slider used to
+  occupy. `Ctrl+Shift+R` did not relaunch a finished batch whose editor tab was in front; nor did the
+  reload or restart buttons - a finished batch is re-run by closing the experiment and double-clicking
+  its node again.
+- **The status field is a journal, and is not accessible.** The wide field at the right of the
+  experiment toolbar holds one message and its own arrow opens a timestamped history of every message
+  it showed, newest first. Neither the field nor its rows appear in the accessibility tree (`find` on
+  role `combo box` and on the text `Idle` return nothing), so it must be driven by measured pixels: the
+  arrow sits at the right edge of the field (x≈1099, y≈51 on a 1186-wide window). Its buttons are not
+  what they look like: the magnifier is *Search GAML reference* (named so by accessibility) and the bin
+  runs the **garbage collector** - tooltip `Memory used: 102M over 14564M. Click to free unused
+  memory` - posting `Memory after garbage collection: 287M` as a new row; neither clears the journal.
+  Batch messages observed: `Initializing simulations`, `Instantiating agents`,
+  `Disposing Simulation <n>`, `<parameter> -: <value>`, `<n> simulations finished | <r> running |
+  <w> waiting`, `Batch over. <n> runs, <m> simulations.` The field's icon is a clock at rest and a
+  green pair of arrows while stepping. Field and rows clip their text at the panel width.
 - **Status circles of the navigator.** `VirtualContent.DESCRIPTORS` maps the highest problem severity
   of a resource to the overlay: no problem **or** information -> green (`overlay.ok`), warning ->
   orange (`overlay.warning`), error -> red (`overlay.error`), closed project -> grey, model with live
