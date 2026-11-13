@@ -64,7 +64,7 @@ The buttons carry their own explanation as tooltips, and the accelerators they s
 
 While an experiment is being opened, the status field at the right of the toolbar says what the workbench is busy with, and the words it uses are worth knowing because they are the ones a user quotes when reporting a slow start: `Initializing simulations`, `Instantiating agents`, `Building outputs`, then one line per display, `Opening TimeSeries (finished)`, `Opening PhasePortrait (finished)`. Its icon is a clock when nothing is happening and a green pair of arrows while it is working. The arrow at the right of the field opens it as a journal of all these messages, each with the time at which it was posted: [the batch page](BatchSpecific#status-field) shows that journal and the messages a batch adds to it.
 
-![The status field opened during the loading of an experiment, listing Initializing simulations, Instantiating agents and Building outputs.](resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png)
+![The status field opened as a journal while a batch runs, its earliest entries being Initializing simulations and Instantiating agents.](resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png)
 
 ### The information bar
 
