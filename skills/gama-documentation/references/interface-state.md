@@ -17,8 +17,18 @@ where you work.
 - Views: Reset Perspective (restart required)..., Show View..., Hide Toolbar, Show Status Bar,
   Hide/Show Editor Area.
 - Navigator: Data (12), Demos (31), Recipes (33), Tests (37, "not yet run"), Tutorials (5),
-  User (0). No *Library* node when it is empty. An expanded `.gaml` file exposes `Tags` and
-  `Experiment <name> | Double-click to run`.
+  User (0). No *Library* node when it is empty. Each category line carries its own description:
+  `Data | Models related to data management, 12 projects`, `Recipes | Focused GAMA features
+  demonstrations, 33 projects`, `Tests | Automated and manual tests for GAMA features, 37 projects,
+  not yet run`, `Tutorials | Step-by-step tutorials shipped with GAMA, 5 projects`. An expanded
+  `.gaml` file exposes `Imports`, `Uses`, `Tags` and then one
+  `Experiment <name> | Double-click to run` node per experiment (the run hint is grey text after the
+  name, and the node carries a play triangle). Data files announce their shape inline:
+  `ParameterSets.csv | 2x5 | with header | delimiter: ';' | float`,
+  `bounds.shp | 1 object | null | 856m x 984m`, `README.md | Generic MD file`.
+  The navigator publishes no tree item to accessibility - the window offers only radios, buttons and
+  toolbars - so rows are reached by measured pixel clicks, and the filter field is the one text widget
+  that does answer typing.
 - Views open by default: Models, Interactive console (`gaml>`), Validation ("0 errors,
   42 warnings, 2 190 others"), Outline, Navigation, plus the welcome page "Select a model in the
   navigator...", which advertises the shortcuts New Ctrl+N, Documentation Ctrl+Shift+D and
@@ -135,7 +145,19 @@ How to get the interface into the shape an illustration needs, verified by doing
 - **Run an experiment.** Filter the navigator to the model, select the `Experiment <name> | Double-
   click to run` node, press `SHIFT`+`F10` and choose **Run...**. The label promises a double-click;
   two quick clicks are unreliable and the editor's run button is icon-only, so the context menu is
-  the path that works.
+  the path that works. A real `double_click` on that node does open the experiment, and then the
+  workbench waits: see the batch bullet below.
+- **Run a batch experiment, and start it.** A batch does not begin when it is opened. Double-clicking
+  its experiment node loads it into the simulation perspective with the status field reading
+  **Batch ready. Click run to begin.** and the information bar `Experiment: 0 cycle elapsed`; the
+  parameters view then holds a single collapsed section, `Parameters to explore`. Nothing advances
+  until **Run** (the green triangle of the experiment toolbar) is pressed. A capture of a batch taken
+  before that click documents a stopped experiment - the cycle counter, the method lines and any
+  fitness are all absent. Once running, the bar names the simulation being stepped,
+  `Simulation 218: 16 cycles elapsed [00:00:16]`, and the toolbar shows **Pause** where **Run** was
+  while **Step** greys out; at the end, **Run**, **Step** and the delay slider grey out and only
+  **Reload**, **Restart** and **Close** stay live. `Ctrl+Shift+R` did not relaunch a finished batch
+  whose editor tab was in front.
 - **Status circles of the navigator.** `VirtualContent.DESCRIPTORS` maps the highest problem severity
   of a resource to the overlay: no problem **or** information -> green (`overlay.ok`), warning ->
   orange (`overlay.warning`), error -> red (`overlay.error`), closed project -> grey, model with live
@@ -225,14 +247,28 @@ It is not the same list as the categories of the Models view (Data, Demos, Recip
 the reader to `Toy Models`, `GAML Syntax`, `Model Exploration`, `Case Studies`, `Modeling` or
 `Visualization and User Interaction` names the **pre-2026-11** structure, which
 `Changelog.md` records as replaced ("8 top-level categories ... replaced by 4 main categories plus a new
-`recipes/` folder") - verified against the jar, not against the changelog alone.## What the shipped library contains
+`recipes/` folder") - verified against the jar, not against the changelog alone.
+
+## What the shipped library contains
 
 The `models/` tree of the `gama.library` bundle of this release has four top-level folders - `Data`,
-`Demos`, `Recipes`, `Tutorials` - holding 325 `.gaml` files. Those are the only categories an
-`import "<Category>/..."` path can start with and the only ones a page may tell a reader to open.
+`Demos`, `Recipes`, `Tutorials` - holding 325 `.gaml` files. Those four names are the ones a page uses
+when it sends a reader to the models of the library itself.
+
+They are not the whole of what the release ships, and a page must not say they are. Every installed
+plugin may contribute its own `models/` tree, and here 21 of them do: 631 `.gaml` files in total, of
+which 306 come from outside `gama.library` (`gama.core` 103, `gama.api` 8, and one folder per extension -
+`maths` and `network` 24 each, `database` 19, `physics` 19, `dataframe` 14, `bdi` and `stats` 15 each,
+`fipa` and `serialize` 13 each, `batch` 6, `traffic` 6, `image` 8, `osm` and `pedestrian` 4 each,
+`geopackage` and `kml` 3 each, `gml` and `rds` 2 each, `sound` 1). Counting only `*.jar` misses them: two
+of these plugins are installed as unpacked directories beside the jars. The contributing folders use the
+same category names (`Recipes/Define Batch Experiments`, `Tests/Batch Tests`), so a reader can be sent to
+a recipe or a test that `gama.library` does not contain - and the page has to say that the model comes
+with an extension, because it disappears when the extension is not installed.
 
 They are not the categories of the Models view (Data, Demos, Recipes, Tests, Tutorials, User): `Tests`
-and `User` are view categories fed from elsewhere, not folders of the library.
+and `User` are view categories fed from elsewhere, not folders of `gama.library` - `Tests` is filled by
+the `models/Tests` trees of the extensions.
 
 A page that sends the reader to `Toy Models`, `GAML Syntax`, `Model Exploration`, `Case Studies`,
 `Modeling` or `Visualization and User Interaction` names the structure this release replaced: the

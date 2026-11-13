@@ -795,3 +795,75 @@ simulation is stopped at cycle 0 and the console may be waiting on it - but that
 something the screen showed, and it is written here as such. The console illustration already on the page
 comes from the modelling perspective ("Interacting with platform gama"), where evaluation was observed to
 work, and remains `ok`.
+
+
+## The batch page documented an interface and a listing the release does not have (2026-11-13)
+
+`References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` was rewritten against
+`/Applications/Gama.app` 2026.11.0-SNAPSHOT (build `198002010000`), on the capture workspace, light theme,
+default layout. Four findings, each with the channel that settled it.
+
+**The published example did not compile.** The page gave a batch experiment ending in
+`method exhaustive maximize: food_gathered;`. The batch mode of the installed headless application, driven
+with a `type: test` experiment in the same file, exits `1` on that listing and `0` when the line becomes
+`method exploration;` or `method genetic maximize: food_gathered;` (two runs each, reproducible). `maximize:`
+is therefore not accepted by an exploration method, and the example that the page said "generates" the
+captured interface generated nothing. `unit:`, `init:`, `among:`, `min:/max:/step:`, `repeat:` and `until:`
+all compile on the same four parameters, so only the method line was at fault.
+
+**A method name is not a compile check.** `method zzzzqwerty;` exits `0`. Registered names must be read from
+the product, not from the compiler: the constant pool of `gaml/additions/batch/GamlAdditions.class` in
+`gama.extension.batch` lists `annealing`, `betad`, `exploration`, `factorial`, `genetic`, `hill_climbing`,
+`morris`, `pso`, `reactive_tabu`, `sobol`, `stochanalyse`, `tabu`. `exhaustive` is absent from every class of
+the release; it occurs only in model text (`Tests/Batch Tests/BatchAdvancedTest.gaml`, which describes itself
+as a compilation check, and whose `method exhaustive;` therefore proves nothing). This is a product anomaly to
+raise upstream, not a documentation fact, and the page no longer uses the name.
+
+**The information bar says something else.** The published capture read `Run 3 | 2/2 simulations (using 2
+threads)` over a window whose title carried the pre-2026-11 `msi.gama.models` library. What the release shows
+while a batch runs is `Simulation 218: 16 cycles elapsed [00:00:16] …`, and at rest `Experiment: 3 cycles
+elapsed`; a loaded batch does not start by itself and its status field reads **Batch ready. Click run to
+begin.**, a string also found in `gama.core`. The three captures were removed from the text and replaced by
+two `SCREENSHOT NEEDED` markers giving the model, the experiment and the button to press. They remain on disk
+as review candidates, unreferenced.
+
+**The section names of the parameters view were guessed.** The labels the batch extension publishes are
+`Parameters to explore` and `Stop condition` (`gama/extension/batch/BatchAgent.class`); `Exploration method`,
+`Sampling method`, `Simulation runs`, `Sampled points`, `Outputs of interest`
+(`.../exploration/AExplorationAlgorithm.class`, which also holds the display word `Exhaustive`); and `Best
+fitness`, `Best parameter set found`, `Last parameter set tested`, `Parameter space`, `Calibration method`,
+`Calibration experiment`, `Population dimension`, `Mutation probability`, `Crossover probability`,
+`Max. number of generations` (`.../optimization/AOptimizationAlgorithm.class`). There is no `Last fitness`
+label, so the second capture's row of that name is from the earlier release. The page now quotes these labels
+and states plainly that only `Parameters to explore` was observed on screen, on a batch loaded but not
+started - which is also why the old grouping `Environment and Population` cannot be a product section: it is
+the `category:` declared by `Demos/Ants (Foraging and Sorting)/models/Ant Foraging.gaml`.
+
+## What the models view of this release publishes, and where the shipped models really live
+
+Observed on the same build, with the tree filtered (the filter accepts text; the navigator itself exposes no
+tree items to accessibility, only radios, buttons and toolbars, so every row is a measured pixel click):
+
+- An expanded `.gaml` node publishes `Imports`, `Uses`, `Tags` and then one
+  `Experiment <name> | Double-click to run` node per experiment. [interface-state](../skills/gama-documentation/references/interface-state.md)
+  recorded only `Tags` and the experiments, so any capture or sentence about that node is incomplete.
+- Category lines carry a description and a project count: `Data | Models related to data management, 12
+  projects`, `Recipes | Focused GAMA features demonstrations, 33 projects`, `Tests | Automated and manual
+  tests for GAMA features, 37 projects, not yet run`, `Tutorials | Step-by-step tutorials shipped with GAMA,
+  5 projects`. `Tests` and `Batch Tests` nodes wear a check badge; `Batch Regression.gaml` wore an orange
+  bullet while its siblings were green.
+- Data files are described inline - `ParameterSets.csv | 2x5 | with header | delimiter: ';' | float`,
+  `bounds.shp | 1 object | null | 856m x 984m`, `meteo.csv | 7x178 | … | unknown`, `README.md | Generic MD
+  file` - which is the vocabulary a page should use when it tells a reader to open one.
+
+**The library is not only `gama.library`.** Counting `models/**/*.gaml` across the installed plugins - jars
+*and* the unpacked directories - gives 631 files: 325 in `gama.library`, and the rest contributed by
+`gama.core` (103), `gama.api` (8), `gama.extension.maths`/`network` (24 each), `database` (19),
+`physics` (19, unpacked), `dataframe` (14), `bdi`/`stats` (15 each), `fipa`/`serialize` (13 each),
+`batch` (6), `traffic` (6), `image` (8), `osm`/`pedestrian` (4 each), `geopackage`/`kml` (3 each),
+`gml`/`rds` (2 each) and `sound` (1). The batch extension alone ships
+`models/Recipes/Define Batch Experiments/{Exploration,Calibration}.gaml`,
+`models/Tests/Batch Tests/{Batch Regression,BatchAdvancedTest,Exploration Facets Test}.gaml` and its
+`README.md`. A page may therefore send a reader to a recipe or a test that the four-category reading of
+`gama.library` would have called nonexistent; and such a path is valid only while the contributing extension
+is installed, which the page must then say.

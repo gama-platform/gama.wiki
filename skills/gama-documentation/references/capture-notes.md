@@ -331,6 +331,15 @@ python3 skills/gama-documentation/scripts/wiki_tools.py ocr <RAW_CAPTURES> --ban
 
 ## Reliable input recipes
 
+- A keystroke that is accepted is not a keystroke that arrived. Text sent to a widget through the desktop
+  tool can lose close to half of its characters while every call reports success, and a small icon button
+  (the cross that clears a filter field) can sit exactly under the pointer and never answer a click. Read
+  the content back - the widget's `/value` in `observe`, or a `zoom` of the field - after every entry, and
+  correct it one `BACKSPACE` at a time, verifying between presses, rather than re-sending the word.
+- Give every frame its own file name. A screenshot or zoom call returns an image each time, so a campaign
+  that reuses one output directory overwrites `shot-01.png, shot-02.png, …` on every call: the good frame
+  of the third pass is gone by the twelfth. Copy a frame out under a name that says what it shows as soon
+  as it is worth keeping.
 - Pointer input goes through the desktop tool (`click`, `move`, `key`, `type`, or a JSON batch). Send the
   pointer where you need it and **check the position it reports**: never trust an action whose reported
   position differs from the requested one - something else owns the pointer (typically the person working
