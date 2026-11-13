@@ -262,7 +262,7 @@ The GAML syntax has been modernized in this release. Several long-deprecated con
 
 ### Preferences
 
-The preferences system has been reorganized and expanded. All preferences are accessible from GAML as variables of the built-in `platform` species (e.g. `platform.pref_chart_line_thickness`). Below is a summary of the changes between 2025-06 and 2026-11:
+The preferences system has been reorganized and expanded. Preferences exposed to GAML are available as variables of the built-in `platform` species (e.g. `platform.pref_chart_line_thickness`). Below is a summary of the changes between 2025-06 and 2026-11:
 
 #### New preference tabs / groups
 

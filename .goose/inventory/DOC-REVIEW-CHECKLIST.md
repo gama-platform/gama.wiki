@@ -35,7 +35,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 > fins de ligne ; preserver les modifications concurrentes.
 
 
-**Avancement (comptes recalcules le 2026-11-13 sur les 236 lignes de ce tableau). Pages editeables (207 au total) : 22 faites, 14 partielles, 171 restantes a examiner. Lignes generees (20, dont 3 verifiees contre le build installe) et lignes meta (9) : ne pas editer a la main. Marqueurs `SCREENSHOT NEEDED` dans les pages : 27. Le detail des captures a reprendre, groupe par groupe et par faisabilite, est dans `HANDOFF-2026-11-12.md` ; le registre `.goose/inventory/image-register.md` se regenere avec `python3 skills/gama-documentation/scripts/imageinventory.py --out .goose/inventory/image-register.md`.**
+**Avancement (comptes recalcules le 2026-11-13 sur les 236 lignes de ce tableau). Pages editeables (207 au total) : 22 faites, 14 partielles, 171 restantes a examiner. Lignes generees (20, dont 3 verifiees contre le build installe) et lignes meta (9) : ne pas editer a la main. Marqueurs `SCREENSHOT NEEDED` dans les pages : 27. Le detail des captures a reprendre, groupe par groupe et par faisabilite, est dans `TODO-2026-11.md` et `SCREENSHOT-AUDIT-2026-11.md` ; le registre `.goose/inventory/image-register.md` se regenere avec `python3 skills/gama-documentation/scripts/imageinventory.py --out .goose/inventory/image-register.md`.**
 
 | # | page | type | imgs | manq | chemins | traces perimees | statut |
 |---|---|---|---|---|---|---|---|

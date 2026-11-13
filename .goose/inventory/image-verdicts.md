@@ -30,7 +30,8 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/batch_Status_field_expanded.png | ok | 2026-11, the field opened as a journal while a calibration runs, holding the batch counters in the form N simulations finished | R running | W waiting (using T threads), truncated on screen at the width of the panel; cropped from a full-desktop frame at 1:1 |
 | resources/images/runningExperiments/batch_Parameters_pane_genetic.png | ok | 2026-11, Recipes/Define Batch Experiments/Calibration.gaml > Genetic: Parameter space "infection_rate (41) * dying_proba (20) = 820", Calibration method "Method genetic, fitness = minimize nu…, min of 3 simulations for each solution", Best fitness 6.0, plus the five genetic facets. "Last fitness" of the previous capture does not exist in the build |
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
-| resources/images/runningExperiments/interactive-console.png | reshoot | input-line hint covers the end of the answer; recapture without hovering, with -NoFocus |
+| resources/images/runningExperiments/interactive-console.png | ok | Native detail showing both distance_to signatures and the complete response. |
+| resources/images/runningExperiments/interactive-console-context.png | ok | Native workbench capture with the console highlighted. |
 | resources/images/workspaceProjectsAndModels/navigator_categories.png | reshoot | Models pane collapsed to a strip (categories not visible) and console shows a failed command |
 | resources/images/editingModels/general_new_file.png | reshoot | macOS, wsGamaRel_1.8 workspace |
 | resources/images/editingModels/general_new_project.png | reshoot | macOS, wsGamaRel_1.8 workspace |

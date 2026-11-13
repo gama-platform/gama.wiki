@@ -56,6 +56,11 @@ menu path is illustrated, so that pairing is read by hand.
 
 ## Inspect the final asset
 
+Capture at native display resolution and keep enough window context to locate the controls.
+Inspect the saved file at 100% and at its rendered wiki size. Retake the capture if the relevant
+labels are blurry, clipped or too small to read. Use a native detail crop when needed. Enlarging
+a low-resolution PNG does not recover detail.
+
 Open the actual saved image when visual inspection is available. Check readability, clipping,
 context, accidental overlays, private information, and agreement with the surrounding explanation.
 OCR may supplement this inspection, especially for locating text; it is fallible and optional.

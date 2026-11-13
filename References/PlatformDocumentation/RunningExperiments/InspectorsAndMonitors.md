@@ -5,7 +5,7 @@ GAMA offers tools to obtain information about one or several agents. There are t
 * the agent browser (the **Browser** view), which looks at a whole population,
 * the agent inspector (the **Inspector** view), which looks at a single agent.
 
-GAMA offers as well a tool to follow the value of a specific expression: monitors (the **Monitors** view).
+Monitors display the value of a GAML expression during a simulation.
 
 ## Agent Browser
 
@@ -13,7 +13,7 @@ The browser provides information about all the agents of a species, or about a s
 
 ![The Agents menu, opened through Simulation 0 on the population of a species, with the entry that browses it and, below it, the groups of individuals.](resources/images/runningExperiments/inspectMonitor_browse_menu.png)
 
-It displays in a table one line per agent, with a column per attribute: the tab itself is titled "Browse(0): population of prey". The attributes are listed on the left side of the view, under "Attributes": each carries a check box, and clicking one shows or hides its column (hold `Ctrl` to select several at once). Two commands complete the toolbar: **Browse a species** changes the population displayed in the table, and **Save as CSV** writes the agents and their attributes to a `.csv` file, so that the population can be examined later in another software.
+It displays in a table one line per agent, with a column per attribute: the tab itself is titled "Browse(0): population of prey". The attributes are listed on the left side of the view, under "Attributes": toggle each attribute to show or hide its column. Two commands complete the toolbar: **Browse a species** changes the population displayed in the table, and **Save as CSV** writes the agents and their attributes to a `.csv` file, so that the population can be examined later in another software.
 
 ![The Browser view on the prey species: the list of attributes on the left with their check boxes, the values on the right, one line per agent.](resources/images/runningExperiments/inspectMonitor_browse_result.png)
 
@@ -38,17 +38,17 @@ Highlighting draws a colored frame around the agent on every display; the color 
 ![Where the highlight color is set: the Displays tab of the preferences, "Default highlight color" in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
 
 ## Monitor
-Monitors let the user follow the value of a GAML expression. The two first ones below come from the model of the **Predator Prey** tutorial, which declares `monitor "Number of preys" value: nb_preys;` and `monitor "Number of predators" value: nb_predators;`. Each monitor is refreshed at every step of the simulation, and carries its own pause and remove buttons.
+Monitors let the user follow the value of a GAML expression. The two first ones below come from the model of the **Predator Prey** tutorial, which declares `monitor "Number of preys" value: nb_preys;` and `monitor "Number of predators" value: nb_predators;`. The dedicated **Monitors** view shown here provides pause and remove controls for each monitor.
 
 ![The Monitors view showing the two monitors declared by the Predator Prey tutorial.](resources/images/runningExperiments/inspectMonitor_monitor.png)
 
 A monitor can be defined inside a model (see [this page](DefiningMonitorsAndInspectors)) or through the interface.
 
-In the interface, monitors are added from the **Views** menu, which in the simulation perspective offers `Window`, `Parameters`, **`Add Monitor`**, `Manage Outputs...`, `Layout Displays...`, `Switch to Modeling Perspective`, `Show View...`, `Hide Toolbar`, `Show Status Bar` and `Hide/Show Editor Area`. Choose **Add Monitor** and give the monitor a title and the expression to monitor. The expression is compiled as it is written: as long as the field is surrounded by a red rectangle, it is incorrect. When the surrounding becomes green, GAMA has accepted the expression and its value is displayed in the monitor.
+During an experiment, choose **Views > Add Monitor**. With the default settings, the monitor appears in the **Monitors** section of the [Parameters view](ParametersView). Enter the expression you want to follow in the monitor's editor.
 
 ![The Views menu of the simulation perspective, open on Add Monitor.](resources/images/runningExperiments/inspectMonitor_add_monitor.png)
 
-Two limits of this route are worth stating. `Show View...` offers only `Console`, `Interactive Console` and `Server Console`, so it is not a way to bring the Monitors view up. A model that declares monitors in the `output` of its experiment - `Tutorials/Predator Prey Tutorial/models/Model 13.gaml` declares `monitor "Number of preys" value: nb_preys;` - does not open the view by itself while the experiment runs, and `Add Monitor` then opens no dialog. The view appears once a monitor exists in it, which is the case for the models shown above; how to bring it up in a workspace that does not show it is not established by this page.
+To use the dedicated **Monitors** view shown above, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). In the dedicated view, use **Title** and **Expression** to edit the monitor. A green outline around the expression indicates that it compiles.
 
 In the example above, the third monitor was created by hand: its title is "Total number of agents" and its expression adds the sizes of the two populations, `length(prey) + length(predator)`.
 
