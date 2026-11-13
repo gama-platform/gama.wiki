@@ -9,7 +9,7 @@ Monitors display the value of a GAML expression during a simulation.
 
 ## Agent Browser
 
-The browser provides information about all the agents of a species, or about a selection of them. It is opened from the **Agents** menu, through the submenu of the simulation, one entry per species: "Population of prey" offers "Browse prey population...". Under that entry, the same submenu also lists the individuals of the population in groups of fifty ("From prey0 to prey49", "From prey50 to prey99", ...), each group opening the menu of the agents it contains. A species whose agents have all died is no longer offered: the list holds the populations that have agents at the moment the menu is opened.
+The **Browser** view displays all agents of a species or a selected group. Open it from the **Agents** menu under the simulation and choose **`Browse <species> population...`**. The menu can also offer groups of individual agents. It lists species that currently have agents.
 
 ![The Agents menu, opened through Simulation 0 on the population of a species, with the entry that browses it and, below it, the groups of individuals.](resources/images/runningExperiments/inspectMonitor_browse_menu.png)
 
@@ -27,9 +27,9 @@ The agent inspector provides information about one specific agent, and lets the 
 
 ![The inspector opened on a single agent, reached by a right-click on it in a display: every attribute in its own field, with its type, and an Actions row at the bottom.](resources/images/runningExperiments/inspectMonitor_Agent_inspector.png)
 
-The tab is named after the agent (`Inspect: {group19009}` in the frame, from `Demos/Multi-Level Usage/Balls, Groups and Clouds.gaml`) and the header repeats that name in a row of its own, `Agent: group19009`. Below it comes one row per attribute, the label at the left and the value in a field, and the field is shaped by the type of the value: a point opens as separate `x` and `y` boxes, a colour as a swatch carrying its components (`[1,75,123]`), a geometry as the list of its points, an agent reference as its name and number (`target ball(254666)`), a list of agents as their names, truncated with the width of the field. Rows can be reordered by their handle at the right, and the last row, **Actions**, holds a drop-down of its own (`Select...`) whose entries depend on the agent.
+The tab title and header identify the selected agent. Each attribute appears in its own row, with an editor suited to its value type: for example, a point has separate `x` and `y` fields, and a colour has a swatch. Rows can be reordered with their handles. The **Actions** row contains commands available for that agent.
 
-Two practical points. Values are read and written while the simulation runs, which is what makes the inspector useful and dangerous at once: an attribute written here overwrites what the model computes, and a step of the simulation may write it back. And an agent that dies is gone with its inspector: on a model where groups are born and dissolved every few cycles, choosing Inspect on a running experiment gave no visible window at all, while the same choice on the same agent with the experiment paused opened it and kept it open. Pause the experiment (the button in the toolbar, or **Step Experiment** to advance a single cycle) when an inspector has to stay on screen.
+Changing an attribute in the inspector takes effect immediately, but the model may assign it a different value during a later cycle. Pause the simulation before editing an agent that could be removed or whose values are updated by the model.
 
 Highlighting draws a colored frame around the agent on every display; the color is the one given by "Default highlight color", in the "Default Rendering Properties" group of the **Displays** tab of the [preferences](Preferences) (`pref_display_highlight_color`).
 
@@ -38,7 +38,7 @@ Highlighting draws a colored frame around the agent on every display; the color 
 ![Where the highlight color is set: the Displays tab of the preferences, "Default highlight color" in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
 
 ## Monitor
-Monitors let the user follow the value of a GAML expression. The two first ones below come from the model of the **Predator Prey** tutorial, which declares `monitor "Number of preys" value: nb_preys;` and `monitor "Number of predators" value: nb_predators;`. The dedicated **Monitors** view shown here provides pause and remove controls for each monitor.
+A monitor displays the current value of a GAML expression. A model can declare monitors with the `monitor` statement, as in the **Predator Prey** tutorial. The dedicated **Monitors** view provides pause and remove controls for each monitor.
 
 ![The Monitors view showing the two monitors declared by the Predator Prey tutorial.](resources/images/runningExperiments/inspectMonitor_monitor.png)
 
@@ -52,7 +52,7 @@ During an experiment, choose **Views > Add Monitor**. With the default settings,
 
 To use the dedicated **Monitors** view shown above, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). In the dedicated view, use **Title** and **Expression** to edit the monitor. A green outline around the expression indicates that it compiles.
 
-In the example above, the third monitor was created by hand: its title is "Total number of agents" and its expression adds the sizes of the two populations, `length(prey) + length(predator)`.
+For example, a monitor titled **Total number of agents** can use `length(prey) + length(predator)` to add the sizes of the two populations.
 
 ![A monitor being defined: the Title field, and the Expression field containing length(prey) + length(predator), surrounded by the green rectangle that says the expression compiles.](resources/images/runningExperiments/inspectMonitor_monitor_definition.png)
 
