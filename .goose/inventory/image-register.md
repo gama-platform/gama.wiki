@@ -6,23 +6,21 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 413 |
-| images referenced by a page | 413 |
+| images on disk | 416 |
+| images referenced by a page | 416 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 0 |
 | SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 49 |
-| examined by a human or an agent | 130 |
-| still unchecked | 283 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 48 |
+| examined by a human or an agent | 134 |
+| still unchecked | 282 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
+- `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:39)
 - `resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png`  (Developing-Plugins.md:22)
 - `resources/images/developingGAMA/developing-plugins-new-plugin-layout.png`  (Developing-Plugins.md:43)
-- `resources/images/platformDocumentation/views_show_view_submenu.png`  (InteractiveConsole.md:10)
-- `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:39)
-- `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
 - `resources/images/developingGAMA/installingdevversion-execution-environments.png`  (InstallingDevVersion.md:29)
 - `resources/images/developingGAMA/installingdevversion-gama-menu.png`  (InstallingDevVersion.md:41)
 - `resources/images/developingGAMA/installingdevversion-getting-started-prompt.png`  (InstallingDevVersion.md:70)
@@ -33,15 +31,17 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
-- `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
+- `resources/images/platformDocumentation/views_show_view_submenu.png`  (InteractiveConsole.md:12)
+- `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
 - `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:48)
-- `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
-- `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
-- `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
-- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:147)
+- `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:98)
+- `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
+- `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
+- `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
+- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:147)
 
 ## Per image
 
@@ -338,12 +338,14 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/batch_Information_bar.png` | 1150x83 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11 native-density crop, mid-run: teal bar "Simulation 77: 22 cycles elapsed [00:00:22] (3" with pause, step, delay slider, reload, restart, close. The bar truncates its own text at the right edge; that is the product's behaviour, not a crop defect |
 | `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Tests/Batch Tests/Batch Regression.gaml > many_not_kept: Parameters to explore (P 1.0), Batch experiment (Stop condition world.stop_sim()), Exploration experiment (exploration / Exhaustive / 3 / 300) - the four numbers agree with repeat: 100 over three sampled points |
 | `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 517x545 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Recipes/Define Batch Experiments/Calibration.gaml > Genetic: Parameter space "infection_rate (41) * dying_proba (20) = 820", Calibration method "Method genetic, fitness = minimize nu…, min of 3 simulations for each solution", Best fitness 6.0, plus the five genetic facets. "Last fitness" of the previous capture does not exist in the build |
-| `resources/images/runningExperiments/batch_Status_field_expanded.png` | 200x490 | unchecked | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md |  |
+| `resources/images/runningExperiments/batch_Status_field_expanded.png` | 580x800 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Status journal shows timestamped batch progress and the final message "Batch over. 300 runs, 100 simulations."; text is readable at native size |
 | `resources/images/runningExperiments/building_elevation.png` | 1994x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/built-in_shape.png` | 1950x838 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Java2D display, recent Windows capture |
-| `resources/images/runningExperiments/displays_fullscreen_toolbar.png` | 1500x938 | reshoot | References/PlatformDocumentation/RunningExperiments/Displays.md | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
+| `resources/images/runningExperiments/displays_fullscreen_context.png` | 2560x1440 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Fullscreen time-series display with the experiment and display toolbars visible along the bottom edge |
+| `resources/images/runningExperiments/displays_fullscreen_toolbar_display.png` | 520x56 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Detail of the fullscreen toolbar's display controls |
+| `resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png` | 520x56 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Detail of the fullscreen toolbar's side controls, Pause, Step, delay, Reload and Close controls |
 | `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | reshoot | References/PlatformDocumentation/RunningExperiments/Displays.md | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
 | `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
 | `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Errors view with "Division by zero" and the stack of enclosing statements |
@@ -352,13 +354,14 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/inspectMonitor_Agent_inspector.png` | 420x270 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, inspector opened on group19009 of Demos/Multi-Level Usage/Balls, Groups and Clouds.gaml with the experiment paused: one field per attribute, typed values (point x/y, colour swatch, polygon points, ball(254666), list of agents) and an Actions row with a Select... drop-down |
 | `resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png` | 2332x1818 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | onglet **Displays** des preferences, groupe Default Rendering Properties, « Default highlight color » = 0,200,200 encadre et fleche - la ou la page envoyait le lecteur vers « Preferences/Display » |
 | `resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png` | 1654x1314 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | inspecteur de prey166, menu Actions ouvert sur Highlight, et l'agent avant/apres encadre d'un rectangle cyan - verifie la phrase sur la couleur de surbrillance |
-| `resources/images/runningExperiments/inspectMonitor_add_monitor.png` | 245x250 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, the Views menu of the simulation perspective with all ten entries and Add Monitor third; Show View... offers only the three consoles and the Monitors view does not appear for a model declaring monitors, recorded as an open question in the page |
+| `resources/images/runningExperiments/inspectMonitor_add_monitor.png` | 770x395 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Views menu in the simulation perspective, open with Add Monitor visible |
 | `resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png` | 1068x348 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | arrows 1 and 2 match the numbered list (Browse a species, save as csv) |
 | `resources/images/runningExperiments/inspectMonitor_browse_menu.png` | 465x195 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, Agents > Simulation 0 > Population of prey (highlighted) with Browse prey population... and, under Agents, the groups of fifty individuals; reached by parking the pointer on the top pixel row until the macOS menu bar slides in |
 | `resources/images/runningExperiments/inspectMonitor_browse_result.png` | 1562x1352 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Browse view of the prey population: attributes panel, filter field, table |
 | `resources/images/runningExperiments/inspectMonitor_monitor.png` | 832x370 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | vue Monitors avec « Number of preys: 192 » et « Number of predators: 1 », chacun ses boutons pause et suppression, et la barre pause/recharger/ajouter |
 | `resources/images/runningExperiments/inspectMonitor_monitor_definition.png` | 894x572 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | champ Title « Total number of agents » et champ Expression « length(prey) + length(predator) » entoure du rectangle **vert** d'expression acceptee - verifie la regle rouge/vert decrite par la page |
-| `resources/images/runningExperiments/interactive-console.png` | 522x466 | reshoot | InteractiveConsole.md | input-line hint covers the end of the answer; recapture without hovering, with -NoFocus |
+| `resources/images/runningExperiments/interactive-console-context.png` | 2560x1390 | ok | InteractiveConsole.md | Modeling perspective showing the Interactive console below the Models view |
+| `resources/images/runningExperiments/interactive-console.png` | 533x460 | ok | InteractiveConsole.md | Interactive console prompt and complete distance_to documentation response |
 | `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | reshoot | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | macOS GAMA 1.8; shows the green "Experiment ready" bar that the page still describes |
 | `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | review | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | gros plan du ruban 1.8 avec la legende « GUI exp » (orange), « Batch exp » (rouge), « Memorize exp » (bleu) et cinq pictogrammes encadres. `memorize` est bien une facette du produit (Statements.md:885, presente dans ChartLayerStatement.class) mais son statut d'*experiment type* en 2026-11 n'a pas pu etre etabli : le mode batch refuse toute experience qui porte un display, type valide ou non (voir tools.md). A trancher dans l'interface, ou en lisant la table des types enregistreurs |
 | `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | reshoot | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
@@ -377,7 +380,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/menuCommand_menu_experiment.png` | 420x210 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, eight entries with their accelerators in the macOS spelling, ticked on Stop at First Error and Treat Warnings Like Errors only |
 | `resources/images/runningExperiments/menuCommand_toolbar.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, gui experiment loaded and not started: black bar "Simulation 0: 0 cycle elapsed [00:00:00]" with its arrow, run green, step greyed, delay slider at its right (no-delay) end, synchronize, reload, close. Replaces the 1.8 strip |
 | `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 200x200 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, status field opened as a journal during the load of an experiment: Initializing simulations, Instantiating agents, Building outputs; cropped from a full-desktop frame at 1:1 (an earlier version was upscaled and read as blur) |
-| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md, References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, teal bar "Simulation 0: 3179 cycles elapsed [00:53:38]", pause in place of run, step greyed, slider at the no-delay end |
+| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 675x40 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Running experiment toolbar with its information bar, Pause, disabled Step, cycle-delay slider, Synchronize, Reload and Close |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 340x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, slider dragged to the LEFT: 96 cycles counted 1 min 36 s after the start, "cycle 887ms", i.e. about one cycle per second. Corrects the old caption: the rest position is the right end, not 0s at the left |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 420x130 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, the panel the bar arrow opens: one row for the experiment and one for simulation 0, each "Durations: cycle 67ms; average 26ms; total 8873/8844". The 1.8 figure showed a hover tooltip; in 2026-11 eight seconds of hovering yields none, the durations live in this panel |
 | `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 330x160 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, the panel open while a batch runs four simulations in parallel: Experiment plus Simulation 1, 3, 4, 5, each with its cycles, its simulated time, its Durations and its coloured disc; obtained by setting the delay slider to its left end so the parallel simulations stay alive |
