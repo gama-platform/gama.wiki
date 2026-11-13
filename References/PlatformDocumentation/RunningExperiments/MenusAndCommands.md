@@ -37,11 +37,12 @@ These are the actions that will be there most of the time, next to the **Actions
 * **Inspect**: open an [inspector](InspectorsAndMonitors) on this agent.
 * **Focus on all displays**: this option is not accessible if no displays are defined. Makes all the displays zoom on the selected agent (if it is displayed) so that it occupies the whole view.
 * **Highlight on all displays**: makes this agent the current "highlighted" agent, forcing it to appear highlighted in all the displays that might have been defined.
+* **Focus on this display**: the same zoom as above, restricted to the display the menu was opened from, which is useful when several displays show the species at different scales.
 * **Kill**: destroys the selected agent and disposes of it. **Use this command with caution**, as it can have undesirable effects if the agent is currently executing its behavior.
 
-If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily (e.g. in the model `Demos/Multi-Level Usage/Corridor.gaml`):
+If an agent hosts other agents (it is the case in [multi-level architecture](MultiLevelArchitecture)), you can access to the micro-population quite easily. The same individual menu appears when the agent is reached by right-clicking on it in a display, and it then ends with a **Micro-populations** section listing one entry per species the agent hosts. In the frame below, taken from `Demos/Multi-Level Usage/Balls, Groups and Clouds.gaml`, the group agent under the cursor reports the balls it has captured as `Population of ball_in_group`; `Demos/Multi-Level Usage/Corridor.gaml` offers the same with `captured_pedestrian`:
 
-![Display of random species, when it contains micro-species.](resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png)
+![The menu of a single agent, opened by a right-click on it in a display: the predefined actions, and under Micro-populations the population of balls it hosts.](resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png)
 
 If [user commands](DefiningUserInteraction#define-user-command) are defined for a species (for example in the existing model `Recipes/User Interaction/models/User Command.gaml`), their individuals' menu will look like the following. Notice that in this model two species have user command:
 

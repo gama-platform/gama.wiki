@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 4 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 53 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 51 |
 | examined by a human or an agent | 130 |
 | still unchecked | 282 |
 
@@ -358,7 +358,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Errors view with "Division by zero" and the stack of enclosing statements |
 | `resources/images/runningExperiments/errors_view_nilagent.png` | 1134x360 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Errors view with "Cannot evaluate name as the target agent is nil" |
 | `resources/images/runningExperiments/gis_vizu.png` | 2878x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
-| `resources/images/runningExperiments/inspectMonitor_Agent_inspector.png` | 2666x1512 | reshoot | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | macOS GAMA 1.8, Tutorials/Prey-Predator |
+| `resources/images/runningExperiments/inspectMonitor_Agent_inspector.png` | 420x270 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, inspector opened on group19009 of Demos/Multi-Level Usage/Balls, Groups and Clouds.gaml with the experiment paused: one field per attribute, typed values (point x/y, colour swatch, polygon points, ball(254666), list of agents) and an Actions row with a Select... drop-down |
 | `resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png` | 2332x1818 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | onglet **Displays** des preferences, groupe Default Rendering Properties, « Default highlight color » = 0,200,200 encadre et fleche - la ou la page envoyait le lecteur vers « Preferences/Display » |
 | `resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png` | 1654x1314 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | inspecteur de prey166, menu Actions ouvert sur Highlight, et l'agent avant/apres encadre d'un rectangle cyan - verifie la phrase sur la couleur de surbrillance |
 | `resources/images/runningExperiments/inspectMonitor_add_monitor.png` | 245x250 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, the Views menu of the simulation perspective with all ten entries and Add Monitor third; Show View... offers only the three consoles and the Monitors view does not appear for a model declaring monitors, recorded as an open question in the page |
@@ -381,7 +381,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/lighting_vizu_2.png` | 2008x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/menuCommand_menu_agents.png` | 196x114 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Actions, Inspect experiment, Browse simulations..., Simulation 0 |
 | `resources/images/runningExperiments/menuCommand_menu_agents_individual.png` | 202x138 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | menu of the simulation agent; caption corrected in 053c367 |
-| `resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png` | 2782x1358 | reshoot | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
+| `resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png` | 285x260 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, right-click on an agent in a display: Presentation/World/Browse agents and the Agents entry for group19009, whose submenu lists the five predefined actions and, under Micro-populations, Population of ball_in_group |
 | `resources/images/runningExperiments/menuCommand_menu_agents_user_command.png` | 212x184 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | individual agent menu with Apply change color / Apply change shape |
 | `resources/images/runningExperiments/menuCommand_menu_experiment.png` | 420x210 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, eight entries with their accelerators in the macOS spelling, ticked on Stop at First Error and Treat Warnings Like Errors only |
 | `resources/images/runningExperiments/menuCommand_toolbar.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, gui experiment loaded and not started: black bar "Simulation 0: 0 cycle elapsed [00:00:00]" with its arrow, run green, step greyed, delay slider at its right (no-delay) end, synchronize, reload, close. Replaces the 1.8 strip |

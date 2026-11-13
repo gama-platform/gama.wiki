@@ -436,3 +436,22 @@ whole navigation state.
 - **Do not reposition windows by enumerating untitled windows**: SWT/Eclipse keeps many invisible helper
   windows with an empty title and they all move together. Target the window whose ref you obtained from the
   accessibility tool, or set the geometry of the one window you actually opened.
+
+## Operating the native menus and the Models view (2026-11)
+
+- **Keep the whole menu cascade inside one input session.** A native menu survives only as long as the
+  pointer stream is continuous: opening `Agents`, then hovering `Simulation 0`, then a population, then an
+  agent works in a single batch of actions, while the same steps issued as separate calls let the menu
+  dismiss between them (the batch reports success and the next frame shows an ordinary workbench). Read the
+  row positions from the screenshot that ends the batch, then run the next batch.
+- **Re-activate Gama before pixel input.** `open -a /Applications/Gama.app` immediately before a call is
+  enough to make its window frontmost; without it, clicks and keystrokes land on whatever raised itself
+  (Goose's own window, or GitHub Desktop during a push), and the tool reports success for input delivered
+  to the wrong application. Screenshot first, check the title bar, then act.
+- **The Models view filter is not accessible**, so it can only be driven by pixels, and its dark circle at
+  the right of the field is a *case* toggle, not a clear button: clicking it leaves the text in place.
+  To replace a filter: click the field, `Cmd+A`, type the new word, `Return`. Typing loses characters
+  regularly (`Balls` arrived as `Ball`, `RegressionBa`), so read the field back from the screenshot before
+  judging the tree empty; a shorter word usually matches anyway.
+- **Row positions come from the frame, never from memory.** A submenu of the Agents menu sits one row lower
+  than the entry that opened it, and hovering a few pixels below the last row closes the whole menu.

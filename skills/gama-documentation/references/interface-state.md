@@ -364,3 +364,20 @@ On a workspace created by GAMA itself the workbench opens on the empty-editor hi
 the navigator, create a new model file or consult the documentation to get started !", with Show Key
 Assist `Cmd+Shift+?`, New `Cmd+N`, Documentation `Cmd+Shift+D`); no welcome page was observed opening
 by itself.
+
+## Agent menus and the inspector (2026-11, verified on Demos/Multi-Level Usage/Balls, Groups and Clouds.gaml)
+
+- Right-clicking an agent drawn in a display opens `Presentation >`, `World >`, `Browse agents...`, a greyed
+  `Agents` header, and one entry per agent under the cursor (`group19009`). That entry's submenu is the
+  individual agent menu: under `Actions`, **Inspect**, **Focus on all displays**, **Highlight on all
+  displays**, **Focus on this display**, **Kill**; under `Micro-populations`, one `Population of <species>`
+  entry per species the agent hosts (`Population of ball_in_group`). The page listing the predefined
+  actions must therefore hold five, not four.
+- The same individual menu is reachable from `Agents > Simulation 0 > Population of <species> > Agents >
+  <group of fifty> > <agent>`, and the population submenu also offers `Browse <species> population...`.
+- **`Inspect` opens a window only when the agent survives the click.** On this model, whose groups are
+  created and dissolved every few cycles, choosing Inspect on a running experiment produced no inspector at
+  all, from either route; pausing the experiment first opened it immediately, as a tab named
+  `Inspect: {group19009}` with one field per attribute (typed: point as `x`/`y` boxes, colour as a swatch
+  with its components, geometry as its points, agent reference as `ball(254666)`, list of agents as names)
+  plus an `Actions` row holding a `Select...` drop-down.
