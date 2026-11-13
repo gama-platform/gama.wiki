@@ -6,7 +6,7 @@ An [experiment of type `batch`](BatchExperiments) runs the same model several ti
 
 A batch does not start on its own, like any experiment under the default preferences. Running it - by double-clicking its `Experiment <name> | Double-click to run` node in the [Models view](NavigatingWorkspace) - opens the simulation perspective and loads the experiment, but leaves it waiting: the status field of the toolbar reads **Batch ready. Click run to begin.** and the information bar reads `Experiment: 0 cycle elapsed`. Press **Run** (the green triangle at the left of the toolbar) to launch the first run. The shipped `Recipes/Define Experiments/Experiment and simulation.gaml` declares `autorun: true` on its `batch_4_simu` experiment, and the [launching page](LaunchingExperiments) describes the preference of the same name, which applies to every experiment of the workspace.
 
-The toolbar then offers, from left to right: **Run**, **Step** (one step of the current simulation), a slider for the delay between two cycles, **Reload**, **Restart** and **Close**. While the batch is running, **Run** becomes **Pause** and **Step** is greyed out; when the last run is over, **Run**, **Step** and the slider grey out as well, leaving **Reload**, **Restart** and **Close** available.
+The toolbar then offers, from left to right: **Run**, **Step** (one step of the current simulation), a slider for the delay between two cycles, **Synchronize**, **Reload** and **Close**. While the batch is running, **Run** becomes **Pause** and **Step** is greyed out; when the last run is over, **Run**, **Step** and the slider grey out as well, leaving **Synchronize**, **Reload** and **Close** available.
 
 ## Information bar
 
@@ -16,7 +16,7 @@ The batch counts two things, and each part of the interface names them its own w
 
 Whether a simulation is kept for later inspection is the `keep_simulations:` facet that decides it; the `many_not_kept` experiment of `Tests/Batch Tests/Batch Regression.gaml` runs a hundred short simulations with `keep_simulations: false` and `parallel: 4` precisely to check that discarding them does not stall the batch, which makes it the quickest experiment to watch the interface with.
 
-![The information bar of a running batch, teal, with the pause, step and delay controls beside it and the reload, restart and close buttons at the right.](resources/images/runningExperiments/batch_Information_bar.png)
+![The information bar of a running batch, teal, with the pause, step and delay controls beside it and the synchronize, reload and close buttons at the right.](resources/images/runningExperiments/batch_Information_bar.png)
 
 ## Status field
 

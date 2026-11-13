@@ -160,7 +160,7 @@ How to get the interface into the shape an illustration needs, verified by doing
   `Simulation 77: 22 cycles elapsed [00:00:22]`, turns teal, and the toolbar shows **Pause** where
   **Run** was while **Step** greys out. When the batch ends the bar goes black and reads
   `Experiment: <c> cycles elapsed`, and **Run**, **Step** and the delay slider are *withdrawn*, not
-  greyed: only **Reload**, **Restart** and **Close** remain, at the positions Run/Step/slider used to
+  greyed: only **Synchronize**, **Reload** and **Close** remain, at the positions Run/Step/slider used to
   occupy. `Ctrl+Shift+R` did not relaunch a finished batch whose editor tab was in front; nor did the
   reload or restart buttons - a finished batch is re-run by closing the experiment and double-clicking
   its node again.
@@ -176,6 +176,18 @@ How to get the interface into the shape an illustration needs, verified by doing
   `Disposing Simulation <n>`, `<parameter> -: <value>`, `<n> simulations finished | <r> running |
   <w> waiting`, `Batch over. <n> runs, <m> simulations.` The field's icon is a clock at rest and a
   green pair of arrows while stepping. Field and rows clip their text at the panel width.
+- **The information bar opens a panel, and the delay slider runs backwards from what users expect.** The
+  arrow at the right of the bar (x≈207, y≈51 on a 1186-wide window) opens `SimulationPopupMenu`: one row
+  per agent with a clock - the experiment, then each simulation - giving `Durations: cycle 67ms; average
+  26ms; total 8873`. Hovering the bar for eight seconds produces no tooltip: the durations live in that
+  panel, not in a tooltip, and the same is true of the buttons (only ~1 in 6 hovers shows a tooltip at
+  all, so capture tooltips by hovering twice and comparing, or fall back to the accessibility names).
+  The cycle-delay slider is at its **right** end for no delay and must be dragged **left** to slow the
+  experiment; at the left end this model paced one cycle per second (`cycle 887ms`). The bar is teal
+  while a simulation is being stepped and black at rest, but a *running* single-simulation experiment
+  was also seen black, so do not document the colour as a state machine until the rule is pinned down.
+  The third circular button is **Synchronize** (`Synchronizes the experiment with its outputs`), not a
+  restart; `Restart` is not a command of this release.
 - **Status circles of the navigator.** `VirtualContent.DESCRIPTORS` maps the highest problem severity
   of a resource to the overlay: no problem **or** information -> green (`overlay.ok`), warning ->
   orange (`overlay.warning`), error -> red (`overlay.error`), closed project -> grey, model with live

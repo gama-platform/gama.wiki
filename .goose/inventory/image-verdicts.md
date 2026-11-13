@@ -16,11 +16,12 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/display_java2D.png | ok | Java2D display, recent Windows capture |
 | resources/images/runningExperiments/displays_opengl.png | ok | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
 | resources/images/runningExperiments/displays_fullscreen_toolbar.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
-| resources/images/runningExperiments/menuCommand_toolbar.png | reshoot | macOS, /Applications/GAMA1.8.app: status bar, buttons and theme are from 1.8 |
-| resources/images/runningExperiments/menuCommand_toolbar_running.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
-| resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png | reshoot | macOS GAMA 1.8, tooltip of the internal clock |
-| resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png | reshoot | macOS GAMA 1.8, cycle-delay slider and tooltip |
-| resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | macOS GAMA 1.8, Toy Models path |
+| resources/images/runningExperiments/menuCommand_toolbar.png | ok | 2026-11, gui experiment loaded and not started: black bar "Simulation 0: 0 cycle elapsed [00:00:00]" with its arrow, run green, step greyed, delay slider at its right (no-delay) end, synchronize, reload, close. Replaces the 1.8 strip |
+| resources/images/runningExperiments/menuCommand_toolbar_running.png | ok | 2026-11, teal bar "Simulation 0: 3179 cycles elapsed [00:53:38]", pause in place of run, step greyed, slider at the no-delay end |
+| resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png | ok | 2026-11, the panel the bar arrow opens: one row for the experiment and one for simulation 0, each "Durations: cycle 67ms; average 26ms; total 8873/8844". The 1.8 figure showed a hover tooltip; in 2026-11 eight seconds of hovering yields none, the durations live in this panel |
+| resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png | ok | 2026-11, slider dragged to the LEFT: 96 cycles counted 1 min 36 s after the start, "cycle 887ms", i.e. about one cycle per second. Corrects the old caption: the rest position is the right end, not 0s at the left |
+| resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png | ok | 2026-11, status field opened as a journal during the load of a gui experiment: Initializing simulations, Instantiating agents, Building outputs, Updating TimeSeries/PhasePortrait |
+| resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | reshoot | still the 1.8 figure (814 KB, Toy Models path). Marker left in the page: needs the panel open while a parallel: 4 batch is stepping |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | reshoot | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
 | resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | reshoot | macOS GAMA 1.8, Tutorials/Prey-Predator |
 | resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
@@ -98,8 +99,6 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/workspaceProjectsAndModels/navigator_tags.png | ok | Tags node expanded, each tag followed by 'Double-click to search' |
 | resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Uses node with ant.png/ant.svg/fire-ant.obj/soil.jpg and their relative paths |
 | resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | the five experiment nodes with their run icon; not buttons, and the label says double-click |
-| resources/images/runningExperiments/menuCommand_toolbar.png | ok | 2026-11 experiment toolbar: pencil, green status pill 'Simulation 2: 0 cycle elapsed [00:00:00] (3 threa...' with its dropdown, run, step, cycle-delay slider, reload, step back, close (replaces macOS GAMA 1.8) |
-| resources/images/runningExperiments/menuCommand_toolbar_running.png | reshoot | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Parameters view of the '3 Simulations' experiment: header 'Parameters for simulation Simulation 2', groups Environment and Population, Signals, the two group arrows and the More... menu |
 | resources/images/preferences/pref_interface_pane.png | ok | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
 | resources/images/preferences/pref_theme_pane.png | ok | new: Theme tab (never documented until now) |

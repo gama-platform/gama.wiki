@@ -16,6 +16,8 @@ A menu, called "**Experiment**", allows controlling the current experiment. It s
 * **Simulations...**: a submenu listing the simulations currently managed by the experiment, providing access to the same controls for each of them (see [the agents menu](#agents-menu)).
 * **Close Experiment** (Ctrl+Shift+X): forces the experiment to stop, whatever it is currently doing, purges the memory from it, and switches to the modeling perspective. **Use this command with caution**, as it can have undesirable effects depending on the state of the experiment (for example, if it is reading files, or outputting data, etc.).
 
+The release defines one further command in this menu, **Step Back Experiment** (the toolbar carries its icon and a companion command named "Previous Step"), for returning an experiment from a step to the one before it. It was not among the entries offered by the menu in any of the passes made for this page, whether the experiment was loaded, running or paused after a step, so this page does not describe what it does: it belongs to the step-by-step work described in [the experiments interface page](ExperimentsUserInterface), and it may depend on the experiment being in that mode.
+
 ## Agents Menu
 
 A second menu is added in the simulation perspective: "**Agents**". This menu allows for easy access to the different agents that populate an experiment. Its first entries are **Actions** and **Inspect experiment**, followed by **Browse simulations...** and one entry per running simulation (**Simulation 0**, **Simulation 1**, ...), each of them opening the menu of that simulation.
@@ -50,38 +52,34 @@ If [user commands](DefiningUserInteraction#define-user-command) are defined for 
 
 The last piece of user interface specific to the Simulation Perspective is a toolbar, which contains controls and information displays related to the current experiment.
 
-This toolbar is voluntarily minimalist, with four buttons already present in the [experiment menu](#experiment-menu) (namely, "Run Experiment", "Step Experiment", "Reload Experiment" and "Close Experiment"), which do not need to be detailed here, and two new controls ("Experiment status" and "Cycle Delay"), which are explained below.
+This toolbar is voluntarily minimalist. Four of its buttons repeat commands of the [experiment menu](#experiment-menu) - Run (which becomes Pause while the experiment runs), Step, Reload and Close - and are not detailed here. Two are found nowhere else: the slider that paces the cycles, and the **Synchronize** button, which sits between that slider and Reload and whose tooltip reads `Synchronizes the experiment with its outputs`. At each end of the toolbar sit two displays: the **information bar**, which counts the cycles, and the **status field**, which reports what the workbench is doing.
 
-![The toolbar controlling the simulation.](resources/images/runningExperiments/menuCommand_toolbar.png)
+![The toolbar of a loaded experiment: the information bar on the left, then run, step, the cycle-delay slider, synchronize, reload and close.](resources/images/runningExperiments/menuCommand_toolbar.png)
 
-While opening an experiment, the status will display some information about what's going on. For instance, GAMA is busy instantiating the agents or opening the displays.
+The buttons carry their own explanation as tooltips, and the accelerators they state agree with the menu: `Runs or pauses the current experiment (⌘P)`, `Runs the experiment one step at a time (⇧⌘P)` - greyed out while the experiment is running, since stepping and running are exclusive -, `Reloads the current experiment (⌘R)` and `Closes the current experiment (⇧⌘X)`. Closing an experiment does return the workbench to the modelling perspective, as the menu announces.
 
-![Experiment status during the initialization of the experiment: instantiation of agents.](resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png)
+### The status field
 
-![Experiment status during the initialization of the experiment: building of outputs.](resources/images/runningExperiments/menuCommand_toolbar_building_outputs.png)
+While an experiment is being opened, the status field at the right of the toolbar says what the workbench is busy with, and the words it uses are worth knowing because they are the ones a user quotes when reporting a slow start: `Initializing simulations`, `Instantiating agents`, `Building outputs`, then one line per display, `Opening TimeSeries (finished)`, `Opening PhasePortrait (finished)`. Its icon is a clock when nothing is happening and a green pair of arrows while it is working. The arrow at the right of the field opens it as a journal of all these messages, each with the time at which it was posted: [the batch page](BatchSpecific#status-field) shows that journal and the messages a batch adds to it.
 
-The orange color usually means that, although the experiment is not ready, things are progressing without problems (a red color message is an indication that something went wrong). When the loading of the experiment is finished, GAMA displays the message "Simulation ready" on a green background. If the user runs the simulation, the status changes and displays the number of cycles already elapsed in the simulation currently managed by the experiment.
+![The status field opened during the loading of an experiment, listing Initializing simulations, Instantiating agents and Building outputs.](resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png)
 
-![Experiment status toolbar when the simulation is running.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
+### The information bar
 
-Hovering over the status produces more accurate information about the internal clock of the simulation.
+The bar at the left of the toolbar is the counter of the experiment. It names the agent whose cycles it counts and gives that agent's own clock: `Simulation 0: 96 cycles elapsed [00:01:36]`. While a simulation is being stepped the bar is filled with a dark teal; when nothing is stepping it turns black and names the experiment instead (`Experiment: 0 cycle elapsed`).
 
-![More information on the experiment run when the mouse hovers the toolbar.](resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png)
+![The information bar of a running experiment, teal, with the pause button in place of run and the step button greyed.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
 
-When we launch an experiment, an experiment agent is created with its own internal clock. It will then create 1 (or more) simulation agent(s). The toolbar provides thus information about both the experiment agent and the simulation(s), from top to bottom:
+The arrow at the right of the bar opens a small panel listing **one row per agent that has a clock**: the experiment itself and each of its simulations. Each row gives, on two lines, the number of cycles elapsed, the simulated time between brackets for the simulation agents only, and the time the machine spends on those cycles - `Durations: cycle 67ms; average 26ms; total 8873` - the time a cycle takes, the average over the cycles elapsed, and the total so far. The selected row is the agent the bar and the buttons act on, and the panel carries a row of buttons for that simulation. An experiment agent therefore reports its own clock, which is not the same as the clock of the simulations it has launched: in the frame below the experiment has stepped 3300 cycles and simulation 0 as many, but a batch that runs several simulations keeps separate counts for each of them.
 
-* the number of cycles elapsed,
-* the simulated time already elapsed (in the example above, one cycle lasts one second of _simulated time_) for the simulation agents only,
-* the duration of cycle in milliseconds,
-* the average duration of one cycle (computed over the number of cycles elapsed),
-* the total duration, so far, of the simulation (still in milliseconds).
+![The panel opened from the information bar: the experiment and simulation 0, each with its cycles, its simulated time and its durations.](resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png)
 
-In the case of a multi-simulation (i.e. an experiment launching several simulations), one block per simulation is displayed.
+<!-- SCREENSHOT NEEDED: the same panel with several simulations alive, to confirm the claim that each simulation gets its own row. The published figure is from the 1.8 release and its wording (a "block" per simulation) predates this panel. Open Tests/Batch Tests/Batch Regression.gaml, run "Experiment many_not_kept" (it declares parallel: 4), press Run, and while the batch is stepping click the arrow at the right of the information bar; the panel should list the experiment and the four live simulations. Path: resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png -->
 
-![Information from the toolbar in case of multi-simulation.](resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png)
+### The cycle-delay slider
 
-Although these durations are entirely dependent on the speed of the simulation engine (and, of course, the number of agents, their behaviors, etc.), there is a way to control it partially with the second control, which allows the user to force a minimal duration (in milliseconds) for a cycle, from 0s (its initial position) to 1s. Note that this minimal duration (or delay) will remain the same for the subsequent reloads of the experiment.
+How fast those cycles follow one another depends on the speed of the simulation engine and on the number of agents and their behaviours. The slider between the step button and the synchronize button lets the user slow the experiment down by imposing a *minimum* duration on each cycle; its tooltip reads `Minimum duration of a cycle`. Dragging it towards the left increases that minimum: at one end of its travel a simulation of this model steps as fast as the machine allows (2 ms of work per cycle), at the other it is paced to about one cycle per second - 96 cycles counted 1 min 36 s after the start, with the bar reporting `Durations: cycle 887ms`.
 
-![Toolbar to set the minimum duration for 1 cycle.](resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png)
+![The cycle-delay slider drawn to its leftmost position, slowing the experiment to about one cycle per second.](resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png)
 
-In case it is necessary to have more than 1s of delay, it has to be defined, instead, as an attribute of the [experiment](BuiltInSpecies#experiment).
+The travel of the slider ends where the experiment says it should: the ceiling it offers is the maximum duration the [experiment](BuiltInSpecies#experiment) reports, so a delay longer than about a second per cycle has to be asked of the experiment itself, as an attribute, rather than dragged out of the slider.

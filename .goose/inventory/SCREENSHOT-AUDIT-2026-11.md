@@ -929,3 +929,55 @@ A first attempt at re-running a finished batch cost the perspective: `Cmd+R`, ta
 button's tooltip, was swallowed by the GAML editor and reverted a file, dropping the workbench back to
 the modelling layout. A finished batch is relaunched by closing the experiment and double-clicking its
 node, not by a keyboard shortcut borrowed from a tooltip that never had the focus.
+
+## The experiment toolbar: five figures, and three claims the screen refused (2026-11-13)
+
+`MenusAndCommands.md` had twelve figures, of which the toolbar family still carried the 1.8 release. Five
+are now shot on 2026.11.0-SNAPSHOT from `Demos/Predator Prey/Lotka-Volterra (Simple).gaml > maths`
+(`type: gui`, no `until:`, so it runs indefinitely and can be interrogated at leisure), one from the batch
+already used on the batch page.
+
+| figure | frame | what it carries |
+|---|---|---|
+| `menuCommand_toolbar.png` | loaded, not started | black bar `Simulation 0: 0 cycle elapsed [00:00:00]`, run green, step greyed, slider at its right end |
+| `menuCommand_toolbar_running.png` | running | teal bar `Simulation 0: 3179 cycles elapsed [00:53:38]`, pause in place of run |
+| `menuCommand_toolbar_running_with_info.png` | panel open | `Experiment: 3300 cycles elapsed / Durations: cycle 67ms; average 26ms; total 8873` and the same for `Simulation 0` |
+| `menuCommand_toolbar_running_with_delay.png` | slider dragged left | `Simulation 0: 96 cycles elapsed [00:01:36]`, `cycle 887ms` |
+| `menuCommand_toolbar_instantiating_agents.png` | journal open | `Initializing simulations`, `Instantiating agents`, `Building outputs` |
+
+Three claims of the previous text did not survive contact with the release, and none of them was
+detected by reading - each needed the screen or the bytecode.
+
+**The third circular button is Synchronize, not a restart.** `gama.ui.experiment/plugin.xml` contributes
+`gama.application.commands.SynchronizeExperiment` (label `Synchronize Experiment`, icon
+`experiment.sync.svg`) to `gama.ui.toolbar`; its tooltip, caught on the seventh hover attempt, reads
+`Synchronizes the experiment with its outputs`. There is no restart command in the release, yet both the
+page and my own batch text of an hour earlier said "Restart" - a name invented from the look of a
+circular arrow. The same word had already been written into `interface-state.md`; all three are corrected.
+
+**The durations come from a panel, not from a hover.** The page promised that hovering the status reveals
+the internal clock, and the old figure showed a tooltip. Eight seconds of hovering the bar produced
+nothing, and the same holds for the buttons: across the session only about one hover in six showed a
+tooltip at all. The information does exist, in `SimulationPopupMenu`, opened by the arrow at the right of
+the bar - and the class confirms the wording, holding the fragment `Durations: cycle ` next to
+`getAverageDuration`, `getTotalDuration`, `getNumberOfActiveThreads` and `getClockMessage`. So the five
+bullets were true in substance and wrong about the gesture; they are now written against the panel.
+
+**The delay slider runs opposite to its caption.** The old text said "from 0s (its initial position) to
+1s". At rest the handle sits at the **right** end, and it is by dragging **left** that the experiment
+slows: 96 cycles counted 1 min 36 s after the start, `cycle 887ms` - about one cycle per second, so the
+numbers were right and the direction was not. `SimulationSpeedContributionItem` holds the tooltip
+`Minimum duration of a cycle`, a non-linear `valueFromPosition`/`positionFromValue` mapping, and asks the
+agent for `getMaximumDuration`, which is what now supports the closing sentence about asking the
+experiment for longer pauses.
+
+Two claims were left standing only because they could not be refused, and are recorded as unverified
+rather than repeated in the page: the orange/red/green semantics of the status messages and the "Simulation
+ready" end-of-loading message (never seen: a loaded gui experiment showed `Idle` and `Updating editor
+state`), and the promise that the delay survives reloads. The multi-simulation figure is still the 1.8
+one, orphaned on purpose and marked in the page for a shot with `parallel: 4`.
+
+The pass also settled an old doubt by accident: opening a model in the editor **switches the workbench to
+the modelling perspective**, which is why a toolbar captured seconds earlier can vanish from the screen -
+and why a run must be launched from the experiment node or from the editor's experiment chip, then
+photographed without touching the code.

@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 413 |
-| images referenced by a page | 409 |
+| images on disk | 412 |
+| images referenced by a page | 407 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 4 |
-| SCREENSHOT NEEDED markers | 27 |
+| on disk, referenced by nothing | 5 |
+| SCREENSHOT NEEDED markers | 28 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 60 |
-| examined by a human or an agent | 130 |
-| still unchecked | 283 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 56 |
+| examined by a human or an agent | 131 |
+| still unchecked | 281 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -36,6 +36,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/platformDocumentation/gama_app_menu_macos.png`  (References/PlatformDocumentation/Preferences.md:14)
 - `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:20)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
+- `the`  (References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md:77)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
 - `resources/images/installationAndLaunching/support_menu_updates.png`  (References/PlatformDocumentation/InstallationAndLaunching/Updating.md:14)
@@ -52,6 +53,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/up1.menu_install.png`
 - `resources/images/preferences/pref_open_mac.png`
 - `resources/images/preferences/pref_revert_confirm.png`
+- `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png`
 
 ## Per image
 
@@ -384,13 +386,12 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png` | 2782x1358 | reshoot | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | macOS, Modeling/Multi-Level Usage (now Demos), agent menu said "Highlight" only |
 | `resources/images/runningExperiments/menuCommand_menu_agents_user_command.png` | 212x184 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | individual agent menu with Apply change color / Apply change shape |
 | `resources/images/runningExperiments/menuCommand_menu_experiment.png` | 267x226 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, eight entries with accelerators, matches the AX tree |
-| `resources/images/runningExperiments/menuCommand_toolbar.png` | 660x40 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11 experiment toolbar: pencil, green status pill 'Simulation 2: 0 cycle elapsed [00:00:00] (3 threa...' with its dropdown, run, step, cycle-delay slider, reload, step back, close (replaces macOS GAMA 1.8) |
-| `resources/images/runningExperiments/menuCommand_toolbar_building_outputs.png` | 339x32 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
-| `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 338x33 | unchecked | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md |  |
-| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 1518x496 | reshoot | References/PlatformDocumentation/RunningExperiments/Displays.md, References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
-| `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 1924x486 | reshoot | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | macOS GAMA 1.8, cycle-delay slider and tooltip |
-| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 1268x408 | reshoot | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | macOS GAMA 1.8, tooltip of the internal clock |
-| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 1924x1312 | reshoot | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | macOS GAMA 1.8, Toy Models path |
+| `resources/images/runningExperiments/menuCommand_toolbar.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, gui experiment loaded and not started: black bar "Simulation 0: 0 cycle elapsed [00:00:00]" with its arrow, run green, step greyed, delay slider at its right (no-delay) end, synchronize, reload, close. Replaces the 1.8 strip |
+| `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 610x360 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, status field opened as a journal during the load of a gui experiment: Initializing simulations, Instantiating agents, Building outputs, Updating TimeSeries/PhasePortrait |
+| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md, References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, teal bar "Simulation 0: 3179 cycles elapsed [00:53:38]", pause in place of run, step greyed, slider at the no-delay end |
+| `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 340x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, slider dragged to the LEFT: 96 cycles counted 1 min 36 s after the start, "cycle 887ms", i.e. about one cycle per second. Corrects the old caption: the rest position is the right end, not 0s at the left |
+| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 420x130 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, the panel the bar arrow opens: one row for the experiment and one for simulation 0, each "Durations: cycle 67ms; average 26ms; total 8873/8844". The 1.8 figure showed a hover tooltip; in 2026-11 eight seconds of hovering yields none, the durations live in this panel |
+| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 1924x1312 | reshoot | - | still the 1.8 figure (814 KB, Toy Models path). Marker left in the page: needs the panel open while a parallel: 4 batch is stepping |
 | `resources/images/runningExperiments/moving_object_vizu.png` | 1996x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/parameters_all_graphical_elements.png` | 2472x2070 | unchecked | References/PlatformDocumentation/RunningExperiments/ParametersView.md |  |
 | `resources/images/runningExperiments/parameters_parameter_view_buttons.png` | 568x334 | unchecked | References/PlatformDocumentation/RunningExperiments/ParametersView.md |  |
