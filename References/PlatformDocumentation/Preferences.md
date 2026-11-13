@@ -11,11 +11,7 @@ Three sources can give a value to a preference, and this is the order in which t
 ### Preferences panel
 To open the preferences of GAMA, use the **Support** menu on Linux and Windows; on macOS the system takes that entry out of the Support menu and places it in the menu that carries the name of the product, next to the apple, under the name **Settings...** (`Cmd+,`). Whichever you use, you reach the same view: GAMA ships its own preference view, which is not the general settings dialog of Eclipse: the preferences that come from Eclipse itself stay behind the **Advanced...** button at the bottom of that view.
 
-<!-- SCREENSHOT NEEDED: resources/images/platformDocumentation/gama_app_menu_macos.png
-     Shows: the menu that carries the name of the product, open, with "Settings..." (Cmd+,) and "About Gama" readable and inside the frame.
-     Why: the sentence routes macOS readers to that menu; it must be shown, and the picture has to be legible at the size the menu really occupies.
-     How: largest scaled resolution first; reveal the menu bar, open the application menu, capture, crop with a margin, frame the two entries from inside the crop.
--->
+![The menu that carries the name of the product on macOS, open on Settings... and About Gama.](resources/images/platformDocumentation/gama_app_menu_macos.png)
 
 <!-- SCREENSHOT NEEDED: resources/images/preferences/pref_open_support_menu.png
      Shows: the Support menu opened on Linux or Windows with the "Preferences" entry, the route the
@@ -23,6 +19,27 @@ To open the preferences of GAMA, use the **Support** menu on Linux and Windows; 
        gama_app_menu_macos.png, taken on the release being documented.
      When the image is added, replace this comment with: ![The Support menu, which opens the preferences.](resources/images/preferences/pref_open_support_menu.png)
 -->
+
+The dialog closes on its own row of commands, at the bottom left, with **Cancel** and **Save** at the
+bottom right:
+
+![The row of commands at the bottom of the dialog: Revert to defaults, Advanced, Import, Export to GAML, Export to preferences.](resources/images/preferences/pref_dialog_buttons.png)
+
+* **Revert to defaults**: returns the preferences to the values the release ships with. It is not limited
+  to the tab on screen, and the confirmation that comes with it says so in as many words, warning that the
+  platform restarts as soon as it is accepted:
+
+![The confirmation shown by Revert to defaults.](resources/images/preferences/pref_revert_confirm.png)
+
+* **Advanced...**, **Import...**, **Export to GAML** and **Export to preferences**: the labels announce a
+  reach into the underlying store, a reading of values from a file, and two ways of writing them out, one
+  in the form a model can assign (see [Within model](#within-model)), one back to the store. Their dialogs
+  were not opened while this page was checked, so this page does not describe what they contain: the
+  wording of the note printed above the row - "Some preferences can also be set in GAML, using
+  'gama.pref_name <- new_value;', 'pref_name' is displayed in the contextual menu of each preference" - is
+  the part that was read on screen.
+* **Cancel** discards the changes made in the dialog, **Save** keeps them.
+
 
 ### Within model
 

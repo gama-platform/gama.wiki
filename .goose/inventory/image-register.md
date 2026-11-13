@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 412 |
-| images referenced by a page | 408 |
+| images on disk | 411 |
+| images referenced by a page | 411 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 4 |
-| SCREENSHOT NEEDED markers | 27 |
+| on disk, referenced by nothing | 0 |
+| SCREENSHOT NEEDED markers | 26 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 51 |
-| examined by a human or an agent | 130 |
-| still unchecked | 282 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 49 |
+| examined by a human or an agent | 128 |
+| still unchecked | 283 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -33,8 +33,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
-- `resources/images/platformDocumentation/gama_app_menu_macos.png`  (References/PlatformDocumentation/Preferences.md:14)
-- `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:20)
+- `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:16)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
@@ -45,13 +44,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:147)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:98)
-
-## On disk, referenced by no page
-
-- `resources/images/installationAndLaunching/5.welcome_page.png`
-- `resources/images/installationAndLaunching/up1.menu_install.png`
-- `resources/images/preferences/pref_open_mac.png`
-- `resources/images/preferences/pref_revert_confirm.png`
 
 ## Per image
 
@@ -201,7 +193,6 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "New Directory" : "/Path/to/your/workspace does not exist. Would you like to create a new workspace here and proceed ?" avec No/Yes. La legende demandait de "cliquer sur OK" : ce bouton n'existe pas dans cette boite |
 | `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "Different version of the models library" : "The workspace contains a different version of the models library. Do you want to proceed anyway ?", No/Yes. Le texte affirmait que l'avertissement "offre la possibilite de creer un nouvel espace de travail" : il ne le fait pas |
 | `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | GAMA 1.8 macOS (titre "wsGamaRel_1.8 - /Applications/GAMA_1.8.app/...ummisco.gama.ui.shared_1.7.0.201908010650/welcome/welcome.html - Gama"), menu Help, categories Library models / Plugin models / Test models / User models, filtre "Find model...", barre "No simulation running", badge 1.8. Les parties que la legende nomme (Models, Validation, Interactive console) sont correctes et existent toujours ; les categories et le menu Help non plus |
-| `resources/images/installationAndLaunching/5.welcome_page.png` | 1462x590 | delete | - | menu Help de GAMA 1.8 avec l'entree "Welcome page" surmontee d'une fleche : 2026-11 n'a pas de menu Help et le point d'entree qui rouvre la page n'est pas connu. Retire de la page au profit d'un marqueur SCREENSHOT NEEDED ; orpheline jusqu'a ce que le mainteneur la supprime ou qu'une reprise la remplace |
 | `resources/images/installationAndLaunching/installPlugin_Licences.png` | 1940x898 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/installPlugin_Summary.png` | 1940x898 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 672x1112 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
@@ -213,7 +204,6 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | delete | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Explorateur Windows de 2015 montrant un fichier `log` dans .metadata/.plugins/org.eclipse.ui.workbench/. Sur deux espaces de travail reels de cette release, ce dossier ne contient aucun `log` (dialog_settings.xml, workingsets.xml seulement) : le journal est .metadata/.log, qui existe la ou des erreurs ont ete enregistrees. L'image enseigne un chemin faux ; remplacee par la phrase correcte, a reprendre ou supprimer |
 | `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | « 212M of 2048M » avec l'icone corbeille : exactement les deux nombres et le bouton que decrit le paragraphe |
 | `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | menu application de GAMA 1.8 macOS (« Gama Platform » avec About Gama Platform, Preferences ⌘,, Services, Hide, Quit) sur un workbench 1.8 (menu Help, « Find model... », Library/Plugin/Test/User models). Sur le build installe, CFBundleName = « Gama » et l'entree About est contribuee dans menu:support (plugin.xml de gama.ui.shared) uniquement hors macOS. A reprendre sur 2026-11, macOS et Linux/Windows |
-| `resources/images/installationAndLaunching/up1.menu_install.png` | 1470x594 | delete | - | menu Help de GAMA 1.8 macOS (Check for updates, Install new plugins..., Installation details, Welcome page, Preferences) sur le navigateur 1.8. La barre de menus 2026-11 n'a pas de menu Help et ces entrees vivent dans Support. Retire de la page au profit d'un marqueur SCREENSHOT NEEDED ; orpheline jusqu'a decision du mainteneur |
 | `resources/images/installationAndLaunching/up2.dialog_install.png` | 1940x1426 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | premiere page du wizard Install (Available Software) : champ Work with, Add..., Manage..., Select All/Deselect All, les cinq cases d'options et « There is no site selected. » |
 | `resources/images/installationAndLaunching/up3.dialog_install_2.png` | 1940x1690 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | liste des features du noyau en version 1.7.0.201908120656 avec « Work with: ummisco.gama.product - http://updates.gama-platform.org » (http, ancien id de produit). La case « Group items by category » decochee et encadree illustre bien le conseil, mais tout le reste vient de 1.7 (2019) |
 | `resources/images/installationAndLaunching/up3.dialog_install_3.png` | 1940x1432 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Install Details (« Your original request has been modified ») avec les memes features 1.7.0.201908... et les id ummisco.gama.feature.* ; le mecanisme decrit par le texte est bon, les donnees non |
@@ -268,18 +258,19 @@ nobody has looked at the picture yet.
 | `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
 | `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | regular checkerboard: the predictable order claimed by the text |
 | `resources/images/optimizingModels/string_building_durations.png` | 481x288 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | duration of simple concatenation for 100k, 200k, 300k characters, matching the table above it |
+| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_advanced_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Advanced tab, groups graphics optimisations, Tests, not fully tested, considered safe |
 | `resources/images/preferences/pref_data_and_operators_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Data and Operators tab |
+| `resources/images/preferences/pref_dialog_buttons.png` | 320x25 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_displays_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Displays tab, groups Presentation and Behavior..., Default Chart Properties, Default Rendering Properties, OpenGL Rendering Properties |
 | `resources/images/preferences/pref_editors_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Editors tab |
 | `resources/images/preferences/pref_execution_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Execution tab |
 | `resources/images/preferences/pref_interface_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
 | `resources/images/preferences/pref_network_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Network tab (never documented until now) |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_open_mac.png` | 1610x676 | unchecked | - |  |
 | `resources/images/preferences/pref_other_options.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | - |  |
+| `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_theme_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | remplacee par une capture mesuree : groupes UI (Follow the theme of the OS, Theme to apply, Use custom theme backgrounds), Syntax highlighting configurations (Configuration=Custom, Load/Save as), Syntax coloring (light theme) avec les 17 types de token et leurs cases Bold/Italic |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | unchecked | Community/Projects.md |  |
 | `resources/images/project/GENSTAR_poc.png` | 1792x1139 | review | Community/Projects.md | macOS, genstar plugin of an external team: re-shoot or ask the authors |
