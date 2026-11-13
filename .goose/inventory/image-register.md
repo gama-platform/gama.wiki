@@ -7,14 +7,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 412 |
-| images referenced by a page | 405 |
+| images referenced by a page | 408 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 7 |
-| SCREENSHOT NEEDED markers | 29 |
+| on disk, referenced by nothing | 4 |
+| SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 62 |
-| examined by a human or an agent | 128 |
-| still unchecked | 284 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 60 |
+| examined by a human or an agent | 129 |
+| still unchecked | 283 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -36,8 +36,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/platformDocumentation/gama_app_menu_macos.png`  (References/PlatformDocumentation/Preferences.md:14)
 - `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:20)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
-- `the`  (References/PlatformDocumentation/RunningExperiments/BatchSpecific.md:17)
-- `the`  (References/PlatformDocumentation/RunningExperiments/BatchSpecific.md:28)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
 - `resources/images/installationAndLaunching/support_menu_updates.png`  (References/PlatformDocumentation/InstallationAndLaunching/Updating.md:14)
@@ -54,9 +52,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/up1.menu_install.png`
 - `resources/images/preferences/pref_open_mac.png`
 - `resources/images/preferences/pref_revert_confirm.png`
-- `resources/images/runningExperiments/batch_Information_bar.png`
-- `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png`
-- `resources/images/runningExperiments/batch_Parameters_pane_genetic.png`
 
 ## Per image
 
@@ -349,9 +344,9 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/uniform_gradient.png` | 2509x967 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/unit_tests_isgreater.png` | 1250x530 | unchecked | Writing_Tests.md |  |
 | `resources/images/recipes/wall_simulation.png` | 819x459 | unchecked | Tutorials/Recipes/Diffusion.md |  |
-| `resources/images/runningExperiments/batch_Information_bar.png` | 1622x526 | unchecked | - |  |
-| `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 1584x1122 | reshoot | - | macOS, msi.gama.models; keep: the section names it shows (Parameters to explore, Exploration method) are published by gama.extension.batch; unverified: the grouping "Environment and Population" is a `category:` of the model, not a product section |
-| `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 1586x1388 | reshoot | - | never reviewed before 13 nov.; labels Mutation probability / Crossover probability / Population dimension / Max. number of generations do exist in the build, "Last fitness" does not (the build says Best fitness / Best parameter set found / Last parameter set tested) |
+| `resources/images/runningExperiments/batch_Information_bar.png` | 1150x83 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11 native-density crop, mid-run: teal bar "Simulation 77: 22 cycles elapsed [00:00:22] (3" with pause, step, delay slider, reload, restart, close. The bar truncates its own text at the right edge; that is the product's behaviour, not a crop defect |
+| `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Tests/Batch Tests/Batch Regression.gaml > many_not_kept: Parameters to explore (P 1.0), Batch experiment (Stop condition world.stop_sim()), Exploration experiment (exploration / Exhaustive / 3 / 300) - the four numbers agree with repeat: 100 over three sampled points |
+| `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 517x545 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Recipes/Define Batch Experiments/Calibration.gaml > Genetic: Parameter space "infection_rate (41) * dying_proba (20) = 820", Calibration method "Method genetic, fitness = minimize nu…, min of 3 simulations for each solution", Best fitness 6.0, plus the five genetic facets. "Last fitness" of the previous capture does not exist in the build |
 | `resources/images/runningExperiments/building_elevation.png` | 1994x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/built-in_shape.png` | 1950x838 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |

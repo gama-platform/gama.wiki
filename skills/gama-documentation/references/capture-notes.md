@@ -331,6 +331,18 @@ python3 skills/gama-documentation/scripts/wiki_tools.py ocr <RAW_CAPTURES> --ban
 
 ## Reliable input recipes
 
+- Press the experiment toolbar by accessibility ref, not by pixel. Its buttons carry their tooltips as
+  names - `Runs or pauses the current experiment (⌘P)`, `Advance the experiment step by step`,
+  `Reloads the current experiment (⌘R)`, `Closes the current experiment (⇧⌘X)` - so `find` on role
+  `button` returns them and `act` clicks them. A pixel click on a control of a window that is not key is
+  spent activating the window and does not reach the button: the tell-tale is a uniformly dimmed
+  workbench. If everything looks grey, look for a modal dialog first - a
+  `Do you want to close experiment '<x>' of model '<y>' ?` box left unanswered blocks the whole window
+  while staying behind other applications.
+- To change the Models view filter, double-click inside the field to select the word and type the new
+  one; a `type` that only appends leaves a filter that matches nothing. Press `Return` afterwards: the
+  tree refreshes on the key, not on the text. Sections of the parameters view open on their own `>>`
+  glyph; the two round buttons of the header toggle *all* of them and can collapse what you just opened.
 - A keystroke that is accepted is not a keystroke that arrived. Text sent to a widget through the desktop
   tool can lose close to half of its characters while every call reports success, and a small icon button
   (the cross that clears a filter field) can sit exactly under the pointer and never answer a click. Read

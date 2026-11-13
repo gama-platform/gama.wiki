@@ -12,7 +12,7 @@ For each of those launching buttons, you can see different pictograms, showing t
 ![Each experiment type is illustrated by a dedicated pictogram.](resources/images/runningExperiments/launch_editor_different_types_of_experiment.png)
 
 ## From the Models view
-You can also launch your experiments from the [Models view](NavigatingWorkspace): expanding a model lists one node per experiment it declares, next to its `Uses`, `Tags` and `Contents` nodes, and the model itself shows how many experiments it contains. Double-clicking the node of an experiment launches it. As in the editor, the type of the experiment is shown by the pictogram of its node.
+You can also launch your experiments from the [Models view](NavigatingWorkspace): expanding a model lists one node per experiment it declares - `Experiment <name> | Double-click to run` - next to its `Imports`, `Uses` and `Tags` nodes, and the model itself shows how many experiments it contains. A `Contents` node appears as well when the view's own menu ticks **Model elements**. Double-clicking the node of an experiment launches it, although a batch only loads and then waits for the run button, as [the batch interface](BatchSpecific) explains. As in the editor, the type of the experiment is shown by the pictogram of its node.
 
 ![Experiments can also be launched directly from the Models view, where each model lists its own experiment nodes.](resources/images/runningExperiments/launch_navigator_launch.png)
 

@@ -867,3 +867,30 @@ tree items to accessibility, only radios, buttons and toolbars, so every row is 
 `README.md`. A page may therefore send a reader to a recipe or a test that the four-category reading of
 `gama.library` would have called nonexistent; and such a path is valid only while the contributing extension
 is installed, which the page must then say.
+
+## The three batch captures, and the labels they prove (2026-11-13)
+
+The page's illustrations were taken on `/Applications/Gama.app` 2026.11.0-SNAPSHOT
+(`198002010000`), capture workspace, light theme, default layout, from two shipped experiments chosen
+because their arithmetic is checkable rather than because they are short:
+
+| figure | model | experiment | what the frame has to agree with |
+|---|---|---|---|
+| `batch_Information_bar.png` | `Tests/Batch Tests/Batch Regression.gaml` | `many_not_kept` | `Simulation 77: 22 cycles elapsed [00:00:22]`, teal while stepping |
+| `batch_Parameters_pane_exhaustive.png` | same | same | `Stop condition world.stop_sim()`, `Exploration method exploration`, `Sampling method Exhaustive`, `Sampled points 3`, `Simulation runs 300` |
+| `batch_Parameters_pane_genetic.png` | `Recipes/Define Batch Experiments/Calibration.gaml` | `Genetic` | `Parameter space infection_rate (41) * dying_proba (20) = 820`, `Calibration method Method genetic \| fitness = minimize nu… \| min of 3 simulations for each solution`, `Best fitness 6.0`, `Population dimension 3`, `Mutation probability 0.1`, `Crossover probability 0.7`, `Preliminary number of generations 1.0`, `Max. number of generations 5.0` |
+
+The numbers are not decoration: the model declares `repeat: 100 parallel: 4 keep_simulations: false`
+over three values, and the view reads 3 sampled points and 300 simulation runs - the two readings of one
+arithmetic, recorded so that a future capture that disagrees is caught. `many_not_kept` also prints
+`end of a run (simulations kept: 0)` per set in the console, which is why the page now separates
+*parameter set* from *simulation* instead of reusing the word "run".
+
+Two labels from the constant pool did not appear on screen: `Outputs of interest` (the experiment above
+declares none) and `Calibration experiment`'s sibling `Exploration experiment` in a calibration. The page
+ties `Outputs of interest` to the experiment that does declare outputs,
+`Recipes/Define Batch Experiments/Exploration.gaml > exploration_with_sampling_and_outputs`, and says
+plainly which lines were seen.
+
+The bar truncates: the frame ends mid-parenthesis at `(3` because the widget clips its own text, which the
+page states instead of hiding behind a wider crop.
