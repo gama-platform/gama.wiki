@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 417 |
-| images referenced by a page | 417 |
+| images on disk | 418 |
+| images referenced by a page | 418 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 0 |
-| SCREENSHOT NEEDED markers | 24 |
+| SCREENSHOT NEEDED markers | 23 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 48 |
-| examined by a human or an agent | 135 |
+| examined by a human or an agent | 136 |
 | still unchecked | 282 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -31,7 +31,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
-- `resources/images/platformDocumentation/views_show_view_submenu.png`  (InteractiveConsole.md:12)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
@@ -258,6 +257,7 @@ nobody has looked at the picture yet.
 | `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | regular checkerboard: the predictable order claimed by the text |
 | `resources/images/optimizingModels/string_building_durations.png` | 481x288 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | duration of simple concatenation for 100k, 200k, 300k characters, matching the table above it |
 | `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/platformDocumentation/views_show_view_submenu.png` | 660x305 | ok | InteractiveConsole.md | Views menu with Show View submenu, Interactive console and Other... visible; shortcut applies to Windows |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_advanced_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Advanced tab, groups graphics optimisations, Tests, not fully tested, considered safe |
 | `resources/images/preferences/pref_data_and_operators_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Data and Operators tab |

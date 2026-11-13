@@ -258,7 +258,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | a faire |
 | 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait (076c1d2) |
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | - | a faire |
-| 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel (en-tete vs corps, infobulle, message sans experience) ; route Views > Show View... verifiee a l ecran et illustree (views_show_view_submenu.png) ||
+| 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel (route d’acces illustree ; revue editoriale restante) ||
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | - | a faire |
 | 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | a faire |
 | 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | a faire |
