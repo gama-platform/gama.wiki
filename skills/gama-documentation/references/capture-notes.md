@@ -343,6 +343,18 @@ python3 skills/gama-documentation/scripts/wiki_tools.py ocr <RAW_CAPTURES> --ban
   one; a `type` that only appends leaves a filter that matches nothing. Press `Return` afterwards: the
   tree refreshes on the key, not on the text. Sections of the parameters view open on their own `>>`
   glyph; the two round buttons of the header toggle *all* of them and can collapse what you just opened.
+- Never send text to a widget you have not read back. The pencil at the far left of the experiment
+  toolbar (x≈11, y≈51) is **not** Eclipse's quick access: clicking it brings the GAML editor of the last
+  opened model to the front and takes focus, so a `type` meant for a search box lands in the source.
+  This happened and put `>Monitors` into a library model; three `Cmd+Z` restored the line, and the file
+  was verified untouched - library models open read-only from the plugin jar, and `find` in the capture
+  workspace showed no `.gaml` at all, so nothing reached disk. After any stray keystroke: undo, compare
+  the affected lines against the jar's copy (`unzip -p <plugin jar> 'models/<path>'`), and confirm no
+  save dialog appeared.
+- The macOS menu bar is not in the desktop capture, and clicking a menu in the AX tree (`Views`, `Agents`
+  appear with role `generic`, not `menu item`, under a single `menubar`) reports success without opening
+  anything. Figures that show an open menu therefore need a different route than the one used for the
+  toolbar buttons; treat "capture this menu open" as unsolved until a working recipe is recorded here.
 - A keystroke that is accepted is not a keystroke that arrived. Text sent to a widget through the desktop
   tool can lose close to half of its characters while every call reports success, and a small icon button
   (the cross that clears a filter field) can sit exactly under the pointer and never answer a click. Read
