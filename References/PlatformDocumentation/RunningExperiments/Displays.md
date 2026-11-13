@@ -45,9 +45,11 @@ The same menu also offers a "World" submenu and lists one entry per layer of the
 
 When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
 
-![The controls of the experiment along the bottom of the same window: the overlay toggle, run, step, the slider that sets the duration of a step, reload, and the red cross that ends the simulation.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
+![A time-series display in fullscreen mode, with the experiment and display controls along its bottom edge.](resources/images/runningExperiments/displays_fullscreen_context.png)
 
-![The controls of the display itself, in the bar at the bottom right of a display shown in fullscreen: pause, zoom in, fit, zoom out, then the snapshot control, two further controls, and the layers menu opened by the arrow at the right.](resources/images/runningExperiments/displays_fullscreen_toolbar.png)
+![The experiment controls at the left end of the fullscreen toolbar: side controls, pause, step, cycle-delay slider, reload and close.](resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png)
+
+![The display controls at the right end of the fullscreen toolbar.](resources/images/runningExperiments/displays_fullscreen_toolbar_display.png)
 
 ## 3D displays
 

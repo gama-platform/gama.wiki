@@ -6,7 +6,6 @@ ou le cadrage doit être amélioré.
 
 | Fichier sous resources/images/runningExperiments | Défaut visible | Capture attendue |
 | --- | --- | --- |
-| menuCommand_toolbar_running.png | 470 × 22 px. Contrôles et statut très petits, sans contexte de fenêtre. | Barre d’une expérience en cours, visible dans son emplacement et lisible au rendu du wiki. Vérifier les deux pages qui la réutilisent. |
 | inspectMonitor_add_monitor.png | 245 × 250 px. Le menu est lisible à taille réelle, mais ses bords et le contexte de la fenêtre sont coupés. | Menu Views ouvert sur Add Monitor, puis capture séparée de Parameters > Monitors avec le réglage par défaut. |
 
 Capturer en pixels natifs. Conserver le contexte de la fenêtre et ajouter un détail si nécessaire.

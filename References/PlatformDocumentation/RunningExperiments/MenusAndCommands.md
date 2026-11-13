@@ -71,7 +71,7 @@ While an experiment is being opened, the status field at the right of the toolba
 
 The bar at the left of the toolbar is the counter of the experiment. It names the agent whose cycles it counts and gives that agent's own clock: `Simulation 0: 96 cycles elapsed [00:01:36]`. While a simulation is being stepped the bar is filled with a dark teal; when nothing is stepping it turns black and names the experiment instead (`Experiment: 0 cycle elapsed`).
 
-![The information bar of a running experiment, teal, with the pause button in place of run and the step button greyed.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
+![The toolbar of a running experiment: its information bar, Pause, disabled Step, cycle-delay slider, Synchronize, Reload and Close.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
 
 The arrow at the right of the bar opens a small panel listing **one row per agent that has a clock**: the experiment itself and each of its simulations. Each row gives, on two lines, the number of cycles elapsed, the simulated time between brackets for the simulation agents only, and the time the machine spends on those cycles - `Durations: cycle 67ms; average 26ms; total 8873` - the time a cycle takes, the average over the cycles elapsed, and the total so far. Each simulation carries the coloured disc it is drawn with on the displays. The row under the cursor is the agent the bar and the buttons act on, and the panel carries a row of buttons for that simulation. An experiment agent therefore reports its own clock, which is not the same as the clock of the simulations it has launched.
 
