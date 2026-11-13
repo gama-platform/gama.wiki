@@ -17,7 +17,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/displays_opengl.png | ok | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
 | resources/images/runningExperiments/displays_fullscreen_toolbar.png | delete | Unreferenced; the fullscreen view and both toolbar sections have dedicated captures |
 | resources/images/runningExperiments/displays_fullscreen_context.png | ok | Fullscreen time-series display with the experiment and display toolbars visible along the bottom edge |
-| resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png | ok | Detail of the fullscreen toolbar's experiment controls, from side controls through close |
+| resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png | ok | Detail of the fullscreen toolbar's side controls, Pause, Step, delay, Reload and Close controls |
 | resources/images/runningExperiments/displays_fullscreen_toolbar_display.png | ok | Detail of the fullscreen toolbar's display controls |
 | resources/images/runningExperiments/menuCommand_toolbar.png | ok | 2026-11, gui experiment loaded and not started: black bar "Simulation 0: 0 cycle elapsed [00:00:00]" with its arrow, run green, step greyed, delay slider at its right (no-delay) end, synchronize, reload, close. Replaces the 1.8 strip |
 | resources/images/runningExperiments/menuCommand_toolbar_running.png | ok | Running experiment toolbar with its information bar, Pause, disabled Step, cycle-delay slider, Synchronize, Reload and Close |
@@ -33,8 +33,8 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/batch_Status_field_expanded.png | ok | Status journal shows timestamped batch progress and the final message "Batch over. 300 runs, 100 simulations."; text is readable at native size |
 | resources/images/runningExperiments/batch_Parameters_pane_genetic.png | ok | 2026-11, Recipes/Define Batch Experiments/Calibration.gaml > Genetic: Parameter space "infection_rate (41) * dying_proba (20) = 820", Calibration method "Method genetic, fitness = minimize nu…, min of 3 simulations for each solution", Best fitness 6.0, plus the five genetic facets. "Last fitness" of the previous capture does not exist in the build |
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
-| resources/images/runningExperiments/interactive-console.png | ok | Native detail showing both distance_to signatures and the complete response. |
-| resources/images/runningExperiments/interactive-console-context.png | ok | Native workbench capture with the console highlighted. |
+| resources/images/runningExperiments/interactive-console.png | ok | Interactive console prompt and complete distance_to documentation response |
+| resources/images/runningExperiments/interactive-console-context.png | ok | Modeling perspective showing the Interactive console below the Models view |
 | resources/images/workspaceProjectsAndModels/navigator_categories.png | reshoot | Models pane collapsed to a strip (categories not visible) and console shows a failed command |
 | resources/images/editingModels/general_new_file.png | reshoot | macOS, wsGamaRel_1.8 workspace |
 | resources/images/editingModels/general_new_project.png | reshoot | macOS, wsGamaRel_1.8 workspace |
@@ -64,7 +64,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/inspectMonitor_browse_result.png | ok | Browse view of the prey population: attributes panel, filter field, table |
 | resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png | ok | arrows 1 and 2 match the numbered list (Browse a species, save as csv) |
 | resources/images/runningExperiments/inspectMonitor_browse_menu.png | ok | 2026-11, Agents > Simulation 0 > Population of prey (highlighted) with Browse prey population... and, under Agents, the groups of fifty individuals; reached by parking the pointer on the top pixel row until the macOS menu bar slides in |
-| resources/images/runningExperiments/inspectMonitor_add_monitor.png | ok | 2026-11, the Views menu of the simulation perspective with all ten entries and Add Monitor third; Show View... offers only the three consoles and the Monitors view does not appear for a model declaring monitors, recorded as an open question in the page |
+| resources/images/runningExperiments/inspectMonitor_add_monitor.png | ok | Views menu in the simulation perspective, open with Add Monitor visible |
 | resources/images/optimizingModels/grid_execution_sequential.png | ok | regular checkerboard: the predictable order claimed by the text |
 | resources/images/optimizingModels/grid_execution_parallel.png | ok | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
 | resources/images/optimizingModels/aggregation_methods_duration.png | ok | bar chart of five ways of summing a grid; renamed from grid_field_output, which described the wrong thing |

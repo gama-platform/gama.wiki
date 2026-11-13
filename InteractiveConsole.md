@@ -3,7 +3,7 @@
 
 GAMA ships a view called _Interactive console_, recognisable to its `gaml>` prompt. It evaluates GAML expressions and statements directly, which is useful to test an operator, check a value, or look up the documentation of a keyword without leaving the editor.
 
-![The Interactive console in the Modeling perspective, highlighted below the Models view.](resources/images/runningExperiments/interactive-console-context.png)
+![The Interactive console below the Models view in the Modeling perspective.](resources/images/runningExperiments/interactive-console-context.png)
 
 ![The Interactive console showing the signatures and documentation returned by ?distance_to.](resources/images/runningExperiments/interactive-console.png)
 
