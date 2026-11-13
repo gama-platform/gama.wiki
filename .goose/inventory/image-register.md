@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 411 |
-| images referenced by a page | 411 |
+| images on disk | 413 |
+| images referenced by a page | 413 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 0 |
-| SCREENSHOT NEEDED markers | 26 |
+| SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 49 |
-| examined by a human or an agent | 128 |
+| examined by a human or an agent | 130 |
 | still unchecked | 283 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -33,11 +33,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
-- `resources/images/preferences/pref_open_support_menu.png`  (References/PlatformDocumentation/Preferences.md:16)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
-- `resources/images/installationAndLaunching/support_menu_updates.png`  (References/PlatformDocumentation/InstallationAndLaunching/Updating.md:14)
 - `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:48)
 - `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
@@ -198,6 +196,7 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 672x1112 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
+| `resources/images/installationAndLaunching/support_menu_updates.png` | 190x150 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | 2026-11, the Support menu open on macOS: Documentation... (Cmd+Shift+D), Install GAMA extensions..., Install third-party extensions..., Check for updates..., Manage extensions..., Toggle Command Descriptions, Show Command Shortcuts... - seven entries, none clipped |
 | `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | boete « About Gama » de « GAMA Platform - V1.8.0 » (copyrights jusqu'en 2019). Le bouton Installation Details y est bien montre mais le numero de version publie la capture |
 | `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | review | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | « Gama Installation Details » de 2015 (Windows, -product ms1.gama.application.product, runtime-time-gama1.7.Eclipse3_8_2.product, win32/x86_64, date du 6 novembre 2015). Les onglets et les deux boutons (Copy to Clipboard, View Error Log) correspondent encore a ce que decrit le texte, qui les nomme desormais ; la capture reste de 2015 |
 | `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Gama.ini du build macOS x86_64 de 2019 : equinox.launcher_1.5.300.v20190213-1655, launcher cocoa.macosx.x86_64_1.1.1000, -nl ${target.nl}, -noverify, -Xms256m/-Xmx2048m. Le build documente a gama-launcher.jar, launcher 1.2.1400 aarch64, -Xms4G/-Xmx16G, -Dosgi.requiredJavaVersion=25 et pas de -noverify : la capture montre aux lecteurs des lignes que leur fichier ne contient plus |
@@ -269,6 +268,7 @@ nobody has looked at the picture yet.
 | `resources/images/preferences/pref_interface_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
 | `resources/images/preferences/pref_network_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Network tab (never documented until now) |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_open_support_menu.png` | 340x282 | ok | References/PlatformDocumentation/Preferences.md | 2026-11 Linux/Windows rendering cropped at 1:1 from install_gama_extensions_menu.png: the Support menu holding the Preferences entry that macOS moves to the product menu |
 | `resources/images/preferences/pref_other_options.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_theme_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | remplacee par une capture mesuree : groupes UI (Follow the theme of the OS, Theme to apply, Use custom theme backgrounds), Syntax highlighting configurations (Configuration=Custom, Load/Save as), Syntax coloring (light theme) avec les 17 types de token et leurs cases Bold/Italic |

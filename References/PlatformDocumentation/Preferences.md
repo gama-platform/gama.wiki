@@ -13,12 +13,7 @@ To open the preferences of GAMA, use the **Support** menu on Linux and Windows; 
 
 ![The menu that carries the name of the product on macOS, open on Settings... and About Gama.](resources/images/platformDocumentation/gama_app_menu_macos.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_open_support_menu.png
-     Shows: the Support menu opened on Linux or Windows with the "Preferences" entry, the route the
-       sentence above gives for those platforms. The macOS half is already illustrated by
-       gama_app_menu_macos.png, taken on the release being documented.
-     When the image is added, replace this comment with: ![The Support menu, which opens the preferences.](resources/images/preferences/pref_open_support_menu.png)
--->
+![The Support menu on Linux and Windows, holding the Preferences entry that macOS moves to the menu named after the product.](resources/images/preferences/pref_open_support_menu.png)
 
 The dialog closes on its own row of commands, at the bottom left, with **Cancel** and **Save** at the
 bottom right:
