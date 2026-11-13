@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 416 |
-| images referenced by a page | 416 |
+| images on disk | 417 |
+| images referenced by a page | 417 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 0 |
 | SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 48 |
-| examined by a human or an agent | 134 |
+| examined by a human or an agent | 135 |
 | still unchecked | 282 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -360,6 +360,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/inspectMonitor_browse_result.png` | 1562x1352 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Browse view of the prey population: attributes panel, filter field, table |
 | `resources/images/runningExperiments/inspectMonitor_monitor.png` | 832x370 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | vue Monitors avec « Number of preys: 192 » et « Number of predators: 1 », chacun ses boutons pause et suppression, et la barre pause/recharger/ajouter |
 | `resources/images/runningExperiments/inspectMonitor_monitor_definition.png` | 894x572 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | champ Title « Total number of agents » et champ Expression « length(prey) + length(predator) » entoure du rectangle **vert** d'expression acceptee - verifie la regle rouge/vert decrite par la page |
+| `resources/images/runningExperiments/inspectMonitor_parameters_monitors.png` | 770x451 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Parameters view with its Monitors section visible under the default setting |
 | `resources/images/runningExperiments/interactive-console-context.png` | 2560x1390 | ok | InteractiveConsole.md | Modeling perspective showing the Interactive console below the Models view |
 | `resources/images/runningExperiments/interactive-console.png` | 533x460 | ok | InteractiveConsole.md | Interactive console prompt and complete distance_to documentation response |
 | `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | reshoot | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | macOS GAMA 1.8; shows the green "Experiment ready" bar that the page still describes |

@@ -44,9 +44,11 @@ Monitors let the user follow the value of a GAML expression. The two first ones 
 
 A monitor can be defined inside a model (see [this page](DefiningMonitorsAndInspectors)) or through the interface.
 
-During an experiment, choose **Views > Add Monitor**. With the default settings, the monitor appears in the **Monitors** section of the [Parameters view](ParametersView). Enter the expression you want to follow in the monitor's editor.
+During an experiment, choose **Views > Add Monitor**. With the default settings, the [Parameters view](ParametersView) includes a **Monitors** section for monitors added through the interface. Enter the expression you want to follow in the monitor's editor.
 
 ![The Views menu of the simulation perspective, open on Add Monitor.](resources/images/runningExperiments/inspectMonitor_add_monitor.png)
+
+![The Parameters view with its Monitors section, shown with the default setting.](resources/images/runningExperiments/inspectMonitor_parameters_monitors.png)
 
 To use the dedicated **Monitors** view shown above, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). In the dedicated view, use **Title** and **Expression** to edit the monitor. A green outline around the expression indicates that it compiles.
 

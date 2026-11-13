@@ -65,6 +65,7 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png | ok | arrows 1 and 2 match the numbered list (Browse a species, save as csv) |
 | resources/images/runningExperiments/inspectMonitor_browse_menu.png | ok | 2026-11, Agents > Simulation 0 > Population of prey (highlighted) with Browse prey population... and, under Agents, the groups of fifty individuals; reached by parking the pointer on the top pixel row until the macOS menu bar slides in |
 | resources/images/runningExperiments/inspectMonitor_add_monitor.png | ok | Views menu in the simulation perspective, open with Add Monitor visible |
+| resources/images/runningExperiments/inspectMonitor_parameters_monitors.png | ok | Parameters view with its Monitors section visible under the default setting |
 | resources/images/optimizingModels/grid_execution_sequential.png | ok | regular checkerboard: the predictable order claimed by the text |
 | resources/images/optimizingModels/grid_execution_parallel.png | ok | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
 | resources/images/optimizingModels/aggregation_methods_duration.png | ok | bar chart of five ways of summing a grid; renamed from grid_field_output, which described the wrong thing |
