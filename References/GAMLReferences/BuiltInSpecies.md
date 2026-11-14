@@ -256,6 +256,8 @@ GUI experiments are experiments used to visualise and interact with simulations 
 	   
 * **`cycle`** (`int`): Returns the current cycle of the simulation   
 * **`is_gui`** (`bool`): Get whether the experiment is a gui experiment or not   
+* **`is_paused`** (`bool`): Read-only experiment scheduler pause state, equivalent to status = 'PAUSED'. Change it with pause or play, not assignment.   
+* **`is_synchronized`** (`bool`): Whether simulation execution waits for display rendering. Changed with synchronize and desynchronize.   
 * **`maximum_cycle_duration`** (`float`): The maximum duration (in seconds) a simulation cycle should last. Default is 1. Units can be used to pass values greater than a second (for instance '10 #sec')   
 * **`minimum_cycle_duration`** (`float`): The minimum duration (in seconds) a simulation cycle should last. Default is 0. Units can be used to pass values smaller than a second (for instance '10 #msec')   
 * **`model_path`** (`string`): Contains the absolute path to the folder in which the current model is located   
@@ -265,36 +267,167 @@ GUI experiments are experiments used to visualise and interact with simulations 
 * **`rng_usage`** (`int`): Returns the number of times the random number generator of the experiment has been drawn   
 * **`seed`** (`float`): The seed of the random number generator. Each time it is set, the random number generator is reinitialized. WARNING: Setting it to zero actually means that you let GAMA choose a random seed   
 * **`simulation`** (`agent`): Contains a reference to the current simulation being run by this experiment   
-* **`simulations`** (`list`): Contains the list of currently running simulations 
+* **`simulations`** (`list`): Contains the list of currently running simulations   
+* **`status`** (`string`): Read-only execution status of this experiment: 'RUNNING', 'PAUSED' or 'NONE'. Uses the same query as the server simulation_status_request command. 
  	
 ### Actions
 	  
 	 
 #### **`compact_memory`**
 
-**Forces a 'garbage collect' of the unused objects in GAMA**
+**Requests JVM garbage collection of unreachable objects across GAMA, not just this experiment. The JVM may defer or ignore the request; reachable agents, recorded history and outputs are not removed.**
 
 
-**Returned type:** `unknown`
+**Returned type:** `unknown`  : This experiment.
+
+
+##### Examples: 
+``` 
+ask experiment { do compact_memory; }
+```
+  
+	 
+#### **`desynchronize`**
+
+**Disables waiting for display rendering, like the UI Synchronize control when switched off. Execution and rendering may advance at different rates; does not play or pause the experiment.**
+
+
+**Returned type:** `unknown`  : This experiment.
+
+
+##### Examples: 
+``` 
+ask experiment { do desynchronize; }
+```
+  
+	 
+#### **`die`**
+
+**Closes this experiment and disposes its simulations, outputs and controller. Does not quit GAMA; use ask gama { do die; } to quit the platform.**
+
+
+**Returned type:** `unknown`  : nil
+
+
+##### Examples: 
+``` 
+ask experiment { do die; }
+```
+  
+	 
+#### **`pause`**
+
+**Pauses this experiment's scheduler and therefore all its scheduled simulations, like UI Pause or server pause. A cycle already executing is allowed to finish; this does not pause only one simulation. Calling it when paused leaves it paused.**
+
+
+**Returned type:** `unknown`  : This experiment once the pause request is accepted. A missing, disposed, unsupported or full controller raises a runtime error.
+
+
+##### Examples: 
+``` 
+ask experiment { do pause; }
+```
+  
+	 
+#### **`play`**
+
+**Requests continuous execution of this experiment and its scheduled simulations, like the UI Play control or server play command. Does not toggle pause. Calling it when already running leaves it running.**
+
+
+**Returned type:** `unknown`  : This experiment, once the request is accepted; completion is asynchronous. A missing, disposed, unsupported or full controller raises a runtime error.
+
+
+##### Examples: 
+``` 
+ask experiment { do play; }
+```
+  
+	 
+#### **`reload`**
+
+**Requests reinitialization of this experiment, like UI Reload or server reload. Disposes the current experiment agent and simulations and creates fresh ones using the current experiment definition and parameter values; init runs again.**
+
+
+**Returned type:** `unknown`  : The old experiment agent; submission is deferred until the current cycle ends and reload is asynchronous. Do not retain this reference: reacquire experiment and simulation after reload.
+
+
+##### Examples: 
+``` 
+ask experiment { do reload; }
+```
+  
+	 
+#### **`step_back`**
+
+**Requests restoration of the preceding recorded simulation states and leaves the controller paused, like UI Back or server stepBack with nb_steps: 1. Applies to this experiment's simulations that have recorded history.**
+
+
+**Returned type:** `unknown`  : This experiment; submission is deferred until the current experiment cycle ends and restoration is asynchronous.
+
+
+##### Examples: 
+``` 
+ask experiment { do step_back; }
+```
+  
+	 
+#### **`step_once`**
+
+**Requests one experiment step, then leaves its controller paused, like UI Step or server step with nb_steps: 1. Steps the scheduled simulations, not just the current simulation.**
+
+
+**Returned type:** `unknown`  : This experiment; the request is submitted after the current experiment cycle, if any, and completes asynchronously.
+
+
+##### Examples: 
+``` 
+ask experiment { do step_once; }
+```
+  
+	 
+#### **`synchronize`**
+
+**Enables waiting for display rendering before simulation execution advances, like the UI Synchronize control. Does not play or pause the experiment.**
+
+
+**Returned type:** `unknown`  : This experiment.
+
+
+##### Examples: 
+``` 
+ask experiment { do synchronize; }
+```
   
 	 
 #### **`update_outputs`**
 
-**Forces all outputs to refresh, optionally recomputing their values**
+**Refreshes this experiment's outputs and its simulations' outputs, even when paused. With recompute: true runs an output-manager step: refreshable outputs recompute and refresh according to their refresh conditions, and autosave is evaluated. Does not advance simulation agents or their clocks.**
 
 
-**Returned type:** `unknown`
+**Returned type:** `unknown`  : This experiment.
 
 ##### Additional facets: 
   	 			
-* **`recompute`** (bool): Whether or not to force the outputs to make a computation step  
+* **`recompute`** (bool): Required. true runs an output-manager step, respecting output refresh conditions; false only refreshes presentation. Recomputing can have side effects in output expressions and trigger autosave.
+
+##### Examples: 
+``` 
+ask experiment { do update_outputs recompute: false; }
+```
+  
 	 
 #### **`update_parameters`**
 
-**Forces the parameters view, in GUI, to refresh, picking up any updated value of the parameters**
+**Refreshes the GUI Parameters view from current parameter values. Does not change parameter values, reload simulations or advance execution. Has no visible effect without a GUI Parameters view.**
 
 
-**Returned type:** `unknown`
+**Returned type:** `unknown`  : This experiment.
+
+
+##### Examples: 
+``` 
+ask experiment { do update_parameters; }
+```
 
     	
 ----

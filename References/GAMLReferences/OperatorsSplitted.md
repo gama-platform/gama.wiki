@@ -4166,29 +4166,29 @@ geometry var2 <- [ag1, ag2, ag3] closest_to(self); // var2 equals return the clo
 ### `collect`
 
 #### Possible uses: 
-  * **`collect`** (`string`, `container`, `any expression`) --->  `list`
   * **`collect`** (`string`, `matrix`, `any expression`) --->  `matrix`
-  * **`collect`** (`string`, `field`, `any expression`) --->  `matrix` 
+  * **`collect`** (`string`, `field`, `any expression`) --->  `matrix`
+  * **`collect`** (`string`, `any expression`, `any expression`) --->  `unknown` 
 
 #### Result:
-returns a new list, in which each element is the evaluation of the right-hand operand.
-
 When applied to a matrix, collect returns a matrix of the same size, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand
 
-When applied to a field, collect returns a field of the same size if the right expression returns float values, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand  
+When applied to a field, collect returns a field of the same size if the right expression returns float values, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand
+
+Evaluates the right-hand expression for each element. Returns a list for ordinary containers and species, and a spatial matrix for a statically known grid species.  
 
 #### Comment:
-collect is similar to accumulate except that accumulate always produces flat lists if the right-hand operand returns a list.In addition, collect can be applied to any container.
+collect is similar to accumulate except that accumulate always produces flat lists if the right-hand operand returns a list. The result content type is inferred from the expression, including container-valued expressions. For a statically known ordinary species, species[attribute] is shorthand for species collect each.attribute, and species[attribute] <- values; assigns a compatible list with one element per current agent in population order. For a grid species, each is a cell agent, and result[col, row] corresponds to cell coordinates grid_x and grid_y. Evaluation follows row-major order. Missing cells retain the content type's default value. Direct accesses such as cell collect each.road use optimized attribute extraction. Float attribute snapshots are internally fields: field(cell[road]) reuses the snapshot without copying. The equivalent cell[road] syntax also supports writes: cell[road] <- values; attribute names and matrix content types are checked at compile time. Other expressions are evaluated once per existing cell. The result is a snapshot, not a live view. Use list(cell) collect each.road for a flat list, or list(cell collect each.road) to flatten the matrix. Lists of cells, filtered grids and species without a statically known grid type still produce lists.
 
 #### Special cases:     
   * if the left-hand operand is nil, collect throws an error
 
 #### Examples: 
 ``` 
-list var0 <- [1,2,4] collect (each *2); // var0 equals [2,4,8] 
-list var1 <- [1,2,4] collect ([2,4]); // var1 equals [[2,4],[2,4],[2,4]] 
-list var2 <- [1::2, 3::4, 5::6] collect (each + 2); // var2 equals [4,6,8] 
-list var3 <- (list(node) collect (node(each).location.x * 2); // var3 equals the list of nodes with their x multiplied by 2
+unknown var0 <- [1,2,4] collect (each *2); // var0 equals [2,4,8] 
+unknown var1 <- [1,2,4] collect ([2,4]); // var1 equals [[2,4],[2,4],[2,4]] 
+unknown var2 <- [1::2, 3::4, 5::6] collect (each + 2); // var2 equals [4,6,8] 
+unknown var3 <- (list(node) collect (node(each).location.x * 2); // var3 equals the list of nodes with their x multiplied by 2
 ```
       
 
@@ -12828,25 +12828,13 @@ Returns the matrix<int> value of the image passed in parameter, where each pixel
   * **`matrix_with`** (`string`, `point`, `any expression`) --->  `matrix` 
 
 #### Result:
-creates a matrix with a size provided by the first operand, and filled with the second operand. The given expression, unless constant, is evaluated for each cell. As in any iterator, the value of 'each' represents the index of the current cell (a point (col, row)) and can be retrieved using 'each' or explicitly using the '(:x...' syntax  
+Creates a matrix with dimensions (columns, rows) supplied by the first operand. The second operand is evaluated for each element, and each is the zero-based coordinate point (column, row), not a cell agent. A named iterator is also supported: {2, 2} matrix_with (p: p.x + p.y).  
 
 #### Comment:
-Note that both components of the right operand point should be positive, otherwise an exception is raised.    
+Both dimensions must be positive. To read an existing grid attribute use cell[attribute]; for computed values use cell collect expression. The former matrix_with(cell, 'attribute') grid overload has been removed. Grid collect infers its matrix content type from the expression.    
 
 
-**See also:** [matrix](OperatorsIM#matrix), [as_matrix](OperatorsAA#as_matrix), 
-    	
-----
-
-
-
-
-
-### `matrix_with`
-
-#### Possible uses: 
-  * `unknown` **`matrix_with`** `string` --->  `matrix`
-  * **`matrix_with`** (`unknown` , `string`) --->  `matrix`
+**See also:** [matrix](OperatorsIM#matrix), [as_matrix](OperatorsAA#as_matrix), [collect](OperatorsBC#collect), 
     	
 ----
 
@@ -17097,17 +17085,6 @@ change the strength value of the given mental state
 mental state set_strength 1.0
 ```
   
-    	
-----
-
-
-
-
-
-### `set_values`
-
-#### Possible uses: 
-  * **`set_values`** (`unknown`, `string`, `matrix`) --->  `gama.api.kernel.agent.IPopulation.Grid`
     	
 ----
 

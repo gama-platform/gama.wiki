@@ -721,7 +721,7 @@ do send to:"group name" contents:"I am new in this group";
 
 ##### Additional facets: 
   	 			
-* **`pedestrian_graph`** (graph): the graph on wich compute the path 			
+* **`pedestrian_graph`** (graph): the graph on which to compute the path 			
 * **`target`** (geometry): the target to reach, can be any agent
 
 ##### Examples: 
@@ -840,7 +840,7 @@ do build_intersection_areas pedestrian_graph: pedestrian_network;
 ##### Additional facets: 
   	 			
 * **`distance`** (float): the maximal distance to the road 			
-* **`obstacles`** (container): the list of species to consider as obstacles to remove from the free space 			
+* **`obstacles`** (container): the list of geometries, agents or species to consider as obstacles to remove from the free space 			
 * **`distance_extremity`** (float): the distance added to the extremimity to connect to other road (in meters) 			
 * **`bounds`** (container): the geometries (the localized entity geometries) that restrains the agent movement (the agent moves inside this geometry 			
 * **`masked_by`** (container): if defined, keep only the part of the geometry that is visible from the location of the road considering the given obstacles 			

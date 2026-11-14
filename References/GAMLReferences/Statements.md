@@ -7,7 +7,7 @@
 ----
 
 ## Table of Contents
-[.](#.), [=](#=), [abort](#abort), [action](#action), [add](#add), [agents](#agents), [annealing](#annealing), [ask](#ask), [aspect](#aspect), [assert](#assert), [benchmark](#benchmark), [betad](#betad), [break](#break), [browse](#browse), [camera](#camera), [capture](#capture), [catch](#catch), [category](#category), [chart](#chart), [class](#class), [conscious_contagion](#conscious_contagion), [continue](#continue), [coping](#coping), [create](#create), [data](#data), [datalist](#datalist), [default](#default), [diffuse](#diffuse), [display](#display), [display_grid](#display_grid), [do](#do), [do_rule](#do_rule), [draw](#draw), [else](#else), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [enter](#enter), [equation](#equation), [error](#error), [event](#event), [exit](#exit), [experiment](#experiment), [exploration](#exploration), [focus](#focus), [focus_on](#focus_on), [genetic](#genetic), [global](#global), [graphics](#graphics), [grid](#grid), [highlight](#highlight), [hill_climbing](#hill_climbing), [if](#if), [init](#init), [inspect](#inspect), [invoke](#invoke), [law](#law), [layout](#layout), [let](#let), [light](#light), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [mesh](#mesh), [migrate](#migrate), [monitor](#monitor), [morris](#morris), [norm](#norm), [output](#output), [overlay](#overlay), [parameter](#parameter), [pause_sound](#pause_sound), [perceive](#perceive), [permanent](#permanent), [picture](#picture), [plan](#plan), [pso](#pso), [put](#put), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [rotation](#rotation), [rule](#rule), [run](#run), [sanction](#sanction), [save](#save), [set](#set), [setup](#setup), [sobol](#sobol), [socialize](#socialize), [solve](#solve), [species](#species), [species_layer](#species_layer), [start_sound](#start_sound), [state](#state), [status](#status), [stochanalyse](#stochanalyse), [stop_sound](#stop_sound), [switch](#switch), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [trace](#trace), [transition](#transition), [try](#try), [unconscious_contagion](#unconscious_contagion), [user_command](#user_command), [user_init](#user_init), [user_input](#user_input), [user_panel](#user_panel), [using](#using), [Variable_number](#variable_number), [Variable_regular](#variable_regular), [warn](#warn), [write](#write), 
+[.](#.), [=](#=), [abort](#abort), [action](#action), [add](#add), [agents](#agents), [annealing](#annealing), [ask](#ask), [aspect](#aspect), [assert](#assert), [benchmark](#benchmark), [betad](#betad), [break](#break), [browse](#browse), [camera](#camera), [capture](#capture), [catch](#catch), [category](#category), [chart](#chart), [class](#class), [conscious_contagion](#conscious_contagion), [continue](#continue), [coping](#coping), [create](#create), [data](#data), [datalist](#datalist), [default](#default), [diffuse](#diffuse), [display](#display), [display_grid](#display_grid), [do](#do), [do_rule](#do_rule), [draw](#draw), [else](#else), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [enter](#enter), [equation](#equation), [error](#error), [event](#event), [exit](#exit), [experiment](#experiment), [exploration](#exploration), [focus](#focus), [focus_on](#focus_on), [genetic](#genetic), [global](#global), [graphics](#graphics), [grid](#grid), [highlight](#highlight), [hill_climbing](#hill_climbing), [if](#if), [init](#init), [inspect](#inspect), [invoke](#invoke), [law](#law), [layout](#layout), [let](#let), [light](#light), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [mesh](#mesh), [migrate](#migrate), [monitor](#monitor), [morris](#morris), [norm](#norm), [output](#output), [overlay](#overlay), [parameter](#parameter), [pause_sound](#pause_sound), [perceive](#perceive), [permanent](#permanent), [picture](#picture), [plan](#plan), [pso](#pso), [put](#put), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [release](#release), [remove](#remove), [restore](#restore), [resume_sound](#resume_sound), [return](#return), [rotation](#rotation), [rule](#rule), [run](#run), [sanction](#sanction), [save](#save), [set](#set), [setup](#setup), [sobol](#sobol), [socialize](#socialize), [solve](#solve), [species](#species), [species_layer](#species_layer), [start_sound](#start_sound), [state](#state), [status](#status), [stochanalyse](#stochanalyse), [stop_sound](#stop_sound), [switch](#switch), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [trace](#trace), [transition](#transition), [try](#try), [ui_button](#ui_button), [ui_radio](#ui_radio), [ui_slider](#ui_slider), [ui_switch](#ui_switch), [unconscious_contagion](#unconscious_contagion), [user_command](#user_command), [user_init](#user_init), [user_input](#user_input), [user_panel](#user_panel), [using](#using), [Variable_number](#variable_number), [Variable_regular](#variable_regular), [warn](#warn), [write](#write), 
 
 
 ## Statements by kinds
@@ -27,7 +27,7 @@
 * **Parameter**
   * [parameter](#parameter), 
 * **Sequence of statements or action**
-  * [action](#action), [ask](#ask), [benchmark](#benchmark), [capture](#capture), [catch](#catch), [create](#create), [default](#default), [else](#else), [enter](#enter), [equation](#equation), [exit](#exit), [if](#if), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [migrate](#migrate), [pause_sound](#pause_sound), [release](#release), [resume_sound](#resume_sound), [run](#run), [setup](#setup), [start_sound](#start_sound), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [user_command](#user_command), [using](#using), 
+  * [action](#action), [ask](#ask), [benchmark](#benchmark), [capture](#capture), [catch](#catch), [create](#create), [default](#default), [else](#else), [enter](#enter), [equation](#equation), [exit](#exit), [if](#if), [loop](#loop), [match](#match), [match_between](#match_between), [match_one](#match_one), [match_regex](#match_regex), [migrate](#migrate), [pause_sound](#pause_sound), [release](#release), [resume_sound](#resume_sound), [run](#run), [setup](#setup), [start_sound](#start_sound), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [transition](#transition), [try](#try), [ui_button](#ui_button), [ui_radio](#ui_radio), [ui_slider](#ui_slider), [ui_switch](#ui_switch), [user_command](#user_command), [using](#using), 
 * **Single statement**
   * [.](#.), [=](#=), [add](#add), [assert](#assert), [break](#break), [category](#category), [conscious_contagion](#conscious_contagion), [continue](#continue), [data](#data), [datalist](#datalist), [diffuse](#diffuse), [do](#do), [draw](#draw), [emotional_contagion](#emotional_contagion), [enforcement](#enforcement), [error](#error), [focus](#focus), [focus_on](#focus_on), [highlight](#highlight), [invoke](#invoke), [law](#law), [let](#let), [put](#put), [remove](#remove), [restore](#restore), [return](#return), [rule](#rule), [save](#save), [set](#set), [socialize](#socialize), [solve](#solve), [status](#status), [text](#text), [unconscious_contagion](#unconscious_contagion), [user_input](#user_input), [warn](#warn), [write](#write), 
 * **Species**
@@ -45,13 +45,13 @@
 * **Class**
   * [action](#action), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
 * **Environment**
-  * [species](#species), 
+  * [global](#global), [grid](#grid), [species](#species), 
 * **Experiment**
   * [action](#action), [annealing](#annealing), [betad](#betad), [category](#category), [do_rule](#do_rule), [exploration](#exploration), [genetic](#genetic), [hill_climbing](#hill_climbing), [morris](#morris), [output](#output), [parameter](#parameter), [permanent](#permanent), [pso](#pso), [reactive_tabu](#reactive_tabu), [reflex](#reflex), [setup](#setup), [sobol](#sobol), [state](#state), [stochanalyse](#stochanalyse), [tabu](#tabu), [task](#task), [test](#test), [text](#text), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
 * **Layer**
   * [add](#add), [ask](#ask), [benchmark](#benchmark), [do](#do), [draw](#draw), [error](#error), [focus_on](#focus_on), [highlight](#highlight), [if](#if), [let](#let), [loop](#loop), [pause_sound](#pause_sound), [put](#put), [remove](#remove), [resume_sound](#resume_sound), [set](#set), [start_sound](#start_sound), [status](#status), [stop_sound](#stop_sound), [switch](#switch), [trace](#trace), [try](#try), [using](#using), [warn](#warn), [write](#write), 
 * **Model**
-  * [action](#action), [aspect](#aspect), [class](#class), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [experiment](#experiment), [law](#law), [norm](#norm), [output](#output), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
+  * [action](#action), [aspect](#aspect), [class](#class), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [experiment](#experiment), [global](#global), [grid](#grid), [law](#law), [norm](#norm), [output](#output), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
 * **Output**
   * [ask](#ask), [if](#if), [pause_sound](#pause_sound), [resume_sound](#resume_sound), [start_sound](#start_sound), [stop_sound](#stop_sound), 
 * **Sequence of statements or action**
@@ -59,7 +59,7 @@
 * **Single statement**
   * [run](#run), 
 * **Species**
-  * [action](#action), [aspect](#aspect), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [law](#law), [norm](#norm), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
+  * [action](#action), [aspect](#aspect), [coping](#coping), [do_rule](#do_rule), [equation](#equation), [global](#global), [grid](#grid), [law](#law), [norm](#norm), [perceive](#perceive), [plan](#plan), [reflex](#reflex), [rule](#rule), [run](#run), [sanction](#sanction), [setup](#setup), [species](#species), [state](#state), [task](#task), [test](#test), [user_command](#user_command), [user_init](#user_init), [user_panel](#user_panel), [Variable_number](#variable_number), [Variable_regular](#variable_regular), 
 * **action**
   * [assert](#assert), [return](#return), 
 * **aspect**
@@ -76,6 +76,8 @@
   * [else](#else), 
 * **output**
   * [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), 
+* **overlay**
+  * [ui_button](#ui_button), 
 * **parallel_bdi**
   * [coping](#coping), [rule](#rule), 
 * **permanent**
@@ -197,11 +199,7 @@ See: [reflex](#reflex)
 #### Facets 
   
 * **`name`** (an identifier), (omissible) : identifier of the action
-* `index` (a datatype identifier): if the action returns a map, the type of its keys
-* `of` (a datatype identifier): if the action returns a container, the type of its elements
-* `type` (a datatype identifier): the action returned type
-* `virtual` (bool): true if the action is virtual (defined without a set of instructions) (false by default)
-* `void` (bool): true if the action is void (does not return a value) (false by default) 
+* `virtual` (bool): true if the action is virtual (defined without a set of instructions) (false by default) 
  	
 #### Definition
 
@@ -365,12 +363,13 @@ list var <- g.edges; // var equals [polyline({1.0,5.0}::{12.0,45.0}),polyline({1
 * **`value`** (container): the set of agents to display
 * `name` (a label), (omissible) : Human readable title of the layer
 * `aspect` (an identifier): the name of the aspect that should be used to display the species
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `fading` (bool): Used in conjunction with 'trace:', allows to apply a fading effect to the previous traces. Default is false
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer. In case of negative value OpenGl will position the layer out of the environment.
-* `refresh` (bool): (openGL only) specify whether the display of the species is refreshed. (true by default, useful in case of agents that do not move)
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `refresh` (bool): In OpenGL displays, refresh: false retains the layer's drawings instead of rebuilding them each step. The drawings are built when the layer first becomes visible and rebuilt once each time it is shown after being hidden. Explicit display redraws can also rebuild them. Java2D continues to redraw layers. Defaults to true.
 * `rotate` (float): Defines the angle of rotation of this layer, in degrees, around the z-axis.
 * `selectable` (bool): Indicates whether the agents present on this layer are selectable by the user. Default is true
-* `size` (point): extent of the layer in the screen from its position. Coordinates in [0,1[ are treated as percentages of the total surface, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Like in 'position', an elevation can be provided with the z coordinate, allowing to scale the layer in the 3 directions
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention.
 * `trace` (any type in [bool, int]): Allows to aggregate the visualization of agents at each timestep on the display. Default is false. If set to an int value, only the last n-th steps will be visualized. If set to true, no limit of timesteps is applied.
 * `transparency` (float): the transparency level of the layer (between 0 -- opaque -- and 1 -- fully transparent)
 * `visible` (bool): Defines whether this layer is visible or not 
@@ -414,8 +413,7 @@ display Segregation {
 
 ### annealing 
 #### Facets 
-  
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only
+
 * `aggregation` (a label), takes values in: {min, max}: the agregation method
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
 * `maximize` (float): the value the algorithm tries to maximize
@@ -462,7 +460,7 @@ method annealing temp_init: 100  temp_end: 1 temp_decrease: 0.5 nb_iter_cst_temp
   
 * **`target`** (any type in [container, agent]), (omissible) : an expression that evaluates to an agent or a list of agents
 * `as` (species): an expression that evaluates to a species
-* `parallel` (any type in [bool, int]): (experimental) setting this facet to 'true' will allow 'ask' to use concurrency when traversing the targets; setting it to an integer will set the threshold under which they will be run sequentially (the default is initially 20, but can be fixed in the preferences). This facet is false by default. 
+* `parallel` (any type in [bool, int]): (experimental) setting this facet to 'true' allows 'ask' to process targets concurrently, using the global thread-count preference as the splitting threshold; setting it to an integer sets the splitting threshold explicitly, so target collections at or below that size run sequentially. If omitted or set to false, targets are processed sequentially. 
  	
 #### Definition
 
@@ -668,7 +666,6 @@ write "Average duration: " + mean(durations) + " ms";
 ### betad 
 #### Facets 
   
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`outputs`** (list): The list of output variables to analyse  
 * **`report`** (string): The path to the file where the Betad report will be written  
 * **`sampling`** (an identifier): The SAMPLING method to build parameters sets that must be factorial based to some extends - available are: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
@@ -873,9 +870,11 @@ Allows to define a category of parameters that will serve to group parameters in
 * `axes` (rgb): the axis color
 * `background` (rgb): the background color
 * `color` (rgb): Text color
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `flat` (bool): Whether or not to draw 'flat' histograms. Defaut value is true
 * `gap` (float): minimum gap between bars (in proportion)
 * `include_init` (bool): Whether or not to record the chart data during initialization. The default value is true
+* `kind` (an identifier), takes values in: {xy, scatter, histogram, series, pie, radar, heatmap, box_whisker}: the kind of chart. To choose among histogram, scatter, series, xy, pie, radar, heatmap or box_whisker. The difference between series and xy is that the former adds an implicit x-axis that refers to the numbers of cycles, while the latter considers the first declaration of data to be its x-axis.
 * `label_background_color` (rgb): Color of the label background (for Pie chart)
 * `label_font` (any type in [string, font]): Label font face. Either the name of a font face or a font
 * `label_text_color` (rgb): Color of the label text (for Pie chart)
@@ -883,17 +882,17 @@ Allows to define a category of parameters that will serve to group parameters in
 * `legend_orientation` (an identifier), takes values in: {default, horizontal, vertical}: Orientation of the legend: default, horizontal or vertical. When explicitly set with the default series_label_position, uses the chart legend instead of the histogram's default x-axis labels.
 * `lines` (bool): Whether or not to draw the XY grid lines in the background (even when no tick unit/lines have been defined). Default is true
 * `memorize` (bool): Whether or not to keep the values in memory (in order to produce a csv file, for instance). The default value is true
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer.
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `quality` (any type in [float, int]): Raster scale for this chart only, between 0.1 and 2.0 inclusive: 1 is native device resolution, 2 supersamples, and values below 1 reduce resolution for speed. Evaluated at initialization. If omitted, uses the Chart raster scale preference. Applies to Java2D, OpenGL and OpenGL4; fonts and logical layout are unchanged. Raster memory limits still apply.
 * `reverse_axes` (bool): reverse X and Y axis (for example to get horizental bar charts
 * `series_label_position` (an identifier), takes values in: {default, none, legend, onchart, yaxis, xaxis, left, right, top, bottom}: Position of the legend: default (best guess), none, legend, onchart, xaxis (for category plots) or yaxis (uses the first serie name). 'left', 'right', 'top' and 'bottom' can also be used to force the position of the legend (default is bottom).
-* `size` (point): the layer resize factor: {1,1} refers to the original size whereas {0.5,0.5} divides by 2 the height and the width of the layer. In case of a 3D layer, a 3D point can be used (note that {1,1} is equivalent to {1,1,0}, so a resize of a layer containing 3D objects with a 2D points will remove the elevation)
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention.
 * `style` (an identifier), takes values in: {line, area, bar, dot, step, spline, stack, 3d, ring, exploded, default}: The sub-style style, also default style for the series.
 * `tick_font` (any type in [string, font]): Tick font face. Either the name of a font face or a font. When used for a series chart, it will set the font of values on the axes, but When used with a pie, it will modify the font of messages associated to each pie section.
 * `tick_line_color` (rgb): the tick lines color
 * `title_font` (any type in [string, font]): Title font face. Either the name of a font face or a font
 * `title_visible` (bool): chart title visible
 * `transparency` (float): the transparency level of the layer (between 0 -- opaque -- and 1 -- fully transparent)
-* `type` (an identifier), takes values in: {xy, scatter, histogram, series, pie, radar, heatmap, box_whisker}: the type of chart. It could be histogram, series, xy, pie, radar, heatmap or box whisker. The difference between series and xy is that the former adds an implicit x-axis that refers to the numbers of cycles, while the latter considers the first declaration of data to be its x-axis.
 * `visible` (bool): Defines whether this layer is visible or not
 * `x_label` (string): the title for the X axis
 * `x_log_scale` (bool): use Log Scale for X axis
@@ -1070,7 +1069,7 @@ conscious_contagion emotion_detected:fear emotion_created:fearConfirmed charisma
 * `new_uncertainty` (predicate): The uncertainty that will be added
 * `obligation` (predicate): The mandatory obligation
 * `obligations` (list): The mandatory obligations
-* `parallel` (any type in [bool, int]): setting this facet to 'true' will allow 'perceive' to use concurrency with a parallel_bdi architecture; setting it to an integer will set the threshold under which they will be run sequentially (the default is initially 20, but can be fixed in the preferences). This facet is true by default.
+* `parallel` (any type in [bool, int]): setting this facet to 'true' allows 'perceive' to run concurrently with a parallel_bdi architecture; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. This facet is true by default.
 * `remove_belief` (predicate): The belief that will be removed
 * `remove_beliefs` (list): The belief that will be removed
 * `remove_desire` (predicate): The desire that will be removed
@@ -1117,15 +1116,14 @@ coping emotion: new_emotion("fear") when: flip(0.5) new_desire: new_predicate("t
 #### Facets 
 
 * `species` (any type in [species, agent]), (omissible) : the species of the agents to be created. In the case of simulations, the name 'simulation', which represents the current instance of simulation, can also be used as a proxy to their species
-* `as` (species): optionally indicates a species into which to cast the created agents.
-* `from` (any type): a geometry, a container of geometries, a string (the path of a file), a file (shapefile, a .csv, a .asc or a OSM file) or a container returned by a request to a database
+* `from` (any type): a geometry, a container of geometries, a string (the path of a file), a file (shapefile, a .csv, a .asc or a OSM file), or a dataframe such as one returned by a database query. For a dataframe, initialization arguments name columns, rather than providing attribute values.
 * `number` (int): the number of agents to create
-* `returns` (a new identifier): a new temporary variable name containing the list of created agents (a list, even if only one agent has been created)
+* `returns` (a new identifier): a new temporary variable name containing the list of created agents (a list, even if only one agent has been created). A species name or an expression of type species<agent_type> both produce a list<agent_type>.
 * `with` (map): an expression that evaluates to a map, for each pair the key is a species attribute and the value the assigned value 
  	
 #### Definition
 
-Allows an agent to create one or more agents of a given `species`. Agents can be created with explicit initial attribute values, from a file (shapefile, .csv, .asc, OSM), from a set of geometries, or from a database query result. When the species is known at compile time, the preferred form is the functional notation `species_name(attribute: value, ...)` rather than the `create` statement with a `with:` facet.
+Allows an agent to create one or more agents of a given `species`. Agents can be created with explicit initial attribute values, from a file (shapefile, .csv, .asc, OSM), from a set of geometries, or from a database query result. When the species is known at compile time, the preferred form is the functional notation `species_name(attribute: value, ...)` rather than the `create` statement with a `with:` facet. An experiment declared by an imported comodel can also be created inside an experiment of the model that imports it. This creates an experiment agent in the host experiment's comodel population and immediately initializes that agent and its initial simulation, using the host simulation's topology. The child is not a second top-level GAMA experiment: it does not replace the current experiment or launch an independent GAMA run. This permission applies only to experiments declared by a model directly imported by the host model; it does not grant access to experiments in unrelated models.
 
 #### Usages
 
@@ -1177,6 +1175,23 @@ create species_of(self) from: [square(4), circle(4)]; // 2 agents created
 create species(self) number: rnd(4) returns: children {
     location <- myself.location + {rnd(2), rnd(2)}; // position near parent
     parent <- myself;                               // back-reference to creator
+}
+```
+
+
+* Creating an experiment defined by an imported comodel from the host experiment's `init`. The alias identifies the imported model, and `Simple` is the experiment declared in that model. `returns:` holds a list of created experiment agents (also a list when there is only one); use that reference to interact with them. Creation registers the child with the current experiment and immediately initializes its agent, initial simulation, and outputs. The child is not a separately loaded top-level experiment, and this does not allow creating an experiment from an unrelated model.
+
+``` 
+model batchtests
+import "explorationBatches.gaml" as exploration
+
+experiment Batchtests type: gui {
+    init {
+        create exploration.Simple returns: child_experiments;
+        ask child_experiments {
+            write "Created a comodel experiment";
+        }
+    }
 }
 ```
 
@@ -1361,10 +1376,9 @@ diffuse var: phero on: cells proportion: 1/9 radius: 1;
 * `keystone` (container): Set the position of the 4 corners of your screen ([topLeft,topRight,botLeft,botRight]), in (x,y) coordinate ( the (0,0) position is the top left corner, while the (1,1) position is the bottom right corner). The default value is : [{0,0},{1,0},{0,1},{1,1}]
 * `light` (bool): Allows to enable/disable the light at once. Default is true
 * `locked` (bool): Allows to lock/unlock a 2D display when it opens. For 3D displays please use the `camera` statement
-* `orthographic_projection` (bool): Allows to enable/disable the orthographic projection. Default can be configured in __PREFS__
+* `map_order` (bool): In OpenGL displays, draw world layers and drawings in traversal order instead of using 3D depth. Intended for flat maps: later drawings cover earlier drawings regardless of elevation. Overrides the OpenGL map-order preference; defaults to that preference, initially false.
 * `parent` (an identifier): Declares that this display inherits its layers and attributes from the parent display named as the argument. Expects the identifier of the parent display or a string if the name of the parent contains spaces
 * `refresh` (bool): Indicates the condition under which this output should be refreshed (default is true)
-* `show_fps` (bool): Allows to enable/disable the drawing of the number of frames per second
 * `title` (string): the title of the display, which will be shown in the UI. If not specified, the identifier of the display will be used
 * `toolbar` (any type in [bool, rgb]): Indicates whether the top toolbar of the display view should be initially visible or not. If a color is passed, then the background of the toolbar takes this color
 * `type` (an identifier): Allows to use either Java2D (for planar models) or OpenGL (for 3D models) as the rendering subsystem
@@ -1412,14 +1426,14 @@ display gridWithElevationTriangulated type: opengl {
   
 * **`species`** (species), (omissible) : the species of the agents in the grid
 * `border` (rgb): the color to draw lines (borders of cells)
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `elevation` (any type in [matrix, float, int, bool]): Allows to specify the elevation of each cell, if any. Can be a matrix of float (provided it has the same size than the grid), an int or float variable of the grid species, or simply true (in which case, the variable called 'grid_value' is used to compute the elevation of each cell)
 * `grayscale` (bool): if true, givse a grey value to each polygon depending on its elevation (false by default)
-* `hexagonal` (bool): 
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer. In case of negative value OpenGl will position the layer out of the environment.
-* `refresh` (bool): (openGL only) specify whether the display of the species is refreshed. (true by default, usefull in case of agents that do not move)
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `refresh` (bool): In OpenGL displays, refresh: false retains the layer's drawings instead of rebuilding them each step. The drawings are built when the layer first becomes visible and rebuilt once each time it is shown after being hidden. Explicit display redraws can also rebuild them. Java2D continues to redraw layers. Defaults to true.
 * `rotate` (float): Defines the angle of rotation of this layer, in degrees, around the z-axis.
 * `selectable` (bool): Indicates whether the agents present on this layer are selectable by the user. Default is true
-* `size` (point): extent of the layer in the screen from its position. Coordinates in [0,1[ are treated as percentages of the total surface, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Like in 'position', an elevation can be provided with the z coordinate, allowing to scale the layer in the 3 directions
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention.
 * `smooth` (bool): Applies a simple convolution (box filter) to smooth out the terrain produced by this field. Does not change the values of course.
 * `text` (bool): specify whether the attribute used to compute the elevation is displayed on each cells (false by default)
 * `texture` (file): Either file  containing the texture image to be applied on the grid or, if not specified, the use of the image composed by the colors of the cells
@@ -1467,10 +1481,7 @@ display my_display {
 
 ### do 
 #### Facets 
-
-* `__function__` (any type): 
-* `__name__` (a label): 
-* `__target__` (any type):  
+ 
  	
 #### Definition
 
@@ -1559,17 +1570,17 @@ A simple definition of a rule (set of statements which execution depend on a con
 * `at` (point): location where the shape/text/icon is drawn
 * `begin_arrow` (any type in [int, float]): the size of the arrow, located at the beginning of the drawn geometry
 * `border` (any type in [rgb, bool]): if used with a color, represents the color of the geometry border. If set to false, expresses that no border should be drawn. If not set, the borders will be drawn using the color of the geometry.
-* `color` (any type in [rgb, container]): the color to use to display the object. In case of images, will try to colorize it. You can also pass a list of colors : in that case, each color will be matched to its corresponding vertex.
+* `color` (any type in [rgb, container]): The color used to display the object. Text accepts #adaptive to choose black or white from the rendered pixels beneath it; this is opt-in, not the default, and adds a scene readback in OpenGL. In case of images, will try to colorize it. You can also pass a list of colors: each color will be matched to its corresponding vertex.
 * `depth` (float): (only if the display type is opengl) Add an artificial depth to the geometry previously defined (a line becomes a plan, a circle becomes a cylinder, a square becomes a cube, a polygon becomes a polyhedron with height equal to the depth value). Note: This only works if the geometry is not a point
 * `end_arrow` (any type in [int, float]): the size of the arrow, located at the end of the drawn geometry
 * `font` (any type in [font, string]): the font used to draw the text, if any. Applying this facet to geometries or images has no effect. You can construct here your font with the operator "font". ex : font:font("Helvetica", 20 , #plain)
-* `lighted` (bool): Whether the object should be lighted or not (only applicable in the context of opengl displays)
+* `lighted` (bool): Whether the object should be lighted or not (only applicable in OpenGL displays). Defaults to false for lines without depth, including their arrowheads, and true for other geometries. An explicit value overrides this default.
 * `perspective` (bool): Whether to render the text in perspective or facing the user. Default is in perspective.
 * `precision` (float): (only if the display type is opengl and only for text drawing) controls the accuracy with which curves are rendered in glyphs. Between 0 and 1, the default is 0.1. Smaller values will output much more faithful curves but can be considerably slower, so it is better if they concern text that does not change and can be drawn inside layers marked as 'refresh: false'
 * `rotate` (any type in [float, int, pair]): orientation of the shape/text/icon; can be either an int/float (angle) or a pair float::point (angle::rotation axis). The rotation axis, when expressed as an angle, is by defaut {0,0,1}
 * `size` (any type in [float, point]): Size of the shape/icon/image to draw, expressed as a bounding box (width, height, depth; if expressed as a float, represents the box as a cube). Does not apply to texts: use a font with the required size instead
 * `texture` (any type): the texture(s) that should be applied to the geometry. Either a path to a file or a list of paths
-* `width` (float): The width in point units (not world units) to use in OpenGL displays for line-based geometries and for the borders or wireframes of arbitrary shapes. This value is passed directly to the underlying OpenGL line width setting, so the effective rendering depends on the capabilities of the current GPU and driver. The default value is set by the preference found in Displays>OpenGL Rendering Properties
+* `width` (float): The width in screen pixels (not world units) for line-based geometries and for the borders or wireframes of arbitrary shapes in Java2D and OpenGL displays. It does not change with world zoom. In OpenGL, this value is passed directly to the underlying line width setting, so the effective rendering depends on the capabilities of the current GPU and driver. The default value is set by the preference found in Displays>OpenGL Rendering Properties
 * `wireframe` (bool): a condition specifying whether to draw the geometry in wireframe or not 
  	
 #### Definition
@@ -1838,7 +1849,7 @@ error 'This is an error raised by ' + self;
   
 * **`trigger`** (string), (omissible) : The trigger: #key_listener or #mouse_listener for generic input; a mouse-event constant, a keyboard-event constant, a single character, or an explicit keyboard combination such as 'ctrl+shift+a', 'alt+arrow_up', #ctrl + 'a', or #cmd + '+' + #enter. Keyboard constants include #arrow_down, #arrow_up, #arrow_left, #arrow_right, #escape, #tab, #enter, #page_up, #page_down, #ctrl, #cmd, #shift and #alt. Mouse constants include #mouse_up, #mouse_down, #mouse_click, #mouse_move, #mouse_exit, #mouse_enter, #mouse_menu and #mouse_drag.
 * `action` (26): The identifier of the action to be executed in the context of the simulation. This action needs to be defined in 'global' or in the current experiment, without any arguments. The location of the mouse in the world can be retrieved in this action with the pseudo-constant #user_location
-* `type` (string): Type of device used to generate events. Defaults to 'default', which encompasses keyboard and mouse 
+* `device` (string): The device used to generate events. Defaults to 'default', which encompasses keyboard and mouse 
  	
 #### Definition
 
@@ -1964,19 +1975,16 @@ state s_init initial: true {
 #### Facets 
   
 * **`name`** (a label), (omissible) : identifier of the experiment  
-* **`title`** (string):   
 * **`type`** (a label): The type of the experiment: `gui`, `batch`, `test`, etc.
 * `autorun` (bool): Whether this experiment should be run automatically when launched (false by default)
 * `benchmark` (bool): If true, make GAMA record the number of invocations and running time of the statements and operators of the simulations launched in this experiment. The results are automatically saved in a csv file in a folder called 'benchmarks' when the experiment is closed
-* `control` (an identifier): the control architecture used for defining the behavior of the experiment
+* `group_parameter_sets` (bool): For batch experiments, whether to group simulations from different parameter sets for evaluation (true by default, including in headless mode). Evaluated once when evaluation starts. false processes one parameter set at a time. Grouping changes when experiment behaviors and outputs are stepped and may change optimization behavior. The parallel facet independently limits the number of concurrent simulations.
 * `keep_seed` (bool): Allows to keep the same seed between simulations. Mainly useful for batch experiments
 * `keep_simulations` (bool): In the case of a batch experiment, specifies whether or not the simulations should be kept in memory for further analysis or immediately discarded with only their fitness kept in memory
-* `parallel` (any type in [bool, int]): When set to true, use multiple threads to run its simulations. Setting it to n will set the numbers of threads to use
+* `parallel` (any type in [bool, int]): Controls how many simulations of this experiment can step concurrently. If omitted or false, simulations run sequentially. true uses the configured thread count; a positive integer sets the maximum number of concurrent simulations. Headless non-batch experiments remain sequential.
 * `parent` (an identifier): the parent experiment (in case of inheritance between experiments)
 * `record` (bool): Cannot be used in batch experiments. Whether the simulations run by this experiment are recorded so that they be run backward. Boolean expression expected, which will be evaluated by simulations at each cycle, so that the recording can occur based on specific conditions (for instance 'every(10#cycles)'). A value of 'true' will record each step.
 * `repeat` (int): In the case of a batch experiment, expresses hom many times the simulations must be repeated
-* `schedules` (container): A container of agents (a species, a dynamic list, or a combination of species and containers) , which represents which agents will be actually scheduled when the population is scheduled for execution. For instance, 'species a schedules: (10 among a)' will result in a population that schedules only 10 of its own agents every cycle. 'species b schedules: []' will prevent the agents of 'b' to be scheduled. Note that the scope of agents covered here can be larger than the population, which allows to build complex scheduling controls; for instance, defining 'global schedules: [] {...} species b schedules: []; species c schedules: b + world; ' allows to simulate a model where the agents of b are scheduled first, followed by the world, without even having to create an instance of c.
-* `skills` (list): the skills attached to the experiment
 * `until` (bool): In the case of a batch experiment, an expression that will be evaluated to know when a simulation should be terminated
 * `virtual` (bool): Whether the experiment is virtual (cannot be instantiated, but only used as a parent, false by default) 
  	
@@ -2000,8 +2008,7 @@ Declaration of a particular type of agent that can manage simulations. If the ex
 
 ### exploration 
 #### Facets 
-  
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only
+
 * `factorial` (int): The number of slice (value) applied to each parameter to build the factorial experimental plan.
 * `from` (string): a path to a file where each lines correspond to one parameter set and each colon a parameter
 * `inner_iter` (int): The number of inner iterations for Latin Hypercube Sampling (ESE), 100 by default
@@ -2140,8 +2147,7 @@ focus_on my_species(0);
 
 ### genetic 
 #### Facets 
-  
-* **`name`** (an identifier), (omissible) : The name of this method. For internal use only
+
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `crossover_prob` (float): crossover probability between two individual solutions
 * `improve_sol` (bool): if true, use a hill climbing algorithm to improve the solutions at each generation
@@ -2185,8 +2191,29 @@ method genetic maximize: food_gathered pop_dim: 5 crossover_prob: 0.7 mutation_p
 
 
 
-### global
-See: [species](#species)
+### global 
+#### Facets 
+  
+* **`name`** (an identifier), (omissible) : the identifier of the species
+* `control` (skill): defines the architecture of the species (e.g. fsm...)
+* `edge_species` (species): In the case of a species defining a graph topology for its instances (nodes of the graph), specifies the species to use for representing the edges
+* `frequency` (int): The execution frequency of the species (default value: 1). For instance, if frequency is set to 10, the population of agents will be executed only every 10 cycles.
+* `mirrors` (any type in [list, species]): The species this species is mirroring. The population of this current species will be dependent of that of the species mirrored (i.e. agents creation and death are entirely taken in charge by GAMA with respect to the demographics of the species mirrored). In addition, this species is provided with an attribute called 'target', which allows each agent to know which agent of the mirrored species it is representing.
+* `parallel` (any type in [bool, int]): Setting this facet to 'true' enables concurrent scheduling for this species; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. If omitted, agents are scheduled sequentially. Use this model-level facet to control reproducibility and parallel execution.
+* `parent` (species): the parent class (inheritance)
+* `schedules` (container): A container of agents (a species, a dynamic list, or a combination of species and containers) , which represents which agents will be actually scheduled when the population is scheduled for execution. Note that the world (or the simulation) is *always* scheduled first, so there is no need to explicitly mention it. Doing so would result in a runtime error. For instance, 'species a schedules: (10 among a)' will result in a population that schedules only 10 of its own agents every cycle. 'species b schedules: []' will prevent the agents of 'b' to be scheduled. Note that the scope of agents covered here can be larger than the population, which allows to build complex scheduling controls; for instance, defining 'global schedules: [] {...} species b schedules: []; species c schedules: b; ' allows to simulate a model where only the world and the agents of b are scheduled, without even having to create an instance of c.
+* `skills` (list): The list of skills that will be made available to the instances of this species. Each new skill provides attributes and actions that will be added to the ones defined in this species
+* `topology` (topology): The topology of the population of agents defined by this species. In case of nested species, it can for example be the shape of the macro-agent. In case of grid or graph species, the topology is automatically computed and cannot be redefined
+* `torus` (bool): is the topology toric (defaut: false). Needs to be defined on the global species. Applies to: global.
+* `virtual` (bool): whether the species is virtual (cannot be instantiated, but only used as a parent) (false by default)
+Shared definition and examples: [species](#species)
+
+
+#### Embedments
+
+* The `global` statement is of type: **Species**
+* The `global` statement can be embedded into: Model, Environment, Species, 
+* The `global` statement embeds statements: 
 
 ----
 
@@ -2199,18 +2226,20 @@ See: [species](#species)
 * `name` (a label), (omissible) : the human readable title of the graphics
 * `background` (rgb): the background color of the layer. Default is none
 * `border` (rgb): Color to apply to the border of the rectangular shape of the layer. Default is none
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `fading` (bool): Used in conjunction with 'trace:', allows to apply a fading effect to the previous traces. Default is false
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer. In case of negative value OpenGl will position the layer out of the environment.
-* `refresh` (bool): (openGL only) specify whether the display of the species is refreshed. (true by default, usefull in case of agents that do not move)
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `referential` (string): The coordinate system of draw contents, independently of layer placement. In #screen, at: and rectangular size: use the layer's dimensions as their reference, fractions below 1 and logical pixels from 1; geometric lengths are pixels and #px is 1. In #world, contents use model units. A screen overlay fits world contents uniformly into its frame from the upper-left corner; screen graphics scale them independently along X and Y. Neither clips overflowing drawings. Font sizes keep their nominal typographic meaning in both modes. Graphics and overlays inherit coordinates, including its default; screen contents require screen placement.
+* `refresh` (bool): In OpenGL displays, refresh: false retains the layer's drawings instead of rebuilding them each step. The drawings are built when the layer first becomes visible and rebuilt once each time it is shown after being hidden. Explicit display redraws can also rebuild them. Java2D continues to redraw layers. Defaults to true.
 * `rotate` (float): Defines the angle of rotation of this layer, in degrees, around the z-axis.
-* `size` (point): extent of the layer in the screen from its position. Coordinates in [0,1[ are treated as percentages of the total surface, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Like in 'position', an elevation can be provided with the z coordinate, allowing to scale the layer in the 3 directions
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention.
 * `trace` (any type in [bool, int]): Allows to aggregate the visualization at each timestep on the display. Default is false. If set to an int value, only the last n-th steps will be visualized. If set to true, no limit of timesteps is applied.
 * `transparency` (float): the transparency level of the layer (between 0 -- opaque -- and 1 -- fully transparent)
 * `visible` (bool): Defines whether this layer is visible or not 
  	
 #### Definition
 
-`graphics` allows the modeler to freely draw shapes/geometries/texts without having to define a species. It works exactly like a species [Aspect161 aspect]: the draw statement can be used in the same way.
+`graphics` is a free drawing layer, conceptually the aspect of the world: it draws geometry, images and text without requiring a species. Like a species [Aspect161 aspect], it contains draw statements. Its default coordinates: #world is appropriate for the world's appearance and spatial annotations: positions and lengths use model units and drawings follow the camera. For viewer information such as a title, legend or status panel, explicitly use coordinates: #screen: the layer stays attached to the viewport and its contents use screen coordinates by default, like an overlay. A graphics layer is not inherently an overlay; choose its coordinate mode according to whether the drawings belong to the world or the display. Several named screen graphics layers can organize separate information panels. The optional referential: facet selects the drawing contents independently of the layer frame.
 
 #### Usages
 
@@ -2239,8 +2268,40 @@ display my_display {
 
 
 
-### grid
-See: [species](#species)
+### grid 
+#### Facets 
+  
+* **`name`** (an identifier), (omissible) : the identifier of the species
+* `cell_height` (float): (grid only), the height of the cells of the grid Applies to: grid. Cannot be combined with: height, file, files. Requires: cell_width.
+* `cell_width` (float): (grid only), the width of the cells of the grid Applies to: grid. Cannot be combined with: width, file, files. Requires: cell_height.
+* `control` (skill): defines the architecture of the species (e.g. fsm...)
+* `edge_species` (species): In the case of a species defining a graph topology for its instances (nodes of the graph), specifies the species to use for representing the edges
+* `file` (file): (grid only), a bitmap file that will be loaded at runtime so that the value of each pixel can be assigned to the attribute 'grid_value' Applies to: grid. Cannot be combined with: files, width, height, cell_width, cell_height.
+* `files` (list): (grid only), a list of bitmap file that will be loaded at runtime so that the value of each pixel of each file can be assigned to the attribute 'bands' Applies to: grid. Cannot be combined with: width, height, cell_width, cell_height, file.
+* `frequency` (int): The execution frequency of the species (default value: 1). For instance, if frequency is set to 10, the population of agents will be executed only every 10 cycles.
+* `height` (int): (grid only),  the height of the grid (in terms of agent number) Applies to: grid. Cannot be combined with: cell_height, file, files.
+* `horizontal_orientation` (bool): (hexagonal grid only),(true by default). Allows use a hexagonal grid with a horizontal or vertical orientation. Applies to: grid.
+* `mirrors` (any type in [list, species]): The species this species is mirroring. The population of this current species will be dependent of that of the species mirrored (i.e. agents creation and death are entirely taken in charge by GAMA with respect to the demographics of the species mirrored). In addition, this species is provided with an attribute called 'target', which allows each agent to know which agent of the mirrored species it is representing.
+* `neighbors` (int): (grid only), the chosen neighborhood (4, 6 or 8) Applies to: grid.
+* `optimizer` (string): (grid only),("A*" by default). Allows to specify the algorithm for the shortest path computation ("BF", "Dijkstra", "A*" or "JPS*" Applies to: grid.
+* `parallel` (any type in [bool, int]): Setting this facet to 'true' enables concurrent scheduling for this species; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. If omitted, agents are scheduled sequentially. Use this model-level facet to control reproducibility and parallel execution.
+* `parent` (species): the parent class (inheritance)
+* `schedules` (container): A container of agents (a species, a dynamic list, or a combination of species and containers) , which represents which agents will be actually scheduled when the population is scheduled for execution. Note that the world (or the simulation) is *always* scheduled first, so there is no need to explicitly mention it. Doing so would result in a runtime error. For instance, 'species a schedules: (10 among a)' will result in a population that schedules only 10 of its own agents every cycle. 'species b schedules: []' will prevent the agents of 'b' to be scheduled. Note that the scope of agents covered here can be larger than the population, which allows to build complex scheduling controls; for instance, defining 'global schedules: [] {...} species b schedules: []; species c schedules: b; ' allows to simulate a model where only the world and the agents of b are scheduled, without even having to create an instance of c.
+* `skills` (list): The list of skills that will be made available to the instances of this species. Each new skill provides attributes and actions that will be added to the ones defined in this species
+* `topology` (topology): The topology of the population of agents defined by this species. In case of nested species, it can for example be the shape of the macro-agent. In case of grid or graph species, the topology is automatically computed and cannot be redefined
+* `use_individual_shapes` (bool): (grid only),(true by default). Allows to specify whether or not the agents of the grid will have distinct geometries. If set to false, they will all have simpler proxy geometries Applies to: grid.
+* `use_neighbors_cache` (bool): (grid only),(true by default). Allows to turn on or off the use of the neighbors cache used for grids. Note that if a diffusion of variable occurs, GAMA will emit a warning and automatically switch to a caching version Applies to: grid.
+* `use_regular_agents` (bool): (grid only),(true by default). Allows to specify if the agents of the grid are regular agents (like those of any other species) or minimal ones (which can't have sub-populations, can't inherit from a regular species, etc.) Applies to: grid.
+* `virtual` (bool): whether the species is virtual (cannot be instantiated, but only used as a parent) (false by default)
+* `width` (int): (grid only), the width of the grid (in terms of agent number) Applies to: grid. Cannot be combined with: cell_width, file, files.
+Shared definition and examples: [species](#species)
+
+
+#### Embedments
+
+* The `grid` statement is of type: **Species**
+* The `grid` statement can be embedded into: Model, Environment, Species, 
+* The `grid` statement embeds statements: 
 
 ----
 
@@ -2280,8 +2341,7 @@ highlight my_species(0) color: #blue;
 
 ### hill_climbing 
 #### Facets 
-  
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only
+
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
 * `iter_max` (int): number of iterations. this number corresponds to the number of "moves" in the parameter space. For each move, the algorithm will test the whole neighborhood of the current solution, each neighbor corresponding to a particular set of parameters and thus to a run. Thus, there can be several runs per iteration (maximum: 2^(number of parameters)).
@@ -2409,7 +2469,6 @@ See: [reflex](#reflex)
 * **`name`** (any type), (omissible) : the identifier of the inspector
 * `attributes` (list): the list of attributes to inspect. A list that can contain strings or pair<string,type>, or a mix of them. These can be variables of the species, but also attributes present in the attributes table of the agent. The type is necessary in that case
 * `refresh` (bool): Indicates the condition under which this output should be refreshed (default is true)
-* `type` (an identifier), takes values in: {agent, table}: the way to inspect agents: in a table, or a set of inspectors
 * `value` (any type): the set of agents to inspect, could be a species, a list of agents or an agent 
  	
 #### Definition
@@ -2455,7 +2514,7 @@ See: [do](#do)
 * `lifetime` (int): the lifetime value of the mental state created
 * `new_obligation` (predicate): The predicate that will be added as an obligation
 * `new_obligations` (list): The list of predicates that will be added as obligations
-* `parallel` (any type in [bool, int]): setting this facet to 'true' will allow 'perceive' to use concurrency with a parallel_bdi architecture; setting it to an integer will set the threshold under which they will be run sequentially (the default is initially 20, but can be fixed in the preferences). This facet is true by default.
+* `parallel` (any type in [bool, int]): setting this facet to 'true' allows 'perceive' to run concurrently with a parallel_bdi architecture; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. This facet is true by default.
 * `strength` (any type in [float, int]): The stregth of the mental state created
 * `threshold` (float): Threshold linked to the obedience value.
 * `when` (bool):  
@@ -2559,11 +2618,11 @@ Declaration and initialization of a temporary variable. Lists and maps declared 
 * `direction` (point): the direction of the light (only for direction and spot light). (default value : {0.5,0.5,-1})
 * `dynamic` (bool): specify if the parameters of the light need to be updated every cycle or treated as constants. (default value : true).
 * `intensity` (any type in [int, rgb]): an int / rgb / rgba value to specify either the color+intensity of the light or simply its intensity. (default value if not specified can be set in the __PREFS__. If not, it is equal to: (160,160,160,255) ).
+* `kind` (string): the kind of light to create. A value among {#point, #direction, #spot}
 * `linear_attenuation` (float): the linear attenuation of the positionnal light. (default value : 0)
 * `location` (point): the location of the light (only for point and spot light) in model coordinates. Default is {0,0,20}
 * `quadratic_attenuation` (float): the quadratic attenuation of the positionnal light. (default value : 0)
-* `show` (bool): If true, draws the light source. (default value if not specified : false).
-* `type` (string): the type of light to create. A value among {#point, #direction, #spot} 
+* `show` (bool): If true, draws the light source. (default value if not specified : false). 
  	
 #### Definition
 
@@ -2597,12 +2656,12 @@ light 'point2' type: #point direction:{1,1,-1} color:255 draw:true dynamic: fals
 #### Facets 
 
 * `name` (a new identifier), (omissible) : a temporary variable name
-* `from` (any type in [int, float]): an int or float expression that represents the lower bound of the loop
-* `over` (any type in [container, point]): a list, point, matrix or map expression
+* `from` (any type in [int, float]): an int or float expression that represents the lower bound of the loop Cannot be combined with: over, while, times. Requires: to.
+* `over` (any type in [container, point]): a list, point, matrix or map expression Cannot be combined with: while, from, to, times.
 * `step` (any type in [int, float]): an int or float expression that represents the incrementation of the loop
-* `times` (int): an int expression
-* `to` (any type in [int, float]): an int or float expression that represents the higher bound of the loop
-* `while` (bool): a boolean expression 
+* `times` (int): an int expression Cannot be combined with: over, while, from, to.
+* `to` (any type in [int, float]): an int or float expression that represents the higher bound of the loop Cannot be combined with: over, while, times. Requires: from.
+* `while` (bool): a boolean expression Cannot be combined with: from, to, over, times. 
  	
 #### Definition
 
@@ -2774,13 +2833,14 @@ See: [match](#match)
 * `above` (float): Can be used to specify a 'minimal' value under which the render will not render the cells with this value
 * `border` (rgb): the color to draw lines (borders of cells)
 * `color` (any type in [rgb, container, map]): displays the field using the given color or colors. When a simple color is provided, paints each cell with this color, with a brightness depending on the value of the cell.When a list of colors is provided, they are used in a cyclic manner to color each cell, independently from their value. When this list is casted to a `palette` (using the corresponding operator), it is used to color each cell based on its value (with interpolation between the colors). When a `gradient` (see the corresponding operator) is passed, the interpolation between the two extreme colors is computed by GAMA.When a `scale` (see the corresponding operator) is passed, cells are colored depending on where their value fits in the scale, with no interpolation
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `grayscale` (bool): if true, paints each cell with a value of grey depending on its value. Supersedes 'color' if it is defined (it is actually equivalent to passing '#gray' to `color:`). False by default
 * `no_data` (float): Can be used to specify a 'no_data' value, forcing the renderer to not render the cells with this value. If not specified, that value will be searched in the field to display
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer.
-* `refresh` (bool): (openGL only) specify whether the display of the species is refreshed. (true by default, but should be deactivated if the field is static)
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `refresh` (bool): In OpenGL displays, refresh: false retains the layer's drawings instead of rebuilding them each step. The drawings are built when the layer first becomes visible and rebuilt once each time it is shown after being hidden. Explicit display redraws can also rebuild them. Java2D continues to redraw layers. Defaults to true.
 * `rotate` (float): Defines the angle of rotation of this layer, in degrees, around the z-axis.
 * `scale` (float): Represents the z-scaling factor, which allows to scale all values of the field.
-* `size` (any type in [point, float]): Represents the extent of the layer in the screen from its position. Coordinates in [0,1[ are treated as percentages of the total surface, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Like in 'position', an elevation can be provided with the z coordinate, allowing to scale the layer in the 3 directions. This latter possibility allows to limit the height of the field. If only a flat value is provided, it is considered implicitly as the z maximal amplitude (or z scaling factor if < 1)
+* `size` (any type in [point, float]): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention. A scalar size affects only the Z amplitude (or Z scaling factor if below 1); XY keeps the default full extent.
 * `smooth` (any type in [bool, int]): Applies a simple convolution (box filter) to smooth out the terrain produced by this field. If true, one pass is done with a simple 3x3 kernel. Otherwise, the user can specify the number of successive passes (up to 4). Specifying 0 is equivalent to passing false
 * `text` (bool): specify whether the value that represents the elevation is displayed on each cell (false by default)
 * `texture` (file): A file  containing the texture image to be applied to the field. If not specified, the field will be displayed either in color or grayscale, depending on the other facets. Supersedes both `grayscale` and `color`
@@ -2886,7 +2946,6 @@ monitor "nb preys" value: length(prey as list) refresh_every: 5;
 ### morris 
 #### Facets 
   
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`outputs`** (list): The list of output variables to analyze through morris method  
 * **`report`** (string): The path to the file where the Morris report will be written
 * `csv` (string): The path of morris sample .csv file. If don't use, automatic morris SAMPLING will be perform and saved in the corresponding file
@@ -2990,22 +3049,43 @@ experiment exp_name type: gui {
 ### overlay 
 #### Facets 
 
-* `background` (rgb): the background color of the overlay displayed inside the view (the bottom overlay remains black)
+* `background` (rgb): The background color of the overlay displayed inside the view. Its alpha is preserved and combined with the layer transparency. Nil by default, so only its contents are drawn (the bottom overlay remains black).
 * `border` (rgb): Color to apply to the border of the rectangular shape of the overlay. Nil by default
 * `color` (any type in [list, rgb]): the color(s) used to display the expressions given in the 'left', 'center' and 'right' facets
-* `position` (point): position of the upper-left corner of the overlay in the view (whatever the display type, 2D or 3D). Each coordinate is interpreted independently: if expressed in pixels (e.g. {10#px, 20#px}), it is a number of pixels of the view; otherwise, a value in [-1,1] is a fraction of the view (e.g. {0.5,0.5} refers to the middle of the view) and a value outside this range is in model units (considering that the model occupies the entire view). Negative coordinates are counted from the right (resp. bottom) border of the view (e.g. {-110#px, 10#px} places the overlay 110 pixels from the right border). The position is {0,0} by default.
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `referential` (string): The coordinate system of draw contents, independently of layer placement. In #screen, at: and rectangular size: use the layer's dimensions as their reference, fractions below 1 and logical pixels from 1; geometric lengths are pixels and #px is 1. In #world, contents use model units. A screen overlay fits world contents uniformly into its frame from the upper-left corner; screen graphics scale them independently along X and Y. Neither clips overflowing drawings. Font sizes keep their nominal typographic meaning in both modes. Graphics and overlays inherit coordinates, including its default; screen contents require screen placement.
 * `rounded` (bool): Whether or not the rectangular shape of the overlay should be rounded. True by default
-* `size` (point): extent of the overlay in the view from its position (whatever the display type, 2D or 3D). Each coordinate is interpreted independently: if expressed in pixels (e.g. {200#px, 5#px}), it is a number of pixels of the view; otherwise, a value in [0,1] is a fraction of the view and a value greater than 1 is in model units (considering that the model occupies the entire view). A size of 0 draws no frame. Inside the overlay, the contents are drawn in a coordinate system that does not depend on this size: the origin is the upper-left corner of the overlay, #px represents one pixel of the view and model units are scaled as in the view. The size is {1,1} (the whole view) by default.
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention. Screen overlays default to pixel contents; world contents are fitted proportionally into the frame. No implicit clipping is applied.
 * `transparency` (float): the transparency rate of the overlay (between 0 -- opaque and 1 -- fully transparent) when it is displayed inside the view. The bottom overlay will remain at 0.75
 * `visible` (bool): Defines whether this layer is visible or not 
  	
 #### Definition
 
-`overlay` defines a rectangular layer drawn on top of the other layers of a display, at a fixed place in the view: it is not affected by the camera, the zoom or the rotation of the display, and is placed and sized identically in 2D (java2D) and 3D (opengl) displays. Each coordinate of the `position` and `size` facets is interpreted independently: when expressed in pixels (using `#px`), it represents a number of pixels of the view; otherwise, a value in [0,1] (in [-1,1] for the position) represents a fraction of the view and a larger value represents model units (considering that the model occupies the entire view). Negative positions are counted from the right (resp. bottom) border of the view. The statements in the block draw the contents of the overlay in a coordinate system whose origin is its upper-left corner, in which `#px` represents exactly one pixel of the view and model units are scaled as in the view, whatever the size of the overlay. It is therefore recommended to express the locations and sizes of the contents in pixels.
+An overlay defaults to `coordinates: #screen`: view-relative positions below 1 in magnitude and logical pixels from 1. It is unaffected by camera movement. Its contents also default to screen coordinates, where #px is 1, at: and rectangular size: use the overlay as their reference, and geometric lengths are pixels. Omitted size fills the viewport; {1,1} is one pixel by one pixel. Negative positions count from the opposite edge. `referential: #world` fits model-unit contents proportionally into the frame, without clipping. `coordinates: #world` instead creates a camera-attached layer whose contents default to model units. Only #screen and #world are supported; there is no historical hybrid mode.
 
 #### Usages
 
-* For instance, a legend in the upper-left corner of the view (only one overlay can be defined per display):
+* An explicit screen HUD: fractional viewport placement, pixel height and local pixel drawings. Only one overlay can be defined per display:
+
+``` 
+overlay coordinates: #screen position: {0.02, 0.02} size: {0.96, 80} background: #white { 
+    draw "Cycle: " + cycle at: {12, 26} color: #black font: font("Helvetica", 14); 
+    draw circle(6) at: {12, 54} color: #red; 
+}
+```
+
+
+* A fixed screen mini-map containing model-unit drawings. Agent locations remain world coordinates; the overlay fits the environment uniformly into its frame:
+
+``` 
+overlay coordinates: #screen referential: #world position: {-216, 16} size: {200, 150} { 
+    draw world.shape color: #lightgray; 
+}
+```
+
+
+* The default screen mode also accepts #px, whose value is 1 in this context:
 
 ``` 
 overlay position: {10#px, 10#px} size: {200#px, 100#px} background: #white border: #black rounded: true { 
@@ -3015,11 +3095,11 @@ overlay position: {10#px, 10#px} size: {200#px, 100#px} background: #white borde
 ```
 
 
-* Other placements: a semi-transparent box in the lower-right corner, or a band covering the bottom of the view:
+* Default screen placements: a semi-transparent box in the lower-right corner, or a band covering the bottom of the view:
 
 ``` 
 overlay position: {-160#px, -60#px} size: {150#px, 50#px} background: #gray transparency: 0.5 { ... } // bottom-right corner 
-overlay position: {0, 0.9} size: {1, 0.1} { ... } // band covering the bottom 10% of the view
+overlay position: {0, 0.9} size: {#display_width, 0.1} { ... } // band covering the bottom 10% of the view
 ```
 
 
@@ -3028,7 +3108,7 @@ overlay position: {0, 0.9} size: {1, 0.1} { ... } // band covering the bottom 10
 
 * The `overlay` statement is of type: **Layer**
 * The `overlay` statement can be embedded into: display, 
-* The `overlay` statement embeds statements: 
+* The `overlay` statement embeds statements: [ui_button](#ui_button),  
 
 ----
 
@@ -3133,7 +3213,7 @@ Allows to pause the sound output
 * `as` (species): an expression that evaluates to a species
 * `emotion` (emotion): The emotion needed to do the perception
 * `in` (any type in [float, geometry]): a float or a geometry. If it is a float, it's a radius of a detection area. If it is a geometry, it is the area of detection of others species.
-* `parallel` (any type in [bool, int]): setting this facet to 'true' will allow 'perceive' to use concurrency with a parallel_bdi architecture; setting it to an integer will set the threshold under which they will be run sequentially (the default is initially 20, but can be fixed in the preferences). This facet is true by default.
+* `parallel` (any type in [bool, int]): setting this facet to 'true' allows 'perceive' to run concurrently with a parallel_bdi architecture; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. This facet is true by default.
 * `threshold` (float): Threshold linked to the emotion.
 * `when` (bool): a boolean to tell when does the perceive is active 
  	
@@ -3207,11 +3287,12 @@ permanent {
 
 * `name` (any type), (omissible) : the name/path of the image (in the case of a raster image), a matrix of int, an image file
 * `color` (rgb): in the case of a shapefile, this the color used to fill in geometries of the shapefile. In the case of an image, it is used to tint the image
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `gis` (any type in [file, string]): the name/path of the shape file (to display a shapefile as background, without creating agents from it)
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer. In case of negative value OpenGl will position the layer out of the environment.
-* `refresh` (bool): (openGL only) specify whether the image display is refreshed or not. (false by default, true should be used in cases of images that are modified over the simulation)
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `refresh` (bool): In OpenGL displays, refresh: false retains the layer's drawings instead of rebuilding them each step. The drawings are built when the layer first becomes visible and rebuilt once each time it is shown after being hidden. Explicit display redraws can also rebuild them. Java2D continues to redraw layers. Defaults to false.
 * `rotate` (float): Defines the angle of rotation of this layer, in degrees, around the z-axis.
-* `size` (point): extent of the layer in the screen from its position. Coordinates in [0,1[ are treated as percentages of the total surface, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Like in 'position', an elevation can be provided with the z coordinate, allowing to scale the layer in the 3 directions
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention.
 * `transparency` (float): the transparency level of the layer (between 0 -- opaque -- and 1 -- fully transparent)
 * `visible` (bool): Defines whether this layer is visible or not 
  	
@@ -3314,7 +3395,6 @@ define an action plan performed by an agent using the BDI engine
 ### pso 
 #### Facets 
   
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`iter_max`** (int): number of iterations
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `maximize` (float): the value the algorithm tries to maximize
@@ -3370,6 +3450,7 @@ method pso iter_max: 50 num_particles: 10 weight_inertia:0.7 weight_cognitive: 1
 A statement used to put items into containers at specific keys or indices. It can be written using the classic syntax (`put ... in: ...`) or a compact one, which is now preferred.
 - To put an element in a container at a given index, use `container[index] <- element;` (classic form: `put element in: container at: index;`) 
 - To put an element in a container at all indices (i.e. replace all values by the element),  use `container[] <- element` (classic form: `put element in: container all: true;`)
+- For a statically known species, `species[attribute] <- values;` assigns a typed list in population order, with exactly one value per agent. Grids instead use a matrix matching their dimensions. The bare attribute name is resolved against the species before caller variables. Normal setters, constraints and notifications are preserved.
 
 #### Usages
 
@@ -3423,8 +3504,7 @@ putMap[] <- -30 ; // putMap equals ["x"::-30,"y"::-30, "z"::-30]
 
 ### reactive_tabu 
 #### Facets 
-  
-* **`name`** (an identifier), (omissible) : 
+
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `cycle_size_max` (int): minimal size of the considered cycles
 * `cycle_size_min` (int): maximal size of the considered cycles
@@ -3826,7 +3906,7 @@ reflex writing {
 * `new_uncertainty` (predicate): The uncertainty that will be added
 * `obligation` (predicate): The mandatory obligation
 * `obligations` (list): The mandatory obligations
-* `parallel` (any type in [bool, int]): setting this facet to 'true' will allow 'perceive' to use concurrency with a parallel_bdi architecture; setting it to an integer will set the threshold under which they will be run sequentially (the default is initially 20, but can be fixed in the preferences). This facet is true by default.
+* `parallel` (any type in [bool, int]): setting this facet to 'true' allows 'perceive' to run concurrently with a parallel_bdi architecture; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. This facet is true by default.
 * `remove_belief` (predicate): The belief that will be removed
 * `remove_beliefs` (list): The belief that will be removed
 * `remove_desire` (predicate): The desire that will be removed
@@ -4088,7 +4168,6 @@ species Tester {
 ### sobol 
 #### Facets 
   
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`outputs`** (list): The list of output variables to analyse through sobol indexes  
 * **`report`** (string): The path to the file where the Sobol report will be written  
 * **`sample`** (an identifier): The size of the sample for the sobol sequence
@@ -4196,30 +4275,16 @@ solve SIR method: #rk4 step_size:0.001;
 #### Facets 
   
 * **`name`** (an identifier), (omissible) : the identifier of the species
-* `cell_height` (float): (grid only), the height of the cells of the grid
-* `cell_width` (float): (grid only), the width of the cells of the grid
-* `compile` (bool): 
 * `control` (skill): defines the architecture of the species (e.g. fsm...)
 * `edge_species` (species): In the case of a species defining a graph topology for its instances (nodes of the graph), specifies the species to use for representing the edges
-* `file` (file): (grid only), a bitmap file that will be loaded at runtime so that the value of each pixel can be assigned to the attribute 'grid_value'
-* `files` (list): (grid only), a list of bitmap file that will be loaded at runtime so that the value of each pixel of each file can be assigned to the attribute 'bands'
 * `frequency` (int): The execution frequency of the species (default value: 1). For instance, if frequency is set to 10, the population of agents will be executed only every 10 cycles.
-* `height` (int): (grid only),  the height of the grid (in terms of agent number)
-* `horizontal_orientation` (bool): (hexagonal grid only),(true by default). Allows use a hexagonal grid with a horizontal or vertical orientation.
 * `mirrors` (any type in [list, species]): The species this species is mirroring. The population of this current species will be dependent of that of the species mirrored (i.e. agents creation and death are entirely taken in charge by GAMA with respect to the demographics of the species mirrored). In addition, this species is provided with an attribute called 'target', which allows each agent to know which agent of the mirrored species it is representing.
-* `neighbors` (int): (grid only), the chosen neighborhood (4, 6 or 8)
-* `optimizer` (string): (grid only),("A*" by default). Allows to specify the algorithm for the shortest path computation ("BF", "Dijkstra", "A*" or "JPS*"
-* `parallel` (any type in [bool, int]): (experimental) setting this facet to 'true' will allow this species to use concurrency when scheduling its agents; setting it to an integer will set the threshold under which they will be run sequentially (the default is initially 20, but can be fixed in the preferences). This facet has a default set in the preferences (Under Performances > Concurrency)
+* `parallel` (any type in [bool, int]): Setting this facet to 'true' enables concurrent scheduling for this species; its splitting threshold follows the global thread-count preference. Setting it to an integer sets the splitting threshold, so populations at or below that size run sequentially. If omitted, agents are scheduled sequentially. Use this model-level facet to control reproducibility and parallel execution.
 * `parent` (species): the parent class (inheritance)
 * `schedules` (container): A container of agents (a species, a dynamic list, or a combination of species and containers) , which represents which agents will be actually scheduled when the population is scheduled for execution. Note that the world (or the simulation) is *always* scheduled first, so there is no need to explicitly mention it. Doing so would result in a runtime error. For instance, 'species a schedules: (10 among a)' will result in a population that schedules only 10 of its own agents every cycle. 'species b schedules: []' will prevent the agents of 'b' to be scheduled. Note that the scope of agents covered here can be larger than the population, which allows to build complex scheduling controls; for instance, defining 'global schedules: [] {...} species b schedules: []; species c schedules: b; ' allows to simulate a model where only the world and the agents of b are scheduled, without even having to create an instance of c.
 * `skills` (list): The list of skills that will be made available to the instances of this species. Each new skill provides attributes and actions that will be added to the ones defined in this species
 * `topology` (topology): The topology of the population of agents defined by this species. In case of nested species, it can for example be the shape of the macro-agent. In case of grid or graph species, the topology is automatically computed and cannot be redefined
-* `torus` (bool): is the topology toric (defaut: false). Needs to be defined on the global species.
-* `use_individual_shapes` (bool): (grid only),(true by default). Allows to specify whether or not the agents of the grid will have distinct geometries. If set to false, they will all have simpler proxy geometries
-* `use_neighbors_cache` (bool): (grid only),(true by default). Allows to turn on or off the use of the neighbors cache used for grids. Note that if a diffusion of variable occurs, GAMA will emit a warning and automatically switch to a caching version
-* `use_regular_agents` (bool): (grid only),(true by default). Allows to specify if the agents of the grid are regular agents (like those of any other species) or minimal ones (which can't have sub-populations, can't inherit from a regular species, etc.)
-* `virtual` (bool): whether the species is virtual (cannot be instantiated, but only used as a parent) (false by default)
-* `width` (int): (grid only), the width of the grid (in terms of agent number) 
+* `virtual` (bool): whether the species is virtual (cannot be instantiated, but only used as a parent) (false by default) 
  	
 #### Definition
 
@@ -4241,10 +4306,10 @@ species node_agent mirrors: list(bug) parent: graph_node edge_species: edge_agen
 ```
 
 
-* The definition of the single grid of a model will automatically create gridwidth x gridheight agents:
+* Explicit dimensions automatically create gridwidth x gridheight agents:
 
 ``` 
-grid ant_grid width: gridwidth height: gridheight file: grid_file neighbors: 8 use_regular_agents: false { }
+grid ant_grid width: gridwidth height: gridheight neighbors: 8 use_regular_agents: false { }
 ```
 
 
@@ -4272,12 +4337,13 @@ grid ant_grid file: grid_file neighbors: 8 use_regular_agents: false { }
   
 * **`species`** (species), (omissible) : the species to be displayed
 * `aspect` (an identifier): the name of the aspect that should be used to display the species
+* `coordinates` (string): XY placement convention: #world uses model units without a threshold at 1; #screen uses fractions for magnitudes below 1 and logical pixels from 1, independently per component. Overlays and charts default to #screen; other layers default to #world. Negative screen positions are measured from the opposite edge. World Z rules are unchanged; screen frames have no world-depth placement. An omitted size fills the reference extent.
 * `fading` (bool): Used in conjunction with 'trace:', allows to apply a fading effect to the previous traces. Default is false
-* `position` (point): position of the upper-left corner of the layer. Note that if coordinates are in [0,1[, the position is relative to the size of the environment (e.g. {0.5,0.5} refers to the middle of the display) whereas it is absolute when coordinates are greater than 1 for x and y. The z-ordinate can only be defined between 0 and 1. The position can only be a 3D point {0.5, 0.5, 0.5}, the last coordinate specifying the elevation of the layer. In case of negative value OpenGl will position the layer out of the environment.
-* `refresh` (bool): (openGL only) specify whether the display of the species is refreshed. (true by default, usefull in case of agents that do not move)
+* `position` (point): Position of the upper-left corner of the layer. In #world, XY values are model units, including values below 1 and negative positions. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels; negative values count from the opposite edge. Overlays and charts default to #screen; other layers default to #world. World-layer Z behavior is unchanged; screen frames have no world-depth placement.
+* `refresh` (bool): In OpenGL displays, refresh: false retains the layer's drawings instead of rebuilding them each step. The drawings are built when the layer first becomes visible and rebuilt once each time it is shown after being hidden. Explicit display redraws can also rebuild them. Java2D continues to redraw layers. Defaults to true.
 * `rotate` (float): Defines the angle of rotation of this layer, in degrees, around the z-axis.
 * `selectable` (bool): Indicates whether the agents present on this layer are selectable by the user. Default is true
-* `size` (point): extent of the layer in the screen from its position. Coordinates in [0,1[ are treated as percentages of the total surface, while coordinates > 1 are treated as absolute sizes in model units (i.e. considering the model occupies the entire view). Like in 'position', an elevation can be provided with the z coordinate, allowing to scale the layer in the 3 directions
+* `size` (point): Extent of the layer from its origin. In #world, XY values are model units. In #screen, magnitudes strictly below 1 are viewport fractions and values from 1 are logical pixels: {1,1} is one pixel by one pixel. Omitting size fills the reference extent. Overlays and charts default to #screen; other layers default to #world. The Z component retains the existing scaling convention.
 * `trace` (any type in [bool, int]): Allows to aggregate the visualization of agents at each timestep on the display. Default is false. If set to an int value, only the last n-th steps will be visualized. If set to true, no limit of timesteps is applied.
 * `transparency` (float): the transparency level of the layer (between 0 -- opaque -- and 1 -- fully transparent)
 * `visible` (bool): Defines whether this layer is visible or not 
@@ -4446,7 +4512,6 @@ status ("This is my status " + self) color: #yellow;
 ### stochanalyse 
 #### Facets 
   
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only  
 * **`outputs`** (list): The list of output variables to analyse  
 * **`report`** (string): The path to the file where the Stochasticity Analysis report will be written
 * `results` (string): The path to the file where the raw results will be written
@@ -4552,8 +4617,7 @@ switch 3 {
 
 ### tabu 
 #### Facets 
-  
-* **`name`** (an identifier), (omissible) : The name of the method. For internal use only
+
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
 * `iter_max` (int): number of iterations. this number corresponds to the number of "moves" in the parameter space. For each move, the algorithm will test the whole neighborhood of the current solution, each neighbor corresponding to a particular set of parameters and thus to a run. Thus, there can be several runs per iteration (maximum: 2^(number of parameters)).
@@ -4789,6 +4853,77 @@ catch {
 
 
 
+### ui_button 
+#### Facets 
+
+* `label` (string), (omissible) : Text shown on the control.
+* `accent` (rgb): Colour of slider tracks, switch indicators and button interaction highlights. Defaults to GAMA's neutral colour, rgb(102, 114, 126). Cannot be nil.
+* `action` (26): Momentary button handler, as an action or block. Cannot be combined with: var, value, on_change.
+* `active` (bool): Whether this control accepts input; default true.
+* `anchor` (point): Anchor of the control rectangle; default #top_left.
+* `at` (point): Overlay-local position; screen fractions below 1, otherwise pixels.
+* `background` (rgb): Control background colour; defaults to nil (transparent), including while hovered, pressed or checked.
+* `border` (rgb): Border colour; defaults to accent for buttons (momentary or toggle), otherwise nil. Explicit nil disables the border.
+* `color` (rgb): Text colour; defaults to #adaptive, choosing black or white per label from the scene pixels beneath the overlay, composited with defined overlay and control backgrounds at their rendered opacity. An explicit colour remains unchanged when inactive.
+* `continuous` (bool): Slider only: update the binding and invoke its change handler as the value changes during pointer press and drag. Default false commits only on release. Cancelling a continuous drag keeps already applied values.
+* `font` (font): Label font.
+* `group` (string): Required for ui_radio: a non-empty group name. Selection clears the other radio bindings in the same overlay and group, including inactive radios. Requires: var.
+* `image` (any type): Button image: an image provider, image file or path. Declaring any image facet makes the button image-only: no text, background or border. Images are centered and scaled proportionally to fit size:.
+* `image_checked` (any type): Toggle button image while checked; defaults to image_pressed, then image.
+* `image_hover` (any type): Button image while hovered; if omitted or nil, the checked or default fallback image is multiplied by #lightgray, preserving transparency.
+* `image_pressed` (any type): Button image while pressed inside its bounds; otherwise falls back to hover, checked or default image.
+* `max` (float): Slider maximum, default 100.
+* `min` (float): Slider minimum, default 0.
+* `on_change` (26): Switch, radio, toggle button or slider change handler, as an action or block. Radio group bindings are updated before handlers run; ui_value is false for deselected radios and true for the selected radio. Cannot be combined with: action.
+* `rounded` (bool): Control outline: true (default) uses capsule edges; false uses FlatButton-style corners with an 8-pixel arc. Switch indicators and slider thumbs keep their shape.
+* `size` (point): Screen extent, default {160,28}.
+* `step` (float): Slider increment from min; omitted means no snapping for float bindings and 1 for integer bindings.
+* `toggle` (bool): Constant button mode: true binds a persistent boolean checked state.
+* `value` (any type): Read expression; ui_value is available in the change handler. Cannot be combined with: var, action.
+* `var` (any type): Writable variable bound to this control. Cannot be combined with: value, action. 
+ 	
+#### Definition
+
+Screen-overlay controls. A final block handles activation/change, never drawing. var: binds directly; value: requires a handler. Inline handlers run on the experiment, like event blocks. Pointer activation commits on release, except sliders with continuous: true, which commit as their value changes during press and drag.
+
+#### Usages
+
+
+#### Embedments
+
+* The `ui_button` statement is of type: **Sequence of statements or action**
+* The `ui_button` statement can be embedded into: overlay, 
+* The `ui_button` statement embeds statements: 
+
+----
+
+
+
+
+### ui_radio
+See: [ui_button](#ui_button)
+
+----
+
+
+
+
+### ui_slider
+See: [ui_button](#ui_button)
+
+----
+
+
+
+
+### ui_switch
+See: [ui_button](#ui_button)
+
+----
+
+
+
+
 ### unconscious_contagion 
 #### Facets 
   
@@ -5003,18 +5138,16 @@ using topology(grid_ant) {
 #### Facets 
   
 * **`name`** (a new identifier), (omissible) : The name of the attribute
-* `<-` (any type in [int, float, point, date]): The initial value of the attribute. Same as 'init:'
-* `->` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
 * `among` (list): A list of constant values among which the attribute can take its value
 * `const` (bool): Indicates whether this attribute can be subsequently modified or not
-* `function` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to '->'. This facet is incompatible with both 'init:' and 'update:'
-* `init` (any type in [int, float, point, date]): The initial value of the attribute. Same as '<-'
+* `function` (any type in [int, float, point, date]): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to '->'. This facet is incompatible with 'init:', 'update:' and 'on_change:' Cannot be combined with: init, update, on_change.
+* `init` (any type in [int, float, point, date]): The initial value of the attribute. Same as '<-' Cannot be combined with: function.
 * `max` (any type in [int, float, point, date]): The maximum value this attribute can take. The value will be automatically clampled if it is higher.
 * `min` (any type in [int, float, point, date]): The minimum value this attribute can take. The value will be automatically clamped if it is lower.
-* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
+* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes Cannot be combined with: function.
 * `step` (any type in [int, float, point, date]): A discrete step (used in conjunction with min and max) that constrains the values this variable can take
 * `type` (a datatype identifier): The type of the attribute, either 'int', 'float', 'point' or 'date'
-* `update` (any type in [int, float, point, date]): An expression that will be evaluated each cycle to compute a new value for the attribute 
+* `update` (any type in [int, float, point, date]): An expression that will be evaluated each cycle to compute a new value for the attribute Cannot be combined with: function. 
  	
 #### Definition
 
@@ -5038,17 +5171,15 @@ Declaration of an attribute of a species or an experiment; this type of attribut
 #### Facets 
   
 * **`name`** (a new identifier), (omissible) : The name of the attribute
-* `<-` (any type): The initial value of the attribute. Same as init:
-* `->` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. Equivalent to 'function:'. This facet is incompatible with both 'init:' and 'update:' and 'on_change:' (or the equivalent final block)
 * `among` (list): A list of constant values among which the attribute can take its value
 * `const` (bool): Indicates whether this attribute can be subsequently modified or not
-* `function` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. This facet is incompatible with both 'init:', 'update:' and 'on_change:' (or the equivalent final block)
+* `function` (any type): Used to specify an expression that will be evaluated each time the attribute is accessed. This facet is incompatible with both 'init:', 'update:' and 'on_change:' (or the equivalent final block) Cannot be combined with: init, update, on_change.
 * `index` (a datatype identifier): The type of the index used to retrieve elements if the type of the attribute is a container type
-* `init` (any type): The initial value of the attribute. Same as <-
+* `init` (any type): The initial value of the attribute. Same as <- Cannot be combined with: function.
 * `of` (a datatype identifier): The type of the elements contained in the type of this attribute if it is a container type
-* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes
+* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the attribute changes Cannot be combined with: function.
 * `type` (a datatype identifier): The type of this attribute. Can be combined with facets 'of' and 'index' to describe container types
-* `update` (any type): An expression that will be evaluated each cycle to compute a new value for the attribute 
+* `update` (any type): An expression that will be evaluated each cycle to compute a new value for the attribute Cannot be combined with: function. 
  	
 #### Definition
 

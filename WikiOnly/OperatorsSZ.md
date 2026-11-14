@@ -354,17 +354,6 @@ mental state set_strength 1.0
 
 
 
-### `set_values`
-
-#### Possible uses: 
-  * **`set_values`** (`unknown`, `string`, `matrix`) --->  `gama.api.kernel.agent.IPopulation.Grid`
-    	
-----
-
-
-
-
-
 ### `set_z`
 
 #### Possible uses: 

@@ -2655,25 +2655,13 @@ Returns the matrix<int> value of the image passed in parameter, where each pixel
   * **`matrix_with`** (`string`, `point`, `any expression`) --->  `matrix` 
 
 #### Result:
-creates a matrix with a size provided by the first operand, and filled with the second operand. The given expression, unless constant, is evaluated for each cell. As in any iterator, the value of 'each' represents the index of the current cell (a point (col, row)) and can be retrieved using 'each' or explicitly using the '(:x...' syntax  
+Creates a matrix with dimensions (columns, rows) supplied by the first operand. The second operand is evaluated for each element, and each is the zero-based coordinate point (column, row), not a cell agent. A named iterator is also supported: {2, 2} matrix_with (p: p.x + p.y).  
 
 #### Comment:
-Note that both components of the right operand point should be positive, otherwise an exception is raised.    
+Both dimensions must be positive. To read an existing grid attribute use cell[attribute]; for computed values use cell collect expression. The former matrix_with(cell, 'attribute') grid overload has been removed. Grid collect infers its matrix content type from the expression.    
 
 
-**See also:** [matrix](OperatorsIM#matrix), [as_matrix](OperatorsAA#as_matrix), 
-    	
-----
-
-
-
-
-
-### `matrix_with`
-
-#### Possible uses: 
-  * `unknown` **`matrix_with`** `string` --->  `matrix`
-  * **`matrix_with`** (`unknown` , `string`) --->  `matrix`
+**See also:** [matrix](OperatorsIM#matrix), [as_matrix](OperatorsAA#as_matrix), [collect](OperatorsBC#collect), 
     	
 ----
 

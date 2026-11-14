@@ -94,6 +94,7 @@ float one_cubic_inch <- 1 °sqin * 1 °inch;
 ----
 
 ## Graphics units
+* **`#adaptive`**, value= No Default Value, Comment: A contextual text foreground, selectable with color: #adaptive in draw statements rendering text, and the default foreground for ui_button, ui_switch, ui_radio and ui_slider. It chooses black or white from the actual rendered pixels beneath the text. UI labels also account for overlay and control backgrounds at their rendered opacity. Ordinary draw text keeps its existing default color: adaptive text is opt-in because it adds a scene readback in OpenGL. It has no fixed RGB components and is not supported for accents, borders, backgrounds or non-text drawings.
 * **`#bold`**, value= 1, Comment: This constant allows to build a font with a bold face. Can be combined with #italic
 * **`#bottom_center`**, value= No Default Value, Comment: Represents an anchor situated at the center of the bottom side of the text to draw
 * **`#bottom_left`**, value= No Default Value, Comment: Represents an anchor situated at the bottom left corner of the text to draw
@@ -104,8 +105,8 @@ float one_cubic_inch <- 1 °sqin * 1 °inch;
 * **`#camera_target`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current target of the camera as a point
 * **`#camera_up`**, value= No Default Value, Comment: This unit, only available when running aspects or declaring displays, returns the current up axis of the camera as a point
 * **`#center`**, value= No Default Value, Comment: Represents an anchor situated at the center of the text to draw
-* **`#display_height`**, value= 1.0, Comment: This constant is only accessible in a graphical context: display, graphics...
-* **`#display_width`**, value= 1.0, Comment: This constant is only accessible in a graphical context: display, graphics...
+* **`#display_height`**, value= 1.0, Comment: The visible display viewport height in logical pixels, independent of zoom and the layer coordinate mode. In graphical scopes, including event callbacks, uses that scope's display; outside graphics uses the frontmost display, or 0 if none exists. It never denotes the current overlay height or the zoomed world's pixel extent.
+* **`#display_width`**, value= 1.0, Comment: The visible display viewport width in logical pixels, independent of zoom and the layer coordinate mode. In graphical scopes, including event callbacks, uses that scope's display; outside graphics uses the frontmost display, or 0 if none exists. It never denotes the current overlay width or the zoomed world's pixel extent.
 * **`#flat`**, value= 2, Comment: This constant represents a flat line buffer end cap style
 * **`#fullscreen`**, value= false, Comment: This unit, only available when running aspects or declaring displays, returns whether the display is currently fullscreen or not
 * **`#hidpi`**, value= false, Comment: This unit, only available when running aspects or declaring displays, returns whether the display is currently in HiDPI mode or not
@@ -116,19 +117,21 @@ float one_cubic_inch <- 1 °sqin * 1 °inch;
 * **`#mouse_action`**, value= , Comment: Inside an event #mouse_listener block or its called actions, the current action as a string: mouse_down, mouse_up, mouse_click, mouse_move, mouse_drag, mouse_enter, mouse_exit or mouse_menu. Outside a mouse listener the value is the empty string.
 * **`#mouse_button`**, value= , Comment: Inside an event #mouse_listener block or its called actions, the button associated with the current event: left, middle, right, button_N for other buttons, or none when no button is associated. For a drag, it is the first reported pressed button. A menu event can have no identifiable button. Outside a mouse listener the value is the empty string.
 * **`#none`**, value= 0, Comment: This constant represents the absence of a predefined layout
-* **`#pixels`** (#px), value= 1.0, Comment: This unit, only available when running aspects or declaring displays,  returns a dynamic value instead of a fixed one. px (or pixels), returns the value of one pixel on the current view in terms of model units.
+* **`#pixels`** (#px), value= 1.0, Comment: The contextual value of one pixel: 1 in an explicit screen coordinate context, otherwise the historical conversion from pixels to model units. Evaluating and storing this number does not preserve unit metadata.
 * **`#plain`**, value= 0, Comment: This constant allows to build a font with a plain face
 * **`#right_center`**, value= No Default Value, Comment: Represents an anchor situated at the center of the right side of the text to draw
 * **`#round`**, value= 1, Comment: This constant represents a round line buffer end cap style
+* **`#screen`**, value= screen, Comment: An explicit screen coordinate system, independent of the camera and zoom. Positions and rectangular extents below 1 in magnitude are relative; values from 1 are logical pixels.
 * **`#split`**, value= 2, Comment: This constant represents a layout where all display views are split in a grid-like structure
 * **`#square`**, value= 3, Comment: This constant represents a square line buffer end cap style
 * **`#stack`**, value= 1, Comment: This constant represents a layout where all display views are stacked
 * **`#top_center`**, value= No Default Value, Comment: Represents an anchor situated at the center of the top side of the text to draw
 * **`#top_left`**, value= No Default Value, Comment: Represents an anchor situated at the top left corner of the text to draw
 * **`#top_right`**, value= No Default Value, Comment: Represents an anchor situated at the top right corner of the text to draw
-* **`#user_location`** (#user_location_in_world), value= No Default Value, Comment: This unit holds the mouse's location in the world's coordinates. During a mouse event callback it is a snapshot from the display that received the event; otherwise, the last tracked position is used.
-* **`#user_location_in_display`**, value= No Default Value, Comment: This unit holds the mouse's location in the display's coordinates. During a mouse event callback it is a snapshot from the display that received the event; otherwise, the last tracked position is used.
+* **`#user_location`** (#user_location_in_world,#mouse_location_in_world,#mouse_world_location), value= No Default Value, Comment: The mouse location in world coordinates, independently of the layer coordinate mode. #user_location_in_world and #mouse_location_in_world are synonyms; #mouse_world_location remains a compatibility alias. During a mouse event callback this is a snapshot from the display that received the event; otherwise a graphical scope reads its own display surface, or a scope without graphics uses the GUI's last tracked position.
+* **`#user_location_in_display`** (#mouse_location_in_display,#mouse_screen_location), value= No Default Value, Comment: The mouse location in logical viewport pixels from the top-left, not overlay-local coordinates, independently of the layer coordinate mode. #mouse_location_in_display is a synonym; #mouse_screen_location remains a compatibility alias. During a mouse event callback this is a snapshot from the display that received the event; otherwise a graphical scope reads its own display surface, or a scope without graphics uses the GUI's last tracked position.
 * **`#vertical`**, value= 4, Comment: This constant represents a layout where all display views are aligned vertically
+* **`#world`**, value= world, Comment: An explicit world coordinate system. Unqualified XY coordinates are model units, including values between 0 and 1.
 * **`#zoom`**, value= 1.0, Comment: This unit, only available when running aspects or declaring displays, returns the current zoom level of the display as a positive float, where 1.0 represent the neutral zoom (100%)
 		
 ----
