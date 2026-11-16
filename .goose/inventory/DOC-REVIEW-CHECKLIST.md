@@ -254,7 +254,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 229 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
 | 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | a faire |
 | 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
-| 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | a faire |
+| 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
 | 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait |
 | 234 | `Writing_Tests.md` | page | 1 | 0 | 0 | - | a faire |
 | 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |

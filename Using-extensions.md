@@ -1,64 +1,15 @@
 # Using extensions
 
-The core GAMA software can be extended with some additional plugins, allowing the model to give more capabilities to agents (negotiation, using fuzzy logic, or Bayesian network) or providing connections to external softwares such as R or Matlab.
+Extensions add capabilities to GAMA or connect models to other software. The available extensions and their requirements depend on the GAMA release and the update sites configured for the installation.
 
-For instructions to install these additional plugins, interested readers can refer to the [dedicated page](InstallingPlugins).
+## Find and install an extension
 
-## Selected plugins provided by the GAMA community
+Follow the [plugin installation guide](InstallingPlugins) to browse GAMA extensions or install a third-party Eclipse extension. The catalogue in the running GAMA installation shows which entries are available from its configured update sites. Check the extension's own requirements and compatibility information before installing it.
 
-The update site located at the address `https://updates.gama-platform.org/plugin` contains new plugins for GAMA mainly developed by the GAMA community. **Many of these plugins have been migrated to separate repositories, primarily under the [gama-platform-plugin GitHub organization](https://github.com/gama-platform-plugin), where they are now maintained independently.**.
-In addition, there are a few eclipse plugins that also work with GAMA.
+## Use an extension
 
-The following plugins have been tested and  are still supported:
-* **RJava**: to connect GAMA and R
-* **Weka**: to connect GAMA and Weka
-* **Matlab**: to connect GAMA and Matlab (see [source](https://github.com/gama-platform-plugin))
-* **Argumentation feature**: to allow agents to reason on an argument system
-* **Bayesian Network feature**: to use Bayesian Network to make decision
-* **Fuzzy logic**: to use fuzzy logic model to make decision
-* **Launchpad**:
-* **Camisole**:
-* **ImageAnalysis**: to add image processing algorithms to gama
-* **Mike and Hecras**:
-* **MPI**:
-* **QRCode**: to add primitives to encode/decode QRCodes in gaml
-* **Switch project**:
-* **Uml Generator**: to be able to generate uml from gaml models inside the GAMA IDE
-* **Unity**: to connect GAMA to Unity
-* **VR**:
-* **Gaming**: to add more interactive types of displays
-* **Remote.Gui**: to allow exposing some model parameters in order to interact with external application through a network communication
-* **ifcfile**: to add support for ifc files in gaml
-* **Netcdf**: to add support for the NetCDF file format in gaml
-* **Webcam**: to add webcam handling primitives in gaml
-* **Graphical editor**: to edit gaml models with graphical blocks instead of code
-* **Markdown documentation**: to add the possibility to generate the markdown documentation of a model
-* **Easy shell**: to add the eclipse [Easy shell](https://marketplace.eclipse.org/content/easyshell) plugin to the GAMA IDE
-* **git client**: to add the eclipse git client into the GAMA IDE
+Use the documentation maintained for the extension to learn how to configure it and use its GAML features. This wiki has guides for some integrations:
 
-### `RJava` plugin
-
-This plugin allows the modeler to launch some computation on the [`R` software](https://www.r-project.org/). To this purpose, `R` should be installed on your computer and [GAMA should be properly configured](CallingR).
-
-This possible connection to `R` opens thus the possibility for the modeler to use all the statistical functions and libraries developed in this tool of reference. In addition, R scripts defined by the modeler can also be used directly from their GAMA model.
-
-### Toward participative simulations with `Remote.Gui` and `Gaming` plugins
-
-There are more and more applications of GAMA for participative simulations ([LittoSim](https://littosim.hypotheses.org/), [MarakAir](https://github.com/gnoubi/MarrakAir), [HoanKiemAir](https://github.com/WARMTeam/HoanKiemAir)...). There was thus a need for new features to improve the possible interactions with simulations and the definition of the Graphical User Interface. The two plugins `Remote.Gui` and `Gaming` (available in the "Participative simulation" category) attempts to fill this need.
-
-* `Remote.Gui` allows exposing some model parameters, in order that they can be modified through [a network](UsingNetwork). This allows, for example, to develop a remote application (e.g. Android application) to control the parameters' values during the simulation.
-* `Gaming` allows the modeler to define displays that are much more interactive. This is used to define serious games in which the users can have a wide range of possible interactions with the simulation.
-
-### `Weka` and `Matlab` plugins
-
-Similarly to `RJava`, `Matlab` and `Weka` plugins allow the modeler to run computations on the [`Matlab`](https://fr.mathworks.com/products/matlab.html) and [Weka](https://www.cs.waikato.ac.nz/ml/weka/) software, taking advantages of all the possibilities of these softwares and of scripts defined by themselves.
-
-Notice that the `Matlab` plugin requires MATLAB 2019a to be installed and activated on your computer.
-
-### The graphical editor
-
-The graphical editor allows to create or edit existing GAMA models using only graphical elements, in a similar way to the [scratch programming language](https://scratch.mit.edu/). You can find a complete overview of the plugin [here](G__GraphicalEditor).
-
-### The Git client
-
-This plugin gives you the possibility to have the same git integration in GAMA than in eclipse, with dedicated views and contextual menus directly in the IDE. For more information you can go to it's [dedicated documentation](Using_Git).
+- [Call R from GAML](CallingR)
+- [The Graphical Editor](G__GraphicalEditor)
+- [Manage a GAMA project with Git](Using_Git)
