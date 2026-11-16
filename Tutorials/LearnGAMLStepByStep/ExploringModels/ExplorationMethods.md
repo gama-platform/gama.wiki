@@ -223,229 +223,90 @@ method betad
 
 ## Calibration Methods
 
-Calibration is the third exploration feature of the batch experiments. Conversely to previous exploration methods, calibration will try to find the best combination of inputs to obtain best matching for desired outputs. In short, calibration is an optimization of input parameter values in order to be as close as possible to desired outputs. To elicit how close the input allows to be relatively to requested output, the algorithm uses a fitness measure, that is a variable, defined in the model, which evaluate the 'distance' between a specific simulation outputs and the requested one. It is up to modelers to define this variable within the model keeping in mind that the fitness could be minimize (with 0 a perfect match) or maximized (can always be improved).
+A calibration method searches the parameter combinations defined in a batch experiment and evaluates each simulation using a fitness expression. Set either `maximize:` or `minimize:` to specify the expression and direction. The result is the best solution found by that method; it is not a guarantee of a global optimum.
 
-Specific facets dedicated to calibration methods are:
+When `repeat:` is greater than one, GAMA runs each parameter combination repeatedly. `aggregation:` controls how those repeated fitness values are combined. The implementation uses their mean when the facet is omitted; methods that expose the facet accept `min`, `max` and, where listed, `avr`. The local-search methods also accept `init_solution:` as a map from parameter names to starting values.
 
-* `minimize` or `maximize` (mandatory for optimization methods): a facet defining the expression to be optimized.
-* `aggregation` (optional): the possible values are `min` or `max` (string). Each combination of parameter values is tested `repeat` times. The aggregated fitness of one combination is by default the average of fitness values obtained with those repetitions. This aggregated fitness can be turned to the minimum or the maximum of the obtained fitness values using this facet.
-* other parameters that are specific to the exploration method (optional): see below for a description of these facets.
+The [Calibration model](https://github.com/gama-platform/gama/blob/main/gama.extension.batch/models/Recipes/Define%20Batch%20Experiments/Calibration.gaml) is a complete runnable example of these methods. The snippets below use its `infection_rate`, `dying_proba` and `num_dead` declarations.
 
 ### Hill Climbing: `hill_climbing`
 
-This algorithm is an implementation of the Hill Climbing algorithm. [See the Wikipedia article for a more detailed explanation](https://en.wikipedia.org/wiki/Hill_climbing). This is a local search method that tries at each step, given a solution `s`, to find a solution `s'` in the neighborhood of `s` that increases (or decreases depending on the aim of the exploration) the fitness. This method is more efficient than the global exploration to find an optimum, but with the risk of finding a local optimum, whereas a global optimum could exist.
+Hill Climbing starts from an initial parameter set and evaluates parameter sets in its one-variable neighborhood. The source declares `iter_max` as a limit on moves, with each move testing the neighborhood; the number of runs per move depends on the number of explored parameters. In the [current implementation](https://github.com/gama-platform/gama/blob/main/gama.extension.batch/src/gama/extension/batch/optimization/HillClimbing.java), the non-grouped search path does not select the next solution using the evaluated fitness values, so validate its calibration result before relying on it.
 
-#### Algorithm:
+- `iter_max` sets the maximum number of moves; it is optional.
+- `init_solution` optionally sets the starting values as a map, for example `map(["infection_rate"::0.2, "dying_proba"::0.05])`.
+- `aggregation` accepts `min`, `max` or `avr` when repeated runs are aggregated.
 
-```
- Initialization of an initial solution s 
- iter = 0
- While iter <= iter_max, do:
-   Choice of the solution s' in the neighborhood of s that maximize the fitness function
-   If f(s') > f(s)
-     s = s'
-   Else
-     end of the search process
-   EndIf
-   iter = iter + 1
- EndWhile
-```
-
-#### Method facets (i.e. parameters):
-
-* `iter_max`: number of iterations before stoping the exploration.
-
-#### Example:
-
-```
-experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
-    parameter 'Evaporation:' var: evaporation_rate among: [ 0.1 , 0.2 , 0.5 , 0.8 , 1.0 ] unit: 'rate every cycle (1.0 means 100%)';
-    parameter 'Diffusion:' var: diffusion_rate min: 0.1 max: 1.0 unit: 'rate every cycle (1.0 means 100%)' step: 0.3;
-
-    method hill_climbing iter_max: 50 maximize: food_gathered;
-}
+```gaml
+method hill_climbing init_solution: map(["infection_rate"::0.2, "dying_proba"::0.05]) minimize: num_dead aggregation: "max";
 ```
 
 ### Simulated Annealing: `annealing`
 
-This algorithm is an implementation of the Simulated Annealing algorithm. [See the Wikipedia article](https://en.wikipedia.org/wiki/Simulated_annealing) for more details. This is a global search method able to find an approximation of a global optimum. The idea is close to the one of slow cooling: given a solution, the algorithm will look for a better one in its neighborhood. This size of the neighborhood (represented by the temperature) will decrease over the execution of the algorithm.
+Simulated Annealing searches neighboring parameter sets while reducing a temperature value. The implementation evaluates a fixed number of candidates per temperature level and stops when the temperature is no longer greater than `temp_end` or the neighborhood is empty.
 
-#### Algorithm:
+- `temp_init` sets the initial temperature (default `100`).
+- `temp_end` sets the stopping temperature (default `1`).
+- `temp_decrease` is multiplied by the current temperature after each level (default `0.5`).
+- `nb_iter_cst_temp` sets the number of candidate evaluations per level (default `5`).
+- `init_solution` optionally sets the starting values. `aggregation` accepts `min` or `max` for repeated runs.
 
-```
- Initialization of an initial solution s 
- temp = temp_init
- While temp > temp_end, do:
-   iter = 0
-   While iter < nb_iter_cst_temp, do:
-     Random choice of a solution s2 in the neighborhood of s  
-     df = f(s2)-f(s)
-     If df > 0 
-       s = s2
-     Else,
-       rand = random number between 0 and 1
-       If rand < exp(df/temp)
-         s = s2
-       EndIf
-     EndIf
-     iter = iter + 1
-   EndWhile
-   temp = temp * temp_decrease
- EndWhile
-```
-
-#### Method facets (i.e. parameters):
-
-* `temp_init`: Initial temperature.
-* `temp_end`: Final temperature.
-* `temp_decrease`: Temperature decrease coefficient.
-* `nb_iter_cst_temp`: Number of iterations per level of temperature.
-
-#### Example:
-
-```
-experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
-    parameter 'Evaporation:' var: evaporation_rate among: [ 0.1 , 0.2 , 0.5 , 0.8 , 1.0 ] unit: 'rate every cycle (1.0 means 100%)';
-    parameter 'Diffusion:' var: diffusion_rate min: 0.1 max: 1.0 unit: 'rate every cycle (1.0 means 100%)' step: 0.3;
-
-    method annealing 
-        temp_init: 100  temp_end: 1 
-        temp_decrease: 0.5 nb_iter_cst_temp: 5 
-        maximize: food_gathered;
-}
+```gaml
+method annealing minimize: num_dead temp_decrease: 0.5 temp_end: 10.0 temp_init: 50;
 ```
 
 ### Tabu Search: `tabu`
 
-This algorithm is an implementation of the Tabu Search algorithm. [See the Wikipedia article](https://en.wikipedia.org/wiki/Tabu_search) for more details. This is a local search method. To avoid the issue of local optimum, two additional principals are added: (i) _worsening_, i.e. the algorithm can sometimes choose a worse solution, (ii) _prohibitions_, i.e. solutions that have already been explored will become **tabu** in order to avoid that the algorithm considers them repeatedly.
+Tabu Search explores parameter neighbors while keeping a list of recently visited solutions. Neighbors on that list are skipped; the search stops when it reaches its iteration limit or has no eligible neighbor.
 
-#### Algorithm:
+- `iter_max` sets the maximum number of moves (default `50`).
+- `tabu_list_size` sets the maximum number of recent solutions retained (default `5`).
+- `init_solution` optionally sets the starting values. `aggregation` accepts `min`, `max` or `avr` for repeated runs.
 
-```
- Initialization of an initial solution s 
- tabuList = {}
- iter = 0
- While iter <= iter_max, do:
-   Choice of the solution s2 in the neighborhood of s such that:
-     s2 is not in tabuList
-     the fitness function is maximal for s2
-   s = s2
-   If size of tabuList = tabu_list_size
-     removing of the oldest solution in tabuList 
-   EndIf
-   tabuList = tabuList + s
-   iter = iter + 1
- EndWhile
-```
-
-#### Method facets (i.e. parameters):
-
-* `iter_max`: number of iterations.
-* `tabu_list_size`: size of the tabu list.
-
-#### Example:
-
-```
-experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
-    parameter 'Evaporation:' var: evaporation_rate among: [ 0.1 , 0.2 , 0.5 , 0.8 , 1.0 ] unit: 'rate every cycle (1.0 means 100%)';
-    parameter 'Diffusion:' var: diffusion_rate min: 0.1 max: 1.0 unit: 'rate every cycle (1.0 means 100%)' step: 0.3;
-
-    method tabu 
-        iter_max: 50 tabu_list_size: 5 
-        maximize: food_gathered;
-}
+```gaml
+method tabu iter_max: 5 tabu_list_size: 5 minimize: num_dead aggregation: "max";
 ```
 
 ### Reactive Tabu Search: `reactive_tabu`
 
-This algorithm is a simple implementation of the Reactive Tabu Search algorithm (Battiti et al., 1993). This Reactive Tabu Search is an enhanced version of the Tabu search. It adds two new elements to the classic Tabu Search. The first one concerns the size of the tabu list: in the Reactive Tabu Search, this one is not constant anymore but it dynamically evolves according to the context. Thus, when the exploration process visits too often the same solutions, the tabu list is extended in order to favor the diversification of the search process. On the other hand, when the process has not visited an already known solution for a high number of iterations, the tabu list is shortened in order to favor the intensification of the search process. The second new element concerns the adding of cycle detection capacities. Thus, when a cycle is detected, the process applies random movements in order to break the cycle.
+Reactive Tabu Search adjusts its tabu-list size during search and checks for repeated solution cycles. Its available controls are:
 
-#### Method parameters:
+- `iter_max` sets the maximum number of moves.
+- `tabu_list_size_init`, `tabu_list_size_min` and `tabu_list_size_max` set the initial, minimum and maximum list sizes.
+- `nb_tests_wthout_col_max` sets the number of moves without revisiting a tested solution before the list can shrink.
+- `cycle_size_min` and `cycle_size_max` set the cycle lengths considered by the implementation.
+- `init_solution` optionally sets the starting values. `aggregation` accepts `min`, `max` or `avr` for repeated runs.
 
-* `iter_max`: number of iterations.
-* `tabu_list_size_ini`: initial size of the tabu list.
-* `tabu_list_size_min`: minimal size of the tabu list.
-* `tabu_list_size_max`: maximal size of the tabu list.
-* `nb_tests_wthout_col_max`: number of movements without collision before shortening the tabu list.
-* `cycle_size_min`: minimal size of the considered cycles.
-* `cycle_size_max`: maximal size of the considered cycles.
-
-#### Example:
-
-```
-experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
-    parameter 'Evaporation:' var: evaporation_rate among: [ 0.1 , 0.2 , 0.5 , 0.8 , 1.0 ] unit: 'rate every cycle (1.0 means 100%)';
-    parameter 'Diffusion:' var: diffusion_rate min: 0.1 max: 1.0 unit: 'rate every cycle (1.0 means 100%)' step: 0.3;
-
-    method reactive_tabu 
-        iter_max: 50 tabu_list_size_init: 5 tabu_list_size_min: 2 tabu_list_size_max: 10 
-        nb_tests_wthout_col_max: 20 cycle_size_min: 2 cycle_size_max: 20 
-        maximize: food_gathered;
-}
+```gaml
+method reactive_tabu iter_max: 10 cycle_size_max: 10 cycle_size_min: 3 tabu_list_size_init: 5 minimize: num_dead aggregation: "max";
 ```
 
 ### Genetic Algorithm: `genetic`
 
-This is a simple implementation of Genetic Algorithms (GA). [See the Wikipedia article](https://en.wikipedia.org/wiki/Genetic_algorithm) for more details. The principle of GA is to search an optimal solution by applying evolution operators on an initial population of solutions. There are three types of evolution operators:
+The Genetic Algorithm builds a population of parameter sets and evolves it with crossover and mutation. The implementation uses one-point crossover and one-variable mutation. It selects the next population by fitness; set `stochastic_sel: true` to use roulette selection. `improve_sol: true` applies a local search to population members.
 
-* Crossover: Two solutions are combined in order to produce new solutions.
-* Mutation: a solution is modified.
-* Selection: only a part of the population is kept. Different techniques can be applied to this selection. Most of them are based on solution quality (fitness).
+- `pop_dim` sets the population size (default `3`).
+- `crossover_prob` and `mutation_prob` set the crossover and mutation probabilities (defaults `0.7` and `0.1`).
+- `nb_prelim_gen` sets the number of preliminary random populations used to build the initial population (default `1`).
+- `max_gen` sets the generation limit (default `20`).
+- `improve_sol` enables local improvement; `stochastic_sel` enables roulette selection. Both are optional and default to `false`.
+- `aggregation` accepts `min`, `max` or `avr` for repeated runs.
 
-Representation of the solutions:
-
-* Individual solution: {Param1 = val1; Param2 = val2; ...}
-* Gene: Parami = vali
-
-Initial population building: the system builds nb\_prelim\_gen random initial populations composed of pop\_dim individual solutions. Then, the best pop\_dim solutions are selected to be part of the initial population.
-
-Selection operator: roulette-wheel selection: the probability to choose a solution is equal to fitness(solution)/ Sum of the population fitness. A solution can be selected several times. Ex: population composed of 3 solutions with fitness (that we want to maximize) 1, 4 and 5. Their probability to be chosen is equal to 0.1, 0.4 and 0.5.
-
-Mutation operator: The value of one parameter is modified. Ex: The solution {Param1 = 3; Param2 = 2} can mute to {Param1 = 3; Param2 = 4}
-
-Crossover operator: A cut point is randomly selected and two new solutions are built by taking the half of each parent solution. Ex: let {Param1 = 4; Param2 = 1} and {Param1 = 2; Param2 = 3} be two solutions. The crossover operator builds two new solutions: {Param1 = 2; Param2 = 1} and {Param1 = 4; Param2 = 3}.
-
-#### Method facets (i.e. parameters):
-
-* `pop_dim`: size of the population (number of individual solutions).
-* `crossover_prob`: crossover probability between two individual solutions.
-* `mutation_prob`: mutation probability for an individual solution.
-* `nb_prelim_gen`: number of random populations used to build the initial population.
-* `max_gen`: number of generations.
-
-#### Example:
-
-```
-experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
-    parameter 'Evaporation:' var: evaporation_rate among: [ 0.1 , 0.2 , 0.5 , 0.8 , 1.0 ] unit: 'rate every cycle (1.0 means 100%)';
-    parameter 'Diffusion:' var: diffusion_rate min: 0.1 max: 1.0 unit: 'rate every cycle (1.0 means 100%)' step: 0.3;
-	
-    method genetic maximize: food_gathered 
-        pop_dim: 5 crossover_prob: 0.7 mutation_prob: 0.1 
-        nb_prelim_gen: 1 max_gen: 20; 
-}
+```gaml
+method genetic pop_dim: 3 crossover_prob: 0.7 mutation_prob: 0.1 improve_sol: true stochastic_sel: false nb_prelim_gen: 1 max_gen: 5 minimize: num_dead aggregation: "min";
 ```
 
 ### Particle Swarm Optimization: `pso`
 
-This is an implementation of the Partical Swarm Optimization algorithme (PSO). [See the Wikipedia article](https://en.wikipedia.org/wiki/Particle_swarm_optimization) for more details. It solves a problem by having a population of candidate solutions, here dubbed particles, and moving these particles around in the search-space according to simple mathematical formula over the particle's position and velocity. Each particle's movement is influenced by its local best known position, but is also guided toward the best known positions in the search-space, which are updated as better positions are found by other particles. This is expected to move the swarm toward the best solutions.
+Particle Swarm Optimization updates candidate parameter sets (particles) using their current velocities, personal best positions and the best position found by the swarm. The implementation supports numerical parameter ranges.
 
-#### Method facets (i.e. parameters):
+- `iter_max` is required and sets the iteration limit.
+- `num_particles` sets the number of particles.
+- `weight_inertia`, `weight_cognitive` and `weight_social` control the corresponding velocity components.
+- `aggregation` accepts `min`, `max` or `avr` for repeated runs.
 
-* `iter_max`, number of iterations.
-* `num_particles`, number of particles.
-* `weight_cognitive`, weight for the cognitive component.
-* `weight_inertia`, weight for the inertia component.
-* `weight_social`, weight for the social component.
-
-#### Example:
-
-```
-experiment PSO type: batch keep_seed: true repeat: 3 until: ( time > 5000 ) {
-	parameter 'Infection rate' var: infection_rate min: 0.1 max:0.5 step:0.01;
-	parameter 'Probability of dying:' var: dying_proba min: 0.01 max: 0.2 step:0.01;
-	method pso num_particles: 3 weight_inertia:0.7 weight_cognitive: 1.5 weight_social: 1.5  iter_max: 5  minimize: num_dead  ; 
-}
+```gaml
+method pso num_particles: 5 weight_inertia: 0.7 weight_cognitive: 1.5 weight_social: 1.5 iter_max: 5 aggregation: "avr" minimize: num_dead;
 ```
 
 [//]: # (endConcept|exploration_methods)
