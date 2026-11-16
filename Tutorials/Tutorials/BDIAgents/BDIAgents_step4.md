@@ -3,12 +3,13 @@
 This stage extends the gold-miner model with the BDI extension's emotion and personality features. The model declares a `joy` emotion and enables both features on each miner:
 
 ```gaml
-emotion joy <- new_emotion("joy");
+global {
+    emotion joy <- new_emotion("joy");
+}
 
 species miner skills: [moving] control: simple_bdi {
     bool use_emotions_architecture <- true;
     bool use_personality <- true;
-    ...
 }
 ```
 
@@ -19,6 +20,7 @@ perceive target: gold_mine where (each.quantity > 0) in: view_dist {
     focus id: mine_at_location var: location;
     ask myself {
         if (has_emotion(joy)) {
+            write self.name + " is joyous";
             do add_desire(predicate: share_information, strength: 5.0);
         }
         do remove_intention(find_gold, false);
