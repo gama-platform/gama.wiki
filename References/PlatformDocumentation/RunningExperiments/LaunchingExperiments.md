@@ -1,34 +1,45 @@
-# Launching Experiments from the User Interface
+# Launching experiments from the user interface
 
-GAMA supports multiple ways of launching experiments from within the Modeling Perspective, in editors or in the [navigator](NavigatingWorkspace).
+After a model has been validated, you can launch one of its experiments from the editor or the **Models** view.
 
-## From an Editor
-As already mentioned in [this page](GamlEditorGeneralities), GAML editors will provide the easiest way to launch experiments. Whenever a model that contains the definition of experiments is validated, these experiments will appear as distinct buttons, in the order in which they are defined in the file, in the header ribbon above the text. Simply clicking one of these buttons launches the corresponding experiment.
+## From the editor
 
-![Launch an experiment by clicking on green top buttons.](resources/images/runningExperiments/launch_editor_launch.png)
+Open the model in the GAML editor. Its available experiments appear in the editor toolbar as individual buttons or in a **Run Experiment...** menu. Select the experiment to launch it.
 
-For each of those launching buttons, you can see different pictograms, showing the type of experiment. [The various kinds of experiment are described in this page.](ModelOrganization#experiment-declarations)
-
-![Each experiment type is illustrated by a dedicated pictogram.](resources/images/runningExperiments/launch_editor_different_types_of_experiment.png)
+<!-- SCREENSHOT NEEDED: resources/images/runningExperiments/launch_editor_current.png
+     Shows: the current GAML editor toolbar with its experiment launch buttons or Run Experiment... menu open.
+     Why: readers need to identify the editor control and its available experiments.
+     How: capture a validated example model at native resolution; include enough of the editor to locate the toolbar and keep all entries readable.
+-->
 
 ## From the Models view
-You can also launch your experiments from the [Models view](NavigatingWorkspace): expanding a model lists one node per experiment it declares - `Experiment <name> | Double-click to run` - next to its `Imports`, `Uses` and `Tags` nodes, and the model itself shows how many experiments it contains. A `Contents` node appears as well when the view's own menu ticks **Model elements**. Double-clicking the node of an experiment launches it, although a batch only loads and then waits for the run button, as [the batch interface](BatchSpecific) explains. As in the editor, the type of the experiment is shown by the pictogram of its node.
 
-![Experiments can also be launched directly from the Models view, where each model lists its own experiment nodes.](resources/images/runningExperiments/launch_navigator_launch.png)
+In the **Models** view, expand the model to see its experiment entries. Double-click an entry labelled **Experiment <name> | Double-click to run** to launch that experiment.
 
-## Running Experiments Automatically
-Once an experiment has been launched (unless it is run in [headless](RunningHeadless) mode, of course), it displays its views and waits for an input from the user, usually a click on the "Run" or "Step" buttons (see [here](MenusAndCommands)).
+<!-- SCREENSHOT NEEDED: resources/images/runningExperiments/launch_navigator_current.png
+     Shows: a model expanded in the Models view with its experiment entries visible.
+     Why: the screenshot should show the entry and its label in the view where readers can launch it.
+     How: capture at native resolution with the Models view title, model name, and experiment entries readable.
+-->
 
-It is, however, possible to make experiments run directly once launched, without requiring any intervention from the user.  To activate this feature, [open the preferences of GAMA](Preferences). In the "Execution" tab, in the "Experiments" group, check "Auto-run experiments when they are launched" (`pref_experiment_auto_run`, off by default) and hit "Save" to dismiss the dialog. Next time you will launch an experiment, it will run automatically (this option also applies to experiments launched from the command line).
+## Run an experiment automatically
 
-![Preferences to activate the auto-run of experiments.](resources/images/runningExperiments/launch_prefs_auto_run.png)
+To make one experiment start automatically when it is launched, add the `autorun` facet to its declaration:
 
-The preference acts on every experiment of the workspace. To run only one of them that way, declare it: the `autorun:` facet of the `experiment` statement [is described on this page](DefiningGUIExperiment).
+```gaml
+experiment example type: gui autorun: true {
+    output {}
+}
+```
 
-## Running Several Simulations
+See [Defining GUI experiments](DefiningGUIExperiment) for experiment declarations.
 
-GAMA can run several simulations of the same model at once (the multi-simulation feature): each simulation gets its own displays and its own agents, while a single experiment drives them all, advancing them one cycle at a time. The simulations do not share a seed: the same experiment, launched twice with the same parameters, gives different trajectories. Pinning the seed is therefore something the modeler asks for, either when creating the simulation (`create simulation with: (seed: 10.0);`) or, for a batch experiment, with the `keep_seed:` facet. [This page](RunSeveralSimulations) explains how to write such an experiment.
+## Run several simulations
 
-To run several simulations, you have to [write it directly in your model](RunSeveralSimulations).
+To run several simulations of the same model under one experiment, define the additional simulations in GAML. See [Run several simulations](RunSeveralSimulations) for an example.
 
-![Several simulations of the same model can be launched together (with a plot comparing the performance in each of them).](resources/images/runningExperiments/launch_run_several_simulations.png)
+<!-- SCREENSHOT NEEDED: resources/images/runningExperiments/launch_run_several_simulations_current.png
+     Shows: a current GUI experiment with multiple simulations and the comparison output described in the linked guide.
+     Why: the illustration should match the current interface and model behavior.
+     How: capture the complete experiment window at native resolution with simulation labels and comparison output readable.
+-->
