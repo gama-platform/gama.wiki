@@ -91,7 +91,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 69 | `Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md` | page | 1 | 0 | 0 | - | partiel |
 | 70 | `Tutorials/LearnGAMLStepByStep/ExploringModels/ExplorationMethods.md` | page | 0 | 0 | 0 | - | partiel |
 | 71 | `Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md` | page | 1 | 0 | 0 | - | fait |
-| 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 2 | 0 | 0 | - | a faire |
+| 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 1 | 0 | 0 | - | partiel |
 | 73 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies.md` | page | 0 | 0 | 0 | - | a faire |
 | 74 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md` | page | 1 | 0 | 0 | - | a faire |
 | 75 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md` | page | 1 | 0 | 0 | - | a faire |

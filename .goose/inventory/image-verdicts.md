@@ -6,6 +6,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 
 | image | verdict | note |
 |---|---|---|
+| resources/images/introduction/model-experiment-flow.svg | review | Vector overview of GAML declarations, experiment control and simulation contents; verify rendered appearance before approval. |
 | resources/images/runningExperiments/menuCommand_menu_experiment.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents_individual.png | ok | Matches the documented content. |
