@@ -8,17 +8,16 @@ The multi-level architecture offers the modeler the following possibilities: the
 
 A species can have other species as **micro-species**. Declare a micro-species inside its host species; this can be done at any level of the species hierarchy, not only inside `global`.
 
-For example, a model can declare a building species inside a city species, and a resident species inside each building species:
+The GAMA library's [Incremental Model 6](IncrementalModel_step6) declares `people_in_building` inside `building`. The child species inherits from `people` and belongs to its enclosing building species:
 
 ```gaml
-species city {
-    species building {
-        species resident { }
+species building {
+    species people_in_building parent: people schedules: [] {
     }
 }
 ```
 
-Each nested declaration defines a micro-species of its enclosing species. The examples below show how agents are created and how the host and micro-agents are accessed.
+Each nested declaration defines a micro-species of its enclosing species, wherever that species appears in the hierarchy. The examples below show how agents are created and how the host and micro-agents are accessed.
 
 ```
 species macro_species {
