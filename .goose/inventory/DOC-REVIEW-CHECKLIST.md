@@ -207,7 +207,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 184 | `WikiOnly/OperatorsIM.md` | generee | 0 | 0 | 0 | - | a faire |
 | 185 | `WikiOnly/OperatorsNR.md` | generee | 0 | 0 | 0 | - | a faire |
 | 186 | `WikiOnly/OperatorsSZ.md` | generee | 0 | 0 | 0 | - | a faire |
-| 187 | `WikiOnly/Overview.md` | page | 2 | 0 | 0 | - | a faire |
+| 187 | `WikiOnly/Overview.md` | page | 0 | 0 | 0 | - | fait |
 | 188 | `WikiOnly/References.md` | page | 0 | 0 | 0 | - | a faire |
 | 189 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | a faire |
 | | **Community** | | | | | | |
