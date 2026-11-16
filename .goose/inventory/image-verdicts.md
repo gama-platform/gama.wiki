@@ -75,7 +75,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | Replace with a current, readable capture. |
 | resources/images/tutorials/predator_prey_inspector.png | reshoot | Replace with a current, readable capture. |
 | resources/images/comodel/comodel_urban_traffic.png | reshoot | Replace with a current, readable capture. |
-| resources/images/recipes/gitWithGama/CreateRepositoryButton.png | reshoot | Replace with a current, readable capture. |
+| resources/images/recipes/gitWithGama/CreateRepositoryButton.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/workspaceProjectsAndModels/navigator_error.png | ok | Matches the documented content. |
 | resources/images/project/GENSTAR_poc.png | review | Resolve the content decision before reuse. |
 | resources/images/graphicalEditor/installing_graphical_editor.JPG | delete | Unreferenced or superseded. |
@@ -196,3 +196,33 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/BENcognitiveengine.png | ok | Decision flow diagram is legible and supports the decision-process section. |
 | resources/images/recipes/roads.PNG | ok | Clear lane representation that supports the explanation of multi-lane roads. |
 | resources/images/recipes/roads_structure.PNG | delete | Replaced by an editable Mermaid diagram showing the two directed road agents. |
+| resources/images/recipes/gitWithGama/AddIgnoreCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/AddNewFileGit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/AddedFileCommitGit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/BranchesView.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ChangeIconsAfterAddGit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ChangedIcons.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ChangedIconsAfterCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/CheckOutBranch.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/CreateLocalGitRepository.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/CreateNewBranch.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/GamaProjectNewBranch.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/GitMerge.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/GitPush.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/HisrtoryView.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ImportFromGit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ImportGitProjetBranchSelection.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ImportGitSelectProjects.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ImportProjectLocationNext.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ImportProjectSelectWizardToUse.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ImportedProjectsGit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/MergePopUp.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ResetGit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/RevertFilByCompareWith.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/SelectRepositoryFolder.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/ShowViewWindow.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/cloneURIGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/gitChangesToCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/recipes/gitWithGama/nextImportGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |

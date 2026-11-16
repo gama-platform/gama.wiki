@@ -7,14 +7,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 405 |
-| images referenced by a page | 333 |
+| images referenced by a page | 302 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 72 |
+| on disk, referenced by nothing | 103 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 77 |
-| examined by a human or an agent | 168 |
-| still unchecked | 237 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 107 |
+| examined by a human or an agent | 198 |
+| still unchecked | 207 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -134,6 +134,37 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/trouble_gama_ini.png`
 - `resources/images/installationAndLaunching/trouble_log_file.png`
 - `resources/images/installationAndLaunching/trouble_menu_about_gama.png`
+- `resources/images/recipes/gitWithGama/AddIgnoreCommit.png`
+- `resources/images/recipes/gitWithGama/AddNewFileGit.png`
+- `resources/images/recipes/gitWithGama/AddedFileCommitGit.png`
+- `resources/images/recipes/gitWithGama/BranchesView.png`
+- `resources/images/recipes/gitWithGama/ChangeIconsAfterAddGit.png`
+- `resources/images/recipes/gitWithGama/ChangedIcons.png`
+- `resources/images/recipes/gitWithGama/ChangedIconsAfterCommit.png`
+- `resources/images/recipes/gitWithGama/CheckOutBranch.png`
+- `resources/images/recipes/gitWithGama/CreateLocalGitRepository.png`
+- `resources/images/recipes/gitWithGama/CreateNewBranch.png`
+- `resources/images/recipes/gitWithGama/CreateRepositoryButton.png`
+- `resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png`
+- `resources/images/recipes/gitWithGama/GamaProjectNewBranch.png`
+- `resources/images/recipes/gitWithGama/GitMerge.png`
+- `resources/images/recipes/gitWithGama/GitPush.png`
+- `resources/images/recipes/gitWithGama/HisrtoryView.png`
+- `resources/images/recipes/gitWithGama/ImportFromGit.png`
+- `resources/images/recipes/gitWithGama/ImportGitProjetBranchSelection.png`
+- `resources/images/recipes/gitWithGama/ImportGitSelectProjects.png`
+- `resources/images/recipes/gitWithGama/ImportProjectLocationNext.png`
+- `resources/images/recipes/gitWithGama/ImportProjectSelectWizardToUse.png`
+- `resources/images/recipes/gitWithGama/ImportedProjectsGit.png`
+- `resources/images/recipes/gitWithGama/MergePopUp.png`
+- `resources/images/recipes/gitWithGama/ResetGit.png`
+- `resources/images/recipes/gitWithGama/RevertFilByCompareWith.png`
+- `resources/images/recipes/gitWithGama/SelectRepositoryFolder.png`
+- `resources/images/recipes/gitWithGama/ShowViewWindow.png`
+- `resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png`
+- `resources/images/recipes/gitWithGama/cloneURIGitProject.png`
+- `resources/images/recipes/gitWithGama/gitChangesToCommit.png`
+- `resources/images/recipes/gitWithGama/nextImportGitProject.png`
 - `resources/images/recipes/roads_structure.PNG`
 - `resources/images/runningExperiments/launch_button_switch.png`
 - `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
@@ -391,37 +422,37 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/diffusion_computation.png` | 2395x889 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/diffusion_with_wind.png` | 569x537 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/dot_product.png` | 674x349 | unchecked | Tutorials/Recipes/Diffusion.md |  |
-| `resources/images/recipes/gitWithGama/AddIgnoreCommit.png` | 584x922 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/AddNewFileGit.png` | 756x208 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/AddedFileCommitGit.png` | 872x220 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/BranchesView.png` | 457x275 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ChangeIconsAfterAddGit.png` | 326x90 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ChangedIcons.png` | 348x91 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ChangedIconsAfterCommit.png` | 346x85 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/CheckOutBranch.png` | 527x224 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/CreateLocalGitRepository.png` | 490x186 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/CreateNewBranch.png` | 527x358 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/CreateRepositoryButton.png` | 476x243 | reshoot | Tutorials/Recipes/Using_Git.md | Replace with a current, readable capture. |
-| `resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png` | 1122x345 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/GamaProjectNewBranch.png` | 383x113 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/GitMerge.png` | 526x513 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/GitPush.png` | 652x482 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/HisrtoryView.png` | 1070x365 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ImportFromGit.png` | 576x232 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ImportGitProjetBranchSelection.png` | 590x360 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ImportGitSelectProjects.png` | 595x592 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ImportProjectLocationNext.png` | 587x392 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ImportProjectSelectWizardToUse.png` | 592x619 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ImportedProjectsGit.png` | 486x234 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/MergePopUp.png` | 385x170 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ResetGit.png` | 1060x1434 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/RevertFilByCompareWith.png` | 2238x652 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/SelectRepositoryFolder.png` | 494x113 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/ShowViewWindow.png` | 303x419 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png` | 586x517 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/cloneURIGitProject.png` | 541x282 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/gitChangesToCommit.png` | 383x89 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/nextImportGitProject.png` | 517x406 | unchecked | Tutorials/Recipes/Using_Git.md |  |
+| `resources/images/recipes/gitWithGama/AddIgnoreCommit.png` | 584x922 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/AddNewFileGit.png` | 756x208 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/AddedFileCommitGit.png` | 872x220 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/BranchesView.png` | 457x275 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ChangeIconsAfterAddGit.png` | 326x90 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ChangedIcons.png` | 348x91 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ChangedIconsAfterCommit.png` | 346x85 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/CheckOutBranch.png` | 527x224 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/CreateLocalGitRepository.png` | 490x186 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/CreateNewBranch.png` | 527x358 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/CreateRepositoryButton.png` | 476x243 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png` | 1122x345 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/GamaProjectNewBranch.png` | 383x113 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/GitMerge.png` | 526x513 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/GitPush.png` | 652x482 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/HisrtoryView.png` | 1070x365 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ImportFromGit.png` | 576x232 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ImportGitProjetBranchSelection.png` | 590x360 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ImportGitSelectProjects.png` | 595x592 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ImportProjectLocationNext.png` | 587x392 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ImportProjectSelectWizardToUse.png` | 592x619 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ImportedProjectsGit.png` | 486x234 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/MergePopUp.png` | 385x170 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ResetGit.png` | 1060x1434 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/RevertFilByCompareWith.png` | 2238x652 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/SelectRepositoryFolder.png` | 494x113 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/ShowViewWindow.png` | 303x419 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png` | 586x517 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/cloneURIGitProject.png` | 541x282 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/gitChangesToCommit.png` | 383x89 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| `resources/images/recipes/gitWithGama/nextImportGitProject.png` | 517x406 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | `resources/images/recipes/gradient_computation.png` | 2395x889 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/gradient_computation_from_parameters.png` | 1361x981 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/irregular_gradient.png` | 1837x693 | unchecked | Tutorials/Recipes/Diffusion.md |  |

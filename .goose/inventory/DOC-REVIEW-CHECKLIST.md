@@ -120,7 +120,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 98 | `Tutorials/Recipes/UsingDrivingSkill.md` | page | 2 | 0 | 0 | - | fait |
 | 99 | `Tutorials/Recipes/UsingFIPAACL.md` | page | 0 | 0 | 0 | Plugin models | fait |
 | 100 | `Tutorials/Recipes/UsingNetwork.md` | page | 0 | 0 | 0 | Plugin models | fait |
-| 101 | `Tutorials/Recipes/Using_Git.md` | page | 31 | 0 | 0 | - | a faire |
+| 101 | `Tutorials/Recipes/Using_Git.md` | page | 0 | 0 | 0 | - | fait |
 | 102 | `Tutorials/Tutorials.md` | page | 4 | 0 | 0 | - | a faire |
 | 103 | `Tutorials/Tutorials/BDIAgents.md` | page | 0 | 0 | 0 | - | a faire |
 | 104 | `Tutorials/Tutorials/BDIAgents/BDIAgents_step1.md` | page | 0 | 0 | 0 | - | a faire |
