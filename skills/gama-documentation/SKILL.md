@@ -3,7 +3,7 @@ name: gama-documentation
 description: "Maintain the GAMA wiki: verify release-specific facts, write or revise pages, audit links and illustrations, and prepare documentation changes for review. Includes cross-platform Python structural checks and external-link inventories. Use for GAMA wiki work, not general source-code changes."
 license: GPL-3.0-only
 metadata:
-  version: "2.0"
+  version: "2.1"
   repository: gama-platform/gama.wiki
 ---
 
@@ -36,6 +36,8 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
   Specify a platform, configuration or version when it affects the result.
 - Read the changed explanation as a reader: purpose, prerequisites, steps, expected result and
   relevant limitations. Use [writing guidance](references/writing.md) for prose and examples.
+- For simple conceptual, flow and sequence diagrams, prefer editable inline Mermaid over a raster
+  diagram. Use [diagram guidance](references/diagrams.md) for scope, shared styling and rendering checks.
 - Update related links, captions and navigation when a page or feature changes. Change generated
   documentation through its generator, not by editing the output.
 - For images, use [the screenshot workflow](references/screenshots.md). Check both what the image depicts and whether it supports the text. Do not infer visual quality from OCR or accessibility. A sentence that names a route through the interface (**Support > ...**) counts as an illustration still owed until the menu or dialog is shown open. Capture with the **default settings** of the application unless the maintainer asks otherwise, and reset them first when the machine carries personal ones; the same file gives the reset procedure, the least invasive way to reach a single non-default preference without disturbing the user, and the state to check immediately before shooting.

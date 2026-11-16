@@ -55,6 +55,7 @@ illustrations when reuse is appropriate; inventory and verify remote media while
 Do not download or rewrite external links automatically. Verify image content and media type before
 mirroring. Missing illustrations can use a concrete `SCREENSHOT NEEDED` comment explaining the
 required capture and intended path; a placeholder is unfinished work, not a valid illustration.
+Use [diagram guidance](diagrams.md) to choose between Mermaid, screenshots and other illustrations.
 
 ## Line style
 
