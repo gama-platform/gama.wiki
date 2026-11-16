@@ -26,7 +26,7 @@ This release focuses on bug fixes and internal software improvement. You can fin
 
 ## GAMA 1.9.1 (April 2023)
 
-This release has been published after the [coding camp 2023](https://gama-platform.org/blog/2023/04/19/coding-camp) removing several bugs and bringing an even stabler version of GAMA. You can find a complete changelog of fixes and improvement since 1.8.1 [here](https://gama-platform.org/wiki/Changelog).
+This release has been published after the 2023 coding camp, removing several bugs and bringing an even stabler version of GAMA. You can find a complete changelog of fixes and improvement since 1.8.1 [here](https://gama-platform.org/wiki/Changelog).
 
 ![images/splash_1_9.png](resources/images/splashscreens/splash_1_9.png)
 
