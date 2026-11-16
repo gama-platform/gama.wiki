@@ -194,3 +194,5 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/BEN2019Angl.png | ok | Clear conceptual diagram with legible labels at the provided resolution. |
 | resources/images/recipes/BENactivity2019.png | ok | Activity flow diagram is legible and its sequence is easy to follow. |
 | resources/images/recipes/BENcognitiveengine.png | ok | Decision flow diagram is legible and supports the decision-process section. |
+| resources/images/recipes/roads.PNG | ok | Clear lane representation that supports the explanation of multi-lane roads. |
+| resources/images/recipes/roads_structure.PNG | delete | Replaced by an editable Mermaid diagram showing the two directed road agents. |

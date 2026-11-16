@@ -7,14 +7,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 405 |
-| images referenced by a page | 334 |
+| images referenced by a page | 333 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 71 |
+| on disk, referenced by nothing | 72 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 76 |
-| examined by a human or an agent | 166 |
-| still unchecked | 239 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 77 |
+| examined by a human or an agent | 168 |
+| still unchecked | 237 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -134,6 +134,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/trouble_gama_ini.png`
 - `resources/images/installationAndLaunching/trouble_log_file.png`
 - `resources/images/installationAndLaunching/trouble_menu_about_gama.png`
+- `resources/images/recipes/roads_structure.PNG`
 - `resources/images/runningExperiments/launch_button_switch.png`
 - `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
 - `resources/images/runningExperiments/launch_editor_launch.png`
@@ -425,8 +426,8 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/gradient_computation_from_parameters.png` | 1361x981 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/irregular_gradient.png` | 1837x693 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/mask_with_on_facet.png` | 1725x635 | unchecked | Tutorials/Recipes/Diffusion.md |  |
-| `resources/images/recipes/roads.PNG` | 611x202 | unchecked | Tutorials/Recipes/UsingDrivingSkill.md |  |
-| `resources/images/recipes/roads_structure.PNG` | 691x414 | unchecked | Tutorials/Recipes/UsingDrivingSkill.md |  |
+| `resources/images/recipes/roads.PNG` | 611x202 | ok | Tutorials/Recipes/UsingDrivingSkill.md | Clear lane representation that supports the explanation of multi-lane roads. |
+| `resources/images/recipes/roads_structure.PNG` | 691x414 | delete | - | Replaced by an editable Mermaid diagram showing the two directed road agents. |
 | `resources/images/recipes/simple_mask.png` | 1884x775 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/uniform_diffusion.png` | 2105x889 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/uniform_diffusion_near_edge.png` | 1268x638 | unchecked | Tutorials/Recipes/Diffusion.md |  |
