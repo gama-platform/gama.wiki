@@ -2,7 +2,7 @@
 
 This tutorial introduces model exploration and sensitivity analysis using a simple SIR (Susceptible-Infected-Recovered) epidemic model as a support. It covers how to define a batch experiment, how to choose and apply the exploration and analysis methods built into GAMA, and how to interpret their results.
 
-All files for this tutorial are available in the Models Library project **SIR Analysis**.
+The Models Library project is named **SIR Analysis**. It contains the base model `SIR.gaml` and separate files for LHS, stochastic and sensitivity analysis (`SIR_LHS.gaml`, `SIR_Stochanalysis.gaml`, `SIR_Morris.gaml`, `SIR_sobol.gaml` and `SIR_Betad.gaml`).
 
 ---
 
@@ -21,7 +21,7 @@ The model is intentionally kept simple - no spatial structure, no demographics, 
 This tutorial is composed of 7 steps corresponding to 7 models which are incremental representations of the same simulation, starting from the simplest agent model and progressively adding exploration and sensitivity analysis capabilities. For each step, we present its purpose, the concepts introduced, and the corresponding GAML code and outputs.
 
 1. [Simple SIR model](SIRAnalysis_step1)
-1. [Stop condition and simulation timer](SIRAnalysis_step2)
+1. [Stop conditions](SIRAnalysis_step2)
 1. [Batch experiment and Latin Hypercube Sampling](SIRAnalysis_step3)
 1. [Stochastic analysis - how many replications do I need?](SIRAnalysis_step4)
 1. [Morris sensitivity analysis - screening parameters](SIRAnalysis_step5)
