@@ -47,6 +47,11 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/interactive-console.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/interactive-console-context.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | GAMA 2026-11 on Windows; native 535x250 crop shows the current category labels and icons. SHA-256: ac8f0338f0d4835bbaf1331bd33884d33c0e9c66579bb07c7e46855b2e7e0910. |
+| resources/images/workspaceProjectsAndModels/navigator_close_result.png | ok | GAMA 2026-11 on Windows; native 330x55 detail crop shows the User category and closed project entry. SHA-256: 34867629d96e237d2491ee7cf8593c708d938693a23ac68bc69446dee18b62f2. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_close.png | reshoot | Old categories and macOS keyboard shortcuts; replace with a current Windows project context menu. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | reshoot | Shows macOS Command-key shortcuts; replace with a current Windows model context menu. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_delete.png | reshoot | Old categories and macOS styling; replace with a current Windows project context menu. |
+| resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png | reshoot | Includes a machine-specific absolute path; replace with a generic Delete Resources dialog capture. |
 | resources/images/editingModels/general_new_file.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_new_project.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
@@ -127,15 +132,13 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/manipulateOSMDatas/16_final_gama.png | reshoot | Replace with a current, readable capture. |
 | resources/images/multiParadigmModeling/euler_discrete_and_continuous.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_first.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_search.png | ok | Matches the documented content. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_search.png | ok | GAMA 2026-11 on Windows; native 535x700 crop shows the BDI search result with current category counts and icons. SHA-256: 45980ed39d892c307e29cb68f8568b25f649e0f44926ef267560a9cda8f201f6. |
 | resources/images/workspaceProjectsAndModels/navigator_inspect_model.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_tags.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_user_expanded.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_update_library.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png | ok | GAMA 2026-11 on Windows; native 535x800 crop shows the expanded Demos tree with current project icons and readable labels. SHA-256: 16bd7151a9550a4c1c04ae704eae7e2f5e5c49aea192fbf5e8015c1f7c2f5a18. |
 | resources/images/workspaceProjectsAndModels/navigator_models_library_expanded.png | delete | Unreferenced or superseded. |
 | resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png | reshoot | Replace with a current, readable capture. |

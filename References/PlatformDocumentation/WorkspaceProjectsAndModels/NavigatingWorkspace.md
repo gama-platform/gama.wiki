@@ -76,15 +76,31 @@ Each model is presented as a node in the navigation workspace, including _Experi
 ## Moving Models Around
 Model files, as well as resources, can be moved around within the categories of the _Navigator_ (Data, Demos, Recipes, Tests, Tutorials, User). Note that **Copy**, **Paste**, **Delete** and **Refresh** are greyed out on the categories of the library, whose files belong to the installation: move models between projects of the User category, or copy a model of the library into a user project. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the Demos category, can perfectly be copied and then pasted in a project of the User category. This local copy in the workspace can then be further edited by the user without altering the original one.
 
-![Copy and paste a model anywhere in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png)
+<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png
+     Shows: the current Windows model context menu with Copy and Paste available.
+     Why: the previous illustration displays macOS Command-key shortcuts.
+     How: capture the selected model and menu together at native resolution.
+-->
 
 ## Closing and Deleting Projects
 Users can choose to get rid of old projects by either **closing** or **deleting** them; both commands are in the contextual menu of the project, under the labels **Close Project** and **Delete**. (That menu also offers **New...**, **Import...**, **Export...**, **Reveal in OS**, **Properties**, **Rename...**, **Copy**, **Paste**, **Refresh**, **Clean and update workspace...**, **Configure** and **Local history...**.) Closing a project means that it will still reside in the workspace (and be still visible, although a bit differently, in the _Navigator_) but its model(s) won't participate to the build process and won't be displayable until the project is opened again.
 
-![The contextual menu of a project in the navigator, from which the project can be closed.](resources/images/workspaceProjectsAndModels/navigator_menu_close.png)
-![A closed project in the navigator: its icon is greyed out and its models are no longer built.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
+<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_menu_close.png
+     Shows: the current Windows Models view with a user project selected and its project context menu open, including Close Project.
+     Why: the previous illustration shows obsolete categories and macOS shortcuts.
+     How: capture the menu and project row together; avoid personal paths or workspace-specific names.
+-->
+![A closed project remains listed under User in the Models view.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
 
 **Deleting** a project must be invoked when the user wants this project to not appear in the workspace anymore (unless that is, it is [imported](ImportingModels) again). The command opens a **Delete Resources** dialog asking "Remove project '<name>' from the workspace?", with a **Project location:** field, a **Preview >** button, and a box **Delete project contents on disk (cannot be undone)** which is left unchecked: without it the workspace simply forgets the project, with it the files are removed from the disk as well.
 
-![The contextual menu of a project in the navigator, from which the project can be deleted.](resources/images/workspaceProjectsAndModels/navigator_menu_delete.png)
-![The dialog asking whether the project should also be removed from the file system.](resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png)
+<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_menu_delete.png
+     Shows: the current Windows project context menu with Delete available.
+     Why: the previous illustration shows obsolete categories and macOS styling.
+     How: capture the selected project and menu together at native resolution.
+-->
+<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png
+     Shows: the Delete Resources dialog, including its confirmation text and the unchecked option to delete project contents from disk.
+     Why: the previous illustration exposes a machine-specific absolute path.
+     How: use a generic project and frame the dialog without including a personal path.
+-->
