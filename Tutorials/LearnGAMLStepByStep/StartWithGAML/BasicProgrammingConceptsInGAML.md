@@ -417,14 +417,14 @@ put 2 in: list_int key: 2; // put 2 in the 3rd position
 write list_int; // the output is : [3,6,2,7,0]
 ```
 
-Note that the `+` and `-` operators can be used to add an element at the end of a list and to remove the last element of a list:
+For lists, `+` appends an element. The `-` operator removes the first occurrence of the specified element, if present:
 ```
 list<int> list_int <- [1,5,7,6,7];
 
 list_int <- list_int + 8;
 write list_int;  // the output is : [1,5,7,6,7,8]
 list_int <- list_int - 7;
-write list_int;  // the output is : [1,5,7,6,8]
+write list_int;  // the output is : [1,5,6,7]
 ```
 
 **How to add 2 lists?**
