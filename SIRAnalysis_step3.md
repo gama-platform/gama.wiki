@@ -10,7 +10,7 @@ In particular, this step presents:
 - How to interpret the `until:` stop condition in a batch context
 
 The model file for this step can be found in:
-`Tutorials/SIRAnalysis/models/SIR_LHS.gaml`
+`Tutorials/SIR Analysis/models/SIR_LHS.gaml`
 
 ---
 

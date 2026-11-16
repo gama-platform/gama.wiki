@@ -8,7 +8,7 @@ In particular, this step presents:
 - How the `until:` facet of a batch experiment relates to the model's stop condition
 
 The model file for this step can be found in:
-`Tutorials/SIRAnalysis/models/SIR.gaml`
+`Tutorials/SIR Analysis/models/SIR.gaml`
 
 ---
 

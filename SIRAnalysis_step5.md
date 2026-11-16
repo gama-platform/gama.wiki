@@ -9,7 +9,7 @@ In particular, this step presents:
 - The computational cost of the method and how to tune it
 
 The model file for this step can be found in:
-`Tutorials/SIRAnalysis/models/SIR_Morris.gaml`
+`Tutorials/SIR Analysis/models/SIR_Morris.gaml`
 
 ---
 

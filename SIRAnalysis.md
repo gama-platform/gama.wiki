@@ -2,7 +2,7 @@
 
 This tutorial introduces model exploration and sensitivity analysis using a simple SIR (Susceptible-Infected-Recovered) epidemic model as a support. It covers how to define a batch experiment, how to choose and apply the exploration and analysis methods built into GAMA, and how to interpret their results.
 
-All files for this tutorial are available in the Models Library project at `Tutorials/SIRAnalysis`.
+All files for this tutorial are available in the Models Library project **SIR Analysis**.
 
 ---
 
