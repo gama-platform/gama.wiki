@@ -46,8 +46,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 0 | 5 | 0 | old validation captures | partiel |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
-| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Legacy/Plugin models | partiel |
-| 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 1 | 0 | GAMA 1.8 (2 captures), menu Help | partiel |
+| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 3 | 2 | 0 | - | partiel |
+| 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 0 | 3 | 0 | launcher archives | partiel |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | Gama 1.8 / Eclipse 3.8 (2015) | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |

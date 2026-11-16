@@ -16,7 +16,7 @@ The menu and chooser provide the current availability list. For usage instructio
 
 Copilot is not part of the platform: it is maintained separately in [gama.copilot](https://github.com/gama-platform/gama.copilot), with its own dependencies, its own build and its own p2 site at `https://gama-platform.org/gama.copilot/`. It is offered directly by **Support > Install GAMA extensions... > AI, LLMs, ML > Install GitHub Copilot for GAMA extension...**. GAMA adds the upstream Copilot repository to the resolution on its own, so nothing has to be typed.
 
-A GitHub account with an active Copilot subscription is required, together with the Java and Eclipse baseline the plugin declares on its site; signing in to GitHub is asked for by Copilot itself, the first time the editor needs it. Its completion proposals then appear in the GAML editor like any other content assistant.
+You need a GitHub account with access to a Copilot plan. GitHub offers a limited free plan for eligible individual users; available features and usage limits depend on the plan. Check [GitHub's current Copilot plans](https://docs.github.com/en/copilot/get-started/plans). Copilot prompts you to sign in when authentication is needed. Its completion proposals appear in the GAML editor.
 
 ### The models provided by a plugin
 
@@ -61,54 +61,8 @@ Uninstalling does not clean the workspace: the models a plugin shipped stay visi
 
 ## Restrictions
 
-A plugin that targets a different version of Eclipse, or that relies on components GAMA does not ship, refuses to install:
+GAMA resolves extension dependencies against the current installation. If the selected extension cannot be installed with the available dependencies, the installation wizard reports the conflict. GAMA does not change its Java execution environment to satisfy an extension; choose a compatible extension version instead. Plugin installation also requires a provisioned GAMA installation.
 
-1. Only the plugins built for the Eclipse release underlying the current version of GAMA can be installed. The others refuse to install anyway.
-2. The Eclipse foundations in GAMA are a subset of the complete platform: a number of libraries or frameworks, the Java Development Toolkit among them, are not (and will never be) installed. Plugins relying on their existence will be refused as well.
-3. A plugin that would require changing the Java execution environment of the platform is rejected with an explicit message, rather than left to break the installation.
+For automated or manual installation outside GAMA, follow the instructions supplied by the extension maintainer. Eclipse extensions can be packaged in different ways, so do not assume that copying a particular set of JAR files into `dropins` is sufficient. Restart GAMA after installing an extension.
 
-With these restrictions in mind, it is possible to install interesting additional plugins. This page lists the ones published by the community, but plugins not listed here are welcome: if you have tested one, [create an issue](Troubleshooting) to let us know what its requirements are and how (or whether) they can be satisfied by GAMA.
-
-## Headless installation using the `dropins` folder
-
-
-For automated deployments, CI/CD pipelines, or when you need to install plugins without using the GUI, you can use Eclipse's `dropins` folder mechanism. This method allows GAMA to automatically detect and load plugins at startup.
-
-#### Prerequisites
-
-- Access to the GAMA installation directory
-- The plugin JAR files (both feature and plugin JARs)
-
-#### Installation Steps
-
-1. **Locate the dropins folder**
-
-   The `dropins` folder is located in your GAMA installation directory:
-   - **Windows**: `C:\Program Files\Gama\dropins\` or `<GAMA_INSTALLATION_PATH>\dropins\`
-   - **macOS**: `/Applications/GAMA.app/Contents/Eclipse/dropins/`
-   - **Linux**: `/opt/gama-platform/dropins/` or `<GAMA_INSTALLATION_PATH>/dropins/`
-
-   If the `dropins` folder doesn't exist, create it in the root of your GAMA installation.
-
-2. **Prepare the plugin files**
-
-   Eclipse plugins typically consist of two types of JAR files:
-   - **Feature JARs**: These files usually have names like `com.example.plugin.feature_1.0.0.jar`
-   - **Plugin JARs**: These files usually have names like `com.example.plugin_1.0.0.jar`
-
-  > [!WARNING]
-  > You must include **BOTH** the feature JAR and all associated plugin JARs for the plugin to load correctly. Missing either type will result in the plugin not being recognized.
-
-3. **Copy the files to dropins**
-
-   Simply place all your jar files in the dropins folder. You should have them like so:
-
-   ```
-   dropins/
-   |-- com.example.plugin.feature_1.0.0.jar
-   |-- com.example.plugin_1.0.0.jar
-   ```
-
-4. **Restart GAMA**
-
-   After placing the files, restart GAMA. The platform will automatically scan the dropins folder during startup and load any valid plugins found.
+If you have verified that an extension works with GAMA but it is not listed here, [report it](Troubleshooting) with its update-site address and compatibility information.
