@@ -75,7 +75,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | partiel |
 | 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | partiel |
 | 55 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies.md` | page | 0 | 0 | 0 | - | fait |
-| 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | a faire |
+| 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | partiel |
 | 57 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md` | page | 2 | 0 | 0 | - | partiel |
 | 58 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MirrorSpecies.md` | page | 1 | 0 | 0 | - | a faire |
 | 59 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MultiLevelArchitecture.md` | page | 1 | 0 | 0 | - | a faire |

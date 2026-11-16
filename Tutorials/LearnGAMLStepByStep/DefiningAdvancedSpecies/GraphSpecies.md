@@ -183,7 +183,7 @@ The following code (to put inside the node species) displays the number of edges
 
 ```
 aspect base {
-    draw string(my_graph degree_of node(5)) color:# black;
+    draw string(my_graph degree_of self) color:# black;
 }
 ```
 
