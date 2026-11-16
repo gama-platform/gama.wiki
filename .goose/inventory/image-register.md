@@ -13,8 +13,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 70 |
-| examined by a human or an agent | 156 |
-| still unchecked | 249 |
+| examined by a human or an agent | 163 |
+| still unchecked | 242 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -319,13 +319,13 @@ nobody has looked at the picture yet.
 | `resources/images/introduction/yourkit_logo.png` | 185x44 | unchecked | Home.md |  |
 | `resources/images/introduction/youtubeVideo1.jpg` | 480x360 | unchecked | WikiOnly/Overview.md |  |
 | `resources/images/introduction/youtubeVideo2.jpg` | 480x360 | unchecked | WikiOnly/Overview.md |  |
-| `resources/images/lightRecipes/ambient_light.png` | 1367x556 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/lightRecipes/default_light.png` | 1369x570 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/lightRecipes/direction_light.png` | 1366x532 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/lightRecipes/draw_light.png` | 788x518 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/lightRecipes/point_light.png` | 1369x545 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/lightRecipes/point_light_with_attenuation.png` | 1363x570 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/lightRecipes/spot_light.png` | 1362x595 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
+| `resources/images/lightRecipes/ambient_light.png` | 1367x556 | ok | Tutorials/Recipes/ManipulateLight.md | Clear example showing the effect of ambient intensity. |
+| `resources/images/lightRecipes/default_light.png` | 1369x570 | ok | Tutorials/Recipes/ManipulateLight.md | Clear 3D scene under default display lighting. |
+| `resources/images/lightRecipes/direction_light.png` | 1366x532 | ok | Tutorials/Recipes/ManipulateLight.md | Clear scene illustrating directional lighting. |
+| `resources/images/lightRecipes/draw_light.png` | 788x518 | ok | Tutorials/Recipes/ManipulateLight.md | Source markers and labels are legible and correspond to the three light kinds. |
+| `resources/images/lightRecipes/point_light.png` | 1369x545 | ok | Tutorials/Recipes/ManipulateLight.md | Clear scene illustrating a point light. |
+| `resources/images/lightRecipes/point_light_with_attenuation.png` | 1363x570 | ok | Tutorials/Recipes/ManipulateLight.md | Clear scene showing the spatial effect of point-light attenuation. |
+| `resources/images/lightRecipes/spot_light.png` | 1362x595 | ok | Tutorials/Recipes/ManipulateLight.md | Clear scene illustrating a spot light. |
 | `resources/images/manipulateBasicSpecies/burst_the_baloon.png` | 742x552 | reshoot | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md | 742x552 raster; one balloon is clipped at the canvas edge. Replace with an uncropped native-resolution capture. |
 | `resources/images/manipulateBasicSpecies/connect_the_neighbors.png` | 574x567 | reshoot | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | `resources/images/manipulateBasicSpecies/green_and_red_species.png` | 568x568 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md |  |

@@ -184,3 +184,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/preferences/pref_data_and_operators_pane.png | ok | Matches the documented content. |
 | resources/images/platformDocumentation/gama_app_menu_macos.png | reshoot | Replace with a current, readable capture. |
 | resources/images/installationAndLaunching/install_gama_extensions_menu.png | ok | Matches the documented content. |
+| resources/images/lightRecipes/ambient_light.png | ok | Clear example showing the effect of ambient intensity. |
+| resources/images/lightRecipes/default_light.png | ok | Clear 3D scene under default display lighting. |
+| resources/images/lightRecipes/direction_light.png | ok | Clear scene illustrating directional lighting. |
+| resources/images/lightRecipes/draw_light.png | ok | Source markers and labels are legible and correspond to the three light kinds. |
+| resources/images/lightRecipes/point_light.png | ok | Clear scene illustrating a point light. |
+| resources/images/lightRecipes/point_light_with_attenuation.png | ok | Clear scene showing the spatial effect of point-light attenuation. |
+| resources/images/lightRecipes/spot_light.png | ok | Clear scene illustrating a spot light. |
