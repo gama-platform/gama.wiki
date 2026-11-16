@@ -94,11 +94,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 0 | 0 | 0 | - | partiel |
 | 73 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 74 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md` | page | 1 | 0 | 0 | - | fait |
-| 75 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md` | page | 1 | 0 | 0 | - | a faire |
-| 76 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md` | page | 1 | 0 | 0 | - | a faire |
-| 77 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/Inheritance.md` | page | 0 | 0 | 0 | - | a faire |
-| 78 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md` | page | 1 | 0 | 0 | - | a faire |
-| 79 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/RegularSpecies.md` | page | 0 | 0 | 0 | - | a faire |
+| 75 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md` | page | 1 | 0 | 0 | - | partiel |
+| 76 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md` | page | 1 | 0 | 0 | - | fait |
+| 77 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/Inheritance.md` | page | 0 | 0 | 0 | - | fait |
+| 78 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md` | page | 1 | 0 | 0 | - | partiel |
+| 79 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/RegularSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 80 | `Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md` | page | 2 | 0 | 0 | Modeling/ | a faire |
 | 81 | `Tutorials/LearnGAMLStepByStep/MultiParadigmModeling/ControlArchitecture.md` | page | 0 | 0 | 0 | - | a faire |
 | 82 | `Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md` | page | 5 | 0 | 0 | Models library | a faire |

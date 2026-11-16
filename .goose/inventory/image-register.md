@@ -12,9 +12,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 71 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 65 |
-| examined by a human or an agent | 152 |
-| still unchecked | 254 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 67 |
+| examined by a human or an agent | 155 |
+| still unchecked | 251 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -326,10 +326,10 @@ nobody has looked at the picture yet.
 | `resources/images/lightRecipes/point_light.png` | 1369x545 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
 | `resources/images/lightRecipes/point_light_with_attenuation.png` | 1363x570 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
 | `resources/images/lightRecipes/spot_light.png` | 1362x595 | unchecked | Tutorials/Recipes/ManipulateLight.md |  |
-| `resources/images/manipulateBasicSpecies/burst_the_baloon.png` | 742x552 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md |  |
-| `resources/images/manipulateBasicSpecies/connect_the_neighbors.png` | 574x567 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md |  |
+| `resources/images/manipulateBasicSpecies/burst_the_baloon.png` | 742x552 | reshoot | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md | 742x552 raster; one balloon is clipped at the canvas edge. Replace with an uncropped native-resolution capture. |
+| `resources/images/manipulateBasicSpecies/connect_the_neighbors.png` | 574x567 | reshoot | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | `resources/images/manipulateBasicSpecies/green_and_red_species.png` | 568x568 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md |  |
-| `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md |  |
+| `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | ok | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |

@@ -6,6 +6,9 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 
 | image | verdict | note |
 |---|---|---|
+| resources/images/manipulateBasicSpecies/burst_the_baloon.png | reshoot | 742x552 raster; one balloon is clipped at the canvas edge. Replace with an uncropped native-resolution capture. |
+| resources/images/manipulateBasicSpecies/connect_the_neighbors.png | reshoot | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
+| resources/images/manipulateBasicSpecies/torus.png | ok | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | resources/images/runningExperiments/menuCommand_menu_experiment.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents_individual.png | ok | Matches the documented content. |
