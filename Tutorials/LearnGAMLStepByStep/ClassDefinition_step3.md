@@ -59,7 +59,6 @@ class car parent: vehicle {
 
 * `parent: ClassName` makes the new class extend that class.
 * `super.action(args)` calls the parent's version of a **typed action** (one that returns a value).
-* `invoke action(args)` calls the parent's version of a **void procedure** (action with no return).
 * Redefining an action with the same signature overrides it (dynamic dispatch).
 
 ## Second Child with Same Parent

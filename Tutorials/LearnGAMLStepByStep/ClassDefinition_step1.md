@@ -35,7 +35,7 @@ class point2d {
 
 * The `class` keyword introduces a new object type.
 * Attributes are declared exactly like species variables, with optional default values (`<- 0.0`).
-* Actions are declared like species actions but operate on the object instance (`this`).
+* Methods are declared in the class and can read or update that object's attributes.
 * The built-in root class `object` is the implicit parent of every class that does not declare an explicit parent.
 
 ## Instantiating Objects
@@ -79,7 +79,7 @@ list<point2d> pts <- [
 ];
 
 // Iterate over the list
-loop p in: pts {
+loop p over: pts {
 	write p.to_string();
 }
 ```

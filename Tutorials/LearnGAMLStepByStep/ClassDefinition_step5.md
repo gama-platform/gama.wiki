@@ -25,7 +25,7 @@ global {
 
 ## Passing Objects Between Agents
 
-Objects follow GAML value semantics - assigning to a variable copies the reference, not the object. Both agents hold a reference to the same object in memory:
+Objects are reference values. Assigning one to another variable copies the reference, so both variables refer to the same object:
 
 ```
 species node_agent skills: [moving] {
@@ -63,8 +63,8 @@ global {
 		ask recipient { do receive_message(m1); }
 		write recipient.name + " inbox size: " + length(recipient.inbox);
 		
-		// Both sender and recipient hold a reference to THE SAME object
-		write "Same object? " + (m1 = recipient.inbox[0]);   // true: reference equality
+		// m1 and the inbox entry refer to the same object
+		write "Same object? " + (m1 = recipient.inbox[0]);   // true
 	}
 }
 ```
@@ -84,24 +84,6 @@ This enables chaining:
 vec2 combined <- v1.add(v2).scale(0.5);
 // Creates a sum, then scales it - zero intermediate variables
 ```
-
-## Objects as Experiment Parameters
-
-```
-experiment Advanced_Features title: "Advanced Features" type: gui {
-	
-	/** Number of nodes - also used as a parameter in the GUI. */
-	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
-	
-	output {
-		display Nodes title: "Nodes" type: 2d {
-			species node_agent;
-		}
-	}
-}
-```
-
-The `nb_nodes` integer parameter can be used in the model to control species population size.
 
 ## Polymorphic Objects in Agent Collections
 
@@ -256,7 +238,6 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 | Chaining action returns | `v1.add(v2).scale(0.5)` - no intermediate vars |
 | Object identity | `a = b` returns true only if same instance |
 | Objects as map keys | `map<ClassName, T> m; m[an_object] <- value;` |
-| Experiment parameters | `parameter "Label" var: class_instance_type;` |
 | Aggregating objects | `Species accumulate each.obj_attr` |
 
 ## See Also

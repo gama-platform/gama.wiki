@@ -25,7 +25,7 @@ class sensor virtual: true {
 ```
 
 The `sensor` class:
-- Cannot be instantiated: `sensor s <- sensor()` yields nil (`s` is nil).
+- Cannot be instantiated. Calling its constructor, such as `sensor()`, raises a runtime error.
 - Acts as a contract: every subclass must implement `read()` and `unit()`.
 - Provides a concrete `formatted_reading()` that calls the virtual actions polymorphically.
 

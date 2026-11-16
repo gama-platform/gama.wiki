@@ -67,13 +67,13 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 18 | 1 | 0 | external refresh, project categories | partiel |
 | 47 | `References/PluginDocumentation/Extension_gama.extension.dxf.md` | generee | 0 | 0 | 0 | - | a faire |
 | | **Tutorials** | | | | | | |
-| 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | a faire |
-| 49 | `Tutorials/LearnGAMLStepByStep/ClassDefinition.md` | page | 0 | 0 | 0 | - | a faire |
-| 50 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step1.md` | page | 0 | 0 | 0 | - | a faire |
-| 51 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step2.md` | page | 0 | 0 | 0 | - | a faire |
-| 52 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step3.md` | page | 0 | 0 | 0 | - | a faire |
-| 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | a faire |
-| 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | a faire |
+| 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | fait |
+| 49 | `Tutorials/LearnGAMLStepByStep/ClassDefinition.md` | page | 0 | 0 | 0 | - | partiel |
+| 50 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step1.md` | page | 0 | 0 | 0 | - | partiel |
+| 51 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step2.md` | page | 0 | 0 | 0 | - | partiel |
+| 52 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step3.md` | page | 0 | 0 | 0 | - | partiel |
+| 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | partiel |
+| 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | partiel |
 | 55 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies.md` | page | 0 | 0 | 0 | - | a faire |
 | 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | a faire |
 | 57 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md` | page | 2 | 0 | 0 | - | a faire |

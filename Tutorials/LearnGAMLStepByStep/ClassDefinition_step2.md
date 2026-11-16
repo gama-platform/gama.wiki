@@ -1,5 +1,32 @@
 # Attributes and Actions
 
+The examples use this class:
+
+```
+class counter {
+	string label <- "";
+	int value <- 0;
+	int step <- 1;
+
+	int increment() {
+		value <- value + step;
+		return value;
+	}
+
+	action reset() {
+		value <- 0;
+	}
+
+	bool same_value_as(counter other) {
+		return value = other.value;
+	}
+
+	string to_string() {
+		return label + " = " + value;
+	}
+}
+```
+
 ## Dot Notation
 
 ### Reading an attribute
@@ -23,8 +50,8 @@ c.step <- 5;      // change the step size
 ### Actions that return a value
 
 ```
-int val <- c.increment();  // val = 43 (value becomes 45 after +step=5*1=5... wait, step is 5, so increment adds 5)
-// After c.value <- 42, c.increment() adds step(5) → value becomes 47
+int val <- c.increment();  // val receives the value returned by increment()
+// After c.value <- 42 and c.step <- 5, increment() returns 47 and sets c.value to 47.
 ```
 
 ### Actions that modify state
@@ -49,22 +76,16 @@ bool big <- c.increment() > 50;
 Actions can take object arguments - the type is declared in the signature:
 
 ```
-class counter {
-	int value <- 0;
-	
-	bool same_value_as(counter other) {
-		return value = other.value;
-	}
-}
-
 counter c <- counter(value: 10);
 counter d <- counter(value: 20);
-c.same_value_as(d);        // false after both have value 10 → true after reset
+c.same_value_as(d);        // false: the values are 10 and 20
+d.value <- 10;
+c.same_value_as(d);        // true: both values are 10
 ```
 
 ## Object Comparison
 
-Two objects of the same type can be compared using the `=` operator. In the `counter` example, `same_value_as` checks if the `value` attributes match.
+The `=` operator checks whether two variables refer to the same object. To compare selected attributes, define an action such as `same_value_as` that checks those values.
 
 ## Aggregate Operations Over Lists of Objects
 
