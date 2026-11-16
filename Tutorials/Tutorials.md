@@ -1,43 +1,35 @@
 # Tutorials
 
-We propose some tutorials that are designed to allow modelers to become progressively autonomous with the GAMA platform. These tutorials cover different aspects of GAMA (Grid environment, GIS integration, 3D, multi-level modeling, equation-based models, exploration, sensitivity analysis...). It is a good idea to keep a copy of the [reference of the GAML language](GamlReference) around when undertaking one of these tutorials.
+These tutorials introduce GAMA through step-by-step models, from basic agent-based modeling to GIS, 3D, cognitive agents, reinforcement learning and experiment analysis. Keep the [GAML language reference](GamlReference) nearby when following a tutorial. For broader background on the research approach, see the [Scholarpedia article on agent-based modeling](http://www.scholarpedia.org/article/Agent_based_modeling).
 
-* Predator Prey
-* Road Traffic
-* Luneray's flu
-* Incremental Model
-* BDI architecture
-* Forager RL (reinforcement learning)
-* SIR analysis
+## Predator–prey
 
-## [Predator Prey tutorial](PredatorPrey)
+[Open the Predator–prey tutorial](PredatorPrey) to build a grid-based model of prey, predators and vegetation. The steps introduce model structure, grid agents, displays, agent behavior and model exploration.
 
-![resources/images/tutorials/predator_prey.png](resources/images/tutorials/predator_prey.png)
+## Road traffic
 
-This tutorial introduces the basic concepts of GAMA and the use of grids. It is based on the classic predator prey model (see for instance a formal definition [here](http://www.scholarpedia.org/article/Agent_based_modeling)). It is particularly adapted to beginners that want to quickly learn how to build a simple model in GAMA.
+[Open the Road Traffic tutorial](RoadTrafficModel) to load GIS data and model people moving through a road network in a small city.
 
-## [Road Traffic](RoadTrafficModel)
+## Luneray’s flu
 
-![resources/images/tutorials/road_traffic.png](resources/images/tutorials/road_traffic.png)
+[Open the Luneray’s flu tutorial](LuneraysFlu) to build an epidemic model using the town’s GIS data and a road network for movement.
 
-This tutorial introduces the use of GIS data. It is based on a mobility and daily activity model. It is particularly adapted to modelers that want to quickly learn how to integrate GIS data in their model and to use a road shapefile for the movement of their agents.
+## Incremental model
 
-## [Luneray's flu tutorial](LuneraysFlu)
+[Open the Incremental Model tutorial](IncrementalModel) for a stepwise city-scale epidemic model. It introduces GIS, graph-based movement, 3D visualization, multi-level modeling and differential equations.
 
-![resources/images/tutorials/Luneray.jpg](resources/images/tutorials/Luneray.jpg)
+## 3D
 
-This tutorial dedicated to beginners introduces the basic concepts of GAMA and proposes a brief overview of many features.  It concerns a model of disease spreading in the small city of Luneray. In particular, it presents how to integrate GIS data and use GIS, to use a road shapefile for the movement of agents, and to define a 3D display.
+[Open the 3D tutorial](ThreeD) to build a model with moving cells and neighboring agents in a 3D environment.
 
-## [Incremental Model](IncrementalModel)
+## BDI agents
 
-![resources/images/tutorials/incremental_model.jpg](resources/images/tutorials/incremental_model.jpg)
+[Open the BDI Agents tutorial](BDIAgents) to build a model of gold miners, then add BDI behavior, social relations, emotions, personality and norms.
 
-This tutorial proposes is an advance version of the Luneray's tutorial. It concerns a model of disease spreading in a small city. In particular, it presents how to integrate GIS data and use GIS, to use a road shapefile for the movement of agents, to define a 3D display, to define a multi-level model and use differential equations.
+## SIR analysis
 
-## [BDI Architecture](BDIAgents)
+[Open the SIR Analysis tutorial](SIRAnalysis) to use batch experiments, exploration methods and sensitivity analysis with a simple susceptible–infected–recovered model.
 
-This tutorial introduces the use of the BDI architecture (named BEN provided with the GAMA platform. It is particularly adapted for advanced users who want to integrate reasoning capabilities in theirs agents, taking into account their emotions and social relationships.
+## Reinforcement learning
 
-## [SIR analysis](SIRAnalysis)
-
-This tutorial introduces model exploration and sensitivity analysis using a simple SIR (Susceptible-Infected-Recovered) epidemic model as a support. It covers how to define a batch experiment, how to choose and apply the exploration and analysis methods built into GAMA, and how to interpret their results.
+[Open The Smart Forager tutorial](ForagerRL) to build a Q-learning agent, then continue to continuous and multi-agent reinforcement learning with Python integrations.

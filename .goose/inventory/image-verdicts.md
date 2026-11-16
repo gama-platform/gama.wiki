@@ -223,6 +223,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/gitWithGama/SelectRepositoryFolder.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/ShowViewWindow.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+| resources/images/tutorials/predator_prey.png | reshoot | The full-window capture exposes a machine-specific source path and an old interface. Replace it with a clean, current view of the model before reuse. |
+| resources/images/tutorials/road_traffic.png | reshoot | The full-window capture exposes machine-specific file paths and an old interface. Replace it with a clean, current view of the model before reuse. |
+| resources/images/tutorials/Luneray.jpg | ok | The location collage is clear at its current display size and introduces the tutorial setting. |
+| resources/images/tutorials/incremental_model.jpg | ok | The 3D model output is clear and free of unrelated desktop or workspace details. |
 | resources/images/recipes/gitWithGama/cloneURIGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/gitChangesToCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/nextImportGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |

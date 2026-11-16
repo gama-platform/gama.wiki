@@ -12,9 +12,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 103 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 107 |
-| examined by a human or an agent | 198 |
-| still unchecked | 207 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 109 |
+| examined by a human or an agent | 202 |
+| still unchecked | 203 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -550,10 +550,10 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/Incremental_model4.png` | 3584x2118 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md |  |
 | `resources/images/tutorials/Incremental_model5.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md |  |
 | `resources/images/tutorials/Incremental_model6.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md |  |
-| `resources/images/tutorials/Luneray.jpg` | 988x398 | unchecked | Tutorials/Tutorials.md, Tutorials/Tutorials/LuneraysFlu.md |  |
+| `resources/images/tutorials/Luneray.jpg` | 988x398 | ok | Tutorials/Tutorials/LuneraysFlu.md | The location collage is clear at its current display size and introduces the tutorial setting. |
 | `resources/images/tutorials/buildings_display.png` | 82x134 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/tutorials/forager_step6.png` | 1919x1015 | unchecked | Tutorials/Tutorials/ForagerRL.md |  |
-| `resources/images/tutorials/incremental_model.jpg` | 1612x831 | unchecked | Tutorials/Tutorials.md, Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md |  |
+| `resources/images/tutorials/incremental_model.jpg` | 1612x831 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | The 3D model output is clear and free of unrelated desktop or workspace details. |
 | `resources/images/tutorials/luneray1.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step1.md |  |
 | `resources/images/tutorials/luneray2.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step2.md |  |
 | `resources/images/tutorials/luneray3.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step3.md |  |
@@ -561,13 +561,13 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/luneray5.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/tutorials/parent_species.png` | 1948x984 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step5.md |  |
 | `resources/images/tutorials/people_display.png` | 158x228 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
-| `resources/images/tutorials/predator_prey.png` | 3584x2118 | unchecked | Tutorials/Tutorials.md, Tutorials/Tutorials/PredatorPrey.md |  |
+| `resources/images/tutorials/predator_prey.png` | 3584x2118 | reshoot | Tutorials/Tutorials/PredatorPrey.md | The full-window capture exposes a machine-specific source path and an old interface. Replace it with a clean, current view of the model before reuse. |
 | `resources/images/tutorials/predator_prey_browser.png` | 2706x2100 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md |  |
 | `resources/images/tutorials/predator_prey_inspector.png` | 3282x1878 | reshoot | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md | Replace with a current, readable capture. |
 | `resources/images/tutorials/predator_prey_raster_map.png` | 50x50 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md |  |
 | `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md |  |
 | `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md |  |
-| `resources/images/tutorials/road_traffic.png` | 3584x2118 | unchecked | Tutorials/Tutorials.md, Tutorials/Tutorials/RoadTrafficModel.md |  |
+| `resources/images/tutorials/road_traffic.png` | 3584x2118 | reshoot | Tutorials/Tutorials/RoadTrafficModel.md | The full-window capture exposes machine-specific file paths and an old interface. Replace it with a clean, current view of the model before reuse. |
 | `resources/images/tutorials/roads_display.png` | 75x162 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | - |  |
