@@ -19,7 +19,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | # | page | type | imgs | manq | chemins | traces perimees | statut |
 |---|---|---|---|---|---|---|---|
 | | **References** | | | | | | |
-| 1 | `References/Extension.md` | generee | 0 | 0 | 0 | - | partiel |
+| 1 | `References/Extension.md` | generee | 0 | 0 | 0 | le générateur source écrit des liens plats; sortie à régénérer | partiel |
 | 2 | `References/ExtensionBDI.md` | page | 0 | 0 | 0 | - | fait |
 | 3 | `References/ExtensionSound.md` | page | 0 | 0 | 0 | - | fait |
 | 4 | `References/ExtensionStats.md` | page | 0 | 0 | 0 | - | fait |
