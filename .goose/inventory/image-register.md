@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 408 |
-| images referenced by a page | 337 |
+| images on disk | 406 |
+| images referenced by a page | 335 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 71 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 66 |
-| examined by a human or an agent | 153 |
-| still unchecked | 255 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 65 |
+| examined by a human or an agent | 152 |
+| still unchecked | 254 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -170,7 +170,6 @@ nobody has looked at the picture yet.
 | `resources/images/comodel/comodel_Flood_Evacuation.png` | 6696x876 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | Tutorials/Recipes/Comodel.md | Replace with a current, readable capture. |
-| `resources/images/comodel/concepts.png` | 522x235 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/continuous_move_model_display.png` | 1325x591 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/hydro_model_display.png` | 1325x780 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/definingAdvancedSpecies/graph_model.png` | 491x492 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md |  |
@@ -317,7 +316,6 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
-| `resources/images/introduction/model-experiment-flow.svg` | ? | review | Tutorials/LearnGAMLStepByStep/Introduction.md | Vector overview of GAML declarations, experiment control and simulation contents; verify rendered appearance before approval. |
 | `resources/images/introduction/yourkit_logo.png` | 185x44 | unchecked | Home.md |  |
 | `resources/images/introduction/youtubeVideo1.jpg` | 480x360 | unchecked | WikiOnly/Overview.md |  |
 | `resources/images/introduction/youtubeVideo2.jpg` | 480x360 | unchecked | WikiOnly/Overview.md |  |

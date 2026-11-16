@@ -8,9 +8,34 @@ GAMA's design is rooted in research on multi-agent-based simulation. A foundatio
 
 A model defines its environment and the types of agents that can exist in it. The `global` species describes model-wide state and behavior; other species describe agent types. When a simulation runs, GAMA creates a model instance and the agents defined by the model.
 
-An experiment plan describes how to run a model. It can define input parameters and outputs, and it selects how the simulation is run, such as through the graphical interface or as a batch experiment. When an experiment starts, GAMA creates an experiment agent to manage the run and one or more simulation agents.
+An experiment plan describes how to run a model. It can define input parameters and outputs, and it selects how the simulation is run, such as through the graphical interface or as a batch experiment. When an experiment starts, GAMA creates an experiment agent to manage one or more simulation agents. Each simulation instantiates the agents defined by the model.
 
-![GAML model and experiment declarations lead to an experiment agent that creates and manages a simulation and its agents.](resources/images/introduction/model-experiment-flow.svg)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart LR
+  model["Model declaration"] -->|defines| simulations["Simulation agents (one or more)"]
+  plan["Experiment plan"] -->|instantiated as| experiment["Experiment agent"]
+  experiment -->|manages| simulations
+  simulations -->|each initializes| agents["Agents in that simulation"]
+```
 
 ## Main terms
 

@@ -91,7 +91,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 69 | `Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md` | page | 1 | 0 | 0 | - | partiel |
 | 70 | `Tutorials/LearnGAMLStepByStep/ExploringModels/ExplorationMethods.md` | page | 0 | 0 | 0 | - | partiel |
 | 71 | `Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md` | page | 1 | 0 | 0 | - | partiel |
-| 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 1 | 0 | 0 | - | partiel |
+| 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 0 | 0 | 0 | - | partiel |
 | 73 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 74 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md` | page | 1 | 0 | 0 | - | fait |
 | 75 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/DefiningActionsAndBehaviors.md` | page | 1 | 0 | 0 | - | a faire |
@@ -108,7 +108,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 86 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/BasicProgrammingConceptsInGAML.md` | page | 0 | 0 | 0 | - | partiel |
 | 87 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/ModelOrganization.md` | page | 0 | 0 | 0 | - | partiel |
 | 88 | `Tutorials/Recipes.md` | page | 0 | 0 | 0 | - | fait |
-| 89 | `Tutorials/Recipes/Comodel.md` | page | 6 | 0 | 0 | - | partiel |
+| 89 | `Tutorials/Recipes/Comodel.md` | page | 5 | 0 | 0 | - | partiel |
 | 90 | `Tutorials/Recipes/Diffusion.md` | page | 17 | 0 | 0 | - | a faire |
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | a faire |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | a faire |

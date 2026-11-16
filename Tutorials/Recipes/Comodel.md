@@ -7,7 +7,36 @@ Co-modeling combines models that represent different parts or processes of a sys
 
 A co-model imports one or more other GAML models, creates experiments from them, and coordinates those experiments. This page uses *imported model* for a model referenced by an alias, and *host model* for the model that imports it.
 
-![GAMA co-modeling architecture.](resources/images/comodel/concepts.png)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart LR
+  hostModel["Host GAML model"] -->|imports| importedModel["Imported GAML model"]
+  hostModel -->|declares| hostPlan["Host experiment plan"]
+  importedModel -->|declares| importedPlan["Imported experiment plan"]
+  hostPlan -->|instantiated as| hostExperiment["Host experiment agent"]
+  hostExperiment -->|creates from imported plan| childExperiment["Child experiment agent"]
+  importedPlan -->|defines| childExperiment
+  childExperiment -->|initializes| childSimulation["Child simulation agent"]
+  hostExperiment -->|can coordinate| childSimulation
+```
 
 ## Why and when can we use Comodel?
 
