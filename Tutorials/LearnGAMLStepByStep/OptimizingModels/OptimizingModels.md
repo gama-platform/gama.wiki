@@ -10,25 +10,19 @@ This page presents options for reducing a model’s memory use or execution time
 For agents that have no scheduled behavior and are only read or changed by other agents, such as cells used as data or background geometry, use `schedules: []` to exclude them from automatic scheduling. They remain available to other agents.
 
 ```gaml
-grid my_grid height: 100 width: 100 schedules: []  {
-      ...
-}
+grid my_grid height: 100 width: 100 schedules: [] {}
 ```
 
-GAMA evaluates the `schedules` expression when the population is stepped. It can select agents conditionally or vary the selection over time. For example, this species schedules its agents every ten cycles when a condition is true:
+GAMA evaluates the `schedules` expression when the population is stepped. It can select agents conditionally or vary the selection over time. The [Random Scheduler model](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Scheduler/Random%20Scheduler.gaml) uses `shuffle` to vary the execution order of a species at each step:
 
 ```gaml
-species my_species schedules: (every 10) ? (condition ? my_species : []) : []  {
-     ...
-}
+species scheduler schedules: shuffle(no_scheduler);
 ```
 
 In the same way, modelers can use the frequency facet to define when the agents of a species are going to be activated. By setting this facet to 0, the agents are never activated.
 
 ```gaml
-species my_species frequency: 0 {
-     ...
-}
+species my_species frequency: 0 {}
 ```
 
 #### Performances
@@ -56,7 +50,7 @@ In this section, we present some facets that allow to optimize the use of grids 
 If false, then a special class of agents is used. This special class of agents uses fewer memories but has some limitations: the agents cannot inherit from a "normal" species, they cannot have sub-populations, their name cannot be modified, etc.
 
 ```gaml
-grid cell width: 50 height: 50 use_regular_agents: false ;
+grid cell width: 50 height: 50 use_regular_agents: false {}
 ```
 
 #### `use_individual_shapes`
@@ -64,7 +58,7 @@ grid cell width: 50 height: 50 use_regular_agents: false ;
 If false, then only one geometry is used for all agents. This facet can reduce memory use. Because agents share one geometry, consider whether the model needs individual geometries before disabling them.
 
 ```gaml
-grid cell width: 50 height: 50 use_individual_shapes: false ;	
+grid cell width: 50 height: 50 use_individual_shapes: false {}
 ```
 
 #### Performances
@@ -79,10 +73,10 @@ global {
 }
 
 
-grid my_grid height: nb_cells width: nb_cells 	
-		use_individual_shapes: Puse_individual_shapes 
-		use_regular_agents: Puse_regular_agents {
-	string toto;
+grid my_grid height: nb_cells width: nb_cells
+    use_individual_shapes: Puse_individual_shapes
+    use_regular_agents: Puse_regular_agents {
+    bool active <- false;
 }
 ```
 
