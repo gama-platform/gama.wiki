@@ -3,7 +3,7 @@
 # Grid Species
 [//]: # (keyword|concept_topology)
 
-A grid is a particular species of agents. Indeed, a grid is a set of agents that share a grid topology (until now, we only saw species with continuous topology). Like other agents, a grid species can have attributes, attributes, behaviors, aspects.
+A grid is a species whose agents share a grid topology. Like other species, it can define attributes, behaviors, and aspects.
 However, contrary to regular species, **grid agents are created automatically at the beginning of the simulation**. It is thus not necessary to use the `create` statement to create them.
 Moreover, in addition to classic built-in variables, `grid` comes with a set of additional built-in variables.
 
@@ -98,7 +98,7 @@ This information is not stored in the agent, but can be computed using the `insi
 
 ```
  grid cell width: 10 height: 10 neighbors: 4 { 
-        list<bug> bugs_inside-> bug inside self;
+   list<bug> bugs_inside <- bug inside self;
    }
 ```
 
@@ -204,16 +204,17 @@ global {
         } 
     }
 }
+
+grid cell width: 3 height: 2 { }
 ```
 
 [//]: # (keyword|operator_matrix)
 [//]: # (keyword|concept_csv)
 [//]: # (keyword|concept_load_file)
-Declaring larger matrix in GAML can be boring as you can imagine. You can load your matrix directly from a csv file with the operator `matrix` (used for the contruction of the matrix).
+To load matrix values from a CSV file, pass the file to the `matrix` operator. For example, this reads comma-separated values as a matrix of integers:
 
 ```
-file my_file <- csv_file("path/file.csv","separator");
-matrix my_matrix <- matrix(my_file);
+matrix<int> my_matrix <- matrix(csv_file("path/file.csv", ",", int));
 ```
 
 You can try to read the following csv :
