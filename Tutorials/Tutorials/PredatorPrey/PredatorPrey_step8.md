@@ -1,5 +1,5 @@
 # 8. Complex Behavior
-This eighth step illustrates how to define more complex actions, how to use conditional statements and iterator operators over containers.
+This eighth step illustrates how to define methods, use conditional statements and apply iterator operators to containers.
 
 ## Formulation
 
@@ -10,7 +10,7 @@ This eighth step illustrates how to define more complex actions, how to use cond
 ## Model Definition
 
 ### parent species
-We modify the `basic_move` reflex of the `generic_species` in order to give the `prey` and `predator` more complex behaviors: instead of choosing a random vegetation cell in the neighborhood, the agents will choose a vegetation cell (still in the neighborhood) thanks to a **`choose_cell`** action. This action will return an empty (`nil`) value in the parent species and will be specialized for each species.
+We modify the `basic_move` reflex of `generic_species` to give `prey` and `predator` more complex behaviors. Instead of choosing a random vegetation cell in the neighborhood, agents call the **`choose_cell`** method. The method returns `nil` in the parent species and is redefined in each child species.
 
 ```
 species generic_species {
@@ -20,7 +20,7 @@ species generic_species {
 	location <- my_cell.location; 
     } 
 	
-    vegetation_cell choose_cell {
+    vegetation_cell choose_cell() {
 	return nil;
     }
     ...
@@ -28,7 +28,7 @@ species generic_species {
 ```
 
 ### prey species
-We specialize the **`choose_cell`** action for the `prey` species: the agent will choose the vegetation cell of the neighborhood (list `my_cell.neighbors2`) that maximizes the quantity of food.
+We redefine the **`choose_cell`** method for the `prey` species: the agent chooses the neighboring vegetation cell (from `my_cell.neighbors2`) with the greatest quantity of food.
 
 Note that GAMA offers numerous operators to manipulate lists and containers:
 
@@ -40,11 +40,11 @@ Note that GAMA offers numerous operators to manipulate lists and containers:
 
 In the case of binary operators, each element (of the first operand list) can be accessed with the pseudo-variable **`each`**.
 
-Thus the `choose_cell` action of the `prey` species is defined by:
+The `choose_cell` method of the `prey` species is defined as follows:
 ```
 species prey parent: generic_species {
     ...  
-    vegetation_cell choose_cell {
+    vegetation_cell choose_cell() {
         return (my_cell.neighbors2) with_max_of (each.food);
     }
     ...
@@ -52,9 +52,9 @@ species prey parent: generic_species {
 ```
 
 ### predator species
-We specialize the **`choose_cell`** species for the `predator` species: the agent will choose, if possible, a vegetation cell of the neighborhood (list `my_cell.neighbors2`) that contains at least a `prey` agent; otherwise it will choose a random cell.
+We redefine the **`choose_cell`** method for the `predator` species: the agent chooses a neighboring vegetation cell (from `my_cell.neighbors2`) containing at least one `prey` agent, if one is available; otherwise it chooses a random neighboring cell.
 
-We use for this action the **`first_with`** operator on the list of neighbor vegetation cells (`my_cell.neighbors2`) with the following condition: the list of `prey` agents contained in the cell is not empty. Note that we use the **`shuffle`** operator to randomize the order of the list of the neighbor cells.
+We use the **`first_with`** operator on the list of neighboring vegetation cells (`my_cell.neighbors2`) with the condition that the cell contains at least one `prey` agent. The **`shuffle`** operator randomizes the order in which neighboring cells are checked.
 
 If all the neighbor cells are empty, then the agent chooses a random cell in the neighborhood (`one_of (my_cell.neighbors2)`).
 
@@ -68,11 +68,11 @@ else {...}
 
 This statement means that if condition1 = true then the first block is executed; otherwise, if condition2 = true, then it is the second block, etc. When no conditions are satisfied and an else block is defined (it is optional), this latter is executed.
 
-We then write the `choose_cell` action as follows:
+The `choose_cell` method is defined as follows:
 ```
 species predator parent: generic_species {
     ...
-    vegetation_cell choose_cell {
+    vegetation_cell choose_cell() {
         vegetation_cell my_cell_tmp <- shuffle(my_cell.neighbors2) first_with (!(empty (prey inside (each))));
 	if my_cell_tmp != nil {
 	    return my_cell_tmp;

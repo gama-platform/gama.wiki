@@ -22,15 +22,10 @@ int nb_preys-> length (prey);
 ```
 
 ### monitor
-A monitor allows users to follow the value of an arbitrary expression in GAML. It has to be defined in an output section. A monitor is defined as follows:
+A monitor allows users to follow the value of an arbitrary expression in GAML. It has to be defined in an output section. The model defines a monitor with a label and a `value` expression:
 ```
-monitor monitor_name value: an_expression refresh: every(nb_steps);
+monitor "Monitor name" value: an_expression;
 ```
-
-With:
-
-* `value`: mandatory, that value will be displayed in the monitor.
-* `refresh`: bool, optional: if the expression is true, compute (default is true).
 
 In this model, we define a monitor to follow the value of the variable **nb\_preys**:
 ```
@@ -39,13 +34,11 @@ monitor "number of preys" value: nb_preys;
 
 ### inspector
 
-Inspectors allow to obtain information about a species or an agent. There are two kinds of agent information features:
-
-* **Species browser**: provides information about all the agents of a species. Available in the Agents menu.
+A species browser displays agents of a species. The image shows the species browser in the interface.
 
 ![images/browser_table.png](resources/images/tutorials/predator_prey_browser.png)
 
-* **Agent inspector**: provides information about one specific agent. Also allows to change the values of its variables during the simulation. Available from the Agents menu, by right\_clicking on a display, in the species inspector, or when inspecting another agent. It provides also the possibility to «highlight» the inspected agent.
+An agent inspector shows the state of an individual agent. The image shows an agent inspector.
 
 ![images/inspector.png](resources/images/tutorials/predator_prey_inspector.png)
 
