@@ -1,16 +1,10 @@
 # Runtime Concepts
 
-When a model is being simulated, a number of algorithms are applied, for instance, to determine the order in which to run the different agents, or the order in which the initialization of agents is performed, etc. This section details some of them, which can be important when building models and understanding how they will be effectively simulated.
+GAMA initializes agents and populations, then steps scheduled agents through their update and behavior sequence. The order matters when a model depends on initialization or scheduling behavior; the sections below summarize these runtime concepts.
 
 ## Simulation initialization
 
-Once the user launches an experiment, GAMA starts by creating an experiment agent that will manage the initialization of the simulation(s). For each simulation, first, it creates a [`world` agent](GlobalSpecies).
-
-It initializes all its attributes with their init values. This includes its `shape` (that will be used as the environment of the simulation).
-
-If a species of type [grid](GridSpecies) exists in the model, agents of this species are created.
-
-Finally, the `init` statement of the `global` is executed. It should include the creation of all the other agents of [regular species](RegularSpecies) of the simulation. After their creation and initialization, they are added to the list `members` of the `world` (that contains all the micro-agents of the `world`).
+Launching an experiment creates an experiment agent, which manages its simulation agents. Each simulation has a [`world` agent](GlobalSpecies). GAMA initializes the world attributes, including `shape`, and executes the world species’ `init` behavior. The world then initializes its micro-populations, including any [grid](GridSpecies) populations. Use the world `init` behavior to create other [regular species](RegularSpecies) agents when the model requires them.
 
 ## Agents Creation
 
@@ -27,13 +21,14 @@ The initialization of an attribute can be located at several places in the code;
 
 ## Agents Step
 
-When an agent is asked to _step_, it means that it is expected to:
+In the default agent step, GAMA:
 
 1. update its variables (facet `update` in the variable declaration),
 2. run its behaviors (reflex, state...),
 3. _step_ its micro-agents (if any).
 
-```gaml
+```text
+Step sequence (pseudocode, not GAML):
 step of agent agent_a
     {
         species_a <- agent_a.species
@@ -50,7 +45,7 @@ step of agent agent_a
     }
 ```
 
-Notice that using architecture to manage the behavior of agents is only a possibility provided by GAMA to ease the development of a model. Modelers who need precise control over the agents' steps can:
+The default architecture is one way to organize agent behavior. A model that needs a different step sequence can:
 
 * redefine the `_step_` action of the species, in order to explicit how the agents will behave,
 * implement no behavior in the species (but only `action`). The execution of agents can thus be controlled from a reflex of the `global` that can control the execution of each of them.
@@ -59,15 +54,15 @@ Notice that using architecture to manage the behavior of agents is only a possib
 
 The global scheduling of agents is then simply the application of this previous _step_ to the _experiment agent_, keeping in mind that this agent has only one micro-population (of simulation agents, each instance of the model species), and that the simulation(s) inside this population contain(s), in turn, all the "regular" populations of agents of the model.
 
-To influence this schedule, then, one possible way is to change the way populations compute their lists of agents to schedule, which can be done in a model by providing custom definitions to the `schedules` facet of one or several species.
+A species can provide a `schedules` expression to control which agents its population schedules. The expression may select a subset or define a custom order.
 
-A practical application of this facet is to reduce simulation artifacts created by the default scheduling of populations, which is sequential (i.e., their agents are executed in turn in their order of creation). To enable pseudo-parallel scheduling based on a random scheduling recomputed at each step, one simply has to define the corresponding species as in the following example:
+When a population is stepped, its `schedules` expression can provide a different ordered container. For example, this expression shuffles the population each time it is evaluated:
 
 ```gaml
 species A schedules: shuffle(A) {...}
 ```
 
-Moving further, it is possible to enable completely random scheduling, which will eliminate the sequential scheduling of populations, by defining a custom species acting as a scheduler of the agents (that will be executed after the `world` agent):
+A custom scheduler species can combine populations into another scheduling expression. For example:
 
 ```gaml
 global {...}
@@ -79,9 +74,9 @@ species B schedules: [] {...}
 species C schedules: [] {...}
 ```
 
-It is important to suppress the population-based scheduling to avoid having agents being scheduled 2 times (one time in the custom definition, one time by their population). Note that it is not necessary to create a scheduler agent.
+When a custom scheduler includes agents from another species, set that species’ own `schedules` expression to `[]` to avoid scheduling the same agents twice. The scheduler species itself is optional when another species can express the required schedule.
 
-Other schemes are possible. For instance, the following definition will completely suppress the default scheduling mechanism to replace it with a custom scheduler that will execute the world, then all agents of species A in a random way, and then all agents of species B in their order of creation:
+Another expression can schedule a selected set of agents in a chosen order:
 
 ```gaml
 global {/* some code */} 
@@ -93,7 +88,7 @@ species B schedules: [];
 
 ```
 
-Complex conditions can be used to express which agents need to be scheduled at each step. For instance, in the following definition, only agents of A that return true to a particular condition are scheduled:
+A `schedules` expression can also filter agents. This example schedules only agents whose `can_be_scheduled` action returns true:
 
 ```gaml
 species A schedules: A where each.can_be_scheduled() {
@@ -105,7 +100,7 @@ species A schedules: A where each.can_be_scheduled() {
 }
 ```
 
-Be aware that enabling a custom scheduling can potentially end up in non-functional simulations. For example, the following definition will result in an **infinite loop** (which will trigger a stack overflow at some point):
+Avoid scheduling an agent population through a scheduler that includes the scheduler itself. This example creates recursive scheduling:
 
 ```gaml
 global {} // The world is normally scheduled...
@@ -113,4 +108,4 @@ global {} // The world is normally scheduled...
 species my_scheduler schedules: [world]; // ... but schedules itself again as a consequence of scheduling the micro-species 'my_scheduler'
 ```
 
-Note that `schedules` facet will not be taken into account when it is added to the `global`. It is thus not possible to unschedule the `world` agent.
+The `schedules` facet on `global` does not unschedule the world agent.

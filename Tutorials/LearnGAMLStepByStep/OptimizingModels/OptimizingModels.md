@@ -1,16 +1,13 @@
 # Optimizing Models
 
-This page aims at presenting some tips to optimize the memory footprint or the execution time of a model in GAMA.
+This page presents options for reducing a model’s memory use or execution time. Use [performance analysis tools](AnalysingCodePerformance) to profile the model first, then compare changes with the same model, data, GAMA build, runtime settings and hardware. An optimization can help one model and make another slower or less predictable.
 
 > [!Note]
->  The optimizations presented here are only general ideas that work most of the time, but every model is different and sometimes those optimizations won't work or even produce worse execution time. It is thus highly recommended that you try them yourself on your setup and that you build test environment with the tools explained in the previous page ([analysing code performance](AnalysingCodePerformance)) to make sure that they are useful **to your model**._
-
-> [!Note]
->  Some previously known optimizations from GAMA 1.6.1 and above, have become obsolete because they have been included in the compiler. They have, then, been removed from this page. For instance, writing `rgb(0,0,0)` is now compiled directly as `#black`._
+> Performance measurements and charts on this page come from example models and are labeled with a GAMA build identified as 2026-11. The hardware and full runtime configuration are not recorded, so treat the numbers as illustrations rather than expected results. Compare alternatives on the same model, data, GAMA build, runtime settings and hardware.
 
 ## Scheduling
 
-If you have a species of agents that, once created, are not supposed to do anything more (i.e. no behavior, no reflex, their actions triggered by other agents, their attributes being simply read and written by other agents), such as a "data" grid, or agents representing a "background" (from a shape file, etc.), consider using the `schedules: []` facet on the definition of their species. This trick allows to tell GAMA to not schedule any of these agents.
+For agents that have no scheduled behavior and are only read or changed by other agents, such as cells used as data or background geometry, use `schedules: []` to exclude them from automatic scheduling. They remain available to other agents.
 
 ```gaml
 grid my_grid height: 100 width: 100 schedules: []  {
@@ -18,7 +15,7 @@ grid my_grid height: 100 width: 100 schedules: []  {
 }
 ```
 
-The `schedules` facet is dynamically computed (even if the agents are not scheduled), so, if you happen to define agents that only need to be scheduled every x cycles, or depending on a condition, you can also write `schedules` to implement this. For instance, the following species will see its instances scheduled every 10 steps and only if a certain condition is met:
+GAMA evaluates the `schedules` expression when the population is stepped. It can select agents conditionally or vary the selection over time. For example, this species schedules its agents every ten cycles when a condition is true:
 
 ```gaml
 species my_species schedules: (every 10) ? (condition ? my_species : []) : []  {
@@ -46,7 +43,7 @@ global {
 grid my_grid height: nb_cells width: nb_cells schedules: is_scheduled ? my_grid : []  ;
 ```
 
-> With 1 million grid cells, 1 step lasts in average **0.3 ms without scheduling my_grid agents vs 250 ms with scheduling** (GAMA 2026-11).
+> In this example, scheduling one million grid cells took longer per step than leaving the grid unscheduled. The timings are specific to the example setup; measure the target model before applying this change.
 
 ## Grid
 
@@ -64,7 +61,7 @@ grid cell width: 50 height: 50 use_regular_agents: false ;
 
 #### `use_individual_shapes`
 
-If false, then only one geometry is used for all agents. This facet allows to gain a lot of memory, but should not be used if the geometries of the agents are often activated (for instance, by an aspect).
+If false, then only one geometry is used for all agents. This facet can reduce memory use. Because agents share one geometry, consider whether the model needs individual geometries before disabling them.
 
 ```gaml
 grid cell width: 50 height: 50 use_individual_shapes: false ;	
@@ -89,7 +86,7 @@ grid my_grid height: nb_cells width: nb_cells
 }
 ```
 
-> With 4 million grid cells, the memory used by the creation of the grid is displayed below, depending on the values of the 2 facets of `grid` (GAMA 2026-11). On this simple example, **the memory use is then reduced by 35%.**
+> The table compares memory recorded during creation of four million grid cells for combinations of the two facets. The result depends on the model and runtime configuration; do not treat the percentage difference as a general guarantee.
 
 | use_individual_shapes | use_regular_agents | Memory used (MB) |
 |-----------------------|--------------------|------------------|
@@ -109,7 +106,7 @@ For more details about the pros and cons of doing so, please refer to the [paral
 
 #### Performance (Memory used)
 
-To investigate the memory footprint by fields, we compute the memory used by a simulation (in fact, the average over 5 initializations) after the initialisation when creating 1, 5, 10 fields of different sizes. As a comparison, a grid 2000x2000 with 1 attribute (so equivalent to 1 field) uses ~3300MB (versus ~1850MB for 1 field) and a grid 5000x5000 with 1 attribute uses at least 21GBytes, with an initialization time much higher.
+The table reports memory observed after initialization when creating one, five or ten fields across several dimensions. It also compares those runs with grids containing one attribute. These values describe the example runs only; field and grid memory use depends on dimensions, attributes, runtime and available memory.
 
 | Number of Agents | 1 Field (MB) | 5 Fields (MB) | 10 Fields (MB)   |
 |------------------|--------------|---------------|------------------|
@@ -120,15 +117,15 @@ To investigate the memory footprint by fields, we compute the memory used by a s
 
 #### Performance (time)
 
-A simple test of time performance consists of executing a simple update of an attribute of the grid or an update of the field values. The following table displays the average duration of a step, with and without the parallel facet set to true for the grid. Field is much faster for this simple update.
+This comparison measures a simple update of grid-cell attributes and field values, with grid parallel execution disabled and enabled. The timing is specific to that update and setup; benchmark the operations used by the target model.
 
-| Filed (ms) | Grid with parallel: false (ms) | Grid with parallel: true (ms) |
+| Field update (ms) | Grid update, parallel: false (ms) | Grid update, parallel: true (ms) |
 |------------|--------------------------------|-------------------------------|
 | 0.015      | 1920                           | 670                           |
 
 ## Operators
 
-In GAMA, as in any other languages, some operators or order of execution of operators are more efficient than others. This section is dedicated to identify common mistakes and provide better alternative in the use of operators.
+Operators can express similar results with different work and memory costs. The examples below compare common alternatives; choose by the required behavior, then measure with representative data before relying on a performance difference.
 
 ### List operators
 
@@ -141,7 +138,7 @@ Many modelers use the **`one_of`** and the **`where`** operators to do this:
 bug one_big_bug <- one_of (bug where (each.size > 10));
 ```
 
-Whereas it is often more optimized to use the **`shuffle`** operator to shuffle the list, then the **`first_with`** operator to select the first element that verifies the condition:
+Another way to select a random matching element is to shuffle the list and use **`first_with`** to return the first match:
 
 ```gaml
 bug one_big_bug <- shuffle(bug) first_with (each.size > 10);
@@ -149,7 +146,7 @@ bug one_big_bug <- shuffle(bug) first_with (each.size > 10);
 
 ##### Performance
 
-Below are some performance data. The second method (shuffle and first_with) provides much better results, whatever the size of the list of bugs. The results below have been produced with 1M bug agents.
+The table below records one benchmark with one million bug agents. Its result is workload-specific: shuffling a list and filtering it have different costs, so compare both approaches with the target model.
 
 | Method         | Average Time (ms)  |
 |----------------|--------------------|
@@ -173,7 +170,7 @@ int n <- my_container count (each.size > 10);
 
 ##### Performance
 
-Below are some performance data. We can notice that **both methods have similar results** (showing that `length` operator execution time is very small). The execution is approximately linear with the number of elements of the list.
+The table below compares both forms for one list-processing benchmark. Use the form that best expresses the operation; rerun the comparison with representative list sizes if its cost matters to the model.
 
 | Number of Elements | length / where (avg ms) | count (avg ms) |
 |--------------------|-------------------------|----------------|
@@ -199,9 +196,9 @@ This expression is formally equivalent to :
 agent closest_agent <- a_container_containing_agent with_min_of (each distance_to self);
 ```
 
-But `closest_to` is much faster **if the container is large**, as it will query the agents using a spatial index (instead of browsing the whole container). Note that sometimes, when you have a small number of agents, the first syntax will be faster. The same applies to the other operators.
+`closest_to` delegates the search to the current topology and accepts lists, species and combinations of species. Its cost depends on the topology and the container, so compare it with an explicit `with_min_of` expression for the target model rather than assuming one form is always faster.
 
-Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the container. The model creates 1,000,001 agents, chooses 1 randomly, and creates sublists of various sizes among all the other agents.
+The table records ten repetitions for each container size in the example model, which creates one million agents and selects sublists of different sizes. Treat these timings as observations from that workload.
 
 | Number of Elements | closest_to (avg ms) | with_min_of / distance_to (avg ms) |
 |--------------------|---------------------|-------------------------------------|
@@ -211,7 +208,7 @@ Below are the results of the execution of the 2 examples above (in average of 10
 | 100,000            | 18.29               | 94.85                               |
 | 1,000,000          | 202.15              | 1125.64                             |
 
-In the previous example, we focused on getting the closest agent over a set of agents. But it is common to want to get the closest agent among all the agents of a species. In that case, we can use the species name instead of a container. The species name is, in fact, the population of all the agents of a species. Note that, even if predator and list(predator) are very similar, they are not of the same datatype.
+To find the closest agent in a species population, use the species as the left operand. A species population and `list(predator)` are different container types, even though both can refer to the species’ agents.
 
 ```gaml
 predator closest_predator <- predator with_min_of (each distance_to self);
@@ -223,15 +220,15 @@ or
 predator closest_predator <- list(predator) closest_to self;
 ```
 
-But these two operators can be painfully slow if your species has many instances (even in the second form). In that case, always prefer using **directly** the species directly as the left member:
+A species population can be used directly as the left operand. The operator also accepts lists and combinations of species; select the form that matches the data already available in the model:
 
 ```gaml
-predator closest_ predator <- predator closest_to self;
+predator closest_predator <- predator closest_to self;
 ```
 
-Not only is the syntax clearer, but the speed gain can be phenomenal because, in that case, the list of instances is not used (we just check if the agent is an instance of the left species).
+The direct species form avoids explicitly constructing `list(predator)`. The actual performance difference depends on the topology and workload.
 
-Below are the results of the execution of the 3 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N agents of a species and 1 agent of another species. **We can see that species closest_to is definitely highly more performant than the 2 other approaches.**
+Below are the results of the execution of the 3 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N agents of a species and 1 agent of another species. These measurements compare the three expressions for this example; they do not establish a universal performance ranking.
 
 | Number of Elements | with_min_of / distance_to (avg ms)  | list closest_to (avg ms)  | species closest_to (avg ms)  |
 |--------------------|-------------------------------------|---------------------------|------------------------------|
@@ -241,7 +238,7 @@ Below are the results of the execution of the 3 examples above (in average of 10
 | 100,000            | 23.738                              | 12.393                    | 0.019                        |
 | 1,000,000          | 554.434                             | 310.786                   | 0.159                        |
 
-However, what happens if one wants to query instances belonging to 2 or more species? If we follow our reasoning, the immediate way to write it would be (if predator 1 and predator 2 are two species):
+To query agents from two species, the operands can be combined:
 
 ```gaml
 agent closest_agent <- (list(predator1) + list(predator2)) closest_to self; 
@@ -253,9 +250,9 @@ or, more simply:
 agent closest_agent <- (predator1 + predator2) closest_to self;
 ```
 
-The first syntax suffers from the same problem as the previous syntax: GAMA has to browse through the list (created by the concatenation of the species populations) to filter agents. The solution, then, is again to use directly the species, as GAMA is clever enough to create a temporary "fake" population out of the concatenation of several species, which can be used exactly like a list of agents, but provides the advantages of a species population (no iteration made during filtering).
+The list form creates an explicit container from the two populations. The `closest_to` operator accepts a combined species population directly. This avoids writing an explicit concatenated list; benchmark the expressions if the choice affects a large workload.
 
-Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N/2 agents of each of 2 species and 1 agent of another third species. **We can see that species closest_to is definitely highly more performant than the other approache.**
+Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N/2 agents of each of 2 species and 1 agent of another third species. The table records the results for this example only and should not be generalized to other models or topologies.
 
 | Number of Elements | concat list (avg ms) | concat species (avg ms) |
 |--------------------|----------------------|--------------------------|
@@ -267,9 +264,9 @@ Below are the results of the execution of the 2 examples above (in average of 10
 
 #### Accelerate **`closest_to`** with a first spatial filtering
 
-The **`closest_to`** operator can sometimes be slow if numerous agents are concerned by this query. If the modeler is just interested in a small subset of agents, it is possible to apply a first spatial filtering on the agent list by using the **`at_distance`** operator.
+The **`closest_to`** operator can sometimes be slow if numerous agents are concerned by this query. If the model only needs agents within a distance, **`at_distance`** can filter the candidates before `closest_to`. This changes the search scope; use a fallback query when the model requires a nearest agent even when the local filter is empty.
 
-For example, if the modeler wants first to do a spatial filtering of 10m:
+For example, to search within a distance of 10 units:
 
 ```gaml
 predator1 closest_agent <- (predator1 at_distance 10) closest_to self;
@@ -282,7 +279,7 @@ agent closest_agent <- (predator1 at_distance 10) closest_to self;
 if (closest_agent = nil) {closest_agent  <- predator1 closest_to self;}
 ```
 
-Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N/2 agents of each of 2 species and 1 agent of another third species. **We can see that species closest_to is definitely highly more performant than the other approach.**
+Below are the results of the execution of the 2 examples above (in average of 10 repetitions), with different sizes of the population. The model creates N/2 agents of each of 2 species and 1 agent of another third species. These measurements compare the two forms for this example only. The distance filter is useful only when it preserves the required search behavior and reduces work for the target model.
 
 | Number of Elements | `filter → closest_to` (avg ms)  | `closest_to on species → filter` (avg ms) |
 |--------------------|---------------------------------|-------------------------------------------|
@@ -296,7 +293,7 @@ Below are the results of the execution of the 2 examples above (in average of 10
 
 ### shape
 
-It is quite common to want to display an agent as a circle or a square. A common mistake is to mix up the shape to draw and the geometry of the agent in the model. If the modeler just wants to display a particular shape, he/she should not modify the agent geometry (i.e. its `shape` attribute, which is a point by default), but just specify the shape to draw in the agent aspect.
+It is quite common to want to display an agent as a circle or a square. A common mistake is to mix up the shape to draw and the geometry of the agent in the model. When only the displayed shape needs to change, keep the agent geometry unchanged and specify the visual shape in its aspect. The `shape` attribute describes the geometry used by spatial operations.
 
 ```gaml
 species bug {
@@ -342,7 +339,7 @@ grid my_grid parallel:true{
 ```
 
 > [!Note]
-> By default this option is not activated because we **cannot guaranty the reproducibility of an experiment** if it is. It implies that we do not know in advance which agent is going to be executed first, this also means that if your agents are meant to be executed in a certain order, this could break your model.
+> Parallel execution can change the order in which agents run. Use it only when the model does not depend on a fixed execution order, and compare results as well as runtime after enabling it.
 
 Take for example this model where each cell of a grid has an effect on its neighbouring cells ,here disabling them, each disabled cell will be represented by the red color and enabled cells by the green color:
 
@@ -360,7 +357,7 @@ grid my_grid parallel:false width:5 height:5 {
 				c.to_be_executed <- false;
 			}			
 		}
-		to_be_executed <- true; // we reset for the next cycle
+		to_be_executed <- true; // reset for the next cycle
 	}
 }
 
@@ -396,7 +393,7 @@ In gama there are multiple ways of iterating over containers and agents:
 * the different container operators (such as `collect` or `where`) provide shortcuts for generic list manipulation tasks
 
 In general the specialized operators (see [this page](OperatorsAA#containers-related-operators) in the documentation for the full list) are way more efficient, followed by `ask` and the loop `over`, then comes the other loop syntaxes.
-So as a general rule of thumb you should **use as much as possible the container-related operators** instead of the generic `loop` and `ask` statements.
+Use a container operator when it directly expresses the required operation. Use `ask` or `loop` when the model needs statement-based control, and benchmark alternatives when performance matters.
 Here is an example model that showcases the difference in execution time of the different methods to sum the value of a property of all the agents in the simulation:
 
 ```gaml
@@ -423,7 +420,7 @@ experiment e {
 		
 		write "Start benchmarking with " + nb_agents + " agents";
 		
-		// we reset the agents
+		// reset the agents
 		ask b{
 			do die();
 		}
@@ -470,7 +467,7 @@ experiment e {
 			s5 <- sum(b collect (each.v));
 		}
 		
-		// we check that all methods yield the same result
+		// verify that all methods yield the same result
 		assert s1 = s2;
 		assert s2 = s3;
 		assert s3 = s4;
@@ -506,7 +503,7 @@ experiment test {
 ```
 
 We are simply concatenating random digits into a string, ending up with a 100 character string.
-So far so good, this is good enough and works flawlessly on most machines. Now change `nb_concat` to `100000` and the operation starts to be non-negligible (for example it takes more than half a second on my computer).
+Increasing `nb_concat` increases the amount of string data built by repeated concatenation. The runtime depends on the model and environment; use the benchmark below to measure the effect on the target setup.
 We can modify a bit the model to have a more precise idea of how long it takes, and let's check how long it would take to compute 200 000 and 300 000 concatenations:
 
 ```gaml
@@ -539,7 +536,7 @@ experiment test {
 }
 ```
 
-With that model you should notice that 200 000  characters is significantly slower than 100 000, in my case it was more than 4 times slower, and 300 000 even more as it was almost 10 times slower. Results on my computer looked like this:
+The table records durations for the three input sizes in this example. They illustrate one run configuration and are not expected timings for other systems:
 
 |number of concatenations|100 000 characters|200 000 characters|300 000 characters|
 |---:|:---:|:---:|:---:|
@@ -583,7 +580,7 @@ experiment test {
 }
 ```
 
-On the same computer as in the previous example I get those results:
+The following table records the results for the same benchmark setup:
 |number of concatenations|100 000 characters|200 000 characters|300 000 characters|
 |---:|:---:|:---:|:---:|
 |**duration**|15 ms| 35 ms| 45 ms|
@@ -597,7 +594,7 @@ Now let's compare them:
 
 ![The same experiment comparing simple concatenation with the concatenate operator: 619, 2563 and 5749 milliseconds against 15, 35 and 45.](resources/images/optimizingModels/concatenation_durations.png)
 
-Not only it is orders of magnitude faster, but it is also growing linearly instead of exponentially which is more sustainable in case I want to concatenate even bigger strings in the future.
+In this example, collecting pieces and combining them once takes less time than repeated concatenation. Benchmark both forms with the expected string sizes before choosing one for a model.
 
 ## Threads
 

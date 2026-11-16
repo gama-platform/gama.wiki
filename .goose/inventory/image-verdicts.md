@@ -10,6 +10,11 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/manipulateBasicSpecies/connect_the_neighbors.png | reshoot | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | resources/images/manipulateBasicSpecies/torus.png | ok | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | resources/images/multiParadigmModeling/equation.png | ok | Legible 1524x638 SIR trajectory plot; supports the link to the differential-equation example. |
+| resources/images/optimizingModels/string_building_durations.png | review | Chart is legible, but the image omits duration units and benchmark configuration. |
+| resources/images/optimizingModels/grid_execution_sequential.png | ok | Clear grid output showing the regular sequential pattern. |
+| resources/images/optimizingModels/grid_execution_parallel.png | ok | Clear grid output showing the changed cell pattern. |
+| resources/images/optimizingModels/concatenation_durations.png | review | Chart is legible, but the image omits duration units and benchmark configuration. |
+| resources/images/optimizingModels/aggregation_methods_duration.png | review | Chart is legible, but the image omits units and benchmark configuration. |
 | resources/images/runningExperiments/menuCommand_menu_experiment.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents_individual.png | ok | Matches the documented content. |

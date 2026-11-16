@@ -1,13 +1,12 @@
 [//]: # (startConcept|programming_basis)
 # Basic programming concepts in GAML
 
-This section deals with the basic structures of GAML: declaring a variable, using loops, or manipulating lists.
-We will overfly quickly all those basic programming concepts, admitting that you already have some basics in coding.
+This page introduces basic GAML structures: declaring variables, using loops, and manipulating lists. It is intended for readers with some programming experience; links point to reference pages for more detail.
 
 ## Variables
 
 Variables are declared very easily in GAML, starting with the keyword for [the type](DataTypes), following by the name you want for your variable.
-NB: The declaration has to be inside the `global`, the `experiment`, or the `species` scope.
+NB: Attributes are declared in `global`, `experiment` or `species` scopes. Temporary variables can also be declared inside a statement block or action.
 
 ```
 typeName myVariableName;
@@ -21,7 +20,7 @@ typeName myVariableName;
 [//]: # (keyword|type_bool)
 [//]: # (keyword|operator_<-)
 All the "basic" types are present in GAML:`int`, `float`, `string`, `bool` (see [the data type page](DataTypes) for information about all the available datatype).
-The operator for the affectation in GAML is `<-` (the operator `=` is used to test the equality).
+Use `<-` to assign a value. Use `=` to test equality.
 
 ```
 int integerVariable <- 3;
@@ -31,7 +30,7 @@ bool booleanVariable <- true; // or false
 ```
 
 [//]: # (keyword|concept_write)
-To follow the behavior of a variable, we can `write` their value in the console. Let's go back to our basic skeleton of a model, and let's create a reflex in the global scope (to be short, a reflex is a procedure that is executed in each step. We will [come back to this concept later](DefiningActionsAndBehaviors)). The `write` statement works very easily, simply writing down the keyword `write` and the name of the variable we want to be displayed.
+Use `write` to display a variable value in the console. This example adds a reflex to the model’s `global` scope; a reflex runs as part of the agent behavior each step. See [behaviors and reflexes](DefiningActionsAndBehaviors) for details.
 
 ```
 model firstModel
@@ -106,7 +105,7 @@ write p.y; // the output will be 3.4
 ```
 
 [//]: # (keyword|concept_dimension)
-### A world about dimensions
+### Working with units
 
 When manipulating float values, you can specify the dimension (also [called unit](UnitsAndConstants)) of your value. Dimensions are preceded by # or ° (exactly the same).
 
@@ -191,7 +190,7 @@ float sq <- sqrt(49);
 [//]: # (keyword|operator_and)
 [//]: # (keyword|operator_or)
 [//]: # (keyword|operator_!)
-Logical operators such as `and`(and), `or`(inclusive or) are used the same way as basic arithmetical operators. The operator `!`(negation) has to be placed just before the operand. They return a boolean result.
+Logical operators such as `and` and `or` combine boolean expressions. The operator `!`(negation) has to be placed just before the operand. They return a boolean result.
 
 ```
 // FirstOperand Operator SecondOperand 
@@ -467,10 +466,10 @@ Here are some other operators which can be useful to manipulate lists: `sort`, `
 [//]: # (keyword|concept_probability)
 ## Random values
 
-When you will implement your model, you will have to manipulate some random values quite often.
+Models often need random values.
 
 [//]: # (keyword|operator_rnd)
-To get a random value in a range of value, use the operator [`rnd`](OperatorsNR#rnd). You can use this operator in many ways:
+To get a random value in a range, use the operator [`rnd`](OperatorsNR#rnd). You can use this operator in many ways:
 
 ```
 int var0 <- rnd(2); // var0 is 0, 1, or 2
@@ -493,7 +492,7 @@ bool result <- flip(0.2); // result will have 20% of chance to be true
 ```
 
 [//]: # (keyword|operator_shuffle)
-You can use randomness in list, by using the operator [`shuffle`](OperatorsSZ#shuffle), or also by using the operator [`among`](OperatorsAA#among) to pick randomly one (or several) element of your list:
+Use [`shuffle`](OperatorsSZ#shuffle) to randomize a list or [`among`](OperatorsAA#among) to sample one or more elements:
 
 ```
 list TwoRandomValuesFromTheList <- 2 among [5,4,9,8];

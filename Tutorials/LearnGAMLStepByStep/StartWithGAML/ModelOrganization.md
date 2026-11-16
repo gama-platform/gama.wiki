@@ -2,13 +2,13 @@
 
 Most GAML model files contain a model declaration, a `global` section, one or more species declarations, and one or more experiments. The sections below explain these parts and the optional imports between them.
 
-## Model Header (_model species_)
+## Model declaration
 
-The header of a model file begins with the declaration of the name of the model. Contrarily to other statements, this declaration **does not** end with a semi-colon.
+The header of a model file begins with the declaration of the name of the model. Unlike most GAML statements, the model declaration does not end with a semicolon.
 ```
 model name_of_the_model
 ```
-The model name does not have to match the file name. It must be a valid GAML identifier: it starts with a letter, `_`, or `$`, and can then contain letters, digits, `_`, or `$`.
+The model name does not have to match the file name. It must be a valid GAML identifier: it starts with a letter, `_` or `$`, followed by letters, digits, `_` or `$`.
 
 For example:
 ```
@@ -34,13 +34,13 @@ global {
 }
 ```
 
-The `model` declaration is required. Imports and a `global` section are optional when the model does not need them.
+A model file starts with a `model` declaration. Imports and a `global` section are optional when they are not needed.
 
 ## Species declarations
 
 The header is followed by the declaration of the different species of agents that populate the model.
 
-The [special species `global`](GlobalSpecies) is the world species. You will declare here all the global attributes/actions/behaviors. The global species does not have a name, and is unique in your model.
+The special species [`global`](GlobalSpecies) represents the model world. It is unique and has no declared species name. Put model-wide attributes, actions and behaviors there.
 ```
 global {
     // definition of global attributes, actions, behaviors
@@ -75,7 +75,7 @@ global {
 
 ## Experiment declarations
 
-Experiments are usually declared at the end of the file. They start with `experiment` and can define [parameters](DefiningParameters) and outputs such as [displays](DefiningDisplaysGeneralities), [monitors, and inspectors](DefiningMonitorsAndInspectors). A model can declare multiple experiments.
+Experiments are commonly declared after the model and species definitions. They start with `experiment` and can define [parameters](DefiningParameters) and outputs such as [displays](DefiningDisplaysGeneralities), [monitors, and inspectors](DefiningMonitorsAndInspectors). A model can declare multiple experiments.
 
 ```
 experiment first_experiment {
@@ -135,7 +135,7 @@ The value is a boolean expression evaluated by the simulations at each cycle, so
 
 ## Basic skeleton of a model
 
-Here is the basic skeleton of a model :
+A model file can follow this general structure:
 ```
 model name_of_the_model
 
@@ -156,4 +156,4 @@ experiment my_experiment /* + specify the type: "type: gui", "type: batch", or "
 	}
 }
 ```
-Don't forget this structure! This will be the basis for all the models you will create from now.
+Use this structure as a starting point and add the declarations your model needs.

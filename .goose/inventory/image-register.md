@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 71 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 67 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 70 |
 | examined by a human or an agent | 156 |
 | still unchecked | 249 |
 
