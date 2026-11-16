@@ -8,23 +8,23 @@ By **Killian Trouillet**
 
 ## Starting GAMA Headless
 
-Training uses GAMA in **headless mode** - no GUI, just a WebSocket server. This is much faster than running with the display.
+Training uses GAMA's headless server so the simulation runs without a graphical display.
 
 ### Windows
 
 ```bash
-gama-headless.bat -socket 1001
+gama-headless.bat -socket 6868
 ```
 
 ### Linux / MacOS
 
 ```bash
-./gama-headless.sh -socket 1001
+./gama-headless.sh -socket 6868
 ```
 
 Wait for the message indicating the server is ready before running the Python script.
 
-> **Port choice**: Any port except `1000` (reserved for GUI). Common choices: `1001`, `6868`, `8080`.
+Use the same port for the GAMA server and the Python environment. The GAMA-Gymnasium README demonstrates `6868`.
 
 ---
 
@@ -118,11 +118,9 @@ import gymnasium as gym
 import gama_gymnasium  # registers the environment
 
 env = gym.make(
-    "gama_gymnasium_env/GamaEnv-v0",
-    gaml_experiment_path="path/to/forager_gym.gaml",
-    gaml_experiment_name="gym_env",
-    gama_ip_address="localhost",
-    gama_port=1001,
+    "gama-gymnasium-v0",
+    gama_model_path="path/to/your_forager_model.gaml",
+    gama_port=6868,
 )
 ```
 
@@ -165,30 +163,19 @@ agent.save("saved_models/ppo_forager.pth")
 env.close()
 ```
 
-> **Why `asyncio`?** The `gama-gymnasium` library uses asynchronous I/O internally to communicate with GAMA's WebSocket server, so the `train()` function must be `async` and launched with `asyncio.run()`.
-
 ---
 
 ## Running the Training
 
-```bash
-cd models/gym
-python train_forager.py
-```
+### Training results
 
-### What to Expect
-
-1. **Ep 0-100**: The forager moves randomly. Most episodes time out (reward ≈ -5).
-2. **Ep 100-300**: The forager starts approaching the food. Reward improves gradually.
-3. **Ep 300-500**: The forager reliably reaches the food. Reward ≈ 90+.
-
-A reward plot is saved automatically to `saved_models/training_rewards.png`.
+The training result depends on the chosen model, environment settings and random seed. Use the episode rewards to inspect whether the policy is learning; do not treat a particular reward trajectory as guaranteed.
 
 ---
 
-## Complete Training Script
+The code on this page illustrates the integration and PPO update, but it omits complete definitions for `PPOAgent`, `RolloutBuffer` and the training constants. For a runnable bridge example, use the examples in the [GAMA-Gymnasium repository](https://github.com/gama-platform/gama-gymnasium).
 
-See `models/gym/train_forager.py` for the full implementation. Key components:
+The example's PPO components have these roles:
 
 | Component | Purpose |
 |-----------|---------|

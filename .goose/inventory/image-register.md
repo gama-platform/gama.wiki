@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 405 |
+| images on disk | 406 |
 | images referenced by a page | 302 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 103 |
+| on disk, referenced by nothing | 104 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 109 |
-| examined by a human or an agent | 202 |
-| still unchecked | 203 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 110 |
+| examined by a human or an agent | 204 |
+| still unchecked | 202 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -174,6 +174,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/runningExperiments/launch_run_several_simulations.png`
 - `resources/images/runningExperiments/parameters_all_graphical_elements.png`
 - `resources/images/runningExperiments/parameters_parameter_view_buttons.png`
+- `resources/images/tutorials/forager_step6.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png`
 - `resources/images/workspaceProjectsAndModels/changews_close_error_same.png`
@@ -552,7 +553,8 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/Incremental_model6.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md |  |
 | `resources/images/tutorials/Luneray.jpg` | 988x398 | ok | Tutorials/Tutorials/LuneraysFlu.md | The location collage is clear at its current display size and introduces the tutorial setting. |
 | `resources/images/tutorials/buildings_display.png` | 82x134 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
-| `resources/images/tutorials/forager_step6.png` | 1919x1015 | unchecked | Tutorials/Tutorials/ForagerRL.md |  |
+| `resources/images/tutorials/forager_step6.png` | 1919x1015 | delete | - | Superseded by a relevant crop that removes the machine-specific title path and unrelated panels. |
+| `resources/images/tutorials/forager_training.png` | 1340x910 | ok | Tutorials/Tutorials/ForagerRL.md | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
 | `resources/images/tutorials/incremental_model.jpg` | 1612x831 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | The 3D model output is clear and free of unrelated desktop or workspace details. |
 | `resources/images/tutorials/luneray1.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step1.md |  |
 | `resources/images/tutorials/luneray2.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step2.md |  |

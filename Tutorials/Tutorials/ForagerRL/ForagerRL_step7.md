@@ -1,10 +1,4 @@
-# 7. Introduction & The Continuous World
-
-By **Killian Trouillet**
-
----
-
-# Step 7: Introduction & The Continuous World
+# 7. Introduction and the continuous world
 
 ## Why Deep RL?
 
@@ -25,7 +19,7 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 | Learning | GAML `map<string, float>` Q-Table | Python neural network |
 | Algorithm | Q-Learning (Bellman equation) | PPO (Proximal Policy Optimization) |
 | Training | Inside GAMA | Headless GAMA + Python |
-| Testing | Press **Play** in GAMA | Python script → GAMA GUI |
+| Testing | Run another episode in GAMA | Python policy evaluation through the bridge |
 
 ### Architecture Overview
 
@@ -39,7 +33,7 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 │  ├─ 8 ray-cast sensors       │     │  └─ Gymnasium interface          │
 │  └─ GymAgent bridge species  │     │                                  │
 │                              │     │  test_forager.py                 │
-│     WebSocket (port 1001)    │     │  └─ Load model + visualize       │
+│     GAMA client connection   │     │  └─ Load policy + evaluate       │
 └──────────────────────────────┘     └──────────────────────────────────┘
 ```
 
@@ -47,13 +41,7 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 
 ## Prerequisites
 
-Install the required Python packages:
-
-```bash
-pip install gama-gymnasium torch
-```
-
-Make sure you have **GAMA 2024.09+** installed with headless server support.
+Install GAMA with headless server support. For Python, install the packages required by the current [GAMA-Gymnasium README](https://github.com/gama-platform/gama-gymnasium) and the PyTorch package used by the PPO example. Check the bridge's current compatibility requirements before choosing a Python version.
 
 ---
 
@@ -77,8 +65,6 @@ global {
     int max_steps <- 300;
     int current_step <- 0;
     
-    int gama_server_port <- 0;
-    
     init {
         // Each obstacle is a 10×10 square at the cell center
         obstacles << square(10) at_location {25.0, 25.0};  // cell (2,2)
@@ -101,7 +87,6 @@ global {
 - **Obstacles are geometries**: We use `square(10)` (matching one grid cell) placed at each cell's center, instead of setting `is_obstacle` on grid cells.
 - **Same layout**: The 6 obstacle cells `{2,2},{3,2},{2,3},{6,4},{7,4},{7,5}` are preserved exactly.
 - **Food is a point**: `food_location <- {95.0, 95.0}` (center of native cell 9,9) with `food_radius <- 5.0`.
-- **`gama_server_port`**: This variable is required by the `gama-gymnasium` bridge.
 
 ### Visualization
 
@@ -109,8 +94,6 @@ The experiment block draws the world using `graphics` layers:
 
 ```gaml
 experiment gym_env {
-    parameter "communication_port" var: gama_server_port;
-    
     output {
         display Continuous_World title: "Continuous World" type: 2d {
             graphics "background" {
@@ -132,13 +115,13 @@ experiment gym_env {
 }
 ```
 
-> **Note**: The `parameter "communication_port" var: gama_server_port;` line is **mandatory** - it tells `gama-gymnasium` which port to use for the WebSocket bridge.
+Start the GAMA server on the port used by the Python environment. The package README demonstrates port `6868`.
 
 ---
 
 ## Complete Model
 
-The model at the end of this step is the skeleton of `forager_gym.gaml`: the continuous world, visualization, and a basic placeholder `forager` species. The full implementation is built step by step in Steps 8 and 9.
+The example at the end of this step defines the continuous world, its visualization and a placeholder `forager` species. Steps 8 and 9 extend the example with the bridge and forager behavior.
 
 ```gaml
 /**
@@ -160,8 +143,6 @@ global {
 
 	int max_steps <- 300;
 	int current_step <- 0;
-
-	int gama_server_port <- 0;
 
 	init {
 		// Same 6 obstacles as Part 1, scaled to 100x100
@@ -186,7 +167,6 @@ species forager {
 }
 
 experiment gym_env {
-	parameter "communication_port" var: gama_server_port;
 	output {
 		display Continuous_World title: "Continuous World" type: 2d {
 			graphics "background" {

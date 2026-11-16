@@ -264,8 +264,6 @@ global {
 	list<geometry> obstacles <- [];
 	int max_steps <- 300;
 	int current_step <- 0;
-	int gama_server_port <- 0;
-	
 	init {
 		// Same 6 obstacle cells as native, each = 10×10 square
 		obstacles << square(10) at_location {25.0, 25.0};  // cell (2,2)
@@ -307,22 +305,15 @@ global {
 species GymAgent {
 	map<string, unknown> action_space;
 	map<string, unknown> observation_space;
-	list<float> state <- list_with(13, 0.0);
+	unknown state <- list_with(13, 0.0);
 	float reward <- 0.0;
 	bool terminated <- false;
 	bool truncated <- false;
 	map<string, unknown> info <- [];
-	list<float> next_action;
+	unknown next_action;
 	map<string, unknown> data <- [];
 	
-	// Called by gama-gymnasium with a JSON string like '[0.32, -0.08]'
-	// Generic: works for any action type and any number of dimensions
-	action set_action(string json_str) {
-		next_action <- list(from_json(json_str));
-		return "ok";
-	}
-	
-	action update_data() {
+	action update_data {
 		data <- [
 			"State"::state,
 			"Reward"::reward,
@@ -474,7 +465,6 @@ species forager {
 }
 
 experiment gym_env {
-	parameter "communication_port" var: gama_server_port;
 	output {
 		display Continuous_World title: "Continuous World" type: 2d {
 			graphics "background" {

@@ -1,128 +1,44 @@
-# 11. Testing in GAMA GUI
+# 11. Evaluate the trained policy
 
-By **Killian Trouillet**
+After training, load the saved policy and evaluate it in a new episode. Use the GAMA server and port from [step 10](ForagerRL_step10); the current GAMA-Gymnasium README documents the headless server workflow.
 
----
+## Connect to the environment
 
-# Step 11: Testing in GAMA GUI
-
-## From Headless to GUI
-
-During training, we used GAMA in headless mode for **speed**. Now that the model is trained, we switch to the GAMA **GUI** to watch the agent in action.
-
-### Key Difference
-
-| Mode | Port | Speed | Display | Use |
-|------|------|-------|---------|-----|
-| Headless | `1001` | Fast (no rendering) | None | Training |
-| GUI | `1000` | Slow (renders display) | Yes | Testing / Visualization |
-
----
-
-## Starting GAMA GUI
-
-1. Open **GAMA** normally (double-click the application)
-2. The GUI server runs on port **1000** by default - no extra setup needed
-
----
-
-## The Test Script
-
-### Loading the Trained Model
+Create the environment with the same model path and bridge settings used during training:
 
 ```python
-from train_forager import PPOAgent
+import gymnasium as gym
+import gama_gymnasium
 
 agent = PPOAgent(state_dim=13, action_dim=2)
 agent.load("saved_models/ppo_forager.pth")
-```
 
-This loads the neural network weights saved during training.
-
-### Connecting to GUI
-
-The only change from training: the **port number**.
-
-```python
 env = gym.make(
-    "gama_gymnasium_env/GamaEnv-v0",
-    gaml_experiment_path="path/to/forager_gym.gaml",
-    gaml_experiment_name="gym_env",
-    gama_ip_address="localhost",
-    gama_port=1000,
+    "gama-gymnasium-v0",
+    gama_model_path="path/to/your_forager_model.gaml",
+    gama_port=6868,
 )
 ```
 
-### Deterministic Evaluation
+## Run an evaluation episode
+
+Assume `agent` has been initialized from the trained checkpoint using the same PPO implementation as the training program. In this example, `select_action(obs, test=True)` uses the policy's mean action instead of sampling an exploratory action. Run until the environment reports either termination or truncation:
 
 ```python
-action, _, _ = agent.select_action(obs, test=True)
+obs, info = env.reset()
+total_reward = 0.0
+done = False
+
+while not done:
+    action, _, _ = agent.select_action(obs, test=True)
+    obs, reward, terminated, truncated, info = env.step(action)
+    total_reward += reward
+    done = terminated or truncated
+
+print(f"Episode reward: {total_reward:.1f}")
+env.close()
 ```
 
-During training, the policy samples actions from a Normal distribution (adding noise for exploration). During testing, we set `test=True` to use the **mean action** - no randomness, just the best action the network has learned.
+The reward and number of steps can vary with the trained weights and environment settings. This evaluation uses the headless server setup documented by the package; it does not display the model in the GAMA interface. The PPO class and saved checkpoint must come from a complete training implementation.
 
-### Slow Motion
-
-```python
-time.sleep(0.1)  # 100ms delay between steps
-```
-
-We add a small delay between steps so the movement is visible in the GAMA display.
-
----
-
-## Running the Test
-
-```bash
-cd models/gym
-python test_forager.py
-```
-
-Watch the GAMA display - the blue forager should navigate smoothly around obstacles to reach the green food!
-
----
-
-## Expected Console Output
-
-```
-==================================================
-  Smart Forager - PPO Test (GUI)
-==================================================
-  Step 0: obs[:5]=[0.05, 0.05, 0.9, 0.854, 0.854] action=[0.73, 0.71]
-  ...
-
-  Result: FOUND FOOD! | Steps: 54 | Reward: 318.1
-
-Done.
-```
-
----
-
-## Summary
-
-| Concept | Implementation |
-|---------|---------------|
-| Continuous world | No grid, free `{x, y}` movement in 100×100 space |
-| GAMA↔Python bridge | `GymAgent` species + `gama-gymnasium` WebSocket |
-| Neural network policy | Custom `ActorCritic` with PyTorch `Normal` distribution |
-| Headless training | `gama-headless.bat -socket 1001` → fast, no GUI |
-| GUI testing | Load `.pth` + connect to GAMA GUI (port `1000`) |
-| Action space | `Box([-1,-1], [1,1])` - continuous velocity (dx, dy) |
-| Observation space | `Box([0]×13, [1]×13)` - position + food direction + 8 sensors |
-| Reward shaping | Distance delta bonus + food reward + living penalty |
-
-### Key GAML Concepts Used
-
-`global`, `species`, `reflex`, `action`, `aspect`, `experiment`, `parameter`, `geometry`, `rectangle`, `circle`, `line`, `distance_to`, `towards`, `intersects`, `inter`, `cos`, `sin`, `list`, `map`, `loop`, `draw`
-
-### Key Python Concepts Used
-
-`gymnasium`, `gym.make()`, `env.reset()`, `env.step()`, `torch.nn.Module`, `Normal` distribution, `ActorCritic`, `PPOAgent`, `asyncio`
-
-### Key Files
-
-| File | Description |
-|------|-------------|
-| `models/gym/forager_gym.gaml` | GAMA model with GymAgent bridge |
-| `models/gym/train_forager.py` | PPO training script (headless) |
-| `models/gym/test_forager.py` | Testing script (GUI visualization) |
+Continue with the [multi-agent forager](ForagerRL_step12), which replaces the Gymnasium bridge with the PettingZoo interface.
