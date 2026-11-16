@@ -1,79 +1,9 @@
-# 1. Basic Model
+# 1. Draw 3D shapes
 
-In this first step, we will see how to define a 3D environment and populate it.
+The [Built-In Shapes model](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Visualization/models/Built-In%20Shapes.gaml) displays built-in geometries in 2D and 3D, with and without textures. It provides a runnable reference for the shapes and draw facets supported by the current model library.
 
-## Formulation
-Initialize a 3D world with a population of cells placed randomly in a 3D 100x100x100 cube.
+In the model, the `Geometry3D` species stores a geometry, rotates it during the simulation and draws it in its aspect. The `emptiness` parameter controls the `wireframe` facet. See the [draw statement reference](https://gama-platform.org/wiki/References/GAMLReferences/Statements#draw) for the available drawing facets.
 
-* Definition of the **`cell`** species.
-* Definition of the **`nb_cells`** parameter.
-* Creation of **`nb_cells`** **cell** agents randomly located in the 3D environment, that is defined as a cub of dimensions: 100x100x100.
-
-![images/3D_model_LQ.png](resources/images/tutorials/3D_model_LQ.png)
-
-## Model Definition
-
-In this model, we define one species of agent: the **`cell`** species. The agents will be just displayed as a blue sphere of radius 1.
-
+```gaml reference
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Visualization/models/Built-In%20Shapes.gaml
 ```
-species cell {                      
-    aspect default {
-        draw sphere(1) color: #blue;   
-    }
-}
-```
-
-### Global Section
-
-#### Global variables
-
-Definition of a global variable **`nb_cells`** of type `int` representing the number of **`cell`** agents.
-
-```
-global {
-    int nb_cells <- 100;
-}
-```
-
-#### Model initialization
-
-Definition of the `init` block in order to create `nb_cells` `cell` agents. By default, an agent is created with a random location in x and y, and a z value equal to 0. In our case, we want to place the `cell` agents randomly in the 3D environment so we set a random value for `x`, `y` and `z`.
-
-```
-create cell number: nb_cells {
-    location <- {rnd(100), rnd(100), rnd(100)};
-}
-```
-
-### Experiment
-
-In our model, we define a basic gui experiment called _Tuto3D_ :
-```
-experiment Tuto3D type: gui {
-}
-```
-
-#### Input
-Definition of a parameter from the global variable `nb_cells` :
-```
-experiment Tuto3D type: gui {
-    parameter "Initial number of cells: " var: nb_cells min: 1 max: 1000 category: "Cells";	
-}
-```
-
-#### Output
-
-In our model, we define a display to draw the `cell` agents in a 3D environment.
-```
-output {
-    display View1 type:3d {
-        species cell;
-    }
-}
-```
-
-## Complete Model
-
-The model files of this tutorial are no longer distributed with the GAMA library.
-
-The complete source of each step is given inline above. For ready-to-run 3D examples, see the [Recipes > Visualization](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Visualization) and [Demos > Moving 3D Object](https://github.com/gama-platform/gama/tree/main/gama.library/models/Demos/Moving%203D%20Object) projects of the model library.

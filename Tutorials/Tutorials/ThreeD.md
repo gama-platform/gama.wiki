@@ -1,15 +1,9 @@
-# 3D Tutorial
+# 3D models and visualization
 
-This tutorial introduces the 3D features offered by GAMA.
+The GAMA model library includes examples for drawing 3D geometry, moving an imported 3D object and visualizing a graph in a 3D environment. Use these pages to locate the corresponding runnable models.
 
-## Model Overview
+## Examples
 
-[![Result of the 3D tutorial.](resources/images/tutorials/3D_model_3.png)](http://www.youtube.com/watch?feature=player_embedded&v=6ZlBU6xTcfw)
-
-## Step List
-
-This tutorial is composed of 3 steps corresponding to 3 models which are incremental representation of the same model, starting with the simplest model 1 and finishing with the latest one, model 3. For each step, we will present its purpose, an explicit formulation, and the corresponding GAML code.
-
-1. [Basic model](ThreeD_step1)
-1. [Moving cells](ThreeD_step2)
-1. [Moving cells with neighbors](ThreeD_step3)
+1. [Draw 3D shapes](ThreeD_step1) — explore built-in geometries and their 3D display.
+2. [Move a 3D object](ThreeD_step2) — animate an imported OBJ model with an agent.
+3. [Display a 3D graph](ThreeD_step3) — create a distance graph between agents and draw its edges.

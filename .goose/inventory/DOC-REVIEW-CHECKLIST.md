@@ -182,10 +182,10 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 160 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 161 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step6.md` | page | 0 | 0 | 0 | - | fait |
 | 162 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step7.md` | page | 0 | 0 | 0 | - | fait |
-| 163 | `Tutorials/Tutorials/ThreeD.md` | page | 1 | 0 | 0 | - | a faire |
-| 164 | `Tutorials/Tutorials/ThreeD/ThreeD_step1.md` | page | 1 | 0 | 0 | - | a faire |
-| 165 | `Tutorials/Tutorials/ThreeD/ThreeD_step2.md` | page | 1 | 0 | 0 | - | a faire |
-| 166 | `Tutorials/Tutorials/ThreeD/ThreeD_step3.md` | page | 1 | 0 | 0 | - | a faire |
+| 163 | `Tutorials/Tutorials/ThreeD.md` | page | 0 | 0 | 0 | old project images retired | partiel |
+| 164 | `Tutorials/Tutorials/ThreeD/ThreeD_step1.md` | page | 0 | 0 | 0 | old project image retired | partiel |
+| 165 | `Tutorials/Tutorials/ThreeD/ThreeD_step2.md` | page | 0 | 0 | 0 | old project image retired | partiel |
+| 166 | `Tutorials/Tutorials/ThreeD/ThreeD_step3.md` | page | 0 | 0 | 0 | old project image retired | partiel |
 | | **WikiOnly** | | | | | | |
 | 167 | `WikiOnly/DevelopingExtensions.md` | page | 1 | 1 | 0 | - | a faire |
 | 168 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | a faire |
