@@ -39,6 +39,22 @@ The map contains entries only for pairs that have been updated. For an unseen pa
 - `contains_key`: A GAML operator that checks whether a key exists in a map.
 - We use `"::"` as a separator between the state and action parts of the key.
 
+Add these methods inside the `forager` species. The first creates the state key from the current cell; the second handles both stored and unseen state/action pairs.
+
+```gaml
+string get_state() {
+    return string(my_cell.grid_x) + "_" + string(my_cell.grid_y);
+}
+
+float get_q(string state_key, string action_name) {
+    string key <- state_key + "::" + action_name;
+    if (q_table contains_key key) {
+        return float(q_table[key]);
+    }
+    return 0.0;
+}
+```
+
 ### Populating the table
 
 In the movement reflex, we insert entries into the Q-Table as the agent explores. The values are initialized to 0.0:

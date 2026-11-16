@@ -24,12 +24,12 @@ For reference material, explain the concept, accepted values or inputs, behavior
 Use examples appropriate to the intended audience; do not force every page into a tutorial template.
 Keep warnings and exceptions when they help the reader make a decision.
 
-In incremental tutorials, keep every GAML fence self-contained at block and scope level: close each
-scope opened in the same fence. Explain where an excerpt fits. Do not make readers assemble a model
-from unclosed scopes, scattered fences, comments or ellipses. Link to the exact runnable GAMA model
-when one is available; provide a cumulative listing when the wiki is the only complete runnable
-reference.
-When the runnable model is available in GAMA, link to it as a reference.
+In incremental tutorials, make each code fence a complete teaching unit. It may be a runnable model
+or a focused excerpt, but close every scope opened in the same fence. For excerpts, say which
+declaration they belong to and whether they add to or replace earlier code. Repeat a short enclosing
+declaration when that makes the example easier to follow; never leave a scope open for a later fence
+to close. Link to the exact runnable GAMA model when one is available. If the wiki is the only
+complete runnable reference, provide a cumulative listing at the appropriate point in the tutorial.
 
 ## Technical evidence
 

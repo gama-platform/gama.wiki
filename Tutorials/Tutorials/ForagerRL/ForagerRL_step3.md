@@ -35,14 +35,50 @@ A global reflex checks whether the episode should end:
 
 ### End episode action
 
-This action logs the episode result, resets all counters, restores the food, and moves the forager back to the start.
+Define this action in `global`. It logs the episode result, clears the episode counters, restores the food and moves the forager to its starting cell.
 
-- `forager[0]`: Accesses the first (and only) forager agent.
-- `ask agent { ... }`: Executes a block of code in the context of the specified agent.
+```gaml
+action end_episode() {
+    episode <- episode + 1;
+    last_episode_reward <- episode_reward;
+    write "Episode " + episode + " | Reward: " + episode_reward;
+    episode_reward <- 0.0;
+    step_count <- 0;
+    food_found <- false;
+    ask world_cell grid_at {food_x, food_y} {
+        is_food <- true;
+    }
+    ask forager[0] {
+        my_cell <- world_cell grid_at {0, 0};
+        location <- my_cell.location;
+    }
+}
+```
 
 ### Reward logic in the forager
 
-We modify the forager's movement reflex to compute rewards:
+Inside the `forager` movement reflex, calculate a reward after selecting the target coordinates. The excerpt uses `new_x` and `new_y` from the movement calculation; the cumulative model below shows them in context.
+
+```gaml
+float step_reward <- -1.0;
+if (new_x >= 0 and new_x < grid_size and new_y >= 0 and new_y < grid_size) {
+    world_cell target <- world_cell grid_at {new_x, new_y};
+    if (not target.is_obstacle) {
+        my_cell <- target;
+        location <- my_cell.location;
+        if (my_cell.is_food) {
+            my_cell.is_food <- false;
+            step_reward <- 100.0;
+            food_found <- true;
+        }
+    } else {
+        step_reward <- -5.0;
+    }
+} else {
+    step_reward <- -5.0;
+}
+episode_reward <- episode_reward + step_reward;
+```
 
 ### Monitors
 

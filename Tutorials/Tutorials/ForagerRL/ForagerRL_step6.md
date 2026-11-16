@@ -39,7 +39,32 @@ The model uses separate reflexes for training and evaluation. The evaluation ref
 
 #### Training Phase
 
+In `global`, this reflex counts training steps and ends an episode when the forager reaches the food or the step limit. `end_training_episode` handles reward logging, the heatmap, and the transition after the configured episode count.
+
+```gaml
+reflex manage_training when: not training_done {
+    step_count <- step_count + 1;
+    if (food_found or step_count >= max_steps_per_episode) {
+        do end_training_episode();
+    }
+}
+```
+
 #### Test Phase
+
+After training is complete, a separate reflex advances the evaluation episode at a slower rate:
+
+```gaml
+reflex manage_test when: training_done {
+    if (mod(cycle, test_step_delay) != 0) {
+        return;
+    }
+    step_count <- step_count + 1;
+    if (food_found or step_count >= max_steps_per_episode) {
+        do end_test_episode();
+    }
+}
+```
 
 ### Training transition and Pause
 

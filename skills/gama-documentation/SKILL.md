@@ -36,11 +36,12 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
   Specify a platform, configuration or version when it affects the result.
 - Read the changed explanation as a reader: purpose, prerequisites, steps, expected result and
   relevant limitations. Use [writing guidance](references/writing.md) for prose and examples.
-- In incremental tutorials, keep each GAML code fence self-contained at block and scope level: close
-  every scope opened in that fence. Explain where an excerpt fits, and do not make readers assemble a
-  model from unclosed scopes, scattered fences, comments or ellipses. Link the exact runnable GAMA
-  model when it is available; include a cumulative listing when the wiki itself is the only complete
-  runnable reference.
+- In incremental tutorials, make each code fence a complete teaching unit: it may be a runnable
+  model or a focused excerpt, but close every scope opened in that fence. For excerpts, state which
+  declaration they belong to and whether they add to or replace earlier code. Repeat a short enclosing
+  declaration when that makes the example easier to follow; never leave a scope open for a later fence
+  to close. Link the exact runnable GAMA model when it is available. If the wiki is the only complete
+  runnable reference, provide a cumulative listing at the appropriate point in the tutorial.
 - For simple conceptual, flow and sequence diagrams, prefer editable inline Mermaid over a raster
   diagram. Use [diagram guidance](references/diagrams.md) for scope, shared styling and rendering checks.
 - Update related links, captions and navigation when a page or feature changes. Change generated

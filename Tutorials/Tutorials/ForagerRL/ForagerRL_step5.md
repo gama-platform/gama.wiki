@@ -39,11 +39,32 @@ After every action, we update the Q-value for the (state, action) pair we just u
 
 **Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s', a') - Q(s,a)]**
 
-In GAML:
+Add this action inside `forager`. It looks up the old value, finds the best value at the next state, and stores the updated value:
+
+```gaml
+action update_q_value(string state_key, string action_name, float reward_value, string next_state) {
+    float old_q <- get_q(state_key, action_name);
+    float max_next_q <- get_q(next_state, action_list[0]);
+    loop candidate over: action_list {
+        float candidate_q <- get_q(next_state, candidate);
+        if (candidate_q > max_next_q) {
+            max_next_q <- candidate_q;
+        }
+    }
+    float new_q <- old_q + alpha * (reward_value + gamma_rl * max_next_q - old_q);
+    q_table[state_key + "::" + action_name] <- new_q;
+}
+```
 
 ### Modified movement reflex
 
-The `random_move` reflex becomes `act`, using the Q-Learning pipeline:
+The `random_move` reflex becomes `act`, using the Q-Learning pipeline. After the reflex has set `current_state`, `action_taken` and `step_reward`, add these statements to store the new Q-value and accumulate the reward:
+
+```gaml
+string next_state <- get_state();
+do update_q_value(current_state, action_taken, step_reward, next_state);
+episode_reward <- episode_reward + step_reward;
+```
 
 ### Epsilon decay
 
