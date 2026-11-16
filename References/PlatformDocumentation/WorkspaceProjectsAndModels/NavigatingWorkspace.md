@@ -1,6 +1,6 @@
 # Navigating in the Workspace
 
-All the models that you edit or run using GAMA are accessible from a central location: the _Navigator_, which is always on the left-hand side of the main window and cannot be closed. This view presents the models currently present in (or linked from) your **workspace**.
+The **Models** view lists projects and models in the current workspace, along with projects linked from the GAMA installation. You can open a model or manage its project from this view.
 
 ![Overview of GAMA user interface: highlight on the mode Navigator.](resources/images/workspaceProjectsAndModels/navigator_first.png)
 
@@ -12,21 +12,21 @@ Projects and models are drawn with their category icon over which a small colour
 
 ## The Different Categories of Models
 
-In the _Navigator_, projects are organised in top-level categories: _Data_, _Demos_, _Recipes_, _Tests_, _Tutorials_, and _User_. A seventh category, _Library_, receives the projects that fall into none of the others, and is only displayed when it is not empty. This organisation is purely logical and does not reflect where the models are actually stored in the workspace (or elsewhere). Whatever their actual location, **model files** need to be stored in **projects**, which may contain also other files (called _resources_) needed for the models to function (such as data files). A project may, of course, contain several model files, especially if they are importing each other, if they represent different models on the same topic, or if they share the same resources.
+The view groups projects into _Data_, _Demos_, _Recipes_, _Tests_, _Tutorials_, _User_, and, when applicable, _Library_. These categories organize the view; they do not indicate where a project is stored. A project can contain one or more model files and supporting resources, such as data files.
 
 ![The categories of model projects, with the Demos category expanded.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
 
-The category of a project is derived from the folder that contains it: a plugin that ships models in a `models/<Category>` folder contributes them to the matching category, and any other folder is collected under _Library_. These projects are not copied into the workspace but _linked_ from it: the link is established every time a new workspace is created, and the actual files reside in the plugins of the GAMA application (`gama.library`, `gama.core`, and each plugin that ships examples).
+Projects supplied with GAMA or its extensions appear in the corresponding category. User projects appear under _User_. Projects supplied by the installation are linked into the workspace and remain in the installation files.
 
 The content of each category is:
 
-* **Data**: models about data management. This includes how to **import** data (in all the supported formats) into a model, **export** (i.e. save) agents or data from a simulation to files, **clean** data (e.g. clean a road network), read and write **databases**, and use **data analysis** operators.
+* **Data**: examples of data management, including importing and exporting data, databases, and data analysis.
 * **Demos**: complete simulations, from classical replications found in the literature (Sugarscape, Schelling, ants, boids, game of life) to more elaborate models, which can be used as a starting point for your own work.
-* **Library**: the projects that are not classified in any of the other categories.
+* **Library**: installation projects that do not belong to another built-in category. This category appears only when it contains projects.
 * **Recipes**: "how to" models. Each one illustrates a single feature of GAML or of the platform in isolation: the various data structures (lists, maps, matrices), statements, loops, interactions and conditional structures, agent scheduling, charts, displays, user interaction. This is where to look when you need to write a specific construct.
 * **Tutorials**: the models that accompany the step-by-step [tutorials](Tutorials) of this wiki.
-* **Tests**: unit tests of the GAML language. They aim at testing each element of the language to check whether it produces the expected result, so as to avoid regressions when the software evolves. [They can be run](ValidationOfModels) from the validation view. Besides the tests shipped with each plugin, this category contains the test projects of the workspace, which are stored in its `Tests` directory. For this reason, no user project can be named `Tests`.
-* **User**: all the projects that have been [created](GamlEditorGeneralities) or [imported](ImportingModels) in the workspace by the user. Each project is either a folder residing in the folder of the workspace (so that it can be located easily from the file system) or a link to a folder located anywhere in the file system (in the case of an import). Any modification (addition or removal of files) made to them in the file system, or using another application, is reflected immediately in the _Navigator_, and vice-versa.
+* **Tests**: test projects shipped with GAMA and test projects in the workspace's `Tests` directory. See [Validation of models](ValidationOfModels) to learn how to run tests.
+* **User**: projects [created](GamlEditorGeneralities) or [imported](ImportingModels) into the workspace. Depending on how a project was created or imported, its files can be stored in the workspace or linked from another location. If changes made outside GAMA do not appear, refresh the affected project or folder.
 
 ![The Demos category, expanded, listing the projects it contains.](resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png)
 
@@ -39,9 +39,9 @@ It may happen, on some occasions, that the library of models is not synchronized
 ![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
 <!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png
-     Shows: the Models view with a model selected and its contextual menu open beside it - the whole view, so the reader sees where the menu comes from, and the whole menu, so no entry is cut. Among the entries: Reveal in OS, Properties, Imported by..., Open, Rename, Copy, Paste (greyed with an empty clipboard), Delete, Refresh, Clean and update workspace..., Local history..., Export as playable model.... Nothing here runs the model.
-     Why: an earlier version of this image was a 222 x 316 strip of the menu alone, which showed nothing a reader could locate; a menu without the view that hosts it is not an illustration.
-     How: zoom a region that contains the Models view and the open menu with a margin; check the frame contains the view title bar and that no menu entry is sliced; if the menu overflows the view, capture the window instead.
+     Shows: the Models view with a model selected and its complete context menu open. Keep enough of the view visible to identify the menu's location. Useful entries include Open, Rename, Copy, Paste, Delete, Refresh, and Properties.
+     Why: the image should show both where to find the menu and which commands it contains.
+     How: capture at native resolution and check that the view title and complete menu are readable at wiki display size.
 -->
 
 To look up a particular model in the library, users can type in the **Search...** field placed above the navigator. The tree is filtered as you type, keeping the projects and the models whose name (or tag) matches, and expands what it keeps. A cross in the field clears the filter. By default the search looks only at titles; uncheck **Only titles** in the **More...** menu of the view (`...`, at the right of the field) to search inside the source of the models as well.
