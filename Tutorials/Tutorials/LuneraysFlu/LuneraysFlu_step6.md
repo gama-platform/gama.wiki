@@ -13,7 +13,7 @@ These 3 additions will add each a new experiment of type batch, more details abo
 
 ### Sensitivity analysis toward stochasticity
 
-The aim is to run many simulations with the default values for parameters to analyze the impact of stochasticity over the simulation results. We choose as indicator to compare the simulations the `infected_rate` value after 2hours of simulations. We will launch 10 simulations and display the mean and standard deviation values of this variable over the 10 simulations.
+The aim is to run many simulations with the default values for parameters to analyze the impact of stochasticity over the simulation results. We choose as indicator to compare the simulations the `infected_rate` value after 2hours of simulations. The batch experiment runs 10 replications and writes the mean and standard deviation of this variable to the experiment output.
 
 To this purpose we need to define a new experiment with the following facet values:
 
@@ -30,7 +30,7 @@ experiment test_robustness type: batch until: time > 2#h repeat: 10 {
 }
 ```
 
-Experiments are also a kind of species. They can thus have variables and behaviors. Here we use the `simulations` variable that is the list of the 10 simulations (for the 10 replications). In addition, in batch mode, a reflex is executed at the end of all the replication simulations. We can thus create the list of all the `infected_rate` values (with the `collect` operator) and compute the `mean` and `standard_deviation`.
+The experiment reflex reads the completed runs from `simulations`, collects their `infected_rate` values and writes their mean and standard deviation.
 
 ### Exploration
 
@@ -43,13 +43,13 @@ experiment explore_model type: batch until: time > 2#h repeat: 2 {
     reflex save_results {
 	ask simulations {
 	    write "proba_leave: " + proba_leave + " infected_rate: " + self.infected_rate;
-	    save [proba_leave, self.infected_rate] format: "csv" to:"results.csv" rewrite: (int(self) = 0) ? true : false header: true ;
+	    save [proba_leave, self.infected_rate] to:"results.csv" rewrite: (int(self) = 0) ? true : false header: true ;
 	}
     }
 }
 ```
 
-In order to do a deeper investigation, in particular with an external tool, it could be useful to save the values in a file. For this purpose, we use the [`save` statement](Statements#save). In our example, we save a list of values in the csv file (`format: "csv"`) specified in the `to` facet.
+The experiment saves the parameter value and corresponding `infected_rate` to `results.csv` with the [`save` statement](Statements#save).
 
 ### Calibration
 

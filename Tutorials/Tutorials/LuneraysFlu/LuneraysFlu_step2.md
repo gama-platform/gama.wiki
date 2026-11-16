@@ -38,15 +38,13 @@ We used the [count](OperatorsBC#count) operator that allows to count the number 
 
 #### Ending condition
 
-The simplest way to add an ending condition to a model is to add a global reflex that is activated at the end of the simulation that will pause the simulation (use of the `pause` global action).
-
-In our model, we add a new reflex called `end_simulation` that will be activated when the infected rate is 1.0 (i.e. all the people agents are infected) and that will apply the `pause` action.
+The global reflex in this model calls `experiment.pause()` when `infected_rate` reaches 1.0.
 ```
 global {
     //.. variable and init definition
 	
     reflex end_simulation when: infected_rate = 1.0 {
-	do pause();
+	experiment.pause();
     }
 } 
 ```
@@ -54,12 +52,9 @@ global {
 ### experiment
 
 #### monitor
-GAMA provides modelers with the possibility to define [monitors](DefiningMonitorsAndInspectors#monitors). A monitor allows to follow the value of an arbitrary expression in GAML. It will appear, in the User Interface, in a small window on its own and be recomputed every time step (or according to its `refresh` facet).
+GAMA provides modelers with the possibility to define [monitors](DefiningMonitorsAndInspectors#monitors). A monitor displays the value of an expression in the experiment output.
 
-Definition of a monitor:
-
-* `value`: mandatory, the expression whose value will be displayed by the monitor.
-* `refresh`: bool, optional: if the expression is true, compute (default is true).
+The model defines a monitor with a label and a `value` expression:
 
 For our model, we define a monitor to follow the value of the `infected_rate` variable:
 ```
@@ -76,7 +71,7 @@ experiment main_experiment type:gui{
 #### Chart
 
 In GAMA, [charts](DefiningCharts) are considered as a display layer.
-GAMA can display 3 main types of charts using the `type` facet:
+The chart syntax uses the `kind` facet to select a chart kind:
 
 * `histogram`
 * `pie`
@@ -97,7 +92,7 @@ experiment main_experiment type:gui{
 	//...display and monitors
 		
 	display chart_display refresh:every(10 #cycles) {
-	    chart "Disease spreading" type: series {
+	    chart "Disease spreading" kind: series {
 		data "susceptible" value: nb_people_not_infected color: #green;
 		data "infected" value: nb_people_infected color: #red;
 	    }
