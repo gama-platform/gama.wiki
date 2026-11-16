@@ -78,7 +78,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | partiel |
 | 57 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md` | page | 2 | 0 | 0 | - | partiel |
 | 58 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MirrorSpecies.md` | page | 1 | 0 | 0 | - | a faire |
-| 59 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MultiLevelArchitecture.md` | page | 1 | 0 | 0 | - | a faire |
+| 59 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MultiLevelArchitecture.md` | page | 1 | 0 | 0 | - | partiel |
 | 60 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment.md` | page | 0 | 0 | 0 | - | partiel |
 | 61 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md` | page | 8 | 0 | 0 | - | partiel |
 | 62 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md` | page | 11 | 0 | 0 | - | partiel |
@@ -109,7 +109,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 87 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/ModelOrganization.md` | page | 0 | 0 | 0 | - | fait |
 | 88 | `Tutorials/Recipes.md` | page | 0 | 0 | 0 | - | fait |
 | 89 | `Tutorials/Recipes/Comodel.md` | page | 5 | 0 | 0 | - | partiel |
-| 90 | `Tutorials/Recipes/Diffusion.md` | page | 17 | 0 | 0 | - | a faire |
+| 90 | `Tutorials/Recipes/Diffusion.md` | page | 17 | 0 | 0 | - | partiel |
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | a faire |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |

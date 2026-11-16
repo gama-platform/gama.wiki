@@ -7,8 +7,8 @@ GAMA provides you the possibility to represent and simulate the diffusion of a v
 The statement to use for the diffusion is `diffuse`. It has to be used in a `grid` species. The `diffuse` uses the following facets:
 
 * **`var`** (an identifier), (omissible) : the variable to be diffused
-* **`on`** (any type in [container, species]): the list of agents (in general cells of a grid), on which the diffusion will occur
-* `avoid_mask` (boolean): if true, the value will not be diffused in the masked cells, but will be restituted to the neighboring cells, multiplied by the variation value (no signal loss). If false, the value will be diffused in the masked cells, but masked cells won't diffuse the value afterward (loss of signal). (default value : false)
+* **`on`** (species, field or list of grid agents): the grid population or grid cells on which the diffusion will occur
+* `avoid_mask` (boolean): if true, values that would enter masked cells are redistributed to neighboring unmasked cells, scaled by `proportion` (no signal loss). If false, values can enter masked cells, but those cells do not propagate them onward. The default is `false`.
 * `cycle_length` (int): the number of diffusion operation applied in one simulation step
 * `mask` (matrix): a matrix masking the diffusion (matrix created from an image for example). The cells corresponding to the values smaller than "-1" in the mask matrix will not diffuse, and the other will diffuse.
 * `matrix` (matrix): the diffusion matrix ("kernel" or "filter" in image processing). Can have any size, as long as dimensions are odd values.
@@ -19,7 +19,7 @@ The statement to use for the diffusion is `diffuse`. It has to be used in a `gri
 * `radius` (int): a diffusion radius (in number of cells from the center)
 * `variation` (float): an absolute value to decrease at each neighbor
 
-To write a diffusion, you first have to declare a grid and declare a special attribute for the diffusion. You will then have to write the `diffuse` statement in another scope (such as the `global` scope for instance), which will permit the values to be diffused at each step. There, you will specify which variable you want to diffuse (through the **`var`** facet), on which species or list of agents you want the diffusion (through the **`on`** facet), and how you want this value to be diffused (through all the other facets, we will see how it works [with matrix](#diffusion-with-matrix) and [with special parameters](#diffusion-with-parameters) just after).
+Declare the variable to diffuse in a grid species. Place the `diffuse` statement in a behavior block, such as a reflex in `global`. The `on` facet identifies the grid population, field or selected grid agents that participate. Use `var` to name the variable; the other facets configure the diffusion. The sections below cover [matrix-based diffusion](#diffusion-with-matrix) and [parameter-based diffusion](#diffusion-with-parameters).
 
 Here is the template of code we will use for the next following part of this page:
 
@@ -64,7 +64,7 @@ experiment diffusion type: gui {
 }
 ```
 
-This model will simulate a diffusion through a grid at each step, affecting 1 to the center cell diffusing variable value. The diffusion will be seen during the simulation through a color code, and through the elevation of the cell.
+This model adds 1 to the center cell's variable at each step, then diffuses the values across the grid. The display uses color and elevation to show the result.
 
 ## Diffusion with matrix
 
@@ -85,7 +85,7 @@ In the `diffuse` statement, you then have to specify the matrix of diffusion you
 diffuse phero on: cells matrix:mat_diff;
 ```
 
-Using the facet `propagation`, you can specify if you want the value to be propagated as a _diffusion_ or as a _gradient_.
+An explicit `matrix` uses diffusion propagation, which combines contributions from multiple source cells. The `propagation` facet applies to parameter-based diffusion and cannot be combined with `matrix`; use `propagation: gradient` there to keep the strongest contribution at each cell.
 
 ### Diffusion matrix
 
@@ -93,7 +93,7 @@ A _diffusion_ (the default value of the facet `propagation`) will spread the val
 
 ![Illustration of the computation under a diffusion propagation.](resources/images/recipes/diffusion_computation.png)
 
-Note that the sum of all the values diffused at the next step is equal to the sum of the values that will be diffused multiply by the sum of the values of the diffusion matrix. That means that if the sum of the values of your diffusion matrix is larger than 1, the values will increase exponentially at each step. The sum of the value of a diffusion matrix is usually equal to 1.
+Away from grid edges (or with a torus), and without masks or a `min` threshold, the sum after one step is the input sum multiplied by the sum of the matrix weights. If the matrix weights sum to more than 1, values can grow over successive steps; a matrix whose weights sum to 1 preserves the total under these conditions.
 
 Here are some matrix examples you can use, played with the template model:
 
@@ -101,19 +101,19 @@ Here are some matrix examples you can use, played with the template model:
 
 ![Examples of anisotropic diffusions (with and with torus environment).](resources/images/recipes/anisotropic_diffusion.png)
 
-### Gradient matrix
+### Gradient propagation
 
-A `gradient` (use facet : `propagation:gradient`) is another type of propagation. This time, only the larger value diffused will be chosen as the new one.
+For parameter-based diffusion, set `propagation: gradient` to keep the strongest contribution at each cell instead of adding contributions together. This mode uses `proportion`, `radius` and `variation` to build the propagation kernel; it does not use an explicit `matrix`.
 
 ![Illustration of the computation under a gradient propagation.](resources/images/recipes/gradient_computation.png)
 
-Note that unlike the _diffusion_ propagation, the sum of your matrix can be greater than 1 (and it is the case, most often !).
+Because overlapping contributions use the maximum instead of addition, the sum of the kernel weights does not determine the resulting total in gradient propagation.
 
-Here are some matrix examples with gradient propagation:
+Here are examples of gradient propagation:
 
 ![Examples of gradient diffusions with one and several sources.](resources/images/recipes/uniform_gradient.png)
 
-![Examples of irregular gradient diffusions.](resources/images/recipes/irregular_gradient.png)
+![Examples of irregular gradient propagation.](resources/images/recipes/irregular_gradient.png)
 
 ### Compute multiple propagations at the same step
 
