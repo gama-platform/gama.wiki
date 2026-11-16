@@ -12,6 +12,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/menuCommand_menu_agents_user_command.png | ok | Matches the documented content. |
 | resources/images/definingGUIExperiment/user_command_inside_species2.png | delete | No longer supports the current text. |
 | resources/images/definingGUIExperiment/input_cmd.png | reshoot | Replace with a current native-resolution capture without workspace-specific details. |
+| resources/images/definingGUIExperiment/parameters_3_category.png | reshoot | Replace the demo model and workspace-specific capture with a current native-resolution image. |
+| resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | Replace the demo model and workspace-specific capture with a current native-resolution image. |
 | resources/images/runningExperiments/display_java2D.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/displays_opengl.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/displays_fullscreen_toolbar.png | delete | Unreferenced or superseded. |
