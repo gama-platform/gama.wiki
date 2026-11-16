@@ -89,7 +89,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 67 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md` | page | 1 | 1 | 0 | - | partiel |
 | 68 | `Tutorials/LearnGAMLStepByStep/ExploringModels.md` | page | 0 | 0 | 0 | - | fait |
 | 69 | `Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md` | page | 1 | 0 | 0 | - | partiel |
-| 70 | `Tutorials/LearnGAMLStepByStep/ExploringModels/ExplorationMethods.md` | page | 0 | 0 | 0 | - | partiel |
+| 70 | `Tutorials/LearnGAMLStepByStep/ExploringModels/ExplorationMethods.md` | page | 0 | 0 | 0 | analysis method facets cross-checked against Java implementations; optimization methods remain to review | partiel |
 | 71 | `Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md` | page | 1 | 0 | 0 | - | fait |
 | 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 0 | 0 | 0 | - | partiel |
 | 73 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies.md` | page | 0 | 0 | 0 | - | fait |

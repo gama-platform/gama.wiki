@@ -156,82 +156,69 @@ experiment exploration type: batch until:( time > 5000 ) repeat:40 {
 
 ## Analysis Methods
 
-Analysis methods calculate statistics for selected outputs. Available methods are `stochanalyse`, `sobol`, `morris` and `betad`. Their sampling plans and run counts differ, so use the facets for the selected method rather than assuming that batch `repeat:` applies to every method.
+Analysis methods run simulations for selected parameter sets and calculate statistics for the outputs named in `outputs:`. GAMA provides `stochanalyse`, `sobol`, `morris` and `betad`. Each method has its own required facets and sampling plan; use `results:` when raw simulation values should also be saved. See the [SIR Analysis tutorial](SIRAnalysis) for complete models using these methods.
 
-All four analysis methods require `outputs:` and `report:`. Use `raw_results:` to optionally save the output values for the sampled parameter sets.
+### Stochastic analysis: `stochanalyse`
 
-### Stochastic Analysis: `stochanalyse`
+This method evaluates output variability over repeated simulations for sampled parameter sets. The batch experiment's `repeat:` sets the replication count; `sample:` and `sampling:` on the method control the parameter sets. Its report summarizes coefficient-of-variation and standard-error thresholds, along with critical-effect-size and power-test estimates.
 
-This method reports the coefficient of variation and standard error for the selected outputs across repeated simulations. Its `sample:` and `sampling:` facets control the parameter sets used for the analysis; `report:` is required.
+The required facets are `outputs:` and `report:`. `sample:` and `sampling:` are optional; `results:` optionally saves raw simulation values.
 
-Each measure is made _n_ times, one for each simulation point, with _n_ the value of facet `sample`, and _m_ replicates for each point, with _m_ the value of facet experiment `repeat`. It means that, we provide _n_ statistical tests, for which we have _m_ instances. The tests are conducted with 2 replicates, then 3, 4, etc. up to _m_; repeated _n_ times. Tests gives you correlation and error indexes, for 2 to _m_ replicates, with various build-in thresholds to decide if test is successful on not. Tests are repeated _n_ times to ensure that they are not processed on a particular configuration of the simulation, that is a point in the parameter space that do not over or under estimate the contribution of stochastic processes.
-
-#### Useful facets:
-* `sample`: number of parameter sets; optional.
-* `sampling`: sampling method used to select parameter sets; optional.
-
-#### Exemple
-
-```
-experiment stoch type: batch until: time > end_cycle repeat:40 keep_simulations:false {
-	method stochanalyse outputs:["num_dead"] report:"Results/stochanalysis.txt" raw_results:"Results/stochanalysis_raw.csv" sample:3;
-} 
+```gaml
+method stochanalyse
+    outputs: ["nb_recovered"]
+    sampling: uniform
+    sample: 100
+    report: "../results/stoch_report.txt"
+    results: "../results/stoch_raw.csv";
 ```
 
-The report contains the stochasticity analysis for the selected output. Check the method and batch run settings to determine how many simulations it executes.
+Interpret the report with the parameter ranges, replication count, thresholds and effect sizes used for that run. It provides diagnostics for choosing a replication count; it does not select one value that is appropriate for every model.
 
-### Sobol Analysis: `sobol`
+### Sobol analysis: `sobol`
 
-This is an implementation of the Sobol sensitivity analysis exploration. It is based on the implementation of the algorithm provided by http://moeaframework.org under the GPL GNU licence.
+The Sobol method estimates first-order and total-order contributions to output variance using a Saltelli sample. `sample:`, `outputs:` and `report:` are required; `results:` optionally saves raw simulation values. The optional `path:` facet can point to a Saltelli sample CSV.
 
-Rational behind the Sobol sensitivity analysis can be found in [Saltelli, 2002](https://doi.org/10.1016/S0010-4655(02)00280-1). To put it simple, the procedure randomly drawn N x P x 2 points in the parameter space (with N defined by the `sample` parameter and P the number of parameters to explore), execute the set of associated simulation and compute first and total order sensitivity indexes. Intuitively, those values give an estimated contribution of the parameters to the variability of one or several outputs (the `outputs` list in parameter of the method).
-
-#### Useful facet:
-* `sample`: sample size. Required.
-
-#### Example:
-
-```
-experiment Sobol type: batch keep_seed:true until:( time > 5000 ) {
-	method sobol outputs:["num_dead"] sample:100 report:"Results/sobol.txt" raw_results:"Results/sobol_raw.csv";
-}
+```gaml
+method sobol
+    outputs: ["nb_recovered"]
+    sample: 20
+    report: "../results/sobol_report.csv"
+    results: "../results/sobol_raw.csv";
 ```
 
-### Morris Analysis: `morris`
+The report contains first-order (`S1`) and total-order (`ST`) estimates for the selected outputs. Read them with the parameter ranges and sample size used for the run; the estimates include sampling uncertainty.
 
-The corresponding method is an implementation of the Morris sensitivity analysis exploration. It is a Java re-implementation of the R package [sensitivity](https://cran.r-project.org/web/packages/sensitivity/index.html) and proposes two main feature: the sampling method and a sensitivity analysis, both attached to the statement `morris` (both as the name of an analysis method and a keyword to define a sampling method).
+### Morris analysis: `morris`
 
-Rational behind the Morris sensitivity analysis can be found in the [Morris's seminal article](https://www.tandfonline.com/doi/abs/10.1080/00401706.1991.10484804); more resources (including open access ones) can be found [here](https://www.sciencedirect.com/topics/engineering/morris-method). Compared to Sobol analysis, Morris does not include interaction effect between parameters but provide a positive/negative valence to the impact of parameters in addition to the magnitude of the contribution. In short, Morris analysis the contribution of parameter one factor at a time (OFAT), making it possible to elicit most impactful parameters, also giving insight on the direction of contribution of parameters, that is increasing the value of one parameter with a negative Morris index, will impact negatively the value of the outputs of interest.
+Morris sampling evaluates trajectories that vary one parameter at a time. The report gives the mean (`μ`), mean absolute effect (`μ*`) and standard deviation (`σ`) of the elementary effects for each parameter. These summarize direction, magnitude and variation within the sampled parameter space.
 
-#### Useful facet:
-* `sample`: number of trajectories; optional, defaults to 10.
-* `levels`: number of levels in each trajectory; optional, defaults to 4.
+`outputs:` and `report:` are required. `sample:` sets the number of trajectories and defaults to 10; `levels:` sets the number of levels and defaults to 4. `results:` optionally saves raw simulation values.
 
-#### Example:
-
+```gaml
+method morris
+    outputs: ["nb_recovered"]
+    sample: 10
+    levels: 4
+    report: "../results/morris_report.txt"
+    results: "../results/morris_raw.csv";
 ```
-experiment Morris type: batch keep_seed:true until:( time > 5000 ) {
-	method morris outputs:["num_dead"] sample:10 levels:4 report:"Results/morris.txt" raw_results:"Results/morris_raw.csv";
-}
-```
 
-### Beta Analysis: `betad`
+Choose the sample size and parameter ranges for the question being investigated. The reported indices describe the sampled ranges and output.
 
-This method corresponds to the proposed sensitivity analysis by [Baucells and Borgonovo](https://doi.org/10.1287/mnsc.2013.1719). Contrary to both Sobol and Morris SA methods, `betad` is not based on results variance but rely on the global distribution of results; which means that it includes full interactions between parameters in the assessment of one factor impact on the whole distribution of outputs. To put it simply, beta distribution evaluates how much variation on a parameter input will increase the maximum absolute differences of the distribution of results.
+### Beta^d analysis: `betad`
 
-Most important contribution of this method is to provide a third evaluation which may push or hinder results from Morris and Sobol. Used together, the three method provides solid understanding of input contribution over outputs of interests.
+The `betad` method compares empirical output distributions for each parameter value with the overall output distribution, then averages the resulting discretized Kuiper distances. Its implementation cites [Borgonovo et al. (2022)](https://doi.org/10.1007/s10588-021-09358-5). The report is a separate sensitivity summary; interpret it alongside the model and sampling settings.
 
-#### Useful facet:
-* `sampling`: sampling method used to build parameter sets. Required.
-* `sample`: number of sample sets; optional.
-* `bootstrap`: number of resamples per parameter value; optional, defaults to 4.
+`sampling:`, `outputs:` and `report:` are required. `sample:` is optional. `bootstrap:` controls additional parameter combinations generated by the implementation and defaults to 4; it does not configure a confidence interval. `results:` optionally saves raw simulation values.
 
-#### Example:
-
-```
-	experiment Beta type: batch keep_seed:true until:( time > 5000 ) {
-	method betad outputs:["num_dead"] sample:100 sampling:"orthogonal" report:"Results/betad.txt" raw_results:"Results/beta_raw.csv";
-}
+```gaml
+method betad
+    outputs: ["nb_recovered"]
+    sample: 6
+    sampling: orthogonal
+    report: "../results/betad_report.txt"
+    results: "../results/betad_raw.csv";
 ```
 
 ## Calibration Methods
