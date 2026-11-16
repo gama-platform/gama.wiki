@@ -278,5 +278,5 @@ experiment GoldBdi type: gui {
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%202.gaml
+https://github.com/gama-platform/gama/blob/343f2164990b1216e2a00dfdd5c23fcee100abff/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%202.gaml
 ```
