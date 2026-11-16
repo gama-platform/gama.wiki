@@ -92,7 +92,7 @@ experiment second_experiment {
 }
 ```
 
-There are three types of experiments:
+Common experiment types include:
 
 * A [GUI experiment](DefiningGUIExperiment) allows you to display a graphical interface with input parameters and outputs. It is declared with the following structure:
 ```
@@ -121,7 +121,7 @@ experiment test_experiment type:test autorun: true {
 }
 ```
 
-Any experiment can also declare the facet `record:`, which keeps the state of each step of its simulations in memory so that the user can go back to a previous step (see [Save and restore simulations](Save-and-restore-simulations)):
+An experiment can use the facet `record:` to store simulation states so they can be restored with the experiment's backward controls (see [Save and restore simulations](Save-and-restore-simulations)). Batch experiments cannot be recorded:
 
 ```
 experiment recorded_experiment type:gui record: true {
