@@ -86,10 +86,3 @@ only when asked to prepare a commit; do not commit or push merely because a vali
 No forbidden-word, emoji or Unicode scanners. Evaluate wording in context and preserve justified
 technical terms, quotations and pedagogical explanations. Automated checks verify structural facts;
 they do not decide how a sentence should be written.
-
-## Dated observations
-
-[Interface observations for GAMA 2026-11](references/interface-state.md) are historical evidence,
-not a substitute for verifying another release, platform or build. Load them only for interface work.
-[Capture workstation notes](references/capture-notes.md) record how the driving and imaging tools behave
-in practice, with machine-specific values left as placeholders for each agent to fill in.

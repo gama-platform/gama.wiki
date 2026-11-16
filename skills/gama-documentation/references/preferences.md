@@ -52,5 +52,3 @@ GAMA initialization in an isolated application environment. Hidden preferences a
 the source catalogue deliberately retains them. Do not initialize GAMA inside the standalone helper
 just to obtain labels: that requires the application's dependency/lifecycle setup and can involve
 the user's preference store. Confirm UI-specific claims in the target build and platform.
-
-The previous `prefsfromcode.py` regex extractor is superseded by this helper.

@@ -102,7 +102,7 @@ comparing the inventory where relevant; check publication if paths differ only b
 `imageinventory.py` remains available for the old Markdown register and manual verdict table.
 Prefer `docs.py images` for new machine-readable audits; do not confuse a legacy verdict with a
 fresh inspection. Use the portable capture and image commands above. Vocabulary/emoji scanners have been removed: review writing in context.
-`PreferencesFromSource.java` supersedes the regex-based `prefsfromcode.py`; see
+`PreferencesFromSource.java` builds the Java source catalogue; see
 [preferences.md](preferences.md) for the command, exported fields and source-only limitations.
 
 ## Tool regression checks

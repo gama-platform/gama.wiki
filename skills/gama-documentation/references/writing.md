@@ -32,7 +32,7 @@ across code blocks or using comments and ellipses to stand in for omitted sectio
 ## Technical evidence
 
 Ground every factual statement in the target GAMA source or in direct observation of the target
-build. Recheck remembered details and claims from prior sessions before using them. Prefer direct
+build. Recheck details and claims against current evidence before using them. Prefer direct
 verification in the graphical interface for UI behavior and execution in graphical or headless
 mode for model behavior. Record the build and observed result, or the source ref and relevant
 file or symbol. Leave unsupported claims out and record the question as unresolved.

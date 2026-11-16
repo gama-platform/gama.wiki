@@ -106,8 +106,7 @@ The view's bottom bar also holds **Advanced...** (the preferences inherited from
 **Import...** and **Export to GAML / Export to preferences**. The last one is a cheap way to leave a
 readable trace of the exact set of values a campaign of captures was made with.
 
-Before clicking through a menu to reach a state, check the [table of verified shortcuts](interface-state.md#keyboard-shortcuts-worth-using-instead-of-clicking):
-a key press is one call, a menu is a click, an observation and an image to read.
+Verify menu routes and shortcuts against the target build; labels and key bindings can vary by platform and focus.
 
 Know where those values live before touching them: GAMA keeps its preferences in the **user node of the
 Java runtime** (`JREPreferenceStore`), which belongs to the account, not to the workspace. They are
@@ -169,7 +168,7 @@ error and no warning on the library (a single warning turns a circle orange); th
 field empty; only the editors and views the page talks about; the pointer parked away from the subject
 so no tooltip falls into the frame.
 
-## Inventory and review memory
+## Inventory and review records
 
 ```sh
 python skills/gama-documentation/scripts/docs.py images --out tmp/images.json

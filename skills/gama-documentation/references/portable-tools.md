@@ -31,10 +31,9 @@ python3 skills/gama-documentation/scripts/wiki_tools.py desktop observe w1
 python3 skills/gama-documentation/scripts/wiki_tools.py desktop gui screenshot
 ```
 
-`<GAMA_LAUNCHER>` is the executable that starts the installed release on your machine (inside an
-application bundle on macOS, the product executable on Windows, the launcher script on Linux); see the
-[placeholder table](capture-notes.md#placeholders-fill-these-in-for-your-own-machine) in the capture notes.
-For heap overrides, pass the actual Eclipse ini with `--ini` if it is elsewhere in the installation. The
+`<GAMA_LAUNCHER>` is the executable that starts the installed release on the current system (inside an
+application bundle on macOS, the product executable on Windows, or the launcher script on Linux). For
+heap overrides, pass the actual Eclipse ini with `--ini` if it is elsewhere in the installation. The
 wrapper preserves the other VM arguments. `capture-window` uses a native window capture on Windows and
 macOS. On Linux X11 it captures the matching window's screen rectangle; overlapping windows can appear
 inside that rectangle. Wayland window capture is not implemented, so use HCU and crop its full-desktop
@@ -51,25 +50,3 @@ Source link validation reads Git objects at the named ref. It reports unavailabl
 from missing paths and performs no fetch. OCR results are clues for visual review, including when
 they contain an older release label or a path from another machine; OCR coordinates are local to
 each scaled tile and the report includes the tile origin and scale.
-
-## Retired shell helpers
-
-Earlier campaigns drove the same tasks with per-platform shell scripts that no longer exist. They are
-listed here only so that older notes and session logs stay readable; do not look for them on disk and do
-not rewrite them.
-
-| Retired helper | Portable route |
-| --- | --- |
-| fence2, pagelinks, imgs | `docs.py check --tracked` |
-| validatelinks | `wiki_tools.py source-links --clone <checkout>` |
-| eol | `wiki_tools.py eol FILE` |
-| mdedit | `wiki_tools.py replace FILE PATTERN REPLACEMENT_FILE --expected 1 --dry-run` |
-| crop, imgops | `wiki_tools.py image INPUT OUTPUT --crop X Y W H` with boxes and arrows |
-| imgsize | `wiki_tools.py size FILE_OR_FOLDER` |
-| ocr, grid | `wiki_tools.py ocr FILE --boxes` or `--tile 420 --scale 3` |
-| oscheck | `wiki_tools.py ocr resources/images --band 72 --scale 3 --pattern '<stale marker>'` |
-| launchgama3 | `wiki_tools.py launch <GAMA_LAUNCHER>` |
-| cap, capmenu | `wiki_tools.py capture-window` where supported, or HCU screenshot followed by a Python crop |
-| ptr, key | HCU GUI click, move, key, type or JSON batch |
-| uirect2 | HCU AX observe or find, using the current window ref |
-| winst | HCU activate or close, or the native window controls for size and placement. Refresh and repaint diagnostics remain platform-specific. |
