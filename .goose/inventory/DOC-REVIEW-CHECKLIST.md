@@ -110,7 +110,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 88 | `Tutorials/Recipes.md` | page | 0 | 0 | 0 | - | fait |
 | 89 | `Tutorials/Recipes/Comodel.md` | page | 5 | 0 | 0 | - | partiel |
 | 90 | `Tutorials/Recipes/Diffusion.md` | page | 17 | 0 | 0 | - | partiel |
-| 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | a faire |
+| 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | fait |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
 | 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 15 | 0 | 0 | - | partiel |
