@@ -39,6 +39,6 @@ print(f"Episode reward: {total_reward:.1f}")
 env.close()
 ```
 
-The reward and number of steps can vary with the trained weights and environment settings. This evaluation uses the headless server setup documented by the package; it does not display the model in the GAMA interface. The PPO class and saved checkpoint must come from a complete training implementation.
+The reward and number of steps can vary with the trained weights and environment settings. This evaluation uses the headless server setup documented by the package; it does not display the model in the GAMA interface. `PPOAgent` and its checkpoint are dependencies supplied by a training implementation; they are not defined on this page. The package's [CartPole DQN example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/cartpole%20DQN/README.md) includes a complete model and training code, but uses DQN rather than PPO and does not validate the Forager.
 
 Continue with the [multi-agent forager](ForagerRL_step12), which replaces the Gymnasium bridge with the PettingZoo interface.

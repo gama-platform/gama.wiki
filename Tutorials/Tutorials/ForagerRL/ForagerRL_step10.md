@@ -60,6 +60,9 @@ Use the same port for the GAMA server and the Python environment. The GAMA-Gymna
 We build a small neural network in **PyTorch** that outputs both an action (Actor) and a value estimate (Critic):
 
 ```python
+import torch
+from torch import nn
+
 class ActorCritic(nn.Module):
     def __init__(self, state_dim=13, action_dim=2, hidden=64):
         super().__init__()
@@ -173,7 +176,7 @@ The training result depends on the chosen model, environment settings and random
 
 ---
 
-The code on this page illustrates the integration and PPO update, but it omits complete definitions for `PPOAgent`, `RolloutBuffer` and the training constants. For a runnable bridge example, use the examples in the [GAMA-Gymnasium repository](https://github.com/gama-platform/gama-gymnasium).
+The code on this page is illustrative: it does not define a complete `PPOAgent`, `RolloutBuffer`, the training constants or a runnable Forager PPO script. The GAML environment itself is listed in [Step 9](ForagerRL_step9). For complete runnable examples of the package interface, see the [GAMA-Gymnasium basic example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/basic_example/README.md) and its [CartPole DQN example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/cartpole%20DQN/README.md). The CartPole example uses DQN and a different GAMA model; it is not the Forager PPO program shown here.
 
 The example's PPO components have these roles:
 
