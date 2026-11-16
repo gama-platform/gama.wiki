@@ -7,9 +7,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 406 |
-| images referenced by a page | 293 |
+| images referenced by a page | 292 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 113 |
+| on disk, referenced by nothing | 114 |
 | SCREENSHOT NEEDED markers | 65 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 117 |
@@ -183,6 +183,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/tutorials/3D_model1.png`
 - `resources/images/tutorials/3D_model_3.png`
 - `resources/images/tutorials/3D_model_LQ.png`
+- `resources/images/tutorials/Incremental_model2.png`
 - `resources/images/tutorials/forager_step6.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png`
@@ -555,11 +556,11 @@ nobody has looked at the picture yet.
 | `resources/images/splashscreens/splash_1_9_2.png` | 600x603 | unchecked | WikiOnly/OlderVersions.md |  |
 | `resources/images/splashscreens/splash_1_9_3.png` | 550x553 | unchecked | WikiOnly/OlderVersions.md |  |
 | `resources/images/splashscreens/splash_2025-06.png` | 600x600 | unchecked | WikiOnly/OlderVersions.md |  |
-| `resources/images/tutorials/3D_model1.png` | 500x500 | delete | - | Not referenced by the current 3D example pages; illustrates the retired tutorial content. |
-| `resources/images/tutorials/3D_model_3.png` | 2274x1640 | delete | - | Not referenced by the current 3D example pages; illustrates the retired tutorial content. |
-| `resources/images/tutorials/3D_model_LQ.png` | 250x250 | delete | - | Not referenced by the current 3D example pages; illustrates the retired tutorial content. |
+| `resources/images/tutorials/3D_model1.png` | 500x500 | review | - | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| `resources/images/tutorials/3D_model_3.png` | 2274x1640 | review | - | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| `resources/images/tutorials/3D_model_LQ.png` | 250x250 | review | - | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/Incremental_model1.jpg` | 660x505 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md |  |
-| `resources/images/tutorials/Incremental_model2.png` | 3584x2118 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md |  |
+| `resources/images/tutorials/Incremental_model2.png` | 3584x2118 | unchecked | - |  |
 | `resources/images/tutorials/Incremental_model3.png` | 3584x2118 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md |  |
 | `resources/images/tutorials/Incremental_model4.png` | 3584x2118 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md |  |
 | `resources/images/tutorials/Incremental_model5.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md |  |
