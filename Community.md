@@ -14,7 +14,7 @@ Community-shared models are available in the [GAMA model library](https://github
 
 If you want to share your model to the community, contact the maintainers via the [mailing-list](https://groups.google.com/g/gama-platform) or [GitHub discussions](https://github.com/gama-platform/gama/discussions).
 
-See [Contribute to GAMA](Community/Contribute) for information about improving the wiki, reporting issues and contributing to the platform.
+See [Contribute to GAMA](Contribute) for information about improving the wiki, reporting issues and contributing to the platform.
 
 ## Social media
 
