@@ -48,7 +48,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 3 | 2 | 0 | - | partiel |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 0 | 3 | 0 | launcher archives | partiel |
-| 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 1 | 0 | 0 | - | fait |
+| 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 2 | 2 | 0 | - | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
 | 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | gama.ui.shared | partiel |
