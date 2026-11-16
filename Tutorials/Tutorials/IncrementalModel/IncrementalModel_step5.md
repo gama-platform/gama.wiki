@@ -3,7 +3,7 @@ This step Illustrates how to define a 3D display.
 
 ## Formulation
 
-* Add a variable (height: int from 10m to 20m) and modify the aspect of buildings to display them in 3D.
+* Add a variable (`height`: float from 10 m to 20 m) and modify the aspect of buildings to display them in 3D.
 * Add a variable (display\_shape: geometry; shape with a buffer of 2m) and modify the aspect of the roads to display them with this new shape.
 * Add a new global variable that indicate if it is night or not (bool: night before 7h and after 20h).
 * Define a new aspect (sphere3D) for people to display them as sphere.
@@ -62,7 +62,7 @@ species people skills:[moving]{
 The element that we have to modify is the display. We change its name to **map\_3D** to better reflect its visual aspect.
 
 In order to get a 3D aspect, we specify that this display will be an OpenGL one. For that, we just have to add the facet **`type: 3d`**. In addition,
-we first add an ambient light with a `light` statement inside the `display` with the id `#ambient` and an `intensity` set to 20. To get a different light between night and day, we add one more `light` statement with the `#default` id and to have a nice effect night/day, we will set the intensity of the light to 50 during the night, and 127 for the day. To learn more about light, please read this [page](ManipulateLight).
+we first add an ambient light with a `light` statement inside the `display` with the id `#ambient` and an `intensity` set to 20. To get a different light between night and day, we add one more `light` statement with the `#default` id and to have a nice effect night/day, the model sets the default light intensity to 127 at night and 255 during the day. To learn more about light, please read this [page](ManipulateLight).
 
 Then, we add a new layer that consists of an image (soil.jpg) by using the **`image`** statement.
 
@@ -75,7 +75,7 @@ experiment main_experiment type:gui{
 	...
 	display map_3D type: 3d {
 		light #ambient intensity: 20;
-		light #default intensity:(is_night ? 0 : 127);
+		light #default intensity:(is_night ? 127 : 255);
 		picture "../includes/soil.jpg";
 		species road ;
 		species people aspect:sphere3D;			

@@ -145,14 +145,14 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 123 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step7.md` | page | 0 | 0 | 0 | - | partiel |
 | 124 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step8.md` | page | 0 | 0 | 0 | - | fait |
 | 125 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md` | page | 0 | 0 | 0 | - | partiel |
-| 126 | `Tutorials/Tutorials/IncrementalModel.md` | page | 1 | 0 | 0 | Models Library | a faire |
-| 127 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md` | page | 1 | 0 | 0 | - | a faire |
-| 128 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md` | page | 1 | 0 | 0 | - | a faire |
-| 129 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md` | page | 1 | 0 | 0 | - | a faire |
-| 130 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md` | page | 1 | 0 | 0 | - | a faire |
-| 131 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md` | page | 1 | 0 | 0 | - | a faire |
-| 132 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md` | page | 1 | 0 | 0 | - | a faire |
-| 133 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md` | page | 1 | 0 | 0 | - | a faire |
+| 126 | `Tutorials/Tutorials/IncrementalModel.md` | page | 1 | 0 | 0 | Models Library | partiel |
+| 127 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md` | page | 1 | 0 | 0 | - | partiel |
+| 128 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md` | page | 1 | 0 | 0 | - | partiel |
+| 129 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md` | page | 1 | 0 | 0 | - | partiel |
+| 130 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md` | page | 1 | 0 | 0 | - | partiel |
+| 131 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md` | page | 1 | 0 | 0 | - | partiel |
+| 132 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md` | page | 1 | 0 | 0 | - | partiel |
+| 133 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md` | page | 1 | 0 | 0 | - | partiel |
 | 134 | `Tutorials/Tutorials/LuneraysFlu.md` | page | 1 | 0 | 0 | - | a faire |
 | 135 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step1.md` | page | 1 | 0 | 0 | - | a faire |
 | 136 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step2.md` | page | 1 | 0 | 0 | - | a faire |

@@ -4,7 +4,7 @@ This step illustrates how to use differential equations.
 ## Formulation
 We are interested in the spreading of the disease inside the buildings. In order to model it, we will use [differential equations](DifferentialEquations). So, we will need to:
 
-* Add two global variables to define the building epidemic properties (**`beta`**) and numerical integration parameter (**`h`**).
+* Add the global infection-rate parameter (`beta`) and equation integration step (`h`).
 * Add new variables for the buildings (**`I`**, **`S`**, **`T`**, **`t`**, **`I_to1`**) to manage epidemic;
 * Define differential equations for disease spreading inside buildings.
 * Add one behavior for buildings for the spreading of the disease.
@@ -15,7 +15,7 @@ We are interested in the spreading of the disease inside the buildings. In order
 
 ### global variables
 
-We define two new global variables used in the disease spreading dynamic inside the buildings: (i) `beta` is the contamination rate,  and `h` is the integration step (used in the `solve` statement).
+The model declares `beta` as the infection-rate parameter and uses `h` as the integration step in the `solve` statement.
 ```
 global  {
     ...
@@ -45,7 +45,7 @@ species building {
 }
 ```
 
-Then, we define the differential equations system that will be used for the disease spreading dynamic. Note that to define a differential equation system we use the block **`equation`** + name. These equations are the classic ones used by SI mathematical models.
+Then, we define the differential equations system that will be used for the disease spreading dynamic. Note that to define a differential equation system we use the block **`equation`** + name. The equations describe the change in susceptible and infected occupant counts over integration time.
 ```
 species building {
     ....
@@ -59,7 +59,7 @@ species building {
 
 At last, we define a new reflex for the building called **`epidemic`** that will be activated only when there is someone inside the building. This reflex first computes the number of people inside the building (`T`), then the number of not infected people (`S`) and finally the number of infected ones (`I`).
 
-If there is at least one people infected and one people not infected, the differential equations is integrated (according to the integration step value `h`) with the method Runge-Kutta 4 to compute the new value of infected people. We then sum the old value of `I_to1` with the number of people newly infected (this value is a float and not an integer). Finally, we cast this value as an integer, ask the corresponding number of not infected people to become infected, and decrement this integer value to `I\_to1`.
+When both susceptible and infected occupants are present, the model solves the equations with the `#rk4` method and step size `h`. The model adds the increase in `I` to `I_to1`, converts the whole-number portion into new infections, and retains the remainder for a later step.
 ```
 species building {
     ...

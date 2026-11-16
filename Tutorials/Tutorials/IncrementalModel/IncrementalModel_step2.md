@@ -33,28 +33,23 @@ global{
 ```
 ### stopping condition
 
-We add a new reflex that stops the simulation when all the people agents are infected (i.e. if the `infected_rate` is equal to 1). To stop the simulation, we use the **`pause`** global action.
+We add a new reflex that stops the simulation when all the people agents are infected (i.e. if the `infected_rate` is equal to 1). The model pauses the current experiment when all agents are infected.
 
 ```
 global {
     ...
     reflex end_simulation when: infected_rate = 1.0 {
-	do pause();
+	experiment.pause();
     }
 }
 ```
 
 ### monitor
 
-A monitor allows the modeler to follow the value of an arbitrary expression in GAML. It has to be defined in an output section. A **`monitor`** is defined as follows:
+A monitor allows the modeler to follow the value of an arbitrary expression in GAML. It has to be defined in an output section. A **`monitor`** is defined with a name and a `value` expression:
 ```
-    monitor monitor_name value: an_expression refresh:every(nb_steps);
+    monitor "Monitor name" value: an_expression;
 ```
-
-With:
-
-* `value`: mandatory, its value that will be displayed in the monitor.
-* `refresh`: bool, optional: if the expression is true, compute (default is true).
 
 In this model, we define 2 monitors to follow: (i) the value of the variable `infected_rate`, and (ii) to follow the time in the simulation (we will display the hour day).
 
@@ -83,7 +78,7 @@ A chart must be defined in a display: it behaves exactly like any other layer.
 Definition of a chart:
 
 ```
-chart chart_name type: chart_type  {
+chart "Chart name" kind: series {
      [data]
 }
 ```

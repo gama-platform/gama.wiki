@@ -31,7 +31,7 @@ species road {
 
 ### Global variables
 
-GAMA allows to automatically read GIS data that are formatted as shapefiles. In order to let the user chooses his/her shapefiles, we define two global variables. One allowing the user to choose the road shapefile, one allowing him/her to choose the building shapefile.
+The model declares `file` variables that point to the tutorial’s road and building shapefiles in its `includes` directory. Change these paths if the data files are stored elsewhere.
 
 Definition of the two global variables of type `file` representing the GIS files:
 ```
