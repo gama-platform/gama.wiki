@@ -1,89 +1,61 @@
-# 7. Differential Equations
-This step illustrates how to use differential equations.
+# 7. Differential equations
 
-## Formulation
-We are interested in the spreading of the disease inside the buildings. In order to model it, we will use [differential equations](DifferentialEquations). So, we will need to:
-
-* Add the global infection-rate parameter (`beta`) and equation integration step (`h`).
-* Add new variables for the buildings (**`I`**, **`S`**, **`T`**, **`t`**, **`I_to1`**) to manage epidemic;
-* Define differential equations for disease spreading inside buildings.
-* Add one behavior for buildings for the spreading of the disease.
+This final step adds an equation-based infection process inside buildings and compares it with the agent-based counts. The equations describe changes in susceptible (`S`) and infected (`I`) occupants over time (`t`), with `beta` controlling the infection rate.
 
 ![Incremental model 7: final step introducing a mathematical model for disease spread in buildings.](resources/images/tutorials/incremental_model.jpg)
 
-## Model Definition
+## Set equation parameters
 
-### global variables
+The global `beta` value controls transmission in the equations, and `h` sets the integration step used by the solver.
 
-The model declares `beta` as the infection-rate parameter and uses `h` as the integration step in the `solve` statement.
-```
-global  {
-    ...
-    float beta <- 0.01;
-    float h <- 0.1;
-    ...
+```gaml
+global {
+	float beta <- 0.01;
+	float h <- 0.1;
 }
 ```
 
-### building
-In order to define the disease spread dynamics, we define several variables that will be used by the differential equations:
+## Define the SI equations
 
-* **`I`**: float, number of people infected in the building.
-* **`S`**: float, number of people not infected in the building.
-* **`T`**: float, the total number of people in the building.
-* **`t`**: float, the current time of the equation system integration.
-* **`I_to1`**: float, the remaining number of people infected (float number lower between 0 and 1 according to the differential equations).
-```
+For each building, `T` is the number of occupants, `S` is the susceptible count and `I` is the infected count. The two differential equations transfer population from susceptible to infected while keeping the total constant.
+
+```gaml
 species building {
-    ...
-    float I;
-    float S;
-    float T;
-    float t;   
-    float I_to1; 
-    ...
-}
-```
+	float I;
+	float S;
+	float T;
+	float t;
+	float I_to1;
 
-Then, we define the differential equations system that will be used for the disease spreading dynamic. Note that to define a differential equation system we use the block **`equation`** + name. The equations describe the change in susceptible and infected occupant counts over integration time.
-```
-species building {
-    ....
-    equation SI{ 
-	diff(S,t) = (- beta * S * I / T) ;
-	diff(I,t) = (  beta * S * I / T) ;
-    }
-    ...
-}
-```
-
-At last, we define a new reflex for the building called **`epidemic`** that will be activated only when there is someone inside the building. This reflex first computes the number of people inside the building (`T`), then the number of not infected people (`S`) and finally the number of infected ones (`I`).
-
-When both susceptible and infected occupants are present, the model solves the equations with the `#rk4` method and step size `h`. The model adds the increase in `I` to `I_to1`, converts the whole-number portion into new infections, and retains the remainder for a later step.
-```
-species building {
-    ...
-    reflex epidemic when: nb_total > 0 {
-	T <- float(nb_total);
-	S <- float(nb_total - nb_infected);
-	I <- T - S;
-	float I0 <- I;
-	if (I > 0 and S > 0) {
-	    solve SI method: #rk4 step_size: h;
-	    I_to1 <- I_to1 + (I - I0);
-	    int I_int <- min([int(S), int(I_to1)]);
-	    I_to1 <- I_to1 - I_int;
-	    ask (I_int among (people_in_building where (!each.is_infected))) {
-		is_infected <- true;
-	    }
+	equation SI {
+		diff(S, t) = (-beta * S * I / T);
+		diff(I, t) = (beta * S * I / T);
 	}
-    }
-    ...
 }
 ```
 
-## Complete Model
+## Apply the equations to occupants
 
-```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Incremental%20Model/models/Incremental%20Model%207.gaml
+When a building has occupants, the reflex sets `T`, `S` and `I`, solves the equations with the fourth-order Runge–Kutta method, and carries fractional infections forward in `I_to1`. Whole infections are assigned to susceptible occupants.
+
+```gaml
+species building {
+	reflex epidemic when: nb_total > 0 {
+		T <- float(nb_total);
+		S <- float(nb_total - nb_infected);
+		I <- T - S;
+		float I0 <- I;
+		if (I > 0 and S > 0) {
+			solve SI method: #rk4 step_size: h;
+			I_to1 <- I_to1 + (I - I0);
+			int I_int <- min([int(S), int(I_to1)]);
+			I_to1 <- I_to1 - I_int;
+			ask (I_int among (people_in_building where (!each.is_infected))) {
+				is_infected <- true;
+			}
+		}
+	}
+}
 ```
+
+The [complete Incremental Model 7 source](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Incremental%20Model/models/Incremental%20Model%207.gaml) combines this process with the GIS, movement, multi-level populations, 3D display and comparison chart.
