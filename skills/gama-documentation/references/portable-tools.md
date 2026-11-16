@@ -1,10 +1,10 @@
 # Portable tools
 
 Run these commands from the wiki root. Python 3.10+ suffices for text and Git checks.
-Install Pillow in the Python environment for image commands. OCR also needs Tesseract
-on PATH with the requested language data. Desktop commands use the native HCU CLI
-and its operating-system permissions; they work the same on any platform once those
-permissions are granted.
+Install Pillow for image commands and window capture. macOS window capture also needs
+PyObjC; Linux X11 capture needs `wmctrl` and `mss`. OCR also needs Tesseract on PATH with
+the requested language data. Desktop commands use the native HCU CLI and its
+operating-system permissions.
 
 | Task | Command |
 | --- | --- |
@@ -19,10 +19,12 @@ permissions are granted.
 | Read text out of an image | `wiki_tools.py ocr FILE --boxes`, or `--tile 420 --scale 3` to locate it |
 | Screen a folder of images for stale title bars | `wiki_tools.py ocr resources/images --band 72 --scale 3 --pattern '<a stale marker you expect>'` |
 | Start the installed build | `wiki_tools.py launch <GAMA_LAUNCHER>` with optional `--ini`, `--xms` and `--xmx` |
+| Capture an application window | `wiki_tools.py capture-window --title <part-of-title> --out tmp/window.png` |
 | Drive or observe the desktop | `wiki_tools.py desktop ...` (forwards to the native HCU CLI) |
 
 ```sh
 python3 skills/gama-documentation/scripts/wiki_tools.py image raw.png shot.png --crop 144 27 672 1112 --box 20 50 150 40
+python3 skills/gama-documentation/scripts/wiki_tools.py capture-window --title 'GAMA' --out tmp/gama-window.png
 python3 skills/gama-documentation/scripts/wiki_tools.py launch <GAMA_LAUNCHER>
 python3 skills/gama-documentation/scripts/wiki_tools.py desktop apps
 python3 skills/gama-documentation/scripts/wiki_tools.py desktop observe w1
@@ -33,12 +35,16 @@ python3 skills/gama-documentation/scripts/wiki_tools.py desktop gui screenshot
 application bundle on macOS, the product executable on Windows, the launcher script on Linux); see the
 [placeholder table](capture-notes.md#placeholders-fill-these-in-for-your-own-machine) in the capture notes.
 For heap overrides, pass the actual Eclipse ini with `--ini` if it is elsewhere in the installation. The
-wrapper preserves the other VM arguments. Run `desktop help cli` for the native HCU options, and
+wrapper preserves the other VM arguments. `capture-window` uses a native window capture on Windows and
+macOS. On Linux X11 it captures the matching window's screen rectangle; overlapping windows can appear
+inside that rectangle. Wayland window capture is not implemented, so use HCU and crop its full-desktop
+frame. Refine `--title` when multiple windows match; `--first` explicitly selects the first match.
+The command reports the saved image dimensions. Run `desktop help cli` for the native HCU options, and
 `desktop --hcu /path/to/computer-use` if the binary is outside PATH. An agent with the HCU MCP can call
 its tools directly. Grant the accessibility and screen-capture permissions the platform requires to the
 process hosting HCU, then restart it before the first frame. Capture from the current HCU frame, and use
-its coordinates for GUI input. Window or menu crops use the screenshot file produced by HCU. Review the
-capture resolution before using it as a published illustration.
+its coordinates for GUI input. HCU zoom enlarges a region for inspection; it does not add detail to a
+low-resolution frame. Review the capture resolution before using it as a published illustration.
 
 Source link validation reads Git objects at the named ref. It reports unavailable refs separately
 from missing paths and performs no fetch. OCR results are clues for visual review, including when
@@ -62,7 +68,7 @@ not rewrite them.
 | ocr, grid | `wiki_tools.py ocr FILE --boxes` or `--tile 420 --scale 3` |
 | oscheck | `wiki_tools.py ocr resources/images --band 72 --scale 3 --pattern '<stale marker>'` |
 | launchgama3 | `wiki_tools.py launch <GAMA_LAUNCHER>` |
-| cap, capmenu | HCU screenshot, followed by a Python crop if needed |
+| cap, capmenu | `wiki_tools.py capture-window` where supported, or HCU screenshot followed by a Python crop |
 | ptr, key | HCU GUI click, move, key, type or JSON batch |
 | uirect2 | HCU AX observe or find, using the current window ref |
 | winst | HCU activate or close, or the native window controls for size and placement. Refresh and repaint diagnostics remain platform-specific. |

@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -136,6 +137,109 @@ def launch(args):
     print(subprocess.Popen([str(executable), *options], cwd=executable.parent).pid)
 
 
+def capture_window(args):
+    """Capture a named application window without including the rest of the desktop."""
+    from io import BytesIO
+    from PIL import Image
+
+    title_query = args.title.casefold()
+    if sys.platform == 'win32':
+        import ctypes
+        from ctypes import wintypes
+        from PIL import ImageGrab
+
+        user32 = ctypes.windll.user32
+        callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        user32.EnumWindows.argtypes = [callback_type, wintypes.LPARAM]
+        user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+        user32.GetWindowTextW.restype = ctypes.c_int
+        user32.IsWindowVisible.argtypes = [wintypes.HWND]
+        windows = []
+
+        def visit(hwnd, _):
+            if user32.IsWindowVisible(hwnd):
+                text = ctypes.create_unicode_buffer(1024)
+                user32.GetWindowTextW(hwnd, text, len(text))
+                if title_query in text.value.casefold():
+                    windows.append((hwnd, text.value))
+            return True
+
+        user32.EnumWindows(callback_type(visit), 0)
+        matches = windows
+        capture = lambda window: ImageGrab.grab(window=window)
+    elif sys.platform == 'darwin':
+        try:
+            import Quartz
+            import AppKit
+        except ImportError as error:
+            raise ValueError(
+                'Install PyObjC (python -m pip install pyobjc-framework-Quartz pyobjc-framework-Cocoa)') from error
+
+        windows = Quartz.CGWindowListCopyWindowInfo(
+            Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)
+        matches = []
+        for item in windows:
+            name = item.get(Quartz.kCGWindowName) or ''
+            owner = item.get(Quartz.kCGWindowOwnerName) or ''
+            if title_query in f'{name} {owner}'.casefold():
+                matches.append((item[Quartz.kCGWindowNumber], name or owner))
+
+        def capture(window):
+            frame = Quartz.CGWindowListCreateImage(
+                Quartz.CGRectNull, Quartz.kCGWindowListOptionIncludingWindow, window,
+                Quartz.kCGWindowImageBoundsIgnoreFraming)
+            if frame is None:
+                raise ValueError(
+                    'macOS could not capture this window; check Screen Recording permission')
+            bitmap = AppKit.NSBitmapImageRep.alloc().initWithCGImage_(frame)
+            data = bitmap.representationUsingType_properties_(AppKit.NSPNGFileType, {})
+            return Image.open(BytesIO(bytes(data))).convert('RGB')
+    elif sys.platform.startswith('linux'):
+        if os.environ.get('WAYLAND_DISPLAY'):
+            raise ValueError(
+                'Direct window capture is unavailable on Wayland; use HCU capture and crop the frame')
+        wmctrl = shutil.which('wmctrl')
+        if not wmctrl:
+            raise ValueError(
+                'Install wmctrl and mss for X11 window capture, or use HCU capture and crop the frame')
+        result = subprocess.run([wmctrl, '-lG'], capture_output=True, text=True, check=True)
+        windows = []
+        for line in result.stdout.splitlines():
+            fields = line.split(None, 7)
+            if len(fields) == 8 and title_query in fields[7].casefold():
+                try:
+                    window_id = int(fields[0], 16)
+                    left, top, width, height = map(int, fields[2:6])
+                except ValueError:
+                    continue
+                windows.append((window_id, fields[7], (left, top, width, height)))
+        matches = [(item[0], item[1]) for item in windows]
+
+        def capture(window):
+            import mss
+
+            rect = next(item[2] for item in windows if item[0] == window)
+            left, top, width, height = rect
+            with mss.mss() as screen:
+                frame = screen.grab({'left': left, 'top': top, 'width': width, 'height': height})
+            return Image.frombytes('RGB', frame.size, frame.bgra, 'raw', 'BGRX')
+    else:
+        raise ValueError(f'Window capture is not implemented for {sys.platform}')
+
+    if not matches:
+        raise ValueError(f'No visible window title contains {args.title!r}')
+    if len(matches) > 1 and not args.first:
+        choices = ', '.join(repr(title) for _, title in matches)
+        raise ValueError(
+            f'More than one window matches {args.title!r}: {choices}; refine --title or use --first')
+    window, title = matches[0]
+    image = capture(window)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    image.save(args.out, format='PNG')
+    print(json.dumps(dict(title=title, path=str(args.out), width=image.width, height=image.height),
+                     ensure_ascii=False))
+
+
 def source_links(args):
     from externallinks import inventory
 
@@ -221,6 +325,10 @@ def main():
     app.add_argument('--ini', type=Path)
     app.add_argument('--xms')
     app.add_argument('--xmx')
+    window = commands.add_parser('capture-window', help='capture a named application window to PNG')
+    window.add_argument('--title', required=True, help='case-insensitive part of the window title')
+    window.add_argument('--out', type=Path, required=True)
+    window.add_argument('--first', action='store_true', help='capture the first match when titles are ambiguous')
     source = commands.add_parser('source-links')
     source.add_argument('--root', type=Path, default=Path('.'))
     source.add_argument('--clone', type=Path, required=True)
@@ -237,6 +345,8 @@ def main():
             ocr(args)
         elif args.command == 'launch':
             launch(args)
+        elif args.command == 'capture-window':
+            capture_window(args)
         elif args.command == 'source-links':
             return source_links(args)
         else:

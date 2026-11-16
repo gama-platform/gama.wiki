@@ -16,6 +16,18 @@ verify exact text; it does not prove that a panel is visible, unclipped or corre
 If no suitable capture tool/application is available, leave a precise screenshot-needed marker and
 report the missing capability instead of fabricating an image.
 
+When only the application window is needed, capture it directly where the platform supports it:
+
+```sh
+python skills/gama-documentation/scripts/wiki_tools.py capture-window --title 'GAMA' --out tmp/gama-window.png
+```
+
+The command reports the image dimensions. Inspect the saved image: some applications or rendering
+surfaces may not be captured completely by the native window API. Linux X11 captures the window's
+screen rectangle and may include overlapping windows; Wayland requires an HCU frame and a crop.
+Keep a full-desktop HCU capture only when it provides suitable detail and the unrelated desktop can
+be excluded safely.
+
 For recurring captures, follow the [UI scenario workflow](ui-scenarios.md) to reproduce
 the interaction and compare raw screenshots before applying publication crops or annotations.
 
@@ -56,7 +68,8 @@ menu path is illustrated, so that pairing is read by hand.
 
 ## Inspect the final asset
 
-Capture at native display resolution and keep enough window context to locate the controls.
+Capture at native resolution and keep enough application context to locate the controls. A direct
+window capture avoids unrelated desktop content and is preferable when supported by the platform.
 Inspect the saved file at 100% and at its rendered wiki size. Retake the capture if the relevant
 labels are blurry, clipped or too small to read. Use a native detail crop when needed. Enlarging
 a low-resolution PNG does not recover detail.
