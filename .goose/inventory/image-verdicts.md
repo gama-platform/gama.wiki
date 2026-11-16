@@ -46,7 +46,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/interactive-console.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/interactive-console-context.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | Matches the documented content. |
+| resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | GAMA 2026-11 on Windows; native 535x250 crop shows the current category labels and icons. SHA-256: ac8f0338f0d4835bbaf1331bd33884d33c0e9c66579bb07c7e46855b2e7e0910. |
 | resources/images/editingModels/general_new_file.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_new_project.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
@@ -136,7 +136,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/workspaceProjectsAndModels/navigator_update_library.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png | ok | Matches the documented content. |
+| resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png | ok | GAMA 2026-11 on Windows; native 535x800 crop shows the expanded Demos tree with current project icons and readable labels. SHA-256: 16bd7151a9550a4c1c04ae704eae7e2f5e5c49aea192fbf5e8015c1f7c2f5a18. |
 | resources/images/workspaceProjectsAndModels/navigator_models_library_expanded.png | delete | Unreferenced or superseded. |
 | resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png | reshoot | Replace with a current, readable capture. |
 | resources/images/workspaceProjectsAndModels/navigator_imports.png | reshoot | Replace with a current, readable capture. |
