@@ -244,14 +244,14 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | a faire |
 | 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Gama 1.8 | a faire |
 | 221 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | a faire |
-| 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | Models Library | a faire |
-| 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | a faire |
-| 224 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | a faire |
-| 225 | `SIRAnalysis_step3.md` | page | 1 | 0 | 0 | - | a faire |
-| 226 | `SIRAnalysis_step4.md` | page | 1 | 0 | 0 | - | a faire |
-| 227 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | a faire |
-| 228 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | a faire |
-| 229 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | a faire |
+| 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | Models Library | partiel |
+| 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | partiel |
+| 224 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | partiel |
+| 225 | `SIRAnalysis_step3.md` | page | 1 | 0 | 0 | - | partiel |
+| 226 | `SIRAnalysis_step4.md` | page | 1 | 0 | 0 | - | partiel |
+| 227 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | partiel |
+| 228 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | partiel |
+| 229 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
 | 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | a faire |
 | 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
 | 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | a faire |

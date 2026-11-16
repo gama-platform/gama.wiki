@@ -2,7 +2,7 @@
 
 Before applying any sensitivity analysis method, there is a fundamental question to answer: **how much of the variability in `nb_recovered` is due to the random seed, and how many replications are needed to produce robust results?**
 
-If stochasticity dominates, then a single run per parameter configuration is meaningless - the output reflects the seed more than the parameters. The `stochanalyse` method answers this question systematically before committing to the more expensive Morris or Sobol analyses.
+The `stochanalyse` method summarizes output variability across replications for sampled parameter points. Its report can inform decisions about replication counts before interpreting later sensitivity analyses.
 
 In particular, this step presents:
 - What the `stochanalyse` method measures and how to interpret its report
@@ -17,17 +17,17 @@ The model file for this step can be found in:
 
 ## How `stochanalyse` works
 
-For each of the `sample` randomly drawn parameter points in the space, the method runs the simulation `repeat` times with different seeds. It then computes three indices by progressively increasing the number of replications from 2 up to `repeat`:
+For each sampled parameter point, the method evaluates output variability across replications. The checked-in model sets `sample: 100`, `repeat: 25` and `keep_seed: false`. Its report includes these summaries:
 
-| Index | Meaning |
+| Report measure | Meaning |
 |---|---|
-| **Correlation** | Average Pearson correlation between pairs of replicate outputs. Close to 1 means replicas agree - few replications needed. |
-| **CV** | Coefficient of variation across replicas. Close to 0 means low stochastic variability. |
-| **Neyman-Pearson** | Estimated minimum number of replications needed to avoid Type I and Type II errors at standard confidence levels. |
+| **Coefficient of variation** | Summary across replication counts and configured thresholds. |
+| **Standard error** | Summary across replication counts and configured thresholds. |
+| **Critical effect size and power test** | Reported estimates for the listed effect sizes and test settings. |
 
-The key quantity is the **Neyman-Pearson estimate** - it directly tells you what value to use for `repeat:` in the Morris, Sobol and Beta^d experiments that follow.
+The report provides estimates for coefficient of variation, standard error and critical effect size. These are diagnostics for repeated runs; they do not by themselves select a universally appropriate `repeat` value for another experiment.
 
-Total runs = `sample` × `repeat` = 100 × 25 = **2500 runs**.
+The model sets `repeat: 25` and `sample: 100`, for up to 2,500 parameter-point replications according to those settings.
 
 ---
 
@@ -46,42 +46,28 @@ method stochanalyse
 
 > **Note:** The default sampling strategy is factorial - precise the sampling method if you want to use another strategy.
 
---
+---
 
 ## Reading the report
 
-Below is the report generated after our experiment :
+The report is written to `../results/stoch_report.txt`.
 
 ![Stochanalysis report](resources/images/sirAnalysis/stochanalysis_report.png)
 
-The report is structured around three complementary measures, each giving a recommended minimum number of replications for the output `nb_recovered`:
+The checked-in report file was generated with 10 samples and at most 20 replications, while the model now specifies 100 samples and 25 replications. Its numeric values therefore do not describe the current model settings. Regenerate the report before drawing conclusions from this experiment.
 
-**Coefficient of variation and Standard error** - both report the minimum, maximum and average number of replications needed across the 100 sampled parameter points, for three decreasing thresholds (0.05, 0.01, 0.001). In our case both measures agree: an average of 5-7 replications is sufficient at the 0.05 threshold, rising to 10 at the stricter
-0.001 threshold. The spread (min = 2, max = 24) shows that some parameter configurations are considerably more stochastic than others.
+**Coefficient of variation and standard error** summarize the number of replications at which the marginal decrease in the statistic falls below each threshold. The report records minimum, maximum and average values over sampled parameter points.
 
-**Critical effect size** - this test estimates the number of replications needed to reliably detect an effect of a given standardised size, controlling for both Type I (false positive, α = 0.01) and Type II (false negative, β = 0.05) errors. The results are reported for six conventional effect sizes:
+**Critical effect size and power test** report replication estimates for configured effect sizes and test settings. These estimates depend on the experiment settings and the chosen effect size. Read them as diagnostics for the sampled model, not as a guarantee that a particular number of replications is sufficient for every analysis.
 
-| Effect size | Label | Replications needed (average) |
-|---|---|---|
-| 0.01 | ultra-micro | 25 - requires more than current `repeat` |
-| 0.05 | micro | 23 |
-| 0.1  | small | 23 |
-| 0.2  | medium | 22 |
-| 0.4  | large | 22 |
-| 0.8  | huge | 21 |
-
-The theoretical minimum for ultra-micro effects is 173 replications - far beyond what is practical. For effects of small size or larger, around 22-23 replications are needed, which exceeds the current `repeat: 25` budget by a small margin for the most demanding configurations.
-
-**Practical conclusion for this model:** the CV and standard error tests suggest that
-10 replications provide robust aggregated outputs at strict thresholds. The critical effect size analysis confirms that 22-25 replications are needed to reliably detect even small effects. For the Morris, Sobol and Beta^d experiments that follow, setting
-`repeat: 10` is a reasonable compromise between robustness and computational cost for medium to large effects.
+Choose the replication count based on the output, parameter ranges, thresholds and effect sizes relevant to the analysis. The following Morris, Sobol and Beta^d experiments define their own `repeat` settings; this tutorial does not infer one shared setting from the bundled report.
 
 ---
 
 ## Complete model
 
 ```gaml
-model SIR
+model SIR_Stochanalyse
 
 global {
     int    nb_agents          <- 200  min: 50   max: 500;
@@ -89,8 +75,6 @@ global {
     float  infection_rate     <- 0.5  min: 0.0  max: 1.0;
     int    infection_distance <- 5    min: 1    max: 20;
     int    recovery_time      <- 50   min: 10   max: 200;
-    int    max_steps          <- 1000;
-
     int nb_susceptible <- 0;
     int nb_infected    <- 0;
     int nb_recovered   <- 0;
@@ -109,8 +93,8 @@ global {
         nb_recovered   <- person count (each.status = "recovered");
     }
 
-    reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt();
+    reflex stop when: cycle >= 1000 or nb_infected = 0 {
+        do die();
     }
 }
 
@@ -137,25 +121,23 @@ species person skills: [moving] {
     }
 
     aspect base {
-        draw circle(1) at: location color:
+       draw circle(1) at: location color:
     		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
-
-// ── GUI experiment ─────────────────────────────────────────────────────────────
 experiment SIR_gui type: gui {
     parameter "Number of agents"    var: nb_agents;
     parameter "Initially infected"  var: nb_infected_init;
     parameter "Infection rate"      var: infection_rate;
-    parameter "Infection distance"  var: infection_distance;
-    parameter "Recovery time"       var: recovery_time;
+    parameter "Infection distance"  var: infection_distance unit: "m";
+    parameter "Recovery time"       var: recovery_time unit: "cycles";
 
     output {
-        display Population title: "Population" type: 2d {
+        display "Population" type: java2D {
             species person aspect: base;
         }
-        display SIR_Chart title: "SIR Chart" type: 2d {
-            chart "SIR dynamics" type: series {
+        display "SIR Chart" type: 3d {
+            chart "SIR dynamics" kind: series {
                 data "Susceptible" value: nb_susceptible color: #green;
                 data "Infected"    value: nb_infected    color: #red;
                 data "Recovered"   value: nb_recovered   color: #blue;
@@ -167,27 +149,35 @@ experiment SIR_gui type: gui {
         monitor "Cycle"       value: cycle;
     }
 }
-
-// ── Stochastic analysis experiment ────────────────────────────────────────────
-//  Total runs = repeat × sample = 20 × 10 = 200
 experiment SIR_Stochanalyse type: batch
-    repeat:    20
-    keep_seed: false
-    until: (cycle >= max_steps or nb_infected = 0) {
+    repeat:     25
+    keep_seed:  false
+    until: (cycle >= 1000 or nb_infected = 0) {
 
     parameter "Number of agents"    var: nb_agents          min: 50  max: 500;
     parameter "Initially infected"  var: nb_infected_init   min: 1   max: 50;
     parameter "Infection rate"      var: infection_rate     min: 0.0 max: 1.0;
-    parameter "Infection distance"  var: infection_distance min: 1   max: 20;
-    parameter "Recovery time"       var: recovery_time      min: 10  max: 200;
-
+    parameter "Infection distance"  var: infection_distance min: 1   max: 20 unit: "m";
+    parameter "Recovery time"       var: recovery_time      min: 10  max: 200 unit: "cycles";
     method stochanalyse
         outputs: ["nb_recovered"]
         report:  "../results/stoch_report.txt"
         results: "../results/stoch_raw.csv"
         sampling: uniform
-        sample:  10;
+        sample:  100;
+    permanent {
+
+        display "Stochastic spread" type: 3d {
+            chart "nb_recovered distribution across all runs" kind: histogram
+                  background: #white {
+                data "nb_recovered"
+                    value: simulations collect each.nb_recovered
+                    color: #steelblue;
+            }
+        }
+
     }
+}
 ```
 
 ---

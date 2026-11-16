@@ -36,17 +36,15 @@ The μ\* vs σ plane is the standard diagnostic plot for Morris results:
 
 ## Total run count
 
-For `r` trajectories and `k` parameters, Morris requires exactly **r × (k + 1)** simulation runs. With `sample: 10` and k = 5 parameters:
+The model sets `sample: 50`, `levels: 10` and has five parameters. With five parameters, the trajectory formula gives 50 × (5 + 1) = 300 simulation runs.
 
-10 × (5 + 1) = **60 runs**
-
-Increasing `sample` improves the robustness of the indices but scales linearly with cost. A value of 10-20 trajectories is standard for a first screening.
+Increasing `sample` improves the robustness of the indices but scales linearly with cost. The model uses 50 trajectories; choose the sample size according to the analysis and compute budget.
 
 ---
 
 ## The `method morris` statement
 
-The facets are:
+The model sets `levels: 10` and `sample: 50`. Its configured output files are `../results/morris_report.txt` and `../results/morris_raw.csv`. The facets used in this experiment are:
 
 - `outputs:` - list of global variables to use as sensitivity targets. Mandatory.
 - `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
@@ -59,21 +57,18 @@ The facets are:
 
 ## Reading the report
 
-After the run, `morris_report.txt` contains one block per output variable listing μ,
-μ\* and σ for each parameter. Here is an example obtained on our SIR model:
+The configured report path is `../results/morris_report.txt`; the raw run data is written to `../results/morris_raw.csv`. Interpret μ, μ* and σ from the report produced by the model run being analyzed. The image illustrates the report format.
 
 ![Morris Report](resources/images/sirAnalysis/morris_report.png)
 
-Reading by μ\* rank: `nb_agents` and `infection_rate` dominate, followed at a distance by `infection_distance` and `recovery_rate`. `nb_infected_init` has negligible direct influence. The high σ of `infection_rate` relative to its μ\* suggests it acts mainly through interactions rather than as a direct driver.
-
-The morris_rax.csv contains the sampling strategy used by the experiment.
+For each parameter, compare the absolute-effect mean μ* and the spread σ. The source experiment writes raw sampled results to `../results/morris_raw.csv`.
 
 ---
 
 ## Complete model
 
 ```gaml
-model SIR
+model SIR_Morris
 
 global {
     int    nb_agents          <- 200  min: 50   max: 500;
@@ -81,8 +76,6 @@ global {
     float  infection_rate     <- 0.5  min: 0.0  max: 1.0;
     int    infection_distance <- 5    min: 1    max: 20;
     int    recovery_time      <- 50   min: 10   max: 200;
-    int    max_steps          <- 1000;
-
     int nb_susceptible <- 0;
     int nb_infected    <- 0;
     int nb_recovered   <- 0;
@@ -90,7 +83,7 @@ global {
     init {
         create person number: nb_agents;
         ask nb_infected_init among (person as list) {
-            status          <- "infected";
+            status        <- "infected";
             infection_timer <- recovery_time;
         }
     }
@@ -100,9 +93,8 @@ global {
         nb_infected    <- person count (each.status = "infected");
         nb_recovered   <- person count (each.status = "recovered");
     }
-
-    reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt();
+    reflex stop when: cycle >= 1000 or nb_infected = 0 {
+        do die();
     }
 }
 
@@ -131,23 +123,21 @@ species person skills: [moving] {
     aspect base {
         draw circle(1) at: location color:
     		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
-    }    
+    }
 }
-
-
 experiment SIR_gui type: gui {
     parameter "Number of agents"    var: nb_agents;
     parameter "Initially infected"  var: nb_infected_init;
     parameter "Infection rate"      var: infection_rate;
-    parameter "Infection distance"  var: infection_distance;
-    parameter "Recovery time"       var: recovery_time;
+    parameter "Infection distance"  var: infection_distance unit: "m";
+    parameter "Recovery time"       var: recovery_time unit: "cycles";
 
     output {
-        display Population title: "Population" type: 2d {
+        display "Population" type: java2D {
             species person aspect: base;
         }
-        display SIR_Chart title: "SIR Chart" type: 2d {
-            chart "SIR dynamics" type: series {
+        display "SIR Chart" type: 3d {
+            chart "SIR dynamics" kind: series {
                 data "Susceptible" value: nb_susceptible color: #green;
                 data "Infected"    value: nb_infected    color: #red;
                 data "Recovered"   value: nb_recovered   color: #blue;
@@ -159,25 +149,22 @@ experiment SIR_gui type: gui {
         monitor "Cycle"       value: cycle;
     }
 }
-
-// Total runs = sample × (k + 1) = 10 × 6 = 60 runs
 experiment SIR_Morris type: batch
-    repeat:    1
+    repeat: 1
     keep_seed: false
-    until: (cycle >= max_steps or nb_infected = 0) {
+    until: (cycle >= 1000 or nb_infected = 0) {
 
     parameter "Number of agents"    var: nb_agents          min: 50  max: 500;
     parameter "Initially infected"  var: nb_infected_init   min: 1   max: 50;
     parameter "Infection rate"      var: infection_rate     min: 0.0 max: 1.0;
-    parameter "Infection distance"  var: infection_distance min: 1   max: 20;
-    parameter "Recovery time"       var: recovery_time      min: 10  max: 200;
-
+    parameter "Infection distance"  var: infection_distance min: 1   max: 20 unit: "m";
+    parameter "Recovery time"       var: recovery_time      min: 10  max: 200 unit: "cycles";
     method morris
-        outputs: ["nb_recovered"]
-        report:  "../results/morris_report.txt"
-        results: "../results/morris_raw.csv"
-        levels:  4
-        sample:  10;
+        outputs:  ["nb_recovered"]
+        report:   "../results/morris_report.txt"
+        results:  "../results/morris_raw.csv"
+        levels:   10
+        sample:   50;
 }
 ```
 

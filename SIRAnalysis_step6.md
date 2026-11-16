@@ -4,7 +4,7 @@ Morris told us which parameters matter and which do not. Sobol goes further by
 **quantifying** exactly how much of the output variance each parameter explains - both on its own and through interactions with other parameters. It is the reference method for variance-based global sensitivity analysis.
 
 In particular, this step presents:
-- The principle of the Sobol method and its three indices S1 and ST (GAMA doesn't compute S2 in its current state)
+- The first-order and total-order indices shown in the report
 - The Saltelli sampling scheme and how to calculate the total number of runs
 - How to declare `method sobol` and configure its facets
 - How to read and interpret the report file produced by GAMA
@@ -21,7 +21,7 @@ Sobol is a **variance-based** global sensitivity analysis method. It decomposes 
 | Index | Meaning |
 |---|---|
 | **S1** | First-order index: fraction of output variance explained by Xi **alone**, ignoring all interactions. The sum of all S1 ≤ 1. |
-| **ST** | Total-order index: fraction explained by Xi **including all interactions** involving Xi. ST ≥ S1 always. |
+| **ST** | Total-order index: fraction explained by Xi **including all interactions** involving Xi. The total-order estimate is expected to be at least as large as the first-order estimate; finite-sample estimates may differ. |
 
 Three diagnostic rules:
 
@@ -39,12 +39,9 @@ Sobol uses a specific sampling design due to Saltelli (2002). Two independent ba
 
 **total runs = sample × (2k + 2)**
 
-With `sample: 100` and k = 5 parameters:
+The model sets `sample: 20` with k = 5 parameters. Using the run-count formula shown above gives 20 × (2 × 5 + 2) = **240 runs**.
 
-100 × (2 × 5 + 2) = 100 × 12 = **1200 runs**
-
-This is significantly more expensive than Morris. For a first analysis, `sample: 100` is sufficient to detect dominant parameters. For publication-quality estimates,
-`sample: 500` or more is recommended.
+The sample size controls the number of Saltelli base samples. The model uses 20 as its configured value; select a larger value when the analysis requires it, accounting for the corresponding increase in simulation runs.
 
 ---
 
@@ -57,24 +54,24 @@ This is significantly more expensive than Morris. For a first analysis, `sample:
 | **Interactions** | Detected via σ (qualitative) | Quantified via ST |
 | **Best for** | Screening - many parameters | Quantification - fewer parameters |
 
-The recommended workflow is to run Morris first to eliminate negligible parameters, then run Sobol on the reduced set.
+A Morris screening can help select parameters for a later Sobol analysis. Review the model assumptions and parameter ranges before excluding parameters.
 
 ---
 
 ## The `method sobol` statement
 
-The facets are:
+The model sets `sample: 20` and writes the report as CSV to `../results/sobol_report.csv`; raw run data goes to `../results/sobol_raw.csv`. The facets used in the experiment are:
 
 - `outputs:` - list of global variables to analyse. Mandatory.
 - `sample:` - N in the Saltelli scheme. Total runs = N × (2k+2). Mandatory.
-- `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
+- `report:` - path to the output file. This model uses a `.csv` report.
 - `results:` - path to the raw CSV with one row per run. Optional but recommended.
 
 ```gaml
 method sobol
     outputs: ["nb_recovered"]
-    sample:  100
-    report:  "../results/sobol_report.txt"
+    sample:  20
+    report:  "../results/sobol_report.csv"
     results: "../results/sobol_raw.csv";
 ```
 
@@ -82,18 +79,18 @@ method sobol
 
 ## Reading the report
 
-Our experiment reulted in the following report :
+The report uses CSV columns for the output, parameter, first-order estimate and confidence, and total-order estimate and confidence:
 
 ![Sobol report](resources/images/sirAnalysis/sobol_report.png)
 
-After the run, `sobol_report.txt` lists S1 and ST for each parameter. A typical result on our SIR model shows `nb_agents` and `infection_distance` with the highest ST values, confirming the Morris ranking. Parameters with ST close to 0 - here `recovery_time` - can be fixed without loss of output variability. A large ST - S1 gap for a parameter indicates it contributes substantially through interactions.
+The configured CSV report contains first-order and total-order estimates and confidence values for `nb_recovered` and each parameter. Interpret the values and uncertainty from a report generated with the model configuration being analyzed. The image illustrates the report format; use the output from your run for analysis.
 
 ---
 
 ## Complete model
 
 ```gaml
-model SIR
+model SIR_Sobol
 
 global {
     int    nb_agents          <- 200  min: 50   max: 500;
@@ -101,8 +98,6 @@ global {
     float  infection_rate     <- 0.5  min: 0.0  max: 1.0;
     int    infection_distance <- 5    min: 1    max: 20;
     int    recovery_time      <- 50   min: 10   max: 200;
-    int    max_steps          <- 1000;
-
     int nb_susceptible <- 0;
     int nb_infected    <- 0;
     int nb_recovered   <- 0;
@@ -120,9 +115,8 @@ global {
         nb_infected    <- person count (each.status = "infected");
         nb_recovered   <- person count (each.status = "recovered");
     }
-
-    reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt();
+    reflex stop when: cycle >= 1000 or nb_infected = 0 {
+        do die();
     }
 }
 
@@ -153,20 +147,19 @@ species person skills: [moving] {
     		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
-
 experiment SIR_gui type: gui {
     parameter "Number of agents"    var: nb_agents;
     parameter "Initially infected"  var: nb_infected_init;
     parameter "Infection rate"      var: infection_rate;
-    parameter "Infection distance"  var: infection_distance;
-    parameter "Recovery time"       var: recovery_time;
+    parameter "Infection distance"  var: infection_distance unit: "m";
+    parameter "Recovery time"       var: recovery_time unit: "cycles";
 
     output {
-        display Population title: "Population" type: 2d {
+        display "Population" type: java2D {
             species person aspect: base;
         }
-        display SIR_Chart title: "SIR Chart" type: 2d {
-            chart "SIR dynamics" type: series {
+        display "SIR Chart" type: 3d {
+            chart "SIR dynamics" kind: series {
                 data "Susceptible" value: nb_susceptible color: #green;
                 data "Infected"    value: nb_infected    color: #red;
                 data "Recovered"   value: nb_recovered   color: #blue;
@@ -178,23 +171,20 @@ experiment SIR_gui type: gui {
         monitor "Cycle"       value: cycle;
     }
 }
-
-// Total runs = sample × (2k + 2) = 100 × 12 = 1200 runs
 experiment SIR_Sobol type: batch
-    repeat:    1
+    repeat: 1
     keep_seed: false
-    until: (cycle >= max_steps or nb_infected = 0) {
+    until: (cycle >= 1000 or nb_infected = 0) {
 
     parameter "Number of agents"    var: nb_agents          min: 50  max: 500;
     parameter "Initially infected"  var: nb_infected_init   min: 1   max: 50;
     parameter "Infection rate"      var: infection_rate     min: 0.0 max: 1.0;
-    parameter "Infection distance"  var: infection_distance min: 1   max: 20;
-    parameter "Recovery time"       var: recovery_time      min: 10  max: 200;
-
+    parameter "Infection distance"  var: infection_distance min: 1   max: 20 unit: "m";
+    parameter "Recovery time"       var: recovery_time      min: 10  max: 200 unit: "cycles";
     method sobol
         outputs: ["nb_recovered"]
-        sample:  100
-        report:  "../results/sobol_report.txt"
+        sample:  20
+        report:  "../results/sobol_report.csv"
         results: "../results/sobol_raw.csv";
 }
 ```
