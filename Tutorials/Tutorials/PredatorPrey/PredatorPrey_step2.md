@@ -1,6 +1,6 @@
 
 # 2. Vegetation Dynamic
-This second step presents the idea of environment or topological space. Defining a "vegetation" environment allows to define the movement of the preys through dynamic variables (use of the _update_ facet). We will also discover more about displays.
+This step adds a 50 × 50 vegetation grid. Each prey is assigned to a randomly selected cell and placed at that cell’s location. The cells store food and food-production values, and update their displayed color from the food level.
 
 ## Formulation
 
@@ -13,7 +13,7 @@ This second step presents the idea of environment or topological space. Defining
 
 ### grid
 
-In GAMA, grids are specific agent species with a particular topology. First, a grid allows yet constrains the movement of other (moving) agents but they can have variables and behaviors.
+A grid is a species of cells with a regular spatial arrangement. The model defines food and color variables on the cells; the prey agents are assigned a cell in this step.
 
 A grid is defined as follows:
 ```
@@ -36,7 +36,7 @@ In order for each grid agents (or cell of the grid) to represent the vegetation,
 * `food`: current quantity of food -> type: `float` ; init value: random number between 0 and 1.0; at each simulation step: food <- food + food_prod.
 * `color`: color of the cell -> type: `rgb` ; init value: color computed according to the food value: more the food value is close to 1.0, greener the color is, more the food value is close to 0,  whiter the color is; update: computation of the new color depending on the current level of food (at each simulation step).
 
-The `update` facet allows to give a behavior to the agents. Indeed, at each simulation step, each agent is activated (by default, in its creation order) and first applies for each dynamic variable (in their definition order) its update expression. In the present case, it allows us to link the displayed color of the cell to its food level.
+The grid’s `food` variable uses an `update` expression to add `food_prod` at each simulation step. Its `color` variable is also updated from the current `food` value.
 ```
 grid vegetation_cell width: 50 height: 50 neighbors: 4 {
     float max_food <- 1.0 ;
@@ -53,7 +53,7 @@ There are several ways to define colors in GAML:
 * Another way consists in defining the 3 RGB integer values: rgb(red, green, blue) with red, green and blue between 0 and 255 (as we used in the current model): `rgb(0,0,0)`  for black, `rgb(255,255,255)` for white, `rgb(255,0,0)` for red, `rgb(0,255,0)` for green, or  `rgb(0,0,255)` for blue.
 
 ### prey agents
-In order to relate our prey agents to the vegetation cell grid, we add them with one new attribute: `my_cell` of type `vegetation_cell` and for init value one of the `vegetation_cell` (chosen randomly).
+Each prey stores a reference to one randomly selected `vegetation_cell` in `my_cell`.
 
 ```
 species prey {
@@ -62,7 +62,7 @@ species prey {
 } 
 ```
 
-It is possible to obtain the list of all agents of a given species by using the name of the species while `one_of` to pick one element randomly from this list.
+`one_of (vegetation_cell)` selects one cell for the prey.
 
 We linked each prey agent to a `vegetation_cell` but we need to locate them onto the cell. To do so, we set the prey `location` as equals to the `location` of the vegetation cell (i.e. its centroid), we use in the `init` block the `<-` statement that allows to modify the value of a variable:
 ```
