@@ -1,7 +1,6 @@
 # 6. Sobol Sensitivity Analysis
 
-Morris told us which parameters matter and which do not. Sobol goes further by
-**quantifying** exactly how much of the output variance each parameter explains - both on its own and through interactions with other parameters. It is the reference method for variance-based global sensitivity analysis.
+Morris provides a screening summary of parameter effects. Sobol estimates first-order and total-order contributions to output variance, including contributions associated with interactions between parameters.
 
 In particular, this step presents:
 - The first-order and total-order indices shown in the report
@@ -16,7 +15,7 @@ The model file for this step can be found in:
 
 ## How Sobol works
 
-Sobol is a **variance-based** global sensitivity analysis method. It decomposes the total variance of the output into contributions from each parameter and their interactions:
+Sobol is a **variance-based** global sensitivity analysis method. It estimates contributions to output variance for each parameter and its interactions:
 
 | Index | Meaning |
 |---|---|
@@ -35,13 +34,13 @@ Three diagnostic rules:
 
 ## The Saltelli sampling scheme
 
-Sobol uses a specific sampling design due to Saltelli (2002). Two independent base matrices **A** and **B** of shape `(sample × k)` are drawn, and k+2 derived matrices are constructed from them. This gives a total run count of:
+The implementation uses Saltelli sampling. For `k` parameters and `sample` base points, the experiment generates `sample × (2k + 2)` runs:
 
 **total runs = sample × (2k + 2)**
 
 The model sets `sample: 20` with k = 5 parameters. Using the run-count formula shown above gives 20 × (2 × 5 + 2) = **240 runs**.
 
-The sample size controls the number of Saltelli base samples. The model uses 20 as its configured value; select a larger value when the analysis requires it, accounting for the corresponding increase in simulation runs.
+The checked-in model sets `sample: 20`. This setting is useful for demonstrating the model configuration; assess whether a larger sample is needed for the analysis and account for the corresponding increase in simulation runs.
 
 ---
 

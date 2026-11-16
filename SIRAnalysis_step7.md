@@ -15,14 +15,9 @@ The model file for this step can be found in:
 
 ## How Beta^d works
 
-Beta^d is a **distribution-based** sensitivity analysis method, proposed by Baucells and Borgonovo (2013). The implementation groups simulation outputs by each parameter value, compares each conditional empirical output distribution with the empirical distribution across all runs, and averages the resulting Kuiper distances. A larger reported value indicates a larger distribution difference under this calculation.
+Beta^d is a **distribution-based** sensitivity analysis method. In this implementation, simulation outputs are grouped by parameter value. For each group, its empirical output distribution is compared with the empirical distribution across all runs using a discretized Kuiper distance; the reported value is the average across groups. A larger value indicates a greater difference under this calculation. See the implementation reference [10.1007/s10588-021-09358-5](https://doi.org/10.1007/s10588-021-09358-5).
 
-This makes Beta^d sensitive to effects that Morris and Sobol can miss:
-
-- A parameter that shifts only the **tails** of the distribution without changing the
-  mean or variance will have low S1 and low μ\*, but high Beta^d.
-- A parameter that causes **bimodal** output distributions will be detected by Beta^d
-  but not by variance-based methods.
+Because it compares output distributions, Beta^d summarizes differences that are not represented by a comparison of means alone. Interpret it alongside the model, parameter ranges, sample design and other sensitivity measures.
 
 ---
 
@@ -42,7 +37,7 @@ These methods summarize different aspects of model output. Compare their reports
 
 The experiment sets `sampling: orthogonal`. See [Batch Experiments](BatchExperiments) for the batch experiment context.
 
-The checked-in model sets `sample: 6`. The implementation also expands the sampled plan using the `bootstrap` facet, which defaults to four when omitted.
+The checked-in model sets `sample: 6`. The implementation expands the sampled plan using the `bootstrap` facet, which defaults to four when omitted. This setting changes the number of simulations; it is not described as a confidence-interval setting by the implementation.
 
 ---
 
@@ -55,7 +50,7 @@ The model sets `sample: 6`, uses `sampling: orthogonal`, and writes the report a
 - `sampling:` - sampling algorithm. This experiment uses `orthogonal`.
 - `report:` - path to the output file. This model uses a `.txt` report.
 - `results:` - optional path to the raw CSV with one row per run.
-- `bootstrap:` - number of resamples for confidence interval estimation. Optional.
+- `bootstrap:` - number of additional parameter combinations generated for each sampled point and parameter. Optional; the implementation default is 4.
 
 ```gaml
 method betad
@@ -70,7 +65,7 @@ method betad
 
 ## Reading the report
 
-Our experiment resulted in the following report :
+The report file contains the output name, input parameter and estimated value:
 
 ![Beta^d report](resources/images/sirAnalysis/betad_report.png)
 
@@ -195,7 +190,7 @@ This tutorial has introduced a GUI model, batch exploration and several sensitiv
    interpreting any sensitivity index
 3. **Morris** - screens parameters cheaply and ranks them by μ\*
 4. **Sobol** - quantifies variance contributions via S1 and ST
-5. **Beta^d** - detects distributional sensitivity invisible to variance-based methods
+5. **Beta^d** - compares conditional and overall empirical output distributions by parameter value
 
 Use the analysis methods that answer the questions relevant to the model. Review the sampling design, parameter ranges and output definitions for each method.
 
