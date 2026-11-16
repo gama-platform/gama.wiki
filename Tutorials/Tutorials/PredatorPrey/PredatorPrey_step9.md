@@ -1,6 +1,6 @@
 # 9. Stopping condition
 
-This 9th step illustrates how to use the `pause` action to stop a simulation.
+This step adds a reflex that pauses the current experiment when either population reaches zero.
 
 ## Formulation
 
@@ -14,7 +14,7 @@ We add a new reflex that stops the simulation if the number of preys or the numb
 global {
     ...
     reflex stop_simulation when: (nb_preys = 0) or (nb_predators = 0) {
-        do pause();
+        experiment.pause();
     } 
 }
 ```

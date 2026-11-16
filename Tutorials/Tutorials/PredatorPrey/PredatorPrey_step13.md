@@ -67,7 +67,7 @@ This saved for each simulation its `self.nb_predators` and `self.nb_preys`. Note
 
 ### Deal with the simulation stop
 
-An issue we will have with the model is that it already has a stop condition: it pauses when either the number of preys or the number of predators become zero. We will introduce a new global variable `is_batch` to specify whether the simulation is in batch mode or not. In batch mode, the reflex `stop_simulation` should not be executed.
+The GUI experiment pauses when either population reaches zero. The batch experiment needs runs to continue to its `until` condition, so the model adds an `is_batch` flag and guards the GUI stop reflex with `!is_batch`.
 
 ```
 global {
@@ -75,12 +75,12 @@ global {
     bool is_batch <- false;
     ...
     reflex stop_simulation when: ((nb_preys = 0) or (nb_predators = 0)) and !is_batch {
-	do pause();
+	experiment.pause();
     } 
 }
 ```
 
-This variable should thus now be initialized by default to `false` (so in the `init` block of the model) and in the batch experiment to true.
+The global variable defaults to `false`; the batch experiment parameter sets it to `true`.
 
 ```
 experiment Optimization type: batch repeat: 2 keep_seed: true until: ( time > 200 ) {

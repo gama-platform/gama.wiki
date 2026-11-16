@@ -21,7 +21,7 @@ You have to copy it in your project folder: `includes/data/`.
 
 ### Model initialization
 
-In order to have a more complex environment, we want to use this image as the initialization of the environment. The food level available in a `vegetation_cell` will be based on the green level of the corresponding pixel in the image. You will be able to use such a process to represent an existing real environment in your model.
+In order to have a more complex environment, we want to use this image as the initialization of the environment. The model sets each cell’s food level from the first color component of its corresponding pixel. You will be able to use such a process to represent an existing real environment in your model.
 
 We modify the global `init` of the model in order to cast the image file in a matrix.
 
@@ -36,8 +36,8 @@ init {
     create prey number: nb_preys_init ;
     create predator number: nb_predators_init ;
     ask vegetation_cell {
-	color <- rgb (map_init at {grid_x,grid_y}) ;
-	food <- 1 - (((color as list) at 0) / 255) ;
+	color <- rgb(map_init at {grid_x, grid_y});
+	food <- 1 - (((color as list) at 0) / 255);
 	food_prod <- food / 100 ; 
     }
 }
