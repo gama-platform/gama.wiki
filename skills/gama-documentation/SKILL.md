@@ -36,6 +36,9 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
   Specify a platform, configuration or version when it affects the result.
 - Read the changed explanation as a reader: purpose, prerequisites, steps, expected result and
   relevant limitations. Use [writing guidance](references/writing.md) for prose and examples.
+- In incremental tutorials, keep each code block self-contained, with every scope closed inside it.
+  Repeat cumulative code across steps when useful; explain additions in prose rather than splitting
+  a model across code fences.
 - For simple conceptual, flow and sequence diagrams, prefer editable inline Mermaid over a raster
   diagram. Use [diagram guidance](references/diagrams.md) for scope, shared styling and rendering checks.
 - Update related links, captions and navigation when a page or feature changes. Change generated

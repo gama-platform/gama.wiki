@@ -24,6 +24,11 @@ For reference material, explain the concept, accepted values or inputs, behavior
 Use examples appropriate to the intended audience; do not force every page into a tutorial template.
 Keep warnings and exceptions when they help the reader make a decision.
 
+For incremental tutorials, keep each fenced code block self-contained: close every scope within
+that block and show a complete statement or construct. Repeat the cumulative code at later steps
+when that helps readers follow the change. Explain new lines in prose instead of splitting a scope
+across code blocks or using comments and ellipses to stand in for omitted sections.
+
 ## Technical evidence
 
 Ground every factual statement in the target GAMA source or in direct observation of the target

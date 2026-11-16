@@ -32,6 +32,7 @@ global {
     float episode_reward <- 0.0;
     float last_episode_reward <- 0.0;
     bool food_found <- false;
+}
 ```
 
 - `max_steps_per_episode`: If the forager hasn't found food after this many steps, the episode ends (timeout).

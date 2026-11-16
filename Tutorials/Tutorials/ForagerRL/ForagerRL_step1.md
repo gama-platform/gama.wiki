@@ -41,6 +41,7 @@ global {
     int food_x <- 9;
     int food_y <- 9;
     list<point> obstacle_positions <- [{2,2}, {3,2}, {2,3}, {6,4}, {7,4}, {7,5}];
+}
 ```
 
 - `int grid_size <- 10`: Defines the size of our grid (10 columns × 10 rows).
@@ -51,6 +52,7 @@ global {
 In the `init` block, we configure the grid cells by setting their `is_food` and `is_obstacle` attributes. The operator `grid_at` allows us to access a specific cell by its coordinates.
 
 ```gaml
+global {
     init {
         ask world_cell grid_at {food_x, food_y} {
             is_food <- true;

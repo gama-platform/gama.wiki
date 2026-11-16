@@ -8,6 +8,8 @@ Part 1 can be followed with GAMA alone. Parts 2 and 3 use external Python packag
 
 Build a grid world, add a forager, define rewards and episode resets, then implement a Q-table and Q-learning policy. The final step adds training metrics, a learned-value heatmap and a test mode.
 
+Each step in this part ends with a complete model for that stage. The listing repeats the previous step and adds the new behavior, so it can be used without assembling code from earlier pages.
+
 1. [The grid world](ForagerRL_step1)
 2. [The forager agent](ForagerRL_step2)
 3. [Rewards and episodes](ForagerRL_step3)

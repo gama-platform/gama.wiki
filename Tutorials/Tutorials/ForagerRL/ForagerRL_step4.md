@@ -30,6 +30,7 @@ species forager {
     // The Q-Table: stores quality scores for (state, action) pairs
     map<string, float> q_table;
     list<string> action_list <- ["up", "right", "down", "left"];
+}
 ```
 
 - `map<string, float>`: GAML's dictionary type. We use strings as keys and floats as values.

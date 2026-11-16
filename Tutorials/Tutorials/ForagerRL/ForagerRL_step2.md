@@ -26,6 +26,7 @@ We define a new species called `forager`. The key attribute is `my_cell`, which 
 ```gaml
 species forager {
     world_cell my_cell;
+}
 ```
 
 - `world_cell my_cell`: A variable of type `world_cell` (our grid species). This acts as the forager's "position" on the grid.
@@ -70,7 +71,6 @@ An `aspect` defines how the agent is displayed.
     aspect default {
         draw circle(0.8) color: #blue;
     }
-}
 ```
 
 - `draw circle(0.8)`: Draws a circle with radius 0.8, large enough to be clearly visible within a grid cell.

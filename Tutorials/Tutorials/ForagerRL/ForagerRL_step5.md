@@ -31,6 +31,7 @@ global {
     float epsilon <- 1.0;       // Exploration rate: probability of random action
     float epsilon_min <- 0.01;  // Minimum exploration rate
     float epsilon_decay <- 0.995; // Multiply epsilon by this after each episode
+}
 ```
 
 - **α (alpha)**: Sets how strongly each update changes the stored Q-value. A larger value gives more weight to the latest update.
@@ -127,7 +128,7 @@ experiment smart_forager type: gui {
     parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
     parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";
     parameter "Epsilon Decay" var: epsilon_decay min: 0.9 max: 1.0 category: "RL";
-    // ...
+}
 ```
 
 ## Complete Model
