@@ -38,7 +38,8 @@ For heap overrides, pass the actual Eclipse ini with `--ini` if it is elsewhere 
 wrapper preserves the other VM arguments. `capture-window` uses a native window capture on Windows and
 macOS. On Linux X11 it captures the matching window's screen rectangle; overlapping windows can appear
 inside that rectangle. Wayland window capture is not implemented, so use HCU and crop its full-desktop
-frame. Refine `--title` when multiple windows match; `--first` explicitly selects the first match.
+frame. Native menus and popups may be separate windows; use HCU when those are part of the capture.
+Refine `--title` when multiple windows match; `--first` explicitly selects the first match.
 The command reports the saved image dimensions. Run `desktop help cli` for the native HCU options, and
 `desktop --hcu /path/to/computer-use` if the binary is outside PATH. An agent with the HCU MCP can call
 its tools directly. Grant the accessibility and screen-capture permissions the platform requires to the

@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 414 |
-| images referenced by a page | 414 |
+| images on disk | 409 |
+| images referenced by a page | 338 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 0 |
-| SCREENSHOT NEEDED markers | 23 |
+| on disk, referenced by nothing | 71 |
+| SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 49 |
-| examined by a human or an agent | 137 |
-| still unchecked | 277 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 65 |
+| examined by a human or an agent | 152 |
+| still unchecked | 257 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -32,15 +32,127 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:9)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:13)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:24)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:30)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:40)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:46)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:74)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:78)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:86)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:92)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:97)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:101)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:105)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:7)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:13)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:19)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:23)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:29)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:33)
+- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:11)
+- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:19)
+- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
+- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
+- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:37)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:35)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:40)
-- `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:48)
+- `resources/images/installationAndLaunching/workspace_choice_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:23)
+- `resources/images/installationAndLaunching/modeling_perspective_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
+- `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:41)
+- `resources/images/installationAndLaunching/trouble_memory_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:25)
+- `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
+- `resources/images/runningExperiments/launch_editor_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:9)
+- `resources/images/runningExperiments/launch_navigator_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:19)
+- `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:41)
+- `resources/images/runningExperiments/parameters_view_more_menu_current.png`  (References/PlatformDocumentation/RunningExperiments/ParametersView.md:30)
+- `resources/images/workspaceProjectsAndModels/changews_menu_switch.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:9)
+- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:15)
+- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:25)
+- `resources/images/workspaceProjectsAndModels/import_menu_file_import.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md:11)
+- `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md:17)
+- `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md:27)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
-- `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:98)
+- `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:95)
 - `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
 - `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:147)
+
+## On disk, referenced by no page
+
+- `resources/images/editingModels/editor_colors.png`
+- `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png`
+- `resources/images/editingModels/editor_gaml_reference.png`
+- `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png`
+- `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png`
+- `resources/images/editingModels/editor_model_with_mini-map.png`
+- `resources/images/editingModels/editor_navigation_in_editor.png`
+- `resources/images/editingModels/editor_open_mini_map.png`
+- `resources/images/editingModels/editor_search_engine.png`
+- `resources/images/editingModels/editor_show_outline.png`
+- `resources/images/editingModels/editor_vocabulary_help.png`
+- `resources/images/editingModels/general_editbox_preferences.png`
+- `resources/images/editingModels/general_editor_preferences.png`
+- `resources/images/editingModels/general_models_edition_menu.png`
+- `resources/images/editingModels/general_new_experiment_file.png`
+- `resources/images/editingModels/general_new_file.png`
+- `resources/images/editingModels/general_new_model_file.png`
+- `resources/images/editingModels/general_new_project.png`
+- `resources/images/editingModels/general_new_project2.png`
+- `resources/images/editingModels/general_view_model.png`
+- `resources/images/editingModels/general_view_model_side_by_side.png`
+- `resources/images/editingModels/general_view_model_with_bookmarks.png`
+- `resources/images/editingModels/general_view_model_with_editbox_default.png`
+- `resources/images/editingModels/general_view_model_with_preferences.png`
+- `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png`
+- `resources/images/editingModels/global_view_model_with_local_history_menu.png`
+- `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png`
+- `resources/images/editingModels/validation_action_clean.png`
+- `resources/images/editingModels/validation_model_with_imported_errors.png`
+- `resources/images/editingModels/validation_model_with_imported_semantic_error.png`
+- `resources/images/editingModels/validation_model_with_info.png`
+- `resources/images/editingModels/validation_model_with_info_and_hover.png`
+- `resources/images/editingModels/validation_model_with_no_errors_and_hover.png`
+- `resources/images/editingModels/validation_model_with_semantic_error_different_annotation.png`
+- `resources/images/editingModels/validation_model_with_semantic_errors.png`
+- `resources/images/editingModels/validation_model_with_superseded_semantic_error.png`
+- `resources/images/editingModels/validation_model_with_superseded_semantic_error_and_hover.png`
+- `resources/images/editingModels/validation_model_with_syntactic_errors.png`
+- `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png`
+- `resources/images/editingModels/validation_model_with_warnings.png`
+- `resources/images/editingModels/validation_model_with_warnings_and_hover.png`
+- `resources/images/editingModels/validation_preferences_annotations.png`
+- `resources/images/editingModels/validation_semantic_error_detail.png`
+- `resources/images/installationAndLaunching/1.workspace_choice.png`
+- `resources/images/installationAndLaunching/2.workspace_choice2.png`
+- `resources/images/installationAndLaunching/2.workspace_choice3.png`
+- `resources/images/installationAndLaunching/3.workbench_window.png`
+- `resources/images/installationAndLaunching/trouble_dialog_about_gama.png`
+- `resources/images/installationAndLaunching/trouble_dialog_configuration.png`
+- `resources/images/installationAndLaunching/trouble_gama_ini.png`
+- `resources/images/installationAndLaunching/trouble_log_file.png`
+- `resources/images/installationAndLaunching/trouble_menu_about_gama.png`
+- `resources/images/runningExperiments/launch_button_switch.png`
+- `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
+- `resources/images/runningExperiments/launch_editor_launch.png`
+- `resources/images/runningExperiments/launch_navigator_launch.png`
+- `resources/images/runningExperiments/launch_prefs_auto_run.png`
+- `resources/images/runningExperiments/launch_run_several_simulations.png`
+- `resources/images/runningExperiments/parameters_all_graphical_elements.png`
+- `resources/images/runningExperiments/parameters_parameter_view_buttons.png`
+- `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png`
+- `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png`
+- `resources/images/workspaceProjectsAndModels/changews_close_error_same.png`
+- `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png`
+- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png`
+- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png`
+- `resources/images/workspaceProjectsAndModels/changews_menu_switch.png`
+- `resources/images/workspaceProjectsAndModels/import_dialog_import.png`
+- `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png`
+- `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png`
+- `resources/images/workspaceProjectsAndModels/import_menu_file_import.png`
 
 ## Per image
 
@@ -49,15 +161,15 @@ nobody has looked at the picture yet.
 
 | image | size | verdict | used by | note |
 |---|---|---|---|---|
-| `resources/images/Installation/gamaInstall-windows1.png` | 475x448 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Windows Defender SmartScreen de "App: GAMA Platform 1.8.2" (2022) ; le cadre contient deux exemplaires superposes de la boite, dont un rogne, avec de larges marges blanches. Le type de dialogue reste celui que Windows affiche : a reprendre sur l'installeur 2026-11, sous Windows (D12) |
-| `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | dialogue Gatekeeper nommant "Gama.app" ("is an app downloaded from the internet") avec Open / Show Web Page / Cancel ; la phrase du texte cite desormais ce libelle |
-| `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | le raccourci Applications, qui est la destination nommee par la phrase, n'est pas dans le cadre : la fleche pointe hors de l'image, sur le fond d'ecran. La legende dit desormais ce que l'image montre (l'icone et le geste), pas ce qu'elle devrait montrer |
-| `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | page GNOME Software du paquet gama-platform, Version 1.8.2, source GAMA_1.8.2_Linux_05.04.22_5b4ecd09.deb, "Updated: Never" ; le bon controle (Install) est montre mais toutes les etiquettes viennent de 1.8.2 ; a reprendre sous Ubuntu |
-| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | reshoot | CallingR.md | Eclipse Install dialog of GAMA 1.8.2 (update site .../experimental/1.8.2, 2022 build numbers); the page text is version neutral, only the picture is old |
-| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | reshoot | CallingR.md | same period: the bundles listed are ummisco.gaml.extensions.rjava and ummisco.gaml.feature.rjava |
+| `resources/images/Installation/gamaInstall-windows1.png` | 475x448 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
+| `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
+| `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
+| `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
+| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | reshoot | CallingR.md | Replace with a current, readable capture. |
+| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | reshoot | CallingR.md | Replace with a current, readable capture. |
 | `resources/images/comodel/comodel_Flood_Evacuation.png` | 6696x876 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | unchecked | Tutorials/Recipes/Comodel.md |  |
-| `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | Tutorials/Recipes/Comodel.md | D:\GamaGitMars msi.gama.models, Features/Co-model Usage path |
+| `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | Tutorials/Recipes/Comodel.md | Replace with a current, readable capture. |
 | `resources/images/comodel/concepts.png` | 522x235 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/continuous_move_model_display.png` | 1325x591 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/hydro_model_display.png` | 1325x780 | unchecked | Tutorials/Recipes/Comodel.md |  |
@@ -81,67 +193,62 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/charts_scatter.png` | 3426x2002 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md |  |
 | `resources/images/definingGUIExperiment/charts_series.png` | 3426x2002 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md |  |
 | `resources/images/definingGUIExperiment/charts_xy.png` | 3426x2002 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md |  |
-| `resources/images/definingGUIExperiment/input_cmd.png` | 1151x704 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md |  |
+| `resources/images/definingGUIExperiment/input_cmd.png` | 1151x704 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | Replace with a current native-resolution capture without workspace-specific details. |
 | `resources/images/definingGUIExperiment/layers_order.png` | 624x327 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md |  |
-| `resources/images/definingGUIExperiment/layers_size_position.png` | 433x427 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md |  |
+| `resources/images/definingGUIExperiment/layers_size_position.png` | 433x427 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md | Clear diagram of layer position and extent. |
 | `resources/images/definingGUIExperiment/layers_transparency.png` | 311x269 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md |  |
-| `resources/images/definingGUIExperiment/parameters_3_category.png` | 2644x1332 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md |  |
-| `resources/images/definingGUIExperiment/parameters_possible_values.png` | 2422x1112 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | macOS /Users/ben, "New Model.gaml" |
-| `resources/images/definingGUIExperiment/user_command_inside_species2.png` | 500x440 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | two-level pop-up menu of a display, agents visible |
-| `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | macOS /Users/ben, wsGamaRel_1.8 |
-| `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png` | 1488x538 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png` | 2680x1624 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_model_with_mini-map.png` | 3584x2116 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_navigation_in_editor.png` | 2118x1376 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_open_mini_map.png` | 2470x674 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_search_engine.png` | 2118x1376 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_show_outline.png` | 2118x1376 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
+| `resources/images/definingGUIExperiment/parameters_3_category.png` | 2644x1332 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace the demo model and workspace-specific capture with a current native-resolution image. |
+| `resources/images/definingGUIExperiment/parameters_possible_values.png` | 2422x1112 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace with a current, readable capture. |
+| `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
+| `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |
+| `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png` | 1488x538 | unchecked | - |  |
+| `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png` | 2680x1624 | unchecked | - |  |
+| `resources/images/editingModels/editor_model_with_mini-map.png` | 3584x2116 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/editor_navigation_in_editor.png` | 2118x1376 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/editor_open_mini_map.png` | 2470x674 | unchecked | - |  |
+| `resources/images/editingModels/editor_search_engine.png` | 2118x1376 | unchecked | - |  |
+| `resources/images/editingModels/editor_show_outline.png` | 2118x1376 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | - |  |
 | `resources/images/editingModels/general_button_create_experiment.png` | 1078x270 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_editbox_preferences.png` | 1844x1478 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/general_editor_preferences.png` | 1932x1772 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_models_edition_menu.png` | 2072x1540 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/general_new_experiment_file.png` | 2064x842 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_new_file.png` | 1908x1306 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | macOS, wsGamaRel_1.8 workspace |
-| `resources/images/editingModels/general_new_model_file.png` | 659x626 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | assistant New GAML file, onglet Model : Name, Container + Browse, File name, Skills, Control (reflex), sections Advanced / Attributes / Documentation, table des attributs avec Add/Remove/Redefine/Initial value/Update |
-| `resources/images/editingModels/general_new_project.png` | 1354x858 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | macOS, wsGamaRel_1.8 workspace |
-| `resources/images/editingModels/general_new_project2.png` | 1274x712 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model.png` | 2120x1268 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model_side_by_side.png` | 3086x2118 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
+| `resources/images/editingModels/general_editbox_preferences.png` | 1844x1478 | unchecked | - |  |
+| `resources/images/editingModels/general_editor_preferences.png` | 1932x1772 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_models_edition_menu.png` | 2072x1540 | unchecked | - |  |
+| `resources/images/editingModels/general_new_experiment_file.png` | 2064x842 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_new_file.png` | 1908x1306 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_new_model_file.png` | 659x626 | ok | - | Matches the documented content. |
+| `resources/images/editingModels/general_new_project.png` | 1354x858 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_new_project2.png` | 1274x712 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_view_model.png` | 2120x1268 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_view_model_side_by_side.png` | 3086x2118 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/general_view_model_with_3_experiments.png` | 2328x1398 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model_with_bookmarks.png` | 1202x540 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
-| `resources/images/editingModels/general_view_model_with_editbox_default.png` | 1842x1300 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md |  |
+| `resources/images/editingModels/general_view_model_with_bookmarks.png` | 1202x540 | unchecked | - |  |
+| `resources/images/editingModels/general_view_model_with_editbox_default.png` | 1842x1300 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_error.png` | 1010x390 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
 | `resources/images/editingModels/general_view_model_with_error_explanations.png` | 1600x1072 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
 | `resources/images/editingModels/general_view_model_with_experiment.png` | 2328x1464 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | macOS, wsGamaRel_1.8 workspace |
-| `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 2056x1256 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | macOS, wsGamaRel_1.8 workspace |
-| `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2052x1258 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | macOS, wsGamaRel_1.8 workspace |
-| `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/validation_action_clean.png` | 1376x420 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_info_and_hover.png` | 1916x762 | reshoot | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | macOS, wsGamaRel_1.8 workspace |
-| `resources/images/editingModels/validation_model_with_no_errors_and_hover.png` | 2604x1470 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_semantic_error_different_annotation.png` | 2256x1470 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_semantic_errors.png` | 1034x300 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_superseded_semantic_error.png` | 2744x1748 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_superseded_semantic_error_and_hover.png` | 2744x1748 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_syntactic_errors.png` | 2140x1238 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png` | 714x404 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_warnings.png` | 2138x1418 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_model_with_warnings_and_hover.png` | 622x228 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_preferences_annotations.png` | 1932x1162 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | References/PlatformDocumentation/EditingModels/ValidationOfModels.md |  |
-| `resources/images/exploringModel/change_world.png` | 765x455 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
-| `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | renamed from batch_experiment_result; the curve matches the parameter swept by the batch |
-| `resources/images/exploringModel/same_simulation_2_species.png` | 768x333 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
-| `resources/images/exploringModel/same_simulation_one_agent.png` | 767x331 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
-| `resources/images/exploringModel/sequence_diagram_seed_affectation.png` | 2269x969 | unchecked | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md |  |
-| `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | three displays plus the permanent plot, exactly the experiment the page opens |
+| `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 2056x1256 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2052x1258 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_action_clean.png` | 1376x420 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_info_and_hover.png` | 1916x762 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_model_with_no_errors_and_hover.png` | 2604x1470 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_semantic_error_different_annotation.png` | 2256x1470 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_semantic_errors.png` | 1034x300 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_superseded_semantic_error.png` | 2744x1748 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_superseded_semantic_error_and_hover.png` | 2744x1748 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_syntactic_errors.png` | 2140x1238 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png` | 714x404 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_warnings.png` | 2138x1418 | unchecked | - |  |
+| `resources/images/editingModels/validation_model_with_warnings_and_hover.png` | 622x228 | unchecked | - |  |
+| `resources/images/editingModels/validation_preferences_annotations.png` | 1932x1162 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | - |  |
+| `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | Matches the documented content. |
+| `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | Matches the documented content. |
 | `resources/images/export/export_ask_open_explorer.png` | 916x744 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
 | `resources/images/export/export_model_button.png` | 516x377 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
 | `resources/images/export/export_model_menu.png` | 606x462 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
@@ -186,30 +293,30 @@ nobody has looked at the picture yet.
 | `resources/images/graphicalEditor/state.png` | 153x54 | unchecked | G__GraphicalEditor.md |  |
 | `resources/images/graphicalEditor/task.png` | 162x60 | unchecked | G__GraphicalEditor.md |  |
 | `resources/images/graphicalEditor/world.png` | 173x102 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/installationAndLaunching/1.workspace_choice.png` | 1288x712 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | dialogue GAMA Models Workspace (macOS) : champ GAMA Workspace avec son arrow-drop, case Remember, Browse..., Clone existing workspace, Cancel, OK ; le texte nomme desormais ces controles |
-| `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "New Directory" : "/Path/to/your/workspace does not exist. Would you like to create a new workspace here and proceed ?" avec No/Yes. La legende demandait de "cliquer sur OK" : ce bouton n'existe pas dans cette boite |
-| `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "Different version of the models library" : "The workspace contains a different version of the models library. Do you want to proceed anyway ?", No/Yes. Le texte affirmait que l'avertissement "offre la possibilite de creer un nouvel espace de travail" : il ne le fait pas |
-| `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | GAMA 1.8 macOS (titre "wsGamaRel_1.8 - /Applications/GAMA_1.8.app/...ummisco.gama.ui.shared_1.7.0.201908010650/welcome/welcome.html - Gama"), menu Help, categories Library models / Plugin models / Test models / User models, filtre "Find model...", barre "No simulation running", badge 1.8. Les parties que la legende nomme (Models, Validation, Interactive console) sont correctes et existent toujours ; les categories et le menu Help non plus |
-| `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Support > Install GAMA extensions menu with categories and AI extension choices |
+| `resources/images/installationAndLaunching/1.workspace_choice.png` | 1288x712 | ok | - | Matches the documented content. |
+| `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | - | Matches the documented content. |
+| `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | - | Matches the documented content. |
+| `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
-| `resources/images/installationAndLaunching/support_menu_updates.png` | 190x150 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | 2026-11, the Support menu open on macOS: Documentation... (Cmd+Shift+D), Install GAMA extensions..., Install third-party extensions..., Check for updates..., Manage extensions..., Toggle Command Descriptions, Show Command Shortcuts... - seven entries, none clipped |
-| `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | boete « About Gama » de « GAMA Platform - V1.8.0 » (copyrights jusqu'en 2019). Le bouton Installation Details y est bien montre mais le numero de version publie la capture |
-| `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | review | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | « Gama Installation Details » de 2015 (Windows, -product ms1.gama.application.product, runtime-time-gama1.7.Eclipse3_8_2.product, win32/x86_64, date du 6 novembre 2015). Les onglets et les deux boutons (Copy to Clipboard, View Error Log) correspondent encore a ce que decrit le texte, qui les nomme desormais ; la capture reste de 2015 |
-| `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Gama.ini du build macOS x86_64 de 2019 : equinox.launcher_1.5.300.v20190213-1655, launcher cocoa.macosx.x86_64_1.1.1000, -nl ${target.nl}, -noverify, -Xms256m/-Xmx2048m. Le build documente a gama-launcher.jar, launcher 1.2.1400 aarch64, -Xms4G/-Xmx16G, -Dosgi.requiredJavaVersion=25 et pas de -noverify : la capture montre aux lecteurs des lignes que leur fichier ne contient plus |
-| `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | delete | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Explorateur Windows de 2015 montrant un fichier `log` dans .metadata/.plugins/org.eclipse.ui.workbench/. Sur deux espaces de travail reels de cette release, ce dossier ne contient aucun `log` (dialog_settings.xml, workingsets.xml seulement) : le journal est .metadata/.log, qui existe la ou des erreurs ont ete enregistrees. L'image enseigne un chemin faux ; remplacee par la phrase correcte, a reprendre ou supprimer |
-| `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | « 212M of 2048M » avec l'icone corbeille : exactement les deux nombres et le bouton que decrit le paragraphe |
-| `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | menu application de GAMA 1.8 macOS (« Gama Platform » avec About Gama Platform, Preferences ⌘,, Services, Hide, Quit) sur un workbench 1.8 (menu Help, « Find model... », Library/Plugin/Test/User models). Sur le build installe, CFBundleName = « Gama » et l'entree About est contribuee dans menu:support (plugin.xml de gama.ui.shared) uniquement hors macOS. A reprendre sur 2026-11, macOS et Linux/Windows |
-| `resources/images/installationAndLaunching/up2.dialog_install.png` | 1940x1426 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | premiere page du wizard Install (Available Software) : champ Work with, Add..., Manage..., Select All/Deselect All, les cinq cases d'options et « There is no site selected. » |
-| `resources/images/installationAndLaunching/up3.dialog_install_2.png` | 1940x1690 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | liste des features du noyau en version 1.7.0.201908120656 avec « Work with: ummisco.gama.product - http://updates.gama-platform.org » (http, ancien id de produit). La case « Group items by category » decochee et encadree illustre bien le conseil, mais tout le reste vient de 1.7 (2019) |
-| `resources/images/installationAndLaunching/up3.dialog_install_3.png` | 1940x1432 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Install Details (« Your original request has been modified ») avec les memes features 1.7.0.201908... et les id ummisco.gama.feature.* ; le mecanisme decrit par le texte est bon, les donnees non |
-| `resources/images/installationAndLaunching/up4.dialog_install_4_licence.png` | 1940x956 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Review Licenses, bouton radio « I accept the terms of the license agreements » encadre ; la liste des licences montre « [Enter License Description here.] », le libelle vide par defaut de p2 - a verifier sur la release documentee (anomalie produit, voir audit) |
-| `resources/images/installationAndLaunching/up5.warning_install.png` | 1288x508 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | boiete « Security Warning » : « Warning: You are installing software that contains unsigned content... », boutons **Install anyway / Details >> / Cancel**. Le texte disait « click OK » : ce bouton n'existe pas dans cette boite |
-| `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | « Software Updates : Would you like to restart Gama to apply the changes? » avec No / **Restart Now** ; le nom du produit y est « Gama », coherent avec le build installe |
-| `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | barre basse du panneau de preferences 2026-11 : Revert to default, **Advanced...** encadre, Import..., Export..., Cancel, Save ; les onglets Interface/Editors/Execution/Displays/Data and Operators |
-| `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | page Automatic Updates des preferences Eclipse : « Automatically find new updates and notify me » encadree, Update schedule (last check: never), Look for updates each time Gama is started, Download options, When updates are found, Directly show update wizard, **Apply and Close** encadre - chaque libelle correspond exactement aux chaines du paquet p2 installe |
-| `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | matches the sentence: Override high DPI scaling behavior checked, System selected |
-| `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md, References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | matches the sentence: properties, Compatibility tab, Change high DPI settings circled |
+| `resources/images/installationAndLaunching/support_menu_updates.png` | 190x150 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | review | - | Resolve the content decision before reuse. |
+| `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | delete | - | Unreferenced or superseded. |
+| `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/up2.dialog_install.png` | 1940x1426 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/up3.dialog_install_2.png` | 1940x1690 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/up3.dialog_install_3.png` | 1940x1432 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/up4.dialog_install_4_licence.png` | 1940x956 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/up5.warning_install.png` | 1288x508 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/introduction/framework.png` | 320x183 | unchecked | Tutorials/LearnGAMLStepByStep/Introduction.md |  |
 | `resources/images/introduction/user_model.png` | 381x511 | unchecked | Tutorials/LearnGAMLStepByStep/Introduction.md |  |
 | `resources/images/introduction/yourkit_logo.png` | 185x44 | unchecked | Home.md |  |
@@ -226,57 +333,57 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateBasicSpecies/connect_the_neighbors.png` | 574x567 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md |  |
 | `resources/images/manipulateBasicSpecies/green_and_red_species.png` | 568x568 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md |  |
 | `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md |  |
-| `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | screenshot of the OpenStreetMap web site, not of GAMA |
-| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/12_creating_attribute_3.png` | 1919x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/13_check_and_save_modifications.png` | 1917x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/14_select_parks.png` | 1915x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/15_modify_lines.png` | 1917x928 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 3 dialog, consistent with the step it illustrates |
-| `resources/images/manipulateOSMDatas/16_final_gama.png` | 1915x933 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | the GAMA window still shows the Help menu and the green Experiment ready bar of the previous interface |
+| `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/12_creating_attribute_3.png` | 1919x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/13_check_and_save_modifications.png` | 1917x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/14_select_parks.png` | 1915x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/15_modify_lines.png` | 1917x928 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/16_final_gama.png` | 1915x933 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | Replace with a current, readable capture. |
 | `resources/images/multiParadigmModeling/SI-split-results.png` | 1872x432 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-compartment.png` | 1254x212 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-equations.png` | 1566x720 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-result.png` | 1362x462 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-results-step-influence.png` | 2348x1742 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/equation.png` | 1524x638 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
-| `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | ok | DifferentialEquations.md | two stacked S/I/R plots, the upper one stepped, the lower one continuous, as the page says |
+| `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | ok | DifferentialEquations.md | Matches the documented content. |
 | `resources/images/multiParadigmModeling/fsm.png` | 850x495 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
-| `resources/images/optimizingModels/aggregation_methods_duration.png` | 481x289 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | bar chart of five ways of summing a grid; renamed from grid_field_output, which described the wrong thing |
-| `resources/images/optimizingModels/concatenation_durations.png` | 538x379 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | the two series and the six values quoted by the page are all readable |
-| `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
-| `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | regular checkerboard: the predictable order claimed by the text |
-| `resources/images/optimizingModels/string_building_durations.png` | 481x288 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | duration of simple concatenation for 100k, 200k, 300k characters, matching the table above it |
-| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | reshoot | References/PlatformDocumentation/Preferences.md | macOS Settings menu crop is 125x148; capture at native Retina resolution for readable labels |
-| `resources/images/platformDocumentation/views_show_view_submenu.png` | 660x305 | ok | InteractiveConsole.md | Views menu with Show View submenu, Interactive console and Other... visible; shortcut applies to Windows |
+| `resources/images/optimizingModels/aggregation_methods_duration.png` | 481x289 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
+| `resources/images/optimizingModels/concatenation_durations.png` | 538x379 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
+| `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
+| `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
+| `resources/images/optimizingModels/string_building_durations.png` | 481x288 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
+| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | reshoot | References/PlatformDocumentation/Preferences.md | Replace with a current, readable capture. |
+| `resources/images/platformDocumentation/views_show_view_submenu.png` | 660x305 | ok | InteractiveConsole.md | Matches the documented content. |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_data_and_operators_pane.png` | 1220x640 | ok | References/PlatformDocumentation/Preferences.md | Data and Operators tab with random-number generation, GIS and CSV settings |
+| `resources/images/preferences/pref_data_and_operators_pane.png` | 1220x640 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
 | `resources/images/preferences/pref_dialog_buttons.png` | 320x25 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_displays_pane.png` | 1220x625 | ok | References/PlatformDocumentation/Preferences.md | Displays tab with presentation and chart settings |
-| `resources/images/preferences/pref_editors_pane.png` | 1220x670 | ok | References/PlatformDocumentation/Preferences.md | Editors tab with editing options and syntax-highlighting configuration |
-| `resources/images/preferences/pref_execution_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Execution tab with Experiments, Parameters and Tests groups |
-| `resources/images/preferences/pref_interface_pane.png` | 1220x650 | ok | References/PlatformDocumentation/Preferences.md | Interface tab with startup, workspace and console settings |
-| `resources/images/preferences/pref_network_pane.png` | 630x700 | ok | References/PlatformDocumentation/Preferences.md | Network tab with server mode, web access and HTTP connections |
+| `resources/images/preferences/pref_displays_pane.png` | 1220x625 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md, References/PlatformDocumentation/Preferences.md | Matches the documented content. |
+| `resources/images/preferences/pref_editors_pane.png` | 1220x670 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
+| `resources/images/preferences/pref_execution_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
+| `resources/images/preferences/pref_interface_pane.png` | 1220x650 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
+| `resources/images/preferences/pref_network_pane.png` | 630x700 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_open_support_menu.png` | 340x282 | ok | References/PlatformDocumentation/Preferences.md | Support menu with Preferences on Linux and Windows |
+| `resources/images/preferences/pref_open_support_menu.png` | 340x282 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
 | `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_theme_pane.png` | 1200x150 | ok | References/PlatformDocumentation/Preferences.md | Theme and background controls in the Interface tab |
+| `resources/images/preferences/pref_theme_pane.png` | 1200x150 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | unchecked | Community/Projects.md |  |
-| `resources/images/project/GENSTAR_poc.png` | 1792x1139 | review | Community/Projects.md | macOS, genstar plugin of an external team: re-shoot or ask the authors |
+| `resources/images/project/GENSTAR_poc.png` | 1792x1139 | review | Community/Projects.md | Resolve the content decision before reuse. |
 | `resources/images/project/HKA_visual.JPG` | 4608x2592 | unchecked | Community/Projects.md |  |
 | `resources/images/project/MAELIA.png` | 1502x1066 | unchecked | Community/Projects.md |  |
 | `resources/images/project/cityscope.png` | 1778x557 | unchecked | Community/Projects.md |  |
-| `resources/images/project/projects_comokit.png` | 584x365 | ok | Community/Projects.md | epidemic curves and district maps, no interface chrome |
-| `resources/images/project/projects_moovhanoi.png` | 1314x773 | review | Community/Projects.md | macOS screenshot of an old Gama showing /Users/tuannghiat in the title bar: ask the authors for a current, cropped image |
-| `resources/images/project/projects_simple.png` | 366x80 | ok | Community/Projects.md | logo of SIMPLE |
-| `resources/images/project/projects_slam_b.png` | 439x300 | ok | Community/Projects.md | logo of SLAM-B FairCarboN |
+| `resources/images/project/projects_comokit.png` | 584x365 | ok | Community/Projects.md | Matches the documented content. |
+| `resources/images/project/projects_moovhanoi.png` | 1314x773 | review | Community/Projects.md | Resolve the content decision before reuse. |
+| `resources/images/project/projects_simple.png` | 366x80 | ok | Community/Projects.md | Matches the documented content. |
+| `resources/images/project/projects_slam_b.png` | 439x300 | ok | Community/Projects.md | Matches the documented content. |
 | `resources/images/recipes/BEN2019Angl.png` | 962x812 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
 | `resources/images/recipes/BENactivity2019.png` | 366x508 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
 | `resources/images/recipes/BENcognitiveengine.png` | 609x641 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
@@ -297,7 +404,7 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/gitWithGama/CheckOutBranch.png` | 527x224 | unchecked | Tutorials/Recipes/Using_Git.md |  |
 | `resources/images/recipes/gitWithGama/CreateLocalGitRepository.png` | 490x186 | unchecked | Tutorials/Recipes/Using_Git.md |  |
 | `resources/images/recipes/gitWithGama/CreateNewBranch.png` | 527x358 | unchecked | Tutorials/Recipes/Using_Git.md |  |
-| `resources/images/recipes/gitWithGama/CreateRepositoryButton.png` | 476x243 | reshoot | Tutorials/Recipes/Using_Git.md | macOS, Gama1.8ReleaseWorkspace |
+| `resources/images/recipes/gitWithGama/CreateRepositoryButton.png` | 476x243 | reshoot | Tutorials/Recipes/Using_Git.md | Replace with a current, readable capture. |
 | `resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png` | 1122x345 | unchecked | Tutorials/Recipes/Using_Git.md |  |
 | `resources/images/recipes/gitWithGama/GamaProjectNewBranch.png` | 383x113 | unchecked | Tutorials/Recipes/Using_Git.md |  |
 | `resources/images/recipes/gitWithGama/GitMerge.png` | 526x513 | unchecked | Tutorials/Recipes/Using_Git.md |  |
@@ -331,60 +438,60 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/uniform_gradient.png` | 2509x967 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/unit_tests_isgreater.png` | 1250x530 | unchecked | Writing_Tests.md |  |
 | `resources/images/recipes/wall_simulation.png` | 819x459 | unchecked | Tutorials/Recipes/Diffusion.md |  |
-| `resources/images/runningExperiments/batch_Information_bar.png` | 1150x83 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11 native-density crop, mid-run: teal bar "Simulation 77: 22 cycles elapsed [00:00:22] (3" with pause, step, delay slider, reload, restart, close. The bar truncates its own text at the right edge; that is the product's behaviour, not a crop defect |
-| `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Tests/Batch Tests/Batch Regression.gaml > many_not_kept: Parameters to explore (P 1.0), Batch experiment (Stop condition world.stop_sim()), Exploration experiment (exploration / Exhaustive / 3 / 300) - the four numbers agree with repeat: 100 over three sampled points |
-| `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 517x545 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | 2026-11, Recipes/Define Batch Experiments/Calibration.gaml > Genetic: Parameter space "infection_rate (41) * dying_proba (20) = 820", Calibration method "Method genetic, fitness = minimize nu…, min of 3 simulations for each solution", Best fitness 6.0, plus the five genetic facets. "Last fitness" of the previous capture does not exist in the build |
-| `resources/images/runningExperiments/batch_Status_field_expanded.png` | 560x900 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Status journal shows timestamped batch progress and the final message "Batch over. 300 runs, 100 simulations."; text is readable at native size |
+| `resources/images/runningExperiments/batch_Information_bar.png` | 1150x83 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
+| `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
+| `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 517x545 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
+| `resources/images/runningExperiments/batch_Status_field_expanded.png` | 560x900 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
 | `resources/images/runningExperiments/building_elevation.png` | 1994x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/built-in_shape.png` | 1950x838 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/camera_definition.png` | 2318x1572 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
-| `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Java2D display, recent Windows capture |
-| `resources/images/runningExperiments/displays_fullscreen_context.png` | 2560x1440 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Fullscreen time-series display with the experiment and display toolbars visible along the bottom edge |
-| `resources/images/runningExperiments/displays_fullscreen_toolbar_display.png` | 520x56 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Detail of the fullscreen toolbar's display controls |
-| `resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png` | 520x56 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Detail of the fullscreen toolbar's side controls, Pause, Step, delay, Reload and Close controls |
-| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | reshoot | References/PlatformDocumentation/RunningExperiments/Displays.md | publiée puis retirée le 12 nov.: lambeau sans la fenetre/la vue hote et sujets rognes; ancien fichier retabli |
-| `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | new OpenGL 4 display: tilted world, X/Z triad, twelve toolbar icons |
-| `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Errors view with "Division by zero" and the stack of enclosing statements |
-| `resources/images/runningExperiments/errors_view_nilagent.png` | 1134x360 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Errors view with "Cannot evaluate name as the target agent is nil" |
+| `resources/images/runningExperiments/display_java2D.png` | 1500x1174 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Matches the documented content. |
+| `resources/images/runningExperiments/displays_fullscreen_context.png` | 2560x1440 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Matches the documented content. |
+| `resources/images/runningExperiments/displays_fullscreen_toolbar_display.png` | 520x56 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Matches the documented content. |
+| `resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png` | 520x56 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Matches the documented content. |
+| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 1544x938 | reshoot | References/PlatformDocumentation/RunningExperiments/Displays.md | Replace with a current, readable capture. |
+| `resources/images/runningExperiments/displays_opengl.png` | 1500x1176 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Matches the documented content. |
+| `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Matches the documented content. |
+| `resources/images/runningExperiments/errors_view_nilagent.png` | 1134x360 | ok | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Matches the documented content. |
 | `resources/images/runningExperiments/gis_vizu.png` | 2878x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
-| `resources/images/runningExperiments/inspectMonitor_Agent_inspector.png` | 420x270 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, inspector opened on group19009 of Demos/Multi-Level Usage/Balls, Groups and Clouds.gaml with the experiment paused: one field per attribute, typed values (point x/y, colour swatch, polygon points, ball(254666), list of agents) and an Actions row with a Select... drop-down |
-| `resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png` | 2332x1818 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | onglet **Displays** des preferences, groupe Default Rendering Properties, « Default highlight color » = 0,200,200 encadre et fleche - la ou la page envoyait le lecteur vers « Preferences/Display » |
-| `resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png` | 1654x1314 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | inspecteur de prey166, menu Actions ouvert sur Highlight, et l'agent avant/apres encadre d'un rectangle cyan - verifie la phrase sur la couleur de surbrillance |
-| `resources/images/runningExperiments/inspectMonitor_add_monitor.png` | 770x395 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Views menu in the simulation perspective, open with Add Monitor visible |
-| `resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png` | 1068x348 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | arrows 1 and 2 match the numbered list (Browse a species, save as csv) |
-| `resources/images/runningExperiments/inspectMonitor_browse_menu.png` | 465x195 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | 2026-11, Agents > Simulation 0 > Population of prey (highlighted) with Browse prey population... and, under Agents, the groups of fifty individuals; reached by parking the pointer on the top pixel row until the macOS menu bar slides in |
-| `resources/images/runningExperiments/inspectMonitor_browse_result.png` | 1562x1352 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Browse view of the prey population: attributes panel, filter field, table |
-| `resources/images/runningExperiments/inspectMonitor_monitor.png` | 832x370 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | vue Monitors avec « Number of preys: 192 » et « Number of predators: 1 », chacun ses boutons pause et suppression, et la barre pause/recharger/ajouter |
-| `resources/images/runningExperiments/inspectMonitor_monitor_definition.png` | 894x572 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | champ Title « Total number of agents » et champ Expression « length(prey) + length(predator) » entoure du rectangle **vert** d'expression acceptee - verifie la regle rouge/vert decrite par la page |
-| `resources/images/runningExperiments/inspectMonitor_parameters_monitors.png` | 770x451 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Parameters view with its Monitors section visible under the default setting |
-| `resources/images/runningExperiments/interactive-console-context.png` | 2560x1390 | ok | InteractiveConsole.md | Modeling perspective showing the Interactive console below the Models view |
-| `resources/images/runningExperiments/interactive-console.png` | 533x460 | ok | InteractiveConsole.md | Interactive console prompt and complete distance_to documentation response |
-| `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | reshoot | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | macOS GAMA 1.8; shows the green "Experiment ready" bar that the page still describes |
-| `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | review | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | gros plan du ruban 1.8 avec la legende « GUI exp » (orange), « Batch exp » (rouge), « Memorize exp » (bleu) et cinq pictogrammes encadres. `memorize` est bien une facette du produit (Statements.md:885, presente dans ChartLayerStatement.class) mais son statut d'*experiment type* en 2026-11 n'a pas pu etre etabli : le mode batch refuse toute experience qui porte un display, type valide ou non (voir tools.md). A trancher dans l'interface, ou en lisant la table des types enregistreurs |
-| `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | reshoot | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | macOS wsGamaRel_1.8; the visible code still uses `experiment "3D with mem" type: memorize`, contradicting the record facet documented since |
-| `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | new | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | vue Parameters, trois categories declarees par le modele (Prey, Predator, Integration method), repliees; les deux icones ronds et le menu a trois points en haut |
-| `resources/images/runningExperiments/launch_experiment_running.png` | 1186x768 | new | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | perspective Simulation de la release avec les deux displays TimeSeries et PhasePortrait, Parameters a gauche, Console en bas (zoom natif) |
-| `resources/images/runningExperiments/launch_experiment_toolbar.png` | 1366x103 | new | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | barre de controle d'une experience en cours: selecteur "Simulation 0: 0 cycle elapsed [00:00:00]", run, step, curseur de duree, reload, kill |
-| `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | reshoot | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | macOS wsGamaRel_1.8, Toy Models path, and the code shows `type: memorize` |
-| `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | panneau de preferences courant (onglets Interface/Editors/Execution/Displays/Data and Operators, barre basse Revert to defaults / Advanced... / Import... / Export... / Cancel / Save). Chaque libelle nomme par les pages a ete confronte au build installe : « Auto-run experiments when they are launched » existe (pref_experiment_auto_run, groupe Experiments de l'onglet Execution, defaut false au constant pool de GamaPreferences$Runtime) ; « Text color of errors » 210,155,156 et « Text color of warnings » 255,201,162 ; « Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown ». Le verdict precedent (« re-check against 2026-11 ») est leve faute de desaccord |
-| `resources/images/runningExperiments/launch_run_several_simulations.png` | 2990x1748 | reshoot | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | macOS 1.8; composition is good (four displays plus the comparison plot) so re-shoot it the same way |
+| `resources/images/runningExperiments/inspectMonitor_Agent_inspector.png` | 420x270 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png` | 2332x1818 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png` | 1654x1314 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_add_monitor.png` | 770x395 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png` | 1068x348 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_browse_menu.png` | 465x195 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_browse_result.png` | 1562x1352 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_monitor.png` | 832x370 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_monitor_definition.png` | 894x572 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/inspectMonitor_parameters_monitors.png` | 770x451 | ok | References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md | Matches the documented content. |
+| `resources/images/runningExperiments/interactive-console-context.png` | 2560x1390 | ok | InteractiveConsole.md | Matches the documented content. |
+| `resources/images/runningExperiments/interactive-console.png` | 533x460 | ok | InteractiveConsole.md | Matches the documented content. |
+| `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | review | - | Resolve the content decision before reuse. |
+| `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
+| `resources/images/runningExperiments/launch_experiment_running.png` | 1186x768 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
+| `resources/images/runningExperiments/launch_experiment_toolbar.png` | 1366x103 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
+| `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | ok | - | Matches the documented content. |
+| `resources/images/runningExperiments/launch_run_several_simulations.png` | 2990x1748 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/runningExperiments/light_vizu.png` | 2008x1576 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/lighting_vizu_2.png` | 2008x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
-| `resources/images/runningExperiments/menuCommand_menu_agents.png` | 196x114 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Actions, Inspect experiment, Browse simulations..., Simulation 0 |
-| `resources/images/runningExperiments/menuCommand_menu_agents_individual.png` | 202x138 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | menu of the simulation agent; caption corrected in 053c367 |
-| `resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png` | 285x260 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, right-click on an agent in a display: Presentation/World/Browse agents and the Agents entry for group19009, whose submenu lists the five predefined actions and, under Micro-populations, Population of ball_in_group |
-| `resources/images/runningExperiments/menuCommand_menu_agents_user_command.png` | 212x184 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | individual agent menu with Apply change color / Apply change shape |
-| `resources/images/runningExperiments/menuCommand_menu_experiment.png` | 420x210 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, eight entries with their accelerators in the macOS spelling, ticked on Stop at First Error and Treat Warnings Like Errors only |
-| `resources/images/runningExperiments/menuCommand_toolbar.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, gui experiment loaded and not started: black bar "Simulation 0: 0 cycle elapsed [00:00:00]" with its arrow, run green, step greyed, delay slider at its right (no-delay) end, synchronize, reload, close. Replaces the 1.8 strip |
-| `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 200x200 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, status field opened as a journal during the load of an experiment: Initializing simulations, Instantiating agents, Building outputs; cropped from a full-desktop frame at 1:1 (an earlier version was upscaled and read as blur) |
-| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 675x40 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Running experiment toolbar with its information bar, Pause, disabled Step, cycle-delay slider, Synchronize, Reload and Close |
-| `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 340x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, slider dragged to the LEFT: 96 cycles counted 1 min 36 s after the start, "cycle 887ms", i.e. about one cycle per second. Corrects the old caption: the rest position is the right end, not 0s at the left |
-| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 420x130 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, the panel the bar arrow opens: one row for the experiment and one for simulation 0, each "Durations: cycle 67ms; average 26ms; total 8873/8844". The 1.8 figure showed a hover tooltip; in 2026-11 eight seconds of hovering yields none, the durations live in this panel |
-| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 330x160 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | 2026-11, the panel open while a batch runs four simulations in parallel: Experiment plus Simulation 1, 3, 4, 5, each with its cycles, its simulated time, its Durations and its coloured disc; obtained by setting the delay slider to its left end so the parallel simulations stay alive |
+| `resources/images/runningExperiments/menuCommand_menu_agents.png` | 196x114 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_menu_agents_individual.png` | 202x138 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png` | 285x260 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_menu_agents_user_command.png` | 212x184 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_menu_experiment.png` | 420x210 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_toolbar.png` | 470x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png` | 200x200 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_toolbar_running.png` | 675x40 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png` | 340x22 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png` | 420x130 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
+| `resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png` | 330x160 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
 | `resources/images/runningExperiments/moving_object_vizu.png` | 1996x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
-| `resources/images/runningExperiments/parameters_all_graphical_elements.png` | 2472x2070 | unchecked | References/PlatformDocumentation/RunningExperiments/ParametersView.md |  |
-| `resources/images/runningExperiments/parameters_parameter_view_buttons.png` | 568x334 | unchecked | References/PlatformDocumentation/RunningExperiments/ParametersView.md |  |
-| `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 780x400 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Parameters view of the '3 Simulations' experiment: header 'Parameters for simulation Simulation 2', groups Environment and Population, Signals, the two group arrows and the More... menu |
+| `resources/images/runningExperiments/parameters_all_graphical_elements.png` | 2472x2070 | unchecked | - |  |
+| `resources/images/runningExperiments/parameters_parameter_view_buttons.png` | 568x334 | unchecked | - |  |
+| `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 780x400 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Matches the documented content. |
 | `resources/images/runningExperiments/shared_zoom.png` | 2880x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/sirAnalysis/betad_report.png` | 542x222 | unchecked | SIRAnalysis_step7.md |  |
 | `resources/images/sirAnalysis/lhs_csv_result.png` | 1598x382 | unchecked | SIRAnalysis_step3.md |  |
@@ -428,38 +535,38 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/people_display.png` | 158x228 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/tutorials/predator_prey.png` | 3584x2118 | unchecked | Tutorials/Tutorials.md, Tutorials/Tutorials/PredatorPrey.md |  |
 | `resources/images/tutorials/predator_prey_browser.png` | 2706x2100 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md |  |
-| `resources/images/tutorials/predator_prey_inspector.png` | 3282x1878 | reshoot | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md | macOS, msi.gama.models, Tutorials/Predator Prey |
+| `resources/images/tutorials/predator_prey_inspector.png` | 3282x1878 | reshoot | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md | Replace with a current, readable capture. |
 | `resources/images/tutorials/predator_prey_raster_map.png` | 50x50 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md |  |
 | `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md |  |
 | `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md |  |
 | `resources/images/tutorials/road_traffic.png` | 3584x2118 | unchecked | Tutorials/Tutorials.md, Tutorials/Tutorials/RoadTrafficModel.md |  |
 | `resources/images/tutorials/roads_display.png` | 75x162 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_close_error_same.png` | 1256x486 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png` | 596x212 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png` | 1370x712 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png` | 1370x712 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/changews_menu_switch.png` | 1288x1326 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/import_dialog_import.png` | 1114x1206 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md |  |
-| `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png` | 1582x1460 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md |  |
-| `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png` | 1274x1336 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md |  |
-| `resources/images/workspaceProjectsAndModels/import_menu_file_import.png` | 1390x828 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md |  |
-| `resources/images/workspaceProjectsAndModels/navigator_categories.png` | 535x205 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | 2026-11 light theme, six categories with their explanation and counters, nothing selected (replaces the dark capture where the Models pane was a strip) |
+| `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_close_error_same.png` | 1256x486 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png` | 596x212 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png` | 1370x712 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png` | 1370x712 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_menu_switch.png` | 1288x1326 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/import_dialog_import.png` | 1114x1206 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png` | 1582x1460 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png` | 1274x1336 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/import_menu_file_import.png` | 1390x828 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/navigator_categories.png` | 535x205 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_close_result.png` | 1058x534 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png` | 516x244 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | dialogue Delete Resources avec sa case 'Delete project contents on disk (cannot be undone)' decochee par defaut |
-| `resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png` | 540x800 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | nouvelle image (remplace navigator_models_library_expanded.png, categorie Library disparue) |
-| `resources/images/workspaceProjectsAndModels/navigator_error.png` | 560x195 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | 2026-11 clair : Broken Model.gaml pastille rouge encadree de rouge, Valid Model.gaml pastille verte encadree de vert ; les deux fichiers ont ete crees par l'assistant (User > New > Project, puis copier/coller) |
-| `resources/images/workspaceProjectsAndModels/navigator_experiments.png` | 1060x700 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | the five experiment nodes with their run icon; not buttons, and the label says double-click |
-| `resources/images/workspaceProjectsAndModels/navigator_first.png` | 2560x1400 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | full window, red box around the Models view; welcome page, console at gaml>, MEM indicator |
-| `resources/images/workspaceProjectsAndModels/navigator_imports.png` | 1442x634 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | le modele Ant Foraging Tests.gaml de la bibliotheque possede un nœud Imports (vers Ant Foraging.gaml) : a capturer avec encadre, comme navigator_inspect_model.png |
-| `resources/images/workspaceProjectsAndModels/navigator_inspect_model.png` | 545x555 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
+| `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png` | 516x244 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png` | 540x800 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_error.png` | 560x195 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_experiments.png` | 1060x700 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_first.png` | 2560x1400 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_imports.png` | 1442x634 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Replace with a current, readable capture. |
+| `resources/images/workspaceProjectsAndModels/navigator_inspect_model.png` | 545x555 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_close.png` | 1060x1202 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 305x370 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | menu contextuel d'un fichier .gaml, encadre sur Copy/Paste (Imported by..., Reveal in OS, Local history..., Export as playable model... visibles |
+| `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 305x370 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png` | 1022x1136 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 700x700 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | filter field filled with 'bdi', tree restricted to the matching projects and models, cross to clear visible |
-| `resources/images/workspaceProjectsAndModels/navigator_tags.png` | 450x245 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Tags node expanded, each tag followed by 'Double-click to search' |
-| `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 315x210 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | menu contextuel d'une categorie de la bibliotheque, encadre rouge sur Clean and update workspace... ; confirme que 'Update library' n'existe pas et que Copy/Paste/Delete/Refresh sont grisles |
-| `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 560x160 | unchecked | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md |  |
-| `resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png` | 450x110 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Uses node with ant.png/ant.svg/fire-ant.obj/soil.jpg and their relative paths |
-| `resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png` | 3087x1036 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | attend un modele dont le chemin de ressource est faux ; le modele est cree par l'assistant, il reste a typer image_file('...inexistant...') puis a capturer le nœud Uses vide |
+| `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 700x700 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_tags.png` | 450x245 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 315x210 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 560x160 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png` | 450x110 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
+| `resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png` | 3087x1036 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Replace with a current, readable capture. |

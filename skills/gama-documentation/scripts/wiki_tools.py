@@ -187,7 +187,7 @@ def capture_window(args):
         def capture(window):
             frame = Quartz.CGWindowListCreateImage(
                 Quartz.CGRectNull, Quartz.kCGWindowListOptionIncludingWindow, window,
-                Quartz.kCGWindowImageBoundsIgnoreFraming)
+                Quartz.kCGWindowImageBoundsIgnoreFraming | Quartz.kCGWindowImageBestResolution)
             if frame is None:
                 raise ValueError(
                     'macOS could not capture this window; check Screen Recording permission')
