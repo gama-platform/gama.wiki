@@ -63,22 +63,19 @@ experiment road_traffic type: gui {
 
 ### Agentification of GIS data
 
-In GAMA, the agentification of GIS data is very straightforward: it only requires to use the **`create`** command with the **`from`** facet to pass the shapefile. Each object of the shapefile will be directly used to instantiate an agent of the specified species. The reading of an attribute in a shapefile is also very simple. It only requires to use the **`with`** facet: the argument of this facet is a dictionary of which the keys are the names of the agent attributes and the value the **`read`** operator followed by the name of the shapefile attribute ("NATURE" in our case).
+The model creates one agent from each feature in the corresponding shapefile. For buildings, it reads the `NATURE` field into the `type` attribute as each agent is created.
 
 In the `init` block of the `global` block, we create the road and building agents from the shapefiles. Concerning the `building` agents, we read the "NATURE" attribute of the shapefile to initiate the value of the **`type`** attribute. If the `type` attribute is equal to "Industrial" set the **`color`** attribute to "blue".
 
-```
-global {
-    ...
-    init {
-        create building from: shape_file_buildings with: (type:read("NATURE")) {
+```gaml
+init {
+        create building(type: string(read("NATURE"))) from: shape_file_buildings {
             if type="Industrial" {
                 color <- #blue ;
             }
         }
-        create road from: shape_file_roads ;
-    }
-} 
+        create road from: shape_file_roads;
+}
 ```
 
 ### Time step
@@ -87,12 +84,8 @@ In GAMA, by default, a time step represents 1 second. It is possible to redefine
 
 In our model, we define that a step represents 10 minutes. Note that it is possible to define the unit of a value by using `#` + unit name, e.g. `#mn` for minutes or `#km` for kilometers.
 
-```
-global {
-    ...
-    float step <- 10 #mn;
-    ...
-}
+```gaml
+float step <- 10 #mn;
 ```
 
 ### Environment

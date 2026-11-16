@@ -132,6 +132,7 @@ matrix<float> mat_diff <- matrix([
 		[1/81,2/81,3/81,2/81,1/81]]);
 reflex diff {
     diffuse phero on: cells matrix:mat_diff;
+}
 ```
 and
 ```
@@ -141,6 +142,7 @@ matrix<float> mat_diff <- matrix([
 		[1/9,1/9,1/9]]);
 reflex diff {
     diffuse phero on: cells matrix:mat_diff cycle_length:2;
+}
 ```
 
 ### Executing several diffusion matrix

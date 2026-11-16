@@ -87,8 +87,9 @@ import random, string
 @qgsfunction(args='auto', group='Custom')
 def myFunHeight(value1, feature, parent):
     return random.randrange(20, 50, 1)
- ```
- Don't forget to call this new function in the expression tab : `myFunHeight('Height')`. Then, check if the new field has been added and save the modifications of your attributes.
+```
+
+Call this function in the expression tab with `myFunHeight('Height')`. Then check that the new field has been added and save the attribute changes.
 
 ![The attribute table after the modification: the two new columns attrForGam and Height are filled, and the annotation points at the save button.](resources/images/manipulateOSMDatas/13_check_and_save_modifications.png)
 
