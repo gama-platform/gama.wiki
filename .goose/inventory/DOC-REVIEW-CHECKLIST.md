@@ -129,7 +129,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 107 | `Tutorials/Tutorials/BDIAgents/BDIAgents_step4.md` | page | 0 | 0 | 0 | - | fait |
 | 108 | `Tutorials/Tutorials/BDIAgents/BDIAgents_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 109 | `Tutorials/Tutorials/ForagerRL.md` | page | 1 | 0 | 0 | - | fait |
-| 110 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step1.md` | page | 0 | 0 | 0 | - | a faire |
+| 110 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step1.md` | page | 0 | 0 | 0 | - | partiel |
 | 111 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step10.md` | page | 0 | 0 | 0 | - | partiel |
 | 112 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step11.md` | page | 0 | 0 | 0 | - | partiel |
 | 113 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step12.md` | page | 0 | 0 | 0 | - | partiel |
@@ -137,11 +137,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 115 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step14.md` | page | 0 | 0 | 0 | - | partiel |
 | 116 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step15.md` | page | 0 | 0 | 0 | - | partiel |
 | 117 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step16.md` | page | 0 | 0 | 0 | - | partiel |
-| 118 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step2.md` | page | 0 | 0 | 0 | - | a faire |
-| 119 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step3.md` | page | 0 | 0 | 0 | - | a faire |
-| 120 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step4.md` | page | 0 | 0 | 0 | - | a faire |
-| 121 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step5.md` | page | 0 | 0 | 0 | - | a faire |
-| 122 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md` | page | 0 | 0 | 0 | - | a faire |
+| 118 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step2.md` | page | 0 | 0 | 0 | - | partiel |
+| 119 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step3.md` | page | 0 | 0 | 0 | - | partiel |
+| 120 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step4.md` | page | 0 | 0 | 0 | - | partiel |
+| 121 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step5.md` | page | 0 | 0 | 0 | - | partiel |
+| 122 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md` | page | 0 | 0 | 0 | - | partiel |
 | 123 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step7.md` | page | 0 | 0 | 0 | - | partiel |
 | 124 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step8.md` | page | 0 | 0 | 0 | - | fait |
 | 125 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md` | page | 0 | 0 | 0 | - | partiel |

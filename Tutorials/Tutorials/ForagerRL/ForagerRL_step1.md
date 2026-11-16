@@ -13,7 +13,7 @@ This is **Part 1** of the internal Reinforcement Learning tutorial in GAMA.
 | 3 | Rewards and Episodes | Reward function, episode management, `monitor` |
 | 4 | The Q-Table | `map<string, float>`, state representation |
 | 5 | Q-Learning Algorithm | Epsilon-greedy policy, Bellman equation |
-| 6 | Charts, Test Mode and Visualization | `chart`, heatmap, training stop, automatic test |
+| 6 | Training Charts and Policy Evaluation | `chart`, heatmap, training stop, evaluation mode |
 
 ---
 

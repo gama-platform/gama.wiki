@@ -33,7 +33,7 @@ global {
     float epsilon_decay <- 0.995; // Multiply epsilon by this after each episode
 ```
 
-- **α (alpha)**: Controls how much new information overrides old information. Higher = faster learning but less stable.
+- **α (alpha)**: Sets how strongly each update changes the stored Q-value. A larger value gives more weight to the latest update.
 - **γ (gamma_rl)**: How much the agent values future rewards vs. immediate ones. 0.95 means future rewards are almost as important as immediate ones.
 - **ε (epsilon)**: The probability of taking a random action instead of the best known action. Starts at 1.0 (100% random) and decays over time.
 

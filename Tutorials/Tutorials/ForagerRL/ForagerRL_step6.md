@@ -1,20 +1,18 @@
-# 6. Charts, Automatic Test and Visualization
+# 6. Training charts and policy evaluation
 
 By **Killian Trouillet**
 
 ---
 
-# Step 6: Charts, Test Mode and Visualization
-
 ## Content
 
-This final step adds visual feedback to monitor the training process, a **training stop condition**, and an **automatic test mode**.
+This final step adds training charts, a training stop condition and a slower evaluation mode that uses the learned Q-values.
 
 - A **reward chart** showing the reward per episode over time
 - An **epsilon decay chart** showing how exploration decreases
 - A **Q-value heatmap** on the grid, coloring cells based on learned values
 - A **training stop** after a configurable number of episodes
-- An **automatic test phase** that triggers after training
+- A post-training evaluation phase that runs after training pauses and the simulation resumes
 - A **mode indicator** and **success rate** monitor
 
 ## Formulation
@@ -45,7 +43,7 @@ We add global variables to control training length and perform slow-motion evalu
 
 ### Separate Training and Test reflexes
 
-To avoid GAMA's parameter reset issue, we split the logic into two automatic phases. Training runs at full speed, while the test phase uses cycle throttling for visualization.
+The model uses separate reflexes for training and evaluation. The evaluation reflex uses `test_step_delay` to reduce the number of moves per simulation cycle.
 
 #### Training Phase
 
@@ -74,7 +72,7 @@ To avoid GAMA's parameter reset issue, we split the logic into two automatic pha
 
 ### Training transition and Pause
 
-When training ends, we print a summary and prepare the first test run, then use `do pause()` to freeze GAMA so the user can read the console.
+When training ends, the model prints a summary, prepares the first evaluation episode and pauses. After the simulation resumes, the test reflex runs the slower evaluation episode.
 
 ```gaml
     if (episode >= max_episodes) {
@@ -85,7 +83,7 @@ When training ends, we print a summary and prepare the first test run, then use 
     }
 ```
 
-Pressing **Play** after this point will run a test episode.
+The evaluation episode runs when the paused simulation resumes.
 
 ### Q-value heatmap
 
@@ -127,15 +125,18 @@ display Training_Progress title: "Training Progress" type: 2d {
 }
 ```
 
+![Grid heatmap and training charts showing learned values, episode reward and epsilon](resources/images/tutorials/forager_training.png)
+
+*The grid heatmap and reward and epsilon charts during training.*
+
 ## Complete Model
 
 ```gaml
 /**
-* Name: SmartForager - Step 6: Charts, Visualization & Test Mode
+* Name: SmartForager - Step 6: Training Charts and Policy Evaluation
 * Author: Killian Trouillet
 * Description: This final step adds training charts, colored Q-value heatmap on the grid,
-*              a training stop condition, and an AUTOMATIC TEST MODE to evaluate the learned policy.
-*              After training completes, press Play to watch the agent use its learned policy.
+*              a training stop condition, and a post-training evaluation mode for the learned policy.
 * Tags: reinforcement-learning, q-learning, chart, visualization, test, tutorial
 */
 
@@ -231,8 +232,7 @@ global {
 			write "  Success rate: " + round(total_food_found / episode * 100) + "%";
 			write "  Q-Table size: " + length(forager[0].q_table);
 			write "========================================";
-			write "  Press PLAY to watch the learned policy!";
-			write "  (each Play runs one slow test episode)";
+			write "  Resume the simulation to run a slow evaluation episode.";
 			write "========================================";
 			
 			// Prepare for first test
@@ -286,7 +286,7 @@ global {
 		write "===== TEST " + test_episode + " FINISHED =====";
 		write "  Steps: " + step_count + " | Reward: " + round(episode_reward);
 		write "  Food found: " + food_found;
-		write "  Press PLAY for another test.";
+		write "  Resume the simulation for another evaluation episode.";
 		write "====================================";
 		
 		// Prepare for next test (reset position)
@@ -465,9 +465,9 @@ experiment smart_forager type: gui {
 ### How to use
 
 1. **Train**: Launch the experiment and press **Play**. The forager (blue) trains for 500 episodes.
-2. **Wait**: When the console prints `TRAINING COMPLETE`, the simulation **pauses automatically**.
-3. **Test**: Press **Play** again. The forager turns **orange** and moves **slowly** following the optimal policy.
-4. **Observe**: Reach the food, the simulation **pauses** with results. Press **Play** for more tests.
+2. **Wait**: When the console prints `TRAINING COMPLETE`, the simulation pauses.
+3. **Evaluate**: Resume the simulation to run an episode using the learned Q-values. The forager turns orange during this phase.
+4. **Observe**: When the episode ends, the model prints the result and pauses again.
 
 ---
 

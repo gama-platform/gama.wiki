@@ -8,7 +8,7 @@ By **Killian Trouillet**
 
 ## Content
 
-In Step 3, we added a reward function and episode management. Now it's time to give the agent a **memory**: the Q-Table. This data structure stores a "quality score" for every possible (state, action) pair. In this step, we define the data structure but the agent still moves randomly - we are setting up the infrastructure.
+In Step 3, we added a reward function and episode management. This step adds a Q-table to store values for state/action pairs. The example still moves randomly; it records values while setting up the data structure for the next step.
 
 ## Formulation
 
@@ -49,7 +49,7 @@ For example, if the forager is at column 3, row 5, the state string is `"3_5"`. 
 
 ### Safe Q-value lookup
 
-When we look up a (state, action) pair that the agent has never visited, the Q-Table has no entry. We must handle this gracefully:
+The map contains entries only for pairs that have been updated. For an unseen pair, `get_q` returns `0.0`:
 
 ```gaml
     float get_q (string s, string a) {
