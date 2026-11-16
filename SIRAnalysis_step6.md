@@ -24,11 +24,11 @@ Sobol is a **variance-based** global sensitivity analysis method. It estimates c
 
 Three diagnostic rules:
 
-- **ST - S1 ≈ 0** → the parameter acts independently, no significant interactions
-- **ST - S1 > 0** → the parameter interacts with others; the gap quantifies the
-  interaction share
-- **ST ≈ 0** → the parameter can be fixed at any value without materially affecting
-  output variance
+- **ST close to S1** → the estimates show little difference between the total-order and first-order contributions.
+- **ST greater than S1** → the difference can indicate contribution through interactions involving that parameter.
+- **Low ST** → the estimate indicates a small contribution to output variance within the configured parameter ranges.
+
+Interpret these estimates with their reported uncertainty and the ranges used for the analysis. They do not establish that a parameter can be fixed outside those ranges.
 
 ---
 

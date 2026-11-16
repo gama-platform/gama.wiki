@@ -1,6 +1,6 @@
 # 5. Morris Sensitivity Analysis
 
-Now that we know how much stochasticity contributes to output variability, we can apply the first sensitivity analysis method: **Morris**. This method screens parameters by their influence on `nb_recovered` and is the recommended starting point before the more expensive Sobol analysis - it gives qualitative rankings at a fraction of the cost.
+The SIR model includes a **Morris** experiment to summarize the effects of its five input parameters on `nb_recovered`. Its report contains the mean, mean absolute value and standard deviation of the elementary effects for each parameter.
 
 In particular, this step presents:
 - The principle of the Morris method and its three indices μ, μ\* and σ
@@ -20,17 +20,19 @@ Morris is a **One-At-a-Time (OAT)** screening method. It samples `r` random star
 | Index | Meaning |
 |---|---|
 | **μ (mu)** | Mean of elementary effects - signed average influence. Can cancel if effects are of opposite sign across the space. |
-| **μ\* (mu\_star)** | Mean of **absolute** elementary effects - the main ranking index, robust to non-monotonic models. |
-| **σ (sigma)** | Standard deviation of elementary effects - captures non-linearity and interactions with other parameters. |
+| **μ\* (mu\_star)** | Mean of **absolute** elementary effects; summarizes their magnitude without cancellation between positive and negative effects. |
+| **σ (sigma)** | Standard deviation of elementary effects. A larger spread can indicate non-linearity or interactions in the sampled parameter space. |
 
-The μ\* vs σ plane is the standard diagnostic plot for Morris results:
+The μ\* and σ values can be read together as a qualitative summary for the sampled parameter space:
 
 | μ\* | σ | Interpretation |
 |---|---|---|
-| High | Low  | Strong, approximately linear effect |
-| High | High | Strong effect with interactions or non-linearities |
-| Low  | Low  | Negligible parameter - can be fixed |
-| Low  | High | Influential only through interactions |
+| High | Low  | Larger average absolute effect with relatively little variation |
+| High | High | Larger average absolute effect with substantial variation |
+| Low  | Low  | Smaller effects in the sampled parameter space |
+| Low  | High | Effects vary across the sampled parameter space |
+
+These summaries apply to the selected parameter ranges and model output. They do not establish that a parameter can safely be removed or fixed outside those settings.
 
 ---
 
@@ -49,8 +51,7 @@ The model sets `levels: 10` and `sample: 50`. Its configured output files are `.
 - `outputs:` - list of global variables to use as sensitivity targets. Mandatory.
 - `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
 - `results:` - path to the raw CSV with one row per run. Optional but recommended.
-- `levels:` - number of grid levels for the OAT design. The default value of 4 is
-  appropriate for most models. Must be even.
+- `levels:` - number of grid levels for the OAT design. The default value is 4; it must be even.
 - `sample:` - number of trajectories r. More trajectories give more stable estimates.
 
 ---
@@ -172,4 +173,4 @@ experiment SIR_Morris type: batch
 
 ## What's next?
 
-Morris gives qualitative rankings. [Step 6](SIRAnalysis_step6) introduces **Sobol**, which goes further by quantifying exactly how much of the output variance each parameter explains - both directly (S1) and through interactions (ST).
+Morris summarizes elementary effects. [Step 6](SIRAnalysis_step6) introduces **Sobol**, which estimates first-order (S1) and total-order (ST) contributions to output variance.

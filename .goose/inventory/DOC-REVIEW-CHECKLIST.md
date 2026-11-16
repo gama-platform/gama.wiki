@@ -51,7 +51,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 2 | 2 | 0 | - | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
-| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | gama.ui.shared | partiel |
+| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | gama.ui.shared and gama.api preference-store import/export behavior; screenshots still need review | partiel |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | gama.extension.batch | fait |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
