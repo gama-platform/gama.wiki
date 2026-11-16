@@ -219,7 +219,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | - | a faire |
 | 195 | `CLAUDE.md` | meta | 0 | 0 | 0 | - | a faire |
 | 196 | `CallingR.md` | page | 2 | 0 | 0 | - | a faire |
-| 197 | `Changelog.md` | meta | 0 | 0 | 0 | Toy Models; Visualization and User Interaction; models library | a faire |
+| 197 | `Changelog.md` | meta | 0 | 0 | 0 | Toy Models; Visualization and User Interaction; models library | partiel |
 | 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | a faire |
 | 199 | `Community.md` | page | 0 | 0 | 0 | - | a faire |
 | 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | - | a faire |
@@ -239,7 +239,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | - | a faire |
 | 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel |
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | - | a faire |
-| 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | a faire |
+| 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
 | 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | a faire |
 | 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | a faire |
 | 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Gama 1.8 | a faire |

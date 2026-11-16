@@ -127,11 +127,13 @@ This comparison measures a simple update of grid-cell attributes and field value
 
 ### Matrix and field operations
 
-GAMA uses the Java Vector API internally for selected element-wise matrix operations. These include matrix arithmetic (`+`, `-`, `*`, `/`), scalar powers (`^`), `abs`, `sin`, `cos`, comparisons of a matrix with a scalar (`>`, `<`, `=`), and `ifelse` on matrices. GAML models use the same syntax; no separate vector type or setting is needed. Implementations handle elements that do not fill a complete vector with a scalar fallback.
+The Java Vector API speeds up existing element-wise arithmetic on numeric matrices and fields, including `+`, `-`, `*`, `/`, scalar powers (`^`), `abs`, `sin` and `cos`. GAML keeps the same expressions; no separate vector type or setting is needed.
 
-For grid models, `matrix_with` reads an attribute from all grid cells into a matrix, and `set_values` writes matrix values back to a grid attribute. These bulk operations can replace per-cell loops when the model applies uniform calculations to many cells. They are distinct from the Java Vector API acceleration of matrix arithmetic.
+GAMA also adds matrix operations that let models express work over whole grids without writing a per-cell loop. Comparing a matrix with a scalar (`>`, `<` or `=`) returns a matrix of `1.0` and `0.0` values. Matrix-valued `ifelse` selects between values element by element. These operations have vectorized implementations. The `shift` operator moves a matrix by column and row offsets, filling uncovered cells with zero or wrapping them when requested.
 
-These operations are useful when a model applies the same calculation to many grid cells. For example, the matrix version of [Game of Life](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Life/Life%20Using%20Matrices.gaml) reads a grid attribute into a matrix, counts neighbors with `convolution`, computes the next state with element-wise comparisons and `ifelse`, then writes the result back to the grid:
+Grid attributes can be read as typed spatial matrices with `cell[attribute]` and written back with `cell[attribute] <- matrix;`. The assignment checks that the matrix dimensions match the grid. `cell collect expression` also produces a matrix while preserving the grid's spatial structure. These grid-to-matrix operations enable a model to combine cell attributes with matrix operations without manually copying every cell.
+
+For example, the matrix version of [Game of Life](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Life/Life%20Using%20Matrices.gaml) reads a grid attribute into a matrix, counts neighbors with `convolution`, applies the rules through element-wise comparisons and `ifelse`, then writes the result back to the grid:
 
 ```gaml
 matrix<float> current <- life_cell[grid_value];
@@ -141,7 +143,7 @@ matrix<float> next_state <- (neighbors = 3.0)
 life_cell[grid_value] <- next_state;
 ```
 
-The Vector API changes how supported operations are executed; it does not change their GAML results or syntax. Performance depends on matrix dimensions, operation and runtime. Compare the matrix formulation with the agent-based version using representative data and the same runtime settings before choosing between them.
+Vectorized execution changes how supported operations are carried out; it requires no change to model syntax. Performance depends on matrix size, operation and runtime. Compare the matrix formulation with the agent-based version using representative data and the same runtime settings before choosing between them.
 
 Operators can express similar results with different work and memory costs. The examples below compare common alternatives; choose by the required behavior, then measure with representative data before relying on a performance difference.
 

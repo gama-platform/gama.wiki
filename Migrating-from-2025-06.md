@@ -139,6 +139,19 @@ The `value` facet on variable declarations is now `update`.
 |---|---|
 | `int my_var value: 10` | `int my_var update: 10` |
 
+### Grid attribute access as matrices
+
+For a statically known grid species, typed attribute brackets read a spatial matrix and assign a matrix back to the grid. Grid `collect` also preserves the spatial shape. Replace the older string-based grid operators with:
+
+| Before | After |
+|---|---|
+| `matrix<float> roads <- matrix_with(cell, "road");` | `matrix<float> roads <- cell[road];` |
+| `cell set_values ("road", roads);` | `cell[road] <- roads;` |
+
+`cell collect each.road` now returns a matrix for a statically known grid species. To collect a flat list instead, use `list(cell) collect each.road`. Reads are snapshots: assign a modified matrix back to update the agents. Matrix dimensions must match the grid. The same bracket syntax on an ordinary species reads or assigns a typed list in population order.
+
+See [Optimizing Models](OptimizingModels#matrix-and-field-operations) for matrix-based calculations and the relevant constraints.
+
 ### `save` and `restore`
 
 The `save_simulation()` action has been removed. The `Save` statement now uses `format:` instead of `type:`, and `attributes:` instead of `with:`.
