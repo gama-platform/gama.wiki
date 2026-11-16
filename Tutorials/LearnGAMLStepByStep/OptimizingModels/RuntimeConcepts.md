@@ -59,19 +59,19 @@ A species can provide a `schedules` expression to control which agents its popul
 When a population is stepped, its `schedules` expression can provide a different ordered container. For example, this expression shuffles the population each time it is evaluated:
 
 ```gaml
-species A schedules: shuffle(A) {...}
+species A schedules: shuffle(A) {}
 ```
 
 A custom scheduler species can combine populations into another scheduling expression. For example:
 
 ```gaml
-global {...}
+global {}
 
 species scheduler schedules: shuffle(A + B + C);
 
-species A schedules: [] {...}
-species B schedules: [] {...}
-species C schedules: [] {...}
+species A schedules: [] {}
+species B schedules: [] {}
+species C schedules: [] {}
 ```
 
 When a custom scheduler includes agents from another species, set that speciesâ€™ own `schedules` expression to `[]` to avoid scheduling the same agents twice. The scheduler species itself is optional when another species can express the required schedule.
@@ -79,12 +79,12 @@ When a custom scheduler includes agents from another species, set that speciesâ€
 Another expression can schedule a selected set of agents in a chosen order:
 
 ```gaml
-global {/* some code */} 
+global {}
 
-species scheduler schedules: shuffle(A) + B; // explicit scheduling in the world
+species scheduler schedules: shuffle(A) + B;
 
-species A schedules [];
-species B schedules: [];
+species A schedules: [] {}
+species B schedules: [] {}
 
 ```
 
@@ -92,10 +92,10 @@ A `schedules` expression can also filter agents. This example schedules only age
 
 ```gaml
 species A schedules: A where each.can_be_scheduled() {
+    bool enabled <- true;
 
     bool can_be_scheduled() {
-         ...
-         returns true_or_false;
+        return enabled;
     }
 }
 ```
@@ -103,9 +103,9 @@ species A schedules: A where each.can_be_scheduled() {
 Avoid scheduling an agent population through a scheduler that includes the scheduler itself. This example creates recursive scheduling:
 
 ```gaml
-global {} // The world is normally scheduled...
+global {}
 
-species my_scheduler schedules: [world]; // ... but schedules itself again as a consequence of scheduling the micro-species 'my_scheduler'
+species my_scheduler schedules: [world] {}
 ```
 
 The `schedules` facet on `global` does not unschedule the world agent.
