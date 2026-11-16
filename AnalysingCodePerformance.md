@@ -39,18 +39,23 @@ The [`duration`](GlobalSpecies#duration) variable can be used to get the time th
 
 The [`gama.machine_time`](GlobalSpecies#machine_time) variable is a more versatile tool, it just returns the current time on the computer running the simulation. Using this, we can process the duration of anything we want in the simulation.
 
-For example, to get (an approximation of) the duration of the initialization of a model, we could write:
+For example, record the time before creating the initial population, then subtract it in the `init` block. This complete model measures the time spent creating 1,000 agents:
 
 ```gaml
-global{
-    float init_time <- gama.machine_time;
-	// plenty of other variable declarations
-    init{
-        // init code
-        // ...
-        write "Initialization took: " + (gama.machine_time - init_time) + "ms";
+model initialization_timer
+
+global {
+    float initialization_start <- gama.machine_time;
+
+    init {
+        create worker number: 1000;
+        write "Initialization took: " + (gama.machine_time - initialization_start) + " ms";
     }
 }
+
+species worker {}
+
+experiment initialization_timer type: gui {}
 ```
 
 ### Using the `benchmark` statement

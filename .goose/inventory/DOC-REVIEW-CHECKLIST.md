@@ -216,7 +216,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | - | a faire |
 | | **racine** | | | | | | |
 | 193 | `AGENTS.md` | meta | 0 | 0 | 0 | - | a faire |
-| 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | - | a faire |
+| 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | performance claims and guidance still need source review | partiel |
 | 195 | `CLAUDE.md` | meta | 0 | 0 | 0 | - | a faire |
 | 196 | `CallingR.md` | page | 2 | 0 | 0 | - | a faire |
 | 197 | `Changelog.md` | meta | 0 | 0 | 0 | Toy Models; Visualization and User Interaction; models library | partiel |
