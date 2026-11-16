@@ -200,7 +200,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | models library | a faire |
 | 178 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | a faire |
 | 179 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | 1.8.0; 1.8.1; 1.8.2; GAMA 1.8 | a faire |
-| 180 | `WikiOnly/Operators.md` | generee | 0 | 0 | 0 | - | a faire |
+| 180 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | a faire |
 | 181 | `WikiOnly/OperatorsAA.md` | generee | 0 | 0 | 0 | - | a faire |
 | 182 | `WikiOnly/OperatorsBC.md` | generee | 0 | 0 | 0 | - | a faire |
 | 183 | `WikiOnly/OperatorsDH.md` | generee | 0 | 0 | 0 | - | a faire |

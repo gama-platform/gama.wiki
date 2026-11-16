@@ -1,4 +1,6 @@
-## Definition 
+# Operators: syntax and precedence
+
+## Definition
 
 Operators in the GAML language are used to compose complex expressions. An operator performs a function on one, two, or n operands (which are other expressions and thus may be themselves composed of operators) and returns the result of this function. 
 

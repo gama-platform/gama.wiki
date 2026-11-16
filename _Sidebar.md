@@ -112,7 +112,7 @@
     2. [Units and Constants](UnitsAndConstants)
     3. [Pseudo Variables](PseudoVariables)
     4. [Variables And Attributes](VariablesAndAttributes)
-    5. [Operators (Definition)](Operators)
+    5. [Operators (Definition)](OperatorsDefinition)
     6. [Operators [A-A]](OperatorsAA)
     7. [Operators [B-C]](OperatorsBC)
     8. [Operators [D-H]](OperatorsDH)
