@@ -110,16 +110,16 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/windows_high_dpi_override.png | ok | Matches the documented content. |
 | resources/images/exploringModel/happy_people_vs_groups.png | ok | Matches the documented content. |
 | resources/images/exploringModel/three_simulations_permanent_plot.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/01_get_openstreetmap.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/02_quickosm_plugin.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/01_get_openstreetmap.png | review | The export interface is clearly captured but may have changed; verify current OpenStreetMap UI before keeping step-specific guidance. |
+| resources/images/manipulateOSMDatas/02_quickosm_plugin.png | review | The QGIS plugin dialog is sharp, but the displayed QuickOSM release is from 2022; verify current plugin UI before retaining exact install steps. |
+| resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | reshoot | Sharp capture, but it exposes a machine-specific workspace path; replace with a generic project path. |
 | resources/images/manipulateOSMDatas/05_open_attributes.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/06_check_existing_fields.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/07_select_buildings.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/08_save_selected_features.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/09_field_calculator.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/10_creating_attribute_1.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/11_creating_attribute_2.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/09_field_calculator.png | reshoot | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
+| resources/images/manipulateOSMDatas/10_creating_attribute_1.png | reshoot | The field setup text is visibly blurred at native size; replace with a sharp capture. |
+| resources/images/manipulateOSMDatas/11_creating_attribute_2.png | reshoot | The function code and controls are too soft to read reliably; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/12_creating_attribute_3.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/13_check_and_save_modifications.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/14_select_parks.png | ok | Matches the documented content. |
@@ -191,3 +191,6 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/lightRecipes/point_light.png | ok | Clear scene illustrating a point light. |
 | resources/images/lightRecipes/point_light_with_attenuation.png | ok | Clear scene showing the spatial effect of point-light attenuation. |
 | resources/images/lightRecipes/spot_light.png | ok | Clear scene illustrating a spot light. |
+| resources/images/recipes/BEN2019Angl.png | ok | Clear conceptual diagram with legible labels at the provided resolution. |
+| resources/images/recipes/BENactivity2019.png | ok | Activity flow diagram is legible and its sequence is easy to follow. |
+| resources/images/recipes/BENcognitiveengine.png | ok | Decision flow diagram is legible and supports the decision-process section. |

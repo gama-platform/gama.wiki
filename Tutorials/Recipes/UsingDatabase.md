@@ -1,26 +1,12 @@
 # Using Database Access
 
-Database features of GAMA provide a set of actions on Database Management Systems (DBMS). Database features are implemented in the irit.gaml.extensions.database plug-in with these features:
+GAMA provides SQL actions through the `gama.extension.database` extension. A species can use the `SQLSKILL` skill for actions that open a connection for each operation, or inherit from `AgentDB` to reuse an explicitly opened connection across operations. Use `AgentDB` when the model needs to manage a persistent connection; call `connect` before querying and `close` when finished.
 
-* Agents can execute SQL queries (create, Insert, select, update, drop, delete) to various kinds of DBMS.
-
-These features are implemented in two kinds of components: skill (`SQLSKILL`) and agent (`AgentDB`).
-
-`SQLSKILL` and `AgentDB` provide almost the same features (the same set of actions on DBMS) but with certain slight differences:
-
-* An agent of species `AgentDB` will maintain a unique connection to the database during the whole simulation. The connection is thus initialized when the agent is created and destroyed when it is killed.
-* In contrast, an agent of a species with the `SQLSKILL` skill will open a connection each time it wants to execute a query. This means that each action will be composed of three running steps:
-  * Make a database connection.
-  * Execute an SQL statement.
-  * Close database connection.
-
-> An agent with the `SQLSKILL` spends a lot of time to create/close the connection each time it needs to send a query; it saves the database connection (a DBMS often limits the number of simultaneous connections). In contrast, an `AgentDB` agent only needs to establish one database connection that can be used for any action. Because it does not need to create and close the database connection for each action, therefore actions of `AgentDB` agents are executed faster than the actions of `SQLSKILL` ones but we must pay a connection for each agent.
-
-With an inheritance agent of species `AgentDB` or an agent of a species using `SQLSKILL`, we can query data from relational database to create agents, define the environment, or analyze or store simulation results in RDBMS. The database features help us to have more flexibility in the management of simulation models and analysis of simulation results.
+Both approaches support SQL queries for reading and modifying relational databases. Query results can be used to create agents or to initialize model data, and simulation results can be written back to a database.
 
 ## Description
 
-* **Plug-in**: _irit.gaml.extensions.database_
+* **Extension**: `gama.extension.database`
 * **Author**: TRUONG Minh Thai, Frederic AMBLARD, Benoit GAUDOU, Christophe SIBERTIN-BLANC
 
 ## Supported DBMS
@@ -29,13 +15,13 @@ The following DBMS are currently supported:
 
 * SQLite
 * MySQL
-* PostgreSQL: **The GIS extension needs to be installed and activated in the database.**
+* PostGIS (PostgreSQL with spatial data support).
 
-Note that, MySQL and Postgres DBMSs require a dedicated server to work while SQLite only needs a file to be accessed.
+SQLite uses a database file. MySQL and PostgreSQL connections use a database server.
 
 All the actions are independent from the chosen DBMS. Only the connection parameters are DBMS-dependent.
 
-We chose to implement 3 main query actions:
+The main SQL actions are:
 * `select`: that will execute the SELECT SQL queries. It will return a result dataset.
 * `insert`: that will execute the INSERT SQL queries. It will return the number of records that are affected by the SQL query.
 * `executeUpdate`: that can execute any CREATE/INSERT/DROP/DELETE SQL queries (basically all the queries that do not return a dataset. It generalizes the `insert` action.
@@ -123,13 +109,10 @@ if (testConnection(MySQL)){
 
 **Syntax**:
 
-> _**select** (params: map <string, string>, select: string, values: list)_
-The action creates a connection to a DBMS and executes the select statement. If the connection or selection fails then it throws a GamaRuntimeException.
+> _**select** (params: map<string,string>, select: string, values: list)_
+The action opens a database connection, executes the query and closes the connection. If the connection or query fails, it throws a `GamaRuntimeException`.
 
-* **Return**: `list<list>`. If the selection succeeds, it returns a list with three elements:
-  * The first element is a list of column names.
-  * The second element is a list of column types.
-  * The third element is a data set.
+* **Return**: a `dataframe` containing the query result.
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters
   * `select` (type = string): A SQL query returning values, i.e. a SELECT query. The selection query can be a parametric query (i.e. it can contain question marks).
@@ -140,14 +123,14 @@ The action creates a connection to a DBMS and executes the select statement. If 
 
 ```
 map <string, string>   PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
-list<list> t <- select(PARAMS, "SELECT * FROM points ;");
+dataframe t <- select(PARAMS, "SELECT * FROM points;");
 ```
 
 **Example**: select data from table point with question marks from table points.
 
 ```
 map <string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
-list<list> t <- select(params: PARAMS, 
+dataframe t <- select(params: PARAMS,
                        select: "SELECT temp_min FROM points where (day>? and day<?);",
                        values: [10,20] );
 ```
@@ -194,14 +177,13 @@ int n <- insert (params: PARAMS,
 
 **Syntax**:
 
-> _**executeUpdate** (param: map<string,string>, updateComm:  string, columns: list<string>, values: list)_
-The action executeUpdate executes an update command (create/insert/delete/drop) by using the current database connection of the agent. If the database connection or the update command fails then it throws a GamaRuntimeException. Otherwise, it returns an integer value.
+> _**executeUpdate** (params: map<string,string>, updateComm: string, values: list)_
+With `SQLSKILL`, the action opens a connection, runs the update statement and closes the connection. It throws a `GamaRuntimeException` if the connection or statement fails.
 
 * **Return**: int. It returns a number of records affected by the SQL query.
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters,
   * `updateComm` (type = string): SQL query string. It may be one of the SQL commands: _create_, _update_, _delete_ and _drop_ with or without question marks.
-  * `columns` (type=list<string>):  list of column names of the table.
   * `values` (type=list): list of values that are used to replace question marks if appropriate. This is an optional parameter.
 * **Exceptions**: _GamaRuntimeException_
 
@@ -242,7 +224,7 @@ do executeUpdate (params: PARAMS, updateComm: "DROP TABLE registration");
 
 ## AgentDB
 
-`AgentBD` is a built-in species, which supports behaviors that look like actions in `SQLSKILL` but differs in that it uses only one connection for several actions. It means that `AgentDB` creates a connection to the database and keeps that connection open for its later operations.
+`AgentDB` is an abstract species that provides database actions. Call `connect` explicitly to open a connection; later actions reuse it until `close` is called or connection parameters are changed.
 
 ### Define a species that is an inheritance of `AgentDB`
 
@@ -259,9 +241,9 @@ species agtDB parent: AgentDB {
 **Syntax**:
 
 > _**connect** (params: map<string,string>)_
-This action makes a connection to the database. If a connection is established then it will assign the connection object into a built-in attribute of the species (conn) otherwise it throws a GamaRuntimeException.
+This action opens a database connection. It throws a `GamaRuntimeException` if the connection cannot be established.
 
-* **Return**: connection
+* **Return**: `null` on success
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters
 * **Exceptions**: GamaRuntimeException
@@ -286,14 +268,12 @@ ask agtDB {
 
 **Syntax**:
 
-> _**isConnected** (params: map<string,string>)_
+> _**isConnected**_
 This action checks if an agent is connected to a database.
 
-* **Return**: Boolean.  If the agent is connected to a database then isConnected returns true; otherwise it returns false.
-* **Arguments**:
-  * `params` (type = map<string,string>): map containing the connection parameters
+* **Return**: Boolean. Returns `true` if the agent is connected, otherwise `false`.
 
-**Example**: Check whether the agents agtDB are connected.
+**Example**: Check whether the agents in `agtDB` are connected.
 
 ```
 ask agtDB {
@@ -391,7 +371,7 @@ ask agtDB {
 	            values: [101, 'Mr', 'Mme', 45];
    
    //select
-   list<list> t <- self.select("SELECT * FROM registration;");
+   dataframe t <- self.select("SELECT * FROM registration;");
     
    //update 
    int n <- self.executeUpdate(updateComm: "UPDATE registration SET age = 30 WHERE id IN (100, 101)");

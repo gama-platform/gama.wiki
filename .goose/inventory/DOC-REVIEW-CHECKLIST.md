@@ -113,9 +113,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | a faire |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
-| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 15 | 0 | 0 | - | a faire |
-| 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 3 | 0 | 0 | - | a faire |
-| 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | - | a faire |
+| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 15 | 0 | 0 | - | partiel |
+| 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 3 | 0 | 0 | - | partiel |
+| 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | - | partiel |
 | 97 | `Tutorials/Recipes/UsingDataframes.md` | page | 0 | 0 | 0 | - | a faire |
 | 98 | `Tutorials/Recipes/UsingDrivingSkill.md` | page | 2 | 0 | 0 | - | a faire |
 | 99 | `Tutorials/Recipes/UsingFIPAACL.md` | page | 0 | 0 | 0 | Plugin models | a faire |

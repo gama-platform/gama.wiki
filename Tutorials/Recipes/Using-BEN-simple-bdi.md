@@ -4,9 +4,7 @@
 
 BEN (Behavior with Emotions and Norms) is an agent architecture providing social agents with cognition, emotions, emotional contagion, personality, social relations, and norms. This work has been done during the Ph.D. of Mathieu Bourgais, funded by the ANR ACTEUR.
 
-The BEN architecture is accessible in GAMA through the use of the `simple_bdi` architecture when defining agents. This page indicates the theoretical running of BEN as well as the practical way it has been implemented in GAMA.
-
-This page features all the descriptions for the running of the BEN architecture. This page is updated with the version of BEN implemented in GAMA. To get more details on its implementation in GAMA, see [operators related to BDI](OperatorsAA#bdi), [BDI tutorial](BDIAgents) or [BDI built-in architecture reference](BuiltInArchitectures#simple_bdi).
+GAMA provides the `simple_bdi` control architecture for agents that use belief, desire and intention states, with additional facilities for emotions, social relations and norms. This page introduces the BEN design and its relation to that implementation. For GAML syntax and operator details, see [operators related to BDI](OperatorsAA#bdi), the [BDI tutorial](BDIAgents) and the [built-in architecture reference](BuiltInArchitectures#simple_bdi).
 
 ## The BEN architecture
 
@@ -14,7 +12,7 @@ The BEN Architecture used by agents to make a decision at each time step is repr
 
 ![Architecture of the BEN architecture.](resources/images/recipes/BEN2019Angl.png)
 
-Each social agent has its own instance of the BEN architecture to make a decision. The architecture is composed of 4 main parts connected to the agent's knowledge bases, seated on the agent's personnality. Each part is made up of processes that are automatically computed (in blue) or which need to be manually defined by the modeler (in pink). Some of these processes are mandatory (in solid line) and some others are optional (in dotted line). This modularity enables each modeler to only use components that seem pertinent to the studied situation without creating heavy and useless computations.
+Each social agent has its own instance of the BEN architecture to make a decision. The architecture is composed of 4 main parts connected to the agent's knowledge bases, seated on the agent's personnality. Each part is made up of processes that are automaticly computed (in blue) or which need to be manually defined by the modeler (in pink). Some of these processes are mandatory (in solid line) and some others are optional (in dotted line). This modularity enables each modeler to only use components that seem pertinent to the studied situation without creating heavy and useless computations.
 
 The Activity diagram bellow shows the order in which each module and each process is activated. The rest of this page explains in details how each process from each module works and what is the difference between the theoretical architecture and its implementation.
 
@@ -35,7 +33,7 @@ predicate a <- new_predicate("test");
 predicate b <- new_predicate("test",["value1"::10]);
 predicate c <- new_predicate("test",agentBob);
 predicate d <- new_predicate("test",false);
-predicate e <- new_predicate("test",agenBob,false);
+predicate e <- new_predicate("test", ["value1"::10], false, agentBob);
 ```
 
 ### Cognitive mental states
@@ -61,12 +59,12 @@ The cognitive part of BEN is based on the BDI paradigm (Bratman, 1987) in which 
 In GAML, mental states are manipulated thanks to add, remove and get actions related to each modality: **`add_belief`**, **`remove_belief`**, **`get_belief`**, **`add_desire`**, **`remove_desire`** ...
 Then, operators enables to acces or modify each attribute of a given mental state: **`get_predicate`**, **`set_predicate`**, **`get_strength`**, **`set_strength`**, **`get_lifetime`**, **`set_lifetime`**, etc.
 
-Below is an exemple of code in GAML concerning cognitive mental states:
+Below is an example of code in GAML concerning cognitive mental states:
 
 ```
 reflex testCognition{
     predicate a <- new_predicate("test");
-    do add_belief(a,strength1,lifetime1);
+    do add_belief(a, 1.0, 5);
     mental_state b <- get_uncertainty(a);
     int c <- get_lifetime(b);
 }
@@ -87,13 +85,13 @@ An emotion with any intensity and any decay is represented by **Em<sub>i</sub>(P
 
 In GAML, emotions are manipulated thanks to **`add_emotion`**, **`remove_emotion`** and **`get_emotion`** actions and attributes of an emotion are manipulated with set and get operators (**`set_intensity`**, **`set_about`**, **`set_decay`**, **`set_agent_cause`**, **`get_intensity`**, **`get_about`**, **`get_decay`**, **`get_agent_cause`**).
 
-Below is an exemple of code in GAML concerning emotions:
+Below is an example of code in GAML concerning emotions:
 
 ```
 reflex testEmotion{
     predicate a <- new_predicate("test");
     do add_emotion(new_emotion("hope",a));
-    do add_emotion(new_emotion("joy",intesity1,a, decay1));
+    do add_emotion(new_emotion("joy", 0.8, a, 0.1));
     float c <- get_intensity(get_emotion(new_emotion("joy",a)));
 }
 ```
@@ -107,13 +105,13 @@ As people create social relations when living with other people and change their
 * **D**: a real value between -1 and 1 representing the degree of power exerted on the agent concerned by the link. A value of -1 indicates that agent _j_ is dominating, a value of 1 indicates that agent _j_ is dominated.
 * **S**: a real value between 0 and 1 representing the degree of solidarity with the agent concerned by the link. A value of 0 indicates that there is no solidarity with agent _j_, a value of 1 indicates a complete solidarity with agent _j_.
 * **F**: a real value between 0 and 1 representing the degree of familiarity with the agent concerned by the link. A value of 0 indicates that there is no familiarity with agent _j_, a value of 1 indicates a complete familiarity with agent _j_.
-* **T**: a real value between -1 and 1 representing the degree of trust with the agent _j_. A value of -1 indicates doubts about agent _j_ while a value of 1 indicates complete trust with agent _j_. The trust value does not evolve automatically in accordance with emotions.
+* **T**: a real value between -1 and 1 representing the degree of trust with the agent _j_. A value of -1 indicates doubts about agent _j_ while a value of 1 indicates complete trust with agent _j_. The trust value does not evolve automaticly in accordance with emotions.
 
 With this definition, a social relation is not necessarily symmetric, which means R<sub>i,j</sub>(L,D,S,F,T) is not equal by definition to R<sub>j,i</sub>(L,D,S,F,T). **L[R<sub>i,j</sub>]** stands for the liking value of the social relation between agent _i_ and agent _j_, **D[<sub>i,j</sub>]** stands for its dominance value, **S[R<sub>i,j</sub>]** for its solidarity value, **F[R<sub>i,j</sub>]** represents its familiarity value and **T[R<sub>i,j</sub>]** its trust value.
 
-In GAML, social relations are manipulated with add_social_link, remove_social_link and get_social_link actions. Each feature of a social link is accessible with set and gt operators (set_agent, get_agent, set_liking, get_liking, set_dominance, etc.)
+In GAML, social relations are manipulated with add_social_link, remove_social_link and get_social_link actions. Each feature of a social link is accessible with set and get operators (set_agent, get_agent, set_liking, get_liking, set_dominance, etc.)
 
-Below is an exemple of code to manipulates social relations in GAML:
+Below is an example of code to manipulates social relations in GAML:
 
 ```
 reflex testSocialRelations{
@@ -131,11 +129,11 @@ In the BEN architecture, this model is represented through a vector of five valu
 
 * **O**: represents the openness of someone. A value of 0 stands for someone narrow-minded, a value of 1 stands for someone open-minded.
 * **C**: represents the consciousness of someone. A value of 0 stands for someone impulsive, a value of 1 stands for someone who acts with preparations.
-* **E**: represents the extroversion of someone. A value of 0 stands for someone shy, a value of 1 stands for someone extrovert.
+* **E**: represents the extraversion of someone. A value of 0 stands for someone shy, a value of 1 stands for someone extraverted.
 * **A**: represents the agreeableness of someone. A value of 0 stands for someone hostile, a value of 1 stands for someone friendly.
 * **N**: represents the degree of control someone has on his/her emotions, called neurotism. A value of 0 stands for someones neurotic, a value of 1 stands for someone calm.
 
-In GAML, these variables are build-in attributes of agents using the simple_bdi control architecture. They are called _openness_, _conscientiousness_, _extroversion_, _agreeableness_ and _neurotism_. To use this personality to automaticaly parametrize the other modules, a modeler needs to indicate it as shown in the GAML example below:
+In GAML, these variables are build-in attributes of agents using the simple_bdi control architecture. They are called _openness_, _conscientiousness_, _extraversion_, _agreeableness_ and _neurotism_. To use this personality to automatically set the other modules, a modeler needs to indicate it as shown in the GAML example below:
 
 ```
 species miner control:simple_bdi {
@@ -143,7 +141,7 @@ species miner control:simple_bdi {
     bool use_personality <- true;
     float openness <- 0.1;
     float conscientiousness <- 0.2;
-    float extroversion <- 0.3;
+    float extraversion <- 0.3;
     float agreeableness <- 0.4;
     float neurotism <- 0.5;
     ...
@@ -163,7 +161,7 @@ With the cognition, the agent has two parameters representing the probability to
 * Probability Keeping Plans = C<sup>1/2</sup>
 * Probability Keeping Intentions = C<sup>1/2</sup>
 
-For the emotional contagion, the process (presented later) requires charisma (Ch) and emotional receptivity (R) to be defined for each agent. In BEN, charisma is related to the capacity of expression, which is related to the extroversion of the OCEAN model, while the emotional receptivity is related to the capacity to control the emotions, which is expressed with the neurotism value of OCEAN.
+For the emotional contagion, the process (presented later) requires charisma (Ch) and emotional receptivity (R) to be defined for each agent. In BEN, charisma is related to the capacity of expression, which is related to the extraversion of the OCEAN model, while the emotional receptivity is related to the capacity to control the emotions, which is expressed with the neurotism value of OCEAN.
 
 * Ch = E
 * R = 1 - N
@@ -222,9 +220,9 @@ perceive target: fireArea in: 10{
 }
 ```
 
-The **emotional contagion** enables the agent to update its emotions according to the emotions of other agents perceived. The modeler has to indicate the emotion triggering the contagion, the emotion created in the perceiving agent and the threshold of this contagion; the charisma (Ch) and receptivity (R) values are automatically computed as explained previously. The contagion from agent _i_ to agent _j_ occurs only if _Ch<sub>i</sub> x R<sub>j</sub>_ is superior or equal to the threshold, which value is 0.25 by default. Then, the presence of the trigger emotion in the perceived agent is checked in order to create the emotion indicated.
+The **emotional contagion** enables the agent to update its emotions according to the emotions of other agents perceived. The modeler has to indicate the emotion triggering the contagion, the emotion created in the perceiving agent and the threshold of this contagion; the charisma (Ch) and receptivity (R) values are automaticly computed as explained previously. The contagion from agent _i_ to agent _j_ occurs only if _Ch<sub>i</sub> x R<sub>j</sub>_ is superior or equal to the threshold, which value is 0.25 by default. Then, the presence of the trigger emotion in the perceived agent is checked in order to create the emotion indicated.
 
-The intensity and decay value of the emotion acquired by contagion are automatically computed.
+The intensity and decay value of the emotion acquired by contagion are automaticly computed.
 
 * If Em<sub>j</sub>(P) already exists:
   * _I[Em<sub>j</sub>(P)] = I[Em<sub>j</sub>(P)] + I[Em<sub>i</sub>(P)] x Ch<sub>i</sub> x R<sub>j</sub>_
@@ -416,9 +414,9 @@ species miner control:simple_bdi {
 
 ### Social Engine
 
-When an agent already known is perceived (i.e. there is already a social link with it), the social relationship with this agent is updated automatically by BEN. This update is based on the work of (Ochs, 2009) and takes the agent's cognitive mental states and emotions into account. In this section, the **automatic update of each variable of a social link** R<sub>i,j</sub>(L,D,S,F,T) by the architecture is described in details; the trust variable of the link is however not updated automatically.
+When an agent already known is perceived (i.e. there is already a social link with it), the social relationship with this agent is updated automaticly by BEN. This update is based on the work of (Ochs, 2009) and takes the agent's cognitive mental states and emotions into account. In this section, the **automatic update of each variable of a social link** R<sub>i,j</sub>(L,D,S,F,T) by the architecture is described in details; the trust variable of the link is however not updated automaticly.
 
-* **Liking**: according to (Ortony, 1991), the degree of liking between two agents depends on the valence (positive or negative) of the emotions induced by the corresponding agent. In the emotional model of the architecture, _joy_ and _hope_ are considered as positive emotions (_satisfaction_ and _relief_ automatically raise _joy_ with the emotional engine) while _sadness_ and _fear_ are considered as negative emotions (_fear confirmed_ and _disappointment_ automatically raise _sadness_ with the emotional engine). So, if an agent _i_ has a positive (resp. negative) emotion caused by an agent _j_, this will increase (resp. decrease) the value of appreciation in the social link from _i_ concerning _j_.
+* **Liking**: according to (Ortony, 1991), the degree of liking between two agents depends on the valence (positive or negative) of the emotions induced by the corresponding agent. In the emotional model of the architecture, _joy_ and _hope_ are considered as positive emotions (_satisfaction_ and _relief_ automaticly raise _joy_ with the emotional engine) while _sadness_ and _fear_ are considered as negative emotions (_fear confirmed_ and _disappointment_ automaticly raise _sadness_ with the emotional engine). So, if an agent _i_ has a positive (resp. negative) emotion caused by an agent _j_, this will increase (resp. decrease) the value of appreciation in the social link from _i_ concerning _j_.
 
 Moreover, research has shown that the degree of liking is influenced by the solidarity value \cite{smith2014social}. This may be explained by the fact that people tend to appreciate people similar to them.
 
@@ -451,7 +449,7 @@ On top of that, negative emotions tend to decrease the value of solidarity betwe
 
 * F[R<sub>i,j</sub>]=F[R<sub>i,j</sub>] x (1+L[R<sub>i,j</sub>])
 
-The trust value is not evolving automatically in BEN, as there is no clear and automatic link with cognition or emotions. However, this value can evolve manually, especially with sanctions and rewards to social norms where the modeler can indicate a modification of the trust value during the enforcement process.
+The trust value is not evolving automaticly in BEN, as there is no clear and automatic link with cognition or emotions. However, this value can evolve manually, especially with sanctions and rewards to social norms where the modeler can indicate a modification of the trust value during the enforcement process.
 
 To use this automatic update of social relations, a modeler need to activate it as shown in the GAML example below:
 
@@ -602,15 +600,15 @@ species miner control: simple_bdi {
 
 ## Dynamic knowledge
 
-The final part of the architecture is used to create a temporal dynamic to the agent's behavior, useful in a simulation context. To do so, this module automatically degrades mental states and emotions and updates the status of each norm.
+The final part of the architecture is used to create a temporal dynamic to the agent's behavior, useful in a simulation context. To do so, this module automaticly degrades mental states and emotions and updates the status of each norm.
 
 The **degradation of mental states** consists of reducing their lifetime. When the lifetime is null, the mental state is removed from its base. The **degradation of emotions** consists of reducing the intensity of each emotion stored by its decay value. When the intensity of an emotion is null, the emotion is removed from the emotional base.
 
-In GAML, if a mental state has a lifetime value or if an emotion has an intensity and a decay value, this degradation process is done automatically.
+In GAML, if a mental state has a lifetime value or if an emotion has an intensity and a decay value, this degradation process is done automaticly.
 
 Finally, **the status of each norm is updated** to indicate if the norm was activated or not (if the context was right or wrong) and if it was violated or not (the norm was activated but the agent disobeyed it). Also, a norm can be violated for a certain time which is updated and if it becomes null, the norm is not violated anymore.
 
-These last steps enable the agent's behavior's components to automatically evolve through time, leading the agents to forget a piece of knowledge after a certain amount of time, creating dynamics in their behavior.
+These last steps enable the agent's behavior's components to automaticly evolve through time, leading the agents to forget a piece of knowledge after a certain amount of time, creating dynamics in their behavior.
 
 ## Conclusion
 

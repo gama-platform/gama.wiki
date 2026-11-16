@@ -12,9 +12,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 71 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 70 |
-| examined by a human or an agent | 163 |
-| still unchecked | 242 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 76 |
+| examined by a human or an agent | 166 |
+| still unchecked | 239 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -330,16 +330,16 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateBasicSpecies/connect_the_neighbors.png` | 574x567 | reshoot | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | `resources/images/manipulateBasicSpecies/green_and_red_species.png` | 568x568 | unchecked | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md |  |
 | `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | ok | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
-| `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
-| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
-| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | review | Tutorials/Recipes/ManipulateOSMDatas.md | The export interface is clearly captured but may have changed; verify current OpenStreetMap UI before keeping step-specific guidance. |
+| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | review | Tutorials/Recipes/ManipulateOSMDatas.md | The QGIS plugin dialog is sharp, but the displayed QuickOSM release is from 2022; verify current plugin UI before retaining exact install steps. |
+| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | Sharp capture, but it exposes a machine-specific workspace path; replace with a generic project path. |
 | `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
-| `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
-| `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
-| `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
+| `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The field setup text is visibly blurred at native size; replace with a sharp capture. |
+| `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The function code and controls are too soft to read reliably; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/12_creating_attribute_3.png` | 1919x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/13_check_and_save_modifications.png` | 1917x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/14_select_parks.png` | 1915x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
@@ -380,9 +380,9 @@ nobody has looked at the picture yet.
 | `resources/images/project/projects_moovhanoi.png` | 1314x773 | review | Community/Projects.md | Resolve the content decision before reuse. |
 | `resources/images/project/projects_simple.png` | 366x80 | ok | Community/Projects.md | Matches the documented content. |
 | `resources/images/project/projects_slam_b.png` | 439x300 | ok | Community/Projects.md | Matches the documented content. |
-| `resources/images/recipes/BEN2019Angl.png` | 962x812 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
-| `resources/images/recipes/BENactivity2019.png` | 366x508 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
-| `resources/images/recipes/BENcognitiveengine.png` | 609x641 | unchecked | Tutorials/Recipes/Using-BEN-simple-bdi.md |  |
+| `resources/images/recipes/BEN2019Angl.png` | 962x812 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Clear conceptual diagram with legible labels at the provided resolution. |
+| `resources/images/recipes/BENactivity2019.png` | 366x508 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Activity flow diagram is legible and its sequence is easy to follow. |
+| `resources/images/recipes/BENcognitiveengine.png` | 609x641 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Decision flow diagram is legible and supports the decision-process section. |
 | `resources/images/recipes/addition_matrix.png` | 1873x867 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/anisotropic_diffusion.png` | 2149x889 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/convolution.png` | 661x369 | unchecked | Tutorials/Recipes/Diffusion.md |  |
