@@ -27,12 +27,12 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 ┌──────────────────────────────┐     ┌──────────────────────────────────┐
 │      GAMA (Headless)         │     │          Python                  │
 │                              │     │                                  │
-│  forager_gym.gaml            │◄───►│  train_forager.py                │
+│  Continuous GAML model       │◄───►│  PPO training code              │
 │  ├─ Continuous world         │     │  ├─ Custom PyTorch PPO           │
 │  ├─ Obstacles (geometry)     │     │  ├─ ActorCritic neural network   │
 │  ├─ 8 ray-cast sensors       │     │  └─ Gymnasium interface          │
 │  └─ GymAgent bridge species  │     │                                  │
-│                              │     │  test_forager.py                 │
+│                              │     │  Policy evaluation code          │
 │     GAMA client connection   │     │  └─ Load policy + evaluate       │
 └──────────────────────────────┘     └──────────────────────────────────┘
 ```
