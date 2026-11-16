@@ -173,7 +173,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 151 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step6.md` | page | 0 | 0 | 0 | - | partiel |
 | 152 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md` | page | 2 | 0 | 0 | - | partiel |
 | 153 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step8.md` | page | 0 | 0 | 0 | - | partiel |
-| 154 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step9.md` | page | 0 | 0 | 0 | - | a faire |
+| 154 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step9.md` | page | 0 | 0 | 0 | - | fait |
 | 155 | `Tutorials/Tutorials/RoadTrafficModel.md` | page | 1 | 0 | 0 | - | partiel |
 | 156 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step1.md` | page | 0 | 0 | 0 | - | fait |
 | 157 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step2.md` | page | 0 | 0 | 0 | - | fait |

@@ -8,14 +8,16 @@ This step adds a reflex that pauses the current experiment when either populatio
 
 ## Model Definition
 
-We add a new reflex that stops the simulation if the number of preys or the number of predators is zero.
+The model derives each population count from its species, then calls `experiment.pause()` when either count reaches zero.
 
-```
+```gaml
 global {
-    ...
+    int nb_preys -> length(prey);
+    int nb_predators -> length(predator);
+
     reflex stop_simulation when: (nb_preys = 0) or (nb_predators = 0) {
         experiment.pause();
-    } 
+    }
 }
 ```
 
