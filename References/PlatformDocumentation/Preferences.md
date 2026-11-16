@@ -47,29 +47,29 @@ A JVM system property can set a preference for one launch. For example, `-Dpref_
 
 The **Interface** tab groups settings for startup, workspace handling, the console, simulations and theme. The controls include whether GAMA remembers its window size, which prompts appear when opening or updating workspaces, console limits, simulation colors and theme behavior.
 
-![The Interface tab with the Startup, Workspace, Console and Simulations groups.](resources/images/preferences/pref_interface_pane.png)
+![The Interface tab with startup, workspace and console preferences.](resources/images/preferences/pref_interface_pane.png)
 
 The **Theme** group is part of the Interface tab. It can follow the operating-system theme or use a selected light or dark theme. Custom theme backgrounds and theme selection require a restart.
 
-![Theme settings in the Interface tab.](resources/images/preferences/pref_theme_pane.png)
+![Theme and background controls in the Interface tab.](resources/images/preferences/pref_theme_pane.png)
 
 ## Editors
 
 The **Editors** tab contains options for saving editors, formatting on save, editor behavior when switching perspectives, validation timing and how experiment launch controls are displayed. Its syntax-highlighting groups let users choose a configuration and edit colors for light and dark themes.
 
-![The Editors tab with editing options and syntax-highlighting settings.](resources/images/preferences/pref_editors_pane.png)
+![The Editors tab with editing options and syntax-highlighting configuration.](resources/images/preferences/pref_editors_pane.png)
 
 ## Execution
 
 The **Execution** tab groups preferences for experiments, parameters, tests, memory, runtime errors and parallelism. The **Parameters** group includes **Display monitors in the parameters view**; when enabled, monitors appear in the Parameters view. See [Inspectors and monitors](InspectorsAndMonitors) for the dedicated Monitors view and monitor controls.
 
-![The Execution tab with experiment, parameter, test, memory, runtime error and parallelism groups.](resources/images/preferences/pref_execution_pane.png)
+![The Execution tab with Experiments, Parameters and Tests groups.](resources/images/preferences/pref_execution_pane.png)
 
 ## Displays
 
 The **Displays** tab contains default settings for display layouts and rendering, charts, agent appearance and OpenGL displays. A display can also override some defaults through its GAML declaration or its own controls.
 
-![The Displays tab with presentation, chart, rendering and OpenGL settings.](resources/images/preferences/pref_displays_pane.png)
+![The Displays tab with presentation and chart settings.](resources/images/preferences/pref_displays_pane.png)
 
 ## Network
 

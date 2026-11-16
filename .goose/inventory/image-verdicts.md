@@ -150,12 +150,12 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/installationAndLaunching/pref_open_support_menu.png | ok | Support menu with Preferences on Linux and Windows |
 | resources/images/preferences/pref_open_support_menu.png | ok | Support menu with Preferences on Linux and Windows |
 | resources/images/platformDocumentation/views_show_view_submenu.png | ok | Views menu with Show View submenu, Interactive console and Other... visible; shortcut applies to Windows |
-| resources/images/preferences/pref_interface_pane.png | ok | Interface tab with Startup, Workspace, Console and Simulations groups |
-| resources/images/preferences/pref_theme_pane.png | ok | Theme group within the Interface tab |
-| resources/images/preferences/pref_editors_pane.png | ok | Editors tab with options, edition and syntax highlighting |
-| resources/images/preferences/pref_execution_pane.png | ok | Execution tab with experiment, parameter, test, memory, runtime error and parallelism groups |
-| resources/images/preferences/pref_displays_pane.png | ok | Displays tab with presentation, chart, rendering and OpenGL groups |
+| resources/images/preferences/pref_interface_pane.png | ok | Interface tab with startup, workspace and console settings |
+| resources/images/preferences/pref_theme_pane.png | ok | Theme and background controls in the Interface tab |
+| resources/images/preferences/pref_editors_pane.png | ok | Editors tab with editing options and syntax-highlighting configuration |
+| resources/images/preferences/pref_execution_pane.png | ok | Execution tab with Experiments, Parameters and Tests groups |
+| resources/images/preferences/pref_displays_pane.png | ok | Displays tab with presentation and chart settings |
 | resources/images/preferences/pref_network_pane.png | ok | Network tab with server mode, web access and HTTP connections |
-| resources/images/preferences/pref_data_and_operators_pane.png | ok | Data and Operators tab with random generation, GIS, CSV, JSON, spatial queries, file I/O and dates |
+| resources/images/preferences/pref_data_and_operators_pane.png | ok | Data and Operators tab with random-number generation, GIS and CSV settings |
 | resources/images/platformDocumentation/gama_app_menu_macos.png | reshoot | macOS Settings menu crop is 125x148; capture at native Retina resolution for readable labels |
 | resources/images/installationAndLaunching/install_gama_extensions_menu.png | ok | Support > Install GAMA extensions menu with categories and AI extension choices |

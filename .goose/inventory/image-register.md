@@ -257,17 +257,17 @@ nobody has looked at the picture yet.
 | `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | reshoot | References/PlatformDocumentation/Preferences.md | macOS Settings menu crop is 125x148; capture at native Retina resolution for readable labels |
 | `resources/images/platformDocumentation/views_show_view_submenu.png` | 660x305 | ok | InteractiveConsole.md | Views menu with Show View submenu, Interactive console and Other... visible; shortcut applies to Windows |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_data_and_operators_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Data and Operators tab with random generation, GIS, CSV, JSON, spatial queries, file I/O and dates |
+| `resources/images/preferences/pref_data_and_operators_pane.png` | 1220x640 | ok | References/PlatformDocumentation/Preferences.md | Data and Operators tab with random-number generation, GIS and CSV settings |
 | `resources/images/preferences/pref_dialog_buttons.png` | 320x25 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_displays_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Displays tab with presentation, chart, rendering and OpenGL groups |
-| `resources/images/preferences/pref_editors_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Editors tab with options, edition and syntax highlighting |
-| `resources/images/preferences/pref_execution_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Execution tab with experiment, parameter, test, memory, runtime error and parallelism groups |
-| `resources/images/preferences/pref_interface_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Interface tab with Startup, Workspace, Console and Simulations groups |
+| `resources/images/preferences/pref_displays_pane.png` | 1220x625 | ok | References/PlatformDocumentation/Preferences.md | Displays tab with presentation and chart settings |
+| `resources/images/preferences/pref_editors_pane.png` | 1220x670 | ok | References/PlatformDocumentation/Preferences.md | Editors tab with editing options and syntax-highlighting configuration |
+| `resources/images/preferences/pref_execution_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Execution tab with Experiments, Parameters and Tests groups |
+| `resources/images/preferences/pref_interface_pane.png` | 1220x650 | ok | References/PlatformDocumentation/Preferences.md | Interface tab with startup, workspace and console settings |
 | `resources/images/preferences/pref_network_pane.png` | 630x700 | ok | References/PlatformDocumentation/Preferences.md | Network tab with server mode, web access and HTTP connections |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
 | `resources/images/preferences/pref_open_support_menu.png` | 340x282 | ok | References/PlatformDocumentation/Preferences.md | Support menu with Preferences on Linux and Windows |
 | `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_theme_pane.png` | 2354x150 | ok | References/PlatformDocumentation/Preferences.md | Theme group within the Interface tab |
+| `resources/images/preferences/pref_theme_pane.png` | 1200x150 | ok | References/PlatformDocumentation/Preferences.md | Theme and background controls in the Interface tab |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | unchecked | Community/Projects.md |  |
 | `resources/images/project/GENSTAR_poc.png` | 1792x1139 | review | Community/Projects.md | macOS, genstar plugin of an external team: re-shoot or ask the authors |
 | `resources/images/project/HKA_visual.JPG` | 4608x2592 | unchecked | Community/Projects.md |  |
