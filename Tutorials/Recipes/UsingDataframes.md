@@ -2,9 +2,9 @@
 
 ## Introduction
 
-GAMA 2026-11 introduces the `dataframe` type: a tabular data structure with named columns, similar to a dataframe in R or pandas. It is designed for loading, transforming, and saving tabular data - CSV or Excel files, SQL query results, or data built directly in GAML - without having to juggle lists of lists.
+The `dataframe` type stores tabular data in named columns. It can be loaded from files or database queries, transformed with dataframe operators, or created in GAML.
 
-A dataframe is a value like any other: it can be stored in an attribute, passed to actions, and displayed with `write`.
+A dataframe can be stored in a variable, passed to actions and displayed with `write`.
 
 ## Creating a dataframe
 
@@ -15,38 +15,42 @@ dataframe df <- dataframe_with(["name", "age"], [["Alice", 30], ["Bob", 25]]);
 write pretty_print(df);
 ```
 
-You can also cast a compatible value (e.g. a matrix or a map of columns) with the `dataframe` casting operator:
+The `dataframe` cast also accepts compatible lists or maps. For a list of rows, the first row supplies the column names:
 
 ```
-dataframe df2 <- dataframe(my_matrix);
+dataframe df2 <- dataframe([["name", "age"], ["Alice", 30], ["Bob", 25]]);
 ```
 
 ## Loading and saving files
 
-The `dataframe_file` constructor reads a dataframe from a file; the format is deduced from the extension (`csv`, `tsv`, `json`, `xlsx`, `parquet`, `avro`):
+The `dataframe_file` constructor reads a dataframe from a file. The format is determined by the extension: CSV, TSV, JSON, XLSX, Parquet or Avro.
 
 ```
 dataframe cities <- dataframe(dataframe_file("../includes/cities.csv"));
 ```
 
-Use `is_dataframe(a_file)` to test whether a file can be read as a dataframe.
+To save a dataframe, use the `save` statement with an output path and format:
+
+```
+save cities to: "../results/cities.parquet" format: "parquet";
+```
 
 ## Inspecting a dataframe
 
 * `pretty_print(df)` returns a readable, aligned string representation of the dataframe (an extended form takes maximum row/column/width limits: `pretty_print(df, max_rows, max_cols, max_width)`).
 * `cell(df, row_index, "column")` returns the value at the given row index and column name.
-* `df row_at i` and `df column_at j` return a single row or column as a list.
+* `df row_at i` and `df column_at j` return a single row or column as a list. Row and column indices start at 0.
 * `rows_list(df)` and `columns_list(df)` return all rows (or columns) as a list of lists.
 
 ## Transforming a dataframe
 
-All transformation operators return a **new** dataframe and leave the original untouched.
+The operators listed below return a new dataframe and leave the original unchanged.
 
 * `df select_columns ["name", "age"]` keeps only the given columns.
 * `filter(df, "column", value)` keeps only the rows where the column equals the value.
 * `df iloc [0, 2, 4]` keeps only the rows at the given indices (`df iloc 0` returns a single row as a list).
 * `add_column(df, "new_col", default_value)` adds a column filled with a default value.
-* `df remove_empty "column"` removes the rows with an empty value in the column.
+* `df remove_empty "column"` removes rows where the column is empty or `nil`.
 * `df1 + df2` concatenates two dataframes.
 * `join(df1, df2, "key")` inner-joins two dataframes on a common key column. Variants accept a list of key columns and an explicit join type: `join(df1, df2, ["key1", "key2"], "left")` - one of `"inner"` (default), `"left"`, `"right"` or `"full"`.
 * `pivot(df, "index_col", "pivot_col", "value_col")` pivots the dataframe: the index column becomes row labels, the pivot column values become new column names, and the value column provides the cell values.
