@@ -1,10 +1,10 @@
 [//]: # (keyword|concept_architecture)
 # Control Architectures
 
-GAMA allows the modeler to attach built-in control architecture to agents.
+GAML lets a species use a built-in control architecture to organize its behavior.
 
 [//]: # (keyword|concept_behavior)
-These control architectures will give the possibility to the modeler to use for a species a specific control architecture in addition to the [common behavior structure](DefiningActionsAndBehaviors#Behaviour). Note that only one control architecture can be used per species.
+These architectures supplement the [common behavior structure](DefiningActionsAndBehaviors#behaviors). A species has one control architecture, selected with the `control` facet. Some architectures also run the species' reflexes; the sections below describe their execution order.
 
 The attachment of a control architecture to a species is done through the facets `control`.
 
@@ -34,13 +34,22 @@ An [exhaustive list of the architectures available with GAMA](BuiltInArchitectur
 
 **FSM (Finite State Machine)** is a finite state machine-based behavior model. During its life cycle, the agent can be in several states. At any given time step, it is in one single state. Such an agent needs to have one initial state (the state in which it will be at its initialization).
 
-At each time step, the agent will:
+At each simulation step, the agent runs its reflexes and then its current state. Within the state, GAMA:
 
 * first (only if he just entered in its current state) execute statement embedded in the `enter` statement,
-* then all the statements in the `state` statement,
-* it will evaluate the condition of each embedded `transition` statements. If one condition is fulfilled, the agent executes the embedded statements.
+* the other statements in the state,
+* the transitions in declaration order. The first transition whose condition is true is taken.
 
-An agent executes only one state at each step.
+An agent has one current state at a time. Only that state’s statements and transitions are evaluated during the step.
+
+The state diagram below shows the basic idea: conditional transitions move the agent between states.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Working: condition is true
+    Working --> Idle: condition is true
+```
 
 ### Declaration
 
@@ -109,7 +118,7 @@ species dummy control: fsm {
 }
 ```
 
-The dummy agents start at _state1_. At each simulation step, they have a probability of 0.5 to change their state to _state2_. If they do not change their state to _state2_, they have a probability of 0.2 to change their state to _state3_. In _state2_, at each simulation step, they have a probability of 0.5 to change their state to _state1_. At last, in _step3_, at each simulation step, they have a probability of 0.5 to change their state to _state1_. If they do not change their state to _state1_, they have a probability of 0.2 to change their state to _state2_.
+The dummy agents start at _state1_. At each simulation step, they have a probability of 0.5 to change their state to _state2_. If they do not change their state to _state2_, they have a probability of 0.2 to change their state to _state3_. In _state2_, at each simulation step, they have a probability of 0.5 to change their state to _state1_. In _state3_, at each simulation step, they have a probability of 0.5 to change their state to _state1_. If they do not change their state to _state1_, they have a probability of 0.2 to change their state to _state2_.
 
 Here a possible result that can be obtained with one dummy agent:
 
@@ -190,7 +199,7 @@ species dummy control: weighted_tasks {
 }
 ```
 
-As the **weighted\_tasks** control architecture was chosen, at each simulation step, the dummy agents execute only the task with the highest behavior. Thus,  when _cycle modulo 3_ is higher to 2, task1 is executed; when _cycle modulo 3_ is lower than 2, task2 is executed. In case when _cycle modulo 3_ is equal 2 (at cycle 2, 5, ...), the only the first task defined (here task1) is executed.
+As the **weighted\_tasks** control architecture was chosen, at each simulation step, the dummy agents execute only the task with the highest weight. Here, `task1` has weight `cycle mod 3` and `task2` has weight `2`. At cycles where `cycle mod 3` is `0` or `1`, `task2` has the greater weight. When it is `2` (cycles 2, 5, ...), the weights are equal, so the first declared task, `task1`, is selected.
 
 Here the result obtained with one dummy agent:
 ```
@@ -295,12 +304,11 @@ species user control: user_only {
 }
 ```
 
-If the control chosen is `user_first`, it means that the user-controlled panel is opened first, and then the agent has a chance to run its "own" behaviors (reflexes, essentially, or "init" in the case of a "user\_init" panel).
-If the control chosen is `user_last`, it is the contrary.
+With `user_first`, the user-control state is executed before the agent's reflexes. With `user_last`, reflexes run first and the user-control state runs afterward. `user_only` runs the user-control state without running the agent's reflexes.
 
 ### Additional attribute
 
-Each agent provided with this architecture inherits a boolean attribute called `user_controlled`. If this attribute becomes false, no panels will be displayed and the agent will run "normally" unless its species is defined with a `user_only` control.
+Agents using these architectures have a boolean `user_controlled` attribute. When it is false, the user-control state is not executed. Reflexes still run with `user_first` and `user_last`; `user_only` does not run reflexes.
 
 ### `user_panel`
 

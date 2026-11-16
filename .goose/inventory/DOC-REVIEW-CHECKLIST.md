@@ -99,8 +99,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 77 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/Inheritance.md` | page | 0 | 0 | 0 | - | fait |
 | 78 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/InteractionBetweenAgents.md` | page | 1 | 0 | 0 | - | partiel |
 | 79 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/RegularSpecies.md` | page | 0 | 0 | 0 | - | fait |
-| 80 | `Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md` | page | 2 | 0 | 0 | Modeling/ | a faire |
-| 81 | `Tutorials/LearnGAMLStepByStep/MultiParadigmModeling/ControlArchitecture.md` | page | 0 | 0 | 0 | - | a faire |
+| 80 | `Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md` | page | 1 | 0 | 0 | Modeling/ | fait |
+| 81 | `Tutorials/LearnGAMLStepByStep/MultiParadigmModeling/ControlArchitecture.md` | page | 0 | 0 | 0 | - | partiel |
 | 82 | `Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md` | page | 5 | 0 | 0 | Models library | a faire |
 | 83 | `Tutorials/LearnGAMLStepByStep/OptimizingModels/RuntimeConcepts.md` | page | 0 | 0 | 0 | - | a faire |
 | 84 | `Tutorials/LearnGAMLStepByStep/OptimizingModelsSection.md` | page | 0 | 0 | 0 | - | a faire |

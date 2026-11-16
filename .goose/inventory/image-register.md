@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 406 |
-| images referenced by a page | 335 |
+| images on disk | 405 |
+| images referenced by a page | 334 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 71 |
 | SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 67 |
-| examined by a human or an agent | 155 |
-| still unchecked | 251 |
+| examined by a human or an agent | 156 |
+| still unchecked | 249 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -350,9 +350,8 @@ nobody has looked at the picture yet.
 | `resources/images/multiParadigmModeling/SIR-equations.png` | 1566x720 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-result.png` | 1362x462 | unchecked | DifferentialEquations.md |  |
 | `resources/images/multiParadigmModeling/SIR-results-step-influence.png` | 2348x1742 | unchecked | DifferentialEquations.md |  |
-| `resources/images/multiParadigmModeling/equation.png` | 1524x638 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
+| `resources/images/multiParadigmModeling/equation.png` | 1524x638 | ok | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md | Legible 1524x638 SIR trajectory plot; supports the link to the differential-equation example. |
 | `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | ok | DifferentialEquations.md | Matches the documented content. |
-| `resources/images/multiParadigmModeling/fsm.png` | 850x495 | unchecked | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md |  |
 | `resources/images/optimizingModels/aggregation_methods_duration.png` | 481x289 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
 | `resources/images/optimizingModels/concatenation_durations.png` | 538x379 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
 | `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
