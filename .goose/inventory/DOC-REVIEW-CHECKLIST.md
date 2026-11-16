@@ -41,9 +41,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait |
 | 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait |
 | 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait |
-| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 21 | 0 | 0 | Syntax errors view | partiel |
-| 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 15 | 0 | 0 | - | partiel |
-| 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel |
+| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 10 | 13 | 0 | old editor captures | partiel |
+| 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 0 | 6 | 0 | old editor captures | partiel |
+| 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 0 | 5 | 0 | old validation captures | partiel |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Legacy/Plugin models | partiel |
@@ -259,77 +259,3 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 234 | `Writing_Tests.md` | page | 1 | 0 | 0 | - | a faire |
 | 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |
 | 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | a faire |
-
-
-- 2026-11-12 (regles de statut) : **une page n'est pas « faite » tant qu'une illustration qu'elle doit est
-  absente ou tirée d'une autre génération de l'interface.** Les lignes 27, 29, 30, 31 passent donc de « fait »
-  a « partiel » : le texte a ete revu et corrige (et le reste acquis), mais les captures manquent. Le mot
-  « fait » est reserve aux pages dont chaque affirmation d'interface est a la fois verifiee et illustree.
-- 2026-11-12 (environnement de capture, seconde machine) : l'ordinateur est un MacBook Air M2 (16 Go) sous
-  macOS. Etat reel des permissions, mesure et non suppose :
-  * `hcu__GUI` **capture** (screen recording accordee au fournisseur) mais renvoie uniquement des metadonnees
-    JSON a travers `execute_javascript` - l'image n'arrive pas jusqu'au modele, et aucun fichier n'est ecrit
-    sur le disque (`find` sur /tmp, /var/folders, caches : rien). Sans fichier, `read_image` ne peut rien lire.
-  * `hcu__GUI` **input** est refuse avant emission : `permission_denied`, « event-posting permission is
-    required ». `hcu__AX` est refuse : « Accessibility permission is unavailable ». Donc ni lecture de l'arbre,
-    ni clic : **impossible de piloter l'interface, et impossible de voir ce qu'on capture.**
-  * `screencapture -x` depuis le shell echoue : « could not create image from display ».
-  * Le shell tourne sous `Goose.app` **transloque** (`/private/var/folders/.../T/AppTranslocation/<hash>/d/Goose.app`) :
-    le chemin change a chaque lancement, donc les permissions TCC accordees a l'app ne le suivent pas.
-    **Correctif attendu du proprietaire de la machine : deplacer Goose.app dans /Applications (le sortir de
-    ~/Downloads), le relancer, puis accorder a la fois Accessibilite et Capture d'ecran a cette app.** Sans
-    cela, aucun lot de captures n'est realisable sur ce poste, et les lignes « partiel » ci-dessus restent
-    ouvertes.
-  * En attendant : `Gama.app` est installe (2026.11.0), il demarre (le processus monte, les FLAG s'affichent)
-    et se laisse fermer ; lancer sans `-data` (l'ini produit contient deja `-data @noDefault`).
-
-## Journal
-
-- 2026-11-11 : revue de `EditingModels.md`, `WorkspaceProjectsAndModels.md`, `RunningExperiments.md`,
-  `GamlReference.md`, `Home.md`, `UsingGamaFlags.md`, `Ensure-model-reproducibility.md`. Validateurs : 0 lien
-  casse, 0 image manquante, `docs.py check` a 1 erreur (preexistante, page generee `Operators.md` ambigu).
-  Fait marquant : la section headless de `RunningExperiments.md` documentait des options `-c/-t/-hpc/-v`
-  qui n'existent pas dans `gama-headless.bat` (seuls `-m` et `-ws` sont parses) ; `UsingGamaFlags.md`
-  omettait trois drapeaux sur sept ; `Ensure-model-reproducibility.md` donnait un exemple qui
-  contredisait son propre conseil (`pref_parallel_simulations <- true` au lieu de `false`).
-- 2026-11-11 (suite) : `PlatformAgent.md` **reecrite** : la page inventait huit actions GAML (`gama.preferences()`, `set_preference`, `open`, `play_package`, `run_tests`, `validate_workspace`, `validate_code`) qui n'existent pas ; ce sont les commandes socket du serveur headless (`ISocketCommand.java:54-114`). Provenance : ajoutee d'un bloc par `fa374e8`, et referencee dans `_Sidebar.md:35`.
-- `InstallingPlugins.md` : le chemin d'entree etait "Help > Install new plugins ..." alors qu'il n'y a pas de menu Help ; remplace par **Support > Install third-party extensions...** (avec Install GAMA extensions... et Manage extensions..., lu dans gama.ui.navigator/plugin.xml:32-98 et InstallExtensionsContribution.java:84) ; categorie `Plugin models` obsolete remplacee par les categories reelles + `Clean and update workspace...` ; titre "HeadlessiInstallation" repare ; diagramme `dropins/` dont les caracteres de dessin etaient degrades en mojibake, reecrit en ASCII (verifie : UTF-8 sans BOM, 0 caractere de remplacement).
-- `GamlEditorGeneralities.md` (partiel ->) : deux captures d'erreur publiees depuis l'application en reglages d'usine (ruban rouge "Error(s) detected", marque de gouttiere + message en ligne) ; legende de `general_view_model_with_error_explanations.png` corrigee (elle promettait la vue Validation, qui n'y apparait pas) ; la phrase sur les erreurs enregistrees precise desormais les colonnes de la vue Validation et le ruban. **Reste a verifier** : l'affirmation "le gutter rapporte deux ou plus erreurs (une sur l'instruction definissant le modele)" n'a pas pu etre confirmeee (un seul marque observe sur l'erreur `;` parasite) ; a retester sur un modele a accolade non fermee.
-- 2026-11-11 (seconde machine, macOS) : le poste de ce lot n'est pas celui du prompt de passation. Release installee
-  dans le dossier d'applications, code source de reference dans un checkout a cote du wiki, espace de captures dedie
-  hors depot. Deux consequences materialisees dans le skill (commit `00e7711`) : `references/windows-capture-notes.md`
-  devient `references/capture-notes.md` avec des noms de placeholders (`<GAMA_INSTALL>`, `<GAMA_LAUNCHER>`,
-  `<CAPTURE_WORKSPACE>`, `<CAPTURE_DISPLAY>`, `<RAW_CAPTURES>`) que chaque agent remplit pour sa machine, et
-  `screenshots.md` ne dit plus d'editer le magasin de preferences du systeme. Les deux commits de ce lot (skill et outil) ont ete consolides par le
-  mainteneur en `00e7711` a 17:34, qui ajoute aussi `/tmp` et `*.pyc` a `.gitignore` ; `3e69ea6` et
-  `506cc87` ne sont donc plus dans l'histoire de la branche. Le depot n'est **pas** en CRLF ici :
-  252 des 256 fichiers `*.md` suivis sont en LF pur, 4 sont mixtes, 0 en CRLF ; la regle vraie est « preserve the
-  file's current line endings » (`references/repository.md`), pas « ramener en CRLF ».
-- 2026-11-11 : **un oracle de compilation pour les exemples GAML des pages**, sans fenetre ni souris. La release
-  embarque une application headless ; en l'appelant en mode batch sur une experience `type: test`, `gama-headless.sh`
-  sort 0 quand le modele se compile, et non-zero sinon. **Rien de plus** : le 11 au soir, des sondes ont montre qu'une
-  `assert` fausse, une division par zero, un `write` et un `save` en chemin absolu dans un bloc `test` laissent tous
-  la sortie a 0, sans stdout ni fichier. La page `tools.md` porte desormais la portee exacte de l'outil ; les
-  affirmations comportementales d'une page ne peuvent pas s'appuyer sur ce test, seulement sur le code livre, les
-  references generees ou l'observation de l'application. `docs(VariablesAndAttributes)` (357aebb) a
-  ainsi ete verifie : les trois blocs de code de la page, extraits tels quels du Markdown, sont compiles (leur
-  comportement n'est pas observable par cette voie) ;
-  les affirmations negatives (variable temporaire inatteignable, attribut de macro-espece visible dans la
-  micro-espece, attribut `global` nommable depuis n'importe quelle espece) sont confirmees en placant l'expression
-  fautive dans une action **jamais appelee** - le modele est refuse a la compilation, donc pas a l'execution. Limite a
-  connaitre : le message d'echec est generique ("GAMA encountered an error and crashed"), la trace ne precise ni
-  fichier ni ligne ; l'oracle repond vrai/faux, pas pourquoi. Le detail de la methode est dans
-  `skills/gama-documentation/references/tools.md` ("Checking a fact against the installed release").
-- 2026-11-11 : **blocage des captures sur ce poste**. L'outil d'accessibilite (HCU `AX`) n'a pas la permission
-  d'accessibilite macOS : `apps`/`observe`/`act` echouent avec `Accessibility permission is unavailable`, donc aucun
-  libelle de menu ne peut etre lu, aucun element adressable, aucune capture verifiee par l'arbre. La capture d'ecran
-  seule (`GUI`) fonctionne. Conformement au skill, les pages qui exigent une route illustree restent en attente et
-  ne seront pas publiees avec une image non regardee. A signaler au mainteneur : accorder l'accessibilite au
-  fournisseur Computer Use puis le redemarrer debloque le lot de captures (`menuCommand_*`, `inspectMonitor_*`,
-  `batch_*`, `launch_*`, les vues Tests et Validation, et les 18 captures Eclipse de T5).
-- 2026-11-11 : `PlatformDocumentation.md` (457c4af). Decouverte d'environnement importante pour les lots de
-  liens : sur ce poste, le `python3` du PATH (build python.org 3.13) n'a pas de magasin de certificats, et
-  `externallinks.py --check` repond alors `unverified` / `CERTIFICATE_VERIFY_FAILED` pour **toutes** les URLs
-  HTTPS - ce qui ne veut pas dire qu'un lien est mort. Relance avec `/usr/bin/python3` ou
-  `/opt/homebrew/bin/python3` : les deux formes de `www.eclipse.org` repondent 200. La regle est ecrite dans
-  `skills/gama-documentation/references/external-links.md`.

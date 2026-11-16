@@ -41,8 +41,31 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | macOS, wsGamaRel_1.8 workspace |
 | resources/images/editingModels/global_view_model_with_local_history_menu.png | reshoot | macOS, wsGamaRel_1.8 workspace |
 | resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | reshoot | macOS, wsGamaRel_1.8 workspace |
-| resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | macOS, wsGamaRel_1.8 workspace |
-| resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | macOS /Users/ben, wsGamaRel_1.8 |
+| resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | Validation marker wording and layout are from an older interface. |
+| resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | Context menu labels and editor layout are outdated. |
+| resources/images/editingModels/general_new_project.png | reshoot | Project creation route is from an older interface. |
+| resources/images/editingModels/general_new_project2.png | reshoot | Project dialog is from an older interface. |
+| resources/images/editingModels/general_new_file.png | reshoot | File creation menu is from an older interface. |
+| resources/images/editingModels/general_new_model_file.png | reshoot | Model wizard is from an older interface. |
+| resources/images/editingModels/general_new_experiment_file.png | reshoot | Standalone experiment wizard is from an older interface. |
+| resources/images/editingModels/general_view_model.png | reshoot | Editor and workspace layout are outdated. |
+| resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Context menu is from an older interface. |
+| resources/images/editingModels/general_editor_preferences.png | reshoot | Editor preferences layout is outdated. |
+| resources/images/editingModels/editor_navigation_in_editor.png | reshoot | Toolbar labels and layout are from an older interface. |
+| resources/images/editingModels/editor_show_outline.png | reshoot | Outline view and workspace layout are outdated. |
+| resources/images/editingModels/editor_model_with_mini-map.png | reshoot | Navigation view and workspace layout are outdated. |
+| resources/images/editingModels/editor_options_presentation.png | missing | Capture the current Editor options menu with Presentation open. |
+| resources/images/editingModels/editor_context_menu.png | missing | Capture the current editor context menu with Toggle Comments, Format and Rename Element. |
+| resources/images/editingModels/editor_options_edition.png | missing | Capture the current Editor options menu with Edition open. |
+| resources/images/editingModels/validation_controls.png | missing | Capture validation controls in Editor options and the Validation view. |
+| resources/images/editingModels/validation_error.png | missing | Capture an editor error and its corresponding Validation entry. |
+| resources/images/editingModels/validation_imported_error.png | missing | Capture an imported-file error and its editor or Validation marker. |
+| resources/images/editingModels/validation_preferences_annotations.png | reshoot | Advanced annotation preferences are from an older interface. |
+| resources/images/editingModels/validation_action_clean.png | reshoot | Capture the current File menu command with its application context. |
+| resources/images/editingModels/general_view_model_side_by_side.png | reshoot | Multiple-editor layout is from an older interface. |
+| resources/images/editingModels/global_view_model_with_local_history_menu.png | reshoot | Local history route is from an older interface. |
+| resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | reshoot | Version comparison commands are from an older interface. |
+| resources/images/editingModels/global_view_model_with_local_history_side_by_side.png | reshoot | Version comparison layout is from an older interface. |
 | resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | macOS /Users/ben, "New Model.gaml" |
 | resources/images/tutorials/predator_prey_inspector.png | reshoot | macOS, msi.gama.models, Tutorials/Predator Prey |
 | resources/images/comodel/comodel_urban_traffic.png | reshoot | D:\GamaGitMars msi.gama.models, Features/Co-model Usage path |
