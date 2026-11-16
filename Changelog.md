@@ -513,12 +513,12 @@ Many existing models were simply **moved** to their new location and updated for
 
 | Model | Description |
 |---|---|
-| [SIR](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Tutorials/SIRAnalysis/models/SIR.gaml) | Basic SIR epidemic model. |
-| [SIR_Betad](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Tutorials/SIRAnalysis/models/SIR_Betad.gaml) | SIR with beta-distributed parameters (sensitivity). |
-| [SIR_LHS](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Tutorials/SIRAnalysis/models/SIR_LHS.gaml) | SIR with Latin Hypercube Sampling. |
-| [SIR_Morris](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Tutorials/SIRAnalysis/models/SIR_Morris.gaml) | SIR with Morris screening method. |
-| [SIR_Stochanalysis](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Tutorials/SIRAnalysis/models/SIR_Stochanalysis.gaml) | SIR with stochastic analysis. |
-| [SIR_sobol](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Tutorials/SIRAnalysis/models/SIR_sobol.gaml) | SIR with Sobol sensitivity indices. |
+| [SIR](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR.gaml) | Basic SIR epidemic model. |
+| [SIR_Betad](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Betad.gaml) | SIR with beta-distributed parameters (sensitivity). |
+| [SIR_LHS](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_LHS.gaml) | SIR with Latin Hypercube Sampling. |
+| [SIR_Morris](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Morris.gaml) | SIR with Morris screening method. |
+| [SIR_Stochanalysis](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Stochanalysis.gaml) | SIR with stochastic analysis. |
+| [SIR_sobol](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_sobol.gaml) | SIR with Sobol sensitivity indices. |
 
 #### Recipes folder (new `recipes/` directory)
 
