@@ -52,7 +52,7 @@ species nameOfSpecies {
 	// definition of your species attributes, actions, behaviors and aspects
 }
 ```
-Species can be declared at the top level after `global`, or nested inside it. For example, these two arrangements declare the same species hierarchy:
+Species can be declared at the model level or nested inside `global`. For example:
 ```
 global {
     // definition of global attributes, actions, behaviors
@@ -62,7 +62,8 @@ species A {...}
 
 species B {...}
 ```
-is completely equivalent to:
+
+A nested arrangement is also supported:
 ```
 global {
     // definition of [global attributes](GlobalSpecies#declaration), actions, behaviors
@@ -121,7 +122,7 @@ experiment test_experiment type:test autorun: true {
 }
 ```
 
-An experiment can use the facet `record:` to store simulation states so they can be restored with the experiment's backward controls (see [Save and restore simulations](Save-and-restore-simulations)). Batch experiments cannot be recorded:
+The `record:` facet stores simulation states for the experiment’s backward controls (see [Save and restore simulations](Save-and-restore-simulations)). It cannot be used with batch experiments:
 
 ```
 experiment recorded_experiment type:gui record: true {
@@ -131,7 +132,7 @@ experiment recorded_experiment type:gui record: true {
 }
 ```
 
-The value is a boolean expression evaluated by the simulations at each cycle, so the recording can be limited to specific conditions: `record: every(10 #cycles)` records one step out of ten. Batch experiments cannot be recorded.
+The value is a boolean expression evaluated by each simulation at every cycle, so recording can be conditional. For example, `record: every(10 #cycles)` records one step out of ten.
 
 ## Basic skeleton of a model
 
