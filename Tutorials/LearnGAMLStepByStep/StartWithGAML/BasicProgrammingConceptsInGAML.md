@@ -26,7 +26,7 @@ The operator for the affectation in GAML is `<-` (the operator `=` is used to te
 ```
 int integerVariable <- 3;
 float floatVariable <- 2.5;
-string stringVariable <- "test"; // you can also write simple ' : <- 'test'
+string stringVariable <- "test"; // single quotes are also accepted: 'test'
 bool booleanVariable <- true; // or false
 ```
 
@@ -39,7 +39,7 @@ model firstModel
 global {
     int integerVariable <- 3;
     float floatVariable <- 2.5;
-    string stringVariable <- "test"; // you can also write simple ' : <- 'test'
+    string stringVariable <- "test"; // single quotes are also accepted: 'test'
     bool booleanVariable <- true; // or false
     
     reflex writeDebug {
@@ -473,16 +473,16 @@ When you will implement your model, you will have to manipulate some random valu
 To get a random value in a range of value, use the operator [`rnd`](OperatorsNR#rnd). You can use this operator in many ways:
 
 ```
-int var0 <- rnd (2);    // var0 equals 0, 1 or 2
-float var1 <- rnd (1000) / 1000;    // var1 equals a float between 0 and 1 with a precision of 0.001
-float var2 <- rnd(3.4);     // var4 equals a random float between 0.0 and 3.4
-point var3 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0}, 1);    // var2 equals a point with x = 2.0, y equal to 2.0, 3.0 or 4.0 and z between 0.0 and 10.0 every 1.0
-float var4 <- rnd (2.0, 4.0, 0.5);  // var3 equals a float number between 2.0 and 4.0 every 0.5
-int var5 <- rnd (2, 4);     // var7 equals 2, 3 or 4
-int var6 <- rnd (2, 12, 4);     // var5 equals 2, 6 or 10
-point var7 <- rnd ({2.5,3, 0.0});   // var6 equals {x,y} with x in [0.0,2.0], y in [0.0,3.0], z = 0.0
-point var8 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0});   // var8 equals a point with x = 2.0, y between 2.0 and 4.0 and z between 0.0 and 10.0
-float var9 <- rnd (2.0, 4.0);   // var9 equals a float number between 2.0 and 4.0
+int var0 <- rnd(2); // var0 is 0, 1, or 2
+float var1 <- rnd(1000) / 1000; // var1 is between 0 and 1 in increments of 0.001
+float var2 <- rnd(3.4); // var2 is between 0.0 and 3.4
+point var3 <- rnd({2.0, 4.0}, {2.0, 5.0, 10.0}, 1); // x = 2.0, y = 2.0, 3.0, or 4.0; z is between 0.0 and 10.0 in increments of 1.0
+float var4 <- rnd(2.0, 4.0, 0.5); // var4 is between 2.0 and 4.0 in increments of 0.5
+int var5 <- rnd(2, 4); // var5 is 2, 3, or 4
+int var6 <- rnd(2, 12, 4); // var6 is 2, 6, or 10
+point var7 <- rnd({2.5, 3, 0.0}); // x is between 0.0 and 2.5, y between 0.0 and 3.0, and z is 0.0
+point var8 <- rnd({2.0, 4.0}, {2.0, 5.0, 10.0}); // x = 2.0, y is between 2.0 and 4.0, and z between 0.0 and 10.0
+float var9 <- rnd(2.0, 4.0); // var9 is between 2.0 and 4.0
 ```
 
 [//]: # (keyword|operator_flip)

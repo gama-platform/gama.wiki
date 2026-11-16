@@ -1,12 +1,6 @@
 # Organization of a model
 
-As already extensively detailed in the [introduction page](Introduction), defining a model in GAML amounts to defining a _model species_, which later allows to instantiate a _model agent_ (aka a _simulation_), which may or may not contain micro-species, and which can be flanked by _experiment plans_ in order to be simulated.
-
-This conceptual structure is respected in the definition of model files, which follows a similar pattern:
-
-1. Definition of the _global species_, preceded by a _header_, in order to represent the _model species_
-1. Definition of the different micro-species (either nested inside the _global species_ or at the same level)
-1. Definition of the different _experiment plans_ that target this model
+Most GAML model files contain a model declaration, a `global` section, one or more species declarations, and one or more experiments. The sections below explain these parts and the optional imports between them.
 
 ## Model Header (_model species_)
 
@@ -14,45 +8,33 @@ The header of a model file begins with the declaration of the name of the model.
 ```
 model name_of_the_model
 ```
-The name of the model is not necessarily the same as the name of the file. It must conform to the general rule for naming species, i.e. be a valid identifier (beginning with a letter, containing only letters, digits, and dashes). This name will be used for building the name of the model species, from which _simulations_ will be instantiated. For instance, the following declaration:
+The model name does not have to match the file name. It must be a valid GAML identifier: it starts with a letter, `_`, or `$`, and can then contain letters, digits, `_`, or `$`.
+
+For example:
 ```
 model dummy
 ```
-will internally create a species called `dummy_model`, child of the abstract species `model`, from which simulations (called `dummy_model0`, `dummy_model1`, etc.) will be instantiated.
+## Importing another model file
 
-## Import gaml file
+Optional `import` statements follow the model declaration. Each import names a GAML file and **does not** end with a semicolon.
 
-This declaration is followed by optional import statements that indicate which other models this model is importing. Import statements **do not** end with a semi-colon.
-
-Importing a model can take two forms. The first one, called _inheritance import_, is declared as follows:
+An import without an alias makes the imported declarations available to the current model:
 ```
 import "relative_path_to_a_model_file"
 import "relative_path_to_another_model_file"
 ```
-The second one, called _usage import_, is declared as follows:
+An import with an alias makes the imported model available by that name, for example when using it as a [co-model](Comodel):
 ```
 import "relative_path_to_a_model_file" as model_identifier
 ```
-When importing models using the first form, all the declarations of the model(s) imported will be merged with those of the current model (in the order with which the import statements are declared, i.e. the latest definitions of global attributes or behaviors superseding the previous ones).
-
-The second form is reserved for [using models as _micro-models_ of the current model](Comodel). This possibility is still experimental in the current version of GAMA.
-
-The last part of the _header_ is the definition of the [`global` species](GlobalSpecies), which is the actual definition of the _model species_ itself.
+The model's [`global` section](GlobalSpecies) declares model-wide attributes and behaviors:
 ```
 global {
     // Definition of [global attributes](GlobalSpecies#declaration), [actions and behaviors](DefiningActionsAndBehaviors)
 }
 ```
 
-Note that neither the imports nor the definition of `global` is mandatory. Only the `model` statement is.
-
-:::info
-
-While importing a model, every file is concatenated. Therefore, every variable will be processed from the gaml file where the experiment is located.
-
-This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you're starting and not the file you defined it.
-
-:::
+The `model` declaration is required. Imports and a `global` section are optional when the model does not need them.
 
 ## Species declarations
 
@@ -70,7 +52,7 @@ species nameOfSpecies {
 	// definition of your species attributes, actions, behaviors and aspects
 }
 ```
-Note that the possibility to define the species _after_ the `global` definition is actually a convenience: these species are micro-species of the model species and, hence, could be perfectly defined as nested species of `global`. For instance:
+Species can be declared at the top level after `global`, or nested inside it. For example, these two arrangements declare the same species hierarchy:
 ```
 global {
     // definition of global attributes, actions, behaviors
@@ -93,11 +75,11 @@ global {
 
 ## Experiment declarations
 
-Experiments are usually declared at the end of the file. They start with the keyword `experiment`. They contains the [simulation parameters](DefiningParameters), and the definition of the output (such as [displays](DefiningDisplaysGeneralities), [monitors or inspectors](DefiningMonitorsAndInspectors)). You can declare as many experiments as you want.
+Experiments are usually declared at the end of the file. They start with `experiment` and can define [parameters](DefiningParameters) and outputs such as [displays](DefiningDisplaysGeneralities), [monitors, and inspectors](DefiningMonitorsAndInspectors). A model can declare multiple experiments.
 
 ```
 experiment first_experiment {
-    // definition of parameters (intputs)
+    // definition of parameters (inputs)
 
     // definition of output
     output {...}

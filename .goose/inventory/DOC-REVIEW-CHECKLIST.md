@@ -105,8 +105,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 83 | `Tutorials/LearnGAMLStepByStep/OptimizingModels/RuntimeConcepts.md` | page | 0 | 0 | 0 | - | a faire |
 | 84 | `Tutorials/LearnGAMLStepByStep/OptimizingModelsSection.md` | page | 0 | 0 | 0 | - | a faire |
 | 85 | `Tutorials/LearnGAMLStepByStep/StartWithGAML.md` | page | 0 | 0 | 0 | - | a faire |
-| 86 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/BasicProgrammingConceptsInGAML.md` | page | 0 | 0 | 0 | - | a faire |
-| 87 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/ModelOrganization.md` | page | 0 | 0 | 0 | - | a faire |
+| 86 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/BasicProgrammingConceptsInGAML.md` | page | 0 | 0 | 0 | - | partiel |
+| 87 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/ModelOrganization.md` | page | 0 | 0 | 0 | - | partiel |
 | 88 | `Tutorials/Recipes.md` | page | 0 | 0 | 0 | - | a faire |
 | 89 | `Tutorials/Recipes/Comodel.md` | page | 6 | 0 | 0 | - | a faire |
 | 90 | `Tutorials/Recipes/Diffusion.md` | page | 17 | 0 | 0 | - | a faire |
