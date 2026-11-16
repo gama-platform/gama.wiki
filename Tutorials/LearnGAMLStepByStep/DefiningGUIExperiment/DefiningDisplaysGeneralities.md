@@ -30,9 +30,9 @@ display my_display title: "my_display" background: #red
 ```
 [//]: # (keyword|concept_refresh)
 
-* Use `refresh` if you want to refresh the display when a condition is true (to refresh your display every number of steps, use the operator `every`)
+* Use `refresh` to update the display only when a Boolean condition is true. For example, `every(10#cycle)` refreshes it every ten simulation cycles.
 ```
-display my_display title: "my_display" refresh:every(10)
+display my_display title: "my_display" refresh: every(10#cycle)
 ```
 
 * You can choose between two types of displays, by using the facet `type`:
@@ -43,10 +43,10 @@ display my_display title: "my_display" refresh:every(10)
 [//]: # (keyword|concept_autosave)
 [//]: # (keyword|concept_graphic)
 [//]: # (keyword|concept_graphic_unit)
-You can save the display on the disk, as a png file, in the folder name_of_model/models/snapshots, by using the facet `autosave`. This facet takes a boolean as argument (to allow or not to save each frame) or a point to define the size of your image (note that when no unit is provided, the unit is `#px` (pixel) ).
+The `autosave` facet saves display images. `true` uses a 500 × 500 resolution and a generated filename; a point sets the resolution, and a string sets the filename while keeping the default resolution. If the filename is constant, a later image can overwrite the previous one. Enabling `autosave: true` synchronizes all displays in the experiment.
 
 ```
-display my_display autosave: true type: 2d {}
+display my_display autosave: {1200, 800} type: 2d {}
 ```
 
 The complete list of the display's facets are [available in the documentation](Statements#display)
@@ -102,23 +102,23 @@ experiment expe type:gui {
 
 ![Example of use of the transparency in a layer.](resources/images/definingGUIExperiment/layers_transparency.png)
 
-To specify a position and a size for your layer, you can use the `position` and the `size` facets.
+To specify a layer's position and size, use the `position` and `size` facets. Their meaning depends on the layer's coordinate mode: most layers, including `graphics`, default to `#world`, where values are model units. `overlay` and chart layers default to `#screen`; in this mode, values with magnitude below 1 are fractions of the viewport, while values from 1 are logical pixels. Set `coordinates: #screen` explicitly when a graphics layer should remain fixed to the viewport.
 
-The `position` facet is used with a point type, between `{0,0}` and `{1,1}`, which corresponds to the position of the upper left corner of your layer in percentage of the display's dimensions. Thus, if you choose the point `{0.5,0.5}`, the upper left corner of your layer will be in the center of your display. By default, this value is `{0,0}` which corresponds to the top-left corner.
+The `position` facet is a point at the layer's upper-left corner. In `#screen` coordinates, `{0.5,0.5}` places that corner halfway across and down the viewport; `{0,0}` is the top-left. Negative screen values count from the opposite edge. In `#world` coordinates, the point uses model units.
 
-The `size` facet is used with a point type, between `{0,0}` and `{1,1}` also. It corresponds to the size occupied by the layer in percentage of the display's dimensions. By default, this value is `{1,1}` which represents 100% of the width and height available.
+The `size` facet is a point describing the layer's extent. In `#screen` coordinates, `{1,1}` is one logical pixel by one logical pixel, not the full viewport. If omitted, the layer fills its reference extent. In `#world` coordinates, the point uses model units.
 
 ```
 experiment expe type:gui {
     output {
 	display my_display {
-	    graphics "layer1" position:{0,0} size:{0.5,0.8} {
+	    graphics "layer1" coordinates: #screen position:{0,0} size:{0.5,0.8} {
 		draw shape color:#darkorange;
 	    }
-	    graphics "layer2" position:{0.3,0.1} size:{0.6,0.2} {
+	    graphics "layer2" coordinates: #screen position:{0.3,0.1} size:{0.6,0.2} {
 		draw shape color:#cornflowerblue;
 	    }
-	    graphics "layer3" position:{0.4,0.2} size:{0.3,0.8} {
+	    graphics "layer3" coordinates: #screen position:{0.4,0.2} size:{0.3,0.8} {
 	        draw shape color:#gold;
 	    }
 	}
@@ -140,7 +140,7 @@ A lot of other facets are available for the various layers. Please read the docu
 Please read the documentation about [`species` statement](Statements#species) if you are interested.
 
 ### grid layer
-Similarly to `species`, `grid` allows the modeler to display all the agents of a given species in the current display, but only in the case where the species is a grid. The `lines` color can be specified. The inner color of the cells is determined by the `color` built-in attribute of grid agents. This is an optimized way of displaying the grid agents (compared to the species layers).
+`grid` displays the agents of a grid species. Its `border` facet sets the color of cell borders. The inner color of each cell is determined by the `color` built-in attribute of its grid agent. This is an optimized way to display grid agents compared with a `species` layer.
 
 Please read the documentation about [`grid` agents](GridSpecies) if you are interested.
 

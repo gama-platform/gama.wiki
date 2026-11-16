@@ -6,16 +6,13 @@ GAML lets the user act on a running simulation: catching clicks and key presses 
 ## Catch Mouse Event
 
 [//]: # (keyword|statement_event)
-Mouse events can be caught during the simulation with the statement `event`. This statement has two required facets:
-
-* **`name`** (identifier): the event to listen to, among `mouse_down`, `mouse_up`, `mouse_move`, `mouse_enter`, `mouse_exit`, or any alphanumeric key of the keyboard, such as `'a'`, `'b'`...
-* **`action`** (identifier): the name of the global action to call.
+Mouse events can be caught during the simulation with the statement `event`. The trigger is written after `event`. It can be a specific mouse or keyboard event, a character or key combination, or a generic `#mouse_listener` or `#key_listener` trigger. The optional `action:` facet names an action to call; alternatively, add a block of statements after the event declaration.
 
 ```
 event mouse_down action: my_action;
 ```
 
-The `event` statement must be defined in the `experiment` / `output` / `display` scope. Once the event is triggered, the action it is linked to is called, and that action cannot take arguments. The location of the click is available through the `#user_location` symbol, and the agents under the cursor can be retrieved with a spatial query, for instance `my_species overlapping #user_location`.
+The `event` statement is defined inside a display. An action called by `action:` cannot take arguments. In a mouse event, `#user_location` gives the cursor location in model coordinates; a spatial query can find agents at that location, for example `my_species overlapping #user_location`.
 
 ```
 global {
@@ -68,7 +65,7 @@ The name of the command is what appears on the button or in the pop-up menu: it 
 
 ### Defining User command in GUI Experiment scope
 
-A user command can be declared directly inside the `experiment` block. The action it runs then appears as a button at the top of the parameter view.
+A user command can be declared directly inside the `experiment` block. The command is then available through the experiment interface; its exact presentation depends on where it is declared and the current interface.
 
 ```
 model quick_user_command_model
@@ -96,7 +93,7 @@ experiment expe type: gui {
 ```
 
 <!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/user_command_inside_expe.png
-     Shows: a running GUI experiment with the button created by the user_command displayed at the top of the parameter view.
+     Shows: the current interface state where an experiment-scope user command is available. Capture at native resolution and remove unrelated workspace details.
      When the image is added, replace this comment with: ![User command in the experiment scope](resources/images/definingGUIExperiment/user_command_inside_expe.png)
 -->
 
@@ -129,34 +126,7 @@ experiment expe type: gui {
 }
 ```
 
-During the execution, the command can be reached from two places:
-
-* A right-click in a display. The pop-up menu always contains **Presentation** and the **World**. When agents lie under the cursor, it also contains **Browse agents...** and, under a heading **Agents**, one entry for each of them: clicking a point where two agents overlap offers therefore two entries, named after the species and the index of the agent (`cell83`, `cell322`). Each of those entries opens the menu of the agent, where the commands defined for its species are listed, each of them preceded by the word "Apply", together with **Inspect**, **Focus on all displays**, **Highlight on all displays**, **Focus on this display** and **Kill**.
-
-![User commands in the agent pop-up menu](resources/images/definingGUIExperiment/user_command_inside_species2.png)
-
-* The **Agents** menu of the simulation perspective, where the same commands appear, also prefixed by "Apply", in the submenu of the simulation and in the submenu of each individual agent. See [the menus of an experiment](MenusAndCommands#agents-menu).
-
-The execution of a command obeys the following rules:
-
-* when the command is called from the right-click pop-up menu, it is executed immediately;
-* when the command is called from a panel, its execution is postponed to the end of the current step.
-
-### user_location
-
-When a `user_command` is called from the pop-up menu (a right-click on an agent in a display), the location chosen by the user, translated into model coordinates, is passed to the execution scope under the name `user_location`.
-
-```
-global {
-   user_command "Create agents here" {
-      create my_species number: 10 with: (location: user_location);
-   }
-}
-```
-
-Clicking on a display selects the world (which is always present in the list of agents) and makes the "Create agents here" entry available in the pop-up menu, under the name of the world.
-
-Called from the **Agents** menu or from a panel, the command receives no location from the user: `#user_location` then evaluates to `{0, 0, 0}` and the agents are created at the origin of the world.
+Commands declared for a species are available in the interface for agents of that species. Commands declared in `global` or in an experiment are associated with those contexts. The available menu and panel locations can vary with the interface.
 
 ### user_input
 
