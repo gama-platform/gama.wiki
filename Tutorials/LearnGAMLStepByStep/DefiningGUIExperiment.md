@@ -4,7 +4,7 @@
 When you execute your simulation, you will often need to display some information. For each simulation, you can define some inputs, outputs and behaviors:
 
 * The inputs will be composed of parameters manipulated by the user for each simulation.
-* The behaviors will be used to define behavior executed at each step of the **experiment**.
+* The behaviors define experiment-level actions and reflexes.
 * The outputs will be composed of displays, monitors and inspectors. They will be defined inside the scope `output`. The definition of their layout can also be set with the `layout` statement.
 
 A typical GUI experiment code follows this pattern:
@@ -27,7 +27,7 @@ Three types of experiments can be defined through the facet `type`:
 * **`gui`** experiments (the default type) are used to play an experiment and displays its outputs. It is also used when the user wants to interact with the simulation.
 * **`batch`** experiments are used to play an experiment several times (usually with other input values), used for model exploration. We will [come back to this notion a bit further in the tutorial](BatchExperiments).
 * **`test`** experiments are used to [write unit tests](Writing_Tests) on a model (used to ensure its quality).
-The facet `record:` can be added to any experiment to keep the state of each of its steps in memory, letting the user go back to a previous step (see [Save and restore simulations](Save-and-restore-simulations)).
+The `record:` facet stores simulation states so a recorded experiment can step backward (see [Save and restore simulations](Save-and-restore-simulations)). Batch experiments cannot be recorded.
 
 ## Experiment attributes
 
@@ -39,7 +39,7 @@ experiment my_experiment type: gui {
 }
 ```
 
-In addition, the attribute `simulations` contain the list of all the simulation agents that are running in the current experiment. Whereas the attribute `simulation` represents a single simulation, the last element of the simulation list.
+The `simulations` attribute contains the simulations currently running in the experiment. The `simulation` attribute refers to the current simulation; it is `nil` if no simulation has been created and refers to the latest simulation when several exist.
 
 ## Experiment facets
 

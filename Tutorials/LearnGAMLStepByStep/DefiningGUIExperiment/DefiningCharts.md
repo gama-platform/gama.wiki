@@ -5,13 +5,13 @@ To visualize results and make analysis about your model, you will certainly have
 
 ## Define a chart
 
-To define a chart, we have to use [the `chart` statement](Statements#chart). A chart has to be named (with the `name` facet), and the type has to be specified (with the `type` facet). The value of the `type` facet can be `histogram`, `pie`, `series`, `scatter`, `xy`, `radar`, `heatmap` or `box_whisker`. A chart has to be defined inside a display.
+To define a chart, use the [`chart` statement](Statements#chart) inside a display. Give the chart a name and select its kind with the `kind` facet. Available kinds include `histogram`, `pie`, `series`, `scatter`, `xy`, `radar`, `heatmap` and `box_whisker`. The older `type` facet is deprecated.
 
 ```
 experiment my_experiment type: gui {
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type:pie {
+	    chart "my_chart" kind:pie {
             
             }
 	}
@@ -42,7 +42,7 @@ experiment my_experiment type: gui {
    float minimum_cycle_duration <- 0.1;
    output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type: pie {
+	    chart "my_chart" kind: pie {
 		data "numberA" value: numberA color: #red;
 		data "numberB" value: numberB color: #blue;
 	    }
@@ -57,7 +57,7 @@ The `datalist` statement is used to write several `data` statements in one state
 
 ```
 display my_display2 title: "my_display2" {
-    chart "my_chart2" type: pie {
+    chart "my_chart2" kind: pie {
 	datalist ["numberA","numberB"] value:  [numberA,numberB] color: [#red,#blue] ;
     }
 }
@@ -93,7 +93,7 @@ experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
     	display my_display title: "my_display" {
-	   		chart "my_chart" type: series {
+		   chart "my_chart" kind: series {
 				datalist people collect (each.name) value:  people collect (each.energy) color: people collect (each.color) ;
 		    }
 		}
@@ -129,7 +129,7 @@ experiment my_experiment type: gui {
      float minimum_cycle_duration <- 0.1;
      output {
 	display my_display title: "my_display" {
-		chart "my_chart" type: series {
+		chart "my_chart" kind: series {
 			data "numberA" value: numberA color: #red;
 			data "numberB" value: numberB color: #blue;
 		}
@@ -165,7 +165,7 @@ experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
         display my_display title: "my_display" {
-	    chart "my_chart" type: histogram {
+	    chart "my_chart" kind: histogram {
 		datalist (distribution_of(people collect each.age,20,0,100) at "legend") 
 		    value:(distribution_of(people collect each.age,20,0,100) at "values");		
 	    }
@@ -176,7 +176,7 @@ experiment my_experiment type: gui {
 
 ![Illustration of the histogram charts to plot the age distribution in an agent population.](resources/images/definingGUIExperiment/charts_histogram_distribution.png)
 
-Note that the facet `reverse_axes` (with `true` value) can be added to the `chart` statement to display horizontal bars.
+The `reverse_axis: true` facet reverses the X and Y axes, for example to display horizontal bars.
 
 ### `xy`
 
@@ -184,7 +184,7 @@ The `xy` displays are used when we want to display a value in function of anothe
 
 ```
 display PhasePortrait  {																		 
-    chart "Lotka Volterra Phase Portrait" type: xy {							
+    chart "Lotka Volterra Phase Portrait" kind: xy {
         data 'Preys/Predators' value: {first(LotkaVolterra_agent).nb_prey, first(LotkaVolterra_agent).nb_predator} color: #black ;		
     }
 }
@@ -206,7 +206,7 @@ experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type: radar background: #white axes:#black {
+	    chart "my_chart" kind: radar background: #white axes:#black {
 		data "numberA" value: numberA color: #red accumulate_values: true;
 		data "numberB" value: numberB color: #blue accumulate_values: true;
 	    }
@@ -251,14 +251,14 @@ species people {
 experiment my_experiment type: gui {
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type: histogram {
+	    chart "my_chart" kind: histogram {
 		datalist (distribution_of(people collect each.age, 20, 0, 100) at "legend") 
                     value: (distribution_of(people collect each.age, 20, 0, 100) at "values");
 	    }
 	}
 
 	display DistributionPosition {
-	    chart "Distribution of age" type: heatmap 
+	    chart "Distribution of age" kind: heatmap
                   x_serie_labels: (distribution_of(people collect each.age, 20, 0, 100) at "legend") {
 		data "Agedistrib" value: (distribution_of(people collect each.age, 20, 0, 100) at "values") color: #red; 
 	    }
@@ -281,7 +281,7 @@ Here is an example of a chart of type `scatter` on the previous model example:
 experiment my_experiment type: gui {
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type: scatter {
+	    chart "my_chart" kind: scatter {
 		data "Avg age" value: (people collect each.age) accumulate_values: true line_visible:false ;
 	    }
 	}		
@@ -324,7 +324,7 @@ experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display chart_age title: "chart age" {
-	    chart "age" type: box_whisker 
+	    chart "age" kind: box_whisker
 	    series_label_position:yaxis
 	    {
 		data "age"
@@ -357,7 +357,7 @@ experiment my_experiment type: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type: series {
+		chart "my_chart" kind: series {
 		data "average age" value: people mean_of each.age color: #red 
                            y_err_values: [people min_of each.age,people max_of each.age];
 	    }

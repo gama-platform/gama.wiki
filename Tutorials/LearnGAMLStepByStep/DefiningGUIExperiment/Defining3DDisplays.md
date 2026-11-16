@@ -2,7 +2,7 @@
 
 ## OpenGL display
 
-The use an OpenGL display, we have to define the attribute `type` of the display with `type:3d` in the chosen `display` of your model (or use the preferences->display windows to use it by default):
+To use an OpenGL display, set the display's `type` facet to `3d`:
 ```
 output {
     display DisplayName type: 3d {
