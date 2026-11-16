@@ -108,15 +108,41 @@ gym_agent.state <- [
 
 ### Ray-Cast Sensors (8 values)
 
-The forager casts 8 rays around itself (every 45°) to detect obstacles:
+The forager casts eight rays at 45° intervals to detect obstacles. The labels below use the same angle convention as the sensor code and observation table: 0° points right and angles increase clockwise.
 
-```
-     45°  ·  90°
-          \|/
-    0° ───●─── 135°
-          /|\
-    315°  ·  225°
-         270°
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+---
+flowchart TB
+  subgraph top[ ]
+    direction LR
+    s225["225°"] --- s270["270°"] --- s315["315°"]
+  end
+  subgraph middle[ ]
+    direction LR
+    s180["180°"] --- forager((Forager)) --- s0["0°"]
+  end
+  subgraph bottom[ ]
+    direction LR
+    s135["135°"] --- s90["90°"] --- s45["45°"]
+  end
+  forager -. sensor ray .-> s225
+  forager -. sensor ray .-> s270
+  forager -. sensor ray .-> s315
+  forager -. sensor ray .-> s180
+  forager -. sensor ray .-> s0
+  forager -. sensor ray .-> s135
+  forager -. sensor ray .-> s90
+  forager -. sensor ray .-> s45
 ```
 
 ```gaml

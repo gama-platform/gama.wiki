@@ -6,7 +6,19 @@ The multi-level architecture offers the modeler the following possibilities: the
 
 ## Declaration of micro-species
 
-A species can have other species as **micro-species**. The micro-species of a species is declared inside the species' declaration.
+A species can have other species as **micro-species**. Declare a micro-species inside its host species; this can be done at any level of the species hierarchy, not only inside `global`.
+
+For example, a model can declare a building species inside a city species, and a resident species inside each building species:
+
+```gaml
+species city {
+    species building {
+        species resident { }
+    }
+}
+```
+
+Each nested declaration defines a micro-species of its enclosing species. The examples below show how agents are created and how the host and micro-agents are accessed.
 
 ```
 species macro_species {

@@ -70,4 +70,4 @@ do send(to: 'observers', contents: 'Simulation update');
 
 Use `leave_group(with_name: 'observers')` when an agent should stop receiving messages from the group. The built-in group `ALL` contains all agents connected through the network skill.
 
-Call `disconnect` to close the connections of an agent. For the full attribute and action reference, see the [`network` skill](BuiltInSkills#network).
+Call `disconnect` to close the connections of an agent. For protocol guidance and additional examples, see the [network guide on the GAMA site](https://gama-platform.org/wiki/next/UsingNetwork). For the complete attribute and action syntax, see the [`network` skill reference](BuiltInSkills#network).
