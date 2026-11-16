@@ -2,6 +2,8 @@
 
 GAMA is a platform for building and running agent-based models. Models and experiment plans are written in GAML, the language used to define agents, their behavior and the conditions for running simulations.
 
+GAMA's design is rooted in research on multi-agent-based simulation. A foundational reference is [Drogoul, Vanbergue and Meurisse, “Multi-Agent Based Simulation: Where Are the Agents?” (2003)](https://doi.org/10.1007/3-540-36483-8_1), which examines how computational agents relate to the different parts of a simulation. This perspective is reflected in GAML, where simulations and experiments are modeled alongside the agents that populate a model.
+
 ## From a model to a simulation
 
 A model defines its environment and the types of agents that can exist in it. The `global` species describes model-wide state and behavior; other species describe agent types. When a simulation runs, GAMA creates a model instance and the agents defined by the model.
