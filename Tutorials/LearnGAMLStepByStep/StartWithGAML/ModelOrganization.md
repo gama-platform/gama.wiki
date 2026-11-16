@@ -52,26 +52,25 @@ species nameOfSpecies {
 	// definition of your species attributes, actions, behaviors and aspects
 }
 ```
-Species can be declared at the model level or nested inside `global`. For example:
+Regular species can be declared at the model level, inside `global`, or inside another species. A species declared inside another species is a micro-species: each enclosing agent has its own population of that species.
 ```
-global {
-    // definition of global attributes, actions, behaviors
+species household {
+    int resident_count -> length(resident);
+
+    action create_residents() {
+        create resident number: 3;
+    }
+
+    species resident {
+        int age;
+    }
 }
-
-species A {...}
-
-species B {...}
 ```
 
-A nested arrangement is also supported:
+After creating a household, call `create_residents()` on it to populate its micro-species. The population can then be accessed through that household agent, for example `first(household).resident`. Use top-level species declarations for populations that are not scoped to another agent:
 ```
-global {
-    // definition of [global attributes](GlobalSpecies#declaration), actions, behaviors
-
-    species A {...}
-
-    species B {...}
-}
+species road {...}
+species vehicle {...}
 ```
 
 ## Experiment declarations

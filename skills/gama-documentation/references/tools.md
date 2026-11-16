@@ -11,6 +11,7 @@ Use an output path under `tmp/` so the report is not scanned as documentation on
 python skills/gama-documentation/scripts/docs.py check --out tmp/documentation-check.json
 python skills/gama-documentation/scripts/docs.py check --tracked --out tmp/publication-check.json
 python skills/gama-documentation/scripts/docs.py images --out tmp/images.json
+python skills/gama-documentation/scripts/sitegraph.py --out tmp/sitegraph.json --mermaid-out tmp/sitegraph.mmd --dot-out tmp/sitegraph.dot
 ```
 
 Add `--hash` to include SHA-256 identities in the image inventory for review evidence.
@@ -25,6 +26,17 @@ that deletion is safe. No image bytes or pixels are interpreted by these tools.
 Exit codes: `check` returns 1 for structural errors, 2 for input/operational failure, 0 otherwise.
 Read the JSON diagnostics and compare to the pre-edit state where the repository has existing errors.
 Reports are factual work lists, not instructions to expand the requested scope.
+
+## Page link graph
+
+`sitegraph.py` reads wiki page links and `_Sidebar.md` to report directed reachability from the
+sidebar, isolated pages, weakly connected components and unresolved or ambiguous local page targets.
+Generated pages are included. It can export JSON for analysis, Mermaid for rendering in Markdown, and
+Graphviz DOT for graph viewers.
+
+An unreachable page may still be linked from a generated index or reached through a URL outside the
+wiki. Review reported pages and edge cases before changing navigation. The graph follows parsed wiki
+links, not rendered sidebar behavior, redirects, search results or anchors.
 
 ## External links
 

@@ -23,18 +23,44 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 
 ### Architecture Overview
 
-```
-┌──────────────────────────────┐     ┌──────────────────────────────────┐
-│      GAMA (Headless)         │     │          Python                  │
-│                              │     │                                  │
-│  Continuous GAML model       │◄───►│  PPO training code              │
-│  ├─ Continuous world         │     │  ├─ Custom PyTorch PPO           │
-│  ├─ Obstacles (geometry)     │     │  ├─ ActorCritic neural network   │
-│  ├─ 8 ray-cast sensors       │     │  └─ Gymnasium interface          │
-│  └─ GymAgent bridge species  │     │                                  │
-│                              │     │  Policy evaluation code          │
-│     GAMA client connection   │     │  └─ Load policy + evaluate       │
-└──────────────────────────────┘     └──────────────────────────────────┘
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart LR
+  subgraph gama["GAMA (headless)"]
+    model["Continuous GAML model"]
+    world["Continuous world and obstacles"]
+    sensors["Eight ray-cast sensors"]
+    bridge["GymAgent bridge species"]
+    model --> world
+    model --> sensors
+    model --> bridge
+  end
+  subgraph python["Python"]
+    environment["Gymnasium interface"]
+    training["PPO training code"]
+    policy["Policy evaluation"]
+    training --> policy
+  end
+  bridge <-->|"observations and actions"| environment
+  environment <--> training
 ```
 
 ---

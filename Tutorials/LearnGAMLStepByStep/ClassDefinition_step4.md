@@ -114,13 +114,38 @@ class light_sensor parent: calibrated_sensor {
 }
 ```
 
-Hierarchy:
-```
-sensor (abstract)
-├── thermometer (concrete)
-├── barometer (concrete)
-└── calibrated_sensor (abstract - still needs read())
-    └── light_sensor (concrete - implements read + overrides unit)
+The class hierarchy shows the abstract sensor contract and its concrete implementations:
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart TB
+  sensor["sensor (abstract)"]
+  thermometer["thermometer (concrete)"]
+  barometer["barometer (concrete)"]
+  calibrated["calibrated_sensor (abstract; read is not implemented)"]
+  light["light_sensor (concrete; implements read and overrides unit)"]
+  sensor --> thermometer
+  sensor --> barometer
+  sensor --> calibrated
+  calibrated --> light
 ```
 
 ## Polymorphism with Abstract Types

@@ -26,7 +26,7 @@ For developers, this release also brings reworked external client libraries (Pyt
 
 *   **Performance:**
     *   Spatial queries (grid and quadtree) are significantly faster, especially in models with many agents ([#1265](https://github.com/gama-platform/gama/pull/1265), [#1225](https://github.com/gama-platform/gama/pull/1225), [#1233](https://github.com/gama-platform/gama/pull/1233), [#1247](https://github.com/gama-platform/gama/pull/1247)).
-    *   Matrix and field computations are faster thanks to hardware vectorization ([#1126](https://github.com/gama-platform/gama/pull/1126)).
+    *   Selected matrix operations use the Java Vector API internally, including element-wise arithmetic, powers, absolute value, sine, cosine, matrix-scalar comparisons and matrix `ifelse`. Existing GAML syntax and results are preserved ([#1126](https://github.com/gama-platform/gama/pull/1126)).
     *   String operations (concatenation, matching) in hot loops are faster due to regex caching ([#1093](https://github.com/gama-platform/gama/pull/1093)).
     *   Saving and restoring simulation state is much faster thanks to a new binary serialization format ([#1234](https://github.com/gama-platform/gama/pull/1234)).
     *   Simulation initialization avoids unnecessary memory allocations ([#1276](https://github.com/gama-platform/gama/pull/1276), [#1125](https://github.com/gama-platform/gama/pull/1125), [#1120](https://github.com/gama-platform/gama/pull/1120)).
@@ -35,6 +35,7 @@ For developers, this release also brings reworked external client libraries (Pyt
 
 *   **Data types & operators:**
     *   New `dataframe` type with pivot, join, group-by and full static typing ([#1006](https://github.com/gama-platform/gama/pull/1006), [#1007](https://github.com/gama-platform/gama/pull/1007), [#1071](https://github.com/gama-platform/gama/pull/1071)).
+    *   Added `matrix_with` and `set_values` to transfer an attribute between a grid population and a matrix, enabling bulk grid updates ([#1126](https://github.com/gama-platform/gama/pull/1126)).
     *   Reworked slicing for lists and matrices - more intuitive index handling ([#755](https://github.com/gama-platform/gama/pull/755)).
     *   Missing string operators implemented ([#760](https://github.com/gama-platform/gama/pull/760)).
     *   Fixed negative dates and antiquity handling ([#1199](https://github.com/gama-platform/gama/pull/1199), [#1022](https://github.com/gama-platform/gama/pull/1022)).

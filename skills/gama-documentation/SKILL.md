@@ -46,6 +46,8 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
 - Inventory external URLs, including remote images, using
   [the external-link workflow](references/external-links.md). A successful HTTP response alone
   does not prove that the content is correct; a restricted or timed-out response is not a dead link.
+- When reviewing navigation, use [the page graph tool](references/tools.md#page-link-graph) to check which
+  pages are reachable from the sidebar and inspect disconnected components.
 
 For preference keys, labels, categories and flags, use the
 [Java source catalogue](references/preferences.md) before reviewing the Preferences page.
@@ -61,6 +63,7 @@ Run commands from the wiki root; helper paths are relative to that root:
 ```sh
 python skills/gama-documentation/scripts/docs.py check --out tmp/documentation-check.json
 python skills/gama-documentation/scripts/docs.py images --out tmp/images.json
+python skills/gama-documentation/scripts/sitegraph.py --out tmp/sitegraph.json --mermaid-out tmp/sitegraph.mmd --dot-out tmp/sitegraph.dot
 python skills/gama-documentation/scripts/externallinks.py --out tmp/external-links.json
 ```
 
