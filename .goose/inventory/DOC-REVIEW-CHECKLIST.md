@@ -1,91 +1,70 @@
-# Check-list de revue complete de la documentation GAMA
+# Checklist de revue de la documentation GAMA
 
-Revue **page par page** de tout le wiki, dans l'ordre des sections ci-dessous. Une ligne = une page.
-Un commit = une page examinee (le message cite la page et ce qui a change).
+Cette checklist suit l’état des pages du wiki et les points restant à traiter. Elle ne consigne pas les actions réalisées ni les détails d’une session.
 
-## Protocole applique a chaque page
+## Critères de revue
 
-1. **Lire la page en entier**, dans son contexte (lien entrant depuis `_Sidebar.md` / page-mere).
-2. **Prose** : qualite et uniformite (temps des verbes, terme francais/anglais coherent, listes,
-   exemples, titres, orthographe, liens et amorce de titre, texte alternatif des images). Jugement
-   editorial dans le contexte, pas de liste de mots interdits.
-3. **Completude** : la page couvre-t-elle ce qu'un utilisateur cherche ? (options inexistantes,
-   menus non documentes, cas limites, contre-exemples).
-4. **Actualite** : chaque fait verifie contre **l'application lancee** (HCU) et, si besoin, contre le
-   code de `tmp/gama` (fichier:ligne) ; le `Changelog.md` et `Migrating-from-2025-06.md` signalent les
-   pieges recents (bibliotheque reorganisee, `record:` au lieu de `type: memorize`, facettes d'axes
-   `x_min`/`y_min`, types `dataframe`, classes, etc.). Les chemins de modeles sont verifies contre le
-   catalogue reel de l'installation (`...configuration/org.eclipse.osgi/<n>/0/.cp/models/...`).
-5. **Captures** : pour chaque image, la reproduire dans l'application (theme clair, layout par
-   defaut, sujet centre, encadre/flche), la regarder, et **verifier qu'elle dit ce que dit la phrase
-   qui l'accompagne**. Desaccord = le texte est revise (et le desaccord note dans
-   `SCREENSHOT-AUDIT-2026-11.md`).
-6. **Validation** : `docs.py check --tracked` sans nouvelle erreur ; puis commit
-   (chemins explicites) et push.
+- Évaluer les explications, les exemples, les liens, les illustrations et la navigation du point de vue d’un utilisateur ordinaire.
+- Vérifier les affirmations pour la version visée à partir du code ou de l’application GAMA. Signaler comme non résolu tout point qui ne peut pas être établi.
+- Mettre à jour les illustrations et les liens de la page lorsqu’une explication change. Modifier les sources, pas les fichiers générés.
+- Utiliser les outils de documentation portables décrits dans le skill du dépôt. Les contrôles automatiques signalent des problèmes structurels, ils ne valident pas l’exactitude du contenu.
+- Garder dans les statuts uniquement l’état actuel et le travail restant. Regrouper les changements en lots cohérents pour les commits.
 
-## Legendes
+## Légende
 
-- `type` : `page` = editable ; `generee` = ne pas editer a la main, passer par le generateur et
-  corriger la source/annotation dans `tmp/gama` ; `meta` = page d'index, garde, changelog.
-- `imgs` : nombre d'images referencees. `manq` : marqueurs `SCREENSHOT NEEDED`. `chemins` : mentions
-  de chemins de modeles a verifier.
-- `statut` : `a faire` | `partiel (...)` | `fait (commit)`.
-
-> Ne pas miroiter les liens externes sans decision ; ne pas reformater mecaniquement l'encodage ou les
-> fins de ligne ; preserver les modifications concurrentes.
-
-
-**Avancement (comptes recalcules le 2026-11-13 sur les 236 lignes de ce tableau). Pages editeables (207 au total) : 22 faites, 14 partielles, 171 restantes a examiner. Lignes generees (20, dont 3 verifiees contre le build installe) et lignes meta (9) : ne pas editer a la main. Marqueurs `SCREENSHOT NEEDED` dans les pages : 27. Le detail des captures a reprendre, groupe par groupe et par faisabilite, est dans `TODO-2026-11.md` et `SCREENSHOT-AUDIT-2026-11.md` ; le registre `.goose/inventory/image-register.md` se regenere avec `python3 skills/gama-documentation/scripts/imageinventory.py --out .goose/inventory/image-register.md`.**
+- `page` : page modifiable ; `generee` : modifier la source ou le générateur ; `meta` : index ou page de navigation.
+- `imgs` : nombre d’images référencées ; `manq` : marqueurs `SCREENSHOT NEEDED` ; `chemins` : mentions de chemins de modèles à vérifier.
+- `statut` : `a faire`, `partiel` ou `fait`.
 
 | # | page | type | imgs | manq | chemins | traces perimees | statut |
 |---|---|---|---|---|---|---|---|
 | | **References** | | | | | | |
-| 1 | `References/Extension.md` | generee | 0 | 0 | 0 | - | generee (XmlToWiki.java:246 ; lien non plat a corriger dans le generateur, pas a la main) |
-| 2 | `References/ExtensionBDI.md` | page | 0 | 0 | 0 | - | fait (c09167b : eval_achieve/eval_reduce supprimes, modificateurs social_link + mental_state, intro, modeles fournis) |
-| 3 | `References/ExtensionSound.md` | page | 0 | 0 | 0 | - | fait (REWRITE : quatre enonces reels, pas de _sound_music ni de species sound_player/music_player, facet source, pool de 2 lecteurs, skill music sans action) |
-| 4 | `References/ExtensionStats.md` | page | 0 | 0 | 0 | - | fait (stddev supprime : seul standard_deviation existe ; distribution_of/2d, clustering spatial, statistics spatiales (moran, stochanalysis, IDW...), comparaison de cartes (kappa...), modeles fournis) |
-| 5 | `References/GAMLReferences/BuiltInArchitectures.md` | generee | 0 | 0 | 0 | - | fait (generee, non editee ici : les 11 noms d'architecture verifies contre le build installe ; les defauts de prose viennent des annotations Java, liste transmise a l'amont) ||
+| 1 | `References/Extension.md` | generee | 0 | 0 | 0 | - | partiel |
+| 2 | `References/ExtensionBDI.md` | page | 0 | 0 | 0 | - | fait |
+| 3 | `References/ExtensionSound.md` | page | 0 | 0 | 0 | - | fait |
+| 4 | `References/ExtensionStats.md` | page | 0 | 0 | 0 | - | fait |
+| 5 | `References/GAMLReferences/BuiltInArchitectures.md` | generee | 0 | 0 | 0 | - | fait |
 | 6 | `References/GAMLReferences/BuiltInFIPA.md` | generee | 0 | 0 | 0 | - | a faire |
-| 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - |  fait (generee, non editee : les 13 noms de skills verifies contre le build installe ; six proviennent de plugins optionnels, ce que la page ne peut pas dire) ||
-| 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - |  fait (generee, non editee : les 7 noms d'especes verifies ; AgentDB vient de gama.extension.database et physical_world de gama.extension.physics, tous deux optionnels) ||
+| 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - | fait |
+| 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - | fait |
 | 9 | `References/GAMLReferences/DataTypes.md` | generee | 1 | 0 | 0 | - | a faire |
-| 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait (19787d9 + 1bacc20 : definition, lien variables corrige, types/casts, pseudo-variables de l'exemple) |
+| 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |
-| 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | fait (8e36fd9 + dashes : prose ; 2 affirmations signalees non verifiees dans l'audit) |
+| 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | fait |
 | 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | - | a faire |
 | 14 | `References/GAMLReferences/OperatorsSplitted.md` | generee | 0 | 0 | 0 | - | a faire |
-| 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | fait (a77237f : experiment ajoute, ensemble ferme a cinq + @, precision sur my_...) |
+| 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | fait |
 | 16 | `References/GAMLReferences/Statements.md` | generee | 0 | 0 | 0 | - | a faire |
 | 17 | `References/GAMLReferences/UnitsAndConstants.md` | generee | 0 | 0 | 0 | - | a faire |
 | 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | - | a faire |
-| 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | fait (357aebb : le deuxieme exemple ne se compilait pas, reecrit et execute ; les trois affirmations de portee sont desormais verifyes ; ancre et prose) |
-| 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait (076c1d2) |
-| 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait (457c4af : la page d'entree ne nommait que 5 des 22 pages de sa section ; reindexee ; URL Eclipse passe en https, verifiee) |
-| 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait (ed09d4e) |
-| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 21 | 0 | 0 | Syntax errors view | partiel (assistant projet/fichier, vue Validation, menu Editor options) |
-| 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 15 | 0 | 0 | - | partiel (menu de l'editeur, gabarits, Toggle Comments, mini-map) |
-| 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel (Clean and Validate All, nom des vues) |
-| 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait (5 pages listees dans le texte, 6 liens : Troubleshooting manquait de la liste ; plateformes et variantes verifiees sur le build installe et les artefacts publishes) |
-| 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel (captures dues: 2 des 4 illustrations viennent de GAMA 1.8.2 (installeur .deb GNOME, SmartScreen Windows) et ne peuvent etre reprises que sur ces systemes) ; texte revu et corrige : nommage des casks Homebrew corrige (`gama-platform`, pas `gama`) ; Java 25 et taille verifiees sur le build installe (heap corrigee depuis : -Xms differe par plateforme) ; zip publie seulement pour Windows/Linux ; amorce Troubleshooting#memory-problems reparee ; 4 captures regardees, 2 a reprendre (1.8.2, cadre rogne) ||
-| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Legacy/Plugin models | fait (49dee22 : sous-menu Installation GAMA extensions, site communautaire = baseline Eclipse et non version GAMA, Copilot, catalogue reel, deux captures) |
-| 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 1 | 0 | GAMA 1.8 (2 captures), menu Help | partiel (captures dues: la page d'accueil 2026-11 n'est plus illustree (l'ancienne capture montrait le menu Help de 1.8, retiree et remplacee par un marqueur); le workbench montre encore du 1.8) ; texte revu et corrige : archives sans dossier englobant, verifie sur le zip Linux 2025.06.4 ; liens reels de la page d'accueil lus dans gama.ui.shared/welcome/light/welcome.html ; vue Problems -> Validation, Navigator -> Models ; Yes/No et non OK dans les deux boites du choix d'espace de travail ; "previous of GAMA" et URL Eclipse corriges ; 5 images regardees, 1 retiree (menu Help 1.8), 1 a reprendre ||
-| 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | Gama 1.8 / Eclipse 3.8 (2015) | partiel (captures dues: menu About (1.8), boete About (1.8.0), Gama.ini (2019) a reprendre; la capture du journal pointe un chemin qui n'existe pas sur cette release) ; texte revu et corrige : Exec= reel du .deb, cle de preference reelle `pref_shapefiles_in_memory` dans Experimental et non « Data and Operators > Optimizations », vue nommee Validation, About GAMA dans le menu Support (plugin.xml, visibleWhen non-macosx), -Xms/-Xmx par plateforme, chemin du journal .metadata/.log verifie sur deux workspaces, URL StackOverflow corrigees (slug `-jvm` et non `-jvms`) et Microsoft remplacee par make-text-and-apps-bigger ; 8 images regardees, 1 a supprimer, 3 a reprendre ||
-| 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait (le marqueur resolu par une capture native du menu Support 2026.11: Documentation..., Install GAMA extensions..., Install third-party extensions..., Check for updates..., Manage extensions..., Toggle Command Descriptions, Show Command Shortcuts..., sept entrees lisibles avec leurs accelerateurs; la phrase qui place Support a l extreme droite du menu bar verifiee a l ecran)
-| 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait (883a8e7, page reecrite : API inventee) |
-| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | gama.ui.shared | fait (huit volets verifies a l'ecran et publies en pixels natifs; menu application macOS ajoute (About Gama, Settings... Cmd+,) verifie a l'ecran; rangee de commandes du dialogue documentee (Revert to defaults, Advanced..., Import..., Export to GAML, Export to preferences, Cancel, Save) avec la confirmation de reinitialisation qui etait orpheline sur le disque; effets des quatre commandes non ouvrees explicitement non decrits; les deux marqueurs resolus, dont le menu Support sous Linux/Windows recadre a 1:1 depuis une capture existante)
-| 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait (5dbcf6a) |
+| 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | fait |
+| 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait |
+| 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait |
+| 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait |
+| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 21 | 0 | 0 | Syntax errors view | partiel |
+| 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 15 | 0 | 0 | - | partiel |
+| 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 16 | 0 | 0 | - | partiel |
+| 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
+| 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
+| 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 4 | 0 | 0 | Legacy/Plugin models | partiel |
+| 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 5 | 1 | 0 | GAMA 1.8 (2 captures), menu Help | partiel |
+| 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 8 | 0 | 0 | Gama 1.8 / Eclipse 3.8 (2015) | partiel |
+| 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait |
+| 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
+| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | gama.ui.shared | partiel |
+| 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | gama.extension.batch | fait |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
 | 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | - | fait |
-| 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 1 | 0 | 0 | - | partiel (capture de l’interface à refaire) |
+| 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 1 | 0 | 0 | - | partiel |
 | 39 | `References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md` | page | 9 | 0 | 0 | Tutorials/Predator Prey Tutorial, Demos/Multi-Level Usage | fait |
-| 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 5 | 0 | 0 | - | partiel (captures à actualiser) |
+| 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 5 | 0 | 0 | - | partiel |
 | 41 | `References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md` | page | 12 | 0 | 0 | gama.ui.experiment | fait |
-| 42 | `References/PlatformDocumentation/RunningExperiments/ParametersView.md` | page | 3 | 0 | 0 | - | partiel (commandes de la vue à compléter) |
-| 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait (28beb2a) |
+| 42 | `References/PlatformDocumentation/RunningExperiments/ParametersView.md` | page | 3 | 0 | 0 | - | partiel |
+| 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait |
 | 44 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md` | page | 7 | 0 | 0 | - | a faire |
 | 45 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md` | page | 4 | 0 | 0 | - | a faire |
-| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 18 | 0 | 0 | library models | partiel (12 captures, menus contextuels, pastilles, vocabulaire des categories) |
+| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 18 | 0 | 0 | library models | partiel |
 | 47 | `References/PluginDocumentation/Extension_gama.extension.dxf.md` | generee | 0 | 0 | 0 | - | a faire |
 | | **Tutorials** | | | | | | |
 | 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | a faire |
@@ -256,9 +235,9 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 210 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | a faire |
 | 211 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | a faire |
 | 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | a faire |
-| 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait (076c1d2) |
+| 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | - | a faire |
-| 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel (route d’acces illustree ; revue editoriale restante) ||
+| 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel |
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | - | a faire |
 | 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | a faire |
 | 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | a faire |
@@ -276,7 +255,7 @@ Un commit = une page examinee (le message cite la page et ce qui a change).
 | 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | a faire |
 | 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
 | 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | a faire |
-| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait (7abee93, f090e83 + doublon sur la priorite des proprietes JVM supprime : renvoie a Preferences#manage-preferences) |
+| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait |
 | 234 | `Writing_Tests.md` | page | 1 | 0 | 0 | - | a faire |
 | 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |
 | 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | a faire |

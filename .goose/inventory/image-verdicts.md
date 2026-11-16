@@ -105,14 +105,6 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Uses node with ant.png/ant.svg/fire-ant.obj/soil.jpg and their relative paths |
 | resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | the five experiment nodes with their run icon; not buttons, and the label says double-click |
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Parameters view of the '3 Simulations' experiment: header 'Parameters for simulation Simulation 2', groups Environment and Population, Signals, the two group arrows and the More... menu |
-| resources/images/preferences/pref_interface_pane.png | ok | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
-| resources/images/preferences/pref_theme_pane.png | ok | new: Theme tab (never documented until now) |
-| resources/images/preferences/pref_editors_pane.png | ok | new: Editors tab |
-| resources/images/preferences/pref_execution_pane.png | ok | new: Execution tab |
-| resources/images/preferences/pref_displays_pane.png | ok | new: Displays tab, groups Presentation and Behavior..., Default Chart Properties, Default Rendering Properties, OpenGL Rendering Properties |
-| resources/images/preferences/pref_network_pane.png | ok | new: Network tab (never documented until now) |
-| resources/images/preferences/pref_data_and_operators_pane.png | ok | new: Data and Operators tab |
-| resources/images/preferences/pref_advanced_pane.png | ok | new: Advanced tab, groups graphics optimisations, Tests, not fully tested, considered safe |
 | resources/images/workspaceProjectsAndModels/navigator_error.png | ok | 2026-11 clair : Broken Model.gaml pastille rouge encadree de rouge, Valid Model.gaml pastille verte encadree de vert ; les deux fichiers ont ete crees par l'assistant (User > New > Project, puis copier/coller) |
 | resources/images/workspaceProjectsAndModels/navigator_user_expanded.png | ok | architecture creee par l'assistant projet : Wiki_Captures > includes + models | 2 models |
 | resources/images/workspaceProjectsAndModels/navigator_update_library.png | ok | menu contextuel d'une categorie de la bibliotheque, encadre rouge sur Clean and update workspace... ; confirme que 'Update library' n'existe pas et que Copy/Paste/Delete/Refresh sont grisles |
@@ -123,7 +115,6 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png | reshoot | attend un modele dont le chemin de ressource est faux ; le modele est cree par l'assistant, il reste a typer image_file('...inexistant...') puis a capturer le nœud Uses vide |
 | resources/images/workspaceProjectsAndModels/navigator_imports.png | reshoot | le modele Ant Foraging Tests.gaml de la bibliotheque possede un nœud Imports (vers Ant Foraging.gaml) : a capturer avec encadre, comme navigator_inspect_model.png |
 | resources/images/editingModels/general_new_model_file.png | ok | assistant New GAML file, onglet Model : Name, Container + Browse, File name, Skills, Control (reflex), sections Advanced / Attributes / Documentation, table des attributs avec Add/Remove/Redefine/Initial value/Update |
-| resources/images/preferences/pref_theme_pane.png | ok | remplacee par une capture mesuree : groupes UI (Follow the theme of the OS, Theme to apply, Use custom theme backgrounds), Syntax highlighting configurations (Configuration=Custom, Load/Save as), Syntax coloring (light theme) avec les 17 types de token et leurs cases Bold/Italic |
 | resources/images/Installation/gamaInstall-windows1.png | reshoot | Windows Defender SmartScreen de "App: GAMA Platform 1.8.2" (2022) ; le cadre contient deux exemplaires superposes de la boite, dont un rogne, avec de larges marges blanches. Le type de dialogue reste celui que Windows affiche : a reprendre sur l'installeur 2026-11, sous Windows (D12) |
 | resources/images/Installation/macOS-dragndrop.jpg | reshoot | le raccourci Applications, qui est la destination nommee par la phrase, n'est pas dans le cadre : la fleche pointe hors de l'image, sur le fond d'ecran. La legende dit desormais ce que l'image montre (l'icone et le geste), pas ce qu'elle devrait montrer |
 | resources/images/Installation/macOS-confirmOpen.png | ok | dialogue Gatekeeper nommant "Gama.app" ("is an app downloaded from the internet") avec Open / Show Web Page / Cancel ; la phrase du texte cite desormais ce libelle |
@@ -156,6 +147,15 @@ again), `review` (needs a decision), `delete` (no page references it), `missing`
 | resources/images/runningExperiments/display_layer_actions.png | delete | retiree le 12 nov.: image sans contexte (menu seul 222x316 / 721x768), remplacee par un marqueur qui dit comment la refaire |
 | resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png | delete | retiree le 12 nov.: image sans contexte (menu seul 222x316 / 721x768), remplacee par un marqueur qui dit comment la refaire |
 | resources/images/installationAndLaunching/support_menu_updates.png | ok | 2026-11, the Support menu open on macOS: Documentation... (Cmd+Shift+D), Install GAMA extensions..., Install third-party extensions..., Check for updates..., Manage extensions..., Toggle Command Descriptions, Show Command Shortcuts... - seven entries, none clipped |
-| resources/images/installationAndLaunching/pref_open_support_menu.png | ok | 2026-11 Linux/Windows rendering cropped at 1:1 from install_gama_extensions_menu.png: the Support menu holding the Preferences entry that macOS moves to the product menu |
-| resources/images/preferences/pref_open_support_menu.png | ok | 2026-11 Linux/Windows rendering cropped at 1:1 from install_gama_extensions_menu.png: the Support menu holding the Preferences entry that macOS moves to the product menu |
+| resources/images/installationAndLaunching/pref_open_support_menu.png | ok | Support menu with Preferences on Linux and Windows |
+| resources/images/preferences/pref_open_support_menu.png | ok | Support menu with Preferences on Linux and Windows |
 | resources/images/platformDocumentation/views_show_view_submenu.png | ok | Views menu with Show View submenu, Interactive console and Other... visible; shortcut applies to Windows |
+| resources/images/preferences/pref_interface_pane.png | ok | Interface tab with Startup, Workspace, Console and Simulations groups |
+| resources/images/preferences/pref_theme_pane.png | ok | Theme group within the Interface tab |
+| resources/images/preferences/pref_editors_pane.png | ok | Editors tab with options, edition and syntax highlighting |
+| resources/images/preferences/pref_execution_pane.png | ok | Execution tab with experiment, parameter, test, memory, runtime error and parallelism groups |
+| resources/images/preferences/pref_displays_pane.png | ok | Displays tab with presentation, chart, rendering and OpenGL groups |
+| resources/images/preferences/pref_network_pane.png | ok | Network tab with server mode, web access and HTTP connections |
+| resources/images/preferences/pref_data_and_operators_pane.png | ok | Data and Operators tab with random generation, GIS, CSV, JSON, spatial queries, file I/O and dates |
+| resources/images/platformDocumentation/gama_app_menu_macos.png | reshoot | macOS Settings menu crop is 125x148; capture at native Retina resolution for readable labels |
+| resources/images/installationAndLaunching/install_gama_extensions_menu.png | ok | Support > Install GAMA extensions menu with categories and AI extension choices |

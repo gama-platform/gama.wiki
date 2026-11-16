@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 418 |
-| images referenced by a page | 418 |
+| images on disk | 414 |
+| images referenced by a page | 414 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 0 |
 | SCREENSHOT NEEDED markers | 23 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 48 |
-| examined by a human or an agent | 136 |
-| still unchecked | 282 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 49 |
+| examined by a human or an agent | 137 |
+| still unchecked | 277 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -32,8 +32,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
-- `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:62)
-- `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:72)
+- `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:35)
+- `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:40)
 - `resources/images/installationAndLaunching/welcome_page_2026_11.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:48)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:98)
@@ -190,9 +190,7 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "New Directory" : "/Path/to/your/workspace does not exist. Would you like to create a new workspace here and proceed ?" avec No/Yes. La legende demandait de "cliquer sur OK" : ce bouton n'existe pas dans cette boite |
 | `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | "Different version of the models library" : "The workspace contains a different version of the models library. Do you want to proceed anyway ?", No/Yes. Le texte affirmait que l'avertissement "offre la possibilite de creer un nouvel espace de travail" : il ne le fait pas |
 | `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | GAMA 1.8 macOS (titre "wsGamaRel_1.8 - /Applications/GAMA_1.8.app/...ummisco.gama.ui.shared_1.7.0.201908010650/welcome/welcome.html - Gama"), menu Help, categories Library models / Plugin models / Test models / User models, filtre "Find model...", barre "No simulation running", badge 1.8. Les parties que la legende nomme (Models, Validation, Interactive console) sont correctes et existent toujours ; les categories et le menu Help non plus |
-| `resources/images/installationAndLaunching/installPlugin_Licences.png` | 1940x898 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
-| `resources/images/installationAndLaunching/installPlugin_Summary.png` | 1940x898 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
-| `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 672x1112 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
+| `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Support > Install GAMA extensions menu with categories and AI extension choices |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/support_menu_updates.png` | 190x150 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | 2026-11, the Support menu open on macOS: Documentation... (Cmd+Shift+D), Install GAMA extensions..., Install third-party extensions..., Check for updates..., Manage extensions..., Toggle Command Descriptions, Show Command Shortcuts... - seven entries, none clipped |
@@ -256,22 +254,20 @@ nobody has looked at the picture yet.
 | `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | two cells break the checkerboard, which is exactly what the text says happens in parallel mode |
 | `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | regular checkerboard: the predictable order claimed by the text |
 | `resources/images/optimizingModels/string_building_durations.png` | 481x288 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | duration of simple concatenation for 100k, 200k, 300k characters, matching the table above it |
-| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | reshoot | References/PlatformDocumentation/Preferences.md | macOS Settings menu crop is 125x148; capture at native Retina resolution for readable labels |
 | `resources/images/platformDocumentation/views_show_view_submenu.png` | 660x305 | ok | InteractiveConsole.md | Views menu with Show View submenu, Interactive console and Other... visible; shortcut applies to Windows |
 | `resources/images/preferences/pref_advanced.png` | 1462x1292 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_advanced_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Advanced tab, groups graphics optimisations, Tests, not fully tested, considered safe |
-| `resources/images/preferences/pref_data_and_operators_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Data and Operators tab |
+| `resources/images/preferences/pref_data_and_operators_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Data and Operators tab with random generation, GIS, CSV, JSON, spatial queries, file I/O and dates |
 | `resources/images/preferences/pref_dialog_buttons.png` | 320x25 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_displays_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Displays tab, groups Presentation and Behavior..., Default Chart Properties, Default Rendering Properties, OpenGL Rendering Properties |
-| `resources/images/preferences/pref_editors_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Editors tab |
-| `resources/images/preferences/pref_execution_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Execution tab |
-| `resources/images/preferences/pref_interface_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Interface tab, groups Startup, Menus, Console, Simulations, Navigator |
-| `resources/images/preferences/pref_network_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | new: Network tab (never documented until now) |
+| `resources/images/preferences/pref_displays_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Displays tab with presentation, chart, rendering and OpenGL groups |
+| `resources/images/preferences/pref_editors_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Editors tab with options, edition and syntax highlighting |
+| `resources/images/preferences/pref_execution_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Execution tab with experiment, parameter, test, memory, runtime error and parallelism groups |
+| `resources/images/preferences/pref_interface_pane.png` | 1220x700 | ok | References/PlatformDocumentation/Preferences.md | Interface tab with Startup, Workspace, Console and Simulations groups |
+| `resources/images/preferences/pref_network_pane.png` | 630x700 | ok | References/PlatformDocumentation/Preferences.md | Network tab with server mode, web access and HTTP connections |
 | `resources/images/preferences/pref_open_advanced.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_open_support_menu.png` | 340x282 | ok | References/PlatformDocumentation/Preferences.md | 2026-11 Linux/Windows rendering cropped at 1:1 from install_gama_extensions_menu.png: the Support menu holding the Preferences entry that macOS moves to the product menu |
-| `resources/images/preferences/pref_other_options.png` | 2066x494 | unchecked | References/PlatformDocumentation/Preferences.md |  |
+| `resources/images/preferences/pref_open_support_menu.png` | 340x282 | ok | References/PlatformDocumentation/Preferences.md | Support menu with Preferences on Linux and Windows |
 | `resources/images/preferences/pref_revert_confirm.png` | 500x60 | unchecked | References/PlatformDocumentation/Preferences.md |  |
-| `resources/images/preferences/pref_theme_pane.png` | 1343x768 | ok | References/PlatformDocumentation/Preferences.md | remplacee par une capture mesuree : groupes UI (Follow the theme of the OS, Theme to apply, Use custom theme backgrounds), Syntax highlighting configurations (Configuration=Custom, Load/Save as), Syntax coloring (light theme) avec les 17 types de token et leurs cases Bold/Italic |
+| `resources/images/preferences/pref_theme_pane.png` | 2354x150 | ok | References/PlatformDocumentation/Preferences.md | Theme group within the Interface tab |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | unchecked | Community/Projects.md |  |
 | `resources/images/project/GENSTAR_poc.png` | 1792x1139 | review | Community/Projects.md | macOS, genstar plugin of an external team: re-shoot or ask the authors |
 | `resources/images/project/HKA_visual.JPG` | 4608x2592 | unchecked | Community/Projects.md |  |
