@@ -40,7 +40,7 @@ As stated in [the home page](Home), if you need to cite GAMA in a paper, we kind
 * **Vo Duc An**, ["An operational architecture to handle multiple levels of representation in agent-based models"](https://www.theses.fr/2012PA066629), University of Paris 6, defended Nov. 30th 2012.
 * **Edouard Amouroux**, ["KIMONO: a descriptive agent-based modeling methodology for the exploration of complex systems: an application to epidemiology"](http://tel.archives-ouvertes.fr/tel-00630779), University of Paris 6, defended Sept. 30th, 2011.
 * **Chu Thanh Quang**, ["Using agent-based models and machine learning to enhance spatial decision support systems: Application to resource allocation in situations of urban catastrophes"](https://www.dropbox.com/s/i5ifnigqv7qltc9/CHU-Thanh-Quang_manuscrit.pdf), University of Paris 6, defended July 1st, 2011.
-* **Nguyen Ngoc Doanh**, ["Coupling Equation-Based and Individual-Based Models in the Study of Complex Systems: A Case Study in Theoretical Population Ecology"](https://docs.google.com/file/d/0B5s1B4Qq19ycMDg4MTNhMmUtMDNlMC00NzQyLWFlZjEtMjZhOGY5YjRhNWU5/edit?hl=fr), University of Paris 6, defended Dec. 14th, 2010.
+* **Nguyen Ngoc Doanh**, ["Coupling Equation-Based and Individual-Based Models in the Study of Complex Systems: A Case Study in Theoretical Population Ecology"](https://www.persee.fr/authority/655024), University of Paris 6, defended Dec. 14th, 2010.
 
 ## PhD theses using GAMA as support
 * **Jaye Deborah Newman**, ["Determining the influence of organism level processes on the population dynamics of Bactrocera tryoni"](https://eprints.qut.edu.au/239788/), Queensland University of Technology, defended May, 2023.
