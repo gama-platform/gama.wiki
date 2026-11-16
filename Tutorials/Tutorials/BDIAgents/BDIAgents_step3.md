@@ -30,4 +30,4 @@ plan share_information_to_friends intention: share_information instantaneous: tr
 }
 ```
 
-Social links are also used in research on agent communication and interaction. The source model for this stage is [`BDI tutorial 3.gaml`](https://github.com/gama-platform/gama/blob/343f2164990b1216e2a00dfdd5c23fcee100abff/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%203.gaml). Continue to [emotions and personality](BDIAgents_step4).
+Social links are also used in research on agent communication and interaction. The source model for this stage is [`BDI tutorial 3.gaml`](https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%203.gaml). Continue to [emotions and personality](BDIAgents_step4).

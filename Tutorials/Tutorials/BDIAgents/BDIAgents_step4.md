@@ -28,4 +28,4 @@ perceive target: gold_mine where (each.quantity > 0) in: view_dist {
 
 This example enables the emotion and personality features and conditions a desire on `has_emotion(joy)`. For research context, see [Bourgais et al. (2017)](https://hal.archives-ouvertes.fr/hal-01573384/document).
 
-The complete example is [`BDI tutorial 4.gaml`](https://github.com/gama-platform/gama/blob/343f2164990b1216e2a00dfdd5c23fcee100abff/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%204.gaml). Continue to [norms, obligations and enforcement](BDIAgents_step5).
+The complete example is [`BDI tutorial 4.gaml`](https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%204.gaml). Continue to [norms, obligations and enforcement](BDIAgents_step5).

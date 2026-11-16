@@ -19,4 +19,4 @@ The model's sanction actions change the perceived agent's `gold_sold` value and 
 
 The example demonstrates how the extension connects a law, an obligation, a norm and enforcement.
 
-The complete example is [`BDI tutorial 5.gaml`](https://github.com/gama-platform/gama/blob/343f2164990b1216e2a00dfdd5c23fcee100abff/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%205.gaml). Return to the [BDI agents tutorial](BDIAgents).
+The complete example is [`BDI tutorial 5.gaml`](https://github.com/gama-platform/gama/blob/main/gama.extension.bdi/models/Recipes/Using%20the%20BDI%20Architecture/models/Tutorial/BDI%20tutorial%205.gaml). Return to the [BDI agents tutorial](BDIAgents).

@@ -1,6 +1,6 @@
 # Generation of the documentation
 
-The GAMA documentation is made of the pages of the [GAMA wiki](https://github.com/gama-platform/gama.wiki), which are also published on the [GAMA website](https://gama-platform.org/wiki/Home). Most pages are written by hand, but the **GAML reference** (operators, statements, skills, architectures, built-in species, constants and units, index of keywords, extensions) is generated from the Java sources and their annotations. This page explains how this generation works, and how to document Java code so that it appears correctly in the reference.
+The GAMA documentation is made of the pages of the [GAMA wiki](https://gama-platform.org/wiki/Home), which are also published on the [GAMA website](https://gama-platform.org/wiki/Home). Most pages are written by hand, but the **GAML reference** (operators, statements, skills, architectures, built-in species, constants and units, index of keywords, extensions) is generated from the Java sources and their annotations. This page explains how this generation works, and how to document Java code so that it appears correctly in the reference.
 
 ## Overview
 

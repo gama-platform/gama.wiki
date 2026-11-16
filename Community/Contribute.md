@@ -45,7 +45,7 @@ If you want to contribute to the platform, you can send a request to the develop
 
 ### User-Forum
 
-You may refer to [the GAMA forum](https://gama-platform.org/forum) to get answers to your questions from other users and developers.
+You can ask questions about GAMA and share ideas in [GAMA's GitHub discussions](https://github.com/gama-platform/gama/discussions).
 
 User-Forum
 

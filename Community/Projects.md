@@ -173,7 +173,7 @@ The Gen* project has the ambition to propose tools and methods to generate reali
 **Publication:**
 * [Chapuis, K., Taillandier, P., Renaud, M., Drogoul, A. (2018) "Gen*: a generic toolkit to generate spatially explicit synthetic populations". International Journal of Geographical Information Science 32 (6), 1194-1210](https://www.tandfonline.com/doi/full/10.1080/13658816.2018.1440563)
 
-**Website:** [http://www.irit.fr/genstar/](http://www.irit.fr/genstar/)
+**Project:** [Gen* synthetic population generation library](https://github.com/ANRGenstar/genstar)
 
 **Contact:** Alexis  Drogoul & Kevin Chapuis
 

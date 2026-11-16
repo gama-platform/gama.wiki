@@ -75,7 +75,7 @@ The class `ArchiveBuilder` exposes high-level methods to manipulate **zip** or *
 On **Windows** and **Linux**, a self extracting archive is built out of the archive made by `GamaZipBuilder`. It consists of a program to which is appended the archive, and which extracts the archive in a temporary directory before launching the entrypoint by itself.
 
 On **Windows**, the solution from **7z** is used, where appending a 7z archive to the `7zS2.sfx` runner is enough, to extract the archive and automatically find the executable <br/>
-https://7-zip.opensource.jp/chm/cmdline/switches/sfx.html
+https://7zip.bugaco.com/7zip/MANUAL/cmdline/switches/sfx.htm
 
 On **Linux**, the solution works the same, but is custom. The executable produced contains 3 components :
 - `binaries/runner`, the entrypoint of the program. It's written in **assembly x64**, assembled with **nasm**.
