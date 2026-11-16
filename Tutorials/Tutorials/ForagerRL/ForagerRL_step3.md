@@ -25,7 +25,10 @@ We add several global variables to track the episode state:
 
 ```gaml
 global {
-    // ... (grid parameters from before)
+    int grid_size <- 10;
+    int food_x <- 9;
+    int food_y <- 9;
+    list<point> obstacle_positions <- [{2,2}, {3,2}, {2,3}, {6,4}, {7,4}, {7,5}];
     int max_steps_per_episode <- 200;
     int step_count <- 0;
     int episode <- 0;
@@ -89,10 +92,20 @@ We modify the forager's movement reflex to compute rewards:
 
 ```gaml
     reflex random_move {
-        // ... (direction selection as before)
+        int direction <- rnd(3);
+        int new_x <- my_cell.grid_x;
+        int new_y <- my_cell.grid_y;
+
+        switch direction {
+            match 0 { new_y <- new_y - 1; }
+            match 1 { new_x <- new_x + 1; }
+            match 2 { new_y <- new_y + 1; }
+            match 3 { new_x <- new_x - 1; }
+        }
+
         float step_reward <- -1.0;  // Default: small penalty for each step
 
-        if (new_x >= 0 and ...) {
+        if (new_x >= 0 and new_x < grid_size and new_y >= 0 and new_y < grid_size) {
             world_cell target <- world_cell grid_at {new_x, new_y};
             if (not target.is_obstacle) {
                 my_cell <- target;

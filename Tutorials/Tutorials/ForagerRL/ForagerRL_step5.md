@@ -25,7 +25,16 @@ We define the RL parameters as global variables so they can be adjusted via the 
 
 ```gaml
 global {
-    // ... (previous variables)
+    int grid_size <- 10;
+    int food_x <- 9;
+    int food_y <- 9;
+    list<point> obstacle_positions <- [{2,2}, {3,2}, {2,3}, {6,4}, {7,4}, {7,5}];
+    int max_steps_per_episode <- 200;
+    int step_count <- 0;
+    int episode <- 0;
+    float episode_reward <- 0.0;
+    float last_episode_reward <- 0.0;
+    bool food_found <- false;
     float alpha <- 0.1;         // Learning rate: how fast the agent learns
     float gamma_rl <- 0.95;     // Discount factor: importance of future rewards
     float epsilon <- 1.0;       // Exploration rate: probability of random action
@@ -99,7 +108,33 @@ The `random_move` reflex becomes `act`, using the Q-Learning pipeline:
         string current_state <- get_state();
         string action_taken <- choose_action();
 
-        // ... (movement and reward logic as before)
+        int new_x <- my_cell.grid_x;
+        int new_y <- my_cell.grid_y;
+
+        switch action_taken {
+            match "up"    { new_y <- new_y - 1; }
+            match "right" { new_x <- new_x + 1; }
+            match "down"  { new_y <- new_y + 1; }
+            match "left"  { new_x <- new_x - 1; }
+        }
+
+        float step_reward <- -1.0;
+        if (new_x >= 0 and new_x < grid_size and new_y >= 0 and new_y < grid_size) {
+            world_cell target <- world_cell grid_at {new_x, new_y};
+            if (not target.is_obstacle) {
+                my_cell <- target;
+                location <- my_cell.location;
+                if (my_cell.is_food) {
+                    my_cell.is_food <- false;
+                    step_reward <- 100.0;
+                    food_found <- true;
+                }
+            } else {
+                step_reward <- -5.0;
+            }
+        } else {
+            step_reward <- -5.0;
+        }
 
         string new_state <- get_state();
         do update_q_value(current_state, action_taken, step_reward, new_state);

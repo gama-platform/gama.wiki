@@ -77,9 +77,19 @@ When training ends, the model prints a summary, prepares the first evaluation ep
 ```gaml
     if (episode >= max_episodes) {
         training_done <- true;
-        // ... summary ...
+        write "";
+        write "========================================";
+        write "  TRAINING COMPLETE after " + episode + " episodes";
+        write "  Best reward: " + round(best_reward);
+        write "  Success rate: " + round(total_food_found / episode * 100) + "%";
+        write "  Q-Table size: " + length(forager[0].q_table);
+        write "========================================";
+        write "  Resume the simulation to run a slow evaluation episode.";
+        write "========================================";
         do prepare_test();
+        do update_heatmap();
         do pause();
+        return;
     }
 ```
 

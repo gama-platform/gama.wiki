@@ -68,7 +68,45 @@ action apply_action() {
     
     float move_x <- velocity_x;
     float move_y <- velocity_y;
-    // ... collision + sliding (see complete model) ...
+
+    float new_x <- location.x + move_x;
+    float new_y <- location.y + move_y;
+    if (new_x < 1.0) { new_x <- 1.0; velocity_x <- 0.0; bumped <- true; }
+    if (new_x > world_size - 1.0) { new_x <- world_size - 1.0; velocity_x <- 0.0; bumped <- true; }
+    if (new_y < 1.0) { new_y <- 1.0; velocity_y <- 0.0; bumped <- true; }
+    if (new_y > world_size - 1.0) { new_y <- world_size - 1.0; velocity_y <- 0.0; bumped <- true; }
+
+    point new_loc <- {new_x, new_y};
+    bool blocked <- false;
+    loop obs over: obstacles {
+        if (new_loc intersects obs) { blocked <- true; bumped <- true; break; }
+    }
+    if (not blocked) {
+        location <- new_loc;
+    } else {
+        point slide_x <- {new_x, location.y};
+        point slide_y <- {location.x, new_y};
+        bool x_ok <- true;
+        loop obs over: obstacles {
+            if (slide_x intersects obs) { x_ok <- false; break; }
+        }
+        bool y_ok <- true;
+        loop obs over: obstacles {
+            if (slide_y intersects obs) { y_ok <- false; break; }
+        }
+        if (x_ok and y_ok) {
+            location <- (abs(move_x) >= abs(move_y)) ? slide_x : slide_y;
+        } else if (x_ok) {
+            location <- slide_x;
+            velocity_y <- 0.0;
+        } else if (y_ok) {
+            location <- slide_y;
+            velocity_x <- 0.0;
+        } else {
+            velocity_x <- 0.0;
+            velocity_y <- 0.0;
+        }
+    }
     current_step <- current_step + 1;
 }
 ```
