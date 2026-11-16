@@ -1,82 +1,89 @@
-# 5. Definition of 3D displays
-This fifth step illustrates how to define 3D displays.
+# 5. Create a 3D display
+
+This step adds a 3D view to the Luneray model. Roads are drawn as tubes, buildings are extruded with textures, and moving people use an OBJ model.
 
 ![Result of the Luneray Flu model 5.](resources/images/tutorials/luneray5.png)
 
-## Formulation
+## Draw roads and buildings in 3D
 
-* Define a new 3D aspect for roads.
-* Define a new 3D aspect for buildings
-* Define a new 3D aspect for people
-* Define a new 3D display
-
-## Model Definition
-
-### species
-
-We define a new aspect for the road species called `geom3D` that draw the road agent that as a black tube of 2m radius built from its geometry. Note that it is possible to get the list of points composing a geometry by using the `points` variable of the geometry.
+The road aspect draws a line through the geometry's points. The building aspect extrudes its shape and uses separate roof and wall textures.
 
 ![Road image for Luneray's Flu model.](resources/images/tutorials/roads_display.png)
 
-```
-species road {
-    //....
-    aspect geom3D {
-	draw line(shape.points, 2.0) color: #black;
-    }
-}
-```
-
-Concerning the building species, we define an aspect called `geom3D` that draws the shape of the building with a depth of 20 meters and with using a texture "texture.jpg" for the face and a texture for the roof "roof\_top.jpg".
-
 ![Building image for Luneray's Flu model.](resources/images/tutorials/buildings_display.png)
 
-```
+```gaml
+species road {
+	aspect geom3D {
+		draw line(shape.points, 2.0) color: #black;
+	}
+}
+
 species building {
-    //....
-    aspect geom3D {
-	draw shape depth: 20 #m border: #black texture: ["../includes/roof_top.jpg","../includes/texture.jpg"];
-    }
+	aspect geom3D {
+		draw shape depth: 20 #m border: #black texture: ["../includes/roof_top.jpg", "../includes/texture.jpg"];
+	}
 }
 ```
 
-At last, we define a new aspect called `geom3D` for the people species that displays the agent only if it is on a road (target != nil). In this aspect, we use an obj file that contains a 3D object. The use of the `obj_file` operator allows to apply an initial rotation to an obj file. In our case, we add a rotation of -90° along the x-axis. We specify with the `size` facet that we want to draw the 3D object inside a bounding box of 5m. As the location of the 3D object is its centroid and as we want to draw the 3D object on the top of the ground, we use the `at` facet to put an offset along the z-axis. We use also the rotate facet to change the orientation of the 3D object according to the heading of the agent. At last, we choose to draw the 3D object in green if the agent is not infected; in red otherwise.
+## Draw people with a 3D model
+
+The aspect draws the OBJ model only while the person has a destination. It rotates the model to match the agent heading and raises its location above the ground.
 
 ![3D object used to display people agents in Luneray's Flu model.](resources/images/tutorials/people_display.png)
 
-```
-species people skills:[moving]{		
-    //....
-    aspect geom3D {
-	if target != nil {
-	    draw obj_file("../includes/people.obj", 90::{-1,0,0}) size: 5
-		at: location + {0,0,7} rotate: heading - 90 color: is_infected ? #red : #green;
+```gaml
+species people skills: [moving] {
+	float speed <- (2 + rnd(3)) #km/#h;
+	bool is_infected <- false;
+	point target;
+
+	reflex stay when: target = nil {
+		if flip(0.05) {
+			target <- any_location_in(one_of(building));
+		}
 	}
-    }
+
+	reflex move when: target != nil {
+		do goto(target: target, on: road_network);
+		if (location = target) {
+			target <- nil;
+		}
+	}
+
+	reflex infect when: is_infected {
+		ask people at_distance 10 #m {
+			if flip(0.05) {
+				is_infected <- true;
+			}
+		}
+	}
+
+	aspect geom3D {
+		if target != nil {
+			draw obj_file("../includes/people.obj", 90::{-1,0,0}) size: 5
+				at: location + {0, 0, 7} rotate: heading - 90 color: is_infected ? #red : #green;
+		}
+	}
 }
 ```
 
-### output
+## Configure the 3D view
 
-We define a new display called `view3D` of type `3d` with the facet `antialias` set to false. Inside this display, we first set a `light` of type `ambient` and with an intensity of 80. We then draw a background image representing the satellite image of the Luneray. Note that GAMA is able to manage world files to georeferenced images. In our case, as a PGW file exists in the includes folder, the satellite image will be well localized in the display. After drawing the background image, we display first the building species with their geom3D aspect, then the road species with their geom3D aspect and finally the people species with their geom3D aspect. Only the people agents will be redrawn at each simulation step.
+The display shows the georeferenced town image as a static background. Buildings and roads use their 3D aspects; the people layer refreshes with the simulation.
 
-```
-experiment main_experiment type: gui {
-    output {
-    // monitor and other displays	
-	display view3D type: 3d antialias: false {
-		light #ambient intensity: 80;
-		picture "../includes/luneray.jpg" refresh: false; 
+```gaml
+experiment main type: gui {
+	output {
+		display view3D type: 3d antialias: false {
+			light #ambient intensity: 80;
+			picture "../includes/luneray.jpg" refresh: false;
 		species building aspect: geom3D refresh: false;
 		species road aspect: geom3D refresh: false;
-		species people aspect: geom3D; 
+		species people aspect: geom3D;
+		}
 	}
-    }
 }
 ```
 
-## Complete Model
-
-```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model5.gaml
-```
+The complete [Luneray Flu model 5](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Luneray%20flu/models/model5.gaml) also includes the 2D map and chart displays.
