@@ -35,14 +35,14 @@ This is the core decision-making function. With probability ε, the agent explor
 
 ### Q-Learning update (Bellman equation)
 
-After every action, we update the Q-value for the (state, action) pair we just used. The formula is:
+After every action, update the Q-value for the (state, action) pair just used. When food is found, that transition ends the episode, so its target must not include an estimate of future reward:
 
-**Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s', a') - Q(s,a)]**
+**Q(s,a) ← Q(s,a) + α × [r + γ × (1 − terminal) × max Q(s', a') − Q(s,a)]**
 
-Add this action inside `forager`. It looks up the old value, finds the best value at the next state, and stores the updated value:
+Add this action inside `forager`. It looks up the old value, finds the best value at the next state, and stores the updated value. `terminal` is true when the food has been found. The maximum-step limit is treated as a truncation, so the update still bootstraps at that cutoff; see Gymnasium's guide to [handling time limits](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/).
 
 ```gaml
-action update_q_value(string state_key, string action_name, float reward_value, string next_state) {
+action update_q_value(string state_key, string action_name, float reward_value, string next_state, bool terminal) {
     float old_q <- get_q(state_key, action_name);
     float max_next_q <- get_q(next_state, action_list[0]);
     loop candidate over: action_list {
@@ -51,18 +51,19 @@ action update_q_value(string state_key, string action_name, float reward_value, 
             max_next_q <- candidate_q;
         }
     }
-    float new_q <- old_q + alpha * (reward_value + gamma_rl * max_next_q - old_q);
+    float future_value <- terminal ? 0.0 : gamma_rl * max_next_q;
+    float new_q <- old_q + alpha * (reward_value + future_value - old_q);
     q_table[state_key + "::" + action_name] <- new_q;
 }
 ```
 
 ### Modified movement reflex
 
-The `random_move` reflex becomes `act`, using the Q-Learning pipeline. After the reflex has set `current_state`, `action_taken` and `step_reward`, add these statements to store the new Q-value and accumulate the reward:
+The `random_move` reflex becomes `act`, using the Q-Learning pipeline. After the reflex has set `current_state`, `action_taken` and `step_reward`, add these statements to store the new Q-value and accumulate the reward. `food_found` is set before this call when the move reaches the food:
 
 ```gaml
 string next_state <- get_state();
-do update_q_value(current_state, action_taken, step_reward, next_state);
+do update_q_value(current_state, action_taken, step_reward, next_state, food_found);
 episode_reward <- episode_reward + step_reward;
 ```
 
@@ -103,7 +104,6 @@ global {
 	float last_episode_reward <- 0.0;
 	bool food_found <- false;
 	
-	// === NEW: RL Hyperparameters ===
 	float alpha <- 0.1;        // Learning rate
 	float gamma_rl <- 0.95;    // Discount factor
 	float epsilon <- 1.0;      // Exploration rate (starts high)
@@ -183,7 +183,6 @@ species forager {
 		return 0.0;
 	}
 	
-	// === NEW: Epsilon-greedy action selection ===
 	string choose_action() {
 		string s <- get_state();
 		// With probability epsilon, explore (random action)
@@ -203,8 +202,7 @@ species forager {
 		return best_action;
 	}
 	
-	// === NEW: Q-value update using Bellman equation ===
-	action update_q_value (string s, string a, float r, string s_next) {
+	action update_q_value (string s, string a, float r, string s_next, bool terminal) {
 		float old_q <- get_q(s, a);
 		// Find max Q-value for the next state
 		float max_next_q <- get_q(s_next, action_list[0]);
@@ -214,12 +212,11 @@ species forager {
 				max_next_q <- q_val;
 			}
 		}
-		// Bellman equation: Q(s,a) = Q(s,a) + α * [r + γ * max Q(s',a') - Q(s,a)]
-		float new_q <- old_q + alpha * (r + gamma_rl * max_next_q - old_q);
+		float future_value <- terminal ? 0.0 : gamma_rl * max_next_q;
+		float new_q <- old_q + alpha * (r + future_value - old_q);
 		q_table[s + "::" + a] <- new_q;
 	}
 	
-	// === MODIFIED: Use Q-Learning instead of random walk ===
 	reflex act {
 		string current_state <- get_state();
 		string action_taken <- choose_action();
@@ -256,7 +253,7 @@ species forager {
 		
 		// Q-Learning update
 		string new_state <- get_state();
-		do update_q_value(current_state, action_taken, step_reward, new_state);
+		do update_q_value(current_state, action_taken, step_reward, new_state, food_found);
 		
 		episode_reward <- episode_reward + step_reward;
 	}

@@ -142,7 +142,6 @@ grid world_cell width: 10 height: 10 neighbors: 4 {
 species forager {
 	world_cell my_cell;
 	
-	// === NEW: Q-Table (the agent's memory) ===
 	map<string, float> q_table;
 	list<string> action_list <- ["up", "right", "down", "left"];
 	

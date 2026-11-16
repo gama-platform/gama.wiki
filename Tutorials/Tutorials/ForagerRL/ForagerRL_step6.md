@@ -117,13 +117,11 @@ global {
 	float epsilon_min <- 0.01;
 	float epsilon_decay <- 0.995;
 	
-	// === Training & Test control ===
 	int max_episodes <- 500;       // Training stops after this many episodes
 	bool training_done <- false;   // Flag: true when training is complete
 	int test_step_delay <- 5;      // In test mode, act every N cycles (slower pace)
 	int test_episode <- 0;         // Counter for test episodes
 	
-	// === Statistics tracking ===
 	list<float> reward_history;
 	int total_food_found <- 0;
 	float best_reward <- -1000.0;
@@ -143,7 +141,7 @@ global {
 		}
 	}
 	
-	// === TRAINING PHASE ===
+	// Training phase
 	reflex manage_training when: not training_done {
 		step_count <- step_count + 1;
 		if (food_found or step_count >= max_steps_per_episode) {
@@ -209,7 +207,7 @@ global {
 		do update_heatmap();
 	}
 	
-	// === TEST PHASE ===
+	// Evaluation phase
 	reflex manage_test when: training_done {
 		// Only act every N cycles for slow visualization
 		if (mod(cycle, test_step_delay) != 0) {
@@ -249,7 +247,7 @@ global {
 		do pause();
 	}
 	
-	// === Q-value heatmap ===
+	// Q-value heatmap
 	action update_heatmap() {
 		ask world_cell where (not each.is_obstacle and not each.is_food) {
 			string state_key <- string(grid_x) + "_" + string(grid_y);
@@ -313,7 +311,7 @@ species forager {
 		return best_action;
 	}
 	
-	action update_q_value (string s, string a, float r, string s_next) {
+	action update_q_value (string s, string a, float r, string s_next, bool terminal) {
 		float old_q <- get_q(s, a);
 		float max_next_q <- get_q(s_next, action_list[0]);
 		loop act over: action_list {
@@ -322,7 +320,8 @@ species forager {
 				max_next_q <- q_val;
 			}
 		}
-		float new_q <- old_q + alpha * (r + gamma_rl * max_next_q - old_q);
+		float future_value <- terminal ? 0.0 : gamma_rl * max_next_q;
+		float new_q <- old_q + alpha * (r + future_value - old_q);
 		q_table[s + "::" + a] <- new_q;
 	}
 	
@@ -363,7 +362,7 @@ species forager {
 		string new_state <- get_state();
 		// Only update Q-values during training
 		if (not training_done) {
-			do update_q_value(current_state, action_taken, step_reward, new_state);
+			do update_q_value(current_state, action_taken, step_reward, new_state, food_found);
 		}
 		
 		episode_reward <- episode_reward + step_reward;
