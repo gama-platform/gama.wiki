@@ -1,75 +1,81 @@
 [//]: # (startConcept|run_simulations_as_agents)
 # Run Several Simulations
 
-A GUI experiment starts a model simulation. An experiment can also create additional simulations, configure each one with different parameter values, and compare their outputs.
+A GUI experiment starts a model simulation. It can also create more simulations with different parameter values, manage them through the `simulations` list and compare their outputs.
 
 ## Create additional simulations
 
-The `simulation` experiment variable refers to the current simulation, or the latest one created when there are several. The `simulations` variable contains the list of currently running simulations.
-
-Use `create simulation` in an experiment to add another simulation. The `with:` facet can set model variables when the simulation is created:
+The model-library example **Recipes > Define Simulations > Multi-Simulation** creates a second simulation from the experiment's `init` block. Each simulation has its own model variables, so the new instance can use different values for `nb_agents`, `agent_speed` and `agent_color`:
 
 ```gaml
-model multiple_runs
-
-global {
-    int number_of_agents <- 100;
-}
-
-experiment compare type: gui {
+experiment main type: gui {
     init {
-        create simulation with: (number_of_agents: 50, seed: 10.0);
+        create simulation(nb_agents: 5, agent_speed: 5.0, agent_color: #red);
     }
 }
 ```
 
-The experiment starts one simulation automatically; this `init` block adds a second simulation with a different value for `number_of_agents` and a fixed seed.
+The experiment creates its first simulation automatically. The `create simulation(...)` statement adds another one; its named arguments initialize the new simulation's model variables. The full example also arranges the simulation displays side by side and shows each instance's `agent_speed`.
 
 ## Compare simulation outputs
 
-An experiment-level `permanent` block can display outputs from all currently running simulations. This example compares `food_gathered` values from the Ant Foraging model:
+The `simulations` list lets an experiment build an output that reads values from each running simulation. The **Demos > Ants (Foraging and Sorting) > Ant Foraging** model uses an experiment named **3 Simulations** to create two additional instances and plot `food_gathered` for each one:
 
 ```gaml
-permanent {
-    display Comparison background: #white {
-        chart "Food Gathered" kind: series {
-            loop s over: simulations {
-                data "Food " + int(s) value: s.food_gathered
-                    color: s.color marker: false style: line thickness: 5;
+experiment "3 Simulations" type: gui parent: base {
+    init {
+        create ants_model(ants_number: 200, evaporation_per_cycle: 100, diffusion_rate: 0.2);
+        create ants_model(ants_number: 10, evaporation_per_cycle: 72, diffusion_rate: 0.6);
+    }
+    permanent {
+        display Comparison background: #white type: opengl4 {
+            chart "Food Gathered" kind: series {
+                loop s over: simulations {
+                    if (!dead(s)) {
+                        data "Food " + int(s) value: s.food_gathered
+                            color: s.color marker: false style: line thickness: 5;
+                    }
+                }
             }
         }
     }
 }
 ```
 
-![The Ant Foraging experiment with three simulations and a permanent chart comparing food gathered over time.](resources/images/exploringModel/three_simulations_permanent_plot.png)
+The `permanent` block belongs to the experiment and can read the values of its currently running simulations.
 
-The experiment's `simulations` list makes it possible to build displays and summaries that compare the simulations managed by that experiment.
+![The Ant Foraging experiment with three simulations and a permanent chart comparing food gathered over time](resources/images/exploringModel/three_simulations_permanent_plot.png)
+
+*The “3 Simulations” experiment displays three Ant Foraging runs and plots food gathered for each run.*
 
 [//]: # (endConcept|run_simulations_as_agents)
 [//]: # (startConcept|control_randomness)
 [//]: # (keyword|concept_random)
 ## Seeds and random number generators
 
-Each simulation has its own random number generator. Set the `seed` when creating a simulation to initialize its random stream:
+Every simulation has a random-number generator (RNG). The experiment supplies the default RNG and seed to its simulations. A `create simulation(...)` statement can set different values for an additional instance:
 
 ```gaml
-create simulation with: (seed: 10.0);
+experiment compare type: gui {
+    init {
+        create simulation(seed: 123.0, rng: "mersenne");
+    }
+}
 ```
 
-Using the same seed produces the same pseudo-random stream when the generator and the sequence of random calls are also the same. If simulations consume random values in a different order or quantity, their later results can diverge.
+For a reproducible random stream, use the same seed, the same RNG and the same sequence of random calls. A model can diverge even when two simulations start from the same seed if one of them consumes more random values. Setting `seed` reinitializes that simulation's RNG; setting it to `0` asks GAMA to choose a random seed.
 
-GAMA provides four random number generators through the `rng` variable:
-
-- `mersenne` is the default Mersenne-Twister generator. It is deterministic for the same seed and sequence of calls, but is not safe for parallel agent execution.
-- `parallel` is a thread-safe Mersenne-Twister variant. Its generated values are deterministic, but parallel execution can change the order in which threads access it.
-- `java` uses the standard Java generator. It is deterministic and thread-safe.
-- `threaded` uses a generator per thread for parallel execution. It does not provide deterministic results from a user-specified seed.
-
-Set a generator for a simulation when creating it, for example:
-
-```gaml
-create simulation with: (rng: "parallel", seed: 10.0);
+```mermaid
+flowchart LR
+    E[Experiment defaults: seed and RNG] --> S1[Automatically created simulation]
+    E --> S2[Additional simulation]
+    C[create simulation arguments] -->|override seed or RNG| S2
+    S1 --> R1[Simulation 1 RNG]
+    S2 --> R2[Simulation 2 RNG]
+    R1 --> X[Random values depend on seed, RNG, and call order]
+    R2 --> X
 ```
+
+The current model-library example **Recipes > Define Simulations > Random Number Generators** demonstrates seeded replay with `mersenne`, `java` and `parallel`, and shows that `threaded` does not replay a stream from a user-specified seed. Use the generator choices available in the target release; changing the generator or the order of random calls changes subsequent values.
 
 [//]: # (endConcept|control_randomness)
