@@ -29,14 +29,6 @@ This final step adds training charts, a training stop condition and a slower eva
 
 We add global variables to control training length and perform slow-motion evaluation:
 
-```gaml
-    // Training & Test control
-    int max_episodes <- 500;       // Training stops after this many episodes
-    bool training_done <- false;   // Flag: true when training is complete
-    int test_step_delay <- 5;      // In test mode, act every N cycles (slower pace)
-    int test_episode <- 0;         // Counter for test episodes
-```
-
 - `max_episodes`: The agent trains for this many episodes, then the simulation pauses.
 - `training_done`: Set to `true` automatically when the episode count reaches `max_episodes`.
 - `test_step_delay`: In test mode, the forager only acts every N cycles, making the movement slow enough to follow visually.
@@ -47,51 +39,11 @@ The model uses separate reflexes for training and evaluation. The evaluation ref
 
 #### Training Phase
 
-```gaml
-    reflex manage_training when: not training_done {
-        step_count <- step_count + 1;
-        if (food_found or step_count >= max_steps_per_episode) {
-            do end_training_episode();
-        }
-    }
-```
-
 #### Test Phase
-
-```gaml
-    reflex manage_test when: training_done {
-        // Slow down for visualization
-        if (mod(cycle, test_step_delay) != 0) { return; }
-        
-        step_count <- step_count + 1;
-        if (food_found or step_count >= max_steps_per_episode) {
-            do end_test_episode();
-        }
-    }
-```
 
 ### Training transition and Pause
 
 When training ends, the model prints a summary, prepares the first evaluation episode and pauses. After the simulation resumes, the test reflex runs the slower evaluation episode.
-
-```gaml
-    if (episode >= max_episodes) {
-        training_done <- true;
-        write "";
-        write "========================================";
-        write "  TRAINING COMPLETE after " + episode + " episodes";
-        write "  Best reward: " + round(best_reward);
-        write "  Success rate: " + round(total_food_found / episode * 100) + "%";
-        write "  Q-Table size: " + length(forager[0].q_table);
-        write "========================================";
-        write "  Resume the simulation to run a slow evaluation episode.";
-        write "========================================";
-        do prepare_test();
-        do update_heatmap();
-        do pause();
-        return;
-    }
-```
 
 The evaluation episode runs when the paused simulation resumes.
 
@@ -99,45 +51,13 @@ The evaluation episode runs when the paused simulation resumes.
 
 After each episode, we color the grid cells based on the maximum Q-value the agent has learned for that cell.
 
-```gaml
-    action update_heatmap() {
-        ask world_cell where (not each.is_obstacle and not each.is_food) {
-            string state_key <- string(grid_x) + "_" + string(grid_y);
-            float max_q <- 0.0;
-            loop a over: forager[0].action_list {
-                float q_val <- forager[0].get_q(state_key, a);
-                if (q_val > max_q) {
-                    max_q <- q_val;
-                }
-            }
-            if (max_q > 0) {
-                // Multiply by 3 to spread the color range:
-                // a Q-value of ~85 (typical food-adjacent cell) maps to full blue
-                int intensity <- min([255, int(max_q * 3)]);
-                color <- rgb(255 - intensity, 255 - intensity, 255);
-            } else {
-                color <- #white;
-            }
-        }
-    }
-```
-
 ### Charts
-
-```gaml
-display Training_Progress title: "Training Progress" type: 2d {
-    chart "Episode Reward" type: series size: {1.0, 0.5} position: {0, 0} {
-        data "Last Reward" value: last_episode_reward color: #blue marker: false;
-    }
-    chart "Epsilon Decay" type: series size: {1.0, 0.5} position: {0, 0.5} {
-        data "Epsilon" value: epsilon color: #red marker: false;
-    }
-}
-```
 
 ![Grid heatmap and training charts showing learned values, episode reward and epsilon](resources/images/tutorials/forager_training.png)
 
 *The grid heatmap and reward and epsilon charts during training.*
+
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 

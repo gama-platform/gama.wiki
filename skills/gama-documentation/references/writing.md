@@ -24,10 +24,10 @@ For reference material, explain the concept, accepted values or inputs, behavior
 Use examples appropriate to the intended audience; do not force every page into a tutorial template.
 Keep warnings and exceptions when they help the reader make a decision.
 
-For incremental tutorials, keep each fenced code block self-contained: close every scope within
-that block and show a complete statement or construct. Repeat the cumulative code at later steps
-when that helps readers follow the change. Explain new lines in prose instead of splitting a scope
-across code blocks or using comments and ellipses to stand in for omitted sections.
+For incremental tutorials, end each stage with a complete, cumulative model listing whose scopes
+are closed within that block. Repeat the model at later stages as it grows and explain additions in
+prose. Do not make readers assemble the model from separate code fences or comments and ellipses.
+When the runnable model is available in GAMA, link to it as a reference.
 
 ## Technical evidence
 

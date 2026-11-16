@@ -6,9 +6,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 
 | image | verdict | note |
 |---|---|---|
-| resources/images/tutorials/3D_model1.png | review | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| resources/images/tutorials/3D_model_3.png | review | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| resources/images/tutorials/3D_model_LQ.png | review | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| resources/images/tutorials/3D_model1.png | review | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| resources/images/tutorials/3D_model_3.png | review | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| resources/images/tutorials/3D_model_LQ.png | review | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| resources/images/tutorials/road_traffic.png | reshoot | 3584x2118 image with large black margins, a macOS window frame and machine-specific paths in the title and GIS fields. Replace with a current Windows capture cropped to the GAMA window. |
 | resources/images/manipulateBasicSpecies/burst_the_baloon.png | reshoot | 742x552 raster; one balloon is clipped at the canvas edge. Replace with an uncropped native-resolution capture. |
 | resources/images/manipulateBasicSpecies/connect_the_neighbors.png | reshoot | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | resources/images/manipulateBasicSpecies/torus.png | ok | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |

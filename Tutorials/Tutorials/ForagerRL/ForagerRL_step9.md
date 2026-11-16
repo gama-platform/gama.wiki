@@ -17,20 +17,6 @@ The forager agent has three responsibilities:
 2. **Compute its observation** (what it "sees")
 3. **Compute the reward** (how well it did)
 
-```gaml
-species forager {
-    float sensor_range <- 30.0;
-    float previous_distance <- 0.0;
-    
-    GymAgent gym_agent <- GymAgent[0];
-    
-    init {
-        previous_distance <- location distance_to food_location;
-        do compute_observation();
-    }
-}
-```
-
 ---
 
 ## Continuous Movement
@@ -38,78 +24,6 @@ species forager {
 ### Action Format
 
 Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** - this creates smooth, natural trajectories instead of instant direction changes.
-
-```gaml
-// Velocity variables on the forager species
-float velocity_x  <- 0.0;
-float velocity_y  <- 0.0;
-float friction    <- 0.8;      // damping per step
-float accel_force <- 1.5;      // how much the action pushes
-float max_speed   <- 3.0;      // speed cap
-bool  bumped      <- false;    // tracking collision for penalty
-
-action apply_action() {
-    if (empty(gym_agent.next_action)) { return; }
-    list act <- list(gym_agent.next_action);
-    if (length(act) < 2) { return; }
-    float ax <- float(act[0]);   // acceleration [-1, 1]
-    float ay <- float(act[1]);
-    
-    // Update velocity: friction + acceleration
-    velocity_x <- velocity_x * friction + ax * accel_force;
-    velocity_y <- velocity_y * friction + ay * accel_force;
-    
-    // Cap speed
-    float speed <- sqrt(velocity_x^2 + velocity_y^2);
-    if (speed > max_speed) {
-        velocity_x <- velocity_x * max_speed / speed;
-        velocity_y <- velocity_y * max_speed / speed;
-    }
-    
-    float move_x <- velocity_x;
-    float move_y <- velocity_y;
-
-    float new_x <- location.x + move_x;
-    float new_y <- location.y + move_y;
-    if (new_x < 1.0) { new_x <- 1.0; velocity_x <- 0.0; bumped <- true; }
-    if (new_x > world_size - 1.0) { new_x <- world_size - 1.0; velocity_x <- 0.0; bumped <- true; }
-    if (new_y < 1.0) { new_y <- 1.0; velocity_y <- 0.0; bumped <- true; }
-    if (new_y > world_size - 1.0) { new_y <- world_size - 1.0; velocity_y <- 0.0; bumped <- true; }
-
-    point new_loc <- {new_x, new_y};
-    bool blocked <- false;
-    loop obs over: obstacles {
-        if (new_loc intersects obs) { blocked <- true; bumped <- true; break; }
-    }
-    if (not blocked) {
-        location <- new_loc;
-    } else {
-        point slide_x <- {new_x, location.y};
-        point slide_y <- {location.x, new_y};
-        bool x_ok <- true;
-        loop obs over: obstacles {
-            if (slide_x intersects obs) { x_ok <- false; break; }
-        }
-        bool y_ok <- true;
-        loop obs over: obstacles {
-            if (slide_y intersects obs) { y_ok <- false; break; }
-        }
-        if (x_ok and y_ok) {
-            location <- (abs(move_x) >= abs(move_y)) ? slide_x : slide_y;
-        } else if (x_ok) {
-            location <- slide_x;
-            velocity_y <- 0.0;
-        } else if (y_ok) {
-            location <- slide_y;
-            velocity_x <- 0.0;
-        } else {
-            velocity_x <- 0.0;
-            velocity_y <- 0.0;
-        }
-    }
-    current_step <- current_step + 1;
-}
-```
 
 > **Why friction?** Without it, the forager would accelerate indefinitely. `friction = 0.8` means each step, 20% of velocity is lost. To maintain speed, the agent must keep "pushing". To stop, it just outputs `[0, 0]` and the velocity decays naturally.
 
@@ -128,19 +42,6 @@ action apply_action() {
 The forager builds a rich observation using its position, food direction, and obstacle sensors.
 
 ### Position & Food (5 values)
-
-```gaml
-float dist <- location distance_to food_location;
-float angle <- location towards food_location;
-
-gym_agent.state <- [
-    location.x / world_size,                 // [0] Normalized X
-    location.y / world_size,                 // [1] Normalized Y
-    min([1.0, dist / (world_size * 1.414)]), // [2] Normalized distance to food
-    (cos(angle) + 1.0) / 2.0,               // [3] Food direction X (normalized)
-    (sin(angle) + 1.0) / 2.0                // [4] Food direction Y (normalized)
-];
-```
 
 > **Why normalize?** Neural networks learn much better when all inputs are in the same range `[0, 1]`. Raw values like `x=85.0` and `dist=120.0` would create imbalance.
 
@@ -183,30 +84,6 @@ flowchart TB
   forager -. sensor ray .-> s45
 ```
 
-```gaml
-list<float> sensors;
-loop i from: 0 to: 7 {
-    float ray_angle <- float(i) * 45.0;
-    point ray_end <- {
-        location.x + sensor_range * cos(ray_angle),
-        location.y + sensor_range * sin(ray_angle)
-    };
-    geometry ray <- line([location, ray_end]);
-    
-    float closest <- 1.0;  // 1.0 = nothing detected
-    loop obs over: obstacles {
-        if (ray intersects obs) {
-            geometry inter <- ray inter obs;
-            if (inter != nil) {
-                float d <- (location distance_to inter.location) / sensor_range;
-                closest <- min([closest, d]);
-            }
-        }
-    }
-    add closest to: sensors;
-}
-```
-
 Each sensor returns a value between 0 and 1:
 - **0.0** = obstacle is touching the agent
 - **0.5** = obstacle is at half sensor range
@@ -236,44 +113,6 @@ Each sensor returns a value between 0 and 1:
 
 A well-designed reward function is critical for learning. We use **reward shaping** to guide the agent.
 
-```gaml
-action compute_reward() {
-    float dist <- location distance_to food_location;
-    
-    // Goal reached!
-    if (dist < food_radius) {
-        gym_agent.reward <- 100.0;
-        gym_agent.terminated <- true;
-        gym_agent.truncated <- false;
-        gym_agent.info <- map([]);
-        ask gym_agent { do update_data(); }
-        return;
-    }
-    
-    // Timeout
-    if (current_step >= max_steps) {
-        gym_agent.reward <- -1.0;
-        gym_agent.terminated <- false;
-        gym_agent.truncated <- true;
-        gym_agent.info <- map([]);
-        ask gym_agent { do update_data(); }
-        return;
-    }
-    
-    // Shaping: encourage getting closer
-    float delta <- previous_distance - dist;
-    float step_reward <- delta * 2.0 - 0.01;
-    if (bumped) { step_reward <- step_reward - 1.0; }
-    gym_agent.reward <- step_reward;
-    previous_distance <- dist;
-    
-    gym_agent.terminated <- false;
-    gym_agent.truncated <- false;
-    gym_agent.info <- map([]);
-    ask gym_agent { do update_data(); }
-}
-```
-
 ### Reward Breakdown
 
 | Event | Reward | Why? |
@@ -297,18 +136,13 @@ Python handles them identically (both trigger `env.reset()`), but they mean diff
 
 ## Forager Aspect
 
-```gaml
-aspect default {
-    draw circle(0.8) color: #blue;
-    draw circle(sensor_range) color: rgb(0, 0, 255, 30) border: rgb(0, 0, 255, 80);
-}
-```
-
 The forager is drawn as a blue circle with a semi-transparent sensor range indicator.
 
 ---
 
 ## Complete Model
+
+The complete model below combines the movement, observation and reward behavior with the bridge defined in the previous step.
 
 ```gaml
 /**

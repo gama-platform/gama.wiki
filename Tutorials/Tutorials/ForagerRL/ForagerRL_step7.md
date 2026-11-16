@@ -75,38 +75,6 @@ Install GAMA with headless server support. For Python, install the packages requ
 
 Instead of using a `grid` species with discrete cells, we set up a plain continuous world of 100×100 units.
 
-### Global Setup
-
-```gaml
-global {
-    // Same layout as native 10×10, scaled to 100×100 continuous world
-    // Each native cell = 10×10 units. Cell (x,y) center = {x*10+5, y*10+5}
-    float world_size <- 100.0;
-    point food_location <- {95.0, 95.0};   // Native cell (9,9)
-    float food_radius <- 5.0;
-    
-    // Same 6 obstacle cells as native: {2,2},{3,2},{2,3},{6,4},{7,4},{7,5}
-    list<geometry> obstacles <- [];
-    
-    int max_steps <- 300;
-    int current_step <- 0;
-    
-    init {
-        // Each obstacle is a 10×10 square at the cell center
-        obstacles << square(10) at_location {25.0, 25.0};  // cell (2,2)
-        obstacles << square(10) at_location {35.0, 25.0};  // cell (3,2)
-        obstacles << square(10) at_location {25.0, 35.0};  // cell (2,3)
-        obstacles << square(10) at_location {65.0, 45.0};  // cell (6,4)
-        obstacles << square(10) at_location {75.0, 45.0};  // cell (7,4)
-        obstacles << square(10) at_location {75.0, 55.0};  // cell (7,5)
-        
-        create forager number: 1 {
-            location <- {5.0, 5.0};   // Native cell (0,0)
-        }
-    }
-}
-```
-
 ### Key Differences from Part 1
 
 - **No `grid` species**: Instead of `grid world_cell width: 10 height: 10`, the world is a plain 100×100 area.
@@ -114,34 +82,9 @@ global {
 - **Same layout**: The 6 obstacle cells `{2,2},{3,2},{2,3},{6,4},{7,4},{7,5}` are preserved exactly.
 - **Food is a point**: `food_location <- {95.0, 95.0}` (center of native cell 9,9) with `food_radius <- 5.0`.
 
-### Visualization
+### Run the bridge
 
-The experiment block draws the world using `graphics` layers:
-
-```gaml
-experiment gym_env {
-    output {
-        display Continuous_World title: "Continuous World" type: 2d {
-            graphics "background" {
-                draw rectangle(world_size, world_size) 
-                     at: {world_size/2, world_size/2} 
-                     color: rgb(240, 240, 240);
-            }
-            graphics "obstacles" {
-                loop obs over: obstacles {
-                    draw obs color: rgb(80, 80, 80);
-                }
-            }
-            graphics "food" {
-                draw circle(food_radius) at: food_location color: rgb(50, 180, 50);
-            }
-            species forager;
-        }
-    }
-}
-```
-
-Start the GAMA server on the port used by the Python environment. The package README demonstrates port `6868`.
+The complete model below defines the continuous world and its display. To connect a Python environment, start the GAMA server on the port it uses; the package README demonstrates port `6868`.
 
 ---
 

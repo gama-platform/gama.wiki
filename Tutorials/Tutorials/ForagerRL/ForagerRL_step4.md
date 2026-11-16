@@ -23,16 +23,6 @@ In Step 3, we added a reward function and episode management. This step adds a Q
 
 We add the Q-Table as a `map` inside the forager species. The key is a string combining the state and action (e.g., `"3_5::right"`) and the value is the Q-value (a float).
 
-```gaml
-species forager {
-    world_cell my_cell;
-
-    // The Q-Table: stores quality scores for (state, action) pairs
-    map<string, float> q_table;
-    list<string> action_list <- ["up", "right", "down", "left"];
-}
-```
-
 - `map<string, float>`: GAML's dictionary type. We use strings as keys and floats as values.
 - `action_list`: A list of the four possible actions. This will be reused throughout the RL logic.
 
@@ -40,27 +30,11 @@ species forager {
 
 We need a way to describe "where the agent is" as a simple string. We concatenate the grid coordinates:
 
-```gaml
-    string get_state() {
-        return string(my_cell.grid_x) + "_" + string(my_cell.grid_y);
-    }
-```
-
 For example, if the forager is at column 3, row 5, the state string is `"3_5"`. This gives us 100 unique states for a 10×10 grid.
 
 ### Safe Q-value lookup
 
 The map contains entries only for pairs that have been updated. For an unseen pair, `get_q` returns `0.0`:
-
-```gaml
-    float get_q (string s, string a) {
-        string key <- s + "::" + a;
-        if (q_table contains_key key) {
-            return float(q_table[key]);
-        }
-        return 0.0;  // Default: unvisited = neutral = 0
-    }
-```
 
 - `contains_key`: A GAML operator that checks whether a key exists in a map.
 - We use `"::"` as a separator between the state and action parts of the key.
@@ -69,21 +43,11 @@ The map contains entries only for pairs that have been updated. For an unseen pa
 
 In the movement reflex, we insert entries into the Q-Table as the agent explores. The values are initialized to 0.0:
 
-```gaml
-    // After moving:
-    string key <- current_state + "::" + action_taken;
-    if (not (q_table contains_key key)) {
-        q_table[key] <- 0.0;
-    }
-```
-
 ### New monitor
 
 We add a monitor to track the Q-Table growth:
 
-```gaml
-monitor "Q-Table Size" value: length(forager[0].q_table);
-```
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 

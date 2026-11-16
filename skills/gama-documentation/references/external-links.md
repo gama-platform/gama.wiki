@@ -17,8 +17,10 @@ python skills/gama-documentation/scripts/externallinks.py --check --timeout 10 -
 ```
 
 The JSON report includes unique URLs, all referring locations, image usage, check time, HTTP status,
-final redirected URL and content type. Requests are sequential and deduplicated across fragments;
-responses are closed without reading their bodies. HEAD falls back to GET for 403/405/501.
+final redirected URL and content type. Requests are deduplicated across fragments and checked
+concurrently (eight workers by default); use `--jobs 1` for sequential checks or a smaller number
+for a slower connection. Responses are closed without reading their bodies. HEAD falls back to GET
+for 403/405/501.
 No credentials or browser session are used. Run inventory again after changing links.
 
 Interpret results before editing pages:

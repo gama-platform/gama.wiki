@@ -23,26 +23,6 @@ This is the key step. We replace random movement with the **Q-Learning algorithm
 
 We define the RL parameters as global variables so they can be adjusted via the experiment interface:
 
-```gaml
-global {
-    int grid_size <- 10;
-    int food_x <- 9;
-    int food_y <- 9;
-    list<point> obstacle_positions <- [{2,2}, {3,2}, {2,3}, {6,4}, {7,4}, {7,5}];
-    int max_steps_per_episode <- 200;
-    int step_count <- 0;
-    int episode <- 0;
-    float episode_reward <- 0.0;
-    float last_episode_reward <- 0.0;
-    bool food_found <- false;
-    float alpha <- 0.1;         // Learning rate: how fast the agent learns
-    float gamma_rl <- 0.95;     // Discount factor: importance of future rewards
-    float epsilon <- 1.0;       // Exploration rate: probability of random action
-    float epsilon_min <- 0.01;  // Minimum exploration rate
-    float epsilon_decay <- 0.995; // Multiply epsilon by this after each episode
-}
-```
-
 - **α (alpha)**: Sets how strongly each update changes the stored Q-value. A larger value gives more weight to the latest update.
 - **γ (gamma_rl)**: How much the agent values future rewards vs. immediate ones. 0.95 means future rewards are almost as important as immediate ones.
 - **ε (epsilon)**: The probability of taking a random action instead of the best known action. Starts at 1.0 (100% random) and decays over time.
@@ -50,27 +30,6 @@ global {
 ### Epsilon-greedy action selection
 
 This is the core decision-making function. With probability ε, the agent explores (picks a random action). Otherwise, it exploits (picks the action with the highest Q-value):
-
-```gaml
-    string choose_action() {
-        string s <- get_state();
-        // Explore: random action
-        if (flip(epsilon)) {
-            return action_list[rnd(3)];
-        }
-        // Exploit: best known action
-        string best_action <- action_list[0];
-        float best_q <- get_q(s, action_list[0]);
-        loop a over: action_list {
-            float q_val <- get_q(s, a);
-            if (q_val > best_q) {
-                best_q <- q_val;
-                best_action <- a;
-            }
-        }
-        return best_action;
-    }
-```
 
 - `flip(epsilon)`: Returns `true` with probability `epsilon`.
 
@@ -82,89 +41,19 @@ After every action, we update the Q-value for the (state, action) pair we just u
 
 In GAML:
 
-```gaml
-    action update_q_value (string s, string a, float r, string s_next) {
-        float old_q <- get_q(s, a);
-        // Find the max Q-value achievable from the new state
-        float max_next_q <- get_q(s_next, action_list[0]);
-        loop act over: action_list {
-            float q_val <- get_q(s_next, act);
-            if (q_val > max_next_q) {
-                max_next_q <- q_val;
-            }
-        }
-        // Apply the Bellman equation
-        float new_q <- old_q + alpha * (r + gamma_rl * max_next_q - old_q);
-        q_table[s + "::" + a] <- new_q;
-    }
-```
-
 ### Modified movement reflex
 
 The `random_move` reflex becomes `act`, using the Q-Learning pipeline:
-
-```gaml
-    reflex act {
-        string current_state <- get_state();
-        string action_taken <- choose_action();
-
-        int new_x <- my_cell.grid_x;
-        int new_y <- my_cell.grid_y;
-
-        switch action_taken {
-            match "up"    { new_y <- new_y - 1; }
-            match "right" { new_x <- new_x + 1; }
-            match "down"  { new_y <- new_y + 1; }
-            match "left"  { new_x <- new_x - 1; }
-        }
-
-        float step_reward <- -1.0;
-        if (new_x >= 0 and new_x < grid_size and new_y >= 0 and new_y < grid_size) {
-            world_cell target <- world_cell grid_at {new_x, new_y};
-            if (not target.is_obstacle) {
-                my_cell <- target;
-                location <- my_cell.location;
-                if (my_cell.is_food) {
-                    my_cell.is_food <- false;
-                    step_reward <- 100.0;
-                    food_found <- true;
-                }
-            } else {
-                step_reward <- -5.0;
-            }
-        } else {
-            step_reward <- -5.0;
-        }
-
-        string new_state <- get_state();
-        do update_q_value(current_state, action_taken, step_reward, new_state);
-        episode_reward <- episode_reward + step_reward;
-    }
-```
 
 ### Epsilon decay
 
 At the end of each episode, we reduce epsilon to make the agent explore less and exploit more:
 
-```gaml
-    // In end_episode action:
-    if (epsilon > epsilon_min) {
-        epsilon <- epsilon * epsilon_decay;
-    }
-```
-
 ### Experiment parameters
 
 We expose the hyperparameters in the GUI so users can experiment:
 
-```gaml
-experiment smart_forager type: gui {
-    parameter "Learning Rate (α)" var: alpha min: 0.01 max: 1.0 category: "RL";
-    parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
-    parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";
-    parameter "Epsilon Decay" var: epsilon_decay min: 0.9 max: 1.0 category: "RL";
-}
-```
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 

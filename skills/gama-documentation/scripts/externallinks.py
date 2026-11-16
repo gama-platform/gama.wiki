@@ -10,6 +10,7 @@ HTTP results. Fragments are retained in the inventory but not verified by HTTP.
 Exit 1 means confirmed 404/410; exit 2 means an operational/input error.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import defaultdict
 from datetime import datetime, timezone
 import json
@@ -68,22 +69,31 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--check', action='store_true', help='perform network requests (inventory is offline by default)')
     parser.add_argument('--timeout', type=float, default=10)
+    parser.add_argument('--jobs', type=int, default=8, help='maximum concurrent URL checks (default: 8)')
     parser.add_argument('--url', action='append', default=[], help='check only these inventoried URLs; repeat as needed')
     args = parser.parse_args()
-    if not args.root.is_dir() or args.timeout <= 0:
-        parser.error('root must be a directory and timeout must be positive')
+    if not args.root.is_dir() or args.timeout <= 0 or args.jobs < 1:
+        parser.error('root must be a directory, timeout and jobs must be positive')
     try:
         links = inventory(args.root.resolve())
         unknown = set(args.url) - links.keys()
         if unknown:
             parser.error('requested URLs are not in the inventory: ' + ', '.join(sorted(unknown)))
         cache = {}
+        selected_targets = {
+            urllib.parse.urldefrag(url)[0]
+            for url in links
+            if args.check and (not args.url or url in args.url)
+        }
+        if selected_targets:
+            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                futures = {pool.submit(probe, target, args.timeout): target for target in selected_targets}
+                for future in as_completed(futures):
+                    cache[futures[future]] = future.result()
         records = []
         for url, uses in sorted(links.items()):
             target = urllib.parse.urldefrag(url)[0]
             selected = args.check and (not args.url or url in args.url)
-            if selected and target not in cache:
-                cache[target] = probe(target, args.timeout)
             result = dict(cache[target]) if selected else {'status': 'unchecked'}
             if any(use['kind'] == 'image' for use in uses) and result['status'] == 'reachable':
                 result['image_content_type'] = ('image' if result.get('content_type', '').lower().startswith('image/') else 'review')
