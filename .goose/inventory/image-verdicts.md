@@ -94,6 +94,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/launch_button_switch.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/launch_editor_different_types_of_experiment.png | review | Resolve the content decision before reuse. |
 | resources/images/runningExperiments/launch_navigator_launch.png | reshoot | Replace with a current, readable capture. |
+| resources/images/runningExperiments/launch_editor_current.png | ok | Current GAML editor showing the road_traffic experiment launch button and its model. |
 | resources/images/runningExperiments/launch_prefs_auto_run.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/launch_run_several_simulations.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Matches the documented content. |

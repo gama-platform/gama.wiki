@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 413 |
-| images referenced by a page | 252 |
+| images on disk | 414 |
+| images referenced by a page | 253 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 161 |
-| SCREENSHOT NEEDED markers | 61 |
+| SCREENSHOT NEEDED markers | 60 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 114 |
-| examined by a human or an agent | 222 |
+| examined by a human or an agent | 223 |
 | still unchecked | 191 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -61,9 +61,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:41)
 - `resources/images/installationAndLaunching/trouble_memory_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:25)
 - `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
-- `resources/images/runningExperiments/launch_editor_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:9)
-- `resources/images/runningExperiments/launch_navigator_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:19)
-- `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:41)
+- `resources/images/runningExperiments/launch_navigator_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:15)
+- `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:37)
 - `resources/images/runningExperiments/parameters_view_more_menu_current.png`  (References/PlatformDocumentation/RunningExperiments/ParametersView.md:30)
 - `resources/images/workspaceProjectsAndModels/changews_menu_switch.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:9)
 - `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:15)
@@ -556,6 +555,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/interactive-console-context.png` | 2560x1390 | ok | InteractiveConsole.md | Matches the documented content. |
 | `resources/images/runningExperiments/interactive-console.png` | 533x460 | ok | InteractiveConsole.md | Matches the documented content. |
 | `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/runningExperiments/launch_editor_current.png` | 2552x1384 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Current GAML editor showing the road_traffic experiment launch button and its model. |
 | `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | review | - | Resolve the content decision before reuse. |
 | `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
