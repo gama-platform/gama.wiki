@@ -17,7 +17,7 @@ For developers, this release also brings reworked external client libraries (Pyt
 - **Updated interface** - a refreshed visual style with thinner, more consistent icons and an updated splash screen.
 - **Optional GitHub Copilot extension** - add a code assistant to the GAML editor by installing the Copilot extension.
 - **Reorganized model library** - the example model library has been restructured into a clearer hierarchy (Demos, Recipes, Data, Tutorials) so it is easier to find what you are looking for.
-- **Two new tutorials** - Forager reinforcement learning and SIR sensitivity analysis, with runnable example models packaged in the model library.
+- **Two new tutorials** - Forager reinforcement learning and SIR sensitivity analysis. The SIR Analysis project also provides example GAML models in the model library.
 - **New geospatial capabilities** - GeoPackage import/export, raster grid writing via `GamaGridFile`, and improved grid pathfinding.
 - **Improved charts** - new color palettes, font controls, grid/axis customization, series styling, and a pluggable chart engine for easier extension.
 - **New plugins** - ONNX neural network inference, MILP optimization solvers, ROS robotics integration, gamepad input, LLM integration, PMML, Flooding, and graphical modeling.

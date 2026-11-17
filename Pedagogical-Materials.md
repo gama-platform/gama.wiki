@@ -1,6 +1,6 @@
 # Pedagogical materials
 
-This page references a some pedagogical materials, like lessons, exercises, cheat-sheet etc.
+This page collects supplementary course notes, exercise sheets and example model files. Many resources are labelled for GAMA 1.9.x or 1.8.2; their code and interface instructions may differ from GAMA 2026-11. For current workflows, start with the [tutorials](Tutorials) and the [GAML reference](GamlReference).
 
 ## Initiation to algorithms with Scratch
 A set of exercises for your first step to algorithms using the graphical tool Scratch: [PDF](resources/other/PedagogicalMaterial/InitiationtoAlgorithmicswithScratch.pdf).
@@ -9,7 +9,7 @@ A set of exercises for your first step to algorithms using the graphical tool Sc
 A summary of the organization of a GAML model, its main parts, and the main keywords, statements: [PDF](resources/other/PedagogicalMaterial/1.9.3/MementoAlgoGAMLv1.9.3.pdf).
 
 ## Class materials
-This is a set of slides used to introduce GAMA in a practical way to master students in Computer Science. (Only PDF files are provided as the sources can be very heavy. Do not hesitate to ask them if needed).
+These course slides introduce GAMA through practical exercises for graduate-level computer-science students. Only PDF files are provided.
 
 1. [Introduction to Agent-Based Modeling and simulation](resources/other/PedagogicalMaterial/1.9.0/Courses/1-Intro_ABMS.pdf)
 2. [Introduction to the GAMA Platform](resources/other/PedagogicalMaterial/1.9.0/Courses/2-Intro_GAMA.pdf)
@@ -54,7 +54,7 @@ Implement an extended version of the Prey-Predator model. It allows you to manip
 * **A correction:** [gaml file](resources/other/PedagogicalMaterial/1.9.0/Exercice-ChouChevLoup/Exercice-ChouChevLoup.zip)
 
 ## Exercise (**): Schelling model
-Implement the segregation Schelling model on an environment (either a grid or a shafile).
+Implement the segregation Schelling model on an environment (either a grid or a shapefile).
 
 * **Keywords:** grid, GIS data, displays, plot, Graphical modeling, Schelling model.
 * **Subject:** [PDF](resources/other/PedagogicalMaterial/1.9.0/Exercice-Schelling/MISSABMS_2014-Schelling.pdf)

@@ -1,6 +1,6 @@
 # Videos
 
-This page is an attempt to keep track of all the videos made about/around the GAMA platform.
+This page collects selected videos about GAMA and projects that use it. Many recordings cover older GAMA versions and may show an interface or syntax that differs from current releases. For up-to-date procedures, use the [GAMA tutorials](Tutorials) and [platform documentation](PlatformDocumentation).
 
 ## Introduction to Agent-based modeling
 1. [Modélisation à base d'agents, explorer les futurs possibles](https://www.youtube.com/watch?v=AkCc7XGE-SQ)
@@ -52,7 +52,7 @@ For more details about some of those projects and their scope, visit the [Projec
 28. [Demonstration of the new GAMA driving skill](https://www.youtube.com/watch?v=9sEXv0qJXzc)
 29. [Gama tutorial PRIMA 2013](https://www.youtube.com/watch?v=t4M8lxbA-LI)
 
-## Videos from users
+## Community videos
 ### Tutorial videos
 1. [Introduction to GAMA tutorial series - by ZEnMo Simulations](https://www.youtube.com/watch?v=Tjnx4nndwhg&list=PLdJRSvmO16YVv22Pki7bLnyRe_xsHJVWZ)
 2. [GAMA Platform Simulation Multi agent - by TutorielGeo, GIS Center](https://www.youtube.com/watch?v=7Sypddu9RBE)

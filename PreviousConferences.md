@@ -1,5 +1,9 @@
 # Previous Conferences
-This page references videos of previous conferences involving GAMA
+This page links to GAMA Days editions and selected conference presentations and proceedings.
+
+## GAMA Days 2026
+
+[GAMA Days 2026](https://gama-platform.org/gama-days-2026/) is an online conference scheduled for 23–25 November 2026. See the event page for conference details and updates.
 
 ## [GAMA Days 2024](https://gama-platform.org/gama-days-2024/)
 
@@ -98,3 +102,8 @@ You can find the proceedings of the conference on [HAL](https://hal.ird.fr/ird-0
 6. [Impact of a realistic home containment policy](https://www.youtube.com/watch?v=he-dvtHDXZE&list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen&index=6)
 7. [Impact of the duration of the lockdown on the peak of the epidemics](https://www.youtube.com/watch?v=uxMUnmaYQQY&list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen&index=7)
 8. [5 minutes tutorial to create a complete case study in COMOKIT](https://www.youtube.com/watch?v=sQI63mgtYi4&list=PLIf4h7zpeBeHXuA-Q9Fy93p7bj9CMwcen&index=8)
+
+## Related resources
+
+- [GAMA videos](Resources_TrainingVideos)
+- [Projects using GAMA](Projects)

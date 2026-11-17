@@ -12,9 +12,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 
 ## Légende
 
-- `page` : page modifiable ; `generee` : modifier la source ou le générateur ; `meta` : index ou page de navigation.
+- `page` : page modifiable ; `generee` : modifier la source ou le générateur ; `meta` : index ou page de navigation ; `interne` : fichier d’instructions du dépôt, hors documentation publique.
 - `imgs` : nombre d’images référencées ; `manq` : marqueurs `SCREENSHOT NEEDED` ; `chemins` : mentions de chemins de modèles à vérifier.
-- `statut` : `a faire`, `partiel` ou `fait`.
+- `statut` : `a faire`, `partiel`, `fait` ou `hors périmètre`.
 
 | # | page | type | imgs | manq | chemins | traces perimees | statut |
 |---|---|---|---|---|---|---|---|
@@ -215,11 +215,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 191 | `Community/Projects.md` | page | 9 | 0 | 0 | Review project image quality and external links | partiel |
 | 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
 | | **racine** | | | | | | |
-| 193 | `AGENTS.md` | meta | 0 | 0 | 0 | - | a faire |
+| 193 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |
 | 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | performance claims and guidance still need source review | partiel |
-| 195 | `CLAUDE.md` | meta | 0 | 0 | 0 | - | a faire |
+| 195 | `CLAUDE.md` | interne | 0 | 0 | 0 | - | hors périmètre |
 | 196 | `CallingR.md` | page | 0 | 0 | 0 | Verify RJava compatibility with the release in GAMA | partiel |
-| 197 | `Changelog.md` | meta | 0 | 0 | 0 | Toy Models; Visualization and User Interaction; models library | partiel |
+| 197 | `Changelog.md` | meta | 0 | 0 | 0 | - | fait |
 | 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
 | 199 | `Community.md` | page | 0 | 0 | 0 | - | fait |
 | 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
@@ -240,9 +240,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 215 | `InteractiveConsole.md` | page | 3 | 0 | 0 | Two small/dated console images need current review | partiel |
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | Current API search screenshot pending | partiel |
 | 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
-| 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | a faire |
-| 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | a faire |
-| 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Gama 1.8 | a faire |
+| 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |
+| 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
+| 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Older releases identified; current tutorials linked | fait |
 | 221 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | fait |
 | 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | Models Library | partiel |
 | 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | partiel |
@@ -253,9 +253,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 228 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | partiel |
 | 229 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
 | 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | fait |
-| 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
+| 231 | `Team.md` | meta | 0 | 0 | 0 | - | fait |
 | 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
 | 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait |
 | 234 | `Writing_Tests.md` | page | 0 | 0 | 0 | - | fait |
-| 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |
+| 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | Three intentionally unlinked archive/generated pages | fait |
 | 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | fait |
