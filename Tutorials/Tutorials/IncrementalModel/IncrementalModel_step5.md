@@ -2,7 +2,7 @@
 
 This step changes the urban display from 2D to 3D. Buildings are extruded according to a height attribute, roads have depth, and people are shown as spheres. Lighting changes with the time of day.
 
-![Incremental model 5: add a 3D display to the model.](resources/images/tutorials/Incremental_model5.jpg)
+![Incremental model 5: add a 3D display to the model.](resources/images/tutorials/Incremental_model5.png)
 
 ## Extrude buildings and roads
 
