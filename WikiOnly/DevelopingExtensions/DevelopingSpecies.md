@@ -16,10 +16,10 @@ For the plugin set-up, see [Developing Plugins](Developing-Plugins). The annotat
 
 ## Defining a species
 
-A built-in species is a Java class annotated with `@species`. The processor checks two things:
+A built-in species is a Java class annotated with `@species`. The processor verifies that the class implements `IAgent` and generates registration code that calls its constructor. Define a public constructor with the signature `(IPopulation<? extends IAgent> population, int index)` so the generated factory can create its agents:
 
-- the class must implement `gama.api.kernel.agent.IAgent`. In practice, extend `gama.core.agent.GamlAgent` (the class used by the agents of GAML species) or `gama.core.agent.MinimalAgent` (a lighter base class, used by the species `agent`);
-- the class must have a public constructor `(IPopulation<? extends IAgent> population, int index)`. The generated code creates the agents with `new MyAgent(population, index)`.
+- implement `gama.api.kernel.agent.IAgent`. In practice, extend `gama.core.agent.GamlAgent` or `gama.core.agent.MinimalAgent`;
+- provide the public constructor `(IPopulation<? extends IAgent> population, int index)`. The generated factory calls `new MyAgent(population, index)`.
 
 The `@species` annotation has the following attributes (see [@species](DevelopingIndexAnnotations#@species)):
 
@@ -81,9 +81,9 @@ public class AbstractGraphNodeAgent extends GamlAgent implements IGraphAgent {
 
 A built-in species can also be a simple subclass, only to give a new name to an existing implementation. For example, `BaseGraphEdgeAgent` (same folder) only adds `@species(name = "base_edge")`.
 
-## Built-in species written in Java
+## Species written in Java
 
-All of them are in the core of GAMA. No extension plugin currently defines a Java species.
+The core platform defines built-in species such as `agent`, `model`, `experiment`, `platform`, `graph_node` and `base_edge`:
 
 | Species | Java class |
 |---|---|
@@ -93,6 +93,8 @@ All of them are in the core of GAMA. No extension plugin currently defines a Jav
 | `experiment` | `gama.core/src/gama/core/experiment/ExperimentAgent.java` |
 | `platform` | `gama.api/src/gama/api/kernel/PlatformAgent.java` |
 | `graph_node`, `graph_edge`, `base_edge` | `gama.core/src/gama/core/util/graph/` |
+
+Extensions can also register Java species with `@species`. For example, the Database extension defines `AgentDB`, and the Physics extension defines `physical_world`.
 
 They are listed with their attributes and actions in [Built-in species](BuiltInSpecies). New experiment types are declared differently, with `@experiment` on a subclass of `ExperimentAgent` (e.g. `BatchAgent` in `gama.extension.batch`). See the [index of annotations](DevelopingIndexAnnotations#@experiment).
 
