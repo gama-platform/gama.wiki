@@ -564,12 +564,12 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/Incremental_model3.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md | Current capture from the packaged GAMA application, with the running model and populated chart. |
 | `resources/images/tutorials/Incremental_model4.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md | Current capture from the packaged GAMA application with a populated disease-spreading chart. |
 | `resources/images/tutorials/Incremental_model5.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md |  |
-| `resources/images/tutorials/Incremental_model6.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md |  |
+| `resources/images/tutorials/Incremental_model6.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md | Current capture from packaged GAMA showing the running 3D model and populated chart. |
 | `resources/images/tutorials/Luneray.jpg` | 988x398 | ok | Tutorials/Tutorials/LuneraysFlu.md | The location collage is clear at its current display size and introduces the tutorial setting. |
 | `resources/images/tutorials/buildings_display.png` | 82x134 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/tutorials/forager_step6.png` | 1919x1015 | delete | - | Superseded by a relevant crop that removes the machine-specific title path and unrelated panels. |
 | `resources/images/tutorials/forager_training.png` | 1340x910 | ok | Tutorials/Tutorials/ForagerRL.md, Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
-| `resources/images/tutorials/incremental_model.jpg` | 1612x831 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | The 3D model output is clear and free of unrelated desktop or workspace details. |
+| `resources/images/tutorials/incremental_model.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | Current capture from packaged GAMA showing the final running 3D model and populated chart. |
 | `resources/images/tutorials/luneray1.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step1.md |  |
 | `resources/images/tutorials/luneray2.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step2.md |  |
 | `resources/images/tutorials/luneray3.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step3.md |  |

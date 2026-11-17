@@ -238,8 +238,9 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/tutorials/forager_training.png | ok | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
 | resources/images/tutorials/Luneray.jpg | ok | The location collage is clear at its current display size and introduces the tutorial setting. |
 | resources/images/tutorials/Incremental_model5.png | ok | Current GAMA 3D display shown in perspective with the completed simulation chart. |
-| resources/images/tutorials/incremental_model.jpg | reshoot | The old 3D model capture remains to be replaced. |
+| resources/images/tutorials/incremental_model.png | ok | Packaged GAMA capture of the final running 3D model with the disease-spreading chart populated. |
 | resources/images/tutorials/Incremental_model5.png | ok | Current GAMA 3D display shown in perspective with the completed simulation chart. |
+| resources/images/tutorials/Incremental_model6.png | ok | Packaged GAMA capture of the running 3D multi-level model with the disease-spreading chart populated. |
 | resources/images/tutorials/Incremental_model1.png | ok | Packaged GAMA capture of the running model after infection has spread among the agents. |
 | resources/images/tutorials/Incremental_model2.png | ok | Current GAMA display with infected and susceptible agents and a populated disease-spreading chart. |
 | resources/images/tutorials/Incremental_model3.png | ok | Packaged GAMA capture of the running model with the disease-spreading chart populated. |

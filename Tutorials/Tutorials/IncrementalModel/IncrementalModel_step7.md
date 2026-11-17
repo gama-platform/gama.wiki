@@ -2,7 +2,7 @@
 
 This final step adds an equation-based infection process inside buildings and compares it with the agent-based counts. The equations describe changes in susceptible (`S`) and infected (`I`) occupants over time (`t`), with `beta` controlling the infection rate.
 
-![Incremental model 7: final step introducing a mathematical model for disease spread in buildings.](resources/images/tutorials/incremental_model.jpg)
+![Incremental model 7: final step introducing a mathematical model for disease spread in buildings.](resources/images/tutorials/incremental_model.png)
 
 ## Set equation parameters
 

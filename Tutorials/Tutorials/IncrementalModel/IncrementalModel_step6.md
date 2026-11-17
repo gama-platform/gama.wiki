@@ -2,7 +2,7 @@
 
 This step lets building agents manage people who are inside them. A building captures stationary people as members of a child species and releases them according to their time in the building. The building also tracks infection counts for its occupants.
 
-![Incremental model 6: application of multi-level modeling.](resources/images/tutorials/Incremental_model6.jpg)
+![Incremental model 6: application of multi-level modeling.](resources/images/tutorials/Incremental_model6.png)
 
 ## Define the child species and building state
 

@@ -16,7 +16,7 @@ We made the following modeling choice:
 * The staying time depends on the current hour (lower at 9h - go to work - at 12h go to lunch - at 18h - go back home).
 * Infected people are never cured.
 
-![Final display of the tutorial: Incremental model.](resources/images/tutorials/incremental_model.jpg)
+![Final display of the tutorial: Incremental model.](resources/images/tutorials/incremental_model.png)
 
 ## Step List
 
