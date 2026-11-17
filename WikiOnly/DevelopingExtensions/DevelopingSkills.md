@@ -194,8 +194,7 @@ wrap other exceptions in it.
 
 `@doc` can be attached to the skill, to each `@variable`, `@action` and `@arg`. Its main attributes are `value`
 (the description), `returns`, `examples` (`@example`), `see`, `comment`, `special_cases`, `usages` (`@usage`) and
-`deprecated`. Missing documentation is reported by a processor warning, with a quick fix (`Ctrl/Cmd+1`) adding
-a `@doc` skeleton; **GAMA > Report > Missing annotations** lists all of them.
+`deprecated`. Missing documentation is reported by a processor warning. **GAMA > Report > Missing annotations** lists the missing annotations for the selected plugin.
 
 ## Checking the result
 

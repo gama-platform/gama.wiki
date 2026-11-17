@@ -192,15 +192,15 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 169 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | fait |
 | 170 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | fait |
 | 171 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 2 | 0 | 1 | - | partiel |
-| 172 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | - | a faire |
+| 172 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | New GAMA Skill wizard capture | partiel |
 | 173 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
 | 175 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
 | 176 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
 | 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
-| 178 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | a faire |
-| 179 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | 1.8.0; 1.8.1; 1.8.2; GAMA 1.8 | a faire |
-| 180 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | a faire |
+| 178 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | fait |
+| 179 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | Review historical splash image quality | partiel |
+| 180 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | fait |
 | 181 | `WikiOnly/OperatorsAA.md` | generee | 0 | 0 | 0 | - | a faire |
 | 182 | `WikiOnly/OperatorsBC.md` | generee | 0 | 0 | 0 | - | a faire |
 | 183 | `WikiOnly/OperatorsDH.md` | generee | 0 | 0 | 0 | - | a faire |

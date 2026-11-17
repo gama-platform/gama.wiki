@@ -2,7 +2,7 @@
 
 ## Definition
 
-Operators in the GAML language are used to compose complex expressions. An operator performs a function on one, two, or n operands (which are other expressions and thus may be themselves composed of operators) and returns the result of this function. 
+Operators in GAML compose expressions. An operator takes one or more operands and produces a value; see the documentation for the individual operator for its behavior and effects.
 
 Most of them use a classical prefixed functional syntax (i.e. `operator_name(operand1, operand2, operand3)`, see below), with the exception of arithmetic (e.g. `+`, `/`), logical (`and`, `or`), comparison (e.g. `>`, `<`), access (`.`, `[..]`) and pair (`::`) operators, which require an infixed notation (i.e. `operand1 operator_symbol operand1`). 
 
@@ -18,23 +18,16 @@ With the exception of these special cases above, the following rules apply to th
 
 All of these alternative syntaxes are completely equivalent.
 
-Operators in GAML are purely functional, i.e. they are guaranteed to not have any side effects on their operands. For instance, the `shuffle` operator, which randomizes the positions of elements in a list, does not modify its list operand but returns a new shuffled list.
+Do not assume every operator is free of side effects. For example, `shuffle(container)` returns a new shuffled container, while `delete_file(path)` changes the filesystem. See the [operator reference](Exhaustive-list-of-GAMA-Keywords#files-related-operators) for the documented behavior of each operator. Actions used as operators can also have side effects, as described below.
 
 
 ## Priority between operators
 
 The priority of operators determines, in the case of complex expressions composed of several operators, which one(s) will be evaluated first.
 
-GAML follows in general the traditional priorities attributed to arithmetic, boolean, comparison operators, with some twists. Namely:
+The grammar defines precedence from lower to higher: conditional `?:`, `or`, `and`, casts with `as`, comparisons, addition and subtraction, multiplication and division, powers, custom infix operators, units, unary operators, and member/index access and function calls. Parentheses make the intended grouping explicit.
 
-* the constructor operators, like `::`, used to compose pairs of operands, have the lowest priority of all operators (e.g. `a > b :: b > c` will return a pair of boolean values, which means that the two comparisons are evaluated before the operator applies. Similarly, `[a > 10, b > 5]` will return a list of boolean values.
-* it is followed by the `?:` operator, the functional if-else (e.g. ` a > b ? a + 10 : a - 10` will return the result of the if-else).
-* next are the logical operators, `and` and `or` (e.g. `a > b or b > c` will return the value of the test)
-* next are the comparison operators (i.e. `>`, `<`, `<=`, `>=`, `=`, `!=`)
-* next the arithmetic operators in their logical order (multiplicative operators have a higher priority than additive operators)
-* next the unary operators `-` and `!`
-* next the access operators `.` and `[]` (e.g. `{1,2,3}.x > 20 + {4,5,6}.y` will return the result of the comparison between the x and y ordinates of the two points)
-* and finally the functional operators, which have the highest priority of all.
+Pair construction with `::` has a special rule: arithmetic expressions are grouped on its left, and its right side can contain a full expression. Add parentheses when combining pairs with comparisons or conditional expressions. List, map and point constructors use their own delimiters (`[...]` and `{...}`) rather than infix precedence.
 
 
 ## Using actions as operators

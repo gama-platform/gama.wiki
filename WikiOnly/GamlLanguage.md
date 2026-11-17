@@ -50,7 +50,6 @@ This page provides cross-links to all GAML constructs organized by category. For
 
 | Keyword | Documentation |
 |---|---|
-| `action:` (deprecated) | [Defining Actions and Behaviors](DefiningActionsAndBehaviors) - use `action:` without colon or `do` |
 | `do` | [Statements#do](Statements#do) |
 | `invoke` | [Statements#invoke](Statements#invoke) |
 
