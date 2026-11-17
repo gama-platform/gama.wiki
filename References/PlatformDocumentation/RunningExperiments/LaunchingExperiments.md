@@ -31,8 +31,4 @@ See [Defining GUI experiments](DefiningGUIExperiment) for experiment declaration
 
 To run several simulations of the same model under one experiment, define the additional simulations in GAML. See [Run several simulations](RunSeveralSimulations) for an example.
 
-<!-- SCREENSHOT NEEDED: resources/images/runningExperiments/launch_run_several_simulations_current.png
-     Shows: a current GUI experiment with multiple simulations and the comparison output described in the linked guide.
-     Why: the illustration should match the current interface and model behavior.
-     How: capture the complete experiment window at native resolution with simulation labels and comparison output readable.
--->
+![Three Ant Foraging simulations and their Food Gathered comparison chart in the GAMA experiment window.](resources/images/runningExperiments/launch_run_several_simulations_current.png)

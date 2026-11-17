@@ -4,7 +4,7 @@ A GUI experiment can declare model variables as parameters. While the experiment
 
 The control depends on the parameter type and its declaration. For example, numeric parameters with minimum and maximum values can use a slider; color, list, and matrix values have controls suited to those types.
 
-![The Parameters view with grouped parameters and controls for different value types.](resources/images/runningExperiments/parameters_simple_parameter_view.png)
+![The Parameters view groups the Ant Foraging experiment's numeric parameters and uses fields and sliders.](resources/images/runningExperiments/parameters_simple_parameter_view.png)
 
 For example, a model can declare parameters for an integer and a bounded float like this:
 
@@ -27,10 +27,6 @@ Editing a parameter changes its value for the selected simulation. Any model beh
 
 To restore the parameters to their initial values, select **More... > Revert parameter values** in the Parameters view.
 
-<!-- SCREENSHOT NEEDED: resources/images/runningExperiments/parameters_view_more_menu_current.png
-     Shows: the Parameters view's More... menu with Revert parameter values visible.
-     Why: the screenshot should show where to restore parameter values.
-     How: capture the current Parameters view at native resolution with its complete More... menu readable.
--->
+![The Parameters view's More menu with Revert parameter values highlighted.](resources/images/runningExperiments/parameters_view_more_menu_current.png)
 
 For details about how parameters are declared in GAML, see [Defining parameters](DefiningParameters). For an overview of the simulation layout and its other views, see [Experiments user interface](ExperimentsUserInterface).

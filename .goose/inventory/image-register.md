@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 424 |
-| images referenced by a page | 279 |
+| images on disk | 426 |
+| images referenced by a page | 281 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 145 |
-| SCREENSHOT NEEDED markers | 30 |
+| SCREENSHOT NEEDED markers | 28 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 103 |
-| examined by a human or an agent | 242 |
+| examined by a human or an agent | 244 |
 | still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -43,8 +43,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
 - `resources/images/installationAndLaunching/trouble_memory_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:25)
 - `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
-- `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:34)
-- `resources/images/runningExperiments/parameters_view_more_menu_current.png`  (References/PlatformDocumentation/RunningExperiments/ParametersView.md:30)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:95)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
@@ -526,6 +524,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | ok | - | Matches the documented content. |
 | `resources/images/runningExperiments/launch_run_several_simulations.png` | 2990x1748 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/runningExperiments/launch_run_several_simulations_current.png` | 2556x1345 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Current GAMA 2026-11 experiment window with three Ant Foraging simulations and a populated comparison chart. |
 | `resources/images/runningExperiments/light_vizu.png` | 2008x1576 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/lighting_vizu_2.png` | 2008x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/menuCommand_menu_agents.png` | 196x114 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | Matches the documented content. |
@@ -542,7 +541,8 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/moving_object_vizu.png` | 1996x1512 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/runningExperiments/parameters_all_graphical_elements.png` | 2472x2070 | unchecked | - |  |
 | `resources/images/runningExperiments/parameters_parameter_view_buttons.png` | 568x334 | unchecked | - |  |
-| `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 780x400 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Matches the documented content. |
+| `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 755x330 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls. |
+| `resources/images/runningExperiments/parameters_view_more_menu_current.png` | 890x165 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current GAMA Parameters view with the Revert parameter values command highlighted in its More menu. |
 | `resources/images/runningExperiments/shared_zoom.png` | 2880x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/sirAnalysis/betad_report.png` | 542x222 | unchecked | SIRAnalysis_step7.md |  |
 | `resources/images/sirAnalysis/lhs_csv_result.png` | 1598x382 | unchecked | - |  |

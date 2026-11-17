@@ -113,7 +113,9 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/launch_editor_current.png | ok | Current GAML editor showing the road_traffic experiment launch button and its model. |
 | resources/images/runningExperiments/launch_prefs_auto_run.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/launch_run_several_simulations.png | reshoot | Replace with a current, readable capture. |
-| resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls. |
+| resources/images/runningExperiments/parameters_view_more_menu_current.png | ok | Current GAMA Parameters view with the Revert parameter values command highlighted in its More menu. |
+| resources/images/runningExperiments/launch_run_several_simulations_current.png | ok | Current GAMA 2026-11 experiment window with three Ant Foraging simulations and a populated comparison chart. |
 | resources/images/runningExperiments/errors_view_div0.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/errors_view_nilagent.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/inspectMonitor_browse_result.png | ok | Matches the documented content. |
