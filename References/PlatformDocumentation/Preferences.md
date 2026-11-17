@@ -73,7 +73,7 @@ The **Displays** tab contains default settings for display layouts and rendering
 
 ## Network
 
-The **Network** tab covers GAMA server mode, the browser used for web links and HTTP connection behavior, including timeouts and retries. See [Headless Server](HeadlessServer) for the server interface.
+The **Network** tab covers GAMA server mode, the browser used for web links and HTTP connection behavior, including timeouts and retries. GAMA server mode is **disabled by default**. To enable the desktop server, select **Enable GAMA server mode** in the **Server mode** group; set the startup preference from [Gama.ini](UsingGamaFlags) with `-Dpref_enable_server=true` when it should be enabled for a particular launch. See [Headless Server](HeadlessServer) for the desktop and headless server interfaces.
 
 ![The Network tab with server, web access and HTTP connection settings.](resources/images/preferences/pref_network_pane.png)
 

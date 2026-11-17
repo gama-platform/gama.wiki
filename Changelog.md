@@ -327,6 +327,7 @@ All new preferences can be read and set from GAML via the `platform` species.
 
 | Preference key | Type | Range / Values | Default | Description |
 |---|---|---|---|---|
+| `pref_enable_server` | bool | true / false | false | Start the desktop GAMA server when the application opens. Enable it in **Preferences > Network > Server mode** when a desktop client needs WebSocket access. |
 | `pref_server_command_queue_size` | int | 1 to unlimited | 50 | Maximum number of simultaneous commands an experiment can accept through GAMA server. Prevents memory issues when sending many requests rapidly. |
 | `pref_server_log` | bool | true / false | false | Log all GAMA server exchanges (commands and responses) to a file. |
 | `pref_server_log_directory` | string (path) | any valid filesystem path | `~/.gama/server-logs` | Directory where server exchange logs are written. Requires restart to take effect. |

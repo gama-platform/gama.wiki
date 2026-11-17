@@ -52,7 +52,16 @@ Use `-ssocket` to start a secure WebSocket server. Run the launcher with `-help`
 
 ## Enable the desktop server
 
-In GAMA's preferences, open **Network > Server mode**, enable **Enable GAMA server mode**, and check **Port to which GAMA server is listening** (default: `1000`). Connect to `ws://localhost:1000`, substituting your configured port.
+The desktop WebSocket server is **disabled by default**. To enable it in GAMA, open **Preferences > Network > Server mode**, select **Enable GAMA server mode**, and check **Port to which GAMA server is listening** (default: `1000`). Connect to `ws://localhost:1000`, substituting your configured port.
+
+To set the desktop-server preference in GAMA's launcher configuration, edit the `Gama.ini` file. Add the JVM property after the existing `-vmargs` line; if the file has no `-vmargs` line, add one before the property:
+
+```ini
+-vmargs
+-Dpref_enable_server=true
+```
+
+The JVM property overrides the saved preference for that launch. Use `-Dpref_enable_server=false` to force it off. To change the saved setting instead, use the Preferences view and restart GAMA. This preference controls the desktop server; the command-line headless launcher starts a WebSocket server when given `-socket <port>` or `-ssocket <port>`.
 
 The GUI server has one current experiment, shared with the desktop user; it does not create an independent simulation for every connection. Loading another experiment replaces the current one, subject to GAMA's normal close-confirmation dialog. Connecting another client does not transfer the loaded experiment's output to that client.
 
@@ -77,7 +86,7 @@ Stopping or restarting disconnects clients but does not close the desktop experi
 The **Port** selector beside Restart stages a new port without interrupting the server.
 Click **Start** or **Restart** to save and use it; startup/binding failures appear in the console.
 **Clients (N)...** is also in the toolbar, lists connected clients, and is disabled when none are connected.
-The default startup setting is unchanged.
+The server starts disabled by default. **Enable at startup** changes the saved preference as well as the current server state.
 
 The **Server options** section at the end of the three-dots menu can hide incoming requests, enable persistent
 exchange logging, and open the current run's exchange log. Its **Enable at startup** option saves the existing
@@ -86,11 +95,11 @@ Requests are still retained while hidden. Export the visible console text for a
 diagnostic/error log; enable exchange logging for a complete protocol journal. These are local GUI controls,
 not new remote administration commands or an additional network endpoint.
 
-## Platform preferences over WebSocket
+## Platform preference commands
 
-GUI and headless servers accept `get_preferences` and `set_preference` **without loading an experiment**.
-These commands operate on GAML-accessible preferences registered in the running installation, including plug-in
-preferences. Internal preferences that are not exposed in GAML cannot be read or changed through these commands.
+GUI and headless servers accept these commands without loading an experiment. They operate on GAML-accessible preferences registered in the running installation, including plug-in preferences. Internal preferences that are not exposed in GAML cannot be read or changed through these commands.
+
+### `get_preferences`
 
 Read selected preferences, or omit `names` to discover all remotely exposed preferences:
 
@@ -101,6 +110,8 @@ Read selected preferences, or omit `names` to discover all remotely exposed pref
 The `CommandExecutedSuccessfully` response's `content` is an object keyed by preference name. Each entry contains
 `value`, `type`, `description`, `restart_required`, `min`, `max`, and `among`. Unspecified constraints are `null`.
 An empty `names` array selects nothing; unknown or unexposed names cause the entire read to fail.
+
+### `set_preference`
 
 To suppress the GUI's experiment-replacement confirmation, send this command and **wait for its successful response
 before sending `load`**:
@@ -278,18 +289,29 @@ Forwarding settings are associated with the experiment and its requesting connec
 
 Both GUI and headless servers also send lifecycle notifications of type `SimulationStatus` (for example `RUNNING` or `PAUSED`). These are control notifications, independent of the `status` option.
 
-### Runtime status subscription and status requests
+### `simulation_status_subscribe`
 
 The `status` load option sets the initial forwarding preference for status-bar messages. The owning client can change it while the experiment is loaded:
 
 ```json
 {"type":"simulation_status_subscribe","exp_id":"exp"}
+```
+
+This enables forwarding of `SimulationStatusInform`, `SimulationStatusError` and `SimulationStatusNeutral` messages without reloading the experiment. While a simulation is running, the change is processed at an experiment step boundary. It does not affect local GUI status output or the GUI's lifecycle `SimulationStatus` notifications. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":true}`. In headless mode, include the `exp_id` returned by `load`; GUI mode can resolve its single current experiment without an `exp_id`. Only the connection that loaded the experiment can change its status subscription.
+
+### `simulation_status_unsubscribe`
+
+Send this request to stop forwarding status-bar messages for the experiment:
+
+```json
 {"type":"simulation_status_unsubscribe","exp_id":"exp"}
 ```
 
-These commands enable or disable forwarding of `SimulationStatusInform`, `SimulationStatusError` and `SimulationStatusNeutral` messages without reloading the experiment. While a simulation is running, commands are synchronized with execution and processed at an experiment step boundary. They do not affect local GUI status output or the GUI's lifecycle `SimulationStatus` notifications. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":true}` or `{"status":false}`. As with other experiment commands, headless clients must provide the `exp_id` returned by `load`; the GUI server has only one current experiment and can resolve it without an `exp_id`. Only the connection that loaded the experiment can change its status subscription or request its current state.
+The change takes effect without reloading and is processed at an experiment step boundary while a simulation is running. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":false}`. This affects WebSocket forwarding only; local GUI status output and lifecycle `SimulationStatus` notifications continue. Only the connection that loaded the experiment can change its subscription.
 
-To retrieve the current lifecycle state on demand, send:
+### `simulation_status_request`
+
+Request a snapshot of the current lifecycle state:
 
 ```json
 {"type":"simulation_status_request","exp_id":"exp"}
