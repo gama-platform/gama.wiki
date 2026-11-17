@@ -4,7 +4,9 @@ The GAML editor toolbar and its **Editor options** menu provide controls for sea
 
 ## Search and navigation
 
-<!-- SCREENSHOT NEEDED: Capture the current GAML editor toolbar, including previous/next edit location and the search field. Save as resources/images/editingModels/editor_navigation_in_editor.png. -->
+![GAML editor tab, navigation buttons and the open search field.](resources/images/editingModels/editor_navigation_in_editor.png)
+
+*The GAML editor toolbar with its navigation history controls and text search.*
 
 The toolbar's previous and next edit-location buttons move through the editor's navigation history. The search field finds matching text in the current editor; its arrows move to the previous or next match.
 
