@@ -85,7 +85,7 @@ The **Data and Operators** tab groups settings for random-number generation, GIS
 
 ## Manage preferences in GAML
 
-Use **Export to GAML** to save a model containing preference assignments. Open and run that model to apply its values for an experiment.
+Use **Export to GAML** to save a model containing preference assignments. The export includes only preferences exposed to GAML; hidden or non-GAML preferences are excluded. Its generated model can display their current values or assign them while the corresponding experiment runs. GAMA restores the previous values when that experiment closes.
 
 ## Advanced preferences
 
