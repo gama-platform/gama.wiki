@@ -241,6 +241,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/tutorials/incremental_model.jpg | reshoot | The old 3D model capture remains to be replaced. |
 | resources/images/tutorials/Incremental_model5.png | ok | Current GAMA 3D display shown in perspective with the completed simulation chart. |
 | resources/images/tutorials/Incremental_model1.png | ok | Native-window capture of the shipped Incremental Model 1 tutorial in the packaged GAMA application. |
+| resources/images/tutorials/Incremental_model2.png | ok | Current GAMA display with infected and susceptible agents and a populated disease-spreading chart. |
 | resources/images/tutorials/Incremental_model3.png | ok | Native-window capture of the shipped Incremental Model 3 tutorial running in packaged GAMA. |
 | resources/images/tutorials/Incremental_model4.png | ok | Native-window capture of the shipped Incremental Model 4 tutorial running in packaged GAMA. |
 | resources/images/recipes/gitWithGama/cloneURIGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |

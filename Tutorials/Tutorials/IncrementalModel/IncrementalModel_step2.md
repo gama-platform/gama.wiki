@@ -2,6 +2,8 @@
 
 This step adds live monitors and a time-series chart to the epidemic model. It also pauses the experiment when every agent is infected.
 
+![Incremental Model 2 running in GAMA, with the agent display and disease-spreading chart populated.](resources/images/tutorials/Incremental_model2.png)
+
 ## Global variables and stopping condition
 
 The global agent counts infected and susceptible people at each simulation step. `infected_rate` is the proportion infected; the reflex pauses the experiment when that value reaches `1.0`.
