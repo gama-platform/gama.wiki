@@ -208,12 +208,12 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 185 | `WikiOnly/OperatorsNR.md` | generee | 0 | 0 | 0 | - | a faire |
 | 186 | `WikiOnly/OperatorsSZ.md` | generee | 0 | 0 | 0 | - | a faire |
 | 187 | `WikiOnly/Overview.md` | page | 0 | 0 | 0 | - | fait |
-| 188 | `WikiOnly/References.md` | page | 0 | 0 | 0 | - | a faire |
-| 189 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | a faire |
+| 188 | `WikiOnly/References.md` | page | 0 | 0 | 0 | Validate publication links | partiel |
+| 189 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
-| 190 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | a faire |
-| 191 | `Community/Projects.md` | page | 9 | 0 | 0 | - | a faire |
-| 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | - | a faire |
+| 190 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
+| 191 | `Community/Projects.md` | page | 9 | 0 | 0 | Review project image quality and external links | partiel |
+| 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
 | | **racine** | | | | | | |
 | 193 | `AGENTS.md` | meta | 0 | 0 | 0 | - | a faire |
 | 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | performance claims and guidance still need source review | partiel |

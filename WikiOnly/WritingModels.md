@@ -1,15 +1,11 @@
 # Writing Models
 
-Models in GAMA play the same role as classes in Java or C++: they represent both the knowledge about a particular phenomenon a user wants to simulate and the way(s) to simulate it. A model is nothing more than a text file (or a collection of text files that refer to each other), which contains instructions in a [specific language](GamlLanguage) called GAML (for "GAMA Modeling Language").
-A model can then be theoretically edited using any text processor and later loaded into GAMA to [run experiments](RunningExperiments). However, because of the richness of the language, using a dedicated tool (with online help, live validation) is clearly the best way to write correct models.
+A GAMA model is written in GAML. A model file can declare the model name, imports, global attributes and behaviors, agent species, and experiments. A model may also be split across files using imports. See [Organization of a model](ModelOrganization) for the structure and examples.
 
-The GUI version of GAMA offers such an _integrated model development environment_, which is composed of a set of coupled tools to support modelers in the [edition](EditingModels), [validation](ValidationOfModels), and [management](WorkspaceProjectsAndModels) of models. An optional [graphical modeling editor](G__GraphicalEditor) can also be installed on top of these tools to support higher-level modeling activities (similar to what a UML editor with Java bindings may provide to a Java development environment).
+GAMA's graphical application includes a GAML editor with syntax highlighting and validation feedback. See [Editing Models](EditingModels) for using the editor, creating model files and working with model projects. The [GAML language guide](GamlLanguage) and [GAML reference](GamlReference) describe the language and built-in features.
 
-This chapter describes these tools and the [GAML language](GamlLanguage), including a [complete reference](GamlReference) of all the built-in structures and facilities offered in its current version.
+Models can also be edited as text outside GAMA, then opened in the application. The editor's language assistance and validation can help identify syntax and model errors while editing.
 
-Please proceed to one of these sections :
+The optional [Graphical Editor](G__GraphicalEditor) plugin provides a graphical modeling interface and can generate a diagram from a GAML model. It is an additional tool; GAML model files can be created and edited directly in the GAML editor.
 
-  * 1. [Editing Models](EditingModels)
-  * 2. [GAML Language](GamlLanguage)
-  * 3. [GAML Reference](GamlReference)
-  * 4. [Optimizing Models](OptimizingModels)
+Continue with [Optimizing Models](OptimizingModels) for guidance on improving model performance.

@@ -1,10 +1,10 @@
 # Versions of GAMA
 
-GAMA has evolved through successive releases since 2007. The [GitHub releases page](https://github.com/gama-platform/gama/releases) lists available downloads and published release status. GAMA 2026-11 is the next stable release currently being prepared; the latest published stable release is [2025-06.4](https://github.com/gama-platform/gama/releases/tag/2025.06.4).
+GAMA has evolved through successive releases since 2007. The [GitHub releases page](https://github.com/gama-platform/gama/releases) lists available downloads. For previous versions, see the archive below.
 
 ## GAMA 2026-11 (November 2026)
 
-The upcoming stable release introduces faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, syntax changes, geospatial capabilities (GeoPackage import/export and raster grid writing), more chart customization, and additional plugins. See the [Changelog](Changelog) for the complete list of changes. The [migration guide](Migrating-from-2025-06) describes changes when moving from GAMA 2025-06.
+GAMA 2026-11 is the current stable release. It introduces faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, syntax changes, geospatial capabilities (GeoPackage import/export and raster grid writing), more chart customization, and additional plugins. See the [Changelog](Changelog) for the complete list of changes. The [migration guide](Migrating-from-2025-06) describes changes when moving from GAMA 2025-06.
 
 ## GAMA 2025-06 (June 2025)
 
