@@ -16,7 +16,7 @@ Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Othe
 | **Name**, **Vendor**, **Description** | Bundle name, vendor and README/feature description. |
 | **Base package** | Package of the Java sources (defaults to the plugin id). |
 | **Location** | Parent folder of the project. Defaults to the folder containing `gama.processor`, i.e. next to the other GAMA projects in the git checkout. Choose your own repository for a plugin developed outside the GAMA repository. |
-| **Layout** | Optional `libs/` folder for third-party jars, and any of the `models/<Category>` folders that are recognised by the navigator (`Data`, `Demos`, `Recipes`, `Tests`, `Tutorials`; other folder names are collected under _Library_), plus an example operator with its test model (checked by default). |
+| **Layout** | Optional `libs/` folder for third-party jars, and selected model folders from the wizard list: `Data`, `Recipes`, `Tests` and `Library models`. The folder name `Library models` is not a navigator category; GAMA displays its projects under `Library`. The wizard can also add an example operator and its test model (selected by default). |
 | **Integration in the GAMA build** | Either add the plugin to `gama.feature.extensions`, or create a dedicated feature `gama.feature.extension.<shortcut>` referenced in the update site (`gama.p2site/category.xml`). The **Register...** checkbox also adds the module(s) to `gama.parent/pom.xml`. |
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png
@@ -94,7 +94,7 @@ To see which packages and modules a library actually needs (and whether some are
 
 ## 5. Models and tests
 
-The sub-folders of `models/` are scanned by GAMA and their projects appear in the navigator of GAMA. Folders named `Data`, `Demos`, `Library`, `Recipes`, `Tutorials` and `Tests` are mapped to the corresponding categories; the other folders (such as `Library models`) go to the *Library* category. Provide example models that show modelers how to use the new keywords, and put GAML test models (experiments of type `test`)
+GAMA scans the sub-folders of `models/` and displays their projects in the model navigator. Folders named `Data`, `Demos`, `Library`, `Recipes`, `Tutorials` and `Tests` map to those categories. Any other folder name, including `Library models`, is displayed under *Library*. The plugin wizard offers `Data`, `Recipes`, `Tests` and `Library models`; create other folders manually when needed. Provide example models that show modelers how to use the new keywords, and put GAML test models (experiments of type `test`)
 in `models/Tests`. Make sure `models/` is in `bin.includes` (the wizard and the configuration checks do it).
 
 The example created by the wizard contains `models/Tests/<shortcut>_doubleTests.gaml`, which tests the example operator. Tests can also be written in Java annotations (`@example`, `@test`): the processor generates the corresponding test models in `gaml/models`. **GAMA > Repair GAMA plugins > Generate missing tests** writes

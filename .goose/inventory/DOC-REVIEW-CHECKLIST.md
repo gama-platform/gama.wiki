@@ -223,13 +223,13 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
 | 199 | `Community.md` | page | 0 | 0 | 0 | - | fait |
 | 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
-| 201 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Library models | a faire |
-| 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Modeling/ | a faire |
+| 201 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
+| 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Review six existing images and current rendering | partiel |
 | 203 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
 | 204 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
 | 205 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | a faire |
-| 206 | `ExportPluginTechnicalDocumentation.md` | page | 0 | 0 | 0 | - | a faire |
-| 207 | `ExportingProjectsAsSimulationLaunchers.md` | page | 12 | 0 | 0 | - | a faire |
+| 206 | `ExportPluginTechnicalDocumentation.md` | page | 0 | 0 | 0 | - | fait |
+| 207 | `ExportingProjectsAsSimulationLaunchers.md` | page | 0 | 0 | 0 | Current UI captures pending | partiel |
 | 208 | `G__GraphicalEditor.md` | page | 30 | 0 | 0 | - | a faire |
 | 209 | `GetGamaDevCodeUsingEclipsePlugin.md` | page | 0 | 0 | 0 | - | a faire |
 | 210 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | a faire |

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-ODEs (Ordinary Differential Equations) models are often used in physics, chemistry, biology, ecology and epidemiology. They allow tracking continuous changes of a system, and offer the possibility of a mathematical analysis. The possibility to find a numerical solution (for a given Cauchy problem) of first order differential equations has been implemented in Gama.
+ODEs (Ordinary Differential Equations) models are often used in physics, chemistry, biology, ecology and epidemiology. They allow tracking continuous changes of a system, and offer the possibility of a mathematical analysis. GAMA can numerically integrate systems of first-order ordinary differential equations (ODEs).
 
 In population dynamics, systems of ODEs are used to describe the macroscopic evolution over time of a population, which is usually split into several compartments. The state of the population is described by the number of individuals in each compartment. Each equation of the ODE system describes the evolution of the number of individuals in a compartment. In such an approach, individuals are not taken into account individually, with own features and behaviors. On the contrary, they are aggregated and only the population density is considered.
 
@@ -35,7 +35,7 @@ one can obtain the evolution of the evolution of S, I and R over time, by integr
 
 ## Why and when can we use ODE in agent-based models?
 
-ODE models are often used when a system can be considered at a macro (population) level, i.e when the individual variability as little influence on dynamics at the aggregated level.
+ODE models are often used when a system can be considered at a macro (population) level, i.e when individual variability has little influence on dynamics at the aggregated level.
 
 It is relevant to use ODE in agent-based models in several cases:
 
@@ -56,7 +56,7 @@ As a consequence, the GAML language has been increased by two main concepts (as 
 * equations can be written with the `equation` statement. An `equation` block is composed of a set of `diff` statement describing the evolution of species attributes.
 * an equation can be numerically integrated using the `solve` statement
 
-Additionnally, Gama provides an intuitive, flexible and natural framework to build ODE models, since an ODE system may be split among several entities. For example, if there are three species (resp. agent) involved in a common dynamics, it is possible to declare each equation inside the corresponding species (resp. agent) definition. An example is shown [below](#Split-a-system-into-several-agents).
+An ODE system can also be distributed across several species and agents. For example, if there are three species (resp. agent) involved in a common dynamics, it is possible to declare each equation inside the corresponding species (resp. agent) definition. An example is shown [below](#Split-a-system-into-several-agents).
 
 ## Defining and solving an ODE system
 
@@ -82,11 +82,11 @@ species userSI {
 
 This equation has to be defined in a species with `t`, `S` and `I` attributes. `beta` (and other similar parameters) can be defined either in the specific species (if it is specific to each agent) or in the `global` if it is a constant.
 
-Note: it is mandatory to declare a differenciation variable (here `t`) as an attribute in the species. It is automatically updated using the `solve` statement and contains the time elapsed in the equation integration.
+Note: it is mandatory to declare a differentiation variable (here `t`) as an attribute in the species. It is automatically updated using the `solve` statement and contains the time elapsed in the equation integration.
 
 ## `solve` an ODE system
 
-Once the equation or system of equations has been defined, it is necessary to execute a `solve` statement inside a reflex in order to numerically integrate the ODE system. The reflex is executed at each cycle, and the values of the attributes used in the equations (`S` and `I` in the previous example) are updated with the values obtained by integrating the system between the start time end and end time of the current cycle.
+Once the equation or system of equations has been defined, it is necessary to execute a `solve` statement inside a reflex in order to numerically integrate the ODE system. The reflex is executed at each cycle, and the values of the attributes used in the equations (`S` and `I` in the previous example) are updated with the values obtained by integrating the system over the integration interval for the current cycle.
 
 ```
 reflex solving {
@@ -99,9 +99,9 @@ Several numerical schemes are available to solve the ODE system. More details ab
 
 ### Split a system into several agents
 
-An equation system can be split into several species and each part of the system are synchronized using the `simultaneously` facet of `equation`. The system split into several agents can be integrated using a single call to the `solve` statement. Notice that all the `equation` definition must have the same name.
+An equation system can be split into several species and each part of the system are synchronized using the `simultaneously` facet of `equation`. The linked equations can be integrated by one call to the `solve` statement. Notice that all the `equation` definition must have the same name.
 
-For example, the SI system presented above can be defined in two different species `S_agt` (containing the equation defining the evolution of the S value) and `I_agt` (containing the equation defining the evolution of the I value). These two equations are linked using the `simultaneously` facet of the `equation` statement. This facet expects a set of agents. The integration is called only once in a simulation step, e.g. in the `S_agt` agent.
+For example, the SI system presented above can be defined in two different species `S_agt` (containing the equation defining the evolution of the S value) and `I_agt` (containing the equation defining the evolution of the I value). These two equations are linked using the `simultaneously` facet of the `equation` statement. The facet identifies the other agents whose equations belong to the same system. The integration is called only once in a simulation step, e.g. in the `S_agt` agent.
 ```
 global {	
     int N <- 1000;
@@ -154,7 +154,7 @@ global {
 }
 ``` 
 
-The results are computed using the RK4 (Runge-Kutta 4) method with:
+The example model in the GAMA library uses the RK4 method. Its complete source, including initialization and experiment setup, is available in [SIR (Split in Agents)](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Epidemiology/models/SIR%20%28Split%20in%20Agents%29.gaml). The example shown here uses:
 
 * number_S = 495
 * number_I = 5
@@ -164,11 +164,7 @@ The results are computed using the RK4 (Runge-Kutta 4) method with:
 
 ![SI-split-results.png](resources/images/multiParadigmModeling/SI-split-results.png)
 
-Important note: the `solve` statement must be called once and only once per cycle. In this example, is it executed in the 'solving' reflex of the only `S_agt` agent. There is no 'solving' reflex in the `I_agt` agents: since the equations definitions blocks are connected through the `simultaneously` facet, there equation blocks will be integrated by the `S_agt` agent. Note also that if they were several `S_agt` agents, with the same definition of the 'solving' reflex, the `solve` statement would be executed several times, which could result in wrong results. To ensure that it is called only once, the 'solving' reflex should be rewritten. For example, it is possible to write this:
-
-```
-    reflex solving when: (int(self)=0) {solve evol method: #rk4 step_size: hRK4 ;}	
-```
+Important: `solve` integrates every equation system that has the matching name, including systems linked through `simultaneously`. Call it once per intended system and simulation cycle. If the species containing the `solve` reflex has multiple agents, guard the reflex so only one of them performs the integration. The runnable [SIR model split across agents](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Epidemiology/models/SIR%20%28Split%20in%20Agents%29.gaml) demonstrates one solve call for linked equations.
 
 ## More details
 
@@ -203,11 +199,11 @@ The length of the integration step has a huge impact on precision: a smaller int
 
 * `step_size` (float): integration step, use with most fixed steps integrator methods (default value: `0.005*step`)
 
-Adaptative stepsize integrators (e.g. `#DormandPrince54`) automatically determine and set the integration step according to a given error tolerance.
-Some of them also use different integration steps all over the computation, since parts of the solution that are stable enough do not require a very small integration step, while parts with high variations need more precision. Such integrators require thus more information, through the following mandatory facets:
+Adaptive step-size integrators (e.g. `#DormandPrince54`) automatically determine and set the integration step according to a given error tolerance.
+Some of them also use different integration steps all over the computation, since parts of the solution that are stable enough do not require a very small integration step, while parts with high variations need more precision. The `dp853` method accepts the following additional facets:
 
 * `min_step`, `max_step` (float): these 2 values define the range of variation for the integration step. As an example, we can use: `min_step:0.01 max_step:0.1`.
-* `scalAbsoluteTolerance` and `scalRelativeTolerance` (float): they defined the allowed absolute (resp. relative) error. As an example, we can use: `scalAbsoluteTolerance:0.0001 scalRelativeTolerance:0.0001`.
+* `scalAbsoluteTolerance` and `scalRelativeTolerance` (float): allowed absolute and relative errors for the `dp853` method. For example: `method: "dp853" min_step: 0.01 max_step: 0.1 scalAbsoluteTolerance: 0.0001 scalRelativeTolerance: 0.0001`.
 
 #### Synchronization between simulation and integration
 
@@ -287,7 +283,7 @@ The following picture illustrates the result: the top subfigure shows the dynami
 
 The `step` (of the `global`) and `step_size (of `solve) facets may have a huge influence on the results. `step_size` only has an impact on the result accuracy. The `step` facet changes the cycle duration and so the time scale and results in curves being horizontally scales.
 
-In the following image, the `step`facet has been change from 1.0 (first simulation) to 2.0 (second simulation). The dynamics are exactly the same, but they are viewed at different time scales.
+In the following image, the `step` facet changes from 1.0 (first simulation) to 2.0 (second simulation). The dynamics are exactly the same, but they are shown on different time scales.
 
 The following image illustrates this impact, by calling (with 3 different values of `step)`:
 
