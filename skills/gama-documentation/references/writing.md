@@ -54,6 +54,11 @@ migration or provenance. Do not turn a development observation into a statement 
 release. When changing behavior descriptions, inspect related pages, navigation, examples and image
 captions for contradictions. Preserve useful history rather than globally replacing version strings.
 
+For release notes and changelogs, describe changes that ship with the target release as available in
+that release; do not present them as forthcoming. Focus on what users can do or observe, and omit
+technical explanations that do not help them understand the change. Check whether a statement applies
+to a group of related examples, projects or components before attributing it to only one member.
+
 ## Links and media
 
 Follow [repository conventions](repository.md) for local wiki URLs and generated pages, and

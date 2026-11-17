@@ -39,6 +39,9 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
   where useful, and document the equivalent manual steps when the task can be done without them.
 - Read the changed explanation as a reader: purpose, prerequisites, steps, expected result and
   relevant limitations. Use [writing guidance](references/writing.md) for prose and examples.
+- For release notes and changelogs, describe what is available in the target release as available
+  in that release. Keep each statement focused on its user-visible change and verify that its scope
+  covers all related examples, projects or components.
 - In incremental tutorials, make each code fence a complete teaching unit: it may be a runnable
   model or a focused excerpt, but close every scope opened in that fence. For excerpts, state which
   declaration they belong to and whether they add to or replace earlier code. Repeat a short enclosing
