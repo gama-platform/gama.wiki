@@ -1,6 +1,6 @@
 # Navigating in the Workspace
 
-The **Models** view lists projects and models in the current workspace, along with projects linked from the GAMA installation. You can open a model or manage its project from this view.
+The **Navigator** lists projects and models in the current workspace, along with projects linked from the GAMA installation. You can open a model or manage its project from this view.
 
 ![Overview of GAMA user interface: highlight on the mode Navigator.](resources/images/workspaceProjectsAndModels/navigator_first.png)
 
@@ -12,9 +12,9 @@ Projects and models are drawn with their category icon over which a small colour
 
 ## The Different Categories of Models
 
-The view groups projects into _Data_, _Demos_, _Recipes_, _Tests_, _Tutorials_, _User_, and, when applicable, _Library_. These categories organize the view; they do not indicate where a project is stored. A project can contain one or more model files and supporting resources, such as data files.
+The Navigator groups projects into _Data_, _Demos_, _Recipes_, _Tests_, _Tutorials_, _User_, and, when applicable, _Library_. These categories organize the view; they do not indicate where a project is stored. A project can contain one or more model files and supporting resources, such as data files.
 
-![The project categories in the Models view.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
+![The project categories in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
 
 Projects supplied with GAMA or its extensions appear in the corresponding category. User projects appear under _User_. Projects supplied by the installation are linked into the workspace and remain in the installation files.
 
@@ -38,11 +38,7 @@ It may happen, on some occasions, that the library of models is not synchronized
 
 ![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png
-     Shows: the Models view with a model selected and its complete context menu open. Keep enough of the view visible to identify the menu's location. Useful entries include Open, Rename, Copy, Paste, Delete, Refresh, and Properties.
-     Why: the image should show both where to find the menu and which commands it contains.
-     How: capture at native resolution and check that the view title and complete menu are readable at wiki display size.
--->
+![The Navigator context menu for a model.](resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png)
 
 To look up a particular model in the library, users can type in the **Search...** field placed above the navigator. The tree is filtered as you type, keeping the projects and the models whose name (or tag) matches, and expands what it keeps. A cross in the field clears the filter. By default the search looks only at titles; uncheck **Only titles** in the **More...** menu of the view (`...`, at the right of the field) to search inside the source of the models as well.
 
@@ -85,20 +81,12 @@ Model files, as well as resources, can be moved around within the categories of 
 ## Closing and Deleting Projects
 Users can choose to get rid of old projects by either **closing** or **deleting** them; both commands are in the contextual menu of the project, under the labels **Close Project** and **Delete**. (That menu also offers **New...**, **Import...**, **Export...**, **Reveal in OS**, **Properties**, **Rename...**, **Copy**, **Paste**, **Refresh**, **Clean and update workspace...**, **Configure** and **Local history...**.) Closing a project means that it will still reside in the workspace (and be still visible, although a bit differently, in the _Navigator_) but its model(s) won't participate to the build process and won't be displayable until the project is opened again.
 
-<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_menu_close.png
-     Shows: the current Windows Models view with a user project selected and its project context menu open, including Close Project.
-     Why: the previous illustration shows obsolete categories and macOS shortcuts.
-     How: capture the menu and project row together; avoid personal paths or workspace-specific names.
--->
-![A closed project remains listed under User in the Models view.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
+![The project context menu includes the Close Project command.](resources/images/workspaceProjectsAndModels/navigator_menu_close.png)
+![A closed project remains listed under User in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
 
 **Deleting** a project must be invoked when the user wants this project to not appear in the workspace anymore (unless that is, it is [imported](ImportingModels) again). The command opens a **Delete Resources** dialog asking "Remove project '<name>' from the workspace?", with a **Project location:** field, a **Preview >** button, and a box **Delete project contents on disk (cannot be undone)** which is left unchecked: without it the workspace simply forgets the project, with it the files are removed from the disk as well.
 
-<!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_menu_delete.png
-     Shows: the current Windows project context menu with Delete available.
-     Why: the previous illustration shows obsolete categories and macOS styling.
-     How: capture the selected project and menu together at native resolution.
--->
+![The Delete command in the project context menu.](resources/images/workspaceProjectsAndModels/navigator_menu_delete.png)
 <!-- SCREENSHOT NEEDED: resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png
      Shows: the Delete Resources dialog, including its confirmation text and the unchecked option to delete project contents from disk.
      Why: the previous illustration exposes a machine-specific absolute path.

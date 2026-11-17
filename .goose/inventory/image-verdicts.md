@@ -56,10 +56,11 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/interactive-console-context.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | GAMA 2026-11 on Windows; native 535x250 crop shows the current category labels and icons. SHA-256: ac8f0338f0d4835bbaf1331bd33884d33c0e9c66579bb07c7e46855b2e7e0910. |
 | resources/images/workspaceProjectsAndModels/navigator_close_result.png | ok | GAMA 2026-11 on Windows; native 330x55 detail crop shows the User category and closed project entry. SHA-256: 34867629d96e237d2491ee7cf8593c708d938693a23ac68bc69446dee18b62f2. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_close.png | reshoot | Old categories and macOS keyboard shortcuts; replace with a current Windows project context menu. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_close.png | ok | Current Windows project context menu with the Close Project command and the selected project visible. |
 | resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | reshoot | Shows macOS Command-key shortcuts; replace with a current Windows model context menu. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_delete.png | reshoot | Old categories and macOS styling; replace with a current Windows project context menu. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_delete.png | ok | Current Windows project context menu with Delete highlighted; project contents are not removed. |
 | resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png | reshoot | Includes a machine-specific absolute path; replace with a generic Delete Resources dialog capture. |
+| resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png | ok | Current Windows model context menu with the Navigator tree and menu entries visible. |
 | resources/images/editingModels/general_new_file.png | ok | Current User category context menu with the New submenu and model, test, file and folder entries visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_new_project.png | ok | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
