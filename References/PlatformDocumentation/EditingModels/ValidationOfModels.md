@@ -16,7 +16,7 @@ Syntax errors mean that GAML input cannot be parsed according to the language gr
 
 Warnings and information markers provide additional compiler feedback. Their display can be toggled from the **More...** menu in the Validation view. The view groups markers by type and displays their descriptions and locations.
 
-<!-- SCREENSHOT NEEDED: Capture a small GAML example with one current validation error and its corresponding row in the Validation view. Keep the message and source location readable. Save as resources/images/editingModels/validation_error.png. -->
+![The Validation view groups a syntax error under Errors and shows its message.](resources/images/editingModels/validation_error.png)
 
 ## Imported models
 

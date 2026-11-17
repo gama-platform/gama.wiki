@@ -64,7 +64,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_new_project.png | ok | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/global_view_model_with_local_history_menu.png | ok | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
-| resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | ok | Current GAMA Windows capture shows a saved version selected in the Versions view and the Compare with current command. Cropped to the pane; the yellow display outline is excluded. |
 | resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_new_project2.png | ok | Current New GAMA Project dialog with project name, optional group and project options visible. Cropped to remove the yellow window border. |
@@ -84,12 +84,18 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/editor_context_menu.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/editor_options_edition.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/validation_controls.png | missing | Referenced by a page; capture the image or remove the reference. |
-| resources/images/editingModels/validation_error.png | missing | Referenced by a page; capture the image or remove the reference. |
+| resources/images/editingModels/validation_error.png | ok | The Validation view groups a syntax error under Errors and shows its message; the crop excludes resource and workspace paths. |
 | resources/images/editingModels/validation_imported_error.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/validation_preferences_annotations.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/validation_action_clean.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/general_view_model_side_by_side.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/global_view_model_with_local_history_side_by_side.png | reshoot | Replace with a current, readable capture. |
+| resources/images/runningExperiments/launch_navigator_current.png | ok | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
+| resources/images/installationAndLaunching/modeling_perspective_current.png | ok | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console. The crop removes the title bar and yellow display edge. |
+| resources/images/workspaceProjectsAndModels/import_menu_file_import.png | ok | Current GAMA Windows File menu shows the Import submenu with Project... and Individual file... entries; the yellow display outline is cropped. |
+| resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png | ok | Current Import GAMA projects dialog shows root-directory and archive choices and available options before a source is selected; no local path is shown. |
+| resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png | ok | Current GAMA Windows Individual File dialog shows Disk and Archive source choices. |
+| resources/images/workspaceProjectsAndModels/import_dialog_import_destination.png | ok | Import Destination dialog shows the open Example project selected as the target for imported files. |
+| resources/images/editingModels/general_view_model_side_by_side.png | ok | Current GAMA Windows capture shows the GAML editor split into two side-by-side areas. Cropped to the editor panes; the yellow display outline and unrelated views are excluded. |
+| resources/images/editingModels/global_view_model_with_local_history_side_by_side.png | reshoot | The current change view must use a neutral, user-facing model and show a real saved revision comparison. |
 | resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | Replace with a current, readable capture. |
 | resources/images/tutorials/predator_prey_inspector.png | reshoot | Replace with a current, readable capture. |
 | resources/images/comodel/comodel_urban_traffic.png | reshoot | Replace with a current, readable capture. |
@@ -261,3 +267,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/tutorials/ThreeD_BuiltInShapes.png | ok | Packaged GAMA capture of the Built-In Shapes model with visible 3D geometries. |
 | resources/images/tutorials/ThreeD_MovingObject.png | ok | Packaged GAMA capture of the moving OBJ boat on the model's textured water display. |
 | resources/images/tutorials/ThreeD_Graph.png | ok | Packaged GAMA capture of the moving 3D distance graph, with nodes and edges visible in the current display. |
+
+| resources/images/workspaceProjectsAndModels/changews_menu_switch.png | ok | Current GAMA File menu shows the exact Switch Workspace... label; the crop removes the yellow display edge. |
+| resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png | ok | Workspace dialog shows GAMA Workspace, Browse..., Remember, OK and Cancel with a neutral example folder. |
+| resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png | ok | GAMA confirmation asks to create the destination workspace and copy the current projects before proceeding. |

@@ -20,21 +20,13 @@ GAMA stores projects and workspace settings in a workspace folder. On first laun
 
 GAMA can ask for confirmation before using a new or incompatible workspace. Read the dialog before continuing. To switch workspaces later or copy a workspace, see [Changing workspace](ChangingWorkspace).
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/workspace_choice_current.png
-     Shows: the startup workspace dialog, including GAMA Workspace, Browse..., Remember, OK, and Cancel.
-     Why: readers need to identify the workspace controls in the current interface.
-     How: capture the complete dialog at native resolution with a neutral example folder and all labels readable.
--->
+![The startup dialog asks where GAMA should store models and workspace settings.](resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png)
 
 ## GAMA window
 
 GAMA provides a **Modeling** perspective for editing models and a **Simulation** perspective for running and exploring experiments. The Modeling perspective includes the Models view, a model editor, Outline, Validation, and the interactive console. The visible arrangement can vary as views are moved or resized.
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/modeling_perspective_current.png
-     Shows: a GAMA window with the Models view, an open model editor, Outline, Validation, and the interactive console.
-     Why: the screenshot should match the current interface and identify its main areas.
-     How: capture the complete application window at native resolution with text readable at wiki display size.
--->
+![The Modeling perspective shows the Navigator, an open GAML editor, Outline, and the Validation and Console tabs.](resources/images/installationAndLaunching/modeling_perspective_current.png)
 
 When no model is open, GAMA can display a Welcome page with links to the GAMA website, documentation, tutorials, and user group. The page is supplied with the application.
 

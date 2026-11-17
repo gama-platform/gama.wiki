@@ -88,9 +88,9 @@ The **Presentation** submenu contains controls for zoom, editor layout, line num
 
 ## Multiple editors
 
-The editor can be split or cloned from **Editor options > Presentation**. This lets you display more than one editor area at a time.
+The editor can be split or cloned from **Editor options > Presentation** to show more than one editor area at a time.
 
-<!-- SCREENSHOT NEEDED: Capture two GAML editor areas side by side after using the editor layout command. Save as resources/images/editingModels/general_view_model_side_by_side.png. -->
+![The editor is split into two side-by-side areas, each showing the same GAML model.](resources/images/editingModels/general_view_model_side_by_side.png)
 
 ## Local history
 The editor provides access to saved versions of a model through **Show versions** in **Editor options**. This history is separate from a version-control system such as Git.
@@ -101,10 +101,10 @@ The editor provides access to saved versions of a model through **Show versions*
 
 The versions view lists saved versions. Select a version to compare it with the current file.
 
-<!-- SCREENSHOT NEEDED: Capture the versions view with a saved version selected and its comparison command visible. Save as resources/images/editingModels/global_view_model_with_local_history_compare_menu.png. -->
+![The Versions view shows a saved version selected and the Compare with current command.](resources/images/editingModels/global_view_model_with_local_history_compare_menu.png)
 
 The comparison identifies changes between the selected version and the current file.
 
-<!-- SCREENSHOT NEEDED: Capture the comparison of a saved version and the current GAML file. Save as resources/images/editingModels/global_view_model_with_local_history_side_by_side.png. -->
+<!-- SCREENSHOT NEEDED: Capture the current file beside a saved local version with one changed line highlighted. Save as resources/images/editingModels/global_view_model_with_local_history_side_by_side.png. -->
 
 This short introduction to GAML editors is now over. You might want to take a look, now, at [how the models you edit are parsed, validated and compiled](ValidationOfModels), and how this information is accessible to the modeler.

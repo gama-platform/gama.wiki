@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 419 |
-| images referenced by a page | 262 |
+| images on disk | 423 |
+| images referenced by a page | 274 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 157 |
-| SCREENSHOT NEEDED markers | 47 |
+| on disk, referenced by nothing | 149 |
+| SCREENSHOT NEEDED markers | 35 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 111 |
-| examined by a human or an agent | 231 |
-| still unchecked | 188 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 108 |
+| examined by a human or an agent | 241 |
+| still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -35,28 +35,16 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:77)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:93)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:104)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:108)
-- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:19)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:35)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:40)
-- `resources/images/installationAndLaunching/workspace_choice_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:23)
-- `resources/images/installationAndLaunching/modeling_perspective_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
-- `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:41)
+- `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
 - `resources/images/installationAndLaunching/trouble_memory_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:25)
 - `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
-- `resources/images/runningExperiments/launch_navigator_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:15)
-- `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:37)
+- `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:34)
 - `resources/images/runningExperiments/parameters_view_more_menu_current.png`  (References/PlatformDocumentation/RunningExperiments/ParametersView.md:30)
-- `resources/images/workspaceProjectsAndModels/changews_menu_switch.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:9)
-- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:15)
-- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md:25)
-- `resources/images/workspaceProjectsAndModels/import_menu_file_import.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md:11)
-- `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md:17)
-- `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md:27)
 - `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
 - `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:79)
 - `resources/images/workspaceProjectsAndModels/navigator_menu_close.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:88)
@@ -83,13 +71,11 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/general_editbox_preferences.png`
 - `resources/images/editingModels/general_editor_preferences.png`
 - `resources/images/editingModels/general_models_edition_menu.png`
-- `resources/images/editingModels/general_view_model_side_by_side.png`
 - `resources/images/editingModels/general_view_model_with_bookmarks.png`
 - `resources/images/editingModels/general_view_model_with_editbox_default.png`
 - `resources/images/editingModels/general_view_model_with_error_explanations.png`
 - `resources/images/editingModels/general_view_model_with_experiment.png`
 - `resources/images/editingModels/general_view_model_with_preferences.png`
-- `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png`
 - `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png`
 - `resources/images/editingModels/validation_action_clean.png`
 - `resources/images/editingModels/validation_model_with_imported_errors.png`
@@ -214,13 +200,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png`
 - `resources/images/workspaceProjectsAndModels/changews_close_error_same.png`
 - `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png`
-- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png`
-- `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png`
-- `resources/images/workspaceProjectsAndModels/changews_menu_switch.png`
 - `resources/images/workspaceProjectsAndModels/import_dialog_import.png`
-- `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png`
-- `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png`
-- `resources/images/workspaceProjectsAndModels/import_menu_file_import.png`
 - `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png`
 - `resources/images/workspaceProjectsAndModels/navigator_menu_close.png`
 - `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png`
@@ -298,7 +278,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/general_new_project.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/general_new_project2.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current New GAMA Project dialog with project name, optional group and project options visible. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/general_view_model.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current empty GAML model with a GUI experiment in the editor beside the User project tree. Cropped to remove the yellow window border. |
-| `resources/images/editingModels/general_view_model_side_by_side.png` | 3086x2118 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_view_model_side_by_side.png` | 1530x1255 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current GAMA Windows capture shows the GAML editor split into two side-by-side areas. Cropped to the editor panes; the yellow display outline and unrelated views are excluded. |
 | `resources/images/editingModels/general_view_model_with_3_experiments.png` | 2328x1398 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
 | `resources/images/editingModels/general_view_model_with_bookmarks.png` | 1202x540 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_editbox_default.png` | 1842x1300 | unchecked | - |  |
@@ -306,11 +286,12 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/general_view_model_with_error_explanations.png` | 1600x1072 | delete | - | Superseded by the current unmarked capture at `general_view_model_with_error.png`, which shows the editor error and matching Validation entry. |
 | `resources/images/editingModels/general_view_model_with_experiment.png` | 2328x1464 | delete | - | The current empty model screenshot at `general_view_model.png` shows the default GUI experiment and its launch control. |
 | `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | delete | - | Superseded by `editor_context_menu.png`, which shows Preferences and the current editor context menu. |
-| `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 2056x1256 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 380x188 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current GAMA Windows capture shows a saved version selected in the Versions view and the Compare with current command. Cropped to the pane; the yellow display outline is excluded. |
 | `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
-| `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | reshoot | - | The current change view must use a neutral, user-facing model and show a real saved revision comparison. |
 | `resources/images/editingModels/validation_action_clean.png` | 1376x420 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/validation_clean_workspace_current.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA File menu with Clean and Validate All visible beside the GAML editor and Validation view. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/validation_error.png` | 350x220 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | The Validation view groups a syntax error under Errors and shows its message; the crop excludes resource and workspace paths. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |
@@ -379,6 +360,7 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
+| `resources/images/installationAndLaunching/modeling_perspective_current.png` | 2556x1308 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console. The crop removes the title bar and yellow display edge. |
 | `resources/images/installationAndLaunching/support_menu_updates.png` | 190x150 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | review | - | Resolve the content decision before reuse. |
@@ -549,6 +531,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
 | `resources/images/runningExperiments/launch_experiment_running.png` | 1186x768 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
 | `resources/images/runningExperiments/launch_experiment_toolbar.png` | 1366x103 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Matches the documented content. |
+| `resources/images/runningExperiments/launch_navigator_current.png` | 634x847 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
 | `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | ok | - | Matches the documented content. |
 | `resources/images/runningExperiments/launch_run_several_simulations.png` | 2990x1748 | reshoot | - | Replace with a current, readable capture. |
@@ -627,13 +610,14 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_close_error_same.png` | 1256x486 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png` | 596x212 | unchecked | - |  |
-| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png` | 1370x712 | unchecked | - |  |
-| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png` | 1370x712 | unchecked | - |  |
-| `resources/images/workspaceProjectsAndModels/changews_menu_switch.png` | 1288x1326 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png` | 484x112 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md | GAMA confirmation asks to create the destination workspace and copy the current projects before proceeding. |
+| `resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png` | 512x242 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md, References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md | Workspace dialog shows GAMA Workspace, Browse..., Remember, OK and Cancel with a neutral example folder. |
+| `resources/images/workspaceProjectsAndModels/changews_menu_switch.png` | 311x663 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md | Current GAMA File menu shows the exact Switch Workspace... label; the crop removes the yellow display edge. |
 | `resources/images/workspaceProjectsAndModels/import_dialog_import.png` | 1114x1206 | unchecked | - |  |
-| `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png` | 1582x1460 | unchecked | - |  |
-| `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png` | 1274x1336 | unchecked | - |  |
-| `resources/images/workspaceProjectsAndModels/import_menu_file_import.png` | 1390x828 | unchecked | - |  |
+| `resources/images/workspaceProjectsAndModels/import_dialog_import_destination.png` | 382x399 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md | Import Destination dialog shows the open Example project selected as the target for imported files. |
+| `resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png` | 490x130 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md | Current GAMA Windows Individual File dialog shows Disk and Archive source choices. |
+| `resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png` | 520x620 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md | Current Import GAMA projects dialog shows root-directory and archive choices and available options before a source is selected; no local path is shown. |
+| `resources/images/workspaceProjectsAndModels/import_menu_file_import.png` | 490x170 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md | Current GAMA Windows File menu shows the Import submenu with Project... and Individual file... entries; the yellow display outline is cropped. |
 | `resources/images/workspaceProjectsAndModels/navigator_categories.png` | 535x250 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 on Windows; native 535x250 crop shows the current category labels and icons. SHA-256: ac8f0338f0d4835bbaf1331bd33884d33c0e9c66579bb07c7e46855b2e7e0910. |
 | `resources/images/workspaceProjectsAndModels/navigator_close_result.png` | 330x55 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 on Windows; native 330x55 detail crop shows the User category and closed project entry. SHA-256: 34867629d96e237d2491ee7cf8593c708d938693a23ac68bc69446dee18b62f2. |
 | `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png` | 516x244 | reshoot | - | Includes a machine-specific absolute path; replace with a generic Delete Resources dialog capture. |

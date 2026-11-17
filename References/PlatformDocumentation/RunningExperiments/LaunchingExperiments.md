@@ -1,6 +1,6 @@
 # Launching experiments from the user interface
 
-After a model has been validated, you can launch one of its experiments from the editor or the **Models** view.
+After a model has been validated, you can launch one of its experiments from the editor or the **Navigator** view.
 
 ## From the editor
 
@@ -8,15 +8,12 @@ Open the model in the GAML editor. Its available experiments appear in the edito
 
 ![The GAML editor with the road_traffic experiment button above the open model.](resources/images/runningExperiments/launch_editor_current.png)
 
-## From the Models view
+## From the Navigator
 
-In the **Models** view, expand the model to see its experiment entries. Double-click an entry labelled **Experiment <name> | Double-click to run** to launch that experiment.
+In the **Navigator** view, expand a project and model to see its experiment entries. Double-click an entry labelled **Experiment <name> | Double-click to run** to launch that experiment.
 
-<!-- SCREENSHOT NEEDED: resources/images/runningExperiments/launch_navigator_current.png
-     Shows: a model expanded in the Models view with its experiment entries visible.
-     Why: the screenshot should show the entry and its label in the view where readers can launch it.
-     How: capture at native resolution with the Models view title, model name, and experiment entries readable.
--->
+![An experiment entry appears below its model in the Navigator and can be double-clicked to run.](resources/images/runningExperiments/launch_navigator_current.png)
+
 
 ## Run an experiment automatically
 
