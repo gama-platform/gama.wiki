@@ -50,7 +50,7 @@ def probe(url, timeout):
             code = error.code
             final_url = error.url
             error.close()
-            if method == 'HEAD' and code in (403, 405, 501):
+            if method == 'HEAD' and code in (403, 405, 500, 501):
                 continue
             status = ('broken' if code in (404, 410) else
                       'restricted' if code in (401, 403) else
