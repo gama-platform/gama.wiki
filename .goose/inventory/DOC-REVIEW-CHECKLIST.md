@@ -191,7 +191,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 168 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | fait |
 | 169 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | fait |
 | 170 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | fait |
-| 171 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 1 | 1 | 1 | - | a faire |
+| 171 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 2 | 0 | 1 | - | partiel |
 | 172 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | - | a faire |
 | 173 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | a faire |

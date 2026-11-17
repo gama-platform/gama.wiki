@@ -154,11 +154,11 @@ Every operator should have a `@doc`. The documentation of GAML is generated from
 
 - `value`: the description. `returns`, `comment`, `special_cases`, `see` and `deprecated` complete it.
 - `usages`: one `@usage` for each variant, often used when several Java methods share the same name. Set `masterDoc = true` on the `@doc` of the overload that holds the main description.
-- `examples`: `@example` elements. An example with `equals` (or `isNot`, `raises`) becomes a test. Use `isExecutable = false` for code that cannot be run alone, `test = false` to show a result without checking it, and `isTestOnly = true` for an example that is a test only and not shown in the documentation.
+- `examples`: `@example` elements. Executable examples are tests by default; `equals`, `isNot` and `raises` specify the expected result or error. Use `isExecutable = false` for code that cannot be run alone, `test = false` to show a result without checking it, and `isTestOnly = true` for an example that is a test only and not shown in the documentation.
 
 You can also write tests directly in GAML with `@test`, repeated or grouped in `@tests`. Each `value` becomes an `assert` statement (several statements can be separated by `;`; if the string ends with `;`, no `assert` is added). If an operator cannot be tested, add `@no_test(Reason.IMPOSSIBLE_TO_TEST)` (other reasons: `ALREADY_TESTED`, `DEPRECATED`, `INTERNAL`).
 
-The processor writes these tests into `gaml/models/Tests/Generated From <Plugin>/models/<Plugin> Tests.gaml` in your plugin (e.g. `Core Tests.gaml` for `gama.core`). In the same folder, it also generates **fuzz tests**, one file per Java class (e.g. `Maths Fuzz Tests.gaml`). These tests call every operator with edge values (0, -1, infinities, NaN, empty containers, `nil`) and check that GAMA does not crash. Exclude operators that act on the outside world (files, network, user interface) or that can hang with `@no_fuzz_test("reason")`, as in `gama.core/src/gama/gaml/operators/System.java`:
+The processor writes these tests into `gaml/models/Tests/Generated From <Plugin>/models/<Plugin> Tests.gaml` in your plugin (e.g. `Core Tests.gaml` for `gama.core`). In the same folder, it also generates **fuzz tests**, one file per Java class (e.g. `Maths Fuzz Tests.gaml`). They pass edge values (0, -1, infinities, NaN, empty containers and `nil`) to eligible operators and casts. A fuzz test checks that invalid input is rejected with a GAML error rather than an internal Java error. Iterators and internal operators are not included; mark other ineligible operators with `@no_fuzz_test("reason")`, as in `gama.core/src/gama/gaml/operators/System.java`:
 
 ```java
 @no_fuzz_test ("acts on the outside world (files, network, clipboard, user interface, shell...)")
@@ -168,7 +168,7 @@ A complete extension example is `gama.extension.dataframe/src/gama/extension/dat
 
 ## Creating an operator with the developer tools
 
-The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) add wizards to Eclipse. Choose **GAMA > Create GAMA artefacts > New GAMA Operator** (or **File > New > Other... > GAMA Development > New GAMA Operator**). The wizard "creates a class defining GAML operators, with documentation and examples used as tests". It asks for:
+The [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin provides this wizard and adds the **GAMA** menu and GAMA-specific toolbar buttons. They are recommended shortcuts and are not part of base Eclipse. Choose **GAMA > Create GAMA artefacts > New GAMA Operator** (or **File > New > Other... > GAMA Development > New GAMA Operator**). The wizard "creates a class defining GAML operators, with documentation and examples used as tests". It asks for:
 
 - the GAMA plugin,
 - the package,
@@ -177,12 +177,11 @@ The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/m
 
 It generates a class with two static overloads (for `Integer` and `Double`) that return twice their operand. Each one has `@operator(can_be_const = true, category = IOperatorCategory.ARITHMETIC, concept = IConcept.MATH)` and a `@doc` with examples. Replace the body and the documentation with your own.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingoperators-new-operator-wizard.png
-     Shows: the "New GAMA Operator" wizard page with the plugin, package, class name and operator name fields filled in.
-     When the image is added, replace this comment with: ![The New GAMA Operator wizard](resources/images/developingGAMA/developingoperators-new-operator-wizard.png)
--->
+![The New GAMA Operator wizard with the plugin, package, class name and operator name fields filled in.](resources/images/developingGAMA/developingoperators-new-operator-wizard.png)
 
-The developer tools also help you complete existing operators:
+Without the plugin, create the annotated Java class and methods in the plugin's `src/` folder as described above; add the tests and documentation annotations directly.
+
+With GAMA Developer Tools installed, these additional commands help you complete existing operators. Without it, use processor diagnostics in Eclipse's **Problems** view, edit the annotations in the Java source, search the source with Eclipse's Java Search, and create or edit GAML test models under `models/Tests` directly:
 
 - **Quick fixes** (Ctrl+1 / Cmd+1) on the processor warnings. On "documentation missing", add a `@doc` skeleton. On "operator '...' is not tested", add a failing `@test("false /* TODO ... */")`, add `@no_test(Reason.ALREADY_TESTED)` or `@no_test(Reason.IMPOSSIBLE_TO_TEST)`, or generate a GAML test stub.
 - **GAMA > Report > Missing annotations** lists the undocumented elements and untested operators of each plugin.

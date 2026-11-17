@@ -10,7 +10,7 @@ The skill must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)
 
 ## Create a skill with the wizard
 
-Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other... > GAMA Development*), then select the **GAMA plugin**, the **Package**, the **Class name** (e.g. `GreetingSkill`) and the **Skill name** used in GAML (computed from the class name, e.g. `greeting`).
+The **GAMA** menu and GAMA-specific toolbar buttons are provided by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin; they are recommended shortcuts, not part of base Eclipse. Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other... > GAMA Development*), then select the **GAMA plugin**, the **Package**, the **Class name** (e.g. `GreetingSkill`) and the **Skill name** used in GAML (computed from the class name, e.g. `greeting`).
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingskills-new-skill-wizard.png
      Shows: the "New GAMA Skill" wizard page with the GAMA plugin, Package, Class name and Skill name fields filled in
@@ -19,7 +19,7 @@ Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other
 
 The generated class contains a documented skill with one attribute (`greetings_count`, with its getter and setter) and one action (`greet`, with an optional argument `to`). Rename and adapt them. **New GAMA Action** generates a skill with a single action, which can also be copied into an existing skill.
 
-To write a skill by hand, create a class extending `Skill` in the `src/` folder of the plugin and add the annotations described below. In both cases, saving the file rebuilds the plugin and regenerates its
+Without the developer tools, create a class extending `Skill` in the `src/` folder of the plugin and add the annotations described below. Saving the file rebuilds the plugin and regenerates its
 `GamlAdditions`; the skill is then available in GAML when GAMA is launched from the workspace.
 
 ## Example: the `messaging` skill
@@ -198,6 +198,8 @@ wrap other exceptions in it.
 a `@doc` skeleton; **GAMA > Report > Missing annotations** lists all of them.
 
 ## Checking the result
+
+The commands below are provided by GAMA Developer Tools. Without the plugin, use compiler diagnostics in Eclipse's **Problems** view, inspect `GamlAdditions` after the build, search Java sources with Eclipse's Java Search, and create or edit a GAML test model in `models/Tests` directly.
 
 - After a build, the skill appears in `gaml/gaml/additions/<shortcut>/GamlAdditions.java` (as a `_skill(...)`
   registration). If not, run **GAMA > Clean GAMA plugins**.

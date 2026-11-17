@@ -4,7 +4,7 @@ A **statement** is a GAML keyword that performs an action when it is executed, s
 `create` or `draw`. It is defined by a Java class extending `gama.api.gaml.statements.AbstractStatement` (or
 `AbstractStatementSequence` when it has a body), annotated with `@symbol`, `@inside`, `@facets` and `@doc`.
 
-The class must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). There is no wizard for statements: create the class by hand in the `src/` folder. To study the implementation of an existing statement, use **GAMA > Search GAML keyword...** (e.g. `statement:warn`).
+The class must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)). There is no wizard for statements: create the class by hand in the `src/` folder. The **GAMA > Search GAML keyword...** command is provided by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin; it is a recommended shortcut, not part of base Eclipse. Without the plugin, use Eclipse's Java Search or text search to study an existing statement (e.g. `statement:warn`).
 
 ## Example: the `warn` statement
 
@@ -266,8 +266,7 @@ Similarly, `@serializer(MySerializer.class)` (in `gama.api.annotations`) can pro
 
 ## Checking the result
 
-After saving, the plugin is rebuilt and the statement is registered in its `GamlAdditions` (run **GAMA > Clean GAMA plugins** if it is not). Launch GAMA with **GAMA > Run GAMA > Run UI**, then check that the keyword is proposed by completion and documented by the hover in the GAML editor, and add a test model in the `models/Tests`
-folder of the plugin (**GAMA > Create GAMA artefacts > New GAML Test Model**).
+After saving, the plugin is rebuilt and the statement is registered in its `GamlAdditions`. The GAMA Developer Tools plugin adds the **GAMA > Clean GAMA plugins**, **GAMA > Run GAMA > Run UI** and **GAMA > Create GAMA artefacts > New GAML Test Model** shortcuts. Without it, rebuild the plugin with the normal Eclipse or Maven build, launch the workspace application from its Eclipse Application launch configuration, and create a GAML test model in the plugin's `models/Tests` folder by hand. Then check that the keyword is proposed by completion and documented by the hover in the GAML editor.
 
 See also: [Developing Skills](DevelopingSkills), [Developing Operators](DevelopingOperators),
 [IScope](DevelopingIScope), [Index of annotations](DevelopingIndexAnnotations).

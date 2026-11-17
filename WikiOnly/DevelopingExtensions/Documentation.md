@@ -198,7 +198,7 @@ Operators should also be tested with `@test` (or `@tests` for several), which co
 
 ### Tools to complete the documentation
 
-The [GAMA Developer Tools](InstallingDevVersion) help to find undocumented elements:
+The [GAMA Developer Tools](InstallingDevVersion) Eclipse plugin adds the **GAMA** menu and commands below; they are shortcuts for documenting and testing plugins. Without the plugin, use the processor warnings in Eclipse's **Problems** view, edit annotations in the Java sources, and create or edit GAML test models under `models/Tests` directly. The tools help to find undocumented elements:
 
 - the processor warnings get quick fixes (`Ctrl/Cmd+1` in the Java editor or the Problems view): **Add a
   @doc skeleton**, **Add a @test skeleton (to complete)**, **Mark as @no_test(...)**, or **Generate a GAML test stub**;

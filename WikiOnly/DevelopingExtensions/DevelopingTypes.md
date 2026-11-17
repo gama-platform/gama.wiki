@@ -150,10 +150,12 @@ Operators can use the value class as parameter or return type: GAMA finds the GA
 
 ## Creating a type with the developer tools
 
-The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) provide the wizard **GAMA > Create GAMA artefacts > New GAMA Type** (also in **File > New > Other... > GAMA Development**). It "creates a new GAML type and the Java class of its values". It asks for the plugin, the package, the class name (default `MyThingType`) and the type name. It generates:
+The [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin provides this wizard and adds the **GAMA** menu and GAMA-specific toolbar buttons; these are recommended shortcuts, not part of base Eclipse. The wizard is **GAMA > Create GAMA artefacts > New GAMA Type** (also in **File > New > Other... > GAMA Development**). It "creates a new GAML type and the Java class of its values". It asks for the plugin, the package, the class name (default `MyThingType`) and the type name. It generates:
 
 - `MyThingType extends GamaType<MyThing>`, with the `@type` annotation, the constants `NAME` and `ID = IType.BEGINNING_OF_CUSTOM_TYPES + <offset>`, `cast` (with copy support), `getDefault()` (returning `null`), `canCastToConst()` (returning `true`) and `deserializeFromJson`;
 - `MyThing implements IValue`, with a `name` attribute declared with `@vars` and `@getter("name")`.
+
+Without the wizard, create the type and value classes in the plugin's `src/` folder and add the annotations described on this page. The annotation processor generates the registration when the plugin is configured as described in [Developing Plugins](Developing-Plugins).
 
 The offset of the id is computed from the name of the type. If it collides with the id of another type, change it.
 

@@ -6,7 +6,7 @@ GAMA is an Eclipse RCP application made of OSGi bundles (Eclipse *plugins*), gro
 * A **feature** is a project containing only a `feature.xml` that lists plugins (and other features). Features are the units installed by the update site.
 * A **product** (`gama.product/gama.product`, `gama.product/gama.headless.product`) lists the features that make up a runnable application.
 
-To create a new plugin, use the **New GAMA Plugin** wizard of the developer tools (see [Developing Plugins](Developing-Plugins)).
+To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin. The GAMA menu and GAMA-specific toolbar buttons are recommended shortcuts added by that plugin; without it, create and configure the plugin manually as described in [Developing Plugins](Developing-Plugins).
 
 ## The projects
 

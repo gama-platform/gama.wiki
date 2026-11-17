@@ -3,7 +3,7 @@
 A GAMA plugin is an Eclipse/OSGi bundle that contributes new elements to GAML (skills, statements, operators, types, species...) and, optionally, models. This page explains how to create one with the
 [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md), what the generated configuration contains, and how to run, test and repair it.
 
-We assume that the development environment is installed as described in
+The **GAMA** menu, GAMA-specific toolbar buttons and wizards mentioned here are supplied by the GAMA Developer Tools Eclipse plugin. They are recommended shortcuts; the manual setup and configuration steps on this page remain available without the plugin. We assume that the development environment is installed as described in
 [Installing the development version](InstallingDevVersion) (Eclipse 2026-03 with PDE, JDK 25, GAMA core sources imported with **GAMA > Install GAMA sources > Install core plugins...**).
 
 ## 1. Create the plugin

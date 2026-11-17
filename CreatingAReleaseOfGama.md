@@ -8,8 +8,8 @@ There are three ways to produce GAMA from its sources:
 
 ## Building a local release from Eclipse
 
-With the [GAMA Developer Tools](InstallingDevVersion) installed and the core plugins imported, choose
-**GAMA > Run GAMA > Build local release...** (also available as an icon of the GAMA toolbar).
+With the [GAMA Developer Tools](InstallingDevVersion) Eclipse plugin installed and the core plugins imported, choose
+**GAMA > Run GAMA > Build local release...** (also available as an icon of the GAMA toolbar). The GAMA menu and toolbar icon are provided by the plugin. To build without it, use the command-line Maven build described below.
 
 1. Choose an existing destination directory **outside** the checkout (the previous one is remembered).
    The checkout is the one containing the workspace's `gama.parent` project. Eclipse asks to save the
