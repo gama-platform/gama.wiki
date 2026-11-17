@@ -633,7 +633,7 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/predator_prey_raster_map.png` | 50x50 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md |  |
 | `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | - |  |
 | `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | - |  |
-| `resources/images/tutorials/road_traffic.png` | 2552x1384 | ok | Tutorials/Tutorials/RoadTrafficModel.md | Current Windows capture of the running Road Traffic model, showing the complete city map, populated road-status chart and people objectives. GIS path controls are collapsed. |
+| `resources/images/tutorials/road_traffic.png` | 2552x1304 | ok | Tutorials/Tutorials/RoadTrafficModel.md | Current Windows capture from the packaged GAMA 2026-11 app after 73 cycles (12 h 10), showing the road-status chart and people-objective pie chart. The crop removes the window title and yellow desktop border; GIS path controls are collapsed. |
 | `resources/images/tutorials/roads_display.png` | 75x162 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | - |  |
