@@ -218,10 +218,10 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 193 | `AGENTS.md` | meta | 0 | 0 | 0 | - | a faire |
 | 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | performance claims and guidance still need source review | partiel |
 | 195 | `CLAUDE.md` | meta | 0 | 0 | 0 | - | a faire |
-| 196 | `CallingR.md` | page | 2 | 0 | 0 | - | a faire |
+| 196 | `CallingR.md` | page | 0 | 0 | 0 | Verify RJava compatibility with the release in GAMA | partiel |
 | 197 | `Changelog.md` | meta | 0 | 0 | 0 | Toy Models; Visualization and User Interaction; models library | partiel |
-| 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | a faire |
-| 199 | `Community.md` | page | 0 | 0 | 0 | - | a faire |
+| 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
+| 199 | `Community.md` | page | 0 | 0 | 0 | - | fait |
 | 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
 | 201 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Library models | a faire |
 | 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Modeling/ | a faire |
