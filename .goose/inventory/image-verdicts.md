@@ -247,3 +247,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/gitWithGama/cloneURIGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/gitChangesToCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/nextImportGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
+
+| resources/images/tutorials/ThreeD_BuiltInShapes.png | ok | Packaged GAMA capture of the Built-In Shapes model with visible 3D geometries. |
+| resources/images/tutorials/ThreeD_MovingObject.png | ok | Packaged GAMA capture of the moving OBJ boat on the model's textured water display. |
+| resources/images/tutorials/ThreeD_Graph.png | ok | Packaged GAMA capture of the moving 3D distance graph, with nodes and edges visible in the current display. |
