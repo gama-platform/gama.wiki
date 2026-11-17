@@ -60,17 +60,22 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | reshoot | Shows macOS Command-key shortcuts; replace with a current Windows model context menu. |
 | resources/images/workspaceProjectsAndModels/navigator_menu_delete.png | reshoot | Old categories and macOS styling; replace with a current Windows project context menu. |
 | resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png | reshoot | Includes a machine-specific absolute path; replace with a generic Delete Resources dialog capture. |
-| resources/images/editingModels/general_new_file.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/general_new_project.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/general_new_file.png | ok | Current User category context menu with the New submenu and model, test, file and folder entries visible. Cropped to remove the yellow window border. |
+| resources/images/editingModels/general_new_project.png | ok | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/global_view_model_with_local_history_menu.png | ok | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/general_new_project2.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/general_new_model_file.png | ok | Matches the documented content. |
-| resources/images/editingModels/general_new_experiment_file.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/general_view_model.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/general_new_project2.png | ok | Current New GAMA Project dialog with project name, optional group and project options visible. Cropped to remove the yellow window border. |
+| resources/images/editingModels/general_new_model_file.png | ok | Current New model wizard with the Model tab, fields and collapsible sections visible. Cropped to remove the yellow window border. |
+| resources/images/editingModels/general_view_model_with_error.png | ok | Current editor screenshot of an unclosed GAML block with the parser message and matching Validation entry, resource and line. Cropped to remove the yellow window border. |
+| resources/images/editingModels/general_view_model_with_error_explanations.png | delete | Superseded by the current unmarked capture at `general_view_model_with_error.png`, which shows the editor error and matching Validation entry. |
+| resources/images/editingModels/general_view_model_with_experiment.png | delete | The current empty model screenshot at `general_view_model.png` shows the default GUI experiment and its launch control. |
+| resources/images/editingModels/editor_context_menu.png | ok | Current GAML editor context menu shows Toggle Comments, Format, Rename Element and Preferences beside the editor. Cropped to remove the yellow window border. |
+| resources/images/editingModels/general_view_model_with_preferences.png | delete | Superseded by `editor_context_menu.png`, which shows Preferences and the current editor context menu. |
+| resources/images/editingModels/general_new_experiment_file.png | ok | Current Standalone experiment wizard with a workspace model selected, a generic author value and the GUI/Headless choice visible. Cropped to remove the yellow window border. |
+| resources/images/editingModels/general_view_model.png | ok | Current empty GAML model with a GUI experiment in the editor beside the User project tree. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_editor_preferences.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_navigation_in_editor.png | ok | Current Windows capture shows the expanded editor search field with the Navigator, model tabs and GAML source for context; the colored outer display outline is cropped. |
 | resources/images/editingModels/editor_show_outline.png | reshoot | Replace with a current, readable capture. |

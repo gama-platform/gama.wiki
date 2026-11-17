@@ -30,7 +30,7 @@ The **Navigation** view is the editor minimap. Open it with **Show minimap** in 
 
 Right-click in the editor to access commands including **Toggle Comments**, **Format** and **Rename Element**. **Toggle Comments** comments or uncomments the selected lines. **Format** applies the GAML formatter. **Rename Element** updates references to a selected model element when the language service can identify them.
 
-<!-- SCREENSHOT NEEDED: Capture the current GAML editor context menu with Toggle Comments, Format and Rename Element visible. Save as resources/images/editingModels/editor_context_menu.png. -->
+![The GAML editor context menu shows Toggle Comments, Format and Rename Element.](resources/images/editingModels/editor_context_menu.png)
 
 The **Edition** submenu contains settings for automatically closing delimiters and formatting on save. **Automatic validation** is a separate command in **Editor options**. When it is disabled, **Validate now** runs validation for the open model.
 

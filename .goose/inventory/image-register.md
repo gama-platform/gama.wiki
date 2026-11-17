@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 418 |
-| images referenced by a page | 257 |
+| images on disk | 419 |
+| images referenced by a page | 262 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 161 |
-| SCREENSHOT NEEDED markers | 55 |
+| on disk, referenced by nothing | 157 |
+| SCREENSHOT NEEDED markers | 47 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 114 |
-| examined by a human or an agent | 227 |
-| still unchecked | 191 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 111 |
+| examined by a human or an agent | 231 |
+| still unchecked | 188 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -34,18 +34,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:9)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:13)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:24)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:30)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:40)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:46)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:74)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:78)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:94)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:105)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:109)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:33)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:77)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:93)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:104)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:108)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:19)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
@@ -91,15 +83,11 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/general_editbox_preferences.png`
 - `resources/images/editingModels/general_editor_preferences.png`
 - `resources/images/editingModels/general_models_edition_menu.png`
-- `resources/images/editingModels/general_new_experiment_file.png`
-- `resources/images/editingModels/general_new_file.png`
-- `resources/images/editingModels/general_new_model_file.png`
-- `resources/images/editingModels/general_new_project.png`
-- `resources/images/editingModels/general_new_project2.png`
-- `resources/images/editingModels/general_view_model.png`
 - `resources/images/editingModels/general_view_model_side_by_side.png`
 - `resources/images/editingModels/general_view_model_with_bookmarks.png`
 - `resources/images/editingModels/general_view_model_with_editbox_default.png`
+- `resources/images/editingModels/general_view_model_with_error_explanations.png`
+- `resources/images/editingModels/general_view_model_with_experiment.png`
 - `resources/images/editingModels/general_view_model_with_preferences.png`
 - `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png`
 - `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png`
@@ -285,6 +273,7 @@ nobody has looked at the picture yet.
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | unchecked | WikiOnly/DevelopingExtensions.md |  |
 | `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | unchecked | WikiOnly/DevelopingExtensions/DevelopingOperators.md |  |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
+| `resources/images/editingModels/editor_context_menu.png` | 2552x1384 | missing | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Referenced by a page; capture the image or remove the reference. |
 | `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |
 | `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png` | 1488x538 | unchecked | - |  |
@@ -303,20 +292,20 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/general_editbox_preferences.png` | 1844x1478 | unchecked | - |  |
 | `resources/images/editingModels/general_editor_preferences.png` | 1932x1772 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/general_models_edition_menu.png` | 2072x1540 | unchecked | - |  |
-| `resources/images/editingModels/general_new_experiment_file.png` | 2064x842 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/editingModels/general_new_file.png` | 1908x1306 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/editingModels/general_new_model_file.png` | 659x626 | ok | - | Matches the documented content. |
-| `resources/images/editingModels/general_new_project.png` | 1354x858 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/editingModels/general_new_project2.png` | 1274x712 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/editingModels/general_view_model.png` | 2120x1268 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_new_experiment_file.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Standalone experiment wizard with a workspace model selected, a generic author value and the GUI/Headless choice visible. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/general_new_file.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current User category context menu with the New submenu and model, test, file and folder entries visible. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/general_new_model_file.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current New model wizard with the Model tab, fields and collapsible sections visible. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/general_new_project.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/general_new_project2.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current New GAMA Project dialog with project name, optional group and project options visible. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/general_view_model.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current empty GAML model with a GUI experiment in the editor beside the User project tree. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/general_view_model_side_by_side.png` | 3086x2118 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/general_view_model_with_3_experiments.png` | 2328x1398 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
 | `resources/images/editingModels/general_view_model_with_bookmarks.png` | 1202x540 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_editbox_default.png` | 1842x1300 | unchecked | - |  |
-| `resources/images/editingModels/general_view_model_with_error.png` | 1010x390 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model_with_error_explanations.png` | 1600x1072 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model_with_experiment.png` | 2328x1464 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
-| `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_view_model_with_error.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current editor screenshot of an unclosed GAML block with the parser message and matching Validation entry, resource and line. Cropped to remove the yellow window border. |
+| `resources/images/editingModels/general_view_model_with_error_explanations.png` | 1600x1072 | delete | - | Superseded by the current unmarked capture at `general_view_model_with_error.png`, which shows the editor error and matching Validation entry. |
+| `resources/images/editingModels/general_view_model_with_experiment.png` | 2328x1464 | delete | - | The current empty model screenshot at `general_view_model.png` shows the default GUI experiment and its launch control. |
+| `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | delete | - | Superseded by `editor_context_menu.png`, which shows Preferences and the current editor context menu. |
 | `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 2056x1256 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | reshoot | - | Replace with a current, readable capture. |

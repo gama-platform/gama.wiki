@@ -6,11 +6,11 @@ The GAML Editor provides syntax highlighting, validation feedback and controls f
 
 Editing a model requires that at least one **project** exists in the **User** category. If there is none, right-click on **User** and choose **New... > Project...** (if you already have user projects and want to create a model in one of them, skip the next step).
 
-<!-- SCREENSHOT NEEDED: Capture the Models view's User category context menu with New... > Project... visible. Save as resources/images/editingModels/general_new_project.png. -->
+![The User category's context menu shows New with the Project command and the other project and model creation options.](resources/images/editingModels/general_new_project.png)
 
 The "New GAMA Project" dialog is then displayed, offering you to enter the name of the project and, optionally, the **group** it should belong to in the User category. Two checkboxes let you ask for a first model file to be created right away (the default), and for the project to be **configured as a test project**, which places it in the `Tests` directory of the workspace and makes it appear in the Tests category rather than in User (see [test models](Writing_Tests)). An error is displayed if the project name already exists in the workspace, in which case you will have to change it. Two projects with similar names cannot coexist in the workspace (even if they belong to different categories).
 
-<!-- SCREENSHOT NEEDED: Capture the New GAMA Project dialog with its project name, optional group, and project options visible. Save as resources/images/editingModels/general_new_project2.png. -->
+![The New GAMA Project dialog shows the project name, optional group, test-project option and create-model option.](resources/images/editingModels/general_new_project2.png)
 
 If you want to create a new model file in your project, navigate to it, right-click on it and open the **New...** submenu. It offers, depending on the element you clicked on:
 
@@ -21,43 +21,40 @@ If you want to create a new model file in your project, navigate to it, right-cl
 
 The same dialog writes an experiment as a separate file: it holds two tabs, **Model** and **Standalone experiment**, the second one producing a file that contains only an experiment on an existing model.
 
-<!-- SCREENSHOT NEEDED: Capture the Models view's New... submenu with the Model..., Test..., File..., and Folder... entries visible. Save as resources/images/editingModels/general_new_file.png. -->
+![The New submenu for the User category lists project, group, model, test experiment, test file and folder commands.](resources/images/editingModels/general_new_file.png)
 
 ### Create a new model or test file
 
 A dialog titled **New GAML file** (page "New model") is displayed. On its **Model** tab it asks for: a **Name** (the name of the model, which may differ from the name of the file but cannot contain white spaces or punctuation), a **Container** (pre-filled with the project you clicked on, e.g. `/Wiki_Captures/models`, changeable through **Browse...**; an error is reported if it does not exist) and a **File name** (an error is reported if it already exists in that container). Two further fields let you give the main species of the model the **Skills** you select and a **Control** architecture (the default being `reflex`). Three collapsible sections complete the page: **Advanced**, **Attributes** and **Documentation**. The Attributes section lists the attributes of the species (the built-in ones of `agent` and `model` are offered for redefinition, with their type and origin) and lets you **Add** or **Remove** entries and describe the selected one (**Name**, **Type**, **Initial value**, **Update**, and a **Redefine** box). The file is written when you press **Finish**.
 
-<!-- SCREENSHOT NEEDED: Capture the current New model wizard with the Model tab, fields, and collapsible sections visible. Save as resources/images/editingModels/general_new_model_file.png. -->
+![The New model wizard shows its Model tab with the model name, container, file name, skills, control architecture and collapsible sections.](resources/images/editingModels/general_new_model_file.png)
 
 ### Create a new experiment file
 
-A new dialog is displayed, which asks for several required or optional information:
+A new **New GAML file** dialog is displayed. On the **Standalone experiment** tab:
 
-1. The _Container_ is normally the name of the project you have selected, but you can choose to place the file elsewhere. An error will be displayed if the container does not exist (yet) in the workspace.
-2. You can then choose the model you want to experiment on. Just type the path toward this gaml model, or browse and select one among all the models existing in the workspace.
-3. Finally, you are invited to give this file a name. An error is displayed if this name already exists in this project. The name of the model, which is by default computed with respect to the name of the file, can be actually completely different (but it may not contain white spaces or punctuation characters). The name of the author, as well as the textual description of the model and the creation of an HTML documentation, are optional.
+1. The **Container** defaults to the selected project or folder. Use **Browse...** to choose another existing workspace folder.
+2. Enter a unique **File name** ending in `.gaml`. The **Experiment name** defaults to the filename without punctuation; it must be a valid GAML name.
+3. Enter an **Author**. This field is required.
+4. Optionally choose a model to import with **Browse...**. The field displays the selected model's workspace path. Choose **GUI** or **Headless** for the experiment type.
 
-<!-- SCREENSHOT NEEDED: Capture the current New GAML file wizard's Standalone experiment tab with its model and file fields visible. Save as resources/images/editingModels/general_new_experiment_file.png. -->
+![The Standalone experiment tab shows its container, file and experiment names, required author, selected model and GUI or Headless type.](resources/images/editingModels/general_new_experiment_file.png)
 
 ## Status of models in editors
 
 Once this dialog is filled and accepted, GAMA will display the new "empty" model.
 
-<!-- SCREENSHOT NEEDED: Capture a new empty GAML model in a user project with the Models view and editor visible. Save as resources/images/editingModels/general_view_model.png. -->
+The wizard creates the model with an empty `global` block and a GUI experiment. The GAML editor validates the open model and updates its experiment controls from the validation result. The status area can report **No experiments defined**, **Error(s) detected** or **Error(s) in imported files**. When the model has experiments and no errors, the toolbar provides controls to launch them. See [Validation of models](ValidationOfModels).
 
-The GAML editor validates the open model and updates its experiment controls from the validation result. The status area can report **No experiments defined**, **Error(s) detected** or **Error(s) in imported files**. When the model has experiments and no errors, the toolbar provides controls to launch them. See [Validation of models](ValidationOfModels).
+![An empty GAML model with a GUI experiment is open in the editor, beside the User project and model tree.](resources/images/editingModels/general_view_model.png)
 
-An empty model has no experiment to launch. The example below shows the editor after it reports an error.
+If the model source contains errors, the editor marks the affected code and reports the problem in the Validation view. The example below shows an error state.
 
-![The GAML editor reports "Error(s) detected" and marks the line with the message "Block definition does not begin or end correctly".](resources/images/editingModels/general_view_model_with_error.png)
+![The editor marks an unclosed GAML block and the Validation view lists the parser error with its resource and line.](resources/images/editingModels/general_view_model_with_error.png)
 
 Validation markers are also collected in the **Validation** view. Select a marker to navigate to its location; hover over an editor marker to read its message.
 
-![The same error reported in the two places a modeler needs, each outlined in red: in the GAML editor (marker in the gutter, message above the offending line, red ribbon) and, in the Validation view at the lower left, as a row that adds the resource, its path and the line of the problem.](resources/images/editingModels/general_view_model_with_error_explanations.png)
-
 When validation finds no errors and the model defines an experiment, the editor provides a control for launching it. See [Running experiments](RunningExperiments) for details.
-
-![Model with an experiment.](resources/images/editingModels/general_view_model_with_experiment.png)
 
 The experiment controls update when the model changes. Depending on the editor preference **Use a menu for experiments**, experiments appear as individual controls or in a menu.
 
@@ -71,7 +68,9 @@ The toolbar on the top of the GAML editor displays, in addition to the green exp
 
 Editor preferences include settings such as line numbers, fonts and syntax colors. Open **Preferences...** from the editor's context menu to change them.
 
-<!-- SCREENSHOT NEEDED: Capture the GAML editor context menu with Preferences... visible. Save as resources/images/editingModels/general_view_model_with_preferences.png. -->
+The editor context menu also opens **Preferences...** for editor-wide settings.
+
+![The GAML editor context menu includes Preferences... along with editing and navigation commands.](resources/images/editingModels/editor_context_menu.png)
 
 These preferences apply across GAMA workspaces for the current operating-system account. The **Editor options** menu also contains controls for the active editor; see [GAML Editor tools](GamlEditorToolbar).
 
