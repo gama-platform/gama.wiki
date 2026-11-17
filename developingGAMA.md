@@ -5,6 +5,8 @@ GAMA is written in Java and assembled from Eclipse/OSGi plugins: the GAML langua
 Most of the setup is automated by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md), an Eclipse plugin that installs the sources, checks the workspace, launches GAMA, repairs generated code and creates extension skeletons. **GAMA > Get started...** is the recommended guided route;
 the [installation page](InstallingDevVersion) also documents the manual route. This wiki is the single developer guide for setup, architecture, extension development and release builds.
 
+The **GAMA** menu and GAMA-specific toolbar buttons are added by the GAMA Developer Tools plugin; they are not part of the base Eclipse installation. The plugin is recommended because its commands provide shortcuts for common development tasks. The same work can also be done manually: the relevant pages below describe the files and code to create, so the development guide remains usable without the plugin.
+
 ## Where to start
 
 Set up your workspace with [Installing the development version](InstallingDevVersion). Then use

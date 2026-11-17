@@ -20,12 +20,12 @@ flowchart LR
 
 ## Prerequisites
 
-You need the development environment described in [Installing the development version](InstallingDevVersion), including the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md). Code written for GAMA 2025 or earlier must be migrated (new annotation packages, `gama.api` module...): see the
+You need the development environment described in [Installing the development version](InstallingDevVersion). The **GAMA** menu, dedicated toolbar buttons and artefact wizards on this page are added by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin; they are recommended shortcuts, not requirements for writing an extension. You can create the Java classes and annotations manually by following the pages linked below. Code written for GAMA 2025 or earlier must be migrated (new annotation packages, `gama.api` module...): see the
 [GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md).
 
 ## Creating artefacts with the developer tools
 
-Open **GAMA > Create GAMA artefacts** to see the available wizards:
+With GAMA Developer Tools installed, open **GAMA > Create GAMA artefacts** to see the available wizards:
 
 * **New GAMA Plugin**
 * **New GAMA Skill**

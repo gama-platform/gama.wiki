@@ -34,6 +34,9 @@ Read [the repository conventions](references/repository.md) for wiki paths and g
 - Write documentation for an ordinary GAMA user. Use a neutral, general approach and explain
   what the reader needs to know or do. Use standard settings and reproducible examples.
   Specify a platform, configuration or version when it affects the result.
+- When documenting commands from the GAMA Developer Tools Eclipse plugin, state that the GAMA menu,
+  dedicated toolbar buttons and wizards require that plugin. Describe them as recommended shortcuts
+  where useful, and document the equivalent manual steps when the task can be done without them.
 - Read the changed explanation as a reader: purpose, prerequisites, steps, expected result and
   relevant limitations. Use [writing guidance](references/writing.md) for prose and examples.
 - In incremental tutorials, make each code fence a complete teaching unit: it may be a runnable

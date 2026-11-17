@@ -1,107 +1,97 @@
 # IScope interface
 
-An `IScope` (`gama.api.runtime.scope.IScope`) is the execution context of GAML code: the agent (or object) currently executing, the stack of agents, the local variables of the current block, the arguments of the current action, the flow status (`break`, `return`, `die`...), and access to services such as the random number generator, the clock, the topology and the user interface. Every statement execution, expression evaluation and action call happens in a scope.
+An `IScope` (`gama.api.runtime.scope.IScope`) is the execution context passed through GAML evaluation. It identifies the current object or agent and the agent stack, gives access to local variables and action arguments, tracks control flow, and provides services such as the random generator, clock, topology and GUI. Java implementations of GAML elements receive a scope when they need to evaluate expressions, access arguments or report an error.
 
-The main implementation is `gama.api.runtime.scope.ExecutionScope`; `GraphicsScope` adds what is needed by displays (`IGraphicsScope`, `gama.api.ui.displays`).
+`ExecutionScope` is the main implementation. `GraphicsScope` implements `IGraphicsScope` for operations that need a graphics context.
 
-## Getting a scope
+## Receiving and using a scope
 
-You almost never create a scope: you receive one.
+GAML operators declare `IScope` as their first Java parameter. Actions and statements also receive a scope; for example, statement implementations define `privateExecuteIn(IScope scope)`. Pass that scope to the API methods that need it instead of storing it in a field.
 
-* **Operators** receive it as their first parameter (`gama.extension.stats/src/gama/extension/stats/Stats.java`):
-  ```java
-  public static Double opAutoCorrelation(final IScope scope, final IContainer data, final Integer lag) { ... }
-  ```
-* **Actions** of skills and species receive it as their parameter, and read their arguments from it (`gama.extension.pedestrian/src/gama/extension/pedestrian/skills/PedestrianRoadSkill.java`):
-  ```java
-  public boolean primInitialize(final IScope scope) throws GamaRuntimeException {
-      final IAgent agent = getCurrentAgent(scope);
-      double distAdd = scope.hasArg("distance_extremity") ? scope.getFloatArg("distance_extremity") : 0.0;
-      ...
-  ```
-* **Statements** receive it in `privateExecuteIn(IScope scope)` (`gama.api.gaml.statements.AbstractStatement`); **getters/setters** of attributes may declare it as a parameter.
-* **Agents** and top-level agents keep their own scope: `agent.getScope()`.
-* Outside of any execution (UI code, listeners, threads...), `GAMA.getRuntimeScope()` returns the scope of the current simulation, experiment or platform agent. To run code in a temporary copy that is closed automatically, use `GAMA.run(InScope<T>)`:
-  ```java
-  return GAMA.run(this::getValue);   // gama.core/src/gama/core/experiment/parameters/ExperimentParameter.java
-  ```
-
-Always pass the scope you received down to the methods you call (casts, factories, evaluations): do not store it in a field unless you own a copy (see below).
-
-## Main methods
-
-The full list, with Javadoc, is in `gama.api/src/gama/api/runtime/scope/IScope.java`.
-
-| Purpose | Methods |
-|---|---|
-| Current agent / object | `getAgent()`, `getCurrentObjectOrAgent()`, `getAgentsStack()`, `push(IObject)`, `pop(IObject)` |
-| Top-level agents and model | `getRoot()`, `getSimulation()`, `getExperiment()`, `getModel()` |
-| Services | `getRandom()` (`IRandom`), `getClock()` (`IClock`: `getCycle()`, `getCurrentDate()`...), `getTopology()`, `getGui()` (`IGui`), `getTypes()` |
-| Action arguments | `hasArg(name)`, `getArg(name, type)`, `getIntArg`, `getFloatArg`, `getStringArg`, `getBoolArg`, `getListArg`, `getTypedArg`, `getArgIfExists`, `getBoolArgIfExists` |
-| Variables | `getVarValue(name)`, `setVarValue(name, value)`, `addVarWithValue(name, value)`, `getEach(name)` / `setEach(name, value)` (iterators) |
-| Executing GAML | `evaluate(IExpression, IObject)`, `execute(IExecutable, IObject, Arguments)`, `init(agent)`, `step(agent)`; they return an `IExecutionResult` (`passed()`, `getValue()`) |
-| Flow control | `interrupted()`, `setBreakStatus()`, `setReturnStatus()`, `setDeathStatus()`, `getAndClearReturnStatus()`... |
-| Errors | `reportErrors()`, `disableErrorReporting()` / `enableErrorReporting()`, `isInTryMode()`, `getCurrentError()` |
-| Lifecycle | `copy(name)`, `fork(name)`, `detachedCopy(name)`, `copyForGraphics(name)`, `clear()` / `close()`, `isClosed()` |
-
-Evaluating an expression in the context of another agent (`gama.extension.rds/src/gama/extension/rds/RdsAgents.java`):
+To evaluate an expression for a particular object or agent, use `evaluate` and read the result:
 
 ```java
-Object value = scope.evaluate(expression, agent).getValue();
-```
-
-Agent attributes should be read and written through the scope, e.g. `agent.getDirectVarValue(scope, name)` / `agent.setDirectVarValue(scope, name, value)`, rather than by mutating the agent as a container.
-
-## Copies of a scope
-
-A scope belongs to the thread that executes it. To execute code in another thread, or to keep a context for later (an output, a display, a listener), make a **copy**. Copies may share frames (local variables, agent stack) with the original scope, and shared frames stay retained, with synchronized accesses, until the copy is cleared. Choose the right method and always release copies:
-
-| Method | Shares | Use for |
-|---|---|---|
-| `copy(name)` | Locals and agent stack if called by the thread executing the scope, otherwise only the root agent and services | **Short-lived** copies. Must be closed. |
-| `fork(name)` | Locals and agent stack, whatever the thread | Parallel execution of agents, while the original thread waits. Must be cleared when the fork and its tasks are finished. |
-| `detachedCopy(name)` | Only the root agent and services | **Long-lived** copies (outputs, monitors, executers...) |
-| `copyForGraphics(name)` | - (returns an `IGraphicsScope`) | Long-lived scopes of displays and layers |
-
-`IScope` implements `Closeable` (`close()` calls `clear()`), so a short-lived copy is best used with try-with-resources (`gama.core/src/gama/gaml/skills/ThreadSkill.java`):
-
-```java
-try (IScope copy = scope.copy("ThreadScope")) {
-    copy.execute(action, agent, null);
+public Object evaluateForAgent(IScope scope, IExpression expression, IAgent agent) {
+    return scope.evaluate(expression, agent).getValue();
 }
 ```
 
-When try-with-resources is not convenient, release the copy explicitly with `GAMA.releaseScope(copy)` (which calls `clear()` and accepts `null`) in a `finally` block, as in `gama.extension.bdi/src/gama/extension/bdi/BdiUtils.java`.
+Scope-aware variable access is available through `getDirectVarValue(scope, name)` and `setDirectVarValue(scope, name, value)`. The agent API also exposes `getAttribute(name)` and `setAttribute(name, value)`; both are used in the API and GAMA implementation. Choose the method that matches the operation and the surrounding API rather than treating either form as universally required.
 
-Long-lived copies are created with `detachedCopy` (e.g. `gama.core/src/gama/core/outputs/AbstractOutput.java`, `MonitorOutput.java`, `gama.core/src/gama/core/experiment/tools/ActionExecuter.java`) or `copyForGraphics` (e.g. `gama.core/src/gama/core/outputs/LayeredDisplayOutput.java`, `gama.extension.image/src/gama/extension/image/display/ImageDisplaySurface.java`), and cleared when their owner is disposed. Do not keep a `copy(...)` in a field.
+An agent exposes its own scope through `agent.getScope()`. Code running outside a GAML execution can obtain the current runtime scope with `GAMA.getRuntimeScope()`. The selected context depends on the current simulation and experiment; the method can return `null` before the platform is loaded. `GAMA.run(InScope<T>)` executes a function with a temporary copy of the runtime scope and closes that copy automatically:
+
+```java
+@Override
+public boolean isWorkspace() {
+    if (inWorkspace == null) return false;
+    return GAMA.run(scope -> Cast.asBool(scope, inWorkspace.value(scope)));
+}
+```
+
+This method from `ExperimentParameter` evaluates a stored expression inside the temporary scope.
+
+## Main methods
+
+The complete API and method documentation are in `gama.api/src/gama/api/runtime/scope/IScope.java`.
+
+| Purpose | Methods |
+|---|---|
+| Current object or agent | `getAgent()`, `getCurrentObjectOrAgent()`, `getAgentsStack()`, `push(...)`, `pop(...)` |
+| Model and top-level agents | `getRoot()`, `getSimulation()`, `getExperiment()`, `getModel()` |
+| Services | `getRandom()`, `getClock()`, `getTopology()`, `getGui()`, `getTypes()` |
+| Action arguments | `hasArg(name)`, `getArg(name, type)`, typed getters such as `getIntArg`, `getFloatArg`, `getStringArg`, `getBoolArg`, `getListArg`, and optional getters such as `getArgIfExists` |
+| Variables | `getVarValue(name)`, `setVarValue(name, value)`, `addVarWithValue(name, value)`, `getEach(name)`, `setEach(name, value)` |
+| Evaluating and executing | `evaluate(...)`, `execute(...)`, `init(agent)`, `step(agent)`; execution methods return `IExecutionResult` |
+| Flow control | `interrupted()`, status setters such as `setBreakStatus()` and `setReturnStatus()`, `getAndClearReturnStatus()` |
+| Error handling | `reportErrors()`, `disableErrorReporting()`, `enableErrorReporting()`, `isInTryMode()`, `getCurrentError()` |
+| Lifecycle | `copy(name)`, `fork(name)`, `detachedCopy(name)`, `copyForGraphics(name)`, `clear()`, `close()`, `isClosed()` |
+
+## Copies and threads
+
+An `ExecutionScope` must not be used concurrently by multiple threads. A copied scope can share local-variable frames and the agent stack with its source, depending on how and where it is created. Choose the copy method for the lifetime and concurrency pattern, and clear every copy when it is no longer needed.
+
+| Method | Shared with the source | Intended use |
+|---|---|---|
+| `copy(name)` | Shares local variables and the agent stack when called by the thread that owns the source scope; otherwise shares only the root agent and services | Short-lived work, including work on another thread. Close or clear it when finished. |
+| `fork(name)` | Shares local variables and the agent stack regardless of the calling thread | Parallel agent execution when the source scope is not concurrently used elsewhere and the parent waits for the forked work. Clear it after the fork and its child tasks finish. |
+| `detachedCopy(name)` | Does not share local variables or the agent stack; retains access to the root agent and services | Long-lived contexts such as outputs and monitors. Clear it when its owner is disposed. |
+| `copyForGraphics(name)` | Produces an `IGraphicsScope` with graphics operations; the implementation does not share the source's local-variable frames or agent stack | Display and layer operations. Clear it when its owner is disposed. |
+
+`IScope` extends `Closeable`, and `close()` calls `clear()`. A short-lived copy can therefore use try-with-resources:
+
+```java
+public void executeInCopy(IScope scope, IStatement action, IAgent agent) {
+    try (IScope copy = scope.copy("ThreadScope")) {
+        copy.execute(action, agent, null);
+    }
+}
+```
+
+For a longer-lived copy, keep it only for the lifetime of its owner and call `clear()` or `GAMA.releaseScope(copy)` when disposing that owner. Do not keep a normal `copy(...)` in a field: if it shares frames, those frames remain retained until the copy is cleared.
 
 ## Interruption
 
-`interrupted()` returns `true` when the flow status of the scope is one of `IScope.INTERRUPTING_STATUSES`: `BREAK`, `RETURN`, `CONTINUE`, `DIE` (the agent is dying) or `DISPOSE` (the scope has been cleared/closed; see also `isClosed()`). Long loops in Java code, and code that runs in its own thread, should test it and stop early:
+`interrupted()` is true when the scope has a flow status that interrupts execution: `BREAK`, `RETURN`, `CONTINUE`, `DIE` or `DISPOSE`. `DISPOSE` is also what `clear()` sets, and `isClosed()` checks for that status. Long-running Java loops and background work should check interruption where they can stop safely:
 
 ```java
-IScope scope = agent.getScope();
-if (scope == null || scope.interrupted()) return false;   // ThreadSkill.java
+public boolean shouldContinue(IAgent agent) {
+    IScope scope = agent.getScope();
+    return scope != null && !scope.interrupted();
+}
 ```
 
-Statements that implement GAML control flow use `setBreakStatus()`, `setReturnStatus()`... and the corresponding `getAndClear...Status()` methods.
+Statements that implement GAML control flow set and consume the corresponding flow statuses through methods such as `setBreakStatus()` and `getAndClearReturnStatus()`.
 
 ## Errors
 
-Runtime errors are `gama.api.exceptions.GamaRuntimeException`s, always built with the current scope so that GAMA can report the agent, cycle and GAML statement involved:
+Create a `GamaRuntimeException` with the current scope when an error should stop the current operation and be reported with its execution context:
 
 ```java
-if (data == null) throw GamaRuntimeException.error("auto_correlation requires non-nil data", scope);
+private void requireData(IScope scope, IContainer data) {
+    if (data == null) {
+        throw GamaRuntimeException.error("auto_correlation requires non-nil data", scope);
+    }
+}
 ```
 
-* `GamaRuntimeException.error(message, scope)` and `GamaRuntimeException.warning(message, scope)` create errors and warnings.
-* `GamaRuntimeException.create(throwable, scope)` wraps a Java exception (I/O exceptions become `GamaRuntimeFileException`s):
-  ```java
-  try {
-      ...
-  } catch (final Exception e) {
-      throw GamaRuntimeException.create(e, scope);
-  }
-  ```
-* Throwing is the normal way to abort: the enclosing statement reports the error in the GAMA UI (or the headless log), and the GAML `try` statement can catch it (`scope.isInTryMode()`).
-* To report an error **without** aborting, use `GAMA.reportError(scope, exception, shouldStopSimulation)`; `GAMA.reportAndThrowIfNeeded(...)` reports and throws according to the user preferences. Only use them when the following code can continue safely.
+`GamaRuntimeException.warning(message, scope)` creates a warning. `GamaRuntimeException.create(throwable, scope)` wraps a Java exception for GAMA's error handling. `GAMA.reportError(scope, exception, shouldStopSimulation)` reports without unconditionally throwing; use it only when execution can continue safely. GAMA's reporting and stopping behavior also depends on runtime preferences and whether the application is running with a GUI, headless, or server mode.
