@@ -1,12 +1,12 @@
 # Architecture of GAMA
 
-GAMA is an Eclipse RCP application made of OSGi bundles (Eclipse *plugins*), grouped into *features* that are assembled into two *products* (desktop and headless). All the projects live at the root of the [gama repository](https://github.com/gama-platform/gama) and are built by Maven/Tycho from `gama.parent`.
+GAMA is an Eclipse RCP application made of OSGi bundles (Eclipse *plugins*), grouped into *features* that are assembled into two *products* (desktop and headless). The projects are organized at the root of the [gama repository](https://github.com/gama-platform/gama); the main Maven/Tycho build is coordinated by `gama.parent`, while `gama.annotations` and `gama.processor` are built separately beforehand.
 
 * A **plugin** (bundle) is a Java project with a `META-INF/MANIFEST.MF` (and often a `plugin.xml`). Its dependencies are declared in the `Require-Bundle` header of the manifest.
-* A **feature** is a project containing only a `feature.xml` that lists plugins (and other features). Features are the units installed by the update site.
+* A **feature** is an Eclipse project centered on a `feature.xml` that lists plugins and other features. Features are the units installed by the update site.
 * A **product** (`gama.product/gama.product`, `gama.product/gama.headless.product`) lists the features that make up a runnable application.
 
-To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin. The GAMA menu and GAMA-specific toolbar buttons are recommended shortcuts added by that plugin; without it, create and configure the plugin manually as described in [Developing Plugins](Developing-Plugins).
+To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA Developer Tools](InstallingDevVersion) Eclipse plugin. The GAMA menu and GAMA-specific toolbar buttons are recommended shortcuts added by that plugin; without it, create and configure the plugin manually as described in [Developing Plugins](Developing-Plugins).
 
 ## The projects
 
@@ -48,7 +48,7 @@ To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA
 | `gama.extension.sound` | Sound |
 | `gama.extension.stats` | Advanced statistics |
 
-Community plugins (R, Weka, Matlab, the graphical editor...) live in separate repositories, mostly in the [gama-platform-plugins](https://github.com/gama-platform-plugins) organization. They can be imported with **GAMA > Install GAMA sources > Install community plugins...** (see [Installing the development version](InstallingDevVersion)) or installed in a release (see [Using extensions](Using-extensions)).
+Community plugins (R, Weka, Matlab, the graphical editor...) live in separate repositories, mostly in the [gama-platform-plugins](https://github.com/gama-platform-plugins) organization. With GAMA Developer Tools installed, they can be imported with **GAMA > Install GAMA sources > Install community plugins...** (see [Installing the development version](InstallingDevVersion)); without the plugin, import a cloned repository with Eclipse's *File > Import... > Existing Projects into Workspace*. Community plugins can also be installed in a release (see [Using extensions](Using-extensions)).
 
 ### User interface
 
@@ -75,9 +75,28 @@ Community plugins (R, Weka, Matlab, the graphical editor...) live in separate re
 
 ## Dependencies between the main plugins
 
-The graph below is simplified from the `Require-Bundle` headers (Eclipse and third-party bundles are omitted, as well as most transitive edges).
+The graph below shows selected direct `Require-Bundle` relationships; Eclipse and third-party bundles are omitted, as are most transitive edges. Extension plugins vary in their requirements: some depend on `gama.api`, some on `gama.core`, and some on both.
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
 graph BT
     annotations[gama.annotations]
     processor[gama.processor] --> annotations
@@ -90,9 +109,12 @@ graph BT
     core[gama.core] --> api
     core --> compiler
     workspace[gama.workspace] --> api
-    ext["gama.extension.*"] --> core
+    ext["gama.extension.*"] -. may depend on .-> api
+    ext -. may depend on .-> core
     headless[gama.headless] --> core
-    headless -.-> ext
+    headless -->|traffic, maths, database, network| ext
+    export[gama.export]
+    headless --> export
     uiapp[gama.ui.application] --> core
     uiapp --> workspace
     uishared[gama.ui.shared] --> uiapp
@@ -102,6 +124,7 @@ graph BT
     experiment[gama.ui.experiment] --> uishared
     displays["gama.ui.display.*"] --> experiment
     grammar[gaml.grammar] -. generates .-> compiler
+    grammar -. generates .-> editor
 ```
 
 Notes:
@@ -113,6 +136,25 @@ Notes:
 ## Features and products
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
 graph LR
     subgraph gui[gama.product]
         fcore[gama.feature.core]
@@ -127,6 +169,8 @@ graph LR
         fedit[gama.feature.ui.editor]
         fexp[gama.feature.ui.experiment]
         fexport[gama.feature.export]
+        fuiexport[gama.feature.ui.export]
+        fshared[gama.feature.shared.models]
     end
     subgraph headlessp[gama.headless.product]
         hcore[gama.feature.core]
@@ -134,12 +178,13 @@ graph LR
         hlib[gama.feature.library]
         hext[gama.feature.extensions]
         himg[gama.feature.extension.image]
+        hexport[gama.feature.export]
     end
 ```
 
 | Feature | Plugins |
 |---|---|
-| `gama.feature.core` | `gama.annotations`, `gama.processor`, `gama.dev`, `gama.dependencies`, `gama.api`, `gaml.compiler`, `gama.core`, `gama.workspace`, `gama.headless`, and the extensions `batch`, `maths`, `stats`, `traffic`, `network`, `database`, `osm`, `gml`, `kml`, `geopackage`, `dataframe`, `rds` |
+| `gama.feature.core` | Core runtime, compiler, workspace, processor and standard extensions such as batch, maths, statistics, traffic and data access plugins |
 | `gama.feature.dependencies` | `gama.dependencies` and the third-party bundles it needs |
 | `gama.feature.extensions` | Standard extensions: `bdi`, `fipa`, `physics`, `pedestrian`, `serialize`, ... |
 | `gama.feature.extension.image` / `.sound` / `.stats` | One extension each |
@@ -148,19 +193,19 @@ graph LR
 | `gama.feature.ui.dependencies` | Eclipse UI bundles needed by GAMA |
 | `gama.feature.ui.editor` | `gama.ui.editor`, `gama.ui.navigator`, `gama.ui.viewers` |
 | `gama.feature.ui.experiment` | `gama.ui.experiment`, `gama.ui.display.java2d`, `gama.ui.display.opengl`, `gama.ui.display.opengl4` |
-| `gama.feature.export` | `gama.export`, `gama.ui.export` |
-| `gama.feature.copilot` | GitHub Copilot for Eclipse (published on the update site, not included in the product) |
+| `gama.feature.export` | `gama.export` |
+| `gama.feature.ui.export` | `gama.ui.export` |
 
-The feature files are the reference: check `gama.feature.*/feature.xml` for the exact current lists.
+The feature and product files are the reference for their exact contents: check `gama.feature.*/feature.xml` and `gama.product/*.product`. The diagrams below summarize those declarations; they do not show every transitive dependency.
 
-## Minimal configuration
+## Product feature sets
 
-What is needed to run GAMA follows from the products:
+The product files list the features assembled into each application:
 
-* **Headless** (`gama.headless.product`): the plugins of `gama.feature.core`, `gama.feature.dependencies`, `gama.feature.extensions`, `gama.feature.extension.image` and `gama.feature.library`. The strict minimum to compile and run a simple model is `gama.dev`, `gama.annotations`, `gama.dependencies`, `gama.api`, `gaml.compiler`, `gama.core`, `gama.workspace` and `gama.headless` together with the extensions it requires.
-* **Desktop** (`gama.product`): all the features listed above.
+* **Headless** (`gama.product/gama.headless.product`) lists `gama.feature.core`, `gama.feature.library`, `gama.feature.extensions`, `gama.feature.dependencies`, `gama.feature.extension.image` and `gama.feature.export`.
+* **Desktop** (`gama.product/gama.product`) lists `gama.feature.core`, `gama.feature.library`, `gama.feature.extensions`, `gama.feature.dependencies`, `gama.feature.ui`, `gama.feature.ui.editor`, `gama.feature.ui.experiment`, `gama.feature.ui.dependencies`, `gama.feature.export`, `gama.feature.ui.export`, the image/sound/statistics extension features and `gama.feature.shared.models`.
 
-In a development workspace, start with **GAMA > Get started...** to check the environment, register JDK 25, install sources, build and configure a launch. The individual **GAMA > Install GAMA sources > Install core plugins...** command is also available. It imports the projects of `gama.parent/pom.xml` plus `gama.annotations`, `gama.processor` and `gaml.grammar` (required when missing). **GAMA > Check workspace...** reports projects or target-platform bundles missing for the desktop product. See [Installing the development version](InstallingDevVersion).
+In a development workspace, the [GAMA Developer Tools](InstallingDevVersion) plugin adds the **GAMA > Get started...**, **Install GAMA sources** and **Check workspace...** commands. These are recommended shortcuts. Without the plugin, follow the manual setup in [Installing the development version](InstallingDevVersion): import projects into Eclipse or build them with Maven, then configure a launch. The source installer imports the projects in `gama.parent/pom.xml` plus `gama.annotations`, `gama.processor` and `gaml.grammar` when required.
 
 ## How language extensions are loaded
 
