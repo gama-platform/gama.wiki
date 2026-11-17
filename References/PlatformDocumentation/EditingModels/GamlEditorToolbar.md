@@ -18,7 +18,9 @@ Choose **Show outline** from **Editor options** to open the Outline view. It lis
 
 The **Editor options** button is at the right of the GAML editor toolbar. Its **Presentation** submenu includes zoom controls, editor layout commands, line numbers, code folding, word wrap, the markers overview, inline markers and the experiment display option. The main menu also provides commands to show or hide the Outline, Navigation, versions and dependencies views when available.
 
-<!-- SCREENSHOT NEEDED: Capture the current Editor options menu with Presentation open and the editor toolbar visible. Save as resources/images/editingModels/editor_options_presentation.png. -->
+![The GAML editor's Presentation menu is open, with zoom, layout and display commands visible.](resources/images/editingModels/editor_options_presentation.png)
+
+*The red outline marks the Presentation submenu in Editor options.*
 
 The **Navigation** view is the editor minimap. Open it with **Show minimap** in **Editor options**, or from **Views > Show View...**.
 

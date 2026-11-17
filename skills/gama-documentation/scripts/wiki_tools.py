@@ -154,6 +154,7 @@ def capture_window(args):
         user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
         user32.GetWindowTextW.restype = ctypes.c_int
         user32.IsWindowVisible.argtypes = [wintypes.HWND]
+        user32.GetWindowRect.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.RECT)]
         windows = []
 
         def visit(hwnd, _):
@@ -166,7 +167,13 @@ def capture_window(args):
 
         user32.EnumWindows(callback_type(visit), 0)
         matches = windows
-        capture = lambda window: ImageGrab.grab(window=window)
+        def capture(window):
+            if not args.visible_window:
+                return ImageGrab.grab(window=window)
+            rect = wintypes.RECT()
+            if not user32.GetWindowRect(window, ctypes.byref(rect)):
+                raise ValueError('Could not read the selected window bounds')
+            return ImageGrab.grab(bbox=(rect.left, rect.top, rect.right, rect.bottom), all_screens=True)
     elif sys.platform == 'darwin':
         try:
             import Quartz
@@ -178,13 +185,27 @@ def capture_window(args):
         windows = Quartz.CGWindowListCopyWindowInfo(
             Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)
         matches = []
+        bounds_by_window = {}
         for item in windows:
             name = item.get(Quartz.kCGWindowName) or ''
             owner = item.get(Quartz.kCGWindowOwnerName) or ''
             if title_query in f'{name} {owner}'.casefold():
-                matches.append((item[Quartz.kCGWindowNumber], name or owner))
+                window = item[Quartz.kCGWindowNumber]
+                matches.append((window, name or owner))
+                bounds_by_window[window] = item[Quartz.kCGWindowBounds]
 
         def capture(window):
+            if args.visible_window:
+                bounds = bounds_by_window[window]
+                rect = Quartz.CGRectMake(bounds['X'], bounds['Y'], bounds['Width'], bounds['Height'])
+                frame = Quartz.CGWindowListCreateImage(
+                    rect, Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID,
+                    Quartz.kCGWindowImageDefault)
+                if frame is None:
+                    raise ValueError('macOS could not capture this screen region; check Screen Recording permission')
+                bitmap = AppKit.NSBitmapImageRep.alloc().initWithCGImage_(frame)
+                data = bitmap.representationUsingType_properties_(AppKit.NSPNGFileType, {})
+                return Image.open(BytesIO(bytes(data))).convert('RGB')
             frame = Quartz.CGWindowListCreateImage(
                 Quartz.CGRectNull, Quartz.kCGWindowListOptionIncludingWindow, window,
                 Quartz.kCGWindowImageBoundsIgnoreFraming | Quartz.kCGWindowImageBestResolution)
@@ -236,7 +257,8 @@ def capture_window(args):
     image = capture(window)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.out, format='PNG')
-    print(json.dumps(dict(title=title, path=str(args.out), width=image.width, height=image.height),
+    print(json.dumps(dict(title=title, path=str(args.out), width=image.width, height=image.height,
+                          capture='visible-window' if args.visible_window else 'native-window'),
                      ensure_ascii=False))
 
 
@@ -329,6 +351,8 @@ def main():
     window.add_argument('--title', required=True, help='case-insensitive part of the window title')
     window.add_argument('--out', type=Path, required=True)
     window.add_argument('--first', action='store_true', help='capture the first match when titles are ambiguous')
+    window.add_argument('--visible-window', action='store_true',
+                        help='capture screen pixels in the window bounds, including visible menus and overlays')
     source = commands.add_parser('source-links')
     source.add_argument('--root', type=Path, default=Path('.'))
     source.add_argument('--clone', type=Path, required=True)

@@ -20,11 +20,13 @@ operating-system permissions.
 | Screen a folder of images for stale title bars | `wiki_tools.py ocr resources/images --band 72 --scale 3 --pattern '<a stale marker you expect>'` |
 | Start the installed build | `wiki_tools.py launch <GAMA_LAUNCHER>` with optional `--ini`, `--xms` and `--xmx` |
 | Capture an application window | `wiki_tools.py capture-window --title <part-of-title> --out tmp/window.png` |
+| Capture visible menus and overlays | Add `--visible-window` to capture screen pixels in the window bounds |
 | Drive or observe the desktop | `wiki_tools.py desktop ...` (forwards to the native HCU CLI) |
 
 ```sh
 python3 skills/gama-documentation/scripts/wiki_tools.py image raw.png shot.png --crop 144 27 672 1112 --box 20 50 150 40
 python3 skills/gama-documentation/scripts/wiki_tools.py capture-window --title 'GAMA' --out tmp/gama-window.png
+python3 skills/gama-documentation/scripts/wiki_tools.py capture-window --title 'GAMA' --visible-window --out tmp/gama-visible-window.png
 python3 skills/gama-documentation/scripts/wiki_tools.py launch <GAMA_LAUNCHER>
 python3 skills/gama-documentation/scripts/wiki_tools.py desktop apps
 python3 skills/gama-documentation/scripts/wiki_tools.py desktop observe w1
@@ -35,9 +37,10 @@ python3 skills/gama-documentation/scripts/wiki_tools.py desktop gui screenshot
 application bundle on macOS, the product executable on Windows, or the launcher script on Linux). For
 heap overrides, pass the actual Eclipse ini with `--ini` if it is elsewhere in the installation. The
 wrapper preserves the other VM arguments. `capture-window` uses a native window capture on Windows and
-macOS. On Linux X11 it captures the matching window's screen rectangle; overlapping windows can appear
-inside that rectangle. Wayland window capture is not implemented, so use HCU and crop its full-desktop
-frame. Native menus and popups may be separate windows; use HCU when those are part of the capture.
+macOS. `--visible-window` captures screen pixels in the selected window's bounds, which can include menus
+and overlays omitted by native window capture; overlapping windows can also appear inside that rectangle.
+Linux X11 already captures the matching window's screen rectangle. Wayland window capture is not
+implemented, so use HCU and crop its full-desktop frame.
 Refine `--title` when multiple windows match; `--first` explicitly selects the first match.
 The command reports the saved image dimensions. Run `desktop help cli` for the native HCU options, and
 `desktop --hcu /path/to/computer-use` if the binary is outside PATH. An agent with the HCU MCP can call

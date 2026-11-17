@@ -83,7 +83,9 @@ You can choose to display or not some information in your Editor, from the **Edi
 
 The **Presentation** submenu contains controls for zoom, editor layout, line numbers, code folding, word wrap, the markers overview and inline markers. It also contains **Use a menu for experiments**. The menu's view commands open or close the Outline, Navigation, versions and dependencies views when available.
 
-<!-- SCREENSHOT NEEDED: Capture the current Editor options menu with Presentation open and the editor toolbar visible. Save as resources/images/editingModels/editor_options_presentation.png. -->
+![The GAML editor's Presentation menu is open, with zoom, layout and display commands visible.](resources/images/editingModels/editor_options_presentation.png)
+
+*The red outline marks the Presentation submenu in Editor options.*
 
 ## Multiple editors
 
@@ -94,7 +96,9 @@ The editor can be split or cloned from **Editor options > Presentation**. This l
 ## Local history
 The editor provides access to saved versions of a model through **Show versions** in **Editor options**. This history is separate from a version-control system such as Git.
 
-<!-- SCREENSHOT NEEDED: Capture Editor options with Show versions visible for an open GAML model. Save as resources/images/editingModels/global_view_model_with_local_history_menu.png. -->
+![The GAML editor's Editor options menu is open, with Show versions outlined in red.](resources/images/editingModels/global_view_model_with_local_history_menu.png)
+
+*The red outline marks the command that opens the versions view for the active model.*
 
 The versions view lists saved versions. Select a version to compare it with the current file.
 

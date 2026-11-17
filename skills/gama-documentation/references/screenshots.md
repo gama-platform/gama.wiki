@@ -23,11 +23,11 @@ python skills/gama-documentation/scripts/wiki_tools.py capture-window --title 'G
 ```
 
 The command reports the image dimensions. Inspect the saved image: some applications or rendering
-surfaces may not be captured completely by the native window API. Native menus and popups may be
-separate windows, so use an HCU frame and crop when they are part of the subject. Linux X11 captures
-the window's screen rectangle and may include overlapping windows; Wayland requires an HCU frame and a crop.
-Keep a full-desktop HCU capture only when it provides suitable detail and the unrelated desktop can
-be excluded safely.
+surfaces may not be captured completely by the native window API. For visible menus and overlays, try
+`capture-window --visible-window`; it records screen pixels inside the target window bounds and can
+include overlapping windows. Inspect the result and crop away anything unrelated. Linux X11 already
+captures the window's screen rectangle; Wayland requires an HCU frame and a crop. Keep a full-desktop
+HCU capture only when it provides suitable detail and the unrelated desktop can be excluded safely.
 
 For recurring captures, follow the [UI scenario workflow](ui-scenarios.md) to reproduce
 the interaction and compare raw screenshots before applying publication crops or annotations.
