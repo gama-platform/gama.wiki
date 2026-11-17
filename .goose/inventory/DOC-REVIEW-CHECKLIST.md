@@ -64,7 +64,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait |
 | 44 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md` | page | 0 | 3 | 0 | - | partiel |
 | 45 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md` | page | 0 | 3 | 0 | - | partiel |
-| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 18 | 1 | 0 | external refresh, project categories | partiel |
+| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 19 | 0 | 0 | external refresh, project categories | partiel |
 | 47 | `References/PluginDocumentation/Extension_gama.extension.dxf.md` | generee | 0 | 0 | 0 | - | a faire |
 | | **Tutorials** | | | | | | |
 | 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | fait |

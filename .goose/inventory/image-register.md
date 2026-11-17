@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 423 |
-| images referenced by a page | 274 |
+| images on disk | 424 |
+| images referenced by a page | 279 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 149 |
-| SCREENSHOT NEEDED markers | 35 |
+| on disk, referenced by nothing | 145 |
+| SCREENSHOT NEEDED markers | 30 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 108 |
-| examined by a human or an agent | 241 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 103 |
+| examined by a human or an agent | 242 |
 | still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -45,11 +45,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
 - `resources/images/runningExperiments/launch_run_several_simulations_current.png`  (References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md:34)
 - `resources/images/runningExperiments/parameters_view_more_menu_current.png`  (References/PlatformDocumentation/RunningExperiments/ParametersView.md:30)
-- `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:41)
-- `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:79)
-- `resources/images/workspaceProjectsAndModels/navigator_menu_close.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:88)
-- `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:97)
-- `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:102)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:95)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
@@ -201,10 +196,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/workspaceProjectsAndModels/changews_close_error_same.png`
 - `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png`
 - `resources/images/workspaceProjectsAndModels/import_dialog_import.png`
-- `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png`
-- `resources/images/workspaceProjectsAndModels/navigator_menu_close.png`
-- `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png`
-- `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png`
 
 ## Per image
 
@@ -620,17 +611,18 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/import_menu_file_import.png` | 490x170 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md | Current GAMA Windows File menu shows the Import submenu with Project... and Individual file... entries; the yellow display outline is cropped. |
 | `resources/images/workspaceProjectsAndModels/navigator_categories.png` | 535x250 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 on Windows; native 535x250 crop shows the current category labels and icons. SHA-256: ac8f0338f0d4835bbaf1331bd33884d33c0e9c66579bb07c7e46855b2e7e0910. |
 | `resources/images/workspaceProjectsAndModels/navigator_close_result.png` | 330x55 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 on Windows; native 330x55 detail crop shows the User category and closed project entry. SHA-256: 34867629d96e237d2491ee7cf8593c708d938693a23ac68bc69446dee18b62f2. |
-| `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png` | 516x244 | reshoot | - | Includes a machine-specific absolute path; replace with a generic Delete Resources dialog capture. |
+| `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png` | 530x115 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current Delete Resources prompt with the project-removal question and unchecked disk-deletion option; the location field is excluded. |
 | `resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png` | 535x800 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 on Windows; native 535x800 crop shows the expanded Demos tree with current project icons and readable labels. SHA-256: 16bd7151a9550a4c1c04ae704eae7e2f5e5c49aea192fbf5e8015c1f7c2f5a18. |
 | `resources/images/workspaceProjectsAndModels/navigator_error.png` | 560x195 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_experiments.png` | 1060x700 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_first.png` | 2560x1400 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_imports.png` | 1442x634 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Replace with a current, readable capture. |
 | `resources/images/workspaceProjectsAndModels/navigator_inspect_model.png` | 545x555 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
-| `resources/images/workspaceProjectsAndModels/navigator_menu_close.png` | 1060x1202 | reshoot | - | Old categories and macOS keyboard shortcuts; replace with a current Windows project context menu. |
-| `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 305x370 | reshoot | - | Shows macOS Command-key shortcuts; replace with a current Windows model context menu. |
-| `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png` | 1022x1136 | reshoot | - | Old categories and macOS styling; replace with a current Windows project context menu. |
+| `resources/images/workspaceProjectsAndModels/navigator_menu_close.png` | 455x548 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current Windows project context menu with the Close Project command and the selected project visible. |
+| `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 455x535 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current Windows model context menu with Copy and Paste enabled and highlighted. |
+| `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png` | 455x548 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current Windows project context menu with Delete highlighted; project contents are not removed. |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 535x700 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 on Windows; native 535x700 crop shows the BDI search result with current category counts and icons. SHA-256: 45980ed39d892c307e29cb68f8568b25f649e0f44926ef267560a9cda8f201f6. |
+| `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png` | 640x950 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current Windows model context menu with the Navigator tree and menu entries visible. |
 | `resources/images/workspaceProjectsAndModels/navigator_tags.png` | 450x245 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 315x210 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
 | `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 560x160 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Matches the documented content. |
