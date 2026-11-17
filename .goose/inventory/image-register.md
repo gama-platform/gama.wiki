@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 426 |
-| images referenced by a page | 281 |
+| images on disk | 427 |
+| images referenced by a page | 282 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 145 |
-| SCREENSHOT NEEDED markers | 28 |
+| SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 103 |
-| examined by a human or an agent | 244 |
+| examined by a human or an agent | 245 |
 | still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -43,7 +43,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
 - `resources/images/installationAndLaunching/trouble_memory_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:25)
 - `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
-- `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:95)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -239,6 +238,7 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/layers_transparency.png` | 311x269 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md |  |
 | `resources/images/definingGUIExperiment/parameters_3_category.png` | 2644x1332 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace the demo model and workspace-specific capture with a current native-resolution image. |
 | `resources/images/definingGUIExperiment/parameters_possible_values.png` | 2422x1112 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace with a current, readable capture. |
+| `resources/images/definingGUIExperiment/user_command_inside_expe.png` | 758x320 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | unchecked | WikiOnly/DevelopingExtensions.md |  |
 | `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | unchecked | WikiOnly/DevelopingExtensions/DevelopingOperators.md |  |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |

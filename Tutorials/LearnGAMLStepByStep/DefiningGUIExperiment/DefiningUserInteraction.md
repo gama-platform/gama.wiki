@@ -92,10 +92,7 @@ experiment expe type: gui {
 }
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/user_command_inside_expe.png
-     Shows: the current interface state where an experiment-scope user command is available. Capture at native resolution and remove unrelated workspace details.
-     When the image is added, replace this comment with: ![User command in the experiment scope](resources/images/definingGUIExperiment/user_command_inside_expe.png)
--->
+![Commands declared in the experiment appear as buttons in the Parameters view](resources/images/definingGUIExperiment/user_command_inside_expe.png)
 
 ### Defining User command in a global or regular species
 
