@@ -232,9 +232,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 207 | `ExportingProjectsAsSimulationLaunchers.md` | page | 0 | 0 | 0 | Current UI captures pending | partiel |
 | 208 | `G__GraphicalEditor.md` | page | 30 | 0 | 0 | - | a faire |
 | 209 | `GetGamaDevCodeUsingEclipsePlugin.md` | page | 0 | 0 | 0 | - | a faire |
-| 210 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | a faire |
-| 211 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | a faire |
-| 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | a faire |
+| 210 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | fait |
+| 211 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | fait |
+| 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
 | 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | - | a faire |
 | 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel |
@@ -243,7 +243,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | a faire |
 | 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | a faire |
 | 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Gama 1.8 | a faire |
-| 221 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | a faire |
+| 221 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | fait |
 | 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | Models Library | partiel |
 | 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | partiel |
 | 224 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | partiel |

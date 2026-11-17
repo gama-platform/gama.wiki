@@ -1,34 +1,19 @@
 # Headless Batch
 
-## Overview
+A batch experiment is declared in a GAML model with `type: batch`. The headless runner can execute it without opening the GAMA user interface.
 
-Headless Batch runs batch experiments defined directly in your `.gaml` model. This is the most natural way to use GAMA headless-it works exactly like batch experimentation in the GUI.
+## Run a batch experiment
 
-For XML-based scripted runs, see [Headless Legacy](HeadlessLegacy). For interactive remote control, see [Headless Server](HeadlessServer).
+Use the experiment name declared in the model and the path to its `.gaml` file:
 
----
-
-## Running
-
-```bash
-gama-headless.sh -batch ExperimentName /path/to/model.gaml
+```sh
+./gama-headless.sh -batch ExperimentName /path/to/model.gaml
 ```
 
-| Argument | Description |
-|---|---|
-| `-batch` | Flag indicating a batch experiment |
-| `ExperimentName` | Name of the batch experiment as declared in your model |
-| `/path/to/model.gaml` | Path to the GAML model file |
+On Windows, run `gama-headless.bat` with the same arguments. From an installed command-line package, use the `gama-headless` command. Run the launcher with `-help` to see the options available in your GAMA installation.
 
----
+The model controls the exploration design, parameters, repetitions, stop conditions and outputs. The command runs the named batch experiment; it does not take an output directory argument. Configure file outputs in the model with paths appropriate to the working directory used to launch GAMA.
 
-## Model Example
+The model library includes batch examples, such as [Experiment and simulation](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Experiments/Experiment%20and%20simulation.gaml). The source model shows how a batch experiment defines parameters, repetitions and output behavior.
 
-```gaml
-experiment MyBatchExperiment type: batch {
-   parameter "N" var: n_experiment  min: 10  max: 100  step: 10;
-   output {
-      csv "results.csv" variables: nb_alive;
-   }
-}
-```
+For XML experiment plans retained by older workflows, see [Headless Legacy](HeadlessLegacy). For interactive WebSocket control, see [Headless Server](HeadlessServer).

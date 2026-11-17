@@ -1,665 +1,434 @@
 # Headless Server
 
-## Running a Gama Headless server
+GAMA's WebSocket server can control experiments in the **desktop GUI as well as headless mode**. Both modes accept the same `load` options. In GUI mode, the experiment opens normally with its displays and parameter view, but the client can choose its initial parameter values and receive simulation messages.
 
-Before doing anything, make sure that you possess the rights to create files and directories at the location you are running gama-server because it will need it to create workspaces on the fly.
+GAMA can run this server in desktop GUI mode or without a GUI. The same WebSocket protocol is available in both modes.
 
-### From the release
-Go to the `headless` directory in your Gama installation folder and run the script `gama-headless.sh` (or `gama-headless.bat`) with the argument `-socket` followed by the port number you want your Gama server to run on.
+### Headless command-line help and server options
 
-For example on Mac OS you could do:
+Run `gama-headless.bat -help` on Windows or `./gama-headless.sh -help` on Linux/macOS to print the local command-line options. Running either launcher with no arguments prints the same help. These are process-startup options, not WebSocket requests:
 
-```bash
-cd Gama.app/Contents/headless
-```
-
-to move to the right directory, then run the script to listen on port `6868` with:
-
-```bash 
-gama-headless.sh -socket 6868
-```
-
-### From the command-line tool
-
-The users who installed gama through a `.deb` file or `aur` have access to the command `gama-headless` and thus only need to open a terminal and run
-```bash
-gama-headless -socket 6868
-``` 
-to run a Gama server on the port `6868`.
-
-### From the source code
-In Eclipse, instantiate a headless server by running ```gama.headless.product``` in the `gama.product` project: open the product file, and in the `Launching` section add `-socket 6868` (you can specify any other port) in the `Program Arguments` field. Then go back to `Overview`, click on `Synchronize` and then `Launch an Eclipse application`.
-
-### From docker
-
-First ensure to pull the official docker image
-
-```bash
-docker pull gamaplatform/gama:<version>
-```
-
-Then, run the container with the image you just pulled.
-
-Do not forget to (1) expose the port you're starting your server on, and (2) mount your workspace inside the started container as below :
-
-```bash
-docker run -v <path/to/your/workspace>:/working_dir -p 6868:6868 gamaplatform/gama:<version> -socket 6868
-```
-
-For more informations, please refer to [Docker's official documentation](https://docs.docker.com/engine/reference/commandline/run/) or [GAMA image's repository](https://github.com/gama-platform/gama.docker).
-
-# Interacting with Gama Server
-
-## Connection
-
-To connect to gama-server as a client you just need to access the following address: `ws://<ip>:<port>`. For example if you try to connect to a gama-server running on your current computer and started with the command `gama-headless -socket 6868`, you will have to connect to `ws://localhost:6868`.
-
-Once a client is connected, gama-server will send a json object of type `ConnectionSuccessful`.
-
-## General description of interactions
-
-Once connected, you can ask gama-server to execute different commands to control the execution of different simulations.
-
-If you close your client application (or just close the socket on client-side) **gama-server will destroy all running simulations** of that client, so you have to keep your client alive.
-
-For every command treated by gama-server, it will send back a json object describing if the command has been executed correctly or if there was a problem. If an unexpected exception is raised in gama-server, it will try to send the connected clients a json-object describing it. The same goes if a simulation throws an exception/error while running, the client that asked for it to run will receive it as a json-object.
-
-In addition, the client can ask gama-server to receive (or not) the different outputs of a simulation: `write` statements, dialogs, status-bar changes etc. they will be sent as they come, in a specific json wrapper.
-
-## Available commands
-
-All the commands sent to gama-server must be formatted as a `json` object.
-
-The available commands are:
-
-### The `exit` command
-
-This command is used to kill gama-server. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "exit"
-}
-```
-#### Answer from gama-server
-It is the only command that won't send back a json object.
-
-### The `load` command
-This command is used to ask the server to initialize a specific experiment in a gaml file on the server's file-system. It is triggered by sending a json object formatted as follows to the server:
-```yaml
-{
-    "type": "load",
-    "model": "<gaml_file_path: string>",
-    "experiment": "<experiment_name: string>",
-    "console": "<console: boolean>",  //optional, boolean, defaults to true
-    "status": "<status: boolean>",    //optional, boolean, defaults to false 
-    "dialog": "<dialog: boolean>",    //optional, boolean, defaults to false
-    "runtime": "<runtime: boolean>",  //optional, boolean, defaults to true
-    "parameters": "<params[]>",       //optional, used to initialize experiment variable
-    "until": "<end_condition>",       //optional
-    "seed": <experiment_seed>,      //optional
-  }
-```
-The `model` parameter indicates the path of the experiment file on the server's file-system, and `experiment` is the actual name of the experiment to run. The four parameters `console`, `status`, `dialog` and `runtime` are booleans used to determine if the messages from respectively the console, the status-bar, the dialogs and the runtime errors should be redirected to the client. They are optional as per default `console` and `runtime` are set to `true` and the two others to `false`. You can add an array of parameters that will be used to initialize the experiment's variables with the values you picked. The value of `parameters` should be formatted as follows:
-```yaml
-[
-  {
-    "type": "<type of the first parameter>",
-    "value": "<value of the first parameter>",
-    "name": "<name of the first parameter in the gaml file>"
-  },
-  {
-    "type": "<type of the second parameter>",
-    "value": "<value of the second parameter>",
-    "name": "<name of the second parameter in the gaml file>"
-  },
- ...
-]
-```
-
-You can also add an ending condition to your simulation with the parameter `until`, the condition must be expressed in gaml.
-
-To generically set the simulation seed, it is advised to use the `seed` parameter instead of using an `expression` command after loading, as some operations relying on randomness may be present in the code executed at load time. If the model sets its own seed in the declarations/init code, then this later value will be applied, so this doesn't guaranty the seed value once load is done.
-
-#### Answer from gama-server
-If the loading process went well (the `type` field in the answer has a value of `CommandExecutedSuccessfully`), the `content` field of the response json sent by gama-server after processing this command will directly contain the `experiment_id` value stored as a string. The experiment id should be used in all the other commands to refer to that specific experiment in order to control it.
-
-In case the model could be compiled, you will receive an answer of type `UnableToExecuteRequest` and the `content` field will contain a json object describing the problems encountered. The field would be looking like this:
-```json
-{
-   "exception":"GamaCompilationFailedException",
-   "message":"The model couldn't be compiled because of compilation errors",
-   "errors":[ ... ] // contains a list of all the errors, warnings and info
-}
-```
-The list of `errors` is a list of json objects that look like this:
-```yaml
-{
-         "type":"Info", // The type can be "Info", "Warning" or "Error"
-         "message":"This definition of color supersedes the one in generic_species",// Here would be a string describing the issue
-         "code":"gaml.redefinition.info", // Here is a more detailed code associated with the problem
-         "data":[
-            "name"
-         ],// data would contain a list of strings also linked to the problem, unless you are developping the gama platform it probably won't make sense for you
-         "source":"D:\\gama.clients\\python\\examples\\predatorPrey.gaml" // source is the path to the file where the problem appears. It could be different than the loaded model because of imports
-},
-...
-```
-
-### The `play` command
-
-This command is used to actually run an experimented already initialized. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "play",
-  "exp_id": "<experiment_id>",
-  "sync": "<synchronized>", //optional
-}
-```
-
-The `experiment_id` is used to identify the experiment to play, and the optional `sync` is a boolean used in the case where there was an end condition defined in the `load` command, if it is true, gama-server will not send a response to the command, but only a end of simulation message once the condition is reached, if it's false gama-server will send both the response to the command and the `SimulationEnded` message.
-
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it. In case where the end condition is reached, a message of type `SimulationEnded` is sent to the client with an empty `content`.
-
-### The `pause` command
-
-This command is used to pause a running experiment. It is triggered by sending a json object formatted as follows to the server
-```json
-{
-  "type": "pause",
-  "exp_id": "<experiment_id>"
-}
-```
-
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-
-### The `step` command
-
-This command is used to process one (or a defined number of) step(s) of a simulation that has already been loaded. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "step",
-  "exp_id": "<experiment_id>",
-  "nb_step": "<number_of_steps>", //optional
-  "sync": "<synchronized>", // optional
-}
-```
-As usual `exp_id` refers to the experiment you want to apply the command to. The `nb_step` parameter indicates how many steps you want to execute, if you do not give that parameter gama-server will execute one step. The `sync` parameter indicates whether gama-server must wait for the end of the step(s) to send back a success message (when its value is true), or just plan the step(s) and send one directly after (when its value is false), this parameter can be ignored and will be interpreted as if it were `false`.
-
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-
-### The `stepBack` command
-
-This command is used to rollback the simulation one (or a defined number of) step(s) back. This command only works on experiments that use the `record:` facet. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "stepBack",
-  "exp_id": "<experiment_id>",
-  "nb_step": "<number_of_steps>", //optional
-  "sync": "<synchronized>", // optional
-}
-```
-
-The parameters are exactly the same as in the `step` command.
-
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-
-### The `stop` command
-
-This command is used to stop (kill) a running experiment. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "stop",
-  "exp_id": "<experiment_id>",
-}
-```
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-
-### The `reload` command
-
-This command is used to reload an experiment. The experiment will be stop and the initialization process run again. You can use this command to change the simulation parameters or the ending condition. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "reload",
-  "exp_id": "<experiment_id>",
-  "parameters": "<params>", //optional
-  "until": "<end_condition>", //optional
-  "seed": "<experiment_seed>", //optional
-}
-```
-Just like for the `load` command, the `parameters`, `until` and `seed` parameters are optional and must follow the same formatting.
-
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-
-### The `expression` command
-
-This command is used to ask the server to evaluate a `gaml` expression having an experiment as context.
-It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "expression",
-  "exp_id": "<experiment_id>",
-  "expr": "<expression to evaluate>"
-}
-```
-
-For example if you want to know the number of agents of species `people` currently present in the simulation represented by the id `123`, you could send this command to gama-server:
-```yaml
-{
-  "type": "expression",
-  "exp_id": "123",
-  "expr": "length(people)"
-}
-```
-
-#### Answer from gama-server
-If the command is executed successfully by gama-server the `content` field of the response json will directly contain the result of the evaluated expression as a string.
-
-### The `ask` command
-
-This command is used to execute an action defined in an agent inside of an experiment.
-It is triggered by sending a json object formatted as follows to the server:
-```yaml
-{
-  "type": "ask",
-  "exp_id": "<experiment_id>", // only required in headless
-  "socket_id": "<socket_id>", // only required in headless
-  "action": "<expression to evaluate>",
-  "args": "<the arguments of the action>",
-  "agent": "<the agent to apply the action to>",
-  "escaped": "<the expression is escaped or not>", //optional
-}
-```
-
-#### Answer from gama-server
-If the action has been executed without any problem, gama-server will return a `CommandExecutedSuccessfully` message, else if errors occur it will be a `UnableToExecuteRequest` type of message.
-
-### The `validate` command
-
-This command is used to ask the server to validate (compile and check for errors) a set of `gaml` expressions.
-It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "validate",
-  "expr": "<expressions to validate>",
-  "syntax": "<check the syntax only>", // optional
-  "escaped": "<the expressions are escaped or not>", //optional
-}
-```
-
-The `syntax` parameter is a boolean and can be used to ask for a syntactical check only (`true`) or syntactical + semantic check (`false`) if not provided it will be considered `false`.
-
-#### Answer from gama-server
-If no error has been found, the server will return a `CommandExecutedSuccessfully` message, else it will be a `UnableToExecuteRequest` where the content will be the list of errors.
-
-### The `describe` command
-
-This command is used to ask the server more information on a given model. When received, the server will compile the model and return the different components found, depending on the option picked by the client.
-It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "describe",
-  "model": "<path to the model>",
-  "experiments": "<returns the experiment names>", // optional
-  "speciesNames": "<returns the species names>", // optional
-  "speciesVariables": "<returns the variables in the species>", // optional
-  "speciesActions": "<returns the actions in the species>", // optional
-}
-```
-
-The `experiments`, `speciesNames`, `speciesVariables` and `speciesActions` parameters are optional booleans that can be used to include or not experiment names, species names, variables declared in species and actions declared in species. Their default value if ignored is `true`, and if `speciesNames` is set to `false` but `speciesVariables` or `speciesActions` are set to `true`, it will be considered `true` anyway.
-
-#### Answer from gama-server
-In case of compilation error, wrong file path or exception during the reading of files, a `UnableToExecuteRequest` message will be sent back to the client with more detail on what happened. In case everything worked as expected, the client will receive a `CommandExecutedSuccessfully` message formatted as following:
-```yaml
-{
-  "type": "CommandExecutedSuccessfully",
-  "content": {
-    "path": "full/path/to/the/model",
-    "name": "name_of_the_model",
-    "species": [
-      {
-        "name": "name_species1",
-        "variables": [
-          {
-            "name": "name_variable1_declared_in_species1",
-            "type": "type_variable1_declared_in_species1"
-          },
-          {
-            "name": "name_variable2_declared_in_species1",
-            "type": "type_variable2_declared_in_species1"
-          },
-          ...
-        ],
-        "actions": [
-          {
-            "name": "action1_in_species1",
-            "type": "return_type",
-            "parameters": [
-              {
-                "name": "parameter1_in_action1",
-                "type": "type_of_parameter1"
-              }
-              {
-                "name": "parameter2_in_action1",
-                "type": "type_of_parameter2"
-              },
-              ...
-            ]  // end list of parameters of the action
-          },
-          {
-            "name": "action2_in_species1",
-            "type": "return_type",
-            "parameters": []
-          },
-          ...
-        ] // end list of actions in a species
-      }, // end of species1
-      ...
-    ], // end list of species and their content
-
-    "experiments": [
-     "name": "simulationBase",
-        "parameters": [
-          {
-            "name": "parameter1_name",
-            "description": "parameter1_description",
-            "type": "parameter1_type"
-          },
-          {
-            "name": "parameter2_name",
-            "description": "parameter2_description",
-            "type": "parameter2_type"
-          },
-          ...
-        ]
-    ] // end list of experiments
-  }
-}
-```
-
-If certain information is requested to be ignored via a parameter (as explained above), the corresponding field(s) will be omitted from the response.
-
-### The `download` command
-
-This command is used to download a file from the gama-server file system. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "download",
-  "file": "<path_to_file>",
-}
-```
-The `file` parameter is mandatory, it represents the path of the file to download expressed in gama-server's file system.
-
-#### Answer from gama-server
-
-On success, this command will trigger a json response message which `content` field will be filled with the file's content.
-
-### The `upload` command
-
-This command is used to upload a file to the gama-server file system. It is triggered by sending a json object formatted as follows to the server
-```yaml
-{
-  "type": "upload",
-  "file": "<path_to_file>",
-  "content": "<file_content>",
-}
-```
-The `file` and `content` parameters are mandatory, they represent respectively the path where the file will be uploaded on gama-server's file system and the content of the file as a string of characters.
-
-#### Answer from gama-server
-
-This command has an empty `content` field in the response json sent by gama-server after processing it.
-
-## Gama-server messages
-
-All messages send by gama-server follow a json architecture that is formatted as follows:
-```yaml
-{
-  "type": "some string describing the type of message",
-  "content": "a field containing everything additional information for the message", //It can be a string, an int or a json object
-  "exp_id": "contains the experiment id (as a string) to which this message is linked to", //Optional, its presence depends on the message's type
-  "command": "a json containing the original command to which gama is responding",//Optional, is only present in messages responding directly to a command sent by the client
-}
-```
-
-### Messages types
-All messages have in common a `type` field that informs the client of the type of message sent. The different types possibles are:
-* `ConnectionSuccessful`: Used when a client connected without any problem to gama-server
-* `SimulationStatus`: Signals a message representing a simulation status
-* `SimulationStatusInform`: Signals a message representing a simulation inform status
-* `SimulationStatusError`: Signals a message representing a simulation error status
-* `SimulationStatusNeutral`: Signals a message representing a simulation neutral status
-* `SimulationOutput`: Signals a message as would be written in the console by a `write` statement in gama with an interface
-* `SimulationDebug`: Signals a message as would be written in the console by a `debug` statement in gama with an interface
-* `SimulationDialog`: Signals a message representing what would be a dialog in gama with an interface
-* `SimulationErrorDialog`: Signals a message representing what would be a dialog in gama with an interface
-* `SimulationError`: Signals a message representing an error raised in a running simulation
-* `RuntimeError`: Signals a message representing an exception raised in gama-server while trying to process a command
-* `GamaServerError`: Signals a message representing an unknown exception raised in gama-server (can be unrelated to any command)
-* `MalformedRequest`: Signals that a command sent by the client doesn't follow the expected format (lack of parameter, wrong type etc.)
-* `CommandExecutedSuccessfully`: Signals that a command sent by the client was executed without any problem on gama-server
-* `SimulationEnded`: Signals that a running simulation **reached its end condition** and stopped. Beware if the simulation stops for another reason, this message won't be send.
-* `UnableToExecuteRequest`: Signals that a command cannot be executed, though it may be formatted correctly. It mainly occurs when trying to execute a command on a simulation that is not currently running.
-
-### Connection related answers
-
-When your client is connected correctly to gama-server, a message is sent. Its **type** is `ConnectionSuccessful` with an empty content. In case of problem, the client may receive a message of **type** `GamaServerError` or just get a timeout/broken connection message at the socket level.
-
-### Command answers
-
-For every command described in the [commands section](#available-commands), the client will received a json answer formatted as follows:
-```yaml
-{
-  "type": "some string describing the type of message",
-  "content": "a field containing every additional information for the message", //It can be a string, an int or a json object, depending on the type of message, it could also be empty
-  "command": "a json containing the original command to which gama is responding"
-}
-```
-So for example if you send an expression command to gama, with an `experiment_id` of value **2** and you want to evaluate the expression `length(people)` to know the number of agent **people** in that simulation. You may receive an answer looking like this:
-```yaml
-{
-  "type": "CommandExecutedSuccessfully", //The type indicates that everything went normally
-  "content": 102, //There are 102 agents of the species people in your simulation at the time of evaluation
-  "command": //The description of the command you sent, as interpreted by gama-server and turned into a json
-  {
-    "type": "expression",
-    "exp_id": "2",
-    "expr": "length(people)",
-  }
-}
-```
-
-The `command` field is very useful for clients that run multiple simulations and commands at the same time, as it can be used to retrace which command the message responds to.
-**Note**: The `command` field contains all the parameters of the command sent by the client, including those that are not useful for GAMA to execute the command, you can thus use it to store more data, like an internal id used by the client, some kind of counter etc..
-
-In case there is an error resulting from the processing of your command, you may receive an error message of type:
-* **MalformedRequest** if you forgot a mandatory parameter to execute the command or gave objects that couldn't be de-serialized. The list of required parameters will be sent as a string in the `content` field.
-* **UnableToExecuteRequest** if you are trying to execute a command on a simulation that is not currently running or some other problem of "logic". You will find more informations in the `content` field.
-* **RuntimeError** and **GamaServerError** if while executing your command, an exception happens, either in gaml code for **RuntimeError** or in gama's code for **GamaServerError**. The exception's description will be given in the `content` field, as a json object containing the error message and the stack trace.
-
-There is no `exp_id` field in those messages, because it is already included in all the `command` fields that are related to an experiment.
-
-### Errors and exceptions
-
-In addition to the error messages you can receive when directly requesting to execute a command (`MalformedRequest`, `UnableToExecuteRequest`) described in the [command answers](#command-answers) section, or the network errors that can be raised for external problems, it is possible that gama-server encounters an exception while running. In that case gama-server will send a json message formatted as described in the [Gama-server messages](#gama-server-messages) section, the three different types would either be `GamaServerError`, `RuntimeError` or `SimulationError` and the `content` field would be filled as follows:
-```yaml
-{
-  "exception": "The java class of the exception",
-  "message": "The message describing the problem",
-  "stack": [],//The stack trace of the exception given as a list of strings
-}
-```
-the `exp_id` and `command` fields would be present if possible, depending on where the exception happens.
-
-### Simulations outputs
-
-As mentioned in the [introduction](#general-description-of-interactions) and the description of the [load command](#the-load-command). You can ask gama-server to redirect the simulation's outputs. There are 3 different types of output produced by a simulation that you can chose to redirect or not:
-* the messages in the dialogs
-* the messages in the status-bar
-* the messages in the gama console Each has an associated boolean that you have to set to `true` in the [load command](#the-load-command) in order to have it redirected to the client.
-
-The output messages are sent directly to the client as soon as they are asked by the simulation. The format of the output messages follows the usual [message format](#gama-server-messages). The `exp_id` will always be filled with the current experiment id, the 'command' field won't be present. The different types of messages possible are:
-* for dialog messages: `SimulationDialog` and `SimulationErrorDialog` respectively for normal dialogs and error dialogs
-* for status messages: `SimulationStatusNeutral`, `SimulationStatusError`, `SimulationStatusInform`, `SimulationStatus`
-* for console messages: `SimulationOutput` for the messages written with the `write` statement and `SimulationDebug` for the ones written with the `debug` statement.
-
-The `content` field will be formatted as follows:
-* for dialog messages, it's directly a string containing the message
-* for status messages:
-```yaml
-{
-  "message": "the status message",
-  "icon": "the name/path of the associated icon", //only present for some SimulationStatus and SimulationStatusInform messages
-  "color": 
-  {
-    "r": "red value", 
-    "g": "green value", 
-    "b": "blue value",
-  }, // The background color in the status-bar, only present in some SimulationStatus messages
-}
-```
-* for console messages:
-```yaml
-{
-  "message": "the message as it would be written in the console",
-  "color": 
-  {
-    "r": red_value, 
-    "g": green_value, 
-    "b": blue value,
-  }, // The text color
-  "cycle": simulation_cycle, // the cycle of the simulation at the moment the debug statement is executed, only for SimulationDebug messages
-}
-```
-
-## Using a WebSocket Client Library
-
-Instead of raw WebSocket code, use the official client libraries:
-
-| Language | Package | Link |
-|---|---|---|
-| Python |`pip install gama-client` | [gama.clients](https://github.com/gama-platform/gama.clients) |
-| JavaScript | Included in repo | [gama.clients](https://github.com/gama-platform/gama.clients) |
-
-Example Python script:
-
-```python
-import asyncio
-from gama_client.base_client import GamaBaseClient
-
-async def main():
-    client = GamaBaseClient("localhost", 6868)
-    await client.connect()
-    exp_id = (await client.load("/path/to/model.gaml", "MyExperiment")).content
-    await client.play(exp_id)
-
-asyncio.run(main())
-```
-
-## Communication Protocol
-
-All client commands are sent as JSON objects. The server replies with JSON responses.
-
-### Basic Workflow
-
-1. Start the server: `gama-headless.sh -socket 6868`
-2. Connect: `ws://localhost:6868`
-3. Send commands (`load`, `play`, `step`, `pause`, `expression`, `stop`)
-4. Close - server destroys all experiments for that client
-
-### Command Format
-
-All commands sent to the server are JSON objects:
-
-```json
-{
-  "type": "command_type",
-  "exp_id": "experiment_id",
-  "other_field": "value"
-}
-```
-
-### Server Messages
-
-All messages sent by the server follow this format:
-
-```json
-{
-  "type": "message_type",
-  "content": "data",
-  "exp_id": "experiment_id_or_absent",
-  "command": { "original": "command_that_triggered_this" }
-}
-```
-
-### Message Types
-
-| Type | Description |
+| Option | Purpose |
 |---|---|
-| `ConnectionSuccessful` | Client connected successfully |
-| `CommandExecutedSuccessfully` | Command executed without errors |
-| `UnableToExecuteRequest` | Command cannot be executed (wrong state, simulation not running) |
-| `MalformedRequest` | Invalid command format / missing parameters |
-| `RuntimeError` | Exception caught in GAML code execution |
-| `GamaServerError` | Internal GAMA server exception |
-| `SimulationEnded` | Simulation reached its end condition |
-| `SimulationOutput` | Console output (`write` statement) |
-| `SimulationDebug` | Debug output (`debug` statement) |
-| `SimulationDialog` / `SimulationErrorDialog` | Dialog displayed during simulation |
-| `SimulationStatus` / `SimulationStatusInform` / `SimulationStatusNeutral` / `SimulationStatusError` | Status bar messages |
+| `-m <memory>` | Set the maximum memory (for example, `2048m`). |
+| `-ws <path>` | Use the specified workspace. |
+| `-c`, `-v`, `-p` | Enable the XML parameter console, verbose mode, or external-framework pipeline. |
+| `-hpc <cores>` | Set the number of cores available for experimentation. |
+| `-steps <count>` | Set the number of steps to run. |
+| `-socket <port>` | Start an unencrypted WebSocket server. |
+| `-ssocket <port>` | Start a secure WebSocket server. |
+| `-jks <path> -spwd <password> -kpwd <password>` | Configure the secure server's keystore and passwords. |
+| `-ping_interval <ms>` | Set the server ping interval; `-1` disables pings. |
+| `-no-delay` | Disable delayed WebSocket message sending. |
+| `-server-log`, `-no-server-log` | Enable or disable exchange logging for this launch. Disable takes precedence. |
+| `-server-log-directory <path>` | Select the exchange-log directory; this does not enable logging. |
 
-## Python Client (`gama-client` package)
+There is no WebSocket `help` command: a connected client cannot query a server for its launch options. The client protocol operates after startup and is documented below, including the `load` options, experiment commands, status subscriptions and server-log control. Plug-ins may contribute additional commands, so the command set can vary by installation.
 
-Official Python wrapper: `pip install gama-client`
+The `.gamx` (playable model) and `.gamp` (project archive) commands are listed in the same help:
+`-package <source> <output.gamx|output.gamp>` generates an archive, `-validate-package <archive>` checks it,
+and `-run-package <archive> [-experiment <name>] [-model <Project/model.gaml>] [-until-cycle <N>] [-output <dir>]`
+runs one of its experiments, until cycle N or until it stops. Plugins carried by the archive, or given with
+`-plugin <file.jar>`, are only installed for the duration of the command.
 
-```python
-import asyncio
-from gama_client.base_client import GamaBaseClient
+For legacy `-xml <experiment> <model.gaml> <parameters.xml>` generation and
+`-gaml <experiment> <model.gaml> <output-directory>` execution, experiment names are case-sensitive.
+An unknown name produces an error identifying the requested experiment and model, lists the available
+non-batch experiments, and exits with a nonzero status. Batch experiments use `-batch` instead.
 
-async def main():
-    client = GamaBaseClient("localhost", 6868)
-    await client.connect()
-    exp_id = (await client.load("/path/to/model.gaml", "MyExperiment")).content
-    await client.play(exp_id)
+## Start a headless server
 
-asyncio.run(main())
+From the GAMA installation, start `gama-headless.sh` on Linux or macOS, or `gama-headless.bat` on Windows, with `-socket` and the port to listen on:
+
+```sh
+./gama-headless.sh -socket 1000
 ```
 
-See the [gama.clients](https://github.com/gama-platform/gama.clients) repository for full examples.
-
-## JavaScript Client
-
-A WebSocket client is available in the same [gama.clients](https://github.com/gama-platform/gama.clients) repository.
-
-### MapBox Visualization Example
-
-1. Clone [gama.clients](https://github.com/gama-platform/gama.clients)
-2. Set `ABSOLUTE_PATH_TO_GAMA = '/your/path/'` in `javascript/js_static/js/gama_client.js`
-3. Open `index.html` in a browser
-
-## Troubleshooting
-
-### `NoClassDefFoundError: ResourcesPlugin` when loading a model
-
-Gama-server tries to create a workspace but lacks write permissions.
-
-**Cause:** Running from a restricted directory (e.g., Windows `Program Files` without admin rights).
-
-**Fix:** Run the server from a writable directory (not under `Program Files` on Windows, and not in system directories on any platform).
-
-```bash
-cd ~/my_workspace/
-gama-headless.sh -socket 6868
+```bat
+gama-headless.bat -socket 1000
 ```
+
+Use `-ssocket` to start a secure WebSocket server. Run the launcher with `-help` to see the startup options supported by that installation. These options configure the server process; WebSocket commands are described below.
+
+## Enable the desktop server
+
+In GAMA's preferences, open **Network > Server mode**, enable **Enable GAMA server mode**, and check **Port to which GAMA server is listening** (default: `1000`). Connect to `ws://localhost:1000`, substituting your configured port.
+
+The GUI server has one current experiment, shared with the desktop user; it does not create an independent simulation for every connection. Loading another experiment replaces the current one, subject to GAMA's normal close-confirmation dialog. Connecting another client does not transfer the loaded experiment's output to that client.
+
+Use this server on a trusted network. Clients can load local models and execute GAML; the desktop WebSocket endpoint is not an authenticated public service.
+
+### Desktop server console and controls
+
+Open **Views > Show View... > Server Console** in either the modeling or simulation perspective.
+This view is independent of the experiment consoles and remains available when the model layout hides them.
+It shows the server state, listening port, connected client identifiers and addresses, incoming requests,
+and errors with stack traces. Diagnostics are retained while the view is closed and across GUI server restarts,
+within a bounded journal (2,000 events / 200,000 characters, with individual messages capped at 16,384 characters).
+Search, pause, clear, text sizing, and log export use the same controls as the execution console.
+Server controls are grouped on the left of the toolbar; console controls are on the right.
+The magnifier (or Cmd/Ctrl-F) opens the native Find overlay with the same custom icons as the GAML editor.
+Find supports the execution, interactive, and server consoles, without allowing replacement of console text.
+Clearing the view clears its displayed text, not the retained server journal.
+
+The toolbar provides **Start**, **Stop**, and **Restart** without changing the saved startup setting.
+The separate pause button pauses console output only, not the server or experiment.
+Stopping or restarting disconnects clients but does not close the desktop experiment.
+The **Port** selector beside Restart stages a new port without interrupting the server.
+Click **Start** or **Restart** to save and use it; startup/binding failures appear in the console.
+**Clients (N)...** is also in the toolbar, lists connected clients, and is disabled when none are connected.
+The default startup setting is unchanged.
+
+The **Server options** section at the end of the three-dots menu can hide incoming requests, enable persistent
+exchange logging, and open the current run's exchange log. Its **Enable at startup** option saves the existing
+server-mode preference and also starts or stops the current server.
+Requests are still retained while hidden. Export the visible console text for a
+diagnostic/error log; enable exchange logging for a complete protocol journal. These are local GUI controls,
+not new remote administration commands or an additional network endpoint.
+
+## Platform preferences over WebSocket
+
+GUI and headless servers accept `get_preferences` and `set_preference` **without loading an experiment**.
+These commands operate on GAML-accessible preferences registered in the running installation, including plug-in
+preferences. Internal preferences that are not exposed in GAML cannot be read or changed through these commands.
+
+Read selected preferences, or omit `names` to discover all remotely exposed preferences:
+
+```json
+{"type":"get_preferences","names":["pref_experiment_ask_closing"]}
+```
+
+The `CommandExecutedSuccessfully` response's `content` is an object keyed by preference name. Each entry contains
+`value`, `type`, `description`, `restart_required`, `min`, `max`, and `among`. Unspecified constraints are `null`.
+An empty `names` array selects nothing; unknown or unexposed names cause the entire read to fail.
+
+To suppress the GUI's experiment-replacement confirmation, send this command and **wait for its successful response
+before sending `load`**:
+
+```json
+{"type":"set_preference","name":"pref_experiment_ask_closing","value":false}
+```
+
+Changes are runtime-only by default. Add `"persist":true` to save the value for subsequent launches. The response's
+`content` contains the same metadata as a read, plus `name` and `persisted` (whether persistence was requested and
+completed). `restart_required` means the new value is stored but may not take effect until GAMA restarts; the command
+never restarts GAMA automatically. Setting the current value is harmless and can still explicitly persist it.
+
+Values use the following JSON representations, both when reading and writing:
+
+| Preference type | JSON value |
+|---|---|
+| `bool` | Boolean, not `"true"` / `"false"` strings. |
+| `int` | Integral number in the signed 32-bit range. |
+| `float` | Finite number. |
+| `string` | String, including for enumerated string preferences. |
+| `rgb` (color) | `[red, green, blue, alpha]`, integer components in `0..255`; writes also accept three components (alpha defaults to `255`). |
+| `font` | `{"name":"Helvetica","style":0,"size":12}`; style `0..3` (plain, bold, italic, bold italic), positive integer size. |
+| `point` | `[x,y,z]`; writes also accept `[x,y]` with `z=0`. |
+| `date` | ISO date/time string. |
+| `file` | Non-empty server-side path string. |
+
+Missing fields, null values, incorrect types, unsupported write types, unknown keys, and values outside declared ranges
+or allowed choices return `MalformedRequest`. Listener vetoes or update/persistence failures return
+`UnableToExecuteRequest`. Persistence or listener failures can occur after an in-memory change; read the preference
+again to determine its effective value. Changes use normal preference listeners, on the GUI thread when applicable.
+
+**Preferences are global to the running GAMA instance**, not to an experiment or connection. They affect the desktop
+user and other clients and are not restored on disconnect. Only trusted clients should access the server: GAML
+visibility is not an authorization mechanism, and any connected client can modify exposed preferences.
+There are no batch writes or preference-change subscriptions.
+
+## Server exchange logs
+
+**Exchange logging is off by default**, in both GUI and headless modes, including secure (`wss://`) headless servers. When enabled, each server run creates a separate UTF-8 JSON Lines file in **`~/.gama/server-logs/`**, outside the temporary headless workspace. The startup console prints its absolute path, for example:
+
+```text
+GAMA server exchange log: /home/alice/.gama/server-logs/server-1000-123456789.jsonl
+```
+
+The log records every received and sent WebSocket frame, including malformed JSON requests, command replies, asynchronous simulation output/errors, broadcasts (one record per recipient), binary data, fragmented messages, and ping/pong/close frames. Logging happens below command processing, so messages rejected or consumed by listeners are also captured. It does not enable simulation output that a client has chosen not to receive.
+
+### Enable logging or change its directory
+
+In desktop preferences, open **Network > Server mode**:
+
+| Preference | Default |
+|---|---|
+| **Log all GAMA server exchanges** | Disabled |
+| **Server exchange log directory (restart required)** | `~/.gama/server-logs` |
+
+Changing the logging preference takes effect immediately on a running GUI server, without restarting GAMA or disconnecting clients, and is saved for future launches. If enabling fails, an error is shown and the preference change is rejected. The directory preference still requires restarting the server; toggling logging off and on keeps the same run's file.
+
+In headless mode, use launch-only options instead:
+
+```sh
+./gama-headless.sh -socket 1000 -server-log
+./gama-headless.sh -socket 1000 -server-log -server-log-directory "/path/to/server logs"
+./gama-headless.sh -socket 1000 -no-server-log
+```
+
+On Windows, use the same options with `gama-headless.bat`. These options also work with `-ssocket` secure servers and do **not** modify saved preferences.
+
+| Headless option | Effect for this launch |
+|---|---|
+| `-server-log` | Enable exchange logging. |
+| `-no-server-log` | Disable exchange logging, even if `-server-log` is also present. |
+| `-server-log-directory <path>` | Override the output directory; does not itself enable logging. Quote paths containing spaces. |
+
+Launch options take precedence over JVM properties, which take precedence over saved preferences. With no launch overrides, the existing settings are retained. For either mode, the optional JVM properties remain available: `-Dgama.server.log=true`, `-Dgama.server.log=false`, and `-Dgama.server.log.directory=/absolute/path/to/logs`.
+
+These precedence rules determine startup behavior. A subsequent GUI preference change or remote command overrides the running state immediately.
+
+### Enable or disable logging over WebSocket
+
+In GUI or headless mode, send a **`server_log`** command to toggle logging immediately, without restarting or loading an experiment:
+
+```json
+{"type":"server_log","enabled":true}
+```
+
+To disable it:
+
+```json
+{"type":"server_log","enabled":false}
+```
+
+`enabled` is required and must be a JSON boolean, not a string. A successful response has type `CommandExecutedSuccessfully` and `content` containing `enabled` and `log_file` (the absolute server-side path, or `null` if no log file has been created). Invalid requests return `MalformedRequest`; file creation/write failures return `UnableToExecuteRequest`.
+
+This changes logging **for the whole running server, including all connected clients**, not only the requesting connection. Any connected client can toggle it; use this only with trusted clients. It overrides the current launch setting but does not change JVM properties or saved preferences. The next server launch uses its normal configuration again. The output directory remains the one configured locally; this command cannot select an arbitrary remote file path.
+
+Enabling starts recording subsequent traffic, including the enable response; earlier exchanges cannot be recovered. Disabling records the request and a `logging_disabled` boundary, then closes the file before replying, so the disable response is not recorded. Re-enabling appends to the same run's file with a `logging_enabled` boundary and continuing sequence numbers. Repeating the current setting is harmless. A connection opened while logging was off has no earlier `connection_opened` record, but its subsequent frames still include its socket ID and remote address.
+
+### Log format and troubleshooting
+
+Each line is a JSON object with a UTC `timestamp`, an increasing per-run `sequence`, and an `event`. The `server_started` record includes the listening port and GAMA version; connection-open/close records identify the socket and remote address. Frame records also include:
+
+| Field | Meaning |
+|---|---|
+| `socket_id`, `remote_address` | Connection identity, allowing concurrent clients to be distinguished. |
+| `direction` | `received` (client to server) or `sent` (server to client). |
+| `opcode`, `fin` | WebSocket frame type and whether it is the final fragment. |
+| `encoding`, `payload` | Complete, untruncated payload: `utf-8` text for complete text frames, or lossless `base64` for binary, control, and fragmented frames. |
+
+For example, a frame may be recorded as:
+
+```json
+{"timestamp":"2026-10-24T04:42:00Z","sequence":3,"event":"frame","socket_id":"12345","remote_address":"/127.0.0.1:54321","direction":"received","opcode":"TEXT","fin":true,"encoding":"utf-8","payload":"{\"type\":\"play\",\"exp_id\":\"exp\"}"}
+```
+
+Text is JSON-escaped, so even payloads containing newlines occupy one log line. For a fragmented message, concatenate the decoded payloads from its initial `TEXT`/`BINARY` frame and subsequent `CONTINUOUS` frames on the same socket until `fin` is `true`; control frames can occur between fragments. HTTP upgrade handshakes and TLS traffic are not logged. `sent` means submitted for WebSocket serialization, not proof that the client received it.
+
+Records are serialized across threads and flushed after every write, allowing inspection while the server is running. This adds disk I/O to message handling. Shutdown while logging is enabled closes the file with a `server_stopped` record; that record is absent if logging was disabled or the process crashed. If the configuration is invalid, the directory cannot be created, or a write fails (for example, disk full), an explicit **`GAMA server exchange logging unavailable`** error is printed to stderr. The server continues handling clients, but recording stops. After fixing the cause, a `server_log` enable command can retry.
+
+**Treat these files as sensitive:** they contain complete messages without redaction, including model paths, parameter values, executed expressions, outputs, and any credentials or personal data present in payloads. TLS does not protect the local log. Review/redact a copy before attaching it to a bug report. Files are not rotated or automatically deleted: monitor disk usage, archive/remove old runs yourself, or disable logging when it is not appropriate. When reporting a server problem, include the relevant run's log together with the model and reproduction steps.
+
+## Calling agent actions with `ask`
+
+The `agent` field is an **agent reference**, not a GAML expression. For example:
+
+```json
+{"type":"ask","exp_id":"exp","agent":"simulation[0].boids[12]","action":"say_hello","args":{"the_value":12}}
+```
+
+Use the reference returned when an agent is serialized by the server. References start at the simulation
+and can include nested populations. `one_of(boids)` is not a reference; evaluate it with an `expression`
+request first to obtain an agent reference, then use that reference in `ask`. Omit `agent` to call an
+action on the experiment agent.
+
+`action` must be a non-empty string. `args` accepts a JSON object or, for compatibility with existing
+clients, a string containing a JSON object (for example, `"args":"{\"the_value\":12}"`).
+Omitting `args` supplies no arguments. Malformed references or arguments return `MalformedRequest`;
+missing/dead agents and unknown actions return `UnableToExecuteRequest`. Resolving an `ask` target
+does not create missing agents.
+
+## The `load` request
+
+```json
+{
+  "type": "load",
+  "model": "/absolute/path/to/server_load.gaml",
+  "experiment": "exp",
+  "parameters": { "var1": 42 },
+  "until": "completed >= 10",
+  "console": true,
+  "status": false,
+  "dialog": false,
+  "runtime": true
+}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `model` | Required | Path to a `.gaml` file on the machine running GAMA, not on the client. Absolute paths are recommended. |
+| `experiment` | Required | Name of an experiment declared in the model. |
+| `parameters` | No overrides | Either an object mapping parameter names to values (for example, `{ "var1": 42 }`) or the legacy array of `{ "name": "...", "value": ... }` objects. Names can be parameter titles (such as `"param"`) or variable names (such as `"var1"`). In the array form, `type` is optional; `"int"` and `"float"` also accept numeric strings. |
+| `until` | No client override | Boolean GAML expression evaluated in the simulation scope. If omitted, the model's experiment stop condition is retained. |
+| `console` | `true` | Forward console output (`SimulationOutput` and `SimulationDebug`). The global **Send console outputs to clients** preference must also be enabled. |
+| `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`). |
+| `dialog` | `false` | Forward information/error dialog messages (`SimulationDialog`, `SimulationErrorDialog`). This does not remotely answer interactive questions. |
+| `runtime` | `true` | Forward asynchronous runtime errors (`SimulationError`). Command failures are still returned when this is `false`. |
+
+Parameter values are applied **before the simulation's `global init` executes**, so initialization and the parameter view use the supplied values immediately. Parameters omitted from the request keep their model defaults.
+
+Model paths can contain spaces in both file and directory names, including on macOS. Send the plain filesystem path
+(for example, `"/Users/alice/My models/Model with spaces.gaml"`), not a URL-encoded or shell-escaped path.
+In the HTML connector's path field, omit the JSON quotes and click the checkmark to apply the model and experiment.
+
+Forwarding settings are associated with the experiment and its requesting connection, including during initialization and reload. In GUI mode they only control the extra WebSocket messages: they do **not** hide the local console, status bar, dialogs or errors. Local modal dialogs may still require a desktop user's response.
+
+Both GUI and headless servers also send lifecycle notifications of type `SimulationStatus` (for example `RUNNING` or `PAUSED`). These are control notifications, independent of the `status` option.
+
+### Runtime status subscription and status requests
+
+The `status` load option sets the initial forwarding preference for status-bar messages. The owning client can change it while the experiment is loaded:
+
+```json
+{"type":"simulation_status_subscribe","exp_id":"exp"}
+{"type":"simulation_status_unsubscribe","exp_id":"exp"}
+```
+
+These commands enable or disable forwarding of `SimulationStatusInform`, `SimulationStatusError` and `SimulationStatusNeutral` messages without reloading the experiment. While a simulation is running, commands are synchronized with execution and processed at an experiment step boundary. They do not affect local GUI status output or the GUI's lifecycle `SimulationStatus` notifications. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":true}` or `{"status":false}`. As with other experiment commands, headless clients must provide the `exp_id` returned by `load`; the GUI server has only one current experiment and can resolve it without an `exp_id`. Only the connection that loaded the experiment can change its status subscription or request its current state.
+
+To retrieve the current lifecycle state on demand, send:
+
+```json
+{"type":"simulation_status_request","exp_id":"exp"}
+```
+
+The server replies with a `SimulationStatus` message, for example `{"type":"SimulationStatus","content":"PAUSED","exp_id":"exp"}`. This snapshot is independent of the status-bar subscription, so a client can unsubscribe from status-bar messages and still request the current state. A headless request needs `exp_id`; it is optional in GUI mode.
+
+### Responses and completion
+
+A successful GUI load returns `CommandExecutedSuccessfully` with the experiment name in `content`. Use that returned string as `exp_id` in subsequent requests. Headless mode returns its generated experiment ID instead. Missing required fields or malformed parameter objects return `MalformedRequest`; missing files, unknown experiments and invalid stop conditions return `UnableToExecuteRequest`.
+
+Output from `global init` can arrive **before** the load response. Always install a message handler before sending the request, and distinguish command responses (which include `command`) from asynchronous simulation messages.
+
+Send `{"type":"play","exp_id":"exp"}` to run the experiment. GUI experiments retain their usual autorun preference; declare `autorun: false` if the client should start execution explicitly.
+
+In headless mode, `play` applies the start transition and sends `RUNNING` before acknowledging success,
+without waiting for a simulation cycle. The simulation still runs asynchronously. A headless `play` with
+`sync: true` and an `until` condition, or a batch experiment, retains its deferred response until completion.
+
+The `stepBack` command (or its `back` alias) requires an experiment declared with `record: true`.
+In both GUI and headless modes, non-record experiments return `UnableToExecuteRequest` with an
+explanation, whether `sync` is omitted, `false`, or `true`; no backward step is submitted to the controller.
+
+When the stop condition becomes true, the GUI experiment pauses and emits one `SimulationEnded` event with empty `content` and its `exp_id`. No further steps are executed until the experiment is reloaded. The displays remain open for inspection.
+
+Send a `reload` request to initialize another run. Forwarding settings are retained. `reload` can supply new `parameters` in either supported format and `until`; parameters omitted from reload retain their current values. An omitted or empty reload `until` clears the previous stop condition, so resend it to retain a limit.
+
+In headless mode, reloading a running experiment pauses execution and waits for the current experiment
+cycle to finish before rebuilding it, then resumes execution. An experiment that was paused stays paused.
+
+`stop` closes the experiment, unlike `pause` or reaching an `until` condition. Wait for its
+`CommandExecutedSuccessfully` response before sending another lifecycle command, discard the old `exp_id`,
+and use `load` (not `reload`) to open an experiment again. The GUI sends `SimulationStatus` with `content`
+`NONE` when closing; a finishing cycle cannot change a disposing experiment back to `PAUSED` or `RUNNING`.
+Lifecycle notifications and command replies are separate messages and can arrive in either order.
+Successful `reload` replies have empty `content`: keep the existing `exp_id` rather than replacing it.
+
+GUI mode remains interactive, single-experiment mode, not a replacement for headless multi-experiment execution. In particular, GUI `play` acknowledges starting execution; it does not implement headless `play`'s deferred `sync: true` response. Wait for `SimulationEnded` to detect completion.
+
+### Compatibility notes: Stop lifecycle correction (#988)
+
+This correction does not change GAML syntax, WebSocket command names, JSON fields, or response formats.
+Existing models do not require changes, and headless command handling is unchanged. The following
+observable behavior changes apply:
+
+| Surface | Change |
+|---|---|
+| Experiment state queries | `GAMA.getExperimentState()` returns `NONE` for a disposing controller, even if its paused flag is still set. |
+| GUI lifecycle notifications | A disposing experiment cannot emit a late `PAUSED`, `RUNNING`, or `NOTREADY` state after closure. Notifications are serialized to preserve delivery order. |
+| GUI notification deduplication | A different experiment or destination connection can receive a notification even when the state name is unchanged. Clients must not assume a fixed notification count. |
+| Bundled browser connector | Load, Reload and Stop requests wait for their replies before another Load, Reload or Stop can be sent, including with Headless mode enabled. This is a connector-side restriction, not a new server protocol requirement. |
+
+Clients should process lifecycle notifications as state updates, not count them or depend on transient
+shutdown states. Treat a successful Stop reply as confirmation that the experiment is closed; use Pause
+to suspend an experiment that should later resume. Keep command-response handling separate from
+asynchronous status handling. Clients following these rules should remain compatible; clients relying
+on the previous shutdown race or notification suppression may need adjustments.
+
+### Headless batch experiments
+
+For a `type: batch` experiment, `play` runs the complete exploration, including all parameter sets and repetitions.
+The experiment's `until` condition (or its override supplied by `load`) stops each individual simulation, not the
+whole batch. The server emits one `SimulationEnded` event when the exploration finishes, even without a client-supplied
+`until`. A batch `play` with `sync: true` defers its response until that event. Further `play` and `step` requests are
+refused once the batch is complete; load a new experiment to run another batch.
+
+## Complete example
+
+Save this model as `server_load.gaml` on the GAMA machine:
+
+```gaml
+model server_load
+
+global {
+    int var1 <- -100;
+    int completed <- 0;
+
+    init {
+        write "Initial value: " + var1;
+    }
+
+    reflex tick {
+        completed <- completed + 1;
+    }
+}
+
+experiment exp type: gui autorun: false {
+    parameter "param" var: var1;
+}
+```
+
+Save the following client as `client.mjs`. It uses the built-in WebSocket client in Node.js 22 or later, so no packages are needed:
+
+```javascript
+const model = process.argv[2];
+if (!model) throw new Error("Usage: node client.mjs /absolute/path/to/server_load.gaml");
+
+const socket = new WebSocket("ws://localhost:1000");
+socket.addEventListener("error", event => {
+  console.error("WebSocket error", event);
+  process.exitCode = 1;
+});
+socket.addEventListener("message", event => {
+  const message = JSON.parse(event.data);
+  console.log(message);
+
+  if (message.command?.type === "load") {
+    if (message.type !== "CommandExecutedSuccessfully") {
+      process.exitCode = 1;
+      socket.close();
+      return;
+    }
+    socket.send(JSON.stringify({ type: "play", exp_id: message.content }));
+  } else if (message.type === "SimulationEnded") {
+    socket.close();
+  } else if (message.command && message.type !== "CommandExecutedSuccessfully") {
+    process.exitCode = 1;
+    socket.close();
+  }
+});
+socket.addEventListener("open", () => {
+  socket.send(JSON.stringify({
+    type: "load",
+    model,
+    experiment: "exp",
+    parameters: { var1: 42 },
+    until: "completed >= 10",
+    console: true,
+    status: false,
+    dialog: false,
+    runtime: true
+  }));
+});
+```
+
+Run it while the desktop GAMA server is enabled:
+
+```sh
+node client.mjs /absolute/path/to/server_load.gaml
+```
+
+The local GAMA console and the client's `SimulationOutput` message should show `Initial value: 42`, not `-100`. The parameter view should show `42`. After ten executions of `tick`, the client receives `SimulationEnded` and the GUI remains paused with `completed = 10`.
