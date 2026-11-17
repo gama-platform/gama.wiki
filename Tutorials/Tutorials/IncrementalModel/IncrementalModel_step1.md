@@ -2,7 +2,7 @@
 
 This step builds a susceptible–infected (SI) model. People agents move through a square world, and infected agents can infect nearby people with a configurable probability.
 
-![Incremental model 1: display of people agents taking into account the infectious state of the agents.](resources/images/tutorials/Incremental_model1.jpg)
+![Incremental model 1: display of people agents taking into account the infectious state of the agents.](resources/images/tutorials/Incremental_model1.png)
 
 ## Model structure
 
