@@ -194,7 +194,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 171 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 2 | 0 | 1 | - | partiel |
 | 172 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | - | a faire |
 | 173 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
-| 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | a faire |
+| 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
 | 175 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
 | 176 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 1 | - | a faire |
 | 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | models library | a faire |

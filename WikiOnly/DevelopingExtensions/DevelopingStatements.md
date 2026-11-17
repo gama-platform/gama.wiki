@@ -117,8 +117,13 @@ The main kinds used by statements are:
 | `values` | For an `IType.ID` facet, the list of accepted values. |
 | `optional` | Whether the facet can be omitted. **Defaults to `false`.** |
 | `remote_context` | `true` if the expression is evaluated in the context of other agents. |
+| `specific_to` | Restricts the facet to the listed statement keywords when one annotated class defines several names. Inapplicable facets are omitted from reference documentation and produce a validation warning. |
+| `excludes` | Names facets that cannot be used together with this one. The exclusion is symmetric; a facet's presence triggers it even when its value is `false` or `nil`. |
+| `requires` | Names facets that must also be present when this one is used. This rule is directional; declare it on both facets when they must always occur together. |
 | `internal` | `true` to hide the facet from the documentation. |
 | `doc` | Its documentation. |
+
+The processor checks these structural constraints when it builds the plugin. Use a custom `@validator` for rules that depend on facet values, types or enclosing context.
 
 ### Declaring temporary variables
 
