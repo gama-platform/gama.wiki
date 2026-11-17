@@ -14,9 +14,35 @@ The BEN Architecture used by agents to make a decision at each time step is repr
 
 Each social agent has its own instance of the BEN architecture to make a decision. The architecture is composed of 4 main parts connected to the agent's knowledge bases, seated on the agent's personnality. Each part is made up of processes that are automaticly computed (in blue) or which need to be manually defined by the modeler (in pink). Some of these processes are mandatory (in solid line) and some others are optional (in dotted line). This modularity enables each modeler to only use components that seem pertinent to the studied situation without creating heavy and useless computations.
 
-The Activity diagram bellow shows the order in which each module and each process is activated. The rest of this page explains in details how each process from each module works and what is the difference between the theoretical architecture and its implementation.
+The flow below shows the order in which the BEN modules are activated. It also distinguishes manual processes from automatic ones and marks the optional modules. The sections that follow describe each process and how the GAMA implementation relates to the architecture.
 
-![Activity diagram illustrating the activation order of the BEN architecture.](resources/images/recipes/BENactivity2019.png)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart TD
+  start((Start)) --> perception["Perception (optional)<br/>Create beliefs (manual)<br/>Emotional contagion (manual)<br/>Create social relations (manual)<br/>Apply sanctions (manual)"]
+  perception --> knowledge["Managing knowledge (optional)<br/>Inference rules (manual)<br/>Laws (manual)<br/>Emotional engine (automatic)<br/>Social engine (automatic)"]
+  knowledge --> decision["Decision making (required)<br/>Coping (manual)<br/>Normative engine (automatic)<br/>Cognitive engine (automatic)<br/>Execute plan (automatic)"]
+  decision --> dynamics["Knowledge dynamics (optional)<br/>Degrade mental states (automatic)<br/>Degrade emotions (automatic)<br/>Update norm status (automatic)"]
+  dynamics --> finish((End))
+```
 
 ## Predicates, knowledge and personality
 
@@ -463,11 +489,41 @@ species miner control: simple_bdi {
 
 ## Making Decision
 
-The third part of the architecture is the only one mandatory as it is where the agent makes a decision. A cognitive engine can be coupled with a normative engine to chose an intention and a plan to execute. The complete engine is summed up in  the figure below:
+The decision-making part of the architecture is mandatory. A cognitive engine can be coupled with a normative engine to choose an intention and a plan to execute. The flow below summarizes the seven decision steps; the list that follows explains each one.
 
-![Diagram activity of cognitive engine (decision-making process) of the BEN architecture.](resources/images/recipes/BENcognitiveengine.png)
-
-The decision-making process can be divided into seven steps:
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart TD
+  start((Start)) --> step1{1. Keep current intention?}
+  step1 -->|Yes| step2{2. Keep current plan/norm?}
+  step1 -->|No| step3{3. Does an applicable obligation meet the obedience threshold?}
+  step2 -->|Yes| step7["7. Execute the current plan/norm"]
+  step2 -->|No| step3
+  step3 -->|Yes| step4["4. Select an obligation as the intention"]
+  step3 -->|No| step5["5. Select a desire as the intention"]
+  step4 --> step6["6. Choose a plan/norm for the intention"]
+  step5 --> step6
+  step6 --> step7
+  step7 --> finish(((End)))
+```
 
 * **Step 1**: the engine checks the current intention. If it is still valid, the intention is kept so the agent may continue to carry out its current plan.
 * **Step 2**: the engine checks if the current plan/norm is still usable or not, depending on its context.
