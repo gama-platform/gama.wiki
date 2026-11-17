@@ -559,7 +559,7 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/3D_model1.png` | 500x500 | review | - | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/3D_model_3.png` | 2274x1640 | review | - | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/3D_model_LQ.png` | 250x250 | review | - | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| `resources/images/tutorials/Incremental_model1.jpg` | 660x505 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md |  |
+| `resources/images/tutorials/Incremental_model1.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md | Current capture from the packaged GAMA application, showing the simulation after infection has spread. |
 | `resources/images/tutorials/Incremental_model2.png` | 3584x2118 | unchecked | - |  |
 | `resources/images/tutorials/Incremental_model3.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md | Current capture from the packaged GAMA application, with the running model and populated chart. |
 | `resources/images/tutorials/Incremental_model4.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md | Current capture from the packaged GAMA application with a populated disease-spreading chart. |
