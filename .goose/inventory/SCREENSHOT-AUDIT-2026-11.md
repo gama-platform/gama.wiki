@@ -5,7 +5,7 @@ The generated [image register](image-register.md) lists every referenced image, 
 | Area | Capture work |
 | --- | --- |
 | Models view | Capture the current Windows model library and icons at native resolution. Compare the recent screenshots with the earlier Windows captures before replacing any image. |
-| Tutorials | The 3D tutorial pages show the current Built-In Shapes, Moving 3D Object and 3D Graph models. Replace the Road Traffic introduction image with the current Windows interface and remove machine-specific paths from the frame. |
+| Tutorials | The 3D tutorial pages show the current Built-In Shapes, Moving 3D Object and 3D Graph models. The Road Traffic introduction shows the running model in the current Windows interface. |
 | Preferences and installation | Capture the default Windows and macOS flows, including the Details and Licenses pages. Use Retina resolution on macOS. |
 | Editing and validation | Capture the current editor, relevant menus and Validation view, including the state shown after fixing a model issue. |
 | Workspace and startup | Capture workspace selection, model import, model context menus and the main views in the current Windows interface. |

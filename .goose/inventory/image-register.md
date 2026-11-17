@@ -6,21 +6,23 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 408 |
-| images referenced by a page | 291 |
+| images on disk | 413 |
+| images referenced by a page | 252 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 117 |
-| SCREENSHOT NEEDED markers | 60 |
+| on disk, referenced by nothing | 161 |
+| SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 114 |
-| examined by a human or an agent | 211 |
-| still unchecked | 197 |
+| examined by a human or an agent | 222 |
+| still unchecked | 191 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
-- `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:39)
+- `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:20)
 - `resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png`  (Developing-Plugins.md:22)
 - `resources/images/developingGAMA/developing-plugins-new-plugin-layout.png`  (Developing-Plugins.md:43)
+- `resources/images/graphicalEditor/live-model-diagram.png`  (G__GraphicalEditor.md:17)
+- `resources/images/graphicalEditor/diagram-snapshot-controls.png`  (G__GraphicalEditor.md:22)
 - `resources/images/developingGAMA/installingdevversion-execution-environments.png`  (InstallingDevVersion.md:29)
 - `resources/images/developingGAMA/installingdevversion-gama-menu.png`  (InstallingDevVersion.md:41)
 - `resources/images/developingGAMA/installingdevversion-getting-started-prompt.png`  (InstallingDevVersion.md:70)
@@ -31,7 +33,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
-- `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:175)
+- `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:9)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:24)
@@ -75,12 +77,13 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:97)
 - `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:102)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:95)
-- `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
-- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:160)
+- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
 ## On disk, referenced by no page
 
+- `resources/images/callingR/rjava_plugin_selection.png`
+- `resources/images/callingR/rjava_trust_plugin.png`
 - `resources/images/editingModels/editor_colors.png`
 - `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png`
 - `resources/images/editingModels/editor_gaml_reference.png`
@@ -122,6 +125,48 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/validation_model_with_warnings_and_hover.png`
 - `resources/images/editingModels/validation_preferences_annotations.png`
 - `resources/images/editingModels/validation_semantic_error_detail.png`
+- `resources/images/export/export_ask_open_explorer.png`
+- `resources/images/export/export_model_button.png`
+- `resources/images/export/export_model_menu.png`
+- `resources/images/export/export_progress_bar.png`
+- `resources/images/export/export_project_button.png`
+- `resources/images/export/export_project_menu.png`
+- `resources/images/export/save_artifacts_button.png`
+- `resources/images/export/save_artifacts_menu.png`
+- `resources/images/export/select_experiment.png`
+- `resources/images/export/select_experiment_button.png`
+- `resources/images/export/select_experiment_startup.png`
+- `resources/images/export/unsaved_artifacts_warning_message.png`
+- `resources/images/graphicalEditor/Frame_Aspect_layer.png`
+- `resources/images/graphicalEditor/Frame_Experiment.png`
+- `resources/images/graphicalEditor/Frame_Speciesdef1.png`
+- `resources/images/graphicalEditor/Frame_action.png`
+- `resources/images/graphicalEditor/Frame_aspect.png`
+- `resources/images/graphicalEditor/Frame_display.png`
+- `resources/images/graphicalEditor/Frame_grid.png`
+- `resources/images/graphicalEditor/Frame_layer_display.png`
+- `resources/images/graphicalEditor/Frame_reflex.png`
+- `resources/images/graphicalEditor/Frame_world.png`
+- `resources/images/graphicalEditor/action.png`
+- `resources/images/graphicalEditor/aspect.png`
+- `resources/images/graphicalEditor/batchxp.png`
+- `resources/images/graphicalEditor/display.png`
+- `resources/images/graphicalEditor/equation.png`
+- `resources/images/graphicalEditor/framework.png`
+- `resources/images/graphicalEditor/gm_predator_prey.png`
+- `resources/images/graphicalEditor/grid.png`
+- `resources/images/graphicalEditor/guiXP.png`
+- `resources/images/graphicalEditor/inhereting_link.png`
+- `resources/images/graphicalEditor/modeldiagramNew.png`
+- `resources/images/graphicalEditor/newDiagram.png`
+- `resources/images/graphicalEditor/perception.png`
+- `resources/images/graphicalEditor/plan.png`
+- `resources/images/graphicalEditor/reflex.png`
+- `resources/images/graphicalEditor/rule.png`
+- `resources/images/graphicalEditor/species.png`
+- `resources/images/graphicalEditor/state.png`
+- `resources/images/graphicalEditor/task.png`
+- `resources/images/graphicalEditor/world.png`
 - `resources/images/installationAndLaunching/1.workspace_choice.png`
 - `resources/images/installationAndLaunching/2.workspace_choice2.png`
 - `resources/images/installationAndLaunching/2.workspace_choice3.png`
@@ -167,6 +212,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/recipes/gitWithGama/gitChangesToCommit.png`
 - `resources/images/recipes/gitWithGama/nextImportGitProject.png`
 - `resources/images/recipes/roads_structure.PNG`
+- `resources/images/recipes/unit_tests_isgreater.png`
 - `resources/images/runningExperiments/launch_button_switch.png`
 - `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
 - `resources/images/runningExperiments/launch_editor_launch.png`
@@ -179,7 +225,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/tutorials/3D_model1.png`
 - `resources/images/tutorials/3D_model_3.png`
 - `resources/images/tutorials/3D_model_LQ.png`
-- `resources/images/tutorials/Incremental_model2.png`
 - `resources/images/tutorials/forager_step6.png`
 - `resources/images/tutorials/predator_prey_sheep.png`
 - `resources/images/tutorials/predator_prey_wolf.png`
@@ -210,8 +255,8 @@ nobody has looked at the picture yet.
 | `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
 | `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
-| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | reshoot | CallingR.md | Replace with a current, readable capture. |
-| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | reshoot | CallingR.md | Replace with a current, readable capture. |
+| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/comodel/comodel_Flood_Evacuation.png` | 6696x876 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | unchecked | Tutorials/Recipes/Comodel.md |  |
 | `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | Tutorials/Recipes/Comodel.md | Replace with a current, readable capture. |
@@ -244,6 +289,7 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/parameters_3_category.png` | 2644x1332 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace the demo model and workspace-specific capture with a current native-resolution image. |
 | `resources/images/definingGUIExperiment/parameters_possible_values.png` | 2422x1112 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace with a current, readable capture. |
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | unchecked | WikiOnly/DevelopingExtensions.md |  |
+| `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | unchecked | WikiOnly/DevelopingExtensions/DevelopingOperators.md |  |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
 | `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |
@@ -295,50 +341,50 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | - |  |
 | `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | Matches the documented content. |
 | `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | Matches the documented content. |
-| `resources/images/export/export_ask_open_explorer.png` | 916x744 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/export_model_button.png` | 516x377 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/export_model_menu.png` | 606x462 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/export_progress_bar.png` | 916x744 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/export_project_button.png` | 1844x1016 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/export_project_menu.png` | 602x744 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/save_artifacts_button.png` | 1136x626 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/save_artifacts_menu.png` | 601x368 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/select_experiment.png` | 1841x1046 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/select_experiment_button.png` | 1136x626 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/select_experiment_startup.png` | 1849x1050 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
-| `resources/images/export/unsaved_artifacts_warning_message.png` | 996x689 | unchecked | ExportingProjectsAsSimulationLaunchers.md |  |
+| `resources/images/export/export_ask_open_explorer.png` | 916x744 | unchecked | - |  |
+| `resources/images/export/export_model_button.png` | 516x377 | unchecked | - |  |
+| `resources/images/export/export_model_menu.png` | 606x462 | unchecked | - |  |
+| `resources/images/export/export_progress_bar.png` | 916x744 | unchecked | - |  |
+| `resources/images/export/export_project_button.png` | 1844x1016 | unchecked | - |  |
+| `resources/images/export/export_project_menu.png` | 602x744 | unchecked | - |  |
+| `resources/images/export/save_artifacts_button.png` | 1136x626 | unchecked | - |  |
+| `resources/images/export/save_artifacts_menu.png` | 601x368 | unchecked | - |  |
+| `resources/images/export/select_experiment.png` | 1841x1046 | unchecked | - |  |
+| `resources/images/export/select_experiment_button.png` | 1136x626 | unchecked | - |  |
+| `resources/images/export/select_experiment_startup.png` | 1849x1050 | unchecked | - |  |
+| `resources/images/export/unsaved_artifacts_warning_message.png` | 996x689 | unchecked | - |  |
 | `resources/images/gamlReferences/types_hierarchy.png` | 727x426 | unchecked | References/GAMLReferences/DataTypes.md |  |
 | `resources/images/general/welcome_page_modeling_simulation_perspective.png` | 1868x578 | unchecked | Home.md |  |
-| `resources/images/graphicalEditor/Frame_Aspect_layer.png` | 740x390 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_Experiment.png` | 743x450 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_Speciesdef1.png` | 743x600 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_action.png` | 743x450 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_aspect.png` | 743x430 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_display.png` | 743x545 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_grid.png` | 743x600 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_layer_display.png` | 740x550 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_reflex.png` | 743x490 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/Frame_world.png` | 743x600 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/action.png` | 122x52 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/aspect.png` | 123x52 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/batchxp.png` | 152x51 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/display.png` | 141x52 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/equation.png` | 157x63 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/framework.png` | 1024x422 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/gm_predator_prey.png` | 1205x712 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/grid.png` | 171x102 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/guiXP.png` | 153x50 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/inhereting_link.png` | 1113x318 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/modeldiagramNew.png` | 525x500 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/newDiagram.png` | 525x500 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/perception.png` | 154x54 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/plan.png` | 156x61 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/reflex.png` | 122x53 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/rule.png` | 160x57 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/species.png` | 171x100 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/state.png` | 153x54 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/task.png` | 162x60 | unchecked | G__GraphicalEditor.md |  |
-| `resources/images/graphicalEditor/world.png` | 173x102 | unchecked | G__GraphicalEditor.md |  |
+| `resources/images/graphicalEditor/Frame_Aspect_layer.png` | 740x390 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_Experiment.png` | 743x450 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_Speciesdef1.png` | 743x600 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_action.png` | 743x450 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_aspect.png` | 743x430 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_display.png` | 743x545 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_grid.png` | 743x600 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_layer_display.png` | 740x550 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_reflex.png` | 743x490 | unchecked | - |  |
+| `resources/images/graphicalEditor/Frame_world.png` | 743x600 | unchecked | - |  |
+| `resources/images/graphicalEditor/action.png` | 122x52 | unchecked | - |  |
+| `resources/images/graphicalEditor/aspect.png` | 123x52 | unchecked | - |  |
+| `resources/images/graphicalEditor/batchxp.png` | 152x51 | unchecked | - |  |
+| `resources/images/graphicalEditor/display.png` | 141x52 | unchecked | - |  |
+| `resources/images/graphicalEditor/equation.png` | 157x63 | unchecked | - |  |
+| `resources/images/graphicalEditor/framework.png` | 1024x422 | unchecked | - |  |
+| `resources/images/graphicalEditor/gm_predator_prey.png` | 1205x712 | unchecked | - |  |
+| `resources/images/graphicalEditor/grid.png` | 171x102 | unchecked | - |  |
+| `resources/images/graphicalEditor/guiXP.png` | 153x50 | unchecked | - |  |
+| `resources/images/graphicalEditor/inhereting_link.png` | 1113x318 | unchecked | - |  |
+| `resources/images/graphicalEditor/modeldiagramNew.png` | 525x500 | unchecked | - |  |
+| `resources/images/graphicalEditor/newDiagram.png` | 525x500 | unchecked | - |  |
+| `resources/images/graphicalEditor/perception.png` | 154x54 | unchecked | - |  |
+| `resources/images/graphicalEditor/plan.png` | 156x61 | unchecked | - |  |
+| `resources/images/graphicalEditor/reflex.png` | 122x53 | unchecked | - |  |
+| `resources/images/graphicalEditor/rule.png` | 160x57 | unchecked | - |  |
+| `resources/images/graphicalEditor/species.png` | 171x100 | unchecked | - |  |
+| `resources/images/graphicalEditor/state.png` | 153x54 | unchecked | - |  |
+| `resources/images/graphicalEditor/task.png` | 162x60 | unchecked | - |  |
+| `resources/images/graphicalEditor/world.png` | 173x102 | unchecked | - |  |
 | `resources/images/installationAndLaunching/1.workspace_choice.png` | 1288x712 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | - | Matches the documented content. |
@@ -420,11 +466,11 @@ nobody has looked at the picture yet.
 | `resources/images/preferences/pref_theme_pane.png` | 1200x150 | ok | References/PlatformDocumentation/Preferences.md | Matches the documented content. |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | unchecked | Community/Projects.md |  |
 | `resources/images/project/GENSTAR_poc.png` | 1792x1139 | review | Community/Projects.md | Resolve the content decision before reuse. |
-| `resources/images/project/HKA_visual.JPG` | 4608x2592 | unchecked | Community/Projects.md |  |
+| `resources/images/project/HKA_visual.JPG` | 4608x2592 | reshoot | Community/Projects.md | The image is a soft-focus photograph of a display; use a direct, sharp project image. |
 | `resources/images/project/MAELIA.png` | 1502x1066 | unchecked | Community/Projects.md |  |
-| `resources/images/project/cityscope.png` | 1778x557 | unchecked | Community/Projects.md |  |
+| `resources/images/project/cityscope.png` | 1778x557 | review | Community/Projects.md | Project context is clear, but the small interface labels are not readable at the published size. |
 | `resources/images/project/projects_comokit.png` | 584x365 | ok | Community/Projects.md | Matches the documented content. |
-| `resources/images/project/projects_moovhanoi.png` | 1314x773 | review | Community/Projects.md | Resolve the content decision before reuse. |
+| `resources/images/project/projects_moovhanoi.png` | 1314x717 | ok | Community/Projects.md | The application title and global toolbar are cropped out; the project and display controls remain fully framed. |
 | `resources/images/project/projects_simple.png` | 366x80 | ok | Community/Projects.md | Matches the documented content. |
 | `resources/images/project/projects_slam_b.png` | 439x300 | ok | Community/Projects.md | Matches the documented content. |
 | `resources/images/recipes/BEN2019Angl.png` | 962x812 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Clear conceptual diagram with legible labels at the provided resolution. |
@@ -479,7 +525,7 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/uniform_diffusion_near_edge.png` | 1268x638 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/uniform_diffusion_near_edge_with_mask.png` | 1268x683 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/uniform_gradient.png` | 2509x967 | unchecked | Tutorials/Recipes/Diffusion.md |  |
-| `resources/images/recipes/unit_tests_isgreater.png` | 1250x530 | unchecked | Writing_Tests.md |  |
+| `resources/images/recipes/unit_tests_isgreater.png` | 1250x530 | unchecked | - |  |
 | `resources/images/recipes/wall_simulation.png` | 819x459 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/runningExperiments/batch_Information_bar.png` | 1150x83 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
 | `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
@@ -559,20 +605,21 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/3D_model1.png` | 500x500 | review | - | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/3D_model_3.png` | 2274x1640 | review | - | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/3D_model_LQ.png` | 250x250 | review | - | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| `resources/images/tutorials/ThreeD_BuiltInShapes.png` | 2552x1384 | ok | Tutorials/Tutorials/ThreeD/ThreeD_step1.md | Packaged GAMA capture of the running Built-In Shapes model with the 3D geometry examples visible. |
-| `resources/images/tutorials/ThreeD_MovingObject.png` | 2552x1384 | ok | Tutorials/Tutorials/ThreeD/ThreeD_step2.md | Packaged GAMA capture of the running Moving 3D Object model, with the imported boat and textured water visible. |
-| `resources/images/tutorials/ThreeD_Graph.png` | 2552x1384 | ok | Tutorials/Tutorials/ThreeD/ThreeD_step3.md | Packaged GAMA capture of the running 3D Graph model with its distance graph in a three-dimensional view. |
-| `resources/images/tutorials/Incremental_model1.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md | Current capture from the packaged GAMA application, showing the simulation after infection has spread. |
-| `resources/images/tutorials/Incremental_model2.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md | Current capture from packaged GAMA showing the running model and populated disease-spreading chart. |
-| `resources/images/tutorials/Incremental_model3.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md | Current capture from the packaged GAMA application, with the running model and populated chart. |
-| `resources/images/tutorials/Incremental_model4.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md | Current capture from the packaged GAMA application with a populated disease-spreading chart. |
-| `resources/images/tutorials/Incremental_model5.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md | Current capture from packaged GAMA showing the 3D model and populated simulation chart. |
-| `resources/images/tutorials/Incremental_model6.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md | Current capture from packaged GAMA showing the running 3D model and populated chart. |
+| `resources/images/tutorials/Incremental_model1.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md | Packaged GAMA capture of the running model after infection has spread among the agents. |
+| `resources/images/tutorials/Incremental_model2.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md | Current GAMA display with infected and susceptible agents and a populated disease-spreading chart. |
+| `resources/images/tutorials/Incremental_model3.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md | Packaged GAMA capture of the running model with the disease-spreading chart populated. |
+| `resources/images/tutorials/Incremental_model4.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md | Packaged GAMA capture of the running Incremental Model 4 with the disease-spreading chart populated. |
+| `resources/images/tutorials/Incremental_model5.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md | Current GAMA 3D display shown in perspective with the completed simulation chart. |
+| `resources/images/tutorials/Incremental_model6.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md | Packaged GAMA capture of the running 3D multi-level model with the disease-spreading chart populated. |
 | `resources/images/tutorials/Luneray.jpg` | 988x398 | ok | Tutorials/Tutorials/LuneraysFlu.md | The location collage is clear at its current display size and introduces the tutorial setting. |
+| `resources/images/tutorials/ThreeD_BuiltInShapes.png` | 2552x1384 | ok | Tutorials/Tutorials/ThreeD/ThreeD_step1.md | Packaged GAMA capture of the Built-In Shapes model with visible 3D geometries. |
+| `resources/images/tutorials/ThreeD_Graph.png` | 2552x1384 | ok | Tutorials/Tutorials/ThreeD/ThreeD_step3.md | Packaged GAMA capture of the moving 3D distance graph, with nodes and edges visible in the current display. |
+| `resources/images/tutorials/ThreeD_MovingObject.png` | 2552x1384 | ok | Tutorials/Tutorials/ThreeD/ThreeD_step2.md | Packaged GAMA capture of the moving OBJ boat on the model's textured water display. |
 | `resources/images/tutorials/buildings_display.png` | 82x134 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
+| `resources/images/tutorials/forager_sensors.svg` | ? | unchecked | Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md |  |
 | `resources/images/tutorials/forager_step6.png` | 1919x1015 | delete | - | Superseded by a relevant crop that removes the machine-specific title path and unrelated panels. |
 | `resources/images/tutorials/forager_training.png` | 1340x910 | ok | Tutorials/Tutorials/ForagerRL.md, Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
-| `resources/images/tutorials/incremental_model.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | Current capture from packaged GAMA showing the final running 3D model and populated chart. |
+| `resources/images/tutorials/incremental_model.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | Packaged GAMA capture of the final running 3D model with the disease-spreading chart populated. |
 | `resources/images/tutorials/luneray1.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step1.md |  |
 | `resources/images/tutorials/luneray2.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step2.md |  |
 | `resources/images/tutorials/luneray3.png` | 3584x2118 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step3.md |  |
@@ -586,7 +633,7 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/predator_prey_raster_map.png` | 50x50 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md |  |
 | `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | - |  |
 | `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | - |  |
-| `resources/images/tutorials/road_traffic.png` | 3584x2118 | reshoot | Tutorials/Tutorials/RoadTrafficModel.md | The full-window capture exposes machine-specific file paths and an old interface. Replace it with a clean, current view of the model before reuse. |
+| `resources/images/tutorials/road_traffic.png` | 2552x1384 | ok | Tutorials/Tutorials/RoadTrafficModel.md | Current Windows capture of the running Road Traffic model, showing the complete city map, populated road-status chart and people objectives. GIS path controls are collapsed. |
 | `resources/images/tutorials/roads_display.png` | 75x162 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | - |  |
