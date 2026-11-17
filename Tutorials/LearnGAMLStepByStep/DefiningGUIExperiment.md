@@ -1,11 +1,11 @@
 [//]: # (startConcept|gui_experiments)
 # Defining GUI Experiment
 
-When you execute your simulation, you will often need to display some information. For each simulation, you can define some inputs, outputs and behaviors:
+When you run a simulation, an experiment can define its inputs, outputs and behaviors:
 
-* The inputs will be composed of parameters manipulated by the user for each simulation.
-* The behaviors define experiment-level actions and reflexes.
-* The outputs will be composed of displays, monitors and inspectors. They will be defined inside the scope `output`. The definition of their layout can also be set with the `layout` statement.
+* Inputs are parameters the user can set for a simulation.
+* Behaviors define experiment-level actions and reflexes.
+* Outputs can include displays, monitors and inspectors. Declare them inside `output` and use the `layout` statement to arrange them.
 
 A typical GUI experiment code follows this pattern:
 ```
@@ -20,22 +20,27 @@ experiment exp_name type: gui {
 }
 ```
 
-## Types of experiments
+## Common experiment types
 
-Three types of experiments can be defined through the facet `type`:
+The `type` facet selects how an experiment runs. Common values include:
 
-* **`gui`** experiments (the default type) are used to play an experiment and displays its outputs. It is also used when the user wants to interact with the simulation.
-* **`batch`** experiments are used to play an experiment several times (usually with other input values), used for model exploration. We will [come back to this notion a bit further in the tutorial](BatchExperiments).
-* **`test`** experiments are used to [write unit tests](Writing_Tests) on a model (used to ensure its quality).
-The `record:` facet stores simulation states so a recorded experiment can step backward (see [Save and restore simulations](Save-and-restore-simulations)). Batch experiments cannot be recorded.
+* **`gui`** experiments run with the graphical interface and display their outputs. They are used when you want to interact with the simulation.
+* **`batch`** experiments run simulations repeatedly, often with different input values, for model exploration. See [batch experiments](BatchExperiments).
+* **`test`** experiments run model tests. See [writing tests](Writing_Tests).
+
+These are common values rather than a complete list; other experiment types are available for specific use cases.
+
+## Recording simulations
+
+The `record:` facet records simulation states so you can step backward through a run (see [save and restore simulations](Save-and-restore-simulations)). Batch experiments cannot be recorded.
 
 ## Experiment attributes
 
-Inside experiment scope, you can access to some built-in attributes which can be useful, such as `minimum_cycle_duration`, to force the duration of one cycle.
+Inside an experiment, built-in attributes include `minimum_cycle_duration`, which sets the minimum wall-clock duration of each cycle in seconds. Its default value is `0`.
 
-```
+```gaml
 experiment my_experiment type: gui {
-    float minimum_cycle_duration <- 2.0#minute;
+    float minimum_cycle_duration <- 2.0#s;
 }
 ```
 
@@ -47,9 +52,9 @@ Finally, in the case of a GUI experiment, the facets `autorun` and `benchmark` c
 ```
 experiment name type: gui autorun: true benchmark: true { }
 ```
-When `autorun` is set to `true` the launch of the experiment will be followed automatically by its run. When `benchmark` is set to true, GAMA records the number of invocations and running time of the statements and operators of the simulations launched in this experiment. The results are automatically saved in a csv file in a folder called 'benchmarks' when the experiment is closed.
+When `autorun` is set to `true`, the experiment starts running after launch. When `benchmark` is set to `true`, GAMA records how often statements and operators run and how long they take across the experiment's simulations. The results are saved to a CSV file in a `benchmarks` folder when the experiment closes.
 
-Other built-ins are available, to learn more about, go to the page **[experiment built-in](Statements#experiment)**.
+For other experiment built-ins, see the [experiment reference](Statements#experiment).
 
 ## Defining displays layout
 
