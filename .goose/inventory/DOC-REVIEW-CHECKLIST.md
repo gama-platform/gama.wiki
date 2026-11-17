@@ -148,8 +148,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 126 | `Tutorials/Tutorials/IncrementalModel.md` | page | 1 | 0 | 0 | Models Library | partiel |
 | 127 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md` | page | 1 | 0 | 0 | - | partiel |
 | 128 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md` | page | 1 | 0 | 0 | - | partiel |
-| 129 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md` | page | 1 | 0 | 0 | - | partiel |
-| 130 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md` | page | 1 | 0 | 0 | - | partiel |
+| 129 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md` | page | 1 | 0 | 0 | Replace the cropped macOS capture with one from the target Windows build | partiel |
+| 130 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md` | page | 1 | 0 | 0 | Replace the cropped macOS capture with one from the target Windows build | partiel |
 | 131 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md` | page | 1 | 0 | 0 | - | partiel |
 | 132 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md` | page | 1 | 0 | 0 | - | partiel |
 | 133 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md` | page | 1 | 0 | 0 | - | partiel |

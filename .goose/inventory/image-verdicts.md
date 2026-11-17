@@ -113,7 +113,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/callingR/rjava_trust_plugin.png | reshoot | Replace with a current, readable capture. |
 | resources/images/project/projects_slam_b.png | ok | Matches the documented content. |
 | resources/images/project/projects_simple.png | ok | Matches the documented content. |
-| resources/images/project/projects_moovhanoi.png | ok | Shows the project output; the application title bar and local model path are not visible. |
+| resources/images/project/projects_moovhanoi.png | ok | The application title and global toolbar are cropped out; the project and display controls remain fully framed. |
 | resources/images/project/projects_comokit.png | ok | Matches the documented content. |
 | resources/images/project/HKA_visual.JPG | reshoot | The image is a soft-focus photograph of a display; use a direct, sharp project image. |
 | resources/images/project/cityscope.png | review | Project context is clear, but the small interface labels are not readable at the published size. |
@@ -238,6 +238,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/tutorials/forager_training.png | ok | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
 | resources/images/tutorials/Luneray.jpg | ok | The location collage is clear at its current display size and introduces the tutorial setting. |
 | resources/images/tutorials/incremental_model.jpg | ok | The 3D model output is clear and free of unrelated desktop or workspace details. |
+| resources/images/tutorials/Incremental_model3.png | reshoot | The macOS title bar and local path were cropped; replace this capture with one from the target Windows build. |
+| resources/images/tutorials/Incremental_model4.png | reshoot | The macOS title bar and local path were cropped; replace this capture with one from the target Windows build. |
 | resources/images/recipes/gitWithGama/cloneURIGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/gitChangesToCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/nextImportGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
