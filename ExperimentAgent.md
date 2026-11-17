@@ -1,7 +1,6 @@
 # Experiment agent: execution and maintenance
 
-These controls and pause-state migrations are part of **GAMA 2026-11**, not GAMA 2025-06. This guide is also published on the
-[GAMA wiki](https://github.com/gama-platform/gama/wiki/ExperimentAgent).
+These controls and pause-state migrations are part of **GAMA 2026-11**, not GAMA 2025-06.
 
 `experiment` is the agent managing the current experiment and its simulations.
 Execution control belongs here, not to the model species (`global`). From a simulation or one of its agents:

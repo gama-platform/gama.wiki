@@ -1,77 +1,68 @@
-# Save and Restore simulations
+# Save and restore simulations
 
-GAMA provides built-in support for saving and restoring simulation state. It covers three needs:
+GAMA supports two ways to preserve simulation state:
 
-- saving the state of a simulation at a given cycle, to a file;
-- restoring a simulation from such a file;
-- going back to a previous state of a simulation that is still running.
+- write a snapshot to a file and restore it later;
+- record states during an experiment and step back while it is running.
 
-## Saving a simulation state during a simulation
+These mechanisms serve different purposes. File snapshots are persistent; experiment recording keeps history in memory for interactive rewind.
 
-You can save the simulation state at any point in your model using the `save` statement:
+## Save a simulation to a file
 
-```
-experiment saveSimu type: gui {
+Use the `save` statement with the `simulation` target. The current serialization formats are `json` and `binary`:
 
-	reflex store when: cycle = 5 {		
-		write "================ START SAVE + self " + " - " + cycle ;		
-		save simulation to: 'saveSimu.gsim' format: 'xml';
-		write "================ END SAVE + self " + " - " + cycle ;			
-	}	
+```gaml
+model SaveSimulationExample
+
+global {
+    reflex save_state when: cycle = 5 {
+        save simulation to: "simulation-state.json" format: json;
+    }
 }
+
+experiment SaveSimulationExample type: gui {}
 ```
 
-The saved simulation file (`.gsim`) can be restored later using the `restore` statement or the "Restore Simulation" command of the interface.
+The file stores the simulation state at the point where the statement runs. Choose a path that the GAMA process can write to. For repeated snapshots, include a changing value such as `cycle` in the file name.
 
-## Restoring a simulation
+Binary snapshots produced by older GAMA versions using FST are not compatible with GAMA 2026. Regenerate them with GAMA 2026; there is no automatic conversion. JSON is the other supported serialization format.
 
-There are several ways to restore a saved simulation:
+## Restore a simulation from a file
 
-### 1. From within a model using the `restore` statement
+Use the `restore` statement to load a saved simulation state. For example, this model restores the snapshot during initialization:
 
-```
-experiment reloadSavedSimuOnly type: gui {
-	
-	action _init_() {
-		// Load the simulation state from a file
-		simulation s <- restore simulation from: file('saveSimu.gsim');	
-	}
+```gaml
+model RestoreSimulationExample
 
-	output {
-		display main_display {
-		}
-	}	
+global {
+    init {
+        restore simulation from: file("simulation-state.json");
+    }
 }
+
+experiment RestoreSimulationExample type: gui {}
 ```
 
-### 2. Using the GAMA UI
+The file path is resolved by GAMA's file system. Make the snapshot available at that path before starting the model. The [`restore` statement reference](Statements#restore) documents the other supported restore targets and syntax.
 
-The "Restore Simulation" command of the Experiment menu loads a previously saved `.gsim` file and continues the simulation from the state it was saved in.
+## Record states and step back
 
-### 3. Saving model snapshots
+To rewind an interactive experiment, enable recording on its declaration:
 
-In batch experiments, the `simulation` output statement saves the state of each simulation automatically:
+```gaml
+model RecordSimulationExample
 
-```
-output {
-	simulation type: 'gsim' to: 'results/saved_step';
+global {
+    int count <- 0;
+
+    reflex increment {
+        count <- count + 1;
+    }
 }
+
+experiment RecordSimulationExample type: gui record: true {}
 ```
 
-## Going back to a previous step
+Recording keeps previous simulation states in memory. Use the experiment's **Step back** control or the [`step_back` action](ExperimentAgent#execution-actions) to return to an earlier recorded state. Without recording, there is no history to restore. Batch experiments cannot be recorded. The [`record` experiment facet](Statements#experiment) accepts a boolean expression, so recording can also be limited to selected cycles.
 
-An experiment records the state of its simulations step by step with the facet `record:`. The interface then offers a "Step back" control that restores any earlier state of the running simulation, and the model can request the same with `do step_back();` (see [the experiment agent](ExperimentAgent)).
-
-```
-experiment recorded_exp type: gui record: true {
-	output {
-		display map {
-			species people aspect: base;
-		}
-	}
-}
-```
-
-The value of `record:` is a boolean expression evaluated by the simulations at each cycle, so the recording can be limited to specific conditions: `record: every(10 #cycles)` records one step out of ten. Recording keeps the complete state of the agents in memory, the cost being proportional to the length of the simulation, which makes recording every step of a long simulation inadvisable.
-
-Rewinding restores the state of the simulation only: the experiment clock, the files written, the messages sent and the database operations are not reverted. Batch experiments cannot be recorded.
+Rewinding restores simulation state. It does not undo effects outside that state, such as files already written, network messages sent, or database operations. See the [experiment declaration reference](Statements#experiment) and the [experiment agent guide](ExperimentAgent) for related controls.

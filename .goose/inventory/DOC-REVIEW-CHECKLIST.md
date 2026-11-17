@@ -227,7 +227,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Review six existing images and current rendering | partiel |
 | 203 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
 | 204 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
-| 205 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | a faire |
+| 205 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | fait |
 | 206 | `ExportPluginTechnicalDocumentation.md` | page | 0 | 0 | 0 | - | fait |
 | 207 | `ExportingProjectsAsSimulationLaunchers.md` | page | 0 | 0 | 0 | Current UI captures pending | partiel |
 | 208 | `G__GraphicalEditor.md` | page | 0 | 2 | 0 | Two current extension screenshots pending | partiel |
@@ -252,10 +252,10 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 227 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | partiel |
 | 228 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | partiel |
 | 229 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
-| 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | a faire |
+| 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | fait |
 | 231 | `Team.md` | meta | 0 | 0 | 0 | library models | a faire |
 | 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
 | 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait |
-| 234 | `Writing_Tests.md` | page | 1 | 0 | 0 | - | a faire |
+| 234 | `Writing_Tests.md` | page | 0 | 0 | 0 | - | fait |
 | 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | - | a faire |
-| 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | a faire |
+| 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | fait |
