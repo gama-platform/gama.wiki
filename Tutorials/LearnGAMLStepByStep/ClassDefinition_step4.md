@@ -1,5 +1,7 @@
 # Virtual Classes
 
+Open the complete class example from the model library: [Classes - 04 - Virtual Classes](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2004%20-%20Virtual%20Classes.gaml).
+
 ## What Is a Virtual Class?
 
 A virtual class cannot be instantiated directly. It acts as a contract - every concrete subclass must implement all declared virtual actions.
@@ -188,6 +190,9 @@ loop s over: sensors {
 ## Type Checking with `is`
 
 ```
+thermometer t1 <- thermometer();
+light_sensor l1 <- light_sensor();
+
 if t1 is sensor {
 	// OK - thermometer is a sensor
 }
@@ -204,6 +209,8 @@ if t1 is barometer {
 ## Example: Full Model
 
 ```
+model VirtualClasses
+
 class sensor virtual: true {
 	string id <- "sensor";
 	bool active <- true;

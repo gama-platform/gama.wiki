@@ -1,5 +1,7 @@
 # Class Definition and Instantiation
 
+Open the complete class example from the model library: [Classes - 01 - Class Definition and Instantiation](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2001%20-%20Class%20Definition%20and%20Instantiation.gaml).
+
 ## Declaring a Class
 
 A `class` block defines a pure data/logic type - not an agent, no population, no reflex.

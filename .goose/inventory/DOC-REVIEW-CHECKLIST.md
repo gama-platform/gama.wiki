@@ -68,12 +68,12 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 47 | `References/PluginDocumentation/Extension_gama.extension.dxf.md` | generee | 0 | 0 | 0 | - | a faire |
 | | **Tutorials** | | | | | | |
 | 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | fait |
-| 49 | `Tutorials/LearnGAMLStepByStep/ClassDefinition.md` | page | 0 | 0 | 0 | - | partiel |
-| 50 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step1.md` | page | 0 | 0 | 0 | - | partiel |
-| 51 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step2.md` | page | 0 | 0 | 0 | - | partiel |
-| 52 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step3.md` | page | 0 | 0 | 0 | - | partiel |
-| 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | partiel |
-| 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | partiel |
+| 49 | `Tutorials/LearnGAMLStepByStep/ClassDefinition.md` | page | 0 | 0 | 0 | - | fait |
+| 50 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step1.md` | page | 0 | 0 | 0 | - | fait |
+| 51 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step2.md` | page | 0 | 0 | 0 | - | fait |
+| 52 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step3.md` | page | 0 | 0 | 0 | - | fait |
+| 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | fait |
+| 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 55 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | partiel |
 | 57 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md` | page | 2 | 0 | 0 | - | partiel |

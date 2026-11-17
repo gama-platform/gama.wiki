@@ -1,5 +1,9 @@
 # Inheritance
 
+Open the complete class example from the model library: [Classes - 03 - Inheritance](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2003%20-%20Inheritance.gaml).
+
+The examples before the full listing are focused excerpts. The final listing includes every class used in its experiment.
+
 ## Declaring a Parent Class
 
 Every class that does not declare an explicit parent extends the built-in root class `object`. Use `parent:` to declare inheritance:
@@ -142,7 +146,6 @@ list<vehicle> fleet <- [c, b, sc];
 
 loop v over: fleet {
 	v.move();            // dispatches to the actual object's overridden move()
-	v.accelerate(20.0);  // shared inherited action - same for all
 	write v.summary();   // dispatches to each class's overridden summary()
 }
 ```
@@ -162,6 +165,8 @@ write only_cars collect each.name;   // ["sedan", "gt500"]
 ## Example: Full Model
 
 ```
+model Inheritance
+
 class vehicle {
 	string name <- "vehicle";
 	float speed <- 0.0;
@@ -195,6 +200,16 @@ class car parent: vehicle {
 	
 	string summary() {
 		return super.summary() + "  fuel=" + (fuel with_precision 1);
+	}
+}
+
+class bicycle parent: vehicle {
+	string name <- "bicycle";
+	float max_speed <- 30.0;
+	string rider <- "nobody";
+
+	string summary() {
+		return super.summary() + "  rider=" + rider;
 	}
 }
 

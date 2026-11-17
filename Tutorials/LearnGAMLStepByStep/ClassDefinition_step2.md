@@ -1,5 +1,7 @@
 # Attributes and Actions
 
+Open the complete class example from the model library: [Classes - 02 - Attributes and Actions](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2002%20-%20Attributes%20and%20Actions.gaml).
+
 The examples use this class:
 
 ```

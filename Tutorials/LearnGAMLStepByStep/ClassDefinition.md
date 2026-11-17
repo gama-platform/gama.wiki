@@ -13,6 +13,8 @@ GAML classes define object types with attributes and methods. Objects are not ag
 
 ## Step-by-Step overview
 
+The model library includes [five complete class examples](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Define%20Classes), from basic instantiation to advanced object and agent interactions.
+
 - [Class Definition and Instantiation](ClassDefinition_step1) - Declare a class, create objects with the constructor syntax `ClassName(attr: value)`, store objects in variables and lists.
 - [Attributes and Actions](ClassDefinition_step2) - Read and write attributes (dot notation: `obj.attr <- value`), call actions (`obj.action()`), chained calls, comparing objects, passing objects as arguments.
 - [Inheritance](ClassDefinition_step3) - Extend a class with `parent:`, override actions, call parent implementation with `super.action()`, multi-level inheritance, runtime type testing with `is`.

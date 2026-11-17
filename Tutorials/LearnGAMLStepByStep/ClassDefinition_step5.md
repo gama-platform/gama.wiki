@@ -1,5 +1,9 @@
 # Advanced Features
 
+Open the complete class example from the model library: [Classes - 05 - Advanced Features](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2005%20-%20Advanced%20Features.gaml).
+
+The code blocks below are focused excerpts from that model; some classes and variables are defined in a later section.
+
 ## Objects as Agent Attributes
 
 Objects can be stored in any GAML variable - global, species, local, etc.
@@ -137,6 +141,8 @@ write "labels[c] = " + labels[c];       // "origin vector" - c shares ref with a
 The advanced features model shows how objects and species work together in a complete simulation:
 
 ```
+model AdvancedFeatures
+
 // Supporting classes
 class vec2 {
 	float dx <- 0.0;
@@ -232,7 +238,7 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 
 | Feature | Description |
 |---|---|
-| Objects as agent attributes | `list<message> inbox <- [];` inside species |
+| Objects as agent attributes | `list<message_object> inbox <- [];` inside species |
 | Passing objects between agents | Action arguments - reference is shared |
 | Returning objects from actions | Same syntax as returning any value |
 | Chaining action returns | `v1.add(v2).scale(0.5)` - no intermediate vars |
