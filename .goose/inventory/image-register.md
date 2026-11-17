@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 407 |
-| images referenced by a page | 290 |
+| images on disk | 408 |
+| images referenced by a page | 291 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 117 |
-| SCREENSHOT NEEDED markers | 61 |
+| SCREENSHOT NEEDED markers | 60 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 114 |
 | examined by a human or an agent | 211 |
-| still unchecked | 196 |
+| still unchecked | 197 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -75,10 +75,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/workspaceProjectsAndModels/navigator_menu_delete.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:97)
 - `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:102)
 - `resources/images/definingGUIExperiment/user_command_inside_expe.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md:95)
-- `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png`  (WikiOnly/DevelopingExtensions.md:39)
 - `resources/images/developingGAMA/developingoperators-new-operator-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingOperators.md:180)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
-- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:147)
+- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:160)
 
 ## On disk, referenced by no page
 
@@ -244,6 +243,7 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/layers_transparency.png` | 311x269 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md |  |
 | `resources/images/definingGUIExperiment/parameters_3_category.png` | 2644x1332 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace the demo model and workspace-specific capture with a current native-resolution image. |
 | `resources/images/definingGUIExperiment/parameters_possible_values.png` | 2422x1112 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Replace with a current, readable capture. |
+| `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | unchecked | WikiOnly/DevelopingExtensions.md |  |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
 | `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |

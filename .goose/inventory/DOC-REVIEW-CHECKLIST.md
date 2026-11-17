@@ -187,7 +187,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 165 | `Tutorials/Tutorials/ThreeD/ThreeD_step2.md` | page | 0 | 0 | 0 | old project image retired | partiel |
 | 166 | `Tutorials/Tutorials/ThreeD/ThreeD_step3.md` | page | 0 | 0 | 0 | old project image retired | partiel |
 | | **WikiOnly** | | | | | | |
-| 167 | `WikiOnly/DevelopingExtensions.md` | page | 1 | 1 | 0 | - | a faire |
+| 167 | `WikiOnly/DevelopingExtensions.md` | page | 1 | 0 | 0 | - | fait |
 | 168 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | a faire |
 | 169 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | a faire |
 | 170 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | a faire |
@@ -195,7 +195,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 172 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | - | a faire |
 | 173 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | a faire |
-| 175 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | - | a faire |
+| 175 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
 | 176 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 1 | - | a faire |
 | 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | models library | a faire |
 | 178 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | a faire |

@@ -25,30 +25,20 @@ You need the development environment described in [Installing the development ve
 
 ## Creating artefacts with the developer tools
 
-The **GAMA > Create GAMA artefacts** menu (also in *File > New > Other... > GAMA Development*) provides wizards that generate correct, documented skeletons:
+Open **GAMA > Create GAMA artefacts** to see the available wizards:
 
-| Wizard | Creates |
-|---|---|
-| **New GAMA Plugin** | A plugin with the annotation processor configured, `gaml.extension` declared, Maven `pom.xml`, model folders, an optional example operator and its test model, and optionally its registration in the GAMA build. |
-| **New GAMA Skill** | A `Skill` subclass with one attribute (getter/setter) and one action. |
-| **New GAMA Operator** | A class with documented, tested `@operator` methods. |
-| **New GAMA Action** | A skill defining a single action, to use as is or to merge into an existing skill. |
-| **New GAMA Type** | A GAML type and the Java class of its values. |
-| **New GAML Test Model** | A GAML model with a `test` experiment. |
+* **New GAMA Plugin**
+* **New GAMA Skill**
+* **New GAMA Operator**
+* **New GAMA Action**
+* **New GAMA Type**
+* **New GAML Test Model**
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingextensions-create-artefacts-menu.png
-     Shows: the Eclipse menu bar with GAMA > Create GAMA artefacts expanded, listing the six wizards (New GAMA Plugin, Skill, Operator, Action, Type, GAML Test Model)
-     When the image is added, replace this comment with: ![The Create GAMA artefacts menu](resources/images/developingGAMA/developingextensions-create-artefacts-menu.png)
--->
+![The GAMA menu with the six Create GAMA artefacts wizards](resources/images/developingGAMA/developingextensions-create-artefacts-menu.png)
 
-The class wizards ask for the target GAMA plugin, the package, the class name and the GAML name. Other useful commands while developing an extension:
+For details about each wizard and its generated files, see the [GAMA Developer Tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md).
 
-- **GAMA > Search GAML keyword...** (`Ctrl/Cmd+Shift+Alt+K`) finds the Java code implementing a GAML keyword:
-  the best way to find real examples in the GAMA sources.
-- **GAMA > Clean GAMA plugins** (`Cmd+B` on macOS, `Ctrl+B` elsewhere) repairs the plugin configurations,
-  deletes and regenerates the `gaml/` folders and rebuilds the workspace.
-- **GAMA > Report > Missing annotations** lists undocumented elements and untested operators. The
-  corresponding processor warnings have quick fixes (`Ctrl/Cmd+1`) adding `@doc` or `@test` skeletons.
+The same **GAMA** menu includes commands for searching GAML keywords and cleaning GAMA plugins.
 
 ## Extension mechanisms
 
