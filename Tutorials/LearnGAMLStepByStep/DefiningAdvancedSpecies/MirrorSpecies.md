@@ -2,7 +2,7 @@
 [//]: # (keyword|concept_mirror)
 # Mirror species
 
-A mirror species keeps its population synchronized with another species. GAMA checks the target population during initialization and population updates, creating or disposing mirror agents to match it. Each mirror agent has a `target` attribute that refers to the agent it represents. Mirror species can also provide an alternate representation of agents, as in the visualization example below.
+A mirror species keeps its population synchronized with a target population. GAMA reconciles the mirror population during initialization and before its simulation step, creating or disposing mirror agents to match the targets. If the target population changes after that check, the corresponding mirror update occurs at the next reconciliation. Each mirror agent has a `target` attribute that refers to the agent it represents. Mirror species can also provide an alternate representation of agents, as in the visualization example below.
 
 ## Declaration
 
@@ -78,3 +78,5 @@ experiment mirroExp type: gui {
 ```
 
 The same example is available in the model library as [Mirror species.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Species/Mirror%20species.gaml).
+
+For a population that changes during a simulation, [Mirror species - creation and death of agents.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Species/Mirror%20species%20-%20creation%20and%20death%20of%20agents.gaml) demonstrates mirrors being added and removed as their targets change.
