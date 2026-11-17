@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 414 |
-| images referenced by a page | 253 |
+| images on disk | 418 |
+| images referenced by a page | 257 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 161 |
-| SCREENSHOT NEEDED markers | 60 |
+| SCREENSHOT NEEDED markers | 55 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 114 |
-| examined by a human or an agent | 223 |
+| examined by a human or an agent | 227 |
 | still unchecked | 191 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -45,15 +45,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:94)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:105)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:109)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:15)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:27)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:33)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:37)
-- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:11)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:19)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
-- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:37)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:35)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:40)
 - `resources/images/installationAndLaunching/workspace_choice_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:23)
@@ -297,7 +292,10 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/editor_model_with_mini-map.png` | 3584x2116 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_navigation_in_editor.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current Windows capture shows the expanded editor search field with the Navigator, model tabs and GAML source for context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/editor_open_mini_map.png` | 2470x674 | unchecked | - |  |
+| `resources/images/editingModels/editor_options_edition_current.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Editor options with the Edition submenu open, showing the automatic closing controls for quotes and delimiters. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/editor_options_presentation.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current Windows capture shows the Presentation submenu, editor toolbar and GAML source; the colored outer display outline is cropped. |
+| `resources/images/editingModels/editor_options_validation_current.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA editor options with Automatic validation enabled and Validate now visible, with the Validation view open below. Cropped from the installed application window to remove its yellow outer border. |
+| `resources/images/editingModels/editor_outline_minimap_current.png` | 2552x1304 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA modeling window with Navigator, a readable GAML editor, Outline and Navigation minimap visible together. Cropped to remove the window title and yellow desktop border. |
 | `resources/images/editingModels/editor_search_engine.png` | 2118x1376 | unchecked | - |  |
 | `resources/images/editingModels/editor_show_outline.png` | 2118x1376 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | - |  |
@@ -323,6 +321,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/validation_action_clean.png` | 1376x420 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_clean_workspace_current.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA File menu with Clean and Validate All visible beside the GAML editor and Validation view. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |

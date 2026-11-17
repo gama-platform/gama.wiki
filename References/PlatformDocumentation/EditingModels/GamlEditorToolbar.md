@@ -12,7 +12,7 @@ The toolbar's previous and next edit-location buttons move through the editor's 
 
 Choose **Show outline** from **Editor options** to open the Outline view. It lists model sections and lets you navigate to a section. The Outline view is also available from **Views > Show View...**.
 
-<!-- SCREENSHOT NEEDED: Capture the current Outline view open beside a GAML editor. Save as resources/images/editingModels/editor_show_outline.png. -->
+![The GAMA modeling window with a GAML model open, the Navigator and editor Outline visible side by side, and the Navigation minimap below the Outline.](resources/images/editingModels/editor_outline_minimap_current.png)
 
 ## Editor options
 
@@ -24,7 +24,7 @@ The **Editor options** button is at the right of the GAML editor toolbar. Its **
 
 The **Navigation** view is the editor minimap. Open it with **Show minimap** in **Editor options**, or from **Views > Show View...**.
 
-<!-- SCREENSHOT NEEDED: Capture the current Navigation view open beside a GAML editor with readable code. Save as resources/images/editingModels/editor_model_with_mini-map.png. -->
+![The Navigation minimap shows a scaled overview of the active GAML source beside the editor and Navigator.](resources/images/editingModels/editor_outline_minimap_current.png)
 
 ## Editing commands
 
@@ -34,4 +34,4 @@ Right-click in the editor to access commands including **Toggle Comments**, **Fo
 
 The **Edition** submenu contains settings for automatically closing delimiters and formatting on save. **Automatic validation** is a separate command in **Editor options**. When it is disabled, **Validate now** runs validation for the open model.
 
-<!-- SCREENSHOT NEEDED: Capture the current Editor options menu with Edition open. Save as resources/images/editingModels/editor_options_edition.png. -->
+![The GAML editor's Edition submenu shows controls for closing quotes, brackets, curly brackets and parentheses.](resources/images/editingModels/editor_options_edition_current.png)
