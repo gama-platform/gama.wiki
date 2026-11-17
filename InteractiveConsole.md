@@ -20,14 +20,15 @@ gaml> 1 + 2 * 3
 7
 ```
 
-In a running experiment, the console has access to the agents, the species and the global variables of the model, as if the expression had been written in the model itself. When no experiment is running, the console says so and evaluates nothing:
+In a running experiment, the console has access to the agents, the species and the global variables of the model, as if the expression had been written in the model itself. Variables declared in the console remain available to later commands in the same console session and active experiment:
 
 ```
-gaml> 1 + 2 * 3
-> No active experiment. Start an experiment before evaluating a command.
+gaml> int console_value <- 40;
+gaml> console_value + 2
+42
 ```
 
-The `?keyword` form keeps working in that situation: the documentation is read from the compiler, not from a running agent.
+Changing the active experiment clears these console variables. When no experiment is running, GAML expressions are not evaluated; the console reports that an experiment must be started first. The `?keyword` form still works because it reads documentation from the compiler rather than a running agent.
 
 ## Looking up the documentation
 

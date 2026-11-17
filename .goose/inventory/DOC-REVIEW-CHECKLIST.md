@@ -237,7 +237,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
 | 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
-| 215 | `InteractiveConsole.md` | page | 1 | 0 | 0 | - | partiel |
+| 215 | `InteractiveConsole.md` | page | 3 | 0 | 0 | Two small/dated console images need current review | partiel |
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | Current API search screenshot pending | partiel |
 | 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
 | 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | a faire |
