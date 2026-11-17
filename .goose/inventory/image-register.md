@@ -560,10 +560,10 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/3D_model_3.png` | 2274x1640 | review | - | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/3D_model_LQ.png` | 250x250 | review | - | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/Incremental_model1.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md | Current capture from the packaged GAMA application, showing the simulation after infection has spread. |
-| `resources/images/tutorials/Incremental_model2.png` | 3584x2118 | unchecked | - |  |
+| `resources/images/tutorials/Incremental_model2.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md | Current capture from packaged GAMA showing the running model and populated disease-spreading chart. |
 | `resources/images/tutorials/Incremental_model3.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md | Current capture from the packaged GAMA application, with the running model and populated chart. |
 | `resources/images/tutorials/Incremental_model4.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step4.md | Current capture from the packaged GAMA application with a populated disease-spreading chart. |
-| `resources/images/tutorials/Incremental_model5.jpg` | 1612x831 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md |  |
+| `resources/images/tutorials/Incremental_model5.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step5.md | Current capture from packaged GAMA showing the 3D model and populated simulation chart. |
 | `resources/images/tutorials/Incremental_model6.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md | Current capture from packaged GAMA showing the running 3D model and populated chart. |
 | `resources/images/tutorials/Luneray.jpg` | 988x398 | ok | Tutorials/Tutorials/LuneraysFlu.md | The location collage is clear at its current display size and introduces the tutorial setting. |
 | `resources/images/tutorials/buildings_display.png` | 82x134 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
