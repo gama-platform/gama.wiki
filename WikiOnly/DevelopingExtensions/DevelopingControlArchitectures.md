@@ -13,7 +13,7 @@ species walker control: fsm {
 }
 ```
 
-Without `control:`, a species uses `reflex`: its `reflex` statements are executed in order at each step. GAMA provides several other architectures (see [Built-in architectures](BuiltInArchitectures)). A plugin can add new ones.
+Without `control:`, a species uses `reflex`: its `reflex` statements are executed in declaration order at each scheduled step. GAMA provides several other architectures (see [Built-in architectures](BuiltInArchitectures)). A plugin can add new ones.
 
 Before you start, read [Developing Skills](DevelopingSkills) and [Developing Statements](DevelopingStatements): an architecture is a special skill, and it usually comes with its own behavior statements (like `state` for `fsm` or `task` for `weighted_tasks`). For the plugin set-up, see [Developing Plugins](Developing-Plugins).
 
@@ -48,7 +48,7 @@ classDiagram
 
 - `IArchitecture` (`gama.api/src/gama/api/kernel/skill/IArchitecture.java`) extends both `ISkill` and `IStatement`. It is a skill (it can declare attributes and actions) and a statement (it is executed for each agent, and its children are the behaviors of the species).
 - `AbstractArchitecture` (`gama.api/src/gama/api/kernel/skill/AbstractArchitecture.java`) gives default implementations of the statement methods.
-- `ReflexArchitecture` (`gama.core/src/gama/gaml/architecture/reflex/ReflexArchitecture.java`) runs `init`, `reflex` and `abort` statements. **Most architectures extend it**, so that their species can still use reflexes.
+- `ReflexArchitecture` (`gama.core/src/gama/gaml/architecture/reflex/ReflexArchitecture.java`) collects `init`, `abort`, `reflex` and `test` statements. Several built-in architectures extend it to keep the reflex behavior while adding their own statements.
 
 ## How GAMA uses an architecture
 
@@ -74,52 +74,21 @@ sequenceDiagram
 |---|---|---|
 | `setChildren(Iterable<? extends ISymbol>)` | Once, when the species is built | Receives the behavior statements of the species (`reflex`, `init`, `state`, `task`...) and stores them. |
 | `verifyBehaviors(ISpecies)` | Once, after `setChildren` | Checks the behaviors and prepares the species (for example, `fsm` finds the initial state). |
-| `boolean init(IScope)` | When an agent is created (`MinimalAgent`) | Runs the initialization of the agent. Returns `false` to stop it. |
-| `void preStep(IScope, IPopulation)` | At each step, once for the population, before the agents | Prepares the step of the whole population. |
+| `boolean init(IScope)` | When an agent is initialized (`MinimalAgent._init_`) | Runs architecture-specific initialization. Returning `false` skips initialization of that agent's subpopulations. |
+| `void preStep(IScope, IPopulation)` | When the population is stepped, before its agents | Performs population-level work for that step. |
 | `Object executeOn(IScope)` | At each step, for each agent (`scope.execute(architecture, agent, null)`) | Runs the behavior of the agent. Get the agent with `getCurrentAgent(scope)` (inherited from `Skill`). |
-| `boolean abort(IScope)` | When the agent dies (action `die`), and when an experiment is closed | Runs the `abort` statements. |
+| `boolean abort(IScope)` | When an agent is killed; also when an experiment agent is disposed | Runs architecture-specific cleanup or final behavior. |
+
+The population schedule and its `frequency:` determine when `preStep` and the agent steps run. The experiment's architecture is also aborted when the experiment is disposed.
 
 ## Example: `reflex`
 
-`ReflexArchitecture` sorts the behaviors by keyword and executes them (simplified):
+`ReflexArchitecture` keeps reflex and test statements in the order received. Its `executeOn` method delegates to the method that runs that list. This complete method is from `ReflexArchitecture`:
 
 ```java
-@skill (
-        name = IKeyword.REFLEX,
-        concept = { IConcept.BEHAVIOR, IConcept.ARCHITECTURE })
-@doc ("Represents the default behavioral architecture attached to species of agents if none is specified")
-public class ReflexArchitecture extends AbstractArchitecture {
-
-    protected List<IStatement> _inits, _reflexes, _aborts;
-
-    @Override
-    public void setChildren(final Iterable<? extends ISymbol> children) {
-        clearBehaviors();
-        for (final ISymbol c : children) { addBehavior((IStatement) c); }
-    }
-
-    public void addBehavior(final IStatement c) {
-        switch (c.getKeyword()) {
-            case IKeyword.INIT: ... _inits.add(0, c); return;
-            case IKeyword.ABORT: ... _aborts.add(0, c); return;
-            case IKeyword.REFLEX:
-            case IKeyword.TEST: ... _reflexes.add(c); break;
-            default:
-        }
-    }
-
-    @Override
-    public Object executeOn(final IScope scope) throws GamaRuntimeException {
-        return executeReflexes(scope);
-    }
-
-    @Override
-    public boolean init(final IScope scope) throws GamaRuntimeException {
-        if (_inits == null) return true;
-        for (final IStatement init : _inits) { if (!scope.execute(init).passed()) return false; }
-        return true;
-    }
-    ...
+@Override
+public Object executeOn(final IScope scope) throws GamaRuntimeException {
+    return executeReflexes(scope);
 }
 ```
 
@@ -132,53 +101,22 @@ When you extend `ReflexArchitecture`, override:
 
 ## Example: `fsm`
 
-`FsmArchitecture` (`gama.core/src/gama/gaml/architecture/fsm/FsmArchitecture.java`) adds the attributes `state` and `states` to the agents, keeps the `state` statements, and runs the current state after the reflexes:
+`FsmArchitecture` (`gama.core/src/gama/gaml/architecture/fsm/FsmArchitecture.java`) declares the `state` and `states` attributes, collects `state` statements, and runs the current state after the reflexes. These complete methods show how it handles `state` declarations and execution:
 
 ```java
-@vars ({ @variable (name = IKeyword.STATE, type = IType.STRING, doc = @doc ("Returns the name of the current state of the agent")),
-         @variable (name = IKeyword.STATES, type = IType.LIST, constant = true, doc = @doc ("Returns the list of all the states defined in the species")) })
-@skill (
-        name = IKeyword.FSM,
-        concept = { IConcept.BEHAVIOR, IConcept.ARCHITECTURE },
-        doc = @doc ("The Finite State Machine architecture allows to program agents using a finite set of states and conditional transitions between them"))
-public class FsmArchitecture extends ReflexArchitecture {
-
-    protected final Map<String, FsmStateStatement> states = GamaMapFactory.createUnordered();
-    protected FsmStateStatement initialState;
-
-    @Override
-    protected void clearBehaviors() {
-        super.clearBehaviors();
-        states.clear();
+@Override
+public void addBehavior(final IStatement c) {
+    if (c instanceof final FsmStateStatement state) {
+        states.put(state.getName(), state);
+    } else {
+        super.addBehavior(c);
     }
+}
 
-    @Override
-    public void verifyBehaviors(final ISpecies context) {
-        super.verifyBehaviors(context);
-        for (final FsmStateStatement s : states.values()) { if (s.isInitial()) { initialState = s; } }
-        if (initialState != null) { context.getVar(IKeyword.STATE).setValue(null, initialState.getName()); }
-    }
-
-    @getter (IKeyword.STATE)
-    public String getStateName(final IAgent agent) {
-        return (String) agent.getAttribute(IKeyword.CURRENT_STATE);
-    }
-
-    @Override
-    public void addBehavior(final IStatement c) {
-        if (c instanceof final FsmStateStatement state) {
-            states.put(state.getName(), state);
-        } else {
-            super.addBehavior(c);
-        }
-    }
-
-    @Override
-    public Object executeOn(final IScope scope) throws GamaRuntimeException {
-        super.executeOn(scope);
-        return executeCurrentState(scope);
-    }
-    ...
+@Override
+public Object executeOn(final IScope scope) throws GamaRuntimeException {
+    super.executeOn(scope);
+    return executeCurrentState(scope);
 }
 ```
 
@@ -186,66 +124,40 @@ As in any skill, the getters and setters of an architecture receive the agent as
 
 ### Behavior statements
 
-The behaviors of an architecture are [statements](DevelopingStatements) of kind `ISymbolKind.BEHAVIOR`. Their `@inside` annotation gives the name of the architecture in `symbols`, so that they are only accepted in species that use it. For example, `FsmStateStatement` (`gama.core/src/gama/gaml/architecture/fsm/FsmStateStatement.java`):
+The behaviors of an architecture are [statements](DevelopingStatements) of kind `ISymbolKind.BEHAVIOR`. Their `@inside` annotation gives the name of the architecture in `symbols`, so that they are only accepted in species that use it. On `FsmStateStatement` (`gama.core/src/gama/gaml/architecture/fsm/FsmStateStatement.java`), this complete annotation restricts `state` to FSM species:
 
 ```java
-@symbol (
-        name = FsmStateStatement.STATE,
-        kind = ISymbolKind.BEHAVIOR,
-        with_sequence = true,
-        unique_name = true)
 @inside (
         symbols = IKeyword.FSM,
         kinds = { ISymbolKind.SPECIES, ISymbolKind.EXPERIMENT, ISymbolKind.MODEL })
-@facets (
-        value = { @facet (name = FsmStateStatement.INITIAL, type = IType.BOOL, optional = true, doc = @doc (...)),
-                  @facet (name = FsmStateStatement.FINAL, type = IType.BOOL, optional = true, doc = @doc (...)),
-                  @facet (name = IKeyword.NAME, type = IType.ID, optional = false, doc = @doc ("the identifier of the state")) },
-        omissible = IKeyword.NAME)
-@validator (StateValidator.class)
-public class FsmStateStatement extends AbstractStatementSequence { ... }
 ```
 
-The `task` statement of the task-based architectures declares `@inside(symbols = { "weighted_tasks", "sorted_tasks", "probabilistic_tasks" }, ...)` in the same way.
+The `task` statement uses the same mechanism with the three task-based architecture names: `weighted_tasks`, `sorted_tasks` and `probabilistic_tasks`.
 
 ## Example: `weighted_tasks`
 
-`WeightedTasksArchitecture` (`gama.core/src/gama/gaml/architecture/tasks/WeightedTasksArchitecture.java`) is a short, complete example. At each step, it runs the reflexes, computes the weight of each `task`, and executes the task with the highest weight:
+`WeightedTasksArchitecture` (`gama.core/src/gama/gaml/architecture/tasks/WeightedTasksArchitecture.java`) runs reflexes, computes each task's weight and executes the task with the highest weight above `Double.MIN_VALUE`. The complete `executeOn` and `chooseTask` methods are:
 
 ```java
-@skill (
-        name = WeightedTasksArchitecture.WT,
-        concept = { IConcept.ARCHITECTURE, IConcept.BEHAVIOR, IConcept.TASK_BASED })
-@doc ("... Weights of the tasks are computed every step and the chosen task is simply the one with the maximal weight")
-public class WeightedTasksArchitecture extends ReflexArchitecture {
+@Override
+public Object executeOn(final IScope scope) throws GamaRuntimeException {
+    super.executeOn(scope);
+    final WeightedTaskStatement active = chooseTask(scope);
+    if (active != null) { return scope.execute(active).getValue(); }
+    return null;
+}
 
-    public static final String WT = "weighted_tasks";
-    List<WeightedTaskStatement> tasks = new ArrayList<>();
-
-    @Override
-    protected void clearBehaviors() {
-        super.clearBehaviors();
-        tasks.clear();
-    }
-
-    @Override
-    public Object executeOn(final IScope scope) throws GamaRuntimeException {
-        super.executeOn(scope);
-        final WeightedTaskStatement active = chooseTask(scope);
-        if (active != null) { return scope.execute(active).getValue(); }
-        return null;
-    }
-
-    protected WeightedTaskStatement chooseTask(final IScope scope) throws GamaRuntimeException { ... }
-
-    @Override
-    public void addBehavior(final IStatement c) {
-        if (c instanceof WeightedTaskStatement) {
-            tasks.add((WeightedTaskStatement) c);
-        } else {
-            super.addBehavior(c);
+protected WeightedTaskStatement chooseTask(final IScope scope) throws GamaRuntimeException {
+    Double max = Double.MIN_VALUE;
+    WeightedTaskStatement active = null;
+    for (final WeightedTaskStatement task : tasks) {
+        final Double weight = task.computeWeight(scope);
+        if (weight > max) {
+            active = task;
+            max = weight;
         }
     }
+    return active;
 }
 ```
 
