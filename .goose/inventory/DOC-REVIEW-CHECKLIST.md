@@ -58,7 +58,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | - | fait |
 | 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 3 | 0 | 0 | - | fait |
 | 39 | `References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md` | page | 9 | 0 | 0 | Tutorials/Predator Prey Tutorial, Demos/Multi-Level Usage | fait |
-| 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 0 | 3 | 0 | old launch controls | partiel |
+| 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 1 | 2 | 0 | two launch illustrations pending | partiel |
 | 41 | `References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md` | page | 12 | 0 | 0 | gama.ui.experiment | fait |
 | 42 | `References/PlatformDocumentation/RunningExperiments/ParametersView.md` | page | 1 | 1 | 0 | old additional parameter-view images | partiel |
 | 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait |
