@@ -1,4 +1,3 @@
-# Get GAMA Dev Code Using Eclipse Plugin
+# Get the GAMA source code in Eclipse
 
-This procedure is obsolete. The GAMA sources are now installed with the GAMA Developer Tools:
-see [Installing the development version](InstallingDevVersion).
+The previous source-download procedure is no longer used. Follow [Installing the development version](InstallingDevVersion) to set up Eclipse and use the GAMA Developer Tools to clone and import the GAMA sources. The page also describes the manual setup when the developer tools are not available.
