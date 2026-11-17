@@ -17,11 +17,11 @@ Randomness exists in GAMA: measures have to be taken over several runs to be mea
 
 ### Exponential processes
 
-In reality, most of the real (unexpected) problems regarding execution time are caused by exponential processes. Those are the ones we are trying to spot when analysing the code, most of the time. By exponential process, you have to understand anything that has an execution time that grows faster than linearly (meaning that grows proportionally) in function of its parameters.
+Execution time can grow linearly, polynomially, exponentially, or in another way as a model grows. Exponential growth is not a synonym for every increase faster than linear: for example, doubling the input of a quadratic operation can make its work grow by about four times, while exponential growth can increase much faster. Fixed costs, memory pressure, output, and thresholds in the model can also affect a measurement.
 
-_**For example:**_ If I run a simulation with 200 agents, I can expect the simulation time to approximately double compared to a simulation of the same model with only 100 agents. If it is not the case and the simulation takes 10 times longer to execute then there is probably a reflex and/or an action somewhere in the model that has an exponential growth of its processing time in function of the number of agents, and this reflex/action is something you really need to monitor. Of course, in this case, it could also be something else, like a part of the code that is only triggered when the number of agents is greater than 150.
+To investigate scaling, measure comparable runs at several input sizes. Keep the model parameters, seed, output settings, machine and GAMA configuration consistent. A sharp increase can point to work worth profiling, but a timing comparison alone does not identify the algorithm or prove its complexity; a threshold or a change in workload may also explain it.
 
-Sometimes it is possible to switch from an algorithm of exponential complexity to a linear one, but sometimes it is simply not possible, as the nature of the problem we try to address is exponential. But **knowing that some parts of the code have an exponential growth is still very valuable, as it can help to mitigate its effect on the overall execution time**. If we go back to the previous example, maybe we can determine a number of agents under which the execution time is still reasonable and adapt the simulation to keep the number of agents under that number.
+If profiling identifies a costly operation, consider whether a different algorithm or data structure can reduce its work. When the model requires that work, the results can still help you choose practical input sizes and understand how runtime changes as the model scales.
 
 ## Using GAML to get the duration of some code's execution time
 
@@ -118,9 +118,9 @@ experiment Benchmarking type: gui benchmark: true { }
 
 ## Using GAML to get the memory footprint of a simulation
 
-GAML provides 2 variables `gama.max_memory` and `gama.free_memory` that allow the modeler to monitor the footprint of a simulation:
-* `gama.max_memory` (in Byte) returns the maximum amount of memory allocated to GAMA. It is thus constant all over an execution. [It can be changed in the configuration file of GAMA](Troubleshooting#memory-problems).
-* `gama.free_memory` (in Byte) returns the amount of memory that remains available for the simulation. It allows to deduce the memory used by the simulations.
+GAML provides `gama.max_memory` and `gama.free_memory`, both measured in bytes, to inspect Java heap capacity:
+* `gama.max_memory` returns the maximum heap available to GAMA. It can be changed in the [GAMA configuration](Troubleshooting#memory-problems).
+* `gama.free_memory` returns the remaining heap capacity, calculated from the maximum heap and the currently allocated heap. This is process-wide headroom, not a measurement of memory used by one simulation.
 
 ## How to proceed in practice
 
@@ -144,7 +144,7 @@ This way, you will have every step duration saved in a csv file that you can ana
 Each of these cases calls for a different approach.
 
 #### Stable duration throughout the simulation
-Congratulations, your model is already stable, which means it is probably already well thought! Now it may be harder for you as there are no real clues as to what to improve first, but the good news is that probably any improvement anywhere in the code will reflect in the global model's execution time. See the section about [the things to look for](#What-to-pay-the-most-attention-to) that often cost a lot of execution time.
+A stable duration does not mean that the model is already optimized. It means there is little variation from one step to another, so compare representative runs or input sizes and profile the operations that take the most time. See [what to pay attention to](#What-to-pay-the-most-attention-to) for common sources of cost.
 
 #### Step duration increases during the simulation
 That kind of result points toward an increase in the simulation complexity during its lifespan: as the simulation progresses, there are more and more things to process. This is typical of either the number of agents continuously increasing or cumulative data being held and used for processing.
@@ -155,9 +155,7 @@ This means that under certain conditions, your model will execute intensive code
 #### Chaotic step durations
 This may be the hardest case to analyse, as the complexity seems to come from a combination of "unstable" things. A good approach here could be to try and isolate different parts of the code. Let's say that your model has two main dynamics that interact together; in that case, what you want to do is to try and analyse each one separately. To do so, you will probably need to recreate two new models, each only containing one of those dynamics. If both dynamics cannot function without the other, you could mimic the other with a very simple functions that, for example, always return the same thing, or returns values that you have already processed in a previous simulation, so it does not cost anything in execution time.
 
-If there are no such things in your model as different dynamics, then **you could go a step further and log for each reflex and/or action when it is called and the duration of the call**. This way, you could identify the cost of each action/reflex on the overall simulation duration and work from there to optimize only the actions/reflexes that matter the most.
-
-Another thing you can try is to register individually all reflex/action calls, as well as their duration to try and get a better idea of what is happening. Alternatively, you could use the `benchmark` facet of the experiment as described previously, but that may be too many details for now.
+The experiment's [`benchmark: true` facet](#using-the-benchmark-facet-of-an-experiment) records statement and operator call counts and execution times in a CSV file when the experiment closes. Use that profile to locate expensive code before changing it; avoid adding timing output to every reflex unless a narrower measurement is needed.
 
 ## What to pay the most attention to
 1. every kind of loop (including the ask statements)
@@ -165,7 +163,7 @@ Another thing you can try is to register individually all reflex/action calls, a
 3. accumulating data
 4. reading and writing files
 5. big string concatenation
-6. any process that has an exponential nature
+6. algorithmic scaling, especially repeated or nested work over growing collections
 7. network code
 8. displays/charts
 9. platform settings

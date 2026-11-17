@@ -216,9 +216,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
 | | **racine** | | | | | | |
 | 193 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |
-| 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | performance claims and guidance still need source review | partiel |
+| 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | - | fait |
 | 195 | `CLAUDE.md` | interne | 0 | 0 | 0 | - | hors périmètre |
-| 196 | `CallingR.md` | page | 0 | 0 | 0 | Verify RJava compatibility with the release in GAMA | partiel |
+| 196 | `CallingR.md` | page | 0 | 0 | 0 | Compatibility of the archived RJava plugin with GAMA 2026-11 remains unverified | partiel |
 | 197 | `Changelog.md` | meta | 0 | 0 | 0 | - | fait |
 | 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
 | 199 | `Community.md` | page | 0 | 0 | 0 | - | fait |

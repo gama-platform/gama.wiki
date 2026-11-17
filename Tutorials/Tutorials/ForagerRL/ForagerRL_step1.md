@@ -2,7 +2,7 @@
 
 By **Killian Trouillet**
 
-This is **Part 1** of the internal Reinforcement Learning tutorial in GAMA.
+This is **Part 1** of the Smart Forager reinforcement-learning tutorial.
 
 ## Tutorial Overview
 

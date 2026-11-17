@@ -1,6 +1,6 @@
 # Calling R from a GAMA model
 
-The experimental RJava extension connects GAML to R through the `rJava` package and JRI. The extension and its example models are available in the [`gama.experimental` repository](https://github.com/gama-platform/gama.experimental/tree/GAMA_2024-06/gama.experimental.rjava). Check the extension's compatibility with the GAMA version in use before installing it; its current source is maintained on the `GAMA_2024-06` branch.
+The RJava extension connects GAML to R through the `rJava` package and JRI. It is now listed in the community organization's archived `gama.plugin.legacy` repository, which keeps legacy plugins for reference. Compatibility with GAMA 2026-11 is not established here; check whether a compatible build is available before installing the extension. This page describes the integration provided by the legacy source, not a guarantee that it works with the current release. See the [legacy plugin repository](https://github.com/gama-platform-plugins/gama.plugin.legacy).
 
 ## Requirements and configuration
 
@@ -13,7 +13,7 @@ library(rJava)
 
 Before starting GAMA, configure the environment variable `R_HOME` to point to the R installation. Add a Java VM argument `-Djava.library.path=<JRI-directory>` to the GAMA launch configuration, where `<JRI-directory>` is the directory containing the native JRI library installed with `rJava`. The extension checks that `R_HOME` is set and that Java's library path includes the JRI directory. Restart GAMA after changing the environment or VM arguments.
 
-For installing extensions, see [Installing Plugins](InstallingPlugins). The RJava connector is part of the experimental extensions; the available build and its compatibility depend on the GAMA version and extension repository you use.
+For general installation steps, see [Installing Plugins](InstallingPlugins). The community plugin catalog currently classifies RJava as a legacy plugin; availability in an update site does not by itself confirm compatibility with a particular GAMA release.
 
 ## Start R and evaluate expressions
 
@@ -35,4 +35,4 @@ experiment main type: gui {}
 
 The extension also provides `R_eval_script` to source a script file, `to_R_data` to convert GAMA values for R, and `to_R_dataframe` to convert a species population to an R data frame. See the extension's [example models](https://github.com/gama-platform/gama.experimental/tree/GAMA_2024-06/gama.experimental.rjava/models) for complete examples.
 
-The current `RSkill` implementation uses GAMA's graphical console for R output. Headless use is not documented by the extension source.
+This example covers use in a GUI experiment. It does not document headless execution.
