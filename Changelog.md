@@ -11,8 +11,13 @@ For developers, this release also brings reworked external client libraries (Pyt
 - **Faster simulations** - spatial queries, matrix/field computations, string operations, and data serialization are all significantly quicker than in 2025-06. Saving and restoring simulation state is now much faster thanks to a new binary format.
 - **New `dataframe` type** - manipulate tabular data (pivot, join, group-by, filter) directly in GAML with full static typing. Example models are included in the library.
 - **New class system** - define your own object types with attributes, methods, inheritance, and composition. Objects can be stored in variables, lists, maps, and passed between agents.
+- **Named lambda parameters** - name the current element in an iterator and nest operations with a different name at each level.
 - **Cleaner GAML syntax** - long-deprecated constructs have been removed (`with: [a::1]`, `do action:`, `let/set`, `list of: T`, arrow braces, etc.) and replaced with more readable, unambiguous alternatives.
+- **OpenGL4 renderer** - an alternative to the existing OpenGL renderer, with equivalent functionality in this release.
+- **Updated interface** - a refreshed visual style with thinner, more consistent icons and an updated splash screen.
+- **Optional GitHub Copilot extension** - add a code assistant to the GAML editor by installing the Copilot extension.
 - **Reorganized model library** - the example model library has been restructured into a clearer hierarchy (Demos, Recipes, Data, Tutorials) so it is easier to find what you are looking for.
+- **Two new tutorials** - Forager reinforcement learning and SIR sensitivity analysis, with runnable example models packaged in the model library.
 - **New geospatial capabilities** - GeoPackage import/export, raster grid writing via `GamaGridFile`, and improved grid pathfinding.
 - **Improved charts** - new color palettes, font controls, grid/axis customization, series styling, and a pluggable chart engine for easier extension.
 - **New plugins** - ONNX neural network inference, MILP optimization solvers, ROS robotics integration, gamepad input, LLM integration, PMML, Flooding, and graphical modeling.
@@ -36,7 +41,8 @@ For developers, this release also brings reworked external client libraries (Pyt
 *   **Data types & operators:**
     *   New `dataframe` type with pivot, join, group-by and full static typing ([#1006](https://github.com/gama-platform/gama/pull/1006), [#1007](https://github.com/gama-platform/gama/pull/1007), [#1071](https://github.com/gama-platform/gama/pull/1071)).
     *   Added matrix operations including `shift`, scalar comparisons that produce matrices, and matrix-valued `ifelse`. Grid attributes can be read and assigned as typed spatial matrices with `cell[attribute]` and `cell[attribute] <- matrix`; grid `collect` also preserves spatial structure. These operations support matrix-based grid calculations and replace the older string-based `matrix_with(grid, "attribute")` and `set_values` forms; see the [migration guide](Migrating-from-2025-06#grid-attribute-access-as-matrices) ([matrix and grid operations](https://github.com/gama-platform/gama/commit/c19ceffafa), [matrix operation implementations](https://github.com/gama-platform/gama/commit/b16056b3d2b5fabe6b8c93ad1c37d934a7dd9720)).
-    *   Reworked slicing for lists and matrices - more intuitive index handling ([#755](https://github.com/gama-platform/gama/pull/755)).
+    *   Named lambda parameters allow nested iterations to refer to the current element at each level, for example `agents collect(a: a.my_list sum(b: b.my_value))` ([container operator examples](https://github.com/gama-platform/gama/blob/main/gama.core/src/gama/gaml/operators/Containers.java)).
+    *   Expanded slicing for lists and matrices: `slice` supports inclusive endpoints, negative indices and forward or reverse steps; `sublist` and `submatrix` select explicit indices, including repeated indices for lists, while `submatrix` also supports ranges ([container operators](https://github.com/gama-platform/gama/blob/main/gama.core/src/gama/gaml/operators/Containers.java)).
     *   Missing string operators implemented ([#760](https://github.com/gama-platform/gama/pull/760)).
     *   Fixed negative dates and antiquity handling ([#1199](https://github.com/gama-platform/gama/pull/1199), [#1022](https://github.com/gama-platform/gama/pull/1022)).
     *   Fixed `every` operator drift with calendar-based durations (`#month`, `#year`) ([#1025](https://github.com/gama-platform/gama/pull/1025)).
@@ -56,6 +62,7 @@ For developers, this release also brings reworked external client libraries (Pyt
     *   Various GAML compilation and runtime fixes ([#1236](https://github.com/gama-platform/gama/pull/1236), [#1238](https://github.com/gama-platform/gama/pull/1238), [#1280](https://github.com/gama-platform/gama/pull/1280)).
 
 *   **Geospatial & data I/O:**
+    *   Dataframe file operators support tabular import and export with CSV, JSON, XLSX, Parquet and Avro.
     *   GeoPackage import and export support ([#1246](https://github.com/gama-platform/gama/pull/1246)).
     *   Raster grid writing: save `GamaGridFile` to disk using GeoTools ([#1216](https://github.com/gama-platform/gama/pull/1216)).
     *   Improved file caching with proper invalidation ([#1130](https://github.com/gama-platform/gama/pull/1130)).
@@ -70,6 +77,7 @@ For developers, this release also brings reworked external client libraries (Pyt
     *   Fixed `series_label_position: onchart` ignoring `color` facet for bar chart labels ([#1027](https://github.com/gama-platform/gama/pull/1027)).
 
 *   **OpenGL / 3D rendering:**
+    *   Introduced OpenGL4 as an alternative display renderer alongside the existing OpenGL renderer. It provides equivalent functionality in this release and a separate implementation for future rendering work.
     *   Removed unintended yellow tint from textured meshes in OpenGL4 ([#1267](https://github.com/gama-platform/gama/pull/1267)).
     *   Lighting now correctly applied to OpenGL textures; OpenGL4 light/camera statements accepted ([#1268](https://github.com/gama-platform/gama/pull/1268)).
     *   Fixed antialias preference being forced after first step ([#1197](https://github.com/gama-platform/gama/pull/1197)).
@@ -78,6 +86,8 @@ For developers, this release also brings reworked external client libraries (Pyt
     *   Fixed rotated text flickering in 3D displays ([#1023](https://github.com/gama-platform/gama/pull/1023)).
 
 *   **Editor & UI:**
+    *   Refreshed the interface with thinner, more consistent icons and an updated splash screen.
+    *   Added a JSON/GeoJSON source editor and a GIS viewer for GML files.
     *   Added "Extract Action" refactoring to the GAML editor ([#1046](https://github.com/gama-platform/gama/pull/1046)).
     *   Interactive console now keeps a permanent execution context between experiments ([#1045](https://github.com/gama-platform/gama/pull/1045)).
     *   Console can keep its contents between experiments (new preference) ([#660](https://github.com/gama-platform/gama/pull/660)).
@@ -110,6 +120,7 @@ For developers, this release also brings reworked external client libraries (Pyt
     *   Migrated standalone GAML tests to annotations for better maintainability ([#1241](https://github.com/gama-platform/gama/pull/1241)).
 
 *   **Development & CI:**
+    *   Introduced `gama.api` to separate public platform interfaces from internal core implementation and support a more modular architecture.
     *   Dependencies diet (removal of unused dependencies) ([#1139](https://github.com/gama-platform/gama/pull/1139)).
     *   Generate documentation in a deterministic order ([#1147](https://github.com/gama-platform/gama/pull/1147)).
     *   Dependencies graph generation & web UI for developers ([#1142](https://github.com/gama-platform/gama/pull/1142)).
@@ -174,6 +185,8 @@ The headless server (`gama-server`) has received significant improvements in thi
 *   **Command-queue management** - a new preference (`pref_server_command_queue_size`, int, default 50) controls the maximum number of pending commands, preventing memory issues when sending many requests rapidly ([#1154](https://github.com/gama-platform/gama/pull/1154)).
 *   **Status listening** - clients can now subscribe to server status updates (experiment started, finished, error) in real time ([#1278](https://github.com/gama-platform/gama/pull/1278)).
 *   **New `gama.server_command` extension point** - plugins can register custom commands that are available over the WebSocket protocol ([#1129](https://github.com/gama-platform/gama/pull/1129)).
+*   **Desktop server console** - the GUI includes a server console for viewing server messages and connected clients, changing the port, and starting, stopping or restarting the server. Its menu also controls startup and exchange logging; the desktop server remains disabled by default.
+*   **Server regression tests** - automated tests cover server command handling, error cases and lifecycle behavior.
 *   **Crash resilience** - ensures an answer is always sent back to the client even when a command crashes, and performs complete cleanup of experiments on error ([#1154](https://github.com/gama-platform/gama/pull/1154)).
 *   **Server logging** - new preferences (`pref_server_log`: bool, default false; `pref_server_log_directory`: string path, default `~/.gama/server-logs`) for enabling server-side logging and choosing the log directory ([#1154](https://github.com/gama-platform/gama/pull/1154)).
 *   **Various stability fixes** ([#1068](https://github.com/gama-platform/gama/pull/1068), [#1149](https://github.com/gama-platform/gama/pull/1149)).
@@ -427,6 +440,10 @@ Allows you to control GAMA simulations using a game controller (Xbox, PlayStatio
 A skill + operators to read gamepad state (buttons, axes, triggers) from within GAML, and to map inputs to simulation actions.
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.gamepad)
+
+#### GitHub Copilot (optional)
+
+An optional GAMA extension adds GitHub Copilot as a code assistant in the GAML editor. It is installed separately and is not part of the default GAMA product. See the [extension installation guide](InstallingPlugins).
 
 ***
 
