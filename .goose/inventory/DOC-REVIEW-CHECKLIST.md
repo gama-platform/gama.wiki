@@ -212,7 +212,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 189 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
 | 190 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
-| 191 | `Community/Projects.md` | page | 9 | 0 | 0 | Review project image quality and external links | partiel |
+| 191 | `Community/Projects.md` | page | 9 | 0 | 0 | Replace the soft-focus Hoan Kiem image; review small labels in CityScope; verify publication links | partiel |
 | 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
 | | **racine** | | | | | | |
 | 193 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |
@@ -244,9 +244,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
 | 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Older releases identified; current tutorials linked | fait |
 | 221 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | fait |
-| 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | Models Library | partiel |
-| 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | partiel |
-| 224 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | partiel |
+| 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | - | fait |
+| 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | fait |
+| 224 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | fait |
 | 225 | `SIRAnalysis_step3.md` | page | 1 | 0 | 0 | - | partiel |
 | 226 | `SIRAnalysis_step4.md` | page | 1 | 0 | 0 | - | partiel |
 | 227 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | partiel |

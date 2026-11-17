@@ -113,8 +113,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/callingR/rjava_trust_plugin.png | reshoot | Replace with a current, readable capture. |
 | resources/images/project/projects_slam_b.png | ok | Matches the documented content. |
 | resources/images/project/projects_simple.png | ok | Matches the documented content. |
-| resources/images/project/projects_moovhanoi.png | review | Resolve the content decision before reuse. |
+| resources/images/project/projects_moovhanoi.png | ok | Shows the project output; the application title bar and local model path are not visible. |
 | resources/images/project/projects_comokit.png | ok | Matches the documented content. |
+| resources/images/project/HKA_visual.JPG | reshoot | The image is a soft-focus photograph of a display; use a direct, sharp project image. |
+| resources/images/project/cityscope.png | review | Project context is clear, but the small interface labels are not readable at the published size. |
 | resources/images/installationAndLaunching/windows_high_dpi_properties.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/windows_high_dpi_override.png | ok | Matches the documented content. |
 | resources/images/exploringModel/happy_people_vs_groups.png | ok | Matches the documented content. |

@@ -15,13 +15,9 @@ In other cases, randomness plays a "real" role in your model, and you may want t
 
 Randomness exists in GAMA: measures have to be taken over several runs to be meaningful when analysing execution time, as it can have an impact.
 
-### Exponential processes
+### Work that grows faster than the model
 
-Execution time can grow linearly, polynomially, exponentially, or in another way as a model grows. Exponential growth is not a synonym for every increase faster than linear: for example, doubling the input of a quadratic operation can make its work grow by about four times, while exponential growth can increase much faster. Fixed costs, memory pressure, output, and thresholds in the model can also affect a measurement.
-
-To investigate scaling, measure comparable runs at several input sizes. Keep the model parameters, seed, output settings, machine and GAMA configuration consistent. A sharp increase can point to work worth profiling, but a timing comparison alone does not identify the algorithm or prove its complexity; a threshold or a change in workload may also explain it.
-
-If profiling identifies a costly operation, consider whether a different algorithm or data structure can reduce its work. When the model requires that work, the results can still help you choose practical input sizes and understand how runtime changes as the model scales.
+When profiling, focus first on operations whose cost grows faster than the number of agents or other input being processed; they are most likely to dominate as a model scales. Compare runs at several input sizes with the same parameters and seed, then use the experiment benchmark to locate the expensive work. Thresholds or changes in workload can also affect timing.
 
 ## Using GAML to get the duration of some code's execution time
 
