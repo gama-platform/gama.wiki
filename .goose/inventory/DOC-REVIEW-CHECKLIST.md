@@ -197,7 +197,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
 | 175 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
 | 176 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
-| 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | - | fait |
+| 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
 | 178 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | a faire |
 | 179 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | 1.8.0; 1.8.1; 1.8.2; GAMA 1.8 | a faire |
 | 180 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | a faire |
@@ -222,7 +222,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 197 | `Changelog.md` | meta | 0 | 0 | 0 | Toy Models; Visualization and User Interaction; models library | partiel |
 | 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | a faire |
 | 199 | `Community.md` | page | 0 | 0 | 0 | - | a faire |
-| 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | - | a faire |
+| 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
 | 201 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Library models | a faire |
 | 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Modeling/ | a faire |
 | 203 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |

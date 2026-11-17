@@ -1,52 +1,32 @@
 # Creating a release of GAMA
 
-There are three ways to produce GAMA from its sources:
-
-1. a **local release** for your own platform, built from Eclipse with the GAMA Developer Tools;
-2. a **command-line Maven build**, which produces the archives for all supported platforms;
-3. the **official releases and pre-releases**, built, signed and published by GitHub Actions.
+GAMA can be built locally from Eclipse or Maven. Official release packages are built by the repository's GitHub Actions workflows.
 
 ## Building a local release from Eclipse
 
-With the [GAMA Developer Tools](InstallingDevVersion) Eclipse plugin installed and the core plugins imported, choose
-**GAMA > Run GAMA > Build local release...** (also available as an icon of the GAMA toolbar). The GAMA menu and toolbar icon are provided by the plugin. To build without it, use the command-line Maven build described below.
+The [GAMA Developer Tools](InstallingDevVersion) Eclipse plugin provides **GAMA > Run GAMA > Build local release...** and a matching toolbar button. These are recommended shortcuts; without the plugin, use the command-line Maven build below.
 
-1. Choose an existing destination directory **outside** the checkout (the previous one is remembered).
-   The checkout is the one containing the workspace's `gama.parent` project. Eclipse asks to save the
-   modified editors: the build uses the files saved on disk, including uncommitted changes. It does not
-   fetch, switch branches or modify the checkout.
-2. Follow the **GAMA Local Release** console and the Progress view. Cancelling stops Maven and its
-   subprocesses. The first build is long and needs disk space (source snapshot, Maven dependencies, build
-   outputs and the final product with its JDK).
-3. On success, a dialog says *GAMA produced in [folder]* and offers **Close** or **Run**.
+1. Import the GAMA source projects and keep `gama.parent` in the Eclipse workspace. Choose a destination outside the source checkout.
+2. Save modified editors when Eclipse prompts. The build uses the saved files, including local changes; it does not fetch or switch branches.
+3. Follow the **GAMA Local Release** console and Eclipse Progress view. The build can take time and needs disk space for source snapshots, dependencies and product output.
+4. When the build succeeds, the dialog reports the output location and offers **Close** and **Run**.
 
-What the build does:
+The local build uses a full JDK 25 registered in Eclipse (the Eclipse runtime is used when it is a compatible JDK 25). The tools download Maven 3.9.16 on first use and verify its checksum. Internet access is needed for that download and uncached Maven or p2 dependencies.
 
-- It uses Eclipse's Java runtime if it is a full JDK 25, otherwise the first compatible JDK 25 of
-  **Preferences > Java > Installed JREs**. This JDK is copied into the release, so the result does not
-  depend on Eclipse or on the original JDK installation.
-- Apache Maven is downloaded on first use (checksum verified) and managed privately: no system Maven is
-  required. Internet access is needed for this download and for uncached Maven/p2 dependencies.
-- The sources are snapshotted, then `gama.annotations`, `gama.processor` and `gama.parent` are built in this
-  order, as in the official build. Only the modules of the `gama.parent` reactor and the bundles of features
-  reachable from the GUI product are included: use **Add to GAMA build...** (GAMA context menu of a plugin)
-  to include a new plugin. The optional Copilot feature is left out, as in the official build script.
-- Only the current OS and architecture are built (macOS Intel / Apple Silicon, Windows x86-64 or Linux
-  x86-64). Tests, signing, deployment and version bumping are disabled.
+The build snapshots the source, then builds `gama.annotations`, `gama.processor` and `gama.parent` in that order. It includes the Maven reactor modules and bundles in features reachable from the saved GUI product definition. Optional integrations are not treated specially: their inclusion depends on the saved reactor and product configuration. Only the current operating system and architecture are built. The result is an unsigned local build, not an official installer.
 
-The result is `Gama.app` on macOS, or a `Gama` folder containing the launcher (`Gama.exe` or `Gama`) on Windows and Linux, with `build.log` and `launch.log` inside. Existing releases are never overwritten. This is an unsigned local build: macOS may require explicitly allowing the application.
+On macOS, the output is `Gama.app`. On Windows and Linux, it is a `Gama` folder containing the launcher and selected JDK. Build and launch logs are included. Existing releases are not overwritten; choose another destination or move the previous output first. macOS security prompts may apply to this unsigned build.
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png
-     Shows: the success dialog of GAMA > Run GAMA > Build local release... ("GAMA produced in [folder path]" with the Close / Run buttons), with the "GAMA Local Release" console visible behind it.
+     Shows: the success dialog for GAMA > Run GAMA > Build local release... and the GAMA Local Release console behind it.
      When the image is added, replace this comment with: ![A local release successfully built from Eclipse](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png)
 -->
 
-See the [tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#building-a-local-gama-release)
-for all the details.
+See the [local release instructions](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#building-a-local-gama-release) for the complete setup and behavior.
 
 ## Building from the command line
 
-Requirements: a clone of the repository, [Maven](https://maven.apache.org/) 3.9 and a JDK 25. Set `JAVA_HOME` to the JDK 25 and check that `mvn -version` reports Java 25. From the root of the repository, build the two prerequisite projects, then the parent:
+Requirements: a GAMA source checkout, Maven 3.9 and a JDK 25. Set `JAVA_HOME` to the JDK and check that `mvn -version` reports Java 25. From the repository root, run:
 
 ```sh
 mvn -f gama.annotations/pom.xml clean install
@@ -54,93 +34,58 @@ mvn -f gama.processor/pom.xml clean install
 mvn -f gama.parent/pom.xml clean install
 ```
 
-The script `travis/build.sh` runs the same three steps (additional arguments are passed to Maven). It is the one used by the CI; note that it is written for Linux runners and removes the optional
-`gama.feature.copilot` from `gama.product/gama.product` before building.
+The script `travis/build.sh` runs these same three stages and passes additional arguments to Maven. It disables Maven's build cache for the first two installs so Tycho can discover their local artifacts; the parent build uses the repository's Maven build-cache configuration.
 
-The results are in `gama.product/target/products`:
+Products are written under `gama.product/target/products`. The GUI and headless products are materialized for supported platforms, with `.zip` or `.tar.gz` archives as appropriate. These command-line archives do not include a JDK and are not signed.
 
-- `gama.ui.application.product/` and `gama.headless.product/`: the materialized products, one folder per
-  platform;
-- `gama.application-<os>.<ws>.<arch>` and `gama.headless-<os>.<ws>.<arch>` archives (`.zip` or `.tar.gz`,
-  depending on the platform; Linux uses `.tar.gz`), for `macosx.cocoa.x86_64`, `macosx.cocoa.aarch64`, `win32.win32.x86_64` and
-  `linux.gtk.x86_64`.
+## Official releases and pre-releases
 
-These archives do not contain a JDK and are not signed.
+The **Create & Publish new GAMA release** GitHub Actions workflow is started manually from the repository's *Actions* tab. It versions and builds the selected commit, packages the supported platforms, and can publish to selected destinations. The build also publishes the p2 update site. Publication destinations are unchecked by default, so starting the workflow does not by itself publish a GitHub release or a third-party package.
 
-## Official releases and pre-releases (CI)
-
-Releases are produced by the GitHub Actions workflows of
-[`.github/workflows`](https://github.com/gama-platform/gama/tree/main/.github/workflows), using the scripts of the [`travis`](https://github.com/gama-platform/gama/tree/main/travis) folder (the historical name has been kept; Travis CI itself is no longer used).
-
-### Continuous validation
-
-| Workflow | Trigger | What it does |
-|---|---|---|
-| `trigger-compilation.yaml` ("Continuous project validation") | every push (except changes limited to `.github/` or `travis/`), manual | Builds GAMA with `travis/build.sh` and tests the Linux build with `gama-headless.sh -validate` and `-test` (`travis-build-test.yaml`). Skipped when the branch has an open pull request. |
-| `trigger-pr.yaml` ("Pull Request validation") | pull requests (not drafts), manual | Builds the PR and `main`, tests the PR build, and compares SpotBugs reports: new violations fail the check. |
-| `trigger-doc-regeneration.yaml` ("Documentation Auto Refresh") | every Saturday, manual | Regenerates the reference documentation, see [Generation of the documentation](Documentation). |
-
-### Creating a release
-
-A release is created by running the workflow **"Create & Publish new GAMA release"** (`trigger-gama-release.yaml`) manually from the *Actions* tab. Its inputs are:
-
-| Input | Meaning |
+| Input | Purpose |
 |---|---|
-| `IS_STABLE_RELEASE` | stable release (`true`) or alpha pre-release (`false`, default) |
-| `tag` | version and Git tag, in the form `YYYY.MM.0` (for instance `2026.08.0`) |
-| `jdk` | version of the Temurin JDK embedded in the "with JDK" packages (for instance `25.0.4+7`) |
-| `releaseGithub`, `releaseDocker`, `releaseMicrosoft`, `releaseLinuxPpa`, `releaseNpmGaml` | where to publish (all unchecked by default) |
-| `skipTests`, `USE_BUILD_CACHE`, `USE_DEPENDENCY_CACHE` | debugging options |
+| `IS_STABLE_RELEASE` | Choose a stable release or alpha pre-release. |
+| `tag` | Version and Git tag, in the form `YYYY.MM.0`. |
+| `jdk` | Temurin JDK version embedded in the packages that include a JDK. |
+| `releaseGithub`, `releaseDocker`, `releaseMicrosoft`, `releaseLinuxPpa`, `releaseNpmGaml` | Select publication destinations. |
+| `skipTests` | Skip release package tests. |
+| `USE_BUILD_CACHE`, `USE_DEPENDENCY_CACHE` | Build troubleshooting options. |
 
-A pre-release can also be requested by pushing a commit whose message contains `ci release`: the validation workflow then dispatches the release workflow on that branch with `IS_STABLE_RELEASE=false` and the tag `<current year>.<current month>.0`, the other inputs keeping their default values.
+The GitHub and third-party publication checkboxes control separate destinations. In the current workflow, third-party publishing is downstream of GitHub publication, so leave GitHub publication selected when requesting a third-party release.
+
+The release workflow compiles and signs the GAMA JARs, publishes the p2 update site during the build, then packages Windows, Linux and macOS variants. It runs GAMA and package tests unless `skipTests` is selected. The packages include variants with and without an embedded JDK. macOS packages are signed and notarized. A stable release is published as the latest release when GitHub publication is selected; an alpha is marked as a pre-release. Third-party publishing can target Microsoft Store, Docker, the Linux PPA and the GAML syntax-highlighting package.
+
+The continuous validation workflows also build and validate changes: pushes (except changes limited to `.github/` or `travis/`) run a build and headless tests unless an open pull request is already validating the branch; pull requests build both the base branch and the proposed changes, test the proposed build and compare SpotBugs reports. The documentation reference is regenerated weekly by a separate workflow.
+
+The release workflow and its reusable build and publication steps are defined in the repository's [`.github/workflows`](https://github.com/gama-platform/gama/tree/main/.github/workflows) directory; build and packaging scripts are in [`travis`](https://github.com/gama-platform/gama/tree/main/travis). The folder name is historical; Travis CI is not used.
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
 flowchart LR
-    A[Compile<br/>travis-build.yaml] --> C[Embed JDK<br/>travis-packaging-jdk.yaml]
-    B[Prepare scripts<br/>bumpGamaVersion.sh] --> C
-    C --> L[Linux .deb]
-    C --> W[Windows installer]
-    C --> M[macOS signed &<br/>notarized .dmg]
-    A --> T[Tests]
-    L & W & M --> G[GitHub release<br/>travis-publish-github.yaml]
-    G --> X[Winget / Docker /<br/>PPA / prism-gaml]
-    A --> P[p2 update site]
+  start["Manual release workflow"] --> build["Version, compile and sign"]
+  build --> p2["Publish p2 update site"]
+  build --> package["Package platform builds"]
+  package --> test["Test GAMA and packages unless skipped"]
+  package --> gh{"GitHub publication selected?"}
+  gh -->|Yes| github["Publish GitHub release"]
+  github --> third["Optional third-party publication"]
+  gh -->|No| done["Build artifacts"]
 ```
-
-The main steps are:
-
-1. **Versioning.** `travis/bumpGamaVersion.sh` sets the version of all the bundles, features and products
-   with the Tycho versions plugin (`<tag>` for a stable release, `<tag>-SNAPSHOT` for a pre-release), updates
-   the copyright year of the Java headers, the installers' metadata and the build information (version,
-   commit, branch, date, JDK) stored in `gama.product/gama.product`. For a stable release, the product and
-   the p2 site are also pointed to the versioned update repository. These changes are made in the CI runner
-   only; nothing is committed back.
-2. **Compilation and signing of the JARs** (`travis-build.yaml`). The GAMA keystore is decoded from the
-   repository secrets and a `sign.maven` file activates the JAR-signing profile; `travis/build.sh` then
-   builds all the platforms. For public GitHub releases, the development logging/debug flags of the products
-   are disabled.
-3. **p2 update site.** `travis/deploy-p2.sh` builds `gama.p2site` and uploads it to the GAMA update server
-   (`/var/www/gama_updates/...`). This happens for every release, alpha or stable.
-4. **Packaging** (`travis-packaging*.yaml`). The archives are converted to zip files and, with
-   `travis/zip_withjdk.sh`, a "with JDK" variant embedding the requested Temurin JDK (downloaded from
-   Adoptium and checked against its SHA-256) is produced. Then:
-   - **Linux**: `.deb` packages `gama-platform` and `gama-platform-jdk`;
-   - **Windows**: installers built with Inno Setup (`windows_installer_script.iss`);
-   - **macOS**: for Intel and Apple Silicon, with and without JDK, the application is signed with the
-     Developer ID certificate (`travis/mac-sign.sh`, `what2sign.sh`, `entitlements.plist`, hardened
-     runtime), packaged as a `.dmg`, notarized with `notarytool` and stapled.
-   - Unless `skipTests` is set, the built GAMA and the Linux and macOS packages are tested.
-5. **Publication on GitHub** (`travis-publish-github.yaml`, if `releaseGithub` is checked).
-   `travis/publish-github.sh` renames the files as `GAMA_<version>_<Windows|Linux|MacOS_Intel|MacOS_Silicon>[_with_JDK]`
-   (`.exe`, `.zip`, `.deb`, `.dmg`); pre-release names are suffixed with the build date and the short commit
-   hash. A `checksum.txt` file (SHA1, SHA256, SHA512, MD5) is added. Any previous release with the same tag
-   is deleted and the tag is (re)created on the built commit. A pre-release is published as
-   *Alpha Version &lt;tag&gt;* (marked as pre-release); a stable release as *Version &lt;tag&gt;*, marked as
-   the latest release. Release notes are generated by GitHub.
-6. **Third parties** (`travis-publish-third-party.yaml`, after the GitHub publication, each one optional):
-   Winget (`GamaPlatform.Gama`, or `GamaPlatform.GamaAlpha` for pre-releases), a Docker image (by
-   triggering [gama.docker](https://github.com/gama-platform/gama.docker)), the Debian/Ubuntu repository
-   (by triggering [gama.ppa](https://github.com/gama-platform/gama.ppa)), and a new version of the
-   [prism-gaml](https://github.com/gama-platform/prism-gaml) syntax-highlighting package.
-
-The signing keys, certificates, notarization credentials, server credentials and bot token are stored as secrets of the repository: only maintainers can run the release workflow.
