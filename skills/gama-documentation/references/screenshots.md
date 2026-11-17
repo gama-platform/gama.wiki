@@ -25,9 +25,11 @@ python skills/gama-documentation/scripts/wiki_tools.py capture-window --title 'G
 The command reports the image dimensions. Inspect the saved image: some applications or rendering
 surfaces may not be captured completely by the native window API. For visible menus and overlays, try
 `capture-window --visible-window`; it records screen pixels inside the target window bounds and can
-include overlapping windows. Inspect the result and crop away anything unrelated. Linux X11 already
-captures the window's screen rectangle; Wayland requires an HCU frame and a crop. Keep a full-desktop
-HCU capture only when it provides suitable detail and the unrelated desktop can be excluded safely.
+include overlapping windows or a colored outline visible on the display. Inspect all four edges and crop
+out such outlines from the published image while retaining the control and enough interface context.
+Do not resize the image to hide them. Linux X11 already captures the window's screen rectangle; Wayland
+requires an HCU frame and a crop. Keep a full-desktop HCU capture only when it provides suitable detail
+and the unrelated desktop can be excluded safely.
 
 For recurring captures, follow the [UI scenario workflow](ui-scenarios.md) to reproduce
 the interaction and compare raw screenshots before applying publication crops or annotations.
@@ -78,6 +80,8 @@ a low-resolution PNG does not recover detail.
 Open the actual saved image when visual inspection is available. Check readability, clipping,
 context, accidental overlays, private information, and agreement with the surrounding explanation.
 OCR may supplement this inspection, especially for locating text; it is fallible and optional.
+After cropping or annotating, inspect the final saved file again, including its outer edges, so a display
+outline or capture overlay is not left in the published image.
 If visual inspection is unavailable, record what was verified and leave visual approval unresolved.
 A different operating system alone is not a reason to reject a screenshot.
 

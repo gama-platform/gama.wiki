@@ -59,7 +59,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_new_file.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_new_project.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/global_view_model_with_local_history_menu.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/global_view_model_with_local_history_menu.png | ok | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | Replace with a current, readable capture. |
@@ -68,10 +68,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_new_experiment_file.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_view_model.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/general_editor_preferences.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/editor_navigation_in_editor.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/editor_navigation_in_editor.png | ok | Current Windows capture shows the expanded editor search field with the Navigator, model tabs and GAML source for context; the colored outer display outline is cropped. |
 | resources/images/editingModels/editor_show_outline.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_model_with_mini-map.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/editor_options_presentation.png | missing | Referenced by a page; capture the image or remove the reference. |
+| resources/images/editingModels/editor_options_presentation.png | ok | Current Windows capture shows the Presentation submenu, editor toolbar and GAML source; the colored outer display outline is cropped. |
 | resources/images/editingModels/editor_context_menu.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/editor_options_edition.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/validation_controls.png | missing | Referenced by a page; capture the image or remove the reference. |

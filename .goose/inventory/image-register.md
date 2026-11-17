@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 406 |
-| images referenced by a page | 292 |
+| images on disk | 407 |
+| images referenced by a page | 290 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 114 |
-| SCREENSHOT NEEDED markers | 65 |
+| on disk, referenced by nothing | 117 |
+| SCREENSHOT NEEDED markers | 61 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 117 |
-| examined by a human or an agent | 210 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 114 |
+| examined by a human or an agent | 211 |
 | still unchecked | 196 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -40,17 +40,13 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:46)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:74)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:78)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:86)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:92)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:97)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:101)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:94)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:105)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:7)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:13)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:19)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:23)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:29)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:109)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:15)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:27)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:33)
+- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md:37)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:11)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:19)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
@@ -92,7 +88,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png`
 - `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png`
 - `resources/images/editingModels/editor_model_with_mini-map.png`
-- `resources/images/editingModels/editor_navigation_in_editor.png`
 - `resources/images/editingModels/editor_open_mini_map.png`
 - `resources/images/editingModels/editor_search_engine.png`
 - `resources/images/editingModels/editor_show_outline.png`
@@ -111,7 +106,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/general_view_model_with_editbox_default.png`
 - `resources/images/editingModels/general_view_model_with_preferences.png`
 - `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png`
-- `resources/images/editingModels/global_view_model_with_local_history_menu.png`
 - `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png`
 - `resources/images/editingModels/validation_action_clean.png`
 - `resources/images/editingModels/validation_model_with_imported_errors.png`
@@ -140,6 +134,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/trouble_menu_about_gama.png`
 - `resources/images/introduction/youtubeVideo1.jpg`
 - `resources/images/introduction/youtubeVideo2.jpg`
+- `resources/images/recipes/BENactivity2019.png`
+- `resources/images/recipes/BENcognitiveengine.png`
 - `resources/images/recipes/gitWithGama/AddIgnoreCommit.png`
 - `resources/images/recipes/gitWithGama/AddNewFileGit.png`
 - `resources/images/recipes/gitWithGama/AddedFileCommitGit.png`
@@ -180,11 +176,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/runningExperiments/launch_run_several_simulations.png`
 - `resources/images/runningExperiments/parameters_all_graphical_elements.png`
 - `resources/images/runningExperiments/parameters_parameter_view_buttons.png`
+- `resources/images/sirAnalysis/lhs_csv_result.png`
 - `resources/images/tutorials/3D_model1.png`
 - `resources/images/tutorials/3D_model_3.png`
 - `resources/images/tutorials/3D_model_LQ.png`
 - `resources/images/tutorials/Incremental_model2.png`
 - `resources/images/tutorials/forager_step6.png`
+- `resources/images/tutorials/predator_prey_sheep.png`
+- `resources/images/tutorials/predator_prey_wolf.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png`
 - `resources/images/workspaceProjectsAndModels/changews_close_error_same.png`
@@ -251,8 +250,9 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png` | 1488x538 | unchecked | - |  |
 | `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png` | 2680x1624 | unchecked | - |  |
 | `resources/images/editingModels/editor_model_with_mini-map.png` | 3584x2116 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/editingModels/editor_navigation_in_editor.png` | 2118x1376 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/editor_navigation_in_editor.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current Windows capture shows the expanded editor search field with the Navigator, model tabs and GAML source for context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/editor_open_mini_map.png` | 2470x674 | unchecked | - |  |
+| `resources/images/editingModels/editor_options_presentation.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current Windows capture shows the Presentation submenu, editor toolbar and GAML source; the colored outer display outline is cropped. |
 | `resources/images/editingModels/editor_search_engine.png` | 2118x1376 | unchecked | - |  |
 | `resources/images/editingModels/editor_show_outline.png` | 2118x1376 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | - |  |
@@ -275,7 +275,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/general_view_model_with_experiment.png` | 2328x1464 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
 | `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 2056x1256 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2052x1258 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/validation_action_clean.png` | 1376x420 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
@@ -428,8 +428,8 @@ nobody has looked at the picture yet.
 | `resources/images/project/projects_simple.png` | 366x80 | ok | Community/Projects.md | Matches the documented content. |
 | `resources/images/project/projects_slam_b.png` | 439x300 | ok | Community/Projects.md | Matches the documented content. |
 | `resources/images/recipes/BEN2019Angl.png` | 962x812 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Clear conceptual diagram with legible labels at the provided resolution. |
-| `resources/images/recipes/BENactivity2019.png` | 366x508 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Activity flow diagram is legible and its sequence is easy to follow. |
-| `resources/images/recipes/BENcognitiveengine.png` | 609x641 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Decision flow diagram is legible and supports the decision-process section. |
+| `resources/images/recipes/BENactivity2019.png` | 366x508 | ok | - | Activity flow diagram is legible and its sequence is easy to follow. |
+| `resources/images/recipes/BENcognitiveengine.png` | 609x641 | ok | - | Decision flow diagram is legible and supports the decision-process section. |
 | `resources/images/recipes/addition_matrix.png` | 1873x867 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/anisotropic_diffusion.png` | 2149x889 | unchecked | Tutorials/Recipes/Diffusion.md |  |
 | `resources/images/recipes/convolution.png` | 661x369 | unchecked | Tutorials/Recipes/Diffusion.md |  |
@@ -537,9 +537,9 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 780x400 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Matches the documented content. |
 | `resources/images/runningExperiments/shared_zoom.png` | 2880x1574 | unchecked | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md |  |
 | `resources/images/sirAnalysis/betad_report.png` | 542x222 | unchecked | SIRAnalysis_step7.md |  |
-| `resources/images/sirAnalysis/lhs_csv_result.png` | 1598x382 | unchecked | SIRAnalysis_step3.md |  |
+| `resources/images/sirAnalysis/lhs_csv_result.png` | 1598x382 | unchecked | - |  |
 | `resources/images/sirAnalysis/morris_report.png` | 624x516 | unchecked | SIRAnalysis_step5.md |  |
-| `resources/images/sirAnalysis/sir_display_and_dynamics.png` | 2940x1912 | unchecked | SIRAnalysis.md |  |
+| `resources/images/sirAnalysis/sir_display_and_dynamics.png` | 2940x1912 | unchecked | SIRAnalysis.md, SIRAnalysis_step1.md |  |
 | `resources/images/sirAnalysis/sobol_report.png` | 1556x206 | unchecked | SIRAnalysis_step6.md |  |
 | `resources/images/sirAnalysis/stochanalysis_report.png` | 1942x648 | unchecked | SIRAnalysis_step4.md |  |
 | `resources/images/splashscreens/splash_1_1.png` | 645x517 | unchecked | WikiOnly/OlderVersions.md |  |
@@ -556,9 +556,9 @@ nobody has looked at the picture yet.
 | `resources/images/splashscreens/splash_1_9_2.png` | 600x603 | unchecked | WikiOnly/OlderVersions.md |  |
 | `resources/images/splashscreens/splash_1_9_3.png` | 550x553 | unchecked | WikiOnly/OlderVersions.md |  |
 | `resources/images/splashscreens/splash_2025-06.png` | 600x600 | unchecked | WikiOnly/OlderVersions.md |  |
-| `resources/images/tutorials/3D_model1.png` | 500x500 | review | - | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| `resources/images/tutorials/3D_model_3.png` | 2274x1640 | review | - | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| `resources/images/tutorials/3D_model_LQ.png` | 250x250 | review | - | Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| `resources/images/tutorials/3D_model1.png` | 500x500 | review | - | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| `resources/images/tutorials/3D_model_3.png` | 2274x1640 | review | - | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
+| `resources/images/tutorials/3D_model_LQ.png` | 250x250 | review | - | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | `resources/images/tutorials/Incremental_model1.jpg` | 660x505 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md |  |
 | `resources/images/tutorials/Incremental_model2.png` | 3584x2118 | unchecked | - |  |
 | `resources/images/tutorials/Incremental_model3.png` | 3584x2118 | unchecked | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step3.md |  |
@@ -581,8 +581,8 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/predator_prey_browser.png` | 2706x2100 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md |  |
 | `resources/images/tutorials/predator_prey_inspector.png` | 3282x1878 | reshoot | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md | Replace with a current, readable capture. |
 | `resources/images/tutorials/predator_prey_raster_map.png` | 50x50 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md |  |
-| `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md |  |
-| `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md |  |
+| `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | - |  |
+| `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | - |  |
 | `resources/images/tutorials/road_traffic.png` | 3584x2118 | reshoot | Tutorials/Tutorials/RoadTrafficModel.md | The full-window capture exposes machine-specific file paths and an old interface. Replace it with a clean, current view of the model before reuse. |
 | `resources/images/tutorials/roads_display.png` | 75x162 | unchecked | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | - |  |
