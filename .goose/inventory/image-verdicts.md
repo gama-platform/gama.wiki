@@ -49,7 +49,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/menuCommand_toolbar_instantiating_agents.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | reshoot | The inspector is truncated at the right edge, tiny at 420x270 and from the older interface; retake a complete, readable inspector in the current Windows build. SHA-256: FE7B68767625045126DAEE5E3C09ED288DE141BD165C566AB9455B93DA7C5E2A. |
 | resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | Context menu and Presentation submenu are legible and retain the map, but the capture needs a current Windows retake with a tight callout on the parent Presentation row to make the submenu route explicit. SHA-256: CAC883E829B2BEEF23966680A97C5254701A3EB72F7AEBE7B6CADA78411F048B. |
 | resources/images/runningExperiments/batch_Information_bar.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | ok | Matches the documented content. |
@@ -119,12 +119,12 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls; colored display strip is excluded. SHA-256: 7B397BD66622190DBF67F9447B8A12EC51E5D29AD8B0F13AEB6BDAD2180131CE. |
 | resources/images/runningExperiments/parameters_view_more_menu_current.png | ok | Current GAMA Parameters view with Revert parameter values highlighted in its More menu; colored display strip is excluded. SHA-256: 2E59E09083A36F26CCA1E132A5006A18F3F98003F14DCFDE870A17AC3ED1F932. |
 | resources/images/runningExperiments/launch_run_several_simulations_current.png | ok | Current GAMA 2026-11 experiment window with three Ant Foraging simulations and a populated comparison chart; colored display strips are excluded. SHA-256: 13AAE6E7CBFC4DAA0502DCF002458DCE70A622291A77B9035C2FA83CC49D32C1. |
-| resources/images/runningExperiments/errors_view_div0.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/errors_view_nilagent.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/errors_view_div0.png | reshoot | Error stack is readable but shown in the older interface; reproduce the division-by-zero example in the current build and retain its complete Errors view. SHA-256: 9382553EA794EF25200822F5382CB95C26E62DD60BB74599CBEF439AF23213C9. |
+| resources/images/runningExperiments/errors_view_nilagent.png | reshoot | Warning stack is readable but shown in the older interface; reproduce the nil-agent example in the current build and retain its complete Errors view. SHA-256: ACEC0C6CA18E6F59DE54DD6CF64D92D397228AE436740FFCADDF4C2E8963B2E0. |
 | resources/images/runningExperiments/inspectMonitor_browse_result.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/inspectMonitor_browse_menu.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/inspectMonitor_add_monitor.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png | reshoot | Numbered arrows cover parts of the toolbar controls and the capture uses an older UI; retake the Browser commands in the current build with tight callouts that do not obscure the buttons. SHA-256: B453C2F6E92276AD3E92369A61C3589C89F5509F5D8F02F7BA3F2575D1F8BF37. |
+| resources/images/runningExperiments/inspectMonitor_browse_menu.png | reshoot | macOS menu capture is from the older interface and includes an installation path in its title bar; retake the population submenu path in the current Windows build with its parent menu visible. SHA-256: 905D1EDF2F95B64B89E1D365414A0E3B406E120653BD5A557CC9940A66F35F00. |
+| resources/images/runningExperiments/inspectMonitor_add_monitor.png | reshoot | Views menu route is legible but shown in the older interface; retake it in the current build while retaining the simulation perspective context and the complete menu. SHA-256: 5909B51D95E4B9B03B6D6A0BC3F5905D1B2CE7875BD23B27602BF0A333E5FA36. |
 | resources/images/runningExperiments/inspectMonitor_parameters_monitors.png | ok | Matches the documented content. |
 | resources/images/optimizingModels/grid_execution_sequential.png | ok | Matches the documented content. |
 | resources/images/optimizingModels/grid_execution_parallel.png | ok | Matches the documented content. |
@@ -193,8 +193,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/up6.install_restart.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/up7.open_advanced.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/up8.prefs_update.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png | reshoot | The old GAMA 1.8 capture is blurry, includes a private installation path, and a large arrow obscures the inspector; rebuild the example in the current UI and use an unobstructed, contextual comparison. SHA-256: D2B6CAFCD7DD2F1E1DCA68E2427282FFE3C6A970DC5082829909C679D55A44A0. |
+| resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png | reshoot | macOS preferences capture has black margins, a large arrow and a frame covering text; retake the relevant color control in the current build with a restrained callout only if needed. SHA-256: 47CD0C3C573FF552A6A7388BEF6928AAAC82042D625083408C80177B3CA79096. |
 | resources/images/runningExperiments/inspectMonitor_monitor.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/inspectMonitor_monitor_definition.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/launch_experiment_running.png | ok | Matches the documented content. |
