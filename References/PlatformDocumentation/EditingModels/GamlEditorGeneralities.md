@@ -82,9 +82,7 @@ You can choose to display or not some information in your Editor, from the **Edi
 
 The **Presentation** submenu contains controls for zoom, editor layout, line numbers, code folding, word wrap, the markers overview and inline markers. It also contains **Use a menu for experiments**. The menu's view commands open or close the Outline, Navigation, versions and dependencies views when available.
 
-![The GAML editor's Presentation menu is open, with zoom, layout and display commands visible.](resources/images/editingModels/editor_options_presentation.png)
-
-*The red outline marks the Presentation submenu in Editor options.*
+![The GAML editor's Presentation submenu is open beside the Editor options menu and toolbar.](resources/images/editingModels/editor_options_presentation.png)
 
 ## Multiple editors
 

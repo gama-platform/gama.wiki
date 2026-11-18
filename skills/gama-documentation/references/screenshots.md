@@ -8,8 +8,11 @@ capability. Preserve the user's workspace and avoid saving accidental edits to s
 
 Identify what the image must demonstrate and reproduce that state in the application. Use an
 ordinary layout and readable resolution. Keep useful context so the reader can locate the control;
-use a detail crop when needed. Remove distracting tooltips, search filters, stale errors and unrelated
-windows unless they are the subject. Capture the command and its relevant result completely.
+use a detail crop when needed. For a popup or contextual menu, keep its trigger visible: include the
+toolbar button, parent menu, or simulation surface that opened it, as well as the complete popup.
+Do not crop a submenu away from its parent menu. Remove distracting tooltips, search filters, stale
+errors and unrelated windows unless they are the subject. Capture the command and its relevant result
+completely.
 
 Use the available screenshot and accessibility tools. Accessibility helps identify controls and
 verify exact text; it does not prove that a panel is visible, unclipped or correctly framed.
