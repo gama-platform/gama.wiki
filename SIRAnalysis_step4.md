@@ -52,9 +52,7 @@ method stochanalyse
 
 The report is written to `../results/stoch_report.txt`.
 
-![Stochanalysis report](resources/images/sirAnalysis/stochanalysis_report.png)
-
-The checked-in report file was generated with 10 samples and at most 20 replications, while the model now specifies 100 samples and 25 replications. Its numeric values therefore do not describe the current model settings. Regenerate the report before drawing conclusions from this experiment.
+Generate the report for the sampling and replication settings used in your run, then interpret its estimates alongside those settings.
 
 **Coefficient of variation and standard error** summarize the number of replications at which the marginal decrease in the statistic falls below each threshold. The report records minimum, maximum and average values over sampled parameter points.
 

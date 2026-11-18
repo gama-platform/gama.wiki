@@ -78,11 +78,7 @@ method sobol
 
 ## Reading the report
 
-The report uses CSV columns for the output, parameter, first-order estimate and confidence, and total-order estimate and confidence:
-
-![Sobol report](resources/images/sirAnalysis/sobol_report.png)
-
-The configured CSV report contains first-order and total-order estimates and confidence values for `nb_recovered` and each parameter. Interpret the values and uncertainty from a report generated with the model configuration being analyzed. The image illustrates the report format; use the output from your run for analysis.
+The report uses CSV columns for the output, parameter, first-order estimate and confidence, and total-order estimate and confidence. Interpret the values and uncertainty using the model configuration that generated the report.
 
 ---
 

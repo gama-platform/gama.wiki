@@ -58,11 +58,9 @@ The model sets `levels: 10` and `sample: 50`. Its configured output files are `.
 
 ## Reading the report
 
-The configured report path is `../results/morris_report.txt`; the raw run data is written to `../results/morris_raw.csv`. Interpret μ, μ* and σ from the report produced by the model run being analyzed. The image illustrates the report format.
+The configured report path is `../results/morris_report.txt`; the raw run data is written to `../results/morris_raw.csv`. The report gives μ, μ* and σ for each input parameter.
 
-![Morris Report](resources/images/sirAnalysis/morris_report.png)
-
-For each parameter, compare the absolute-effect mean μ* and the spread σ. The source experiment writes raw sampled results to `../results/morris_raw.csv`.
+For each parameter, compare the absolute-effect mean μ* and the spread σ.
 
 ---
 

@@ -65,11 +65,7 @@ method betad
 
 ## Reading the report
 
-The report file contains the output name, input parameter and estimated value:
-
-![Beta^d report](resources/images/sirAnalysis/betad_report.png)
-
-The report shows the output name, input parameter and estimated value. The implementation uses an empirical CDF with a discretized output range; compare results only when the sampling and model settings are understood. The image illustrates report format; use results generated from your own run for analysis.
+The report file contains the output name, input parameter and estimated value. The implementation uses an empirical CDF with a discretized output range; interpret estimates alongside the sampling and model settings that produced them.
 
 ---
 
