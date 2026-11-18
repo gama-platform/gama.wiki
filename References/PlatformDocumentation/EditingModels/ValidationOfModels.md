@@ -26,9 +26,9 @@ Validation also considers errors reported in imported models. The editor can rep
 
 ## Change marker display
 
-The advanced preferences inherited from Eclipse include text-editor annotation settings. Open **Support > Preferences**, choose **Advanced...**, then navigate to **General > Editors > Text Editors > Annotations** to configure how annotation types appear in the editor.
+The advanced preferences inherited from Eclipse include text-editor annotation settings. Open **Support > Preferences**, choose **Advanced...** at the bottom of the window, then navigate to **General > Editors > Text Editors > Annotations** to configure how annotation types appear in the editor.
 
-<!-- SCREENSHOT NEEDED: Capture the Advanced preferences at the Text Editors > Annotations page with the relevant annotation settings visible. Save as resources/images/editingModels/validation_preferences_annotations.png. -->
+![The Advanced Annotations preferences with Errors selected and its display options visible.](resources/images/editingModels/validation_preferences_annotations.png)
 
 ## Clean and validate the workspace
 

@@ -7,10 +7,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 236 |
 | images on disk | 432 |
-| images referenced by a page | 288 |
+| images referenced by a page | 289 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 144 |
-| SCREENSHOT NEEDED markers | 21 |
+| on disk, referenced by nothing | 143 |
+| SCREENSHOT NEEDED markers | 20 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 102 |
 | examined by a human or an agent | 250 |
@@ -36,7 +36,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:108)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
-- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -76,7 +75,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png`
 - `resources/images/editingModels/validation_model_with_warnings.png`
 - `resources/images/editingModels/validation_model_with_warnings_and_hover.png`
-- `resources/images/editingModels/validation_preferences_annotations.png`
 - `resources/images/editingModels/validation_semantic_error_detail.png`
 - `resources/images/export/export_ask_open_explorer.png`
 - `resources/images/export/export_model_button.png`
@@ -287,7 +285,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png` | 714x404 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_warnings.png` | 2138x1418 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_warnings_and_hover.png` | 622x228 | unchecked | - |  |
-| `resources/images/editingModels/validation_preferences_annotations.png` | 1932x1162 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_preferences_annotations.png` | 681x350 | reshoot | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Replace with a current, readable capture. |
 | `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | - |  |
 | `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | Matches the documented content. |
 | `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | Matches the documented content. |
