@@ -285,7 +285,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png` | 714x404 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_warnings.png` | 2138x1418 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_warnings_and_hover.png` | 622x228 | unchecked | - |  |
-| `resources/images/editingModels/validation_preferences_annotations.png` | 681x350 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Windows capture of General > Editors > Text Editors > Annotations in GAMA's advanced preferences. Errors is selected and its display options are readable. SHA-256: 9C7BFA72B72DB1C375B93C8FF4CD9CDCB6A56B64770881D33290D0910F25C241. |
+| `resources/images/editingModels/validation_preferences_annotations.png` | 681x350 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Windows capture of General > Editors > Text Editors > Annotations in GAMA's advanced preferences. The path and Errors row are outlined; the Show in controls remain unobscured. SHA-256: 037A03C1136C4B1B01ED0D57F3C1CB7BDADC43FE34E5D9F2AA633B795FD23AF4. |
 | `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | - |  |
 | `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | Matches the documented content. |
 | `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | Matches the documented content. |
