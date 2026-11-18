@@ -20,13 +20,9 @@ Try the other display type available to the model, if it provides one. OpenGL di
 
 The **MEM** indicator in GAMA's status area shows the proportion of the Java heap currently used. Hover over it to see the amount used and the maximum heap size. Select the indicator to request garbage collection for memory that is no longer in use.
 
-To change the maximum heap size, open GAMA preferences, choose **Execution > Memory**, and edit **Maximum memory allocated in Mb**. The change requires a restart. If this setting is unavailable, adjust the `-Xmx` option in `Gama.ini` and restart GAMA. The `-Xms` option sets the initial heap size; `-Xmx` sets the maximum. Choose values that leave enough memory for the operating system and other applications.
+To inspect the maximum heap size, open GAMA preferences and choose **Execution > Memory**. If **Maximum memory allocated in Mb** is editable, change it there and restart GAMA. If it is disabled, configure the `-Xmx` option in `Gama.ini` and restart; `-Xms` sets the initial heap size, while `-Xmx` sets the maximum. Leave enough memory for the operating system and other applications.
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/trouble_memory_preferences.png
-     Shows: GAMA preferences on the Execution tab with the Memory group and Maximum memory allocated in Mb visible.
-     Why: the screenshot should show where to adjust the maximum heap size.
-     How: capture the preference window at native resolution with the tab, group, setting label, and control readable.
--->
+![The Execution preferences show the Memory group and the maximum-memory field, which is disabled when its value is managed through Gama.ini.](resources/images/installationAndLaunching/trouble_memory_preferences.png)
 
 ![The GAMA memory indicator with the used and maximum heap values.](resources/images/installationAndLaunching/trouble_memory_status.png)
 
@@ -40,11 +36,7 @@ Chart and display updates have separate settings. In GAMA preferences, under **D
 
 If a shapefile is modified while a model is running, open GAMA preferences, choose **Data and Operators > GIS data and caching**, and disable **Mapping and caching of shapefiles in memory**. This setting controls whether shapefile data is cached in memory; disabling it can help when files change during the simulation.
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/trouble_gis_cache_preferences.png
-     Shows: GAMA preferences on Data and Operators with the GIS data and caching group and its in-memory mapping setting visible.
-     Why: the screenshot should show the setting referenced by this troubleshooting step.
-     How: capture the preference window at native resolution with the tab, group, setting label, and control readable.
--->
+![The Data and Operators preferences show the in-memory shapefile mapping and caching control.](resources/images/installationAndLaunching/trouble_gis_cache_preferences.png)
 
 ## Report a problem
 

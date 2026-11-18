@@ -29,6 +29,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/menuCommand_menu_agents_user_command.png | ok | Matches the documented content. |
 | resources/images/definingGUIExperiment/user_command_inside_species2.png | delete | No longer supports the current text. |
 | resources/images/definingGUIExperiment/user_command_inside_expe.png | ok | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
+| resources/images/installationAndLaunching/trouble_memory_preferences.png | ok | Windows capture from packaged GAMA 2026-11; the Execution tab shows the Memory group and disabled maximum-memory field, with the UI note directing changes to Gama.ini. SHA-256: 68E71B431387814A77F8668F06E2098DECC216748BA723F01D415052999DE9BD. |
+| resources/images/installationAndLaunching/trouble_gis_cache_preferences.png | ok | Windows capture from packaged GAMA 2026-11; the Data and Operators tab shows the in-memory shapefile caching control. SHA-256: 3114B938D21E137FC3834DE27D233046DA6D81B2A1E3EF67E2C1C378481D98AD. |
 | resources/images/definingGUIExperiment/input_cmd.png | reshoot | Replace with a current native-resolution capture without workspace-specific details. |
 | resources/images/definingGUIExperiment/layers_size_position.png | ok | Clear diagram of layer position and extent. |
 | resources/images/definingGUIExperiment/parameters_3_category.png | reshoot | Replace the demo model and workspace-specific capture with a current native-resolution image. |
@@ -78,7 +80,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_view_model_with_preferences.png | delete | Superseded by `editor_context_menu.png`, which shows Preferences and the current editor context menu. |
 | resources/images/editingModels/general_new_experiment_file.png | ok | Current Standalone experiment wizard with a workspace model selected, a generic author value and the GUI/Headless choice visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model.png | ok | Current empty GAML model with a GUI experiment in the editor beside the User project tree. Cropped to remove the yellow window border. |
-| resources/images/editingModels/general_editor_preferences.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/general_editor_preferences.png | ok | Windows capture from packaged GAMA 2026-11 opened through the GAML editor context menu; the Editors tab, font option and light-theme syntax colours are readable. SHA-256: 935CC42C1962688B5A2F4E2FE03C25AAA994742CCFA8F5E0383089A06A460BA6. |
 | resources/images/editingModels/editor_navigation_in_editor.png | ok | Current Windows capture shows the expanded editor search field with the Navigator, model tabs and GAML source for context; the colored outer display outline is cropped. |
 | resources/images/editingModels/editor_show_outline.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_model_with_mini-map.png | reshoot | Replace with a current, readable capture. |

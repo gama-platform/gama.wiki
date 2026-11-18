@@ -74,7 +74,7 @@ The editor context menu also opens **Preferences...** for editor-wide settings.
 
 These preferences apply across GAMA workspaces for the current operating-system account. The **Editor options** menu also contains controls for the active editor; see [GAML Editor tools](GamlEditorToolbar).
 
-<!-- SCREENSHOT NEEDED: Capture the current editor preferences page opened from the GAML editor context menu. Save as resources/images/editingModels/general_editor_preferences.png. -->
+![The Editors preferences page shows editor options, font controls and syntax-colour settings.](resources/images/editingModels/general_editor_preferences.png)
 
 ## Additional information in the Editor
 

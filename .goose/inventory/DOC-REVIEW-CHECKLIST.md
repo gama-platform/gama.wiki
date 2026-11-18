@@ -41,14 +41,14 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait |
 | 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait |
 | 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait |
-| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 10 | 13 | 0 | old editor captures | partiel |
+| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 11 | 12 | 0 | old editor captures | partiel |
 | 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 0 | 6 | 0 | old editor captures | partiel |
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 0 | 5 | 0 | old validation captures | partiel |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 3 | 2 | 0 | - | partiel |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 0 | 3 | 0 | launcher archives | partiel |
-| 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 2 | 2 | 0 | - | partiel |
+| 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 4 | 0 | 0 | - | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
 | 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | Network screenshot shows server enabled; recapture with the default disabled | partiel |

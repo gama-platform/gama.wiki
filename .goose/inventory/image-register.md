@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 427 |
-| images referenced by a page | 282 |
+| images on disk | 429 |
+| images referenced by a page | 285 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 145 |
-| SCREENSHOT NEEDED markers | 27 |
+| on disk, referenced by nothing | 144 |
+| SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 103 |
-| examined by a human or an agent | 245 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 102 |
+| examined by a human or an agent | 247 |
 | still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -34,15 +34,12 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
-- `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:77)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:108)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
 - `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:35)
 - `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:40)
 - `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
-- `resources/images/installationAndLaunching/trouble_memory_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:25)
-- `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png`  (References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md:43)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -61,7 +58,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/editor_show_outline.png`
 - `resources/images/editingModels/editor_vocabulary_help.png`
 - `resources/images/editingModels/general_editbox_preferences.png`
-- `resources/images/editingModels/general_editor_preferences.png`
 - `resources/images/editingModels/general_models_edition_menu.png`
 - `resources/images/editingModels/general_view_model_with_bookmarks.png`
 - `resources/images/editingModels/general_view_model_with_editbox_default.png`
@@ -259,7 +255,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | - |  |
 | `resources/images/editingModels/general_button_create_experiment.png` | 1078x270 | unchecked | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md |  |
 | `resources/images/editingModels/general_editbox_preferences.png` | 1844x1478 | unchecked | - |  |
-| `resources/images/editingModels/general_editor_preferences.png` | 1932x1772 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/editingModels/general_editor_preferences.png` | 1260x720 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Windows capture from packaged GAMA 2026-11 opened through the GAML editor context menu; the Editors tab, font option and light-theme syntax colours are readable. SHA-256: 935CC42C1962688B5A2F4E2FE03C25AAA994742CCFA8F5E0383089A06A460BA6. |
 | `resources/images/editingModels/general_models_edition_menu.png` | 2072x1540 | unchecked | - |  |
 | `resources/images/editingModels/general_new_experiment_file.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Standalone experiment wizard with a workspace model selected, a generic author value and the GUI/Headless choice visible. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/general_new_file.png` | 2552x1384 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current User category context menu with the New submenu and model, test, file and folder entries visible. Cropped to remove the yellow window border. |
@@ -354,7 +350,9 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | review | - | Resolve the content decision before reuse. |
 | `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/trouble_gis_cache_preferences.png` | 630x650 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Windows capture from packaged GAMA 2026-11; the Data and Operators tab shows the in-memory shapefile caching control. SHA-256: 3114B938D21E137FC3834DE27D233046DA6D81B2A1E3EF67E2C1C378481D98AD. |
 | `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | delete | - | Unreferenced or superseded. |
+| `resources/images/installationAndLaunching/trouble_memory_preferences.png` | 1260x535 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Windows capture from packaged GAMA 2026-11; the Execution tab shows the Memory group and disabled maximum-memory field, with the UI note directing changes to Gama.ini. SHA-256: 68E71B431387814A77F8668F06E2098DECC216748BA723F01D415052999DE9BD. |
 | `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/installationAndLaunching/up2.dialog_install.png` | 1940x1426 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
