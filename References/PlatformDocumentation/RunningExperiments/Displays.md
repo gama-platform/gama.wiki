@@ -45,9 +45,9 @@ When the view is displayed in **fullscreen mode**, the toolbar moves to the bott
 
 ![A Java2D road map in fullscreen mode, with the experiment and display controls along its bottom edge.](resources/images/runningExperiments/displays_fullscreen_context.png)
 
-![The experiment controls at the left end of the fullscreen toolbar, over the display area.](resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png)
+![The run, step, speed, reload and close controls at the left end of the fullscreen toolbar.](resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png)
 
-![The display controls at the right end of the fullscreen toolbar, over the display area.](resources/images/runningExperiments/displays_fullscreen_toolbar_display.png)
+![The display controls at the right end of the fullscreen toolbar.](resources/images/runningExperiments/displays_fullscreen_toolbar_display.png)
 
 ## 3D displays
 
