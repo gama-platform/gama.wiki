@@ -104,7 +104,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_view_model_side_by_side.png | ok | Current GAMA Windows capture shows the GAML editor split into two side-by-side areas. Cropped to the editor panes; the yellow display outline and unrelated views are excluded. |
 | resources/images/editingModels/global_view_model_with_local_history_side_by_side.png | reshoot | The current change view must use a neutral, user-facing model and show a real saved revision comparison. |
 | resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | Replace with a current, readable capture. |
-| resources/images/tutorials/predator_prey_inspector.png | reshoot | Replace with a current, readable capture. |
+| resources/images/tutorials/predator_prey_inspector.png | reshoot | Current hash ca4a0acc11e3fc6e09ca173b936246508209b27a07ceaf32d74e094176fd8745. Legacy macOS interface and private source path; the inspector and route menu are visible, but both should be recaptured on current light-theme GAMA. |
 | resources/images/comodel/comodel_urban_traffic.png | reshoot | Replace with a current, readable capture. |
 | resources/images/recipes/gitWithGama/CreateRepositoryButton.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/workspaceProjectsAndModels/navigator_error.png | ok | Matches the documented content. |
@@ -295,8 +295,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/gitWithGama/SelectRepositoryFolder.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/ShowViewWindow.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| resources/images/tutorials/predator_prey.png | reshoot | The full-window capture exposes a machine-specific source path and an old interface. Replace it with a clean, current view of the model before reuse. |
-| resources/images/tutorials/road_traffic.png | ok | Current Windows capture from the packaged GAMA 2026-11 app after 73 cycles (12 h 10), showing the road-status chart and people-objective pie chart. The crop removes the window title and yellow desktop border; GIS path controls are collapsed. |
+| resources/images/tutorials/predator_prey.png | reshoot | Current hash 951c469f4dbb99f4efb302c03b219da96d1343c5dd44947d52f8d3911bc1937c. Legacy macOS interface and personal `/Users/ben/...` source path remain visible; replace with a current light-theme model run. |
+| resources/images/tutorials/road_traffic.png | ok | Current hash 4b2b112ac3bdac9712f34dbeabccd4a759d4b76955c9bab4c639bb0bf4dd9eaf. The light-theme GAMA window shows the city model, road-status chart and objectives pie chart without a yellow edge or unrelated desktop; chart and pie state are visible. |
 | resources/images/tutorials/forager_step6.png | delete | Superseded by a relevant crop that removes the machine-specific title path and unrelated panels. |
 | resources/images/tutorials/forager_training.png | ok | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
 | resources/images/tutorials/Luneray.jpg | ok | The location collage is clear at its current display size and introduces the tutorial setting. |
@@ -312,6 +312,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/gitWithGama/nextImportGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 
 
-| resources/images/workspaceProjectsAndModels/changews_menu_switch.png | ok | Current GAMA File menu shows the exact Switch Workspace... label; the crop removes the yellow display edge. |
-| resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png | ok | Workspace dialog shows GAMA Workspace, Browse..., Remember, OK and Cancel with a neutral example folder. |
-| resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png | ok | GAMA confirmation asks to create the destination workspace and copy the current projects before proceeding. |
+| resources/images/workspaceProjectsAndModels/changews_menu_switch.png | ok | Current hash 2ac84f7e5fad85b9e2a63d790cdb3acf55838d3923b1b82923b2254c0c8baab4. The complete File menu and menu bar give route context; the tight box identifies Switch Workspace... in the long menu without covering its label. |
+| resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png | ok | Current hash 0a6470680f8a87fa7616d37891b12bf3b442d325725f629242b6781bb690e8ae. The full light dialog is crisp and shows its workspace field, Browse, Remember, Clone, OK and Cancel controls without crop or annotation. |
+| resources/images/workspaceProjectsAndModels/changews_dialog_switch_clone.png | ok | Current hash acb2587d66daf0788834dfcab336aafd2e2cee0454bdd8d927eab62ab639155a. The full confirmation prompt and both choices are readable; no crop, annotation or extraneous content. |
+| resources/images/tutorials/predator_prey_browser.png | reshoot | Current hash 8c0e1bee63a58ed4f23409a060acec896acd8ce2cdf96ef1e9ef0a0e3b516929. Legacy macOS interface and private source path; it shows the browser table but should be recaptured on current light-theme GAMA. |
+| resources/images/tutorials/roads_display.png | reshoot | Current hash e446cefabe4ed4ea91b12fe364c183864c03d0b14c0035a6e63dab9f860bd7c7. The 75x162 asset is only a narrow road-like stripe and does not show the road geometry described in the text. Replace it with a legible 3D road view or remove it if the text can stand alone. |
