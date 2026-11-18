@@ -177,7 +177,7 @@ The Gen* project has the ambition to propose tools and methods to generate reali
 
 **Contact:** Alexis  Drogoul & Kevin Chapuis
 
-![GENSTAR visualisation](resources/images/project/GENSTAR_poc.png)
+![GENSTAR spatial model visualization over colored zones, with links between locations.](resources/images/project/GENSTAR_poc.png)
 
 ### MAELIA
 

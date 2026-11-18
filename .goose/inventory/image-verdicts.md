@@ -94,7 +94,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/comodel/comodel_urban_traffic.png | reshoot | Replace with a current, readable capture. |
 | resources/images/recipes/gitWithGama/CreateRepositoryButton.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/workspaceProjectsAndModels/navigator_error.png | reshoot | Current hash a660a055d994cf9d97a1f4adc0278a52ffdecfd24953ee8cca18b0965647d8c6. The error/valid distinction is visible, but the fixture is named Wiki_Captures and exposes Broken Model/Valid Model capture-test entries; replace with a neutral example. The stray red marker at the far right should also be excluded. |
-| resources/images/project/GENSTAR_poc.png | review | Resolve the content decision before reuse. |
+| resources/images/project/GENSTAR_poc.png | ok | Map output is complete and clear; the application frame and private source path are absent. SHA-256: C2222B345E0F87962B7C7DDEBD41EA17E7715C55E4D3C508BA23D5766272AAF4. |
 | resources/images/graphicalEditor/installing_graphical_editor.JPG | delete | Unreferenced or superseded. |
 | resources/images/graphical_editor/installing_graphical_editor.JPG | delete | Unreferenced or superseded. |
 | resources/images/workspaceProjectsAndModels/navigator_library_2_folders_expanded.png | delete | Unreferenced or superseded. |
@@ -157,7 +157,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/project/projects_moovhanoi.png | ok | The application title and global toolbar are cropped out; the project and display controls remain fully framed. |
 | resources/images/project/projects_comokit.png | ok | Matches the documented content. |
 | resources/images/project/HKA_visual.JPG | reshoot | The image is a soft-focus photograph of a display; use a direct, sharp project image. |
-| resources/images/project/cityscope.png | review | Project context is clear, but the small interface labels are not readable at the published size. |
+| resources/images/project/cityscope.png | ok | The photo clearly shows CityScope as a physical and digital urban-planning display; small overlay labels are not needed to understand the project description. SHA-256: 6F62303D186FE01784B704DE024F308AEE8367149EC495168E40F7339DDF7059. |
 | resources/images/installationAndLaunching/windows_high_dpi_properties.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/windows_high_dpi_override.png | ok | Matches the documented content. |
 | resources/images/exploringModel/happy_people_vs_groups.png | ok | Matches the documented content. |
