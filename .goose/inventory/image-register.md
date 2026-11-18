@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 429 |
-| images referenced by a page | 285 |
+| images on disk | 431 |
+| images referenced by a page | 287 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 144 |
-| SCREENSHOT NEEDED markers | 24 |
+| SCREENSHOT NEEDED markers | 22 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 102 |
-| examined by a human or an agent | 247 |
+| examined by a human or an agent | 249 |
 | still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -37,8 +37,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:108)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
-- `resources/images/installationAndLaunching/installPlugin_details.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:35)
-- `resources/images/installationAndLaunching/installPlugin_licences_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md:40)
 - `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
@@ -342,6 +340,8 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | - | Replace with a current, readable capture. |
+| `resources/images/installationAndLaunching/installPlugin_details.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable; the arrow connects the selection to its details. SHA-256: E7904052D6DD62761CD8F13D1152A862BC6895235F07E383F20DCA4D66F59E02. |
+| `resources/images/installationAndLaunching/installPlugin_licences_current.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 49CCB1A8B9BD24B3E93F7C897A18846DB75CBCE4886F114B913952F510925839. |
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |

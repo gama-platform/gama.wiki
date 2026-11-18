@@ -6,6 +6,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 
 | image | verdict | note |
 |---|---|---|
+| resources/images/installationAndLaunching/installPlugin_details.png | ok | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable; the arrow connects the selection to its details. SHA-256: E7904052D6DD62761CD8F13D1152A862BC6895235F07E383F20DCA4D66F59E02. |
+| resources/images/installationAndLaunching/installPlugin_licences_current.png | ok | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 49CCB1A8B9BD24B3E93F7C897A18846DB75CBCE4886F114B913952F510925839. |
 | resources/images/tutorials/3D_model1.png | review | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | resources/images/tutorials/3D_model_3.png | review | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | resources/images/tutorials/3D_model_LQ.png | review | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |

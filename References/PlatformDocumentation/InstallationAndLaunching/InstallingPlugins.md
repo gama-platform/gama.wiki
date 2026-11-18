@@ -32,15 +32,9 @@ The community site uses the Eclipse release that GAMA is built on. For GAMA 2026
 
 Review the features and dependencies before completing an installation. Accept the licences required by the selected features, then follow the prompts to restart GAMA. The extension is available after the restart.
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/installPlugin_details.png
-     Shows: the feature review page for an extension available on the target release, with its dependency details expanded.
-     Capture: select a community extension, advance to the review page, expand its details, and cancel before installation.
--->
+![The Install Details page with Constraint and Linear Solvers selected and its description expanded.](resources/images/installationAndLaunching/installPlugin_details.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/installPlugin_licences_current.png
-     Shows: the licence review page for the same extension, with a licence selected and its text readable.
-     Capture: advance from the feature review page and cancel before installation.
--->
+![The Review Licenses page showing the license text and the accept or decline choices.](resources/images/installationAndLaunching/installPlugin_licences_current.png)
 
 If the update site cannot provide a required dependency, or the extension requires a different Java environment, the wizard reports that the selection cannot be installed. Close the wizard and consult the extension's documentation for compatible versions.
 
