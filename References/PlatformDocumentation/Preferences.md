@@ -21,8 +21,6 @@ The buttons at the bottom of the view provide these actions:
 - **Export to preferences** writes stored preference values to a `.prefs` file.
 - **Cancel** discards unsaved changes; **Save** applies them.
 
-![The preference view's bottom row of commands.](resources/images/preferences/pref_dialog_buttons.png)
-
 The file written by **Export to preferences** cannot currently be read back by **Import...**. To apply settings temporarily in an experiment, use **Export to GAML** as described below.
 
 ![The confirmation shown when restoring default preferences.](resources/images/preferences/pref_revert_confirm.png)
@@ -47,41 +45,39 @@ A JVM system property can set a preference for one launch. For example, `-Dpref_
 
 The **Interface** tab groups settings for startup, workspace handling, the console, simulations and theme. The controls include whether GAMA remembers its window size, which prompts appear when opening or updating workspaces, console limits, simulation colors and theme behavior.
 
-![The Interface tab with startup, workspace and console preferences.](resources/images/preferences/pref_interface_pane.png)
+![The complete Preferences window with the Interface tab selected.](resources/images/preferences/pref_interface.png)
 
 The **Theme** group is part of the Interface tab. It can follow the operating-system theme or use a selected light or dark theme. Custom theme backgrounds and theme selection require a restart.
-
-![Theme and background controls in the Interface tab.](resources/images/preferences/pref_theme_pane.png)
 
 ## Editors
 
 The **Editors** tab contains options for saving editors, formatting on save, editor behavior when switching perspectives, validation timing and how experiment launch controls are displayed. Its syntax-highlighting groups let users choose a configuration and edit colors for light and dark themes.
 
-![The Editors tab with editing options and syntax-highlighting configuration.](resources/images/preferences/pref_editors_pane.png)
+![The complete Preferences window with the Editors tab selected.](resources/images/preferences/pref_editors.png)
 
 ## Execution
 
 The **Execution** tab groups preferences for experiments, parameters, tests, memory, runtime errors and parallelism. The **Parameters** group includes **Display monitors in the parameters view**; when enabled, monitors appear in the Parameters view. See [Inspectors and monitors](InspectorsAndMonitors) for the dedicated Monitors view and monitor controls.
 
-![The Execution tab with Experiments, Parameters and Tests groups.](resources/images/preferences/pref_execution_pane.png)
+![The complete Preferences window with the Execution tab selected.](resources/images/preferences/pref_execution.png)
 
 ## Displays
 
 The **Displays** tab contains default settings for display layouts and rendering, charts, agent appearance and OpenGL displays. A display can also override some defaults through its GAML declaration or its own controls.
 
-![The Displays tab with presentation and chart settings.](resources/images/preferences/pref_displays_pane.png)
+![The complete Preferences window with the Displays tab selected.](resources/images/preferences/pref_displays.png)
 
 ## Network
 
 The **Network** tab covers GAMA server mode, the browser used for web links and HTTP connection behavior, including timeouts and retries. GAMA server mode is **disabled by default**. To enable the desktop server, select **Enable GAMA server mode** in the **Server mode** group; set the startup preference from [Gama.ini](UsingGamaFlags) with `-Dpref_enable_server=true` when it should be enabled for a particular launch. See [Headless Server](HeadlessServer) for the desktop and headless server interfaces.
 
-![The Network tab with server, web access and HTTP connection settings.](resources/images/preferences/pref_network_pane.png)
+![The complete Preferences window with the Network tab selected; the installation-specific log path is redacted.](resources/images/preferences/pref_network.png)
 
 ## Data and Operators
 
 The **Data and Operators** tab groups settings for random-number generation, GIS coordinate reference systems, CSV and JSON handling, spatial queries, GIS caching, file input/output and dates.
 
-![The Data and Operators tab with settings for random generation, GIS, CSV, JSON, spatial queries, file input/output and dates.](resources/images/preferences/pref_data_and_operators_pane.png)
+![The complete Preferences window with the Data and Operators tab selected.](resources/images/preferences/pref_data_and_operators.png)
 
 ## Manage preferences in GAML
 
@@ -90,7 +86,5 @@ Use **Export to GAML** to save a model containing preference assignments. The ex
 ## Advanced preferences
 
 **Advanced...** opens the Eclipse preferences contributed by the platform and installed plugins. Available pages depend on the installation. These settings are separate from the GAMA-specific tabs above.
-
-![The Advanced... command in the GAMA Preferences view.](resources/images/preferences/pref_open_advanced.png)
 
 ![The Eclipse preferences opened from GAMA.](resources/images/preferences/pref_advanced.png)

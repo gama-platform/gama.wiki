@@ -22,7 +22,7 @@ The **MEM** indicator in GAMA's status area shows the proportion of the Java hea
 
 To inspect the maximum heap size, open GAMA preferences and choose **Execution > Memory**. If **Maximum memory allocated in Mb** is editable, change it there and restart GAMA. If it is disabled, configure the `-Xmx` option in `Gama.ini` and restart; `-Xms` sets the initial heap size, while `-Xmx` sets the maximum. Leave enough memory for the operating system and other applications.
 
-![The Execution preferences show the Memory group and the maximum-memory field, which is disabled when its value is managed through Gama.ini.](resources/images/installationAndLaunching/trouble_memory_preferences.png)
+![The complete Preferences window with the Execution tab selected; the maximum-memory field is disabled when its value is managed through Gama.ini.](resources/images/preferences/pref_execution.png)
 
 ![The GAMA memory indicator with the used and maximum heap values.](resources/images/installationAndLaunching/trouble_memory_status.png)
 
@@ -30,13 +30,13 @@ To inspect the maximum heap size, open GAMA preferences and choose **Execution >
 
 Chart and display updates have separate settings. In GAMA preferences, under **Displays > Presentation and Behavior of Graphical Display Views**, enable **Continue to draw charts when in Modeling perspective** to keep charts updating while the Modeling perspective is active. The equivalent setting for displays is **Continue to draw displays when in Modeling perspective**. The chart setting is enabled by default; the display setting is disabled by default.
 
-![The Displays preferences, including the separate chart and display update settings.](resources/images/preferences/pref_displays_pane.png)
+![The complete Preferences window with the Displays tab selected.](resources/images/preferences/pref_displays.png)
 
 ## A shapefile changes during a simulation
 
 If a shapefile is modified while a model is running, open GAMA preferences, choose **Data and Operators > GIS data and caching**, and disable **Mapping and caching of shapefiles in memory**. This setting controls whether shapefile data is cached in memory; disabling it can help when files change during the simulation.
 
-![The Data and Operators preferences show the in-memory shapefile mapping and caching control.](resources/images/installationAndLaunching/trouble_gis_cache_preferences.png)
+![The complete Preferences window with the Data and Operators tab selected.](resources/images/preferences/pref_data_and_operators.png)
 
 ## Report a problem
 

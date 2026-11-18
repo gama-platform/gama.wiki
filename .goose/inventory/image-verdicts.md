@@ -21,8 +21,6 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/menuCommand_menu_experiment.png | reshoot | Menu is clipped at the left edge and the title exposes the private `capture-home` workspace; retake the complete Experiment menu with its parent menu bar and simulation context. SHA-256: C522597A0679E4ECB6E0276CBDF12A1396815BE7AB2E3FFBF9CC03FE03463ECF. |
 | resources/images/definingGUIExperiment/user_command_inside_species2.png | delete | No longer supports the current text. |
 | resources/images/definingGUIExperiment/user_command_inside_expe.png | ok | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
-| resources/images/installationAndLaunching/trouble_memory_preferences.png | ok | Windows capture from packaged GAMA 2026-11; the Execution tab shows the Memory group and disabled maximum-memory field, with the UI note directing changes to Gama.ini. SHA-256: 68E71B431387814A77F8668F06E2098DECC216748BA723F01D415052999DE9BD. |
-| resources/images/installationAndLaunching/trouble_gis_cache_preferences.png | ok | Windows capture from packaged GAMA 2026-11; the Data and Operators tab shows the in-memory shapefile caching control. SHA-256: 3114B938D21E137FC3834DE27D233046DA6D81B2A1E3EF67E2C1C378481D98AD. |
 | resources/images/definingGUIExperiment/input_cmd.png | reshoot | Replace with a current native-resolution capture without workspace-specific details. |
 | resources/images/definingGUIExperiment/layers_size_position.png | ok | Clear diagram of layer position and extent. |
 | resources/images/definingGUIExperiment/parameters_3_category.png | reshoot | Replace the demo model and workspace-specific capture with a current native-resolution image. |
@@ -226,13 +224,6 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/pref_open_support_menu.png | ok | Matches the documented content. |
 | resources/images/preferences/pref_open_support_menu.png | ok | Matches the documented content. |
 | resources/images/platformDocumentation/views_show_view_submenu.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_interface_pane.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_theme_pane.png | ok | Preferences crop showing the Theme heading and its theme controls. SHA-256: F754BFB4170AA8D484D535C927A96C7AF79E8070DAF736806C7B014957ED20CD. |
-| resources/images/preferences/pref_editors_pane.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_execution_pane.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_displays_pane.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_network_pane.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_data_and_operators_pane.png | ok | Matches the documented content. |
 | resources/images/platformDocumentation/gama_app_menu_macos.png | reshoot | Replace with a current, readable capture. |
 | resources/images/installationAndLaunching/install_gama_extensions_menu.png | ok | Matches the documented content. |
 | resources/images/lightRecipes/ambient_light.png | ok | Clear example showing the effect of ambient intensity. |
@@ -338,9 +329,13 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/multiParadigmModeling/SIR-result.png | ok | The SIR curves, time axis and legend are fully visible and readable. SHA-256: FBE99619759DA0907DE33CB56F4DF30FA7B9209EA08A3EFD06E20F7ED4DADC64. |
 | resources/images/multiParadigmModeling/SI-split-results.png | ok | The split-model results and all four plotted series are visible with a readable legend. SHA-256: 34DE928B421CC7CDC77D2F51228DC0F701A5C5FF1F017F4EFD1DFD1439AD28F3. |
 | resources/images/multiParadigmModeling/SIR-results-step-influence.png | reshoot | The three chart panels use an older gray interface and show old display chrome; regenerate them in the current build. SHA-256: F7C1A66ACDA92AE6137FB52F41E08C6014051FF766995B954D68E94585AFEC42. |
-| resources/images/preferences/pref_advanced.png | ok | Windows capture of the Eclipse preferences opened from GAMA; the selected Editors > Text Editors > Annotations path and its controls are fully visible. SHA-256: D6ED46D5E06F62FEB5BAE0A560E01EF4AE9F49620885A832DEDA10886B781A6A. |
-| resources/images/preferences/pref_dialog_buttons.png | ok | Windows capture of the GAMA Preferences bottom action row; the explanatory line and all commands, including Cancel and Save, remain visible. SHA-256: 46CFC565346C7812AE485E7C52A3AC0156CA655F60A1E56B93DF93ACAA8B18CB. |
-| resources/images/preferences/pref_open_advanced.png | ok | Windows capture of the GAMA Preferences bottom action row; a tight box identifies Advanced... without covering its label. SHA-256: 63C53DFBC72ED26CA2A8A428F678B98E5607F0C7460F6434498012320B3314E0. |
+| resources/images/preferences/pref_advanced.png | ok | Complete Eclipse Preferences window with the selected Editors > Text Editors > Annotations page and its controls visible. SHA-256: E1F904597C7529FDCBA62D232E041C44E39F4C043D9FDAEA293037765B1EE566. |
+| resources/images/preferences/pref_data_and_operators.png | ok | Complete GAMA Preferences window with Data and Operators selected and the bottom commands visible. SHA-256: 0110433667D3A93A94A8A6D04742507886DC8FFFC7DE03E0504E149E18A9E39E. |
+| resources/images/preferences/pref_displays.png | ok | Complete GAMA Preferences window with Displays selected and the bottom commands visible. SHA-256: E495E908A7A909F57ACD619CF19E557CFC5E315A4111536DA75DAAF7FFF6BDB6. |
+| resources/images/preferences/pref_editors.png | ok | Complete GAMA Preferences window with Editors selected and the bottom commands visible. SHA-256: 8291640676959F0EC354B5B550DF844AB05D4DEDE8BF0982937ACC3D31D0F8CD. |
+| resources/images/preferences/pref_execution.png | ok | Complete GAMA Preferences window with Execution selected and the bottom commands visible. SHA-256: ECBEDCC8F86BF8D24417918715E60C57254183A5FCB2388501C4041A81DDF340. |
+| resources/images/preferences/pref_interface.png | ok | Complete GAMA Preferences window with Interface selected and the bottom commands visible. SHA-256: 206ACFC7F4E9E578A3B06AC12DC7C6324F35D576922B3B887A2796EF98C0533F. |
+| resources/images/preferences/pref_network.png | ok | Complete GAMA Preferences window with Network selected; the installation-specific log path is redacted. SHA-256: 65EA21C119D3277B23BFD57ABC16F3A4016E646955768DB73C1BC24082A80E68. |
 | resources/images/preferences/pref_revert_confirm.png | ok | The complete Revert to default confirmation, message and both choices are visible at readable scale. SHA-256: 99C2C3D3DBB1269F1F5A9D9F4CE19AA801CB3FD4966E1630C8826CCA31A1D6EA. |
 | resources/images/project/ESCAPE_hanoi.jpg | ok | The project visualization is clean and directly illustrates the Hanoi flood model; no interface or unrelated desktop content appears. SHA-256: 88A6B722763D6A5DEE645F525064E2B35D2C1FAF7BFD48A74B64889DA5A76D94. |
 | resources/images/project/MAELIA.png | ok | The map and numbered legend are visible and identify the project layers without unrelated interface content. SHA-256: BE467592BC74313877ED9EA562FE41386C196B8C8AB1CCBE93E07E9436F0415D. |

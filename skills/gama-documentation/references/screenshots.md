@@ -92,6 +92,11 @@ For annotations or crops, preserve an original where useful and never alter the 
 being documented. Save under a descriptive name, write meaningful alt text and update the caption.
 Do not overwrite a shared illustration without inspecting all referring pages.
 
+For GAMA Preferences documentation, capture the complete Preferences window for each tab, including
+its tab bar and bottom commands. Do not crop a tab to its inner pane or publish a separate strip of
+bottom buttons when the full window already shows them. Use a detail crop only when a specific
+control remains hard to locate in the complete view.
+
 ## Capture with the default settings
 
 Unless the maintainer asks for something else, every screenshot shows GAMA **as a fresh install looks**:
