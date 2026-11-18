@@ -1,6 +1,6 @@
 # Tutorials
 
-These tutorials introduce GAMA through step-by-step models, from basic agent-based modeling to GIS, 3D, cognitive agents, reinforcement learning and experiment analysis. Keep the [GAML language reference](GamlReference) nearby when following a tutorial. For broader background on the research approach, see the [Scholarpedia article on agent-based modeling](http://www.scholarpedia.org/article/Agent_based_modeling).
+These tutorials introduce GAMA through step-by-step models, from basic agent-based modeling to GIS, cognitive agents, reinforcement learning and experiment analysis. Keep the [GAML language reference](GamlReference) nearby when following a tutorial. For broader background on the research approach, see the [Scholarpedia article on agent-based modeling](http://www.scholarpedia.org/article/Agent_based_modeling).
 
 ## Predator–prey
 
@@ -17,10 +17,6 @@ These tutorials introduce GAMA through step-by-step models, from basic agent-bas
 ## Incremental model
 
 [Open the Incremental Model tutorial](IncrementalModel) for a stepwise city-scale epidemic model. It introduces GIS, graph-based movement, 3D visualization, multi-level modeling and differential equations.
-
-## 3D
-
-[Open the 3D tutorial](ThreeD) to build a model with moving cells and neighboring agents in a 3D environment.
 
 ## BDI agents
 

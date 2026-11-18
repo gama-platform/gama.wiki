@@ -103,7 +103,7 @@ To select several polygons using this tool, just press shift + left click on eac
 2) Select the tool "select features by area or single click" on the top panel.
 3) Select the right polygons using left click and pressing maj to select several polygons.
 
-![The park polygons selected in yellow inside the rectangle drawn on the canvas, with the layer (1), the selection tool (2) and the selected area (3) marked.](resources/images/manipulateOSMDatas/14_select_parks.png)
+![The selected park polygons are shown in yellow on the map.](resources/images/manipulateOSMDatas/14_select_parks.png)
 
 Then, save the selected polygons as a new shapefile which will only comprise parks areas. For this tutorial, we called the parks shapefile "OSM_For_GAMA_Parks".
 

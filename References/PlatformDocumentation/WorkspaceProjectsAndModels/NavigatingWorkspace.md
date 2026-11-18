@@ -67,7 +67,7 @@ Each model is presented as a node in the navigation workspace, including _Experi
 
 * **Experiment nodes**: one node named `Experiment <name> | Double-click to run` is present for each experiment of the model that can be run (experiments declared `virtual: true` are not listed; they only serve as parents). The label states how to launch it: **double-click** on the node (a single click only selects it) to start the experiment, which switches to the simulation perspective. The contextual menu of the node offers the same command (**Run...**), together with **Set as startup...** and **Export as playable model...**. To learn more about running experiments, jump into this [section](LaunchingExperiments).
 
-![Experiment buttons that can launch experiments from the Navigator.](resources/images/workspaceProjectsAndModels/navigator_experiments.png)
+![Experiment entries listed in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_experiments.png)
 
 ## Moving Models Around
 Model files, as well as resources, can be moved around within the categories of the _Navigator_ (Data, Demos, Recipes, Tests, Tutorials, User). Note that **Copy**, **Paste**, **Delete** and **Refresh** are greyed out on the categories of the library, whose files belong to the installation: move models between projects of the User category, or copy a model of the library into a user project. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the Demos category, can perfectly be copied and then pasted in a project of the User category. This local copy in the workspace can then be further edited by the user without altering the original one.

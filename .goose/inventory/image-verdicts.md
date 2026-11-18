@@ -8,16 +8,13 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 |---|---|---|
 | resources/images/installationAndLaunching/installPlugin_details.png | ok | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable. SHA-256: F18CCE88F7F71C49A5F92D776A271AB619A8F773564E1C8A301D66475F5C89DF. |
 | resources/images/installationAndLaunching/installPlugin_licences_current.png | ok | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 46550A9F37D5C4D1CED8F01CDEFC53073DA4F6386B779B9E63C067148D1702BA. |
-| resources/images/installationAndLaunching/welcome_page_current.png | ok | Windows capture of the GAMA 2026-11 Welcome page. The four destinations are legible, and the empty model Outline is visible. SHA-256: 29AA090742E11C6A4F37F717B75608211ABC52CB23DF272CE1659FC2EF81FA77. |
+| resources/images/installationAndLaunching/welcome_page_current.png | ok | GAMA 2026-11 Welcome page with its four destination links and logo; cropped to the page content. SHA-256: C251B0298F4B1E79B4C4E5D528C306A7D564A2D3E13C235D1CE1EA1D56D456F3. |
 | resources/images/editingModels/validation_preferences_annotations.png | ok | Windows capture of General > Editors > Text Editors > Annotations in GAMA's advanced preferences. The path and Errors row are outlined; the Show in controls remain unobscured. SHA-256: 037A03C1136C4B1B01ED0D57F3C1CB7BDADC43FE34E5D9F2AA633B795FD23AF4. |
-| resources/images/tutorials/3D_model1.png | review | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| resources/images/tutorials/3D_model_3.png | review | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
-| resources/images/tutorials/3D_model_LQ.png | review | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | resources/images/tutorials/road_traffic.png | ok | Current Windows capture from the packaged GAMA 2026-11 app after 73 cycles (12 h 10), showing the road-status chart and people-objective pie chart. The crop removes the window title and yellow desktop border; GIS path controls are collapsed. |
 | resources/images/editingModels/editor_outline_minimap_current.png | ok | Current GAMA modeling window with Navigator, a readable GAML editor, Outline and Navigation minimap visible together. Cropped to remove the window title and yellow desktop border. |
-| resources/images/editingModels/editor_options_validation_current.png | ok | Current GAMA editor options with Automatic validation enabled and Validate now visible, with the Validation view open below. Cropped from the installed application window to remove its yellow outer border. |
-| resources/images/editingModels/editor_options_edition_current.png | ok | Current GAMA Editor options with the Edition submenu open, showing the automatic closing controls for quotes and delimiters. Cropped to remove the yellow window border. |
-| resources/images/editingModels/validation_clean_workspace_current.png | ok | Current GAMA File menu with Clean and Validate All visible beside the GAML editor and Validation view. Cropped to remove the yellow window border. |
+| resources/images/editingModels/editor_options_validation_current.png | ok | Current GAMA Editor options menu showing Automatic validation enabled and Validate now. SHA-256: C5D4321D70B0C96EB7B74F2D2A7BE734372C714C1CE793AD4826BA696EBB8920. |
+| resources/images/editingModels/editor_options_edition_current.png | ok | Current GAMA Editor options and Edition submenu showing the automatic closing controls. SHA-256: 5BE5327C10B74BBDD064053B7FA8EF1CF9019ED0701E044C4622A97DD92D1976. |
+| resources/images/editingModels/validation_clean_workspace_current.png | ok | Current GAMA File menu with Clean and Validate All; the full menu through Exit is visible. SHA-256: 181B6C9B9AFB3CD42F321B1A81B2CE938AD7DC6430F636EA053ADDC881396156. |
 | resources/images/manipulateBasicSpecies/burst_the_baloon.png | reshoot | 742x552 raster; one balloon is clipped at the canvas edge. Replace with an uncropped native-resolution capture. |
 | resources/images/manipulateBasicSpecies/connect_the_neighbors.png | reshoot | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | resources/images/manipulateBasicSpecies/torus.png | ok | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
@@ -53,21 +50,21 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | Replace with a current, readable capture. |
+| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | The Presentation submenu is legible in this older macOS capture; replace it with a current GAMA Windows capture. SHA-256: 006F4C89E2AF25A858E629465A262B70117A20D014A6EBBC0595BD935C73BBF4. |
 | resources/images/runningExperiments/batch_Information_bar.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/batch_Status_field_expanded.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/batch_Parameters_pane_genetic.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/interactive-console.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/interactive-console-context.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/interactive-console-context.png | ok | The Models view and Interactive console are shown in their workspace layout; unrelated editor content is excluded. SHA-256: 71CB2EA6FEF4AED23C8C0E0E65AA13E696640902FDF4EB1891C86DA976337A61. |
 | resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | GAMA 2026-11 on Windows; native 535x250 crop shows the current category labels and icons. SHA-256: ac8f0338f0d4835bbaf1331bd33884d33c0e9c66579bb07c7e46855b2e7e0910. |
 | resources/images/workspaceProjectsAndModels/navigator_close_result.png | ok | GAMA 2026-11 on Windows; native 330x55 detail crop shows the User category and closed project entry. SHA-256: 34867629d96e237d2491ee7cf8593c708d938693a23ac68bc69446dee18b62f2. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_close.png | ok | Current Windows project context menu with the Close Project command and the selected project visible. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | ok | Current Windows model context menu with Copy and Paste enabled and highlighted. |
-| resources/images/workspaceProjectsAndModels/navigator_menu_delete.png | ok | Current Windows project context menu with Delete highlighted; project contents are not removed. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_close.png | ok | Current Windows project context menu with Close Project and the selected project visible; colored display strip is excluded. SHA-256: EFB91D9165A6A4693ABC07BA4B4988BB04D288BF587F9F17B28008325AB5D9F6. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png | ok | Current Windows model context menu with Copy and Paste enabled and highlighted; colored display strip is excluded. SHA-256: 13E835E4E2680F859FA8E8590C180450DCF8C6A17F9C4A966590535251D766A5. |
+| resources/images/workspaceProjectsAndModels/navigator_menu_delete.png | ok | Current Windows project context menu with Delete highlighted; project contents are not removed, and the colored display strip is excluded. SHA-256: D6C4F7889BA11676516F370719EB7905AEDB80447987C5E4AEAFE108A297BDB9. |
 | resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png | ok | Current Delete Resources prompt with the project-removal question and unchecked disk-deletion option; the location field is excluded. |
-| resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png | ok | Current Windows model context menu with the Navigator tree and menu entries visible. |
+| resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png | ok | Current Windows model context menu with Navigator entries visible; the colored edge strip is cropped out. SHA-256: 6BB0E0F7C4485EC1359D13EBDEB5B423987DE3A100A7FCFF61B1B2DB4061641F. |
 | resources/images/editingModels/general_new_file.png | ok | Current User category context menu with the New submenu and model, test, file and folder entries visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_new_project.png | ok | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model_with_preferences.png | reshoot | Replace with a current, readable capture. |
@@ -85,19 +82,19 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_new_experiment_file.png | ok | Current Standalone experiment wizard with a workspace model selected, a generic author value and the GUI/Headless choice visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model.png | ok | Current empty GAML model with a GUI experiment in the editor beside the User project tree. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_editor_preferences.png | ok | Windows capture from packaged GAMA 2026-11 opened through the GAML editor context menu; the Editors tab, font option and light-theme syntax colours are readable. SHA-256: 935CC42C1962688B5A2F4E2FE03C25AAA994742CCFA8F5E0383089A06A460BA6. |
-| resources/images/editingModels/editor_navigation_in_editor.png | ok | Current Windows capture shows the expanded editor search field with the Navigator, model tabs and GAML source for context; the colored outer display outline is cropped. |
+| resources/images/editingModels/editor_navigation_in_editor.png | ok | Current GAMA editor search field in its toolbar, with a tight outline around the control. SHA-256: B064BAF62995E8CC9A9A5E66C1FCB5D985672DF607D9EEC9D901F2E6178C10FD. |
 | resources/images/editingModels/editor_show_outline.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/editor_model_with_mini-map.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/editor_options_presentation.png | ok | Current Windows capture shows the Presentation submenu, editor toolbar and GAML source; the colored outer display outline is cropped. |
+| resources/images/editingModels/editor_options_presentation.png | ok | Current GAMA Editor options and Presentation submenu with the command labels readable. SHA-256: 3D9F836F22365672D14187FFBCD595E2874A8612BACA043C230B23C2B81106E6. |
 | resources/images/editingModels/editor_context_menu.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/editor_options_edition.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/validation_controls.png | missing | Referenced by a page; capture the image or remove the reference. |
-| resources/images/editingModels/validation_error.png | ok | The Validation view groups a syntax error under Errors and shows its message; the crop excludes resource and workspace paths. |
+| resources/images/editingModels/validation_error.png | ok | The Validation view groups a syntax error under Errors and shows its message; resource and workspace paths are excluded. SHA-256: 7BCE216D787339BD285C6141192CEBBBED591CAA1B96C613ED8C6E76038D468C. |
 | resources/images/editingModels/validation_imported_error.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/validation_action_clean.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/launch_navigator_current.png | ok | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
-| resources/images/installationAndLaunching/modeling_perspective_current.png | ok | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console. The crop removes the title bar and yellow display edge. |
-| resources/images/workspaceProjectsAndModels/import_menu_file_import.png | ok | Current GAMA Windows File menu shows the Import submenu with Project... and Individual file... entries; the yellow display outline is cropped. |
+| resources/images/installationAndLaunching/modeling_perspective_current.png | ok | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console; colored display strips are excluded. SHA-256: 6A0A5A9CB2299C34A863A4DCE1D1621EA1F2A2E6040CCE3937E20B6D89F22BC2. |
+| resources/images/workspaceProjectsAndModels/import_menu_file_import.png | ok | Current GAMA Windows File menu shows the Import submenu with Project... and Individual file... entries; colored display strip is excluded. SHA-256: FC25441C339B0A6286547B3DECBDC126A9D361AA7F3F1B7C0DDA8BE841DFC588. |
 | resources/images/workspaceProjectsAndModels/import_dialog_import_projects.png | ok | Current Import GAMA projects dialog shows root-directory and archive choices and available options before a source is selected; no local path is shown. |
 | resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png | ok | Current GAMA Windows Individual File dialog shows Disk and Archive source choices. |
 | resources/images/workspaceProjectsAndModels/import_dialog_import_destination.png | ok | Import Destination dialog shows the open Example project selected as the target for imported files. |
@@ -116,12 +113,12 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/launch_button_switch.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/launch_editor_different_types_of_experiment.png | review | Resolve the content decision before reuse. |
 | resources/images/runningExperiments/launch_navigator_launch.png | reshoot | Replace with a current, readable capture. |
-| resources/images/runningExperiments/launch_editor_current.png | ok | Current GAML editor showing the road_traffic experiment launch button and its model. |
+| resources/images/runningExperiments/launch_editor_current.png | ok | Current GAML editor crop showing the road_traffic experiment launch control. SHA-256: E077AE0069701D442E4E32E50CA9552DB467FE6C5949D2143C41101C4BF92B63. |
 | resources/images/runningExperiments/launch_prefs_auto_run.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/launch_run_several_simulations.png | reshoot | Replace with a current, readable capture. |
-| resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls. |
-| resources/images/runningExperiments/parameters_view_more_menu_current.png | ok | Current GAMA Parameters view with the Revert parameter values command highlighted in its More menu. |
-| resources/images/runningExperiments/launch_run_several_simulations_current.png | ok | Current GAMA 2026-11 experiment window with three Ant Foraging simulations and a populated comparison chart. |
+| resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls; colored display strip is excluded. SHA-256: 7B397BD66622190DBF67F9447B8A12EC51E5D29AD8B0F13AEB6BDAD2180131CE. |
+| resources/images/runningExperiments/parameters_view_more_menu_current.png | ok | Current GAMA Parameters view with Revert parameter values highlighted in its More menu; colored display strip is excluded. SHA-256: 2E59E09083A36F26CCA1E132A5006A18F3F98003F14DCFDE870A17AC3ED1F932. |
+| resources/images/runningExperiments/launch_run_several_simulations_current.png | ok | Current GAMA 2026-11 experiment window with three Ant Foraging simulations and a populated comparison chart; colored display strips are excluded. SHA-256: 13AAE6E7CBFC4DAA0502DCF002458DCE70A622291A77B9035C2FA83CC49D32C1. |
 | resources/images/runningExperiments/errors_view_div0.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/errors_view_nilagent.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/inspectMonitor_browse_result.png | ok | Matches the documented content. |
@@ -158,16 +155,16 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/manipulateOSMDatas/11_creating_attribute_2.png | reshoot | The function code and controls are too soft to read reliably; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/12_creating_attribute_3.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/13_check_and_save_modifications.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/14_select_parks.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/14_select_parks.png | ok | Tight map crop shows the selected park polygons in yellow; the oversized frame and unrelated interface areas are excluded. SHA-256: AB836C00B6E6CB0A5508C1EE828BE44BE84D8E305029ACD636573898FA4CD11C. |
 | resources/images/manipulateOSMDatas/15_modify_lines.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/16_final_gama.png | reshoot | Replace with a current, readable capture. |
 | resources/images/multiParadigmModeling/euler_discrete_and_continuous.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_first.png | ok | Matches the documented content. |
+| resources/images/workspaceProjectsAndModels/navigator_first.png | ok | Current Windows Navigator categories and their descriptions, cropped without a surrounding callout. SHA-256: 89058A03CCE4BCF5963D5A9127E0E31469B1C93B31A81344F9AD8BB297B062D6. |
 | resources/images/workspaceProjectsAndModels/navigator_menu_search.png | ok | GAMA 2026-11 on Windows; native 535x700 crop shows the BDI search result with current category counts and icons. SHA-256: 45980ed39d892c307e29cb68f8568b25f649e0f44926ef267560a9cda8f201f6. |
 | resources/images/workspaceProjectsAndModels/navigator_inspect_model.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_tags.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png | ok | Matches the documented content. |
-| resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | Matches the documented content. |
+| resources/images/workspaceProjectsAndModels/navigator_experiments.png | ok | Navigator crop shows the model experiment entries and launch labels; unrelated source text and arrow annotation are excluded. SHA-256: 301A7C8118333F4C34B821181A69BF54F33961823C62554901B382D43457E624. |
 | resources/images/workspaceProjectsAndModels/navigator_user_expanded.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_update_library.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png | ok | GAMA 2026-11 on Windows; native 535x800 crop shows the expanded Demos tree with current project icons and readable labels. SHA-256: 16bd7151a9550a4c1c04ae704eae7e2f5e5c49aea192fbf5e8015c1f7c2f5a18. |
@@ -204,12 +201,12 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/launch_experiment_toolbar.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/launch_experiment_param.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/display_layer_actions.png | delete | Unreferenced or superseded. |
-| resources/images/installationAndLaunching/support_menu_updates.png | ok | Matches the documented content. |
+| resources/images/installationAndLaunching/support_menu_updates.png | ok | Readable Windows Support menu crop showing Check for updates and Manage extensions. SHA-256: A022E31F8793D2A6AF4B4C40D9CA8EDFFB0F62F2767CA9E71475461C27D8F927. |
 | resources/images/installationAndLaunching/pref_open_support_menu.png | ok | Matches the documented content. |
 | resources/images/preferences/pref_open_support_menu.png | ok | Matches the documented content. |
 | resources/images/platformDocumentation/views_show_view_submenu.png | ok | Matches the documented content. |
 | resources/images/preferences/pref_interface_pane.png | ok | Matches the documented content. |
-| resources/images/preferences/pref_theme_pane.png | ok | Matches the documented content. |
+| resources/images/preferences/pref_theme_pane.png | ok | Preferences crop showing the Theme heading and its theme controls. SHA-256: F754BFB4170AA8D484D535C927A96C7AF79E8070DAF736806C7B014957ED20CD. |
 | resources/images/preferences/pref_editors_pane.png | ok | Matches the documented content. |
 | resources/images/preferences/pref_execution_pane.png | ok | Matches the documented content. |
 | resources/images/preferences/pref_displays_pane.png | ok | Matches the documented content. |
@@ -272,9 +269,6 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/recipes/gitWithGama/gitChangesToCommit.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | resources/images/recipes/gitWithGama/nextImportGitProject.png | delete | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 
-| resources/images/tutorials/ThreeD_BuiltInShapes.png | ok | Packaged GAMA capture of the Built-In Shapes model with visible 3D geometries. |
-| resources/images/tutorials/ThreeD_MovingObject.png | ok | Packaged GAMA capture of the moving OBJ boat on the model's textured water display. |
-| resources/images/tutorials/ThreeD_Graph.png | ok | Packaged GAMA capture of the moving 3D distance graph, with nodes and edges visible in the current display. |
 
 | resources/images/workspaceProjectsAndModels/changews_menu_switch.png | ok | Current GAMA File menu shows the exact Switch Workspace... label; the crop removes the yellow display edge. |
 | resources/images/workspaceProjectsAndModels/changews_dialog_switch_ok.png | ok | Workspace dialog shows GAMA Workspace, Browse..., Remember, OK and Cancel with a neutral example folder. |

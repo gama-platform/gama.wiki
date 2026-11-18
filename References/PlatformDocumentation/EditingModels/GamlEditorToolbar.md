@@ -4,7 +4,7 @@ The GAML editor toolbar and its **Editor options** menu provide controls for sea
 
 ## Search and navigation
 
-![GAML editor with the Navigator and model code visible; the search field is outlined in red.](resources/images/editingModels/editor_navigation_in_editor.png)
+![The GAML editor toolbar with its search field outlined in red.](resources/images/editingModels/editor_navigation_in_editor.png)
 
 *The red outline marks the search field in the GAML editor toolbar.*
 

@@ -8,7 +8,7 @@ Automatic validation is enabled for each GAML file by default. The **Editor opti
 
 The **Validation** view lists workspace markers and lets you show or hide warnings and information markers. Its **Validate all projects** control starts a validation of the workspace projects. Open the view from **Views > Show View... > Validation** if it is not already visible.
 
-![The GAML editor's Editor options menu shows Automatic validation enabled and Validate now; the Validation view is open below the editor.](resources/images/editingModels/editor_options_validation_current.png)
+![The GAML editor's options menu shows Automatic validation enabled and Validate now.](resources/images/editingModels/editor_options_validation_current.png)
 
 ## Errors and warnings
 
@@ -34,4 +34,4 @@ The advanced preferences inherited from Eclipse include text-editor annotation s
 
 Choose **File > Clean and Validate All** to erase the GAML resource index and run a clean workspace build. The command applies to the workspace; it can take time when many projects are present.
 
-![The GAMA File menu shows Clean and Validate All alongside the open model editor and Validation view.](resources/images/editingModels/validation_clean_workspace_current.png)
+![The GAMA File menu shows Clean and Validate All.](resources/images/editingModels/validation_clean_workspace_current.png)

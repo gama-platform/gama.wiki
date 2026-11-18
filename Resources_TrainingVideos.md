@@ -47,10 +47,8 @@ For more details about some of those projects and their scope, visit the [Projec
 23. [Archives project](https://www.youtube.com/watch?v=hITBYKg6Efs)
 24. [Gama: Multiply the point of view using different display and dynamic camera parameters](https://www.youtube.com/watch?v=lQVGD8aDKZY)
 25. [Procedural city](https://www.youtube.com/watch?v=t4FcZp5FbCg)
-26. [Tuto3D model3](https://www.youtube.com/watch?v=6ZlBU6xTcfw)
-27. [Tuto3D model2](https://www.youtube.com/watch?v=_QqUbC0MWRU)
-28. [Demonstration of the new GAMA driving skill](https://www.youtube.com/watch?v=9sEXv0qJXzc)
-29. [Gama tutorial PRIMA 2013](https://www.youtube.com/watch?v=t4M8lxbA-LI)
+26. [Demonstration of the new GAMA driving skill](https://www.youtube.com/watch?v=9sEXv0qJXzc)
+27. [Gama tutorial PRIMA 2013](https://www.youtube.com/watch?v=t4M8lxbA-LI)
 
 ## Community videos
 ### Tutorial videos

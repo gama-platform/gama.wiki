@@ -41,8 +41,6 @@ The same menu also offers a "World" submenu and lists one entry per layer of the
 
 ![The contextual menu of a display: Presentation, World, and the layers of the display; the Presentation submenu is open on Toggle overlay, Toggle toolbar and Background.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
-![The contextual menu of a display, opened on its body: Presentation, whose submenu offers Exit fullscreen (Esc), Toggle overlay (Cmd+O), Toggle toolbar (Cmd+T) and Background; and World. A display that draws agents or images lists one entry per layer here as well.](resources/images/runningExperiments/displays_java2D_more_commands.png)
-
 When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
 
 ![A time-series display in fullscreen mode, with the experiment and display controls along its bottom edge.](resources/images/runningExperiments/displays_fullscreen_context.png)
