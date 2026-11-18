@@ -2,7 +2,11 @@
 
 Prey and predators share movement, energy management, death behavior and a base aspect. This step defines those features once in a parent species and specializes feeding in each child species.
 
-![Relationship between `generic_species`, `prey` and `predator` species.](resources/images/tutorials/parent_species.png)
+```mermaid
+flowchart TD
+    parent[generic_species] --> prey[prey]
+    parent --> predator[predator]
+```
 
 ## Shared behavior
 

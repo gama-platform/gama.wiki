@@ -46,7 +46,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/batch_Status_field_expanded.png | review | Journal content supports the explanation, but the capture includes a large blank region below the entries and an unnecessary window frame. Trim to the complete journal content. SHA-256: 277BFB8431E656FCE497392736AE3F09BB79B00B7C477DB504D5A7CBD61DE281. |
 | resources/images/runningExperiments/batch_Parameters_pane_genetic.png | ok | Current light interface shows the full genetic calibration panel and values described by the page; all relevant rows are visible. SHA-256: C387EB1ABCF40B4C47083F2D69F155B06DE3FC40B086AB23B2E96BDBDA4CE1A5. |
-| resources/images/runningExperiments/launch_editor_launch.png | reshoot | Replace with a current, readable capture. |
+| resources/images/runningExperiments/launch_editor_launch.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/runningExperiments/interactive-console.png | reshoot | The current console command is visible, but its output includes raw `<pre>` markup and the text is soft at 533x460; capture a clean, readable response in the current build. SHA-256: 08AC8D769773E73028A0862146DD09CE301F201FD73154BDED28E8A07EB249CC. |
 | resources/images/runningExperiments/interactive-console-context.png | reshoot | The console sits below Models as described, but the 535x1310 layout leaves a large empty central region and makes both panes small; rebalance the perspective before capture. SHA-256: 71CB2EA6FEF4AED23C8C0E0E65AA13E696640902FDF4EB1891C86DA976337A61. |
 | resources/images/workspaceProjectsAndModels/navigator_categories.png | ok | Current hash 579e0d97e75074454e1e4de752334c52d78a31908d3ca69ddd35bba957ba068d. Native 640x285 crop from the GAMA 2026-11 Windows capture shows the complete Navigator heading, empty search field and all six visible workspace categories in the light theme. The category counts are the current workspace display; no annotation obscures them. |
@@ -60,8 +60,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_new_project.png | ok | Current User category context menu with New > Project visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/global_view_model_with_local_history_menu.png | ok | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | resources/images/editingModels/global_view_model_with_local_history_compare_menu.png | ok | Current GAMA Windows capture shows a saved version selected in the Versions view and the Compare with current command. Cropped to the pane; the yellow display outline is excluded. |
-| resources/images/editingModels/validation_model_with_info_and_hover.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/validation_model_with_info_and_hover.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/editingModels/editor_format_the_text_in_contextual_menu.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/editingModels/general_new_project2.png | ok | Current New GAMA Project dialog with project name, optional group and project options visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_new_model_file.png | ok | Current New model wizard with the Model tab, fields and collapsible sections visible. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_view_model_with_error.png | ok | Current editor screenshot of an unclosed GAML block with the parser message and matching Validation entry, resource and line. Cropped to remove the yellow window border. |
@@ -72,15 +72,15 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/general_view_model.png | ok | Current empty GAML model with a GUI experiment in the editor beside the User project tree. Cropped to remove the yellow window border. |
 | resources/images/editingModels/general_editor_preferences.png | ok | Windows capture from packaged GAMA 2026-11 opened through the GAML editor context menu; the Editors tab, font option and light-theme syntax colours are readable. SHA-256: 935CC42C1962688B5A2F4E2FE03C25AAA994742CCFA8F5E0383089A06A460BA6. |
 | resources/images/editingModels/editor_navigation_in_editor.png | ok | Current GAMA editor search field in its toolbar, with a tight outline around the control. SHA-256: B064BAF62995E8CC9A9A5E66C1FCB5D985672DF607D9EEC9D901F2E6178C10FD. |
-| resources/images/editingModels/editor_show_outline.png | reshoot | Replace with a current, readable capture. |
-| resources/images/editingModels/editor_model_with_mini-map.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/editor_show_outline.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/editingModels/editor_model_with_mini-map.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/editingModels/editor_options_presentation.png | ok | Current GAMA Editor options and Presentation submenu with the command labels readable. SHA-256: 3D9F836F22365672D14187FFBCD595E2874A8612BACA043C230B23C2B81106E6. |
-| resources/images/editingModels/editor_context_menu.png | missing | Referenced by a page; capture the image or remove the reference. |
-| resources/images/editingModels/editor_options_edition.png | missing | Referenced by a page; capture the image or remove the reference. |
-| resources/images/editingModels/validation_controls.png | missing | Referenced by a page; capture the image or remove the reference. |
+| resources/images/editingModels/editor_context_menu.png | ok | Current GAMA editor context menu is complete and readable, with the editor surface visible behind it. SHA-256: B0F6498BA63BBDCB205049183D1AC7C0843F77687368126379EB2C1FF95FC9C8. |
+| resources/images/editingModels/editor_options_edition.png | delete | Superseded by `editor_options_edition_current.png`, which shows the current Edition submenu in context. |
+| resources/images/editingModels/validation_controls.png | delete | No longer referenced; the validation menu is documented by the current editor options illustration. |
 | resources/images/editingModels/validation_error.png | ok | The Validation view groups a syntax error under Errors and shows its message; resource and workspace paths are excluded. SHA-256: 7BCE216D787339BD285C6141192CEBBBED591CAA1B96C613ED8C6E76038D468C. |
-| resources/images/editingModels/validation_imported_error.png | missing | Referenced by a page; capture the image or remove the reference. |
-| resources/images/editingModels/validation_action_clean.png | reshoot | Replace with a current, readable capture. |
+| resources/images/editingModels/validation_imported_error.png | missing | The imported-model section still needs a current-build capture of the editor marker and the Validation entry. |
+| resources/images/editingModels/validation_action_clean.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/runningExperiments/launch_navigator_current.png | ok | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
 | resources/images/installationAndLaunching/modeling_perspective_current.png | ok | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console; colored display strips are excluded. SHA-256: 6A0A5A9CB2299C34A863A4DCE1D1621EA1F2A2E6040CCE3937E20B6D89F22BC2. |
 | resources/images/workspaceProjectsAndModels/import_menu_file_import.png | ok | Current hash 8327b03f38aec541f50664551f010195be3368137ca51802672deeab3394043. The complete File menu and Import submenu show the route. Tight boxes identify Import... and both submenu choices without covering labels. |
@@ -88,7 +88,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/workspaceProjectsAndModels/import_dialog_import_external_files.png | ok | Current hash 0966d15db5d16cc76ff1351a25d78e7250a51a963cd807eed27d38da1182066a. The complete light-theme dialog clearly shows Disk and Archive choices and its close control. |
 | resources/images/workspaceProjectsAndModels/import_dialog_import_destination.png | ok | Current hash a5ead1e1df5949522ee5a7dfb4fd344ca1d4970465750bdd3e00c91c4689b401. The complete Import Destination dialog is readable and shows the selected open project plus OK and Cancel; no unrelated content. |
 | resources/images/editingModels/general_view_model_side_by_side.png | ok | Current GAMA Windows capture shows the GAML editor split into two side-by-side areas. Cropped to the editor panes; the yellow display outline and unrelated views are excluded. |
-| resources/images/editingModels/global_view_model_with_local_history_side_by_side.png | reshoot | The current change view must use a neutral, user-facing model and show a real saved revision comparison. |
+| resources/images/editingModels/global_view_model_with_local_history_side_by_side.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | Replace with a current, readable capture. |
 | resources/images/tutorials/predator_prey_inspector.png | reshoot | Current hash ca4a0acc11e3fc6e09ca173b936246508209b27a07ceaf32d74e094176fd8745. Legacy macOS interface and private source path; the inspector and route menu are visible, but both should be recaptured on current light-theme GAMA. |
 | resources/images/comodel/comodel_urban_traffic.png | reshoot | Replace with a current, readable capture. |
@@ -99,12 +99,12 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/graphical_editor/installing_graphical_editor.JPG | delete | Unreferenced or superseded. |
 | resources/images/workspaceProjectsAndModels/navigator_library_2_folders_expanded.png | delete | Unreferenced or superseded. |
 | resources/images/workspaceProjectsAndModels/navigator_plugin_models.png | delete | Unreferenced or superseded. |
-| resources/images/runningExperiments/launch_button_switch.png | reshoot | Replace with a current, readable capture. |
-| resources/images/runningExperiments/launch_editor_different_types_of_experiment.png | review | Resolve the content decision before reuse. |
-| resources/images/runningExperiments/launch_navigator_launch.png | reshoot | Replace with a current, readable capture. |
+| resources/images/runningExperiments/launch_button_switch.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/runningExperiments/launch_editor_different_types_of_experiment.png | delete | Not referenced by the current wiki; no review is needed unless it is reintroduced. |
+| resources/images/runningExperiments/launch_navigator_launch.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/runningExperiments/launch_editor_current.png | reshoot | 500x185 crop makes the road_traffic launch button and editor context too small to read; capture a larger editor area around the control. SHA-256: E077AE0069701D442E4E32E50CA9552DB467FE6C5949D2143C41101C4BF92B63. |
 | resources/images/runningExperiments/launch_prefs_auto_run.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/launch_run_several_simulations.png | reshoot | Replace with a current, readable capture. |
+| resources/images/runningExperiments/launch_run_several_simulations.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/runningExperiments/parameters_simple_parameter_view.png | ok | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls; colored display strip is excluded. SHA-256: 7B397BD66622190DBF67F9447B8A12EC51E5D29AD8B0F13AEB6BDAD2180131CE. |
 | resources/images/runningExperiments/parameters_view_more_menu_current.png | reshoot | Current menu entry is highlighted, but the red frame is cut at the right image edge and a blue neighboring display strip remains; reframe the complete menu and relevant Parameters context. SHA-256: 2E59E09083A36F26CCA1E132A5006A18F3F98003F14DCFDE870A17AC3ED1F932. |
 | resources/images/sirAnalysis/betad_report.png | review | Text report is represented as a black-background raster rather than selectable text; decide whether to replace it with a short report excerpt in a code block. SHA-256: D456CDC039DE93025BDD108B5228F44CD0117617F226F9CF6F7D30411AFB6397. |
@@ -135,7 +135,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/tutorials/luneray3.png | reshoot | GAMA 1.8 macOS capture exposes a private repository path and outdated interface; replace it with a current capture of the step 3 model. The black outer area is transparent in the PNG. SHA-256: ED8F9DB4BA3DCDA1A0D4DC8B9DCE6563F4C77F0000CA15318333BD7640DC1ACD. |
 | resources/images/tutorials/luneray4.png | reshoot | GAMA 1.8 macOS capture exposes a private path and outdated interface; replace it with a current capture of the step 4 model. The black outer area is transparent in the PNG. SHA-256: 39A6145BD84F90A6C3983F3DC3F26564F3C85820C93775E97B194062367D8B0C. |
 | resources/images/tutorials/luneray5.png | reshoot | GAMA 1.8 macOS capture exposes a private source path and outdated interface; replace it with a current capture of the step 5 model. The black outer area is transparent in the PNG. SHA-256: 70A3B30E56FE0B9CCAC5FE4B4A379578C6FC917FF457625485029D24EB6EE456. |
-| resources/images/tutorials/parent_species.png | review | Clear parent-child relationship, but a simple species hierarchy should be an editable inline Mermaid diagram; the current image also has broken alt text. SHA-256: 6E162345768BE44008E60791F30CB5E5234869AAFF40CDB63C13C4142C05D961. |
+| resources/images/tutorials/parent_species.png | delete | Replaced by a simple inline Mermaid hierarchy in the tutorial. |
 | resources/images/tutorials/people_display.png | review | The 158x228 raster is a low-resolution model object with a hard black area around the figure; check the model's original asset and whether the intended object is fully visible before use. SHA-256: D86BDAE608758C9E00FE8AFAC33DEC21E371FABE29F9202FCF1B7F9BBE9285C4. |
 | resources/images/runningExperiments/launch_run_several_simulations_current.png | ok | Current GAMA experiment window with three active Ant Foraging simulations and a populated comparison chart; relevant controls and full chart remain visible. SHA-256: 13AAE6E7CBFC4DAA0502DCF002458DCE70A622291A77B9035C2FA83CC49D32C1. |
 | resources/images/runningExperiments/errors_view_div0.png | reshoot | Error stack is readable but shown in the older interface; reproduce the division-by-zero example in the current build and retain its complete Errors view. SHA-256: 9382553EA794EF25200822F5382CB95C26E62DD60BB74599CBEF439AF23213C9. |
@@ -150,8 +150,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/optimizingModels/aggregation_methods_duration.png | ok | Matches the documented content. |
 | resources/images/optimizingModels/string_building_durations.png | ok | Matches the documented content. |
 | resources/images/optimizingModels/concatenation_durations.png | ok | Matches the documented content. |
-| resources/images/callingR/rjava_plugin_selection.png | reshoot | Replace with a current, readable capture. |
-| resources/images/callingR/rjava_trust_plugin.png | reshoot | Replace with a current, readable capture. |
+| resources/images/callingR/rjava_plugin_selection.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/callingR/rjava_trust_plugin.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/project/projects_slam_b.png | ok | Matches the documented content. |
 | resources/images/project/projects_simple.png | ok | Matches the documented content. |
 | resources/images/project/projects_moovhanoi.png | ok | The application title and global toolbar are cropped out; the project and display controls remain fully framed. |
@@ -197,13 +197,13 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/1.workspace_choice.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/2.workspace_choice2.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/2.workspace_choice3.png | ok | Matches the documented content. |
-| resources/images/installationAndLaunching/3.workbench_window.png | reshoot | Replace with a current, readable capture. |
-| resources/images/installationAndLaunching/trouble_menu_about_gama.png | reshoot | Replace with a current, readable capture. |
-| resources/images/installationAndLaunching/trouble_dialog_about_gama.png | reshoot | Replace with a current, readable capture. |
-| resources/images/installationAndLaunching/trouble_dialog_configuration.png | review | Resolve the content decision before reuse. |
+| resources/images/installationAndLaunching/3.workbench_window.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/installationAndLaunching/trouble_menu_about_gama.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/installationAndLaunching/trouble_dialog_about_gama.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
+| resources/images/installationAndLaunching/trouble_dialog_configuration.png | delete | Not referenced by the current wiki; no review is needed unless it is reintroduced. |
 | resources/images/installationAndLaunching/trouble_log_file.png | delete | Unreferenced or superseded. |
 | resources/images/installationAndLaunching/trouble_memory_status.png | ok | Matches the documented content. |
-| resources/images/installationAndLaunching/trouble_gama_ini.png | reshoot | Replace with a current, readable capture. |
+| resources/images/installationAndLaunching/trouble_gama_ini.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/installationAndLaunching/up2.dialog_install.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/up3.dialog_install_2.png | reshoot | Replace with a current, readable capture. |
 | resources/images/installationAndLaunching/up3.dialog_install_3.png | reshoot | Replace with a current, readable capture. |
