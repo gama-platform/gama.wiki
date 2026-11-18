@@ -199,9 +199,36 @@ species graph_agent parent: graph_node edge_species: edge_agent
 }
 ```
 
-Here is an example of a model using those two previous concepts (a random node is chosen each step, displayed in red, and his neighbors are displayed in yellow):
+In this example, one random node is selected at each step, and the model marks its neighbors separately. The diagram is schematic; the model generates its graph topology.
 
-![Graph displaying the neighbor nodes of a random node.](resources/images/definingAdvancedSpecies/graph_model.png)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart LR
+  subgraph graph["Example graph"]
+    selected["Selected node"] --- first["Neighbor"]
+    selected --- second["Neighbor"]
+    first --- other["Other node"]
+    second --- other
+  end
+```
 
 ```
 model graph_model
