@@ -7,7 +7,7 @@ A menu, called "**Experiment**", allows controlling the current experiment. It s
 
 The accelerators are written below with `Ctrl`, the spelling of Windows and Linux; on macOS the menu displays the command glyph in their place - `⌘P`, `⇧⌘P`, `⌘R`, `⇧⌘X` - and GAMA's own dialogs follow the same convention.
 
-![The Experiment menu available in the Simulation perspective. The two ticked entries are Stop at First Error and Treat Warnings Like Errors.](resources/images/runningExperiments/menuCommand_menu_experiment.png)
+![The complete Experiment menu in the Simulation perspective, with the application menu bar and experiment controls visible.](resources/images/runningExperiments/menuCommand_menu_experiment.png)
 
 * **Run Experiment** (Ctrl+P): runs the experiment, or pauses it when it is already running.
 * **Step Experiment** (Ctrl+Shift+P): runs the experiment for one cycle and pauses it after.
