@@ -152,7 +152,34 @@ The statement `migrate`, less used, permits agents to migrate from one populatio
 
 Here is an example of micro_species that gather together in macro_species when they are close enough.
 
-![Illustration of the multi-level architecture: agents are merged when they are close enough.](resources/images/definingAdvancedSpecies/multilevel_model.png)
+The macro agent hosts its members as a nested species. During the release phase, those members return to the world and the macro agent is removed.
+
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart LR
+  world["World"] -->|contains| micro["Micro agents"]
+  micro -->|captured as| nested["Nested micro agents"]
+  nested -->|hosted by| macro["Macro agent"]
+  macro -->|releases members to| world
+```
 
 ```
 model multilevel
