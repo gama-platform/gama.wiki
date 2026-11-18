@@ -36,12 +36,12 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/definingGUIExperiment/layers_size_position.png | ok | Clear diagram of layer position and extent. |
 | resources/images/definingGUIExperiment/parameters_3_category.png | reshoot | Replace the demo model and workspace-specific capture with a current native-resolution image. |
 | resources/images/definingGUIExperiment/parameters_possible_values.png | reshoot | Replace the demo model and workspace-specific capture with a current native-resolution image. |
-| resources/images/runningExperiments/display_java2D.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/displays_opengl.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/display_java2D.png | ok | Full Java2D simulation display with useful map detail and toolbar context; no visible capture outline. SHA-256: 6F74B90A7CE148D3B34946526800AB1AD0E97882A26A4C5C63F27369C5E5FB07. |
+| resources/images/runningExperiments/displays_opengl.png | ok | Full 3D simulation display with readable terrain, agents, axes and controls; no unrelated desktop content. SHA-256: DE2C0AB000055ABD8D9C0763A9115F25004D074F13D5B7CF567C5EE28B363D30. |
 | resources/images/runningExperiments/displays_fullscreen_toolbar.png | delete | Unreferenced or superseded. |
-| resources/images/runningExperiments/displays_fullscreen_context.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/displays_fullscreen_toolbar_display.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/displays_fullscreen_context.png | ok | Fullscreen Java2D display retains the simulation and both toolbar groups in context. SHA-256: D1F50F379F93B9BC4392AF0821C50CF5077AF6646075FC63C9568113C6017A8A. |
+| resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png | reshoot | 284x28 strip has no surrounding interface to locate the experiment controls; replace with a readable contextual detail or remove if the full-screen capture is sufficient. SHA-256: 4B1866D2A8708EC4B1E129EC20DD9EBF18E6B9676A890D0840F72097B45C3343. |
+| resources/images/runningExperiments/displays_fullscreen_toolbar_display.png | reshoot | 326x28 strip has no surrounding interface to locate the display controls; replace with a readable contextual detail or remove if the full-screen capture is sufficient. SHA-256: 8DA9D6BB9B30C2FA3C988F0676927E7DB68E5E1A3F87B54A4DB1CB443882D277. |
 | resources/images/runningExperiments/menuCommand_toolbar.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_toolbar_running.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png | ok | Matches the documented content. |
@@ -50,11 +50,11 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/runningExperiments/menuCommand_toolbar_running_with_info_multi_simu.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/menuCommand_menu_agents_multi_level.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/inspectMonitor_Agent_inspector.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | The Presentation submenu is legible in this older macOS capture; replace it with a current GAMA Windows capture. SHA-256: 006F4C89E2AF25A858E629465A262B70117A20D014A6EBBC0595BD935C73BBF4. |
+| resources/images/runningExperiments/displays_java2D_more_commands.png | reshoot | Context menu and Presentation submenu are legible and retain the map, but the capture needs a current Windows retake with a tight callout on the parent Presentation row to make the submenu route explicit. SHA-256: CAC883E829B2BEEF23966680A97C5254701A3EB72F7AEBE7B6CADA78411F048B. |
 | resources/images/runningExperiments/batch_Information_bar.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/batch_Status_field_expanded.png | ok | Matches the documented content. |
-| resources/images/runningExperiments/batch_Parameters_pane_genetic.png | ok | Matches the documented content. |
+| resources/images/runningExperiments/batch_Status_field_expanded.png | review | Journal content supports the explanation, but the capture includes a large blank region below the entries and an unnecessary window frame. Trim to the complete journal content. SHA-256: 277BFB8431E656FCE497392736AE3F09BB79B00B7C477DB504D5A7CBD61DE281. |
+| resources/images/runningExperiments/batch_Parameters_pane_genetic.png | ok | Current light interface shows the full genetic calibration panel and values described by the page; all relevant rows are visible. SHA-256: C387EB1ABCF40B4C47083F2D69F155B06DE3FC40B086AB23B2E96BDBDA4CE1A5. |
 | resources/images/runningExperiments/launch_editor_launch.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/interactive-console.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/interactive-console-context.png | ok | The Models view and Interactive console are shown in their workspace layout; unrelated editor content is excluded. SHA-256: 71CB2EA6FEF4AED23C8C0E0E65AA13E696640902FDF4EB1891C86DA976337A61. |
