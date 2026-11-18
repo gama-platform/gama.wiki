@@ -217,11 +217,11 @@ A screenshot is an argument, not a view. Three rules decide whether it is usable
    surrounding column.
 
 Annotations are optional. Add a box only when the subject could be hard to locate in its surrounding
-interface, such as a control near an edge or one entry within a long menu or list. Do not box an
-obvious subject that already occupies a dedicated, central dialog or panel. When a box helps, fit it
-closely around the relevant control or row, leave all text and controls unobscured, and check its
-placement at the final image size. Prefer a clean screenshot with no annotation when the interface
-already makes the subject clear.
+interface, such as a control near an edge or one entry within a long menu or list. When an image documents
+a route into a submenu, box the parent entry if the route would otherwise be hard to follow, while keeping
+the complete parent menu and submenu visible. Do not box an obvious subject that already occupies a dedicated,
+central dialog or panel. When a box helps, fit it closely around the relevant control or row, leave all text and
+controls unobscured, and check its placement at the final image size.
 
 Name the file after what it shows, and make the caption say what the image proves. If the annotation
 would have to be invented because the interface does not show the claimed link, the text is the
