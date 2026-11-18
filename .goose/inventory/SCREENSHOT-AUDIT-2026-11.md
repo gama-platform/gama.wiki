@@ -11,6 +11,6 @@ The generated [image register](image-register.md) lists every referenced image, 
 | Workspace and startup | Capture workspace selection, model import, model context menus and the main views in the current Windows interface. |
 | Development | Capture Eclipse procedures in an environment matching the documented development workflow. |
 
-There are **22 `SCREENSHOT NEEDED` markers across 10 pages** in the current image register. Work through those markers alongside the areas above; remove a marker only after the image is captured, inspected and linked from the relevant page.
+There are **21 `SCREENSHOT NEEDED` markers across 9 pages** in the current image register. Work through those markers alongside the areas above; remove a marker only after the image is captured, inspected and linked from the relevant page.
 
 Capture at the application's native resolution. Inspect each saved image at 100% and at its rendered wiki size; retake it if relevant labels are soft, clipped or too small to read. Preserve the original asset until its replacement has been compared. An enlarged low-resolution image does not restore detail. Record file-specific review decisions in `image-verdicts.md`.

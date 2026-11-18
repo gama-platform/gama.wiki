@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 236 |
-| images on disk | 431 |
-| images referenced by a page | 287 |
+| images on disk | 432 |
+| images referenced by a page | 288 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 144 |
-| SCREENSHOT NEEDED markers | 22 |
+| SCREENSHOT NEEDED markers | 21 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 102 |
-| examined by a human or an agent | 249 |
+| examined by a human or an agent | 250 |
 | still unchecked | 182 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -37,7 +37,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:108)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:31)
-- `resources/images/installationAndLaunching/welcome_page_current.png`  (References/PlatformDocumentation/InstallationAndLaunching/Launching.md:33)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -363,6 +362,7 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
+| `resources/images/installationAndLaunching/welcome_page_current.png` | 1535x1309 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | Windows capture of the GAMA 2026-11 Welcome page. The four destinations are legible, the empty model Outline is visible, and the crop removes the yellow capture border. SHA-256: 2D526E25CF1422A3873F0C43E2C7CEE4DE4743AC260B4B055BA95DD695F608FC. |
 | `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/introduction/yourkit_logo.png` | 185x44 | unchecked | Home.md |  |

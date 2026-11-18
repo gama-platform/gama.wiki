@@ -30,10 +30,6 @@ GAMA provides a **Modeling** perspective for editing models and a **Simulation**
 
 When no model is open, GAMA can display a Welcome page with links to the GAMA website, documentation, tutorials, and user group. The page is supplied with the application.
 
-<!-- SCREENSHOT NEEDED: resources/images/installationAndLaunching/welcome_page_current.png
-     Shows: the Welcome page in GAMA with its available navigation links.
-     Why: readers can identify the page and the destinations it provides.
-     How: capture the complete page at native resolution with each link label readable.
--->
+![GAMA's Welcome page with links to the website, documentation, tutorials and user group.](resources/images/installationAndLaunching/welcome_page_current.png)
 
 From the Models view, you can [create or edit a model](EditingModels), [browse the model library](NavigatingWorkspace), or [import a project](ImportingModels).
