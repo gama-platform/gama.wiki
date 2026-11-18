@@ -6,10 +6,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 
 | image | verdict | note |
 |---|---|---|
-| resources/images/installationAndLaunching/installPlugin_details.png | ok | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable; the arrow connects the selection to its details. SHA-256: E7904052D6DD62761CD8F13D1152A862BC6895235F07E383F20DCA4D66F59E02. |
-| resources/images/installationAndLaunching/installPlugin_licences_current.png | ok | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 49CCB1A8B9BD24B3E93F7C897A18846DB75CBCE4886F114B913952F510925839. |
-| resources/images/installationAndLaunching/welcome_page_current.png | ok | Windows capture of the GAMA 2026-11 Welcome page. The four destinations are legible, the empty model Outline is visible, and the crop removes the yellow capture border. SHA-256: 2D526E25CF1422A3873F0C43E2C7CEE4DE4743AC260B4B055BA95DD695F608FC. |
-| resources/images/editingModels/validation_preferences_annotations.png | ok | Windows capture of General > Editors > Text Editors > Annotations in GAMA's advanced preferences. Errors is selected, its display options are readable, and the crop removes the capture outline. SHA-256: B56E0D52A582203F37B5D2B52A85D433064EE2E3A5B3CB1B91A7A25849DE45CC. |
+| resources/images/installationAndLaunching/installPlugin_details.png | ok | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable. SHA-256: F18CCE88F7F71C49A5F92D776A271AB619A8F773564E1C8A301D66475F5C89DF. |
+| resources/images/installationAndLaunching/installPlugin_licences_current.png | ok | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 46550A9F37D5C4D1CED8F01CDEFC53073DA4F6386B779B9E63C067148D1702BA. |
+| resources/images/installationAndLaunching/welcome_page_current.png | ok | Windows capture of the GAMA 2026-11 Welcome page. The four destinations are legible, and the empty model Outline is visible. SHA-256: 29AA090742E11C6A4F37F717B75608211ABC52CB23DF272CE1659FC2EF81FA77. |
+| resources/images/editingModels/validation_preferences_annotations.png | ok | Windows capture of General > Editors > Text Editors > Annotations in GAMA's advanced preferences. Errors is selected and its display options are readable. SHA-256: 9C7BFA72B72DB1C375B93C8FF4CD9CDCB6A56B64770881D33290D0910F25C241. |
 | resources/images/tutorials/3D_model1.png | review | 500x500 raster; the plotted agents are small at this size. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | resources/images/tutorials/3D_model_3.png | review | 2274x1640 raster with clear 3D graph detail. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
 | resources/images/tutorials/3D_model_LQ.png | review | 250x250 raster; visibly low-resolution. Preserve for comparison with a current capture; not referenced by the current 3D example pages. |
@@ -94,7 +94,6 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/editingModels/validation_controls.png | missing | Referenced by a page; capture the image or remove the reference. |
 | resources/images/editingModels/validation_error.png | ok | The Validation view groups a syntax error under Errors and shows its message; the crop excludes resource and workspace paths. |
 | resources/images/editingModels/validation_imported_error.png | missing | Referenced by a page; capture the image or remove the reference. |
-| resources/images/editingModels/validation_preferences_annotations.png | reshoot | Replace with a current, readable capture. |
 | resources/images/editingModels/validation_action_clean.png | reshoot | Replace with a current, readable capture. |
 | resources/images/runningExperiments/launch_navigator_current.png | ok | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
 | resources/images/installationAndLaunching/modeling_perspective_current.png | ok | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console. The crop removes the title bar and yellow display edge. |

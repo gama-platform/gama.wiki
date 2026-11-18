@@ -202,10 +202,18 @@ A screenshot is an argument, not a view. Three rules decide whether it is usable
    from a previous crop or taken from another capture: the panes move, the selection changes the row
    heights, and the result is silently wrong. Capture, inspect the capture, then crop with those
    coordinates, then inspect the cropped file before publishing it.
-3. **Annotate what the text claims.** Put a coloured box around the element the sentence names, and
-   when the claim is a *relationship* (a node in the navigator corresponds to a button in the editor,
-   a menu entry opens that dialog), draw an arrow between the two regions. Inspect the result after adding the boxes and arrows. Keep the box on the subject, not on the
-   whole column that happens to contain it.
+3. **Annotate only when it helps locate the subject.** If the element the sentence names could be
+   missed, put a coloured box around it. For a relationship (a node in the navigator corresponds to
+   a button in the editor, a menu entry opens a dialog), draw an arrow only if the relationship is not
+   already clear. Inspect the result after annotation. Keep a box tight on the subject, not on the
+   surrounding column.
+
+Annotations are optional. Add a box only when the subject could be hard to locate in its surrounding
+interface, such as a control near an edge or one entry within a long menu or list. Do not box an
+obvious subject that already occupies a dedicated, central dialog or panel. When a box helps, fit it
+closely around the relevant control or row, leave all text and controls unobscured, and check its
+placement at the final image size. Prefer a clean screenshot with no annotation when the interface
+already makes the subject clear.
 
 Name the file after what it shows, and make the caption say what the image proves. If the annotation
 would have to be invented because the interface does not show the claimed link, the text is the

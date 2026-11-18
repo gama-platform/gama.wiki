@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 143 |
 | SCREENSHOT NEEDED markers | 20 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 102 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 101 |
 | examined by a human or an agent | 250 |
 | still unchecked | 182 |
 
@@ -285,7 +285,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/validation_model_with_syntactic_errors_and_hover.png` | 714x404 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_warnings.png` | 2138x1418 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_warnings_and_hover.png` | 622x228 | unchecked | - |  |
-| `resources/images/editingModels/validation_preferences_annotations.png` | 681x350 | reshoot | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Replace with a current, readable capture. |
+| `resources/images/editingModels/validation_preferences_annotations.png` | 681x350 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Windows capture of General > Editors > Text Editors > Annotations in GAMA's advanced preferences. Errors is selected and its display options are readable. SHA-256: 9C7BFA72B72DB1C375B93C8FF4CD9CDCB6A56B64770881D33290D0910F25C241. |
 | `resources/images/editingModels/validation_semantic_error_detail.png` | 578x72 | unchecked | - |  |
 | `resources/images/exploringModel/happy_people_vs_groups.png` | 1318x889 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md | Matches the documented content. |
 | `resources/images/exploringModel/three_simulations_permanent_plot.png` | 1921x1018 | ok | Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md | Matches the documented content. |
@@ -337,8 +337,8 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | reshoot | - | Replace with a current, readable capture. |
-| `resources/images/installationAndLaunching/installPlugin_details.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable; the arrow connects the selection to its details. SHA-256: E7904052D6DD62761CD8F13D1152A862BC6895235F07E383F20DCA4D66F59E02. |
-| `resources/images/installationAndLaunching/installPlugin_licences_current.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 49CCB1A8B9BD24B3E93F7C897A18846DB75CBCE4886F114B913952F510925839. |
+| `resources/images/installationAndLaunching/installPlugin_details.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable. SHA-256: F18CCE88F7F71C49A5F92D776A271AB619A8F773564E1C8A301D66475F5C89DF. |
+| `resources/images/installationAndLaunching/installPlugin_licences_current.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 46550A9F37D5C4D1CED8F01CDEFC53073DA4F6386B779B9E63C067148D1702BA. |
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/install_thirdparty_dialog.png` | 948x713 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
 | `resources/images/installationAndLaunching/manage_extensions_dialog.png` | 686x703 | unchecked | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md |  |
@@ -360,7 +360,7 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/up6.install_restart.png` | 1256x486 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/up7.open_advanced.png` | 2332x1950 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/up8.prefs_update.png` | 1552x1334 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
-| `resources/images/installationAndLaunching/welcome_page_current.png` | 1535x1309 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | Windows capture of the GAMA 2026-11 Welcome page. The four destinations are legible, the empty model Outline is visible, and the crop removes the yellow capture border. SHA-256: 2D526E25CF1422A3873F0C43E2C7CEE4DE4743AC260B4B055BA95DD695F608FC. |
+| `resources/images/installationAndLaunching/welcome_page_current.png` | 1922x1309 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | Windows capture of the GAMA 2026-11 Welcome page. The four destinations are legible, and the empty model Outline is visible. SHA-256: 29AA090742E11C6A4F37F717B75608211ABC52CB23DF272CE1659FC2EF81FA77. |
 | `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/introduction/yourkit_logo.png` | 185x44 | unchecked | Home.md |  |
