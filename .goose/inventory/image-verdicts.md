@@ -18,7 +18,8 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/manipulateBasicSpecies/connect_the_neighbors.png | reshoot | 574x567 raster; the model output is readable but small. Replace with a native-resolution capture of the display. |
 | resources/images/manipulateBasicSpecies/torus.png | ok | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | resources/images/multiParadigmModeling/equation.png | ok | Legible 1524x638 SIR trajectory plot; supports the link to the differential-equation example. |
-| resources/images/runningExperiments/menuCommand_menu_experiment.png | ok | Current GAMA 2026-11 Windows capture shows the complete Experiment menu, parent application menu bar and simulation perspective; yellow screen rim excluded. SHA-256: 19c5cf6eefc2de9c5f4b29d7643d71ba1eae066320fd6348d9af1e458f5eb0ae. || resources/images/definingGUIExperiment/user_command_inside_species2.png | delete | No longer supports the current text. |
+| resources/images/runningExperiments/menuCommand_menu_experiment.png | ok | Current GAMA 2026-11 Windows capture shows the complete Experiment menu, parent application menu bar and simulation perspective; yellow screen rim excluded. SHA-256: 19c5cf6eefc2de9c5f4b29d7643d71ba1eae066320fd6348d9af1e458f5eb0ae. |
+| resources/images/definingGUIExperiment/user_command_inside_species2.png | delete | No longer supports the current text. |
 | resources/images/definingGUIExperiment/user_command_inside_expe.png | ok | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
 | resources/images/definingGUIExperiment/input_cmd.png | reshoot | Replace with a current native-resolution capture without workspace-specific details. |
 | resources/images/definingGUIExperiment/layers_size_position.png | ok | Clear diagram of layer position and extent. |
