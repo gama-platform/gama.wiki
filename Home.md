@@ -24,7 +24,7 @@ The [step-by-step tutorial](LearnGAMLStepByStep) provides an introduction to GAM
 
 The user interface for writing models and running experiments is one of the strong points of GAMA. The platform offers the possibility to have several displays for the same model, to add as many visual representations as necessary for the agents and thus to highlight the elements of interest in the simulations easily and nicely.
 
-The [3D displays](Defining3DDisplays) are provided with all the necessary support for realistic rendering. A rich set of instructions makes it easy to define [graphics](DefiningCharts) for more dashboard-like presentations.
+GAMA supports 3D displays for visualizing spatial simulations. A rich set of instructions makes it easy to define [graphics](DefiningCharts) for more dashboard-like presentations.
 
 During simulations, interactive features can be made available to [inspect the population of agents](InspectorsAndMonitors), define [user-controlled action panels, or interactions with the displays](DefiningUserInteraction) and external devices. GAMA also includes specific modules and plugins to handle the interactivity with the users through networks, handhelds, and other remote devices.
 

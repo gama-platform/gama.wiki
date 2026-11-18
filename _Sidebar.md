@@ -55,7 +55,6 @@
 5. [Defining GUI Experiment](DefiningGUIExperiment)
     1. [Defining Parameters](DefiningParameters)
     2. [Defining Displays Generalities](DefiningDisplaysGeneralities)
-    3. [Defining 3D Displays](Defining3DDisplays)
     4. [Defining Charts](DefiningCharts)
     5. [Defining Monitors and Inspectors](DefiningMonitorsAndInspectors)
     6. [Defining Export files](DefiningExportFiles)
