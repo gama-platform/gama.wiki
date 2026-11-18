@@ -36,7 +36,7 @@ Model files, although it is by no means mandatory, usually reside in a sub-folde
 
 It may happen, on some occasions, that the library of models is not synchronized with the version of GAMA that uses your workspace. This is the case if you use different versions of GAMA to work with the same workspace. In that case, it is required that the library be manually updated. This can be done using the **Clean and update workspace...** item of the contextual menu (on a category or on a project), which rebuilds the links to the models shipped by the current installation. GAMA also asks, on startup, before rebuilding a corrupted workspace or using a workspace created by another version; both questions can be turned off in the preferences (**Support > Preferences**, Interface pane, group Startup).
 
-![Refresh the library models in case of synchronization issue.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
+![A project context menu includes Clean and update workspace..., which rebuilds the model-library links.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
 ![The Navigator context menu for a model.](resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png)
 

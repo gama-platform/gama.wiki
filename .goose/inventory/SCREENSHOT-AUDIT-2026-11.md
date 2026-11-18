@@ -1,16 +1,20 @@
-# Screenshot priorities — GAMA 2026-11
+# Screenshot review — remaining work
 
-The generated [image register](image-register.md) lists every referenced image, placeholder and unreferenced asset. The [page checklist](DOC-REVIEW-CHECKLIST.md) tracks editorial status. This file groups the remaining capture work by user flow.
+## Scope and completion criteria
 
-| Area | Capture work |
+Review every referenced screenshot against its page, at native resolution and rendered size. Contact sheets locate candidates only; they are not final visual approval. Reopen every final asset after cropping. Keep complete titles, menu origins and controls, remove display outlines, and use annotations only when they help locate the subject.
+
+## Open batches
+
+| Batch | Remaining work |
 | --- | --- |
-| Models view | Capture the current Windows model library and icons at native resolution. Compare the recent screenshots with the earlier Windows captures before replacing any image. |
-| Tutorials | The 3D tutorial pages show the current Built-In Shapes, Moving 3D Object and 3D Graph models. The Road Traffic introduction shows the running model in the current Windows interface. |
-| Preferences and installation | Capture the default Windows and macOS flows, including the Details and Licenses pages. Use Retina resolution on macOS. |
-| Editing and validation | Capture the current editor, relevant menus and Validation view, including the state shown after fixing a model issue. |
-| Workspace and startup | Capture workspace selection, model import, model context menus and the main views in the current Windows interface. |
-| Development | Capture Eclipse procedures in an environment matching the documented development workflow. |
+| Platform | 126 referenced PNGs inventoried for review. Inspect final assets individually; replace dated editor, installation, update, inspector and experiment menu captures. |
+| Menus and controls | `menuCommand_toolbar_running.png` depicts a chart strip instead of the running toolbar. Retake it. Several Agents/Experiment popup captures omit their parent menus. |
+| Preferences | Check Interface, Execution, Displays, Data and Operators, reset confirmation and macOS menu at native size. Advanced preferences image needs a shorter window with readable controls. |
+| Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. |
+| Workspace | Retake imports and invalid resource-path examples. Preserve overview context in Navigator location images. |
+| Tutorials and recipes | Review all referenced captures, including tutorial outputs, charts, model state, external UI and diagram assets. |
+| Development | Capture procedures in a matching Eclipse installation; 16 screenshot markers remain. |
+| Graphical editor | Two screenshot markers remain. |
 
-There are **20 `SCREENSHOT NEEDED` markers across 9 pages** in the current image register. Work through those markers alongside the areas above; remove a marker only after the image is captured, inspected and linked from the relevant page.
-
-Capture at the application's native resolution. Inspect each saved image at 100% and at its rendered wiki size; retake it if relevant labels are soft, clipped or too small to read. Preserve the original asset until its replacement has been compared. An enlarged low-resolution image does not restore detail. Record file-specific review decisions in `image-verdicts.md`.
+There are 20 screenshot-needed markers across 9 pages. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
