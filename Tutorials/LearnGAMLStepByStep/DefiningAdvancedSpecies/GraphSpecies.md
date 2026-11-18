@@ -330,9 +330,39 @@ shortest_path <- path_between (my_graph, source,destination);
 [//]: # (keyword|operator_paths_between)
 Another operator exists, `paths_between`, that returns a list of shortest paths between two points. Please read the documentation to learn more about this operator.
 
-Here is an example of code that shows the shortest path between two points of a graph:
+Here is an example of code that shows the shortest path between two points of a graph. In an unweighted graph, the returned path uses the fewest edges; this schematic shows one possible graph.
 
-![Display showing the shortest path between two random nodes of a distance graph.](resources/images/definingAdvancedSpecies/shortest_path.png)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+graph LR
+  source((Source)) --- path["A"] --- target((Target))
+  source --- other1["B"] --- other2["C"] --- target
+  classDef endpoint fill:#fff4dc,stroke:#557b9d,color:#203040
+  classDef selected fill:#edf3ea,stroke:#70805a,color:#203040
+  classDef alternative fill:#eaf2f8,stroke:#557b9d,color:#203040
+  class source,target endpoint
+  class path selected
+  class other1,other2 alternative
+  linkStyle 0,1 stroke:#70805a,stroke-width:4px
+```
 
 ```
 model graph_model
