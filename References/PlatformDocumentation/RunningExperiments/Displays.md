@@ -39,7 +39,7 @@ In addition to these commands, the contextual menu of a display provides three m
 
 The same menu also offers **World** and **Browse agents...**. Depending on the display, it can list entries for visible agents and layers; these entries open their own submenus.
 
-![A display's context menu and Presentation submenu are open over a Java2D road map.](resources/images/runningExperiments/displays_java2D_more_commands.png)
+![The display context menu and its Presentation submenu on the User Command model, with fullscreen, overlay, toolbar and background commands.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
 When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
 
