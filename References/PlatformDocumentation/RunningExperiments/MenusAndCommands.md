@@ -83,8 +83,8 @@ With an experiment that runs several simulations at once, the panel gives each o
 
 ### The cycle-delay slider
 
-The slider between the step button and the synchronize button sets the **minimum duration of a step**, and its only purpose is to give the visualisation a pace a reader can follow: it never makes a simulation go faster than the engine can. Left at 0, which is its default and its right-hand position, the steps follow one another as fast as the machine allows. Dragging it to the left imposes a floor on each step. At the far end of its travel this model was paced to about one cycle per second - 96 cycles counted 1 min 36 s after the start, the bar reporting `Durations: cycle 887ms` - a pace slow enough for the four simulations of a batch to be caught alive in the panel above.
+The slider between the step button and the synchronize button sets the **minimum duration of a step**. At 0, its default at the right-hand end, steps follow one another as fast as the machine allows. Dragging the slider left imposes a minimum duration, which can make a simulation easier to follow while it runs.
 
-![The cycle-delay slider drawn to its leftmost position, slowing the experiment to about one cycle per second.](resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png)
+![The simulation toolbar with the cycle-delay slider at its leftmost position.](resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png)
 
 The same floor can be given to the [experiment](BuiltInSpecies#experiment) itself as an attribute, which is what the slider reads and what sets the ceiling of its travel: a simulation whose steps must never be shorter than two seconds is written that way in the model rather than left to each user's mouse.
