@@ -17,7 +17,7 @@ The classical displays showing any kind of content can be manipulated with the m
 * the **right button** opens the contextual menu of the display, which inspects what is under the pointer,
 * the **wheel** zooms in and out.
 
-![A Java2D display, maximised, with its toolbar along the top right.](resources/images/runningExperiments/display_java2D.png)
+![A Java2D road map in the simulation view, with the display toolbar along the top right.](resources/images/runningExperiments/display_java2D.png)
 
 Each display provides several buttons to manipulate it (from left to right):
 
@@ -37,17 +37,17 @@ In addition to these commands, the contextual menu of a display provides three m
 * **Toggle toolbar** (`⌘T` on macOS): shows or hides the toolbar at the top of the display.
 * **Background**: changes the background color.
 
-The same menu also offers a "World" submenu and lists one entry per layer of the display ("Image layer: terrain", "Agents layer: Grid", "Species layer: ant" on the model shown below), each with its own submenu.
+The same menu also offers **World** and **Browse agents...**. Depending on the display, it can list entries for visible agents and layers; these entries open their own submenus.
 
-![The contextual menu of a display: Presentation, World, and the layers of the display; the Presentation submenu is open on Toggle overlay, Toggle toolbar and Background.](resources/images/runningExperiments/displays_java2D_more_commands.png)
+![A display's context menu and Presentation submenu are open over a Java2D road map.](resources/images/runningExperiments/displays_java2D_more_commands.png)
 
 When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
 
-![A time-series display in fullscreen mode, with the experiment and display controls along its bottom edge.](resources/images/runningExperiments/displays_fullscreen_context.png)
+![A Java2D road map in fullscreen mode, with the experiment and display controls along its bottom edge.](resources/images/runningExperiments/displays_fullscreen_context.png)
 
-![The experiment controls at the left end of the fullscreen toolbar: side controls, pause, step, cycle-delay slider, reload and close.](resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png)
+![The experiment controls at the left end of the fullscreen toolbar, over the display area.](resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png)
 
-![The display controls at the right end of the fullscreen toolbar.](resources/images/runningExperiments/displays_fullscreen_toolbar_display.png)
+![The display controls at the right end of the fullscreen toolbar, over the display area.](resources/images/runningExperiments/displays_fullscreen_toolbar_display.png)
 
 ## 3D displays
 
@@ -56,11 +56,11 @@ The 3D displays offer all the features provided by 2D displays, in a 3D environm
   * the same behaviour with the left button, the right button and the wheel as in the 2D displays;
   * holding `command` (on macOS) or `Ctrl` (on Windows and Linux) with the left button and moving the pointer controls the camera: its location, its target, its orientation.
 
-They open many ways to visualise and understand a simulation, with the features a 3D environment usually provides. The details and illustrations of those features are [on this page](Defining3DDisplays).
+They provide the features of a 3D environment for visualizing and understanding a simulation.
 
 A 3D display carries the same menus and the same buttons as a classical display, and adds two: the padlock that locks the camera so that it stops following the agents, and the camera menu, which names the cameras of the display, lets one be chosen and copies its definition to the clipboard. An axis triad (X, Y, Z) indicates the orientation of the environment in the corner of the view. The sidebar provides yet more options related to 3D displays.
 
-![An OpenGL display: the terrain seen from an angle, the agents drawn with their headings, the axis triad at the top left, and the toolbar of a 3D display at the top right.](resources/images/runningExperiments/displays_opengl.png)
+![A terrain and ant agents in a 3D display, with the orientation axes at the upper left and display toolbar at the upper right.](resources/images/runningExperiments/displays_opengl.png)
 
 ### Camera commands
 
