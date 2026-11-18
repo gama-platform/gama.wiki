@@ -8,9 +8,9 @@ There are 4 categories of types:
 * parametric types, a refinement of complex types (mainly children of container) that is dynamically constructed using an enclosing type, a contents type and a key type,
 * species types, dynamically constructed from the species declarations made by the modeler (and the built-in species present).
 
-The hierarchy of types in GAML (only primitive and complex types are displayed here, of course, as the other ones are model-dependent) is the following:
+The diagram shows selected relationships among built-in GAML types. It is a simplified view; GAML also provides other built-in types, parameterized container types and model-specific species types.
 
-![images/types_hierarchy.png](resources/images/gamlReferences/types_hierarchy.png)
+![A simplified diagram of selected relationships among built-in GAML types.](resources/images/gamlReferences/types_hierarchy.png)
 
 ## Primitive built-in types
 
