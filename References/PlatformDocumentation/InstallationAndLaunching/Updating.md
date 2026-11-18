@@ -52,7 +52,7 @@ Once the plugins are installed, GAMA asks whether it should restart. It is alway
 ## Automatic Update
 GAMA can watch the update sites for you and tell you when something newer is available. To set this up, [open the preferences of GAMA](Preferences) and press the "Advanced..." button at the bottom of the panel. It opens the preferences of [Eclipse](https://www.eclipse.org), the development environment GAMA is built on, whose **Install/Update** pages are the ones that manage software and update sites. They concern GAMA itself rather than your models, and are mostly of use when developing the platform or one of its plugins.
 
-![The bottom bar of the preferences panel, with the "Advanced..." button circled.](resources/images/installationAndLaunching/up7.open_advanced.png)
+![The complete GAMA Preferences window, with Advanced... visible in the bottom bar.](resources/images/preferences/pref_interface.png)
 
 In the dialog that appears, navigate to "Install/Update > Automatic Updates". Tick "Automatically find new updates and notify me" at the top of the page, then choose the settings that suit your workflow: whether to look for updates each time Gama is started or on a schedule, whether an update found should be downloaded at once or only announced, and how often to be reminded. Clicking "Apply and Close" saves these preferences and dismisses the dialog.
 

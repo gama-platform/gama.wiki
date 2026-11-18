@@ -210,7 +210,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/up4.dialog_install_4_licence.png | reshoot | Replace with a current, readable capture. |
 | resources/images/installationAndLaunching/up5.warning_install.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/up6.install_restart.png | ok | Matches the documented content. |
-| resources/images/installationAndLaunching/up7.open_advanced.png | ok | Matches the documented content. |
+| resources/images/installationAndLaunching/up7.open_advanced.png | delete | Superseded by the complete Preferences window, which shows Advanced... in context. |
 | resources/images/installationAndLaunching/up8.prefs_update.png | ok | Matches the documented content. |
 | resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png | reshoot | The old GAMA 1.8 capture is blurry, includes a private installation path, and a large arrow obscures the inspector; rebuild the example in the current UI and use an unobstructed, contextual comparison. SHA-256: D2B6CAFCD7DD2F1E1DCA68E2427282FFE3C6A970DC5082829909C679D55A44A0. |
 | resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png | reshoot | macOS preferences capture has black margins, a large arrow and a frame covering text; retake the relevant color control in the current build with a restrained callout only if needed. SHA-256: 47CD0C3C573FF552A6A7388BEF6928AAAC82042D625083408C80177B3CA79096. |
