@@ -49,7 +49,7 @@ If [user commands](DefiningUserInteraction#define-user-command) are defined for 
 1. the simulation agent (2 user commands are defined in the `global` section of the model),
 2. the ants agents (2 user commands defined in the `species` definition section).
 
-![Display of the user commands available in agents of the model.](resources/images/runningExperiments/menuCommand_menu_agents_user_command.png)
+![The right-click menu of a cell agent in the User Command model, showing the Apply change color and Apply change shape commands.](resources/images/runningExperiments/menuCommand_menu_agents_user_command.png)
 
 ## General Toolbar
 
