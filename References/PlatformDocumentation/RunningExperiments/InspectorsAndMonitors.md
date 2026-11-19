@@ -35,7 +35,7 @@ Highlighting draws a colored frame around the agent on every display; the color 
 
 ![The inspector of an agent, its Actions menu opened on Highlight, and the agent on the display before and after: a colored frame has been drawn around it.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png)
 
-![Where the highlight color is set: the Displays tab of the preferences, "Default highlight color" in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
+![The complete Preferences window on Displays, with Default highlight color in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
 
 ## Monitor
 A monitor displays the current value of a GAML expression. A model can declare monitors with the `monitor` statement, as in the **Predator Prey** tutorial. The dedicated **Monitors** view provides pause and remove controls for each monitor.
