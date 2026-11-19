@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 140 |
 | SCREENSHOT NEEDED markers | 19 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 164 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 163 |
 | examined by a human or an agent | 318 |
 | still unchecked | 79 |
 
@@ -514,7 +514,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/parameters_all_graphical_elements.png` | 2472x2070 | unchecked | - |  |
 | `resources/images/runningExperiments/parameters_parameter_view_buttons.png` | 568x334 | unchecked | - |  |
 | `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 754x330 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls; colored display strip is excluded. SHA-256: 7B397BD66622190DBF67F9447B8A12EC51E5D29AD8B0F13AEB6BDAD2180131CE. |
-| `resources/images/runningExperiments/parameters_view_more_menu_current.png` | 889x165 | reshoot | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current menu entry is highlighted, but the red frame is cut at the right image edge and a blue neighboring display strip remains; reframe the complete menu and relevant Parameters context. SHA-256: 2E59E09083A36F26CCA1E132A5006A18F3F98003F14DCFDE870A17AC3ED1F932. |
+| `resources/images/runningExperiments/parameters_view_more_menu_current.png` | 1140x300 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current GAMA 2026-11 light capture shows the More menu open next to the Parameters controls; both menu entries and the parameter pane are fully visible. The crop retains a useful part of the adjacent simulation view and excludes the display rim. SHA-256: E58A81ADC3535DC1FBF76AE1605B9CF138D243A0CBD76390AA6D2E06D54CE676. |
 | `resources/images/sirAnalysis/lhs_csv_result.png` | 1598x382 | unchecked | - |  |
 | `resources/images/sirAnalysis/sir_display_and_dynamics.png` | 2940x1912 | reshoot | SIRAnalysis.md, SIRAnalysis_step1.md | Self-produced SIR tutorial UI is in the dark theme and has a largely empty population panel; recapture in the default light theme with a meaningful simulation state. SHA-256: 3BB98EF2D5AE2D98298CF46C73AF22B5DCC39413683402081474671D3B3B2503. |
 | `resources/images/splashscreens/splash_1_1.png` | 645x517 | ok | WikiOnly/OlderVersions.md | Historical splash screen is used as a period image on Older Versions; its vintage appearance is the subject, with no extraneous capture frame. SHA-256: F30BC51E9307C8F9059BCE19EA003E0A54B6BAF6A761ABB7D1C47E114A416F9D. |

@@ -27,6 +27,6 @@ Editing a parameter changes its value for the selected simulation. Any model beh
 
 To restore the parameters to their initial values, select **More... > Revert parameter values** in the Parameters view.
 
-![The Parameters view's More menu with Revert parameter values highlighted.](resources/images/runningExperiments/parameters_view_more_menu_current.png)
+![The Parameters view's More menu is open beside the parameter controls, with Revert parameter values visible.](resources/images/runningExperiments/parameters_view_more_menu_current.png)
 
 For details about how parameters are declared in GAML, see [Defining parameters](DefiningParameters). For an overview of the simulation layout and its other views, see [Experiments user interface](ExperimentsUserInterface).
