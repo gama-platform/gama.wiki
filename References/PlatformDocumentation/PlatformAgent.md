@@ -1,4 +1,4 @@
-# The `platform` agent (`gama`)
+# The platform agent (gama)
 
 GAMA runs exactly one agent of the built-in species `platform`, whose instance is named `gama`. It represents the running platform itself rather than a simulated world: the [interactive console](InteractiveConsole) says so when no experiment is running, by announcing `Interacting with platform gama`. Its role in models is to give GAML code access to the preferences of the platform and to forward messages to the clients of the [headless server](HeadlessServer).
 

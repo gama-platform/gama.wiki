@@ -33,7 +33,7 @@
     3. [Headless Batch](HeadlessBatch)
 6. [Exporting Projects As Simulation Launchers](ExportingProjectsAsSimulationLaunchers)
 7. [Preferences](Preferences)
-8. [`gama` platform agent](PlatformAgent)
+8. [gama platform agent](PlatformAgent)
 9. [Troubleshooting](Troubleshooting)
 ## [Learn GAML step by step](LearnGAMLStepByStep)
 1. [Introduction](Introduction)
