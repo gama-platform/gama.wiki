@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 140 |
 | SCREENSHOT NEEDED markers | 19 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 157 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 156 |
 | examined by a human or an agent | 315 |
 | still unchecked | 79 |
 
@@ -253,7 +253,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/general_new_project2.png` | 710x373 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current New GAMA Project dialog with project name, optional group and project options visible. Cropped to remove the yellow window border. |
 | `resources/images/editingModels/general_view_model.png` | 760x420 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows light capture shows the complete model source and GUI experiment launch control in the editor, with the active file tab and editor surface visible. The native crop excludes window chrome and display rim. SHA-256: CD3AEDE7E41952A822276D7FD1402D66D814DB8D32805691440862158CF86949. |
 | `resources/images/editingModels/general_view_model_side_by_side.png` | 1530x1255 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current GAMA Windows capture shows the GAML editor split into two side-by-side areas. Cropped to the editor panes; the yellow display outline and unrelated views are excluded. |
-| `resources/images/editingModels/general_view_model_with_3_experiments.png` | 2328x1398 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | The screenshot is from GAMA 1.8 on macOS and uses large blue annotations; update it to the current interface. SHA-256: E8DA9C4608D5789473F48AA4BE867EF2B6E202EC7BE3949FABE45FC2F04C7660. |
+| `resources/images/editingModels/general_view_model_with_3_experiments.png` | 1536x430 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current GAMA 2026-11 light editor shows the packaged Ant Foraging model, its five experiment buttons, and source code in one editor pane. All button labels and visible code lines are complete; no adjacent view or OS frame. SHA-256: 6B0C80DAB731960349D929F0810980D6D995BB78D649E78033692728977E3759. |
 | `resources/images/editingModels/general_view_model_with_bookmarks.png` | 1202x540 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_editbox_default.png` | 1842x1300 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_error.png` | 760x420 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows light capture shows the full editor source around the missing closing brace, the error marker and inline parser message. The native crop excludes window chrome and display rim. SHA-256: BB8287A3721D94D7D6AD527AFBE9B2577057B8EF70DAB6B68ED0AD731A23675F. |

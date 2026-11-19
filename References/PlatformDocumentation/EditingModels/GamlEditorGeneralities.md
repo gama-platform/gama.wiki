@@ -58,7 +58,7 @@ When validation finds no errors and the model defines an experiment, the editor 
 
 The experiment controls update when the model changes. Depending on the editor preference **Use a menu for experiments**, experiments appear as individual controls or in a menu.
 
-![Model with 3 experiments.](resources/images/editingModels/general_view_model_with_3_experiments.png)
+![The GAML editor shows the Ant Foraging model with its five experiment buttons above the source.](resources/images/editingModels/general_view_model_with_3_experiments.png)
 
 The toolbar on the top of the GAML editor displays, in addition to the green experiment buttons, a button to add an experiment in the current model.
 
