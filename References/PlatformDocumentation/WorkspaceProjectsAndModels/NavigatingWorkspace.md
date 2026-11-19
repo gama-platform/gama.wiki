@@ -14,8 +14,6 @@ Projects and models are drawn with their category icon over which a small colour
 
 The Navigator groups projects into _Data_, _Demos_, _Recipes_, _Tests_, _Tutorials_, _User_, and, when applicable, _Library_. These categories organize the view; they do not indicate where a project is stored. A project can contain one or more model files and supporting resources, such as data files.
 
-![The project categories in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_categories.png)
-
 Projects supplied with GAMA or its extensions appear in the corresponding category. User projects appear under _User_. Projects supplied by the installation are linked into the workspace and remain in the installation files.
 
 The content of each category is:
