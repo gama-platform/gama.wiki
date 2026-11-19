@@ -46,7 +46,7 @@ To look up a particular model in the library, users can type in the **Search...*
 
 Each model is presented as a node in the navigation workspace, including _Experiment_ buttons and/or a _Contents_ node and/or a _Uses_ node and/or a _Tags_ node and/or an _Imports_ node.
 
-![All the information available from the model node.](resources/images/workspaceProjectsAndModels/navigator_inspect_model.png)
+![Expanded model entry in the Navigator showing its Uses, Tags and experiment nodes.](resources/images/workspaceProjectsAndModels/navigator_inspect_model.png)
 
 * **Imports**: The node _Imports_ lists all the model files that are imported in the current model.
 
