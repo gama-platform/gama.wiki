@@ -8,7 +8,7 @@ If you are not familiar with agent-based models or GAMA, we advise you to have a
 
 The model simulates traffic in a small city using road polylines and building polygons. Each building has a `NATURE` attribute that identifies it as residential or industrial. People agents travel from residential buildings to industrial buildings in the morning and return in the evening. Each trip wears down the roads used, which affects travel time. The town council repairs roads periodically.
 
-![The Road Traffic model running in GAMA, with people agents on the city road network, road status chart and people objectives.](resources/images/tutorials/road_traffic.png)
+![The Road Traffic model with people agents on the city road network, an early road status chart, and the people objectives pie chart.](resources/images/tutorials/road_traffic.png)
 
 ## Step List
 
