@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 140 |
 | SCREENSHOT NEEDED markers | 19 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 156 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 155 |
 | examined by a human or an agent | 315 |
 | still unchecked | 79 |
 
@@ -495,7 +495,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/launch_editor_current.png` | 1520x700 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Current GAMA 2026-11 light capture of the Boids GAML editor. The file tab, Basic and Interactive experiment buttons, and model source remain visible; the crop excludes Navigator, Outline and screen edges. SHA-256: 37B81886DC51E7B96CAD025D93E5D466C7912F06E4D1B7967B59370848DE06F7. |
 | `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | delete | - | Not referenced by the current wiki; no review is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | reshoot | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | The parameter view is cropped to a narrow 679x768 panel, leaving text soft and little context; capture a larger, sharper view that still focuses on the parameters. SHA-256: A5F80F98F6EEA9D10ACD3CCC4D00E636DE4A06B8EE181E45D969A4C8B0415447. |
+| `resources/images/runningExperiments/launch_experiment_param.png` | 766x425 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Current GAMA 2026-11 light capture of the packaged Lotka–Volterra Parameters view. Its pane header, simulation name, all three category headings and every control/value are visible. Cropped at the pane boundary without a display rim or neighboring view. SHA-256: 39BF4BEA0B36CE1A1FA3AA34212933E90BE4B5C8A35DF18651AF4B08A4C7EA26. |
 | `resources/images/runningExperiments/launch_navigator_current.png` | 634x847 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
 | `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | ok | - | Matches the documented content. |
