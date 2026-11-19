@@ -17,7 +17,7 @@ It displays in a table one line per agent, with a column per attribute: the tab 
 
 ![The Browser view on the prey species: the list of attributes on the left with their check boxes, the values on the right, one line per agent.](resources/images/runningExperiments/inspectMonitor_browse_result.png)
 
-![The two commands of the Browser view: 1, Browse a species, 2, Save as CSV.](resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png)
+![The Browser toolbar with its species selector open beside the CSV export control.](resources/images/runningExperiments/inspectMonitor_browse_additional_actions.png)
 
 Right-clicking on a line performs on that agent the same actions as right-clicking on it in a display: inspect it, focus on it, highlight it, kill it.
 
