@@ -46,11 +46,11 @@ Once this dialog is filled and accepted, GAMA will display the new "empty" model
 
 The wizard creates the model with an empty `global` block and a GUI experiment. The GAML editor validates the open model and updates its experiment controls from the validation result. The status area can report **No experiments defined**, **Error(s) detected** or **Error(s) in imported files**. When the model has experiments and no errors, the toolbar provides controls to launch them. See [Validation of models](ValidationOfModels).
 
-![An empty GAML model with a GUI experiment is open in the editor, beside the User project and model tree.](resources/images/editingModels/general_view_model.png)
+![The GAML editor shows an empty model and its GUI experiment launch control.](resources/images/editingModels/general_view_model.png)
 
-If the model source contains errors, the editor marks the affected code and reports the problem in the Validation view. The example below shows an error state.
+If the model source contains errors, the editor marks the affected code and displays the parser message at its source. The example below shows an unclosed experiment block.
 
-![The editor marks an unclosed GAML block and the Validation view lists the parser error with its resource and line.](resources/images/editingModels/general_view_model_with_error.png)
+![The editor marks the missing closing brace and displays the parser message beside the affected line.](resources/images/editingModels/general_view_model_with_error.png)
 
 Validation markers are also collected in the **Validation** view. Select a marker to navigate to its location; hover over an editor marker to read its message.
 
