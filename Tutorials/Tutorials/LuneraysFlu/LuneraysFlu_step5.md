@@ -1,6 +1,6 @@
 # 5. Create a 3D display
 
-This step adds a 3D view to the Luneray model. Roads are drawn as tubes, buildings are extruded with textures, and moving people use an OBJ model.
+This step adds a 3D view to the Luneray model. Roads are drawn as lines, buildings are extruded with textures, and people use an OBJ model while moving toward a target.
 
 ![Result of the Luneray Flu model 5.](resources/images/tutorials/luneray5.png)
 
@@ -8,9 +8,9 @@ This step adds a 3D view to the Luneray model. Roads are drawn as tubes, buildin
 
 The road aspect draws a line through the geometry's points. The building aspect extrudes its shape and uses separate roof and wall textures.
 
-![Road image for Luneray's Flu model.](resources/images/tutorials/roads_display.png)
+![Road lines between 3D buildings in the Luneray model.](resources/images/tutorials/roads_display.png)
 
-![Building image for Luneray's Flu model.](resources/images/tutorials/buildings_display.png)
+![Textured, extruded buildings in the Luneray model.](resources/images/tutorials/buildings_display.png)
 
 ```gaml
 species road {
@@ -28,9 +28,7 @@ species building {
 
 ## Draw people with a 3D model
 
-The aspect draws the OBJ model only while the person has a destination. It rotates the model to match the agent heading and raises its location above the ground.
-
-![3D object used to display people agents in Luneray's Flu model.](resources/images/tutorials/people_display.png)
+The aspect loads `people.obj` from the model's `includes` folder only while a person has a destination. It rotates the model to match the agent heading and raises its location above the ground.
 
 ```gaml
 species people skills: [moving] {
@@ -70,7 +68,7 @@ species people skills: [moving] {
 
 ## Configure the 3D view
 
-The display shows the georeferenced town image as a static background. Buildings and roads use their 3D aspects; the people layer refreshes with the simulation.
+The `view3D` declaration adds the georeferenced town image as a static picture layer. Buildings and roads use their 3D aspects; the people layer refreshes with the simulation.
 
 ```gaml
 experiment main type: gui {
