@@ -3,13 +3,13 @@
 
 GAMA ships a view called _Interactive console_, recognisable to its `gaml>` prompt. It evaluates GAML expressions and statements directly, which is useful to test an operator, check a value, or look up the documentation of a keyword without leaving the editor.
 
-![The Interactive console below the Models view in the Modeling perspective.](resources/images/runningExperiments/interactive-console-context.png)
+![The Interactive console docked below the Navigator in the Modeling perspective; without a running simulation, its header identifies the platform.](resources/images/runningExperiments/interactive-console-context.png)
 
-![The Interactive console showing the signatures and documentation returned by ?distance_to.](resources/images/runningExperiments/interactive-console.png)
+![The Interactive console evaluating 1 + 2 * 3 and returning 7.](resources/images/runningExperiments/interactive-console.png)
 
 The view is available from **Views > Show View...**. When it is attached to a running experiment, the view header names the active simulation (`Interacting with simulation Simulation 0`); without an experiment the header identifies the platform (`Interacting with platform gama`). The view does not print the reminder of its three inputs (an expression to evaluate, `?keyword` to look up documentation, and the arrow keys to browse the history): it is given as a tooltip on the prompt line, and in the **Console help** entry of the menu of the view.
 
-![The Views menu with its Show View submenu open, including Interactive console; the Other... shortcut shown applies to Windows.](resources/images/platformDocumentation/views_show_view_submenu.png)
+![The Views > Show... menu with Interactive console highlighted; the Other... shortcut shown applies to Windows.](resources/images/platformDocumentation/views_show_view_submenu.png)
 
 ## Evaluating an expression
 
