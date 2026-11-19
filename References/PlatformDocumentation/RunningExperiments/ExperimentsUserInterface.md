@@ -6,11 +6,9 @@ Once an experiment is running, the window is the one below: the editor has given
 simulation, the parameters of the experiment stand on the left, and each `display` of the model occupies its
 own pane on the right.
 
-![The simulation perspective with the two displays of the model, TimeSeries and PhasePortrait, the Parameters view on the left and the Console below it.](resources/images/runningExperiments/launch_experiment_running.png)
+![The simulation perspective with its experiment controls and status field highlighted above the Parameters view and model display.](resources/images/runningExperiments/menuCommand_toolbar_context.png)
 
 The toolbar at the top of the window controls the experiment. It shows the selected simulation and provides controls to run or step the experiment, set the step duration, reload the experiment, and stop it.
-
-![The experiment toolbar with the simulation selector, run and step controls, speed slider, reload and close buttons.](resources/images/runningExperiments/menuCommand_toolbar.png)
 
 The Parameters view groups the experiment's parameters under the categories declared in the model. Expand a category to view or change its parameters. The **More...** menu provides commands for the view.
 

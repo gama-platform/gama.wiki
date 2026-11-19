@@ -57,7 +57,7 @@ The last piece of user interface specific to the Simulation Perspective is a too
 
 This toolbar is voluntarily minimalist. Four of its buttons repeat commands of the [experiment menu](#experiment-menu) - Run (which becomes Pause while the experiment runs), Step, Reload and Close - and are not detailed here. Two are found nowhere else: the slider that paces the cycles, and the **Synchronize** button, which sits between that slider and Reload and whose tooltip reads `Synchronizes the experiment with its outputs`. At each end of the toolbar sit two displays: the **information bar**, which counts the cycles, and the **status field**, which reports what the workbench is doing.
 
-![The toolbar of a loaded experiment: the information bar on the left, then run, step, the cycle-delay slider, synchronize, reload and close.](resources/images/runningExperiments/menuCommand_toolbar.png)
+![The Simulation perspective with the experiment controls and status field highlighted in the full interface.](resources/images/runningExperiments/menuCommand_toolbar_context.png)
 
 The buttons carry their own explanation as tooltips, and the accelerators they state agree with the menu: `Runs or pauses the current experiment (⌘P)`, `Runs the experiment one step at a time (⇧⌘P)` - greyed out while the experiment is running, since stepping and running are exclusive -, `Reloads the current experiment (⌘R)` and `Closes the current experiment (⇧⌘X)`. Closing an experiment does return the workbench to the modelling perspective, as the menu announces.
 
@@ -71,8 +71,6 @@ While an experiment is being opened, the status field at the right of the toolba
 
 The bar at the left of the toolbar is the counter of the experiment. It names the agent whose cycles it counts and gives that agent's own clock: `Simulation 0: 96 cycles elapsed [00:01:36]`. While a simulation is being stepped the bar is filled with a dark teal; when nothing is stepping it turns black and names the experiment instead (`Experiment: 0 cycle elapsed`).
 
-![The toolbar of a running experiment: its information bar, Pause, disabled Step, cycle-delay slider, Synchronize, Reload and Close.](resources/images/runningExperiments/menuCommand_toolbar_running.png)
-
 The arrow at the right of the bar opens a small panel listing **one row per agent that has a clock**: the experiment itself and each of its simulations. Each row gives, on two lines, the number of cycles elapsed, the simulated time between brackets for the simulation agents only, and the time the machine spends on those cycles - `Durations: cycle 67ms; average 26ms; total 8873` - the time a cycle takes, the average over the cycles elapsed, and the total so far. Each simulation carries the coloured disc it is drawn with on the displays. The row under the cursor is the agent the bar and the buttons act on, and the panel carries a row of buttons for that simulation. An experiment agent therefore reports its own clock, which is not the same as the clock of the simulations it has launched.
 
 ![The panel opened from the information bar: the experiment and simulation 0, each with its cycles, its simulated time and its durations.](resources/images/runningExperiments/menuCommand_toolbar_running_with_info.png)
@@ -84,7 +82,5 @@ With an experiment that runs several simulations at once, the panel gives each o
 ### The cycle-delay slider
 
 The slider between the step button and the synchronize button sets the **minimum duration of a step**. At 0, its default at the right-hand end, steps follow one another as fast as the machine allows. Dragging the slider left imposes a minimum duration, which can make a simulation easier to follow while it runs.
-
-![The simulation toolbar with the cycle-delay slider at its leftmost position.](resources/images/runningExperiments/menuCommand_toolbar_running_with_delay.png)
 
 The same floor can be given to the [experiment](BuiltInSpecies#experiment) itself as an attribute, which is what the slider reads and what sets the ceiling of its travel: a simulation whose steps must never be shorter than two seconds is written that way in the model rather than left to each user's mouse.

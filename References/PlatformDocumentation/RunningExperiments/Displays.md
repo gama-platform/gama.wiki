@@ -43,11 +43,7 @@ The same menu also offers **World** and **Browse agents...**. Depending on the d
 
 When the view is displayed in **fullscreen mode**, the toolbar moves to the bottom of the view and contains, in addition to the buttons described above, a button that shows or hides the side controls, and the [controls of the experiment](MenusAndCommands) (run, step, speed, reload, close).
 
-![A Java2D road map in fullscreen mode, with the experiment and display controls along its bottom edge.](resources/images/runningExperiments/displays_fullscreen_context.png)
-
-![The run, step, speed, reload and close controls at the left end of the fullscreen toolbar.](resources/images/runningExperiments/displays_fullscreen_toolbar_experiment.png)
-
-![The display controls at the right end of the fullscreen toolbar.](resources/images/runningExperiments/displays_fullscreen_toolbar_display.png)
+![A Java2D road map in fullscreen mode, with the experiment controls at the bottom left and display controls at the bottom right.](resources/images/runningExperiments/displays_fullscreen_context.png)
 
 ## 3D displays
 
