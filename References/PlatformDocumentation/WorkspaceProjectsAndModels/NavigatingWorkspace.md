@@ -46,7 +46,7 @@ To look up a particular model in the library, users can type in the **Search...*
 
 Each model is presented as a node in the navigation workspace, including _Experiment_ buttons and/or a _Contents_ node and/or a _Uses_ node and/or a _Tags_ node and/or an _Imports_ node.
 
-![Expanded model entry in the Navigator showing its Uses, Tags and experiment nodes.](resources/images/workspaceProjectsAndModels/navigator_inspect_model.png)
+![Expanded Ant Foraging model entry showing its Uses, Tags and five experiment entries in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_tags.png)
 
 * **Imports**: The node _Imports_ lists all the model files that are imported in the current model.
 
@@ -59,13 +59,9 @@ Each model is presented as a node in the navigation workspace, including _Experi
 
 * **Tags node**: The node _Tags_ lists all the tags that have been specified in the header of the model.
 
-![List of the tags describing the model.](resources/images/workspaceProjectsAndModels/navigator_tags.png)
-
 * **Contents**: The node _Contents_ describes the tree of all the elements in the model, as the _Outline_ view does. It is not displayed by default: check **Model elements** in the **More...** menu of the view (`...`, at the right of the search field) to have it appear, along with the experiments read from the model itself rather than from its header.
 
 * **Experiment nodes**: one node named `Experiment <name> | Double-click to run` is present for each experiment of the model that can be run (experiments declared `virtual: true` are not listed; they only serve as parents). The label states how to launch it: **double-click** on the node (a single click only selects it) to start the experiment, which switches to the simulation perspective. The contextual menu of the node offers the same command (**Run...**), together with **Set as startup...** and **Export as playable model...**. To learn more about running experiments, jump into this [section](LaunchingExperiments).
-
-![Experiment entries listed in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_experiments.png)
 
 ## Moving Models Around
 Model files, as well as resources, can be moved around within the categories of the _Navigator_ (Data, Demos, Recipes, Tests, Tutorials, User). Note that **Copy**, **Paste**, **Delete** and **Refresh** are greyed out on the categories of the library, whose files belong to the installation: move models between projects of the User category, or copy a model of the library into a user project. **Drag'n drop operations are supported**, as well as copy and paste. For example, the model `Life.gaml`, present in the Demos category, can perfectly be copied and then pasted in a project of the User category. This local copy in the workspace can then be further edited by the user without altering the original one.
