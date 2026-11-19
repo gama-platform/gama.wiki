@@ -8,8 +8,6 @@ By default, GAMA stores preferences for the current operating-system user. They 
 
 On Linux and Windows, open **Support > Preferences**. On macOS, open the GAMA application menu and choose **Settings...** (`Cmd+,`). Both routes open the same GAMA Preferences view.
 
-![The macOS application menu with Settings... and About Gama.](resources/images/platformDocumentation/gama_app_menu_macos.png)
-
 ![The Support menu on Linux and Windows with Preferences.](resources/images/preferences/pref_open_support_menu.png)
 
 The buttons at the bottom of the view provide these actions:

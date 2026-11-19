@@ -226,7 +226,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/pref_open_support_menu.png | ok | Matches the documented content. |
 | resources/images/preferences/pref_open_support_menu.png | ok | Full Support menu and trigger remain visible. A tight red outline marks Preferences near the bottom without obscuring the row. SHA-256: 077A65F70999247F18EF08284D127975AB63AAC9C034F0B34B3597656B8FC6BE. |
 | resources/images/platformDocumentation/views_show_view_submenu.png | ok | Current light GAMA menu shows the Views > Show... route with the complete Show... popup and Interactive console identified by a fitted outline. The Views menu-bar trigger, Show... parent item and complete submenu are visible; a fitted outline highlights Interactive console without covering its label. The workspace tree provides surrounding interface context. SHA-256: 22FD5BFF4807EFD5D0F1B7C45A2C5FECDDC74EC6CF92E8BBBE22AED63F596DA2. |
-| resources/images/platformDocumentation/gama_app_menu_macos.png | reshoot | Replace with a current, readable capture. |
+| resources/images/platformDocumentation/gama_app_menu_macos.png | delete | The macOS route remains documented in text; this 125x148 menu crop was unreadable and duplicated the adjacent platform-specific instructions. |
 | resources/images/installationAndLaunching/install_gama_extensions_menu.png | ok | Matches the documented content. |
 | resources/images/lightRecipes/ambient_light.png | ok | Clear example showing the effect of ambient intensity. |
 | resources/images/lightRecipes/default_light.png | ok | Clear 3D scene under default display lighting. |

@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 395 |
-| images referenced by a page | 255 |
+| images on disk | 394 |
+| images referenced by a page | 254 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 140 |
 | SCREENSHOT NEEDED markers | 19 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 158 |
-| examined by a human or an agent | 316 |
+| examined by a human or an agent | 315 |
 | still unchecked | 79 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -396,7 +396,6 @@ nobody has looked at the picture yet.
 | `resources/images/optimizingModels/grid_execution_parallel.png` | 1290x1298 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
 | `resources/images/optimizingModels/grid_execution_sequential.png` | 1288x1292 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
 | `resources/images/optimizingModels/string_building_durations.png` | 481x288 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
-| `resources/images/platformDocumentation/gama_app_menu_macos.png` | 125x148 | reshoot | References/PlatformDocumentation/Preferences.md | Replace with a current, readable capture. |
 | `resources/images/platformDocumentation/views_show_view_submenu.png` | 680x488 | ok | InteractiveConsole.md | Current light GAMA menu shows the Views > Show... route with the complete Show... popup and Interactive console identified by a fitted outline. The Views menu-bar trigger, Show... parent item and complete submenu are visible; a fitted outline highlights Interactive console without covering its label. The workspace tree provides surrounding interface context. SHA-256: 22FD5BFF4807EFD5D0F1B7C45A2C5FECDDC74EC6CF92E8BBBE22AED63F596DA2. |
 | `resources/images/preferences/pref_advanced.png` | 670x1104 | ok | References/PlatformDocumentation/Preferences.md | Complete Eclipse Preferences window with the selected Editors > Text Editors > Annotations page and its controls visible. SHA-256: E1F904597C7529FDCBA62D232E041C44E39F4C043D9FDAEA293037765B1EE566. |
 | `resources/images/preferences/pref_data_and_operators.png` | 1446x1035 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md, References/PlatformDocumentation/Preferences.md | Complete GAMA Preferences window with Data and Operators selected and the bottom commands visible. SHA-256: 0110433667D3A93A94A8A6D04742507886DC8FFFC7DE03E0504E149E18A9E39E. |
