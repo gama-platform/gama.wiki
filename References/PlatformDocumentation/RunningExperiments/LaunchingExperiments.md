@@ -6,7 +6,7 @@ After a model has been validated, you can launch one of its experiments from the
 
 Open the model in the GAML editor. Its available experiments appear in the editor toolbar as individual buttons or in a **Run Experiment...** menu. Select the experiment to launch it.
 
-![The GAML editor with the road_traffic experiment button above the open model.](resources/images/runningExperiments/launch_editor_current.png)
+![The GAML editor shows the Basic and Interactive experiment buttons above the Boids model source.](resources/images/runningExperiments/launch_editor_current.png)
 
 ## From the Navigator
 
