@@ -10,7 +10,7 @@ own pane on the right.
 
 The toolbar at the top of the window controls the experiment. It shows the selected simulation and provides controls to run or step the experiment, set the step duration, reload the experiment, and stop it.
 
-![The experiment toolbar with the simulation selector, run and step controls, speed slider, reload and close buttons.](resources/images/runningExperiments/launch_experiment_toolbar.png)
+![The experiment toolbar with the simulation selector, run and step controls, speed slider, reload and close buttons.](resources/images/runningExperiments/menuCommand_toolbar.png)
 
 The Parameters view groups the experiment's parameters under the categories declared in the model. Expand a category to view or change its parameters. The **More...** menu provides commands for the view.
 
