@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 140 |
 | SCREENSHOT NEEDED markers | 19 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 165 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 164 |
 | examined by a human or an agent | 318 |
 | still unchecked | 79 |
 
@@ -493,7 +493,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/interactive-console-context.png` | 535x1310 | reshoot | InteractiveConsole.md | The console sits below Models as described, but the 535x1310 layout leaves a large empty central region and makes both panes small; rebalance the perspective before capture. SHA-256: 71CB2EA6FEF4AED23C8C0E0E65AA13E696640902FDF4EB1891C86DA976337A61. |
 | `resources/images/runningExperiments/interactive-console.png` | 533x460 | reshoot | InteractiveConsole.md | The current console command is visible, but its output includes raw `<pre>` markup and the text is soft at 533x460; capture a clean, readable response in the current build. SHA-256: 08AC8D769773E73028A0862146DD09CE301F201FD73154BDED28E8A07EB249CC. |
 | `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/runningExperiments/launch_editor_current.png` | 500x185 | reshoot | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | 500x185 crop makes the road_traffic launch button and editor context too small to read; capture a larger editor area around the control. SHA-256: E077AE0069701D442E4E32E50CA9552DB467FE6C5949D2143C41101C4BF92B63. |
+| `resources/images/runningExperiments/launch_editor_current.png` | 1530x435 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Current GAMA 2026-11 light capture. The road_traffic experiment control and the model source are shown together in the GAML editor; the crop excludes adjacent views, window chrome and display rim. SHA-256: 5F9D227B822405B6C9A60CFC1136A8B113AE8E7CC7CFB8EBC07C80D97BA2AC34. |
 | `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | delete | - | Not referenced by the current wiki; no review is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_experiment_param.png` | 679x768 | reshoot | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | The parameter view is cropped to a narrow 679x768 panel, leaving text soft and little context; capture a larger, sharper view that still focuses on the parameters. SHA-256: A5F80F98F6EEA9D10ACD3CCC4D00E636DE4A06B8EE181E45D969A4C8B0415447. |
