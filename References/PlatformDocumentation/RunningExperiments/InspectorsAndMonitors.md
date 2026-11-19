@@ -33,7 +33,9 @@ Changing an attribute in the inspector takes effect immediately, but the model m
 
 Highlighting draws a colored frame around the agent on every display; the color is the one given by "Default highlight color", in the "Default Rendering Properties" group of the **Displays** tab of the [preferences](Preferences) (`pref_display_highlight_color`).
 
-![The inspector of an agent, its Actions menu opened on Highlight, and the agent on the display before and after: a colored frame has been drawn around it.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png)
+![The prey149 context menu with Highlight on all displays visible.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png)
+
+![The prey agent marked with an orange outline in main_display.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight_result.png)
 
 ![The complete Preferences window on Displays, with Default highlight color in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
 
