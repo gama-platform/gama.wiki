@@ -230,7 +230,7 @@ nobody has looked at the picture yet.
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | unchecked | WikiOnly/DevelopingExtensions.md |  |
 | `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | unchecked | WikiOnly/DevelopingExtensions/DevelopingOperators.md |  |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
-| `resources/images/editingModels/editor_context_menu.png` | 2552x1384 | missing | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Referenced by a page; capture the image or remove the reference. |
+| `resources/images/editingModels/editor_context_menu.png` | 690x750 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Windows light UI; the full editor context menu and source editor are visible together. The crop excludes window chrome and the colored capture rim. SHA-256: 5B5A2A537098D9632F6F6C575BBED56CB5B07E3637F6B9F67F6A807DC71591D4. |
 | `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |
 | `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png` | 1488x538 | unchecked | - |  |
