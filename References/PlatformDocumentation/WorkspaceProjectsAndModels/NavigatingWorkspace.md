@@ -73,7 +73,7 @@ You can close or delete a project from its context menu. The menu also includes 
 
 ![The Navigator context menu shows both Delete and Close Project for the selected project.](resources/images/workspaceProjectsAndModels/navigator_project_context_menu.png)
 
-![A closed project remains listed under User in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
+![A closed project remains listed in the Navigator.](resources/images/workspaceProjectsAndModels/navigator_close_result.png)
 
 **Deleting** a project must be invoked when the user wants this project to not appear in the workspace anymore (unless that is, it is [imported](ImportingModels) again). The command opens a **Delete Resources** dialog asking "Remove project '<name>' from the workspace?", with a **Project location:** field, a **Preview >** button, and a box **Delete project contents on disk (cannot be undone)** which is left unchecked: without it the workspace simply forgets the project, with it the files are removed from the disk as well.
 
