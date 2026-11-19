@@ -28,7 +28,7 @@ The content of each category is:
 
 ![The Demos category, expanded, listing the projects it contains.](resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png)
 
-Model files, although it is by no means mandatory, usually reside in a sub-folder of the project called `models`. Similarly, all the test models are located in the `tests` folder.
+Model files often reside in a `models` subfolder. A project can also contain other folders for its resources; their organization depends on the project.
 
 ![Classical architecture of a project.](resources/images/workspaceProjectsAndModels/navigator_user_expanded.png)
 
