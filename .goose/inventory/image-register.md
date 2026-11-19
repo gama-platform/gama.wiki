@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 396 |
-| images referenced by a page | 256 |
+| images on disk | 395 |
+| images referenced by a page | 255 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 140 |
 | SCREENSHOT NEEDED markers | 19 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 161 |
-| examined by a human or an agent | 317 |
+| examined by a human or an agent | 316 |
 | still unchecked | 79 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -575,7 +575,6 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/navigator_error.png` | 560x195 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash a660a055d994cf9d97a1f4adc0278a52ffdecfd24953ee8cca18b0965647d8c6. The error/valid distinction is visible, but the fixture is named Wiki_Captures and exposes Broken Model/Valid Model capture-test entries; replace with a neutral example. The stray red marker at the far right should also be excluded. |
 | `resources/images/workspaceProjectsAndModels/navigator_first.png` | 2560x886 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light workbench capture. The full Navigator, open model editor and Outline are visible together, so the Navigator is located in the surrounding interface without a callout. Crop ends at the workbench pane boundary; no OS chrome or rim. SHA-256: 90FB05E3BAF1F5771E719C4B48E19AB95F8E9B67C4A33549B1BE2E65AE2C69EF. |
 | `resources/images/workspaceProjectsAndModels/navigator_imports.png` | 1442x634 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash 1986b5bc9cd619fef67ad8251e7ed98b6250a34e409f3177d670728557eefa2e. The image shows Uses/files and highlighted source declarations, not the Imports node described by its caption. It also uses an old interface and large arrows over the content; replace with a current, direct view of Imports. |
-| `resources/images/workspaceProjectsAndModels/navigator_menu_copy_paste.png` | 454x535 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash 13e835e4e2680f859fa8e8590c180450dcf8c6a17f9c4a966590535251d766a5. The crop cuts off the beginning of the context menu and includes unrelated Validation output. Re-capture the entire menu, its selected model trigger and a clean surrounding Navigator. |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 640x850 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 Windows light UI; the BDI query and matching project/model entries are readable in the current Navigator, with no display rim or OS chrome. Native 640x850 crop. SHA-256: ac36aaf41a15072646833ef0b203b9552c440a6197ed029c3d7981c7878e814e. |
 | `resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png` | 520x775 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light capture of the Boids model context menu in the Navigator. The selected model remains visible behind the complete menu; no neighbouring view, screen rim or unrelated workspace names. SHA-256: 11358732B8E5FB9E7196287E25E361632717EBD990F8EA402F9274461269C777. |
 | `resources/images/workspaceProjectsAndModels/navigator_project_context_menu.png` | 570x670 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light capture of the Boids project context menu in the Navigator. The complete menu and fully visible selected project are framed together; fitted outlines identify Delete and Close Project without obscuring their labels. SHA-256: 49462F4F038AEEAC828A748A31FB85736C804DED73D03FC975F513A86A043F18. |
