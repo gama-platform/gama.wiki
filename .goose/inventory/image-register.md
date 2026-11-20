@@ -6,15 +6,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 387 |
+| images on disk | 386 |
 | images referenced by a page | 232 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 155 |
+| on disk, referenced by nothing | 154 |
 | SCREENSHOT NEEDED markers | 29 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 134 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 135 |
 | examined by a human or an agent | 308 |
-| still unchecked | 79 |
+| still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
@@ -194,7 +194,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/runningExperiments/launch_run_several_simulations.png`
 - `resources/images/runningExperiments/parameters_all_graphical_elements.png`
 - `resources/images/runningExperiments/parameters_parameter_view_buttons.png`
-- `resources/images/sirAnalysis/lhs_csv_result.png`
 - `resources/images/tutorials/forager_step6.png`
 - `resources/images/tutorials/predator_prey_sheep.png`
 - `resources/images/tutorials/predator_prey_wolf.png`
@@ -535,7 +534,6 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/parameters_parameter_view_buttons.png` | 568x334 | unchecked | - |  |
 | `resources/images/runningExperiments/parameters_simple_parameter_view.png` | 754x330 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current GAMA 2026-11 Parameters view with grouped Ant Foraging numeric parameters and field/slider controls; colored display strip is excluded. SHA-256: 7B397BD66622190DBF67F9447B8A12EC51E5D29AD8B0F13AEB6BDAD2180131CE. |
 | `resources/images/runningExperiments/parameters_view_more_menu_current.png` | 1661x710 | ok | References/PlatformDocumentation/RunningExperiments/ParametersView.md | Current GAMA 2026-11 light capture with the full Parameters view, the open More menu, and the complete adjacent Ants simulation pane. The menu trigger and both entries are visible; no display rim or partial neighbouring pane. SHA-256: F150558232B094442F53BF1EB3DF13F3806D60A4FD3C793B7F708C0BF8E4859C. |
-| `resources/images/sirAnalysis/lhs_csv_result.png` | 1598x382 | unchecked | - |  |
 | `resources/images/sirAnalysis/sir_display_and_dynamics.png` | 1794x1307 | ok | SIRAnalysis.md, SIRAnalysis_step1.md | Current GAMA light-theme view pairs the SIR population state with its readable Susceptible, Infected and Recovered dynamics chart. SHA-256: 791944B8C50E8182EAE71BA1F467AC95670AD182998091CF924022DBD17F43FD. |
 | `resources/images/splashscreens/splash_1_1.png` | 645x517 | ok | WikiOnly/OlderVersions.md | Historical splash screen is used as a period image on Older Versions; its vintage appearance is the subject, with no extraneous capture frame. SHA-256: F30BC51E9307C8F9059BCE19EA003E0A54B6BAF6A761ABB7D1C47E114A416F9D. |
 | `resources/images/splashscreens/splash_1_3.png` | 699x302 | ok | WikiOnly/OlderVersions.md | Historical GAMA 1.3 splash screen is used in the version history; the old logo and URL are part of the artifact, not capture pollution. SHA-256: DD55FF8B204FB73F9C13B29CFF03452A830C352F8A63B0FC01390CC7FB8A774F. |
