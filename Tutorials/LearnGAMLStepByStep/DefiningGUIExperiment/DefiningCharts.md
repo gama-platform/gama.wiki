@@ -144,14 +144,10 @@ experiment my_experiment mode: gui {
 
 A `histogram` chart displays values as bars. The previous example can be displayed with a `histogram` chart.
 
-The screenshot below shows a histogram of X positions, as a separate example from the age-distribution model that follows.
-
-![A histogram of X positions.](resources/images/definingGUIExperiment/charts_histogram.png)
-
 Histograms can summarize a list of numeric observations. This complete model groups a small, fixed sample of ages into 10 bins between 0 and 100. `distribution_of` returns the labels and counts for those bins; `series_label_position: xaxis` displays the bin labels under the bars.
 
 ```
-model AgeDistribution
+model AgeHistogramExample
 
 global {
     list<float> ages <- [5, 15, 25, 35, 45, 55, 65, 75, 85, 95,
@@ -161,7 +157,7 @@ global {
                          45, 55];
 }
 
-experiment AgeDistribution mode: gui {
+experiment AgeHistogramExample mode: gui {
     output {
         display "Age distribution" {
             chart "Age distribution" kind: histogram
@@ -234,14 +230,14 @@ experiment RadarExample mode: gui {
 
 In a heatmap, the colour of each cell represents a value. With a distribution across the x-axis, successive simulation steps form rows that show how the distribution changes over time.
 
-Let consider the model of a human population characterized by their age. We had a population dynamic: at each step, their age is incremented by 1. They also have a probability to die at each step (that increases with their age). When an agent dies, it creates a new agent with an age equals to 0.
+This model starts a population of 1,000 people. At each step, their age increases by one. Older agents have a higher probability of dying; each replacement starts at age zero.
 
 ```
-model NewModel
+model AgeDistribution
 
 global {
     init {
-	create people number: 10000;
+        create people number: 1000;
     }
 }
 
@@ -249,40 +245,34 @@ species people {
     float age <- truncated_gauss(50.0, 50.0);
 
     reflex older {
-	age <- age + 1;
+        age <- age + 1;
     }
 
     reflex die when: age >= 100 or flip(age / 1000) {
-	create people {
-	    age <- 0.0;
-	}
-
-	do die();
+        create people { age <- 0.0; }
+        do die();
     }
 }
 
-experiment my_experiment mode: gui {
+experiment AgeDistribution mode: gui {
+    float minimum_cycle_duration <- 0.2;
     output {
-	display my_display title: "my_display" {
-	    chart "my_chart" kind: histogram {
-		datalist (distribution_of(people collect each.age, 20, 0, 100) at "legend") 
-                    value: (distribution_of(people collect each.age, 20, 0, 100) at "values");
-	    }
-	}
-
-	display DistributionPosition {
-	    chart "Distribution of age" kind: heatmap
-                  x_serie_labels: (distribution_of(people collect each.age, 20, 0, 100) at "legend") {
-		data "Agedistrib" value: (distribution_of(people collect each.age, 20, 0, 100) at "values") color: #red; 
-	    }
-	}
+        display "Age distribution by simulation step" {
+            chart "Age distribution by simulation step" kind: heatmap
+                x_serie_labels: (distribution_of(people collect each.age, 20, 0, 100) at "legend")
+                x_label: "Age range" y_label: "Simulation step" {
+                data "Age distribution"
+                    value: (distribution_of(people collect each.age, 20, 0, 100) at "values")
+                    color: #red;
+            }
+        }
     }
 }
 ```
 
-The first display shows the age distribution as a histogram. The heatmap records that distribution at each simulation step: its rows represent steps, its x-axis represents the age ranges, and its colour scale represents the count in each range.
+Each row records one simulation step. The x-axis groups agents by age range, and the colour indicates the number of people in each range.
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_heatmap_current.png — Capture the histogram and heatmap after a short run of this model. Show the age ranges, time axis and colour scale clearly. -->
+![Heatmap showing the population count in each age range over simulation steps.](resources/images/definingGUIExperiment/charts_heatmap_current.png)
 
 ### `scatter`
 
@@ -314,7 +304,7 @@ experiment AgeAndWeight mode: gui {
 }
 ```  
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_scatter_current.png — Capture the scatter example with a meaningful second variable, readable axes and enough points to show the relationship. -->
+![A scatter chart showing the positive relationship between age and weight for 100 people.](resources/images/definingGUIExperiment/charts_scatter_current.png)
 
 ### `box_whisker`
 
