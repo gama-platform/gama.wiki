@@ -183,75 +183,75 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 161 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step6.md` | page | 0 | 0 | 0 | - | fait |
 | 162 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step7.md` | page | 0 | 0 | 0 | - | fait |
 | | **WikiOnly** | | | | | | |
-| 167 | `WikiOnly/DevelopingExtensions.md` | page | 1 | 0 | 0 | - | fait |
-| 168 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | fait |
-| 169 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | fait |
-| 170 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | fait |
-| 171 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 2 | 0 | 1 | - | partiel |
-| 172 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | New GAMA Skill wizard capture | partiel |
-| 173 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
-| 174 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
-| 175 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
-| 176 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
-| 177 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
-| 178 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | fait |
-| 179 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | Review historical splash image quality | partiel |
-| 180 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | fait |
-| 181 | `WikiOnly/OperatorsAA.md` | generee | 0 | 0 | 0 | - | a faire |
-| 182 | `WikiOnly/OperatorsBC.md` | generee | 0 | 0 | 0 | - | a faire |
-| 183 | `WikiOnly/OperatorsDH.md` | generee | 0 | 0 | 0 | - | a faire |
-| 184 | `WikiOnly/OperatorsIM.md` | generee | 0 | 0 | 0 | - | a faire |
-| 185 | `WikiOnly/OperatorsNR.md` | generee | 0 | 0 | 0 | - | a faire |
-| 186 | `WikiOnly/OperatorsSZ.md` | generee | 0 | 0 | 0 | - | a faire |
-| 187 | `WikiOnly/Overview.md` | page | 0 | 0 | 0 | - | fait |
-| 188 | `WikiOnly/References.md` | page | 0 | 0 | 0 | Validate publication links | partiel |
-| 189 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
+| 163 | `WikiOnly/DevelopingExtensions.md` | page | 1 | 0 | 0 | - | fait |
+| 164 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | fait |
+| 165 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | fait |
+| 166 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | fait |
+| 167 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 2 | 0 | 1 | - | partiel |
+| 168 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | New GAMA Skill wizard capture | partiel |
+| 169 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
+| 170 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
+| 171 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
+| 172 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
+| 173 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
+| 174 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | fait |
+| 175 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | Review historical splash image quality | partiel |
+| 176 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | fait |
+| 177 | `WikiOnly/OperatorsAA.md` | generee | 0 | 0 | 0 | - | a faire |
+| 178 | `WikiOnly/OperatorsBC.md` | generee | 0 | 0 | 0 | - | a faire |
+| 179 | `WikiOnly/OperatorsDH.md` | generee | 0 | 0 | 0 | - | a faire |
+| 180 | `WikiOnly/OperatorsIM.md` | generee | 0 | 0 | 0 | - | a faire |
+| 181 | `WikiOnly/OperatorsNR.md` | generee | 0 | 0 | 0 | - | a faire |
+| 182 | `WikiOnly/OperatorsSZ.md` | generee | 0 | 0 | 0 | - | a faire |
+| 183 | `WikiOnly/Overview.md` | page | 0 | 0 | 0 | - | fait |
+| 184 | `WikiOnly/References.md` | page | 0 | 0 | 0 | Validate publication links | partiel |
+| 185 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
-| 190 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
-| 191 | `Community/Projects.md` | page | 9 | 0 | 0 | Replace the soft-focus Hoan Kiem image; review small labels in CityScope; verify publication links | partiel |
-| 192 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
+| 186 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
+| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | Replace the soft-focus Hoan Kiem image; review small labels in CityScope; verify publication links | partiel |
+| 188 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
 | | **racine** | | | | | | |
-| 193 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |
-| 194 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | - | fait |
-| 195 | `CLAUDE.md` | interne | 0 | 0 | 0 | - | hors périmètre |
-| 196 | `CallingR.md` | page | 0 | 0 | 0 | Compatibility of the archived RJava plugin with GAMA 2026-11 remains unverified | partiel |
-| 197 | `Changelog.md` | meta | 0 | 0 | 0 | - | fait |
-| 198 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
-| 199 | `Community.md` | page | 0 | 0 | 0 | - | fait |
-| 200 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
-| 201 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
-| 202 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Review six existing images and current rendering | partiel |
-| 203 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
-| 204 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
-| 205 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | fait |
-| 206 | `ExportPluginTechnicalDocumentation.md` | page | 0 | 0 | 0 | - | fait |
-| 207 | `ExportingProjectsAsSimulationLaunchers.md` | page | 0 | 0 | 0 | Current UI captures pending | partiel |
-| 208 | `G__GraphicalEditor.md` | page | 0 | 2 | 0 | Two current extension screenshots pending | partiel |
-| 209 | `GetGamaDevCodeUsingEclipsePlugin.md` | page | 0 | 0 | 0 | Redirect to the current developer setup | fait |
-| 210 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | fait |
-| 211 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | fait |
-| 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
-| 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
-| 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
-| 215 | `InteractiveConsole.md` | page | 4 | 0 | 0 | - | fait |
-| 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | Current API search screenshot pending | partiel |
-| 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
-| 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |
-| 219 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
-| 220 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Older releases identified; current tutorials linked | fait |
-| 221 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | fait |
-| 222 | `SIRAnalysis.md` | page | 1 | 0 | 0 | - | fait |
-| 223 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | fait |
-| 224 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | fait |
-| 225 | `SIRAnalysis_step3.md` | page | 1 | 0 | 0 | - | partiel |
-| 226 | `SIRAnalysis_step4.md` | page | 1 | 0 | 0 | - | partiel |
-| 227 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | partiel |
-| 228 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | partiel |
-| 229 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
-| 230 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | fait |
-| 231 | `Team.md` | meta | 0 | 0 | 0 | - | fait |
-| 232 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
-| 233 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait |
-| 234 | `Writing_Tests.md` | page | 0 | 0 | 0 | - | fait |
-| 235 | `_Sidebar.md` | meta | 0 | 0 | 0 | Three intentionally unlinked archive/generated pages | fait |
-| 236 | `developingGAMA.md` | page | 0 | 0 | 0 | - | fait |
+| 189 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |
+| 190 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | - | fait |
+| 191 | `CLAUDE.md` | interne | 0 | 0 | 0 | - | hors périmètre |
+| 192 | `CallingR.md` | page | 0 | 0 | 0 | Compatibility of the archived RJava plugin with GAMA 2026-11 remains unverified | partiel |
+| 193 | `Changelog.md` | meta | 0 | 0 | 0 | - | fait |
+| 194 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
+| 195 | `Community.md` | page | 0 | 0 | 0 | - | fait |
+| 196 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
+| 197 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
+| 198 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Review six existing images and current rendering | partiel |
+| 199 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
+| 200 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
+| 201 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | fait |
+| 202 | `ExportPluginTechnicalDocumentation.md` | page | 0 | 0 | 0 | - | fait |
+| 203 | `ExportingProjectsAsSimulationLaunchers.md` | page | 0 | 0 | 0 | Current UI captures pending | partiel |
+| 204 | `G__GraphicalEditor.md` | page | 0 | 2 | 0 | Two current extension screenshots pending | partiel |
+| 205 | `GetGamaDevCodeUsingEclipsePlugin.md` | page | 0 | 0 | 0 | Redirect to the current developer setup | fait |
+| 206 | `HeadlessBatch.md` | page | 0 | 0 | 0 | - | fait |
+| 207 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | fait |
+| 208 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
+| 209 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
+| 210 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
+| 211 | `InteractiveConsole.md` | page | 4 | 0 | 0 | - | fait |
+| 212 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | Current API search screenshot pending | partiel |
+| 213 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
+| 214 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |
+| 215 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
+| 216 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Older releases identified; current tutorials linked | fait |
+| 217 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | fait |
+| 218 | `SIRAnalysis.md` | page | 1 | 0 | 0 | - | fait |
+| 219 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | fait |
+| 220 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | fait |
+| 221 | `SIRAnalysis_step3.md` | page | 1 | 0 | 0 | - | partiel |
+| 222 | `SIRAnalysis_step4.md` | page | 1 | 0 | 0 | - | partiel |
+| 223 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | partiel |
+| 224 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | partiel |
+| 225 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
+| 226 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | fait |
+| 227 | `Team.md` | meta | 0 | 0 | 0 | - | fait |
+| 228 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
+| 229 | `UsingGamaFlags.md` | page | 0 | 0 | 0 | - | fait |
+| 230 | `Writing_Tests.md` | page | 0 | 0 | 0 | - | fait |
+| 231 | `_Sidebar.md` | meta | 0 | 0 | 0 | Three intentionally unlinked archive/generated pages | fait |
+| 232 | `developingGAMA.md` | page | 0 | 0 | 0 | - | fait |
