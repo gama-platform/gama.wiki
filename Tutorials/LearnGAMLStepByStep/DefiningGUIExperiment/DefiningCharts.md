@@ -104,7 +104,7 @@ experiment my_experiment mode: gui {
 
 ```
 
-![Illustration of the datalist statement when the number of series to plot change during the simulation.](resources/images/definingGUIExperiment/charts_datalist.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_datalist_current.png — Capture the datalist example in the current GAMA light interface, with the full chart and its changing series visible. Keep enough workbench context to identify the chart without exposing a personal path. -->
 
 `datalist` provides you some additional facets you can use. If you want to learn more about them, [please read the documentation](Statements#datalist).
 
@@ -148,7 +148,7 @@ The screenshot below shows a histogram of X positions, as a separate example fro
 
 ![A histogram of X positions.](resources/images/definingGUIExperiment/charts_histogram.png)
 
-Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100. The bounded normal samples use a mean of 50 and a range of 50, so all generated ages stay within those histogram limits.
+Histograms are often used to display the distribution of a value inside a population. For example, consider a population of people agents with an `age` attribute. The following model uses `distribution_of` to divide their ages into 20 ranges between 0 and 100. `truncated_gauss(50.0, 50.0)` samples from a normal distribution with mean 50 and standard deviation 50, restricted to the interval between 0 and 100.
 
 ```
 model NewModel
@@ -176,7 +176,7 @@ experiment my_experiment mode: gui {
 }
 ```
 
-![Illustration of the histogram charts to plot the age distribution in an agent population.](resources/images/definingGUIExperiment/charts_histogram_distribution.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_histogram_distribution_current.png — Capture the age-distribution histogram from a short, representative run of this example. Keep the histogram, axis labels and chart title legible. -->
 
 The `reverse_axis: true` facet reverses the X and Y axes, for example to display horizontal bars.
 
@@ -217,7 +217,7 @@ experiment my_experiment mode: gui {
 }
 ```
 
-![Simple example of a radar representation for 2 data series.](resources/images/definingGUIExperiment/charts_radar.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_radar_current.png — Capture this two-series radar chart in the current GAMA light interface, with both series and labels readable. -->
 
 ### `heatmap`
 
@@ -271,11 +271,11 @@ experiment my_experiment mode: gui {
 
 We thus displayed the evolution of the age distribution using both a histogram chart (for the instantaneous distribution) and a heatmap display to key a track of the evolution over time. In the heatmap, the left Y-axis represents the time (the simulation step number); as a consequence 1 line represents the state at 1 simulation step. The x-axis represents the various ranges of the distribution (same meaning as for histograms). The right Y-axis shows the meaning of the color gradient.
 
-![Distribution of the age in an agent population and its evolution in a heatmap.](resources/images/definingGUIExperiment/charts_heatmap.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_heatmap_current.png — Capture the histogram and heatmap after a short run of this model. Show the age ranges, time axis and colour scale clearly. -->
 
 ### `scatter`
 
-The scatter chart allows us to represent in a 2D space the "spatial distribution" of a set of values. As an example, it allows us to plot the `age` of all the `people` agents: the X-axis represents the possible age value and not the time as in a `series` charts.
+The scatter chart plots x and y values for each sample. For example, it can show each person's age against their weight; unlike a `series` chart, its x-axis does not represent simulation time implicitly. This example assumes the `people` species has both `age` and `weight` attributes.
 
 Here is an example of a chart of type `scatter` on the previous model example:
 
@@ -283,19 +283,20 @@ Here is an example of a chart of type `scatter` on the previous model example:
 experiment my_experiment mode: gui {
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" kind: scatter {
-		data "Avg age" value: (people collect each.age) accumulate_values: true line_visible:false ;
+	    chart "Age and weight" kind: scatter {
+		data "People" value: people collect {each.age, each.weight}
+		    accumulate_values: true line_visible: false;
 	    }
 	}		
     }
 }
 ```  
 
-![Display of the age distribution using a scatter chart.](resources/images/definingGUIExperiment/charts_scatter.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_scatter_current.png — Capture the scatter example with a meaningful second variable, readable axes and enough points to show the relationship. -->
 
 ### `box_whisker`
 
-The `box_whisker` charts represent the distribution of a value. A circle for the average, a horizontal line for the median, a filled bar (the "box") for the top 75% and the bottom 25% and a line (the "whisker") for the maximum and minimum values.
+The `box_whisker` chart represents a distribution with its mean, median, first and third quartiles, and minimum and maximum. The box spans the first to third quartiles; the whiskers show the minimum and maximum.
 
 For example, let consider again a population of agents representing human beings with an `age` attribute (with an aging mechanism). The following model illustrates the plot of the age distribution over the population.
 
@@ -341,7 +342,7 @@ experiment my_experiment mode: gui {
 }
 ```
 
-![Illustration of the box_whisker charts.](resources/images/definingGUIExperiment/charts_box_whisker.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_box_whisker_current.png — Capture this box-and-whisker example with the complete chart title and y-axis visible. Verify that the whiskers stay within the documented age bounds. -->
 
 Note that the facet `series_label_position` (with `yaxis` value) int the `chart` statement is used to display the serie label ("age") on the y axis. With more series, we can display the labels as a legend (with the 'legend' value).
 
@@ -353,21 +354,21 @@ The `chart`, `data` and `datalist` come with a huge number of additional facets,
 
 Just as a box plot, drawing error values around a value, allows the user to visually identify a value (e.g. a mean value) and the distribution of this value around it. The `y_err_values` facet of `data` can be used to show in the data plot and a range around it (e.g. the min and max value of an expression in the agent population).
 
-In this example, we plot the average age of agents in the population, with the minimum and maximum value. Here is only the experiment code related to the model shown in [the previous parts](#heatmap).
+In this example, the chart plots the average age and uses the population minimum and maximum as the lower and upper error-bar endpoints. Each pair in `y_err_values` is one low/high endpoint pair for a data series.
 ```
 experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display my_display title: "my_display" {
 		chart "my_chart" kind: series {
-		data "average age" value: people mean_of each.age color: #red 
-                           y_err_values: [people min_of each.age,people max_of each.age];
+		data "average age" value: people mean_of each.age color: #red
+                           y_err_values: [[people min_of each.age, people max_of each.age]];
 	    }
 	}
     }
 }
 ```
 
- ![Display of the mean of the age distribution with vertical min and max values.](resources/images/definingGUIExperiment/charts_error.png)
+<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_error_current.png — Capture the average-age series and its lower/upper error-bar endpoints from this example. Keep the complete axes and legend visible, and check that the endpoints match the population minimum and maximum. -->
 
 [//]: # (endConcept|defining_charts)
