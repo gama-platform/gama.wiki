@@ -10,13 +10,13 @@ The toolbar then offers, from left to right: **Run**, **Step** (one step of the 
 
 ## Information bar
 
-The bar at the left of the toolbar is the information bar. It turns teal while a simulation is being stepped and names that simulation, its cycle count and the time spent on it, for instance `Simulation 77: 22 cycles elapsed [00:00:22]`; the text it cannot show is cut off at its right edge. When nothing is stepping it falls back to the experiment level, `Experiment: 24 cycles elapsed`, and goes black. The bracket `[hh:mm:ss]` is the clock time of the current simulation, not of the batch: a batch of three hundred simulations lasts far longer than the few seconds it shows. What the batch is doing as a whole is the work of the status field at the other end of the toolbar, [below](#status-field).
+The bar at the left of the toolbar is the information bar. While a simulation is being stepped, it takes that simulation's color and shows its cycle count and elapsed time, for instance `Simulation 77: 22 cycles elapsed [00:00:22]`; the text it cannot show is cut off at its right edge. When nothing is stepping it falls back to the experiment level, for example `Experiment: 24 cycles elapsed`. The bracketed time belongs to the current simulation, not the batch: a batch of three hundred simulations lasts far longer than the few seconds it shows. What the batch is doing as a whole is the work of the status field at the other end of the toolbar, [below](#status-field).
 
 The batch counts two things, and each part of the interface names them its own way. It visits a number of **parameter sets**, one after another; the [facet `repeat:`](BatchExperiments) launches each of them several times, producing the simulations the methods score. The parameters view calls the simulations **Simulation runs** (300 for three sets repeated a hundred times each) while the console reports the end of each *set* - `many_not_kept | end of a run (simulations kept: 0)` - and the closing message of a calibration counts the sets: `Batch over. 54 runs, 3 simulations.` for fifty-four candidate solutions repeated three times. Read `Simulation 77` as the seventy-seventh simulation of the whole batch, not of the set currently examined, and expect the two counts to differ.
 
 Whether a simulation is kept for later inspection is the `keep_simulations:` facet that decides it; the `many_not_kept` experiment of `Tests/Batch Tests/Batch Regression.gaml` runs a hundred short simulations with `keep_simulations: false` and `parallel: 4` precisely to check that discarding them does not stall the batch, which makes it the quickest experiment to watch the interface with.
 
-<!-- SCREENSHOT NEEDED: Capture the batch information bar and its adjacent controls at native high resolution so the text is sharp and fully legible. Save as resources/images/runningExperiments/batch_Information_bar.png. -->
+![The batch information bar while a simulation is being stepped, with the adjacent run, step, speed, synchronization, reload and close controls.](resources/images/runningExperiments/batch_Information_bar.png)
 
 ## Status field
 

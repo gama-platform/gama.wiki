@@ -7,12 +7,12 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 231 |
 | images on disk | 383 |
-| images referenced by a page | 229 |
+| images referenced by a page | 230 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 154 |
-| SCREENSHOT NEEDED markers | 34 |
+| on disk, referenced by nothing | 153 |
+| SCREENSHOT NEEDED markers | 33 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 131 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 130 |
 | examined by a human or an agent | 304 |
 | still unchecked | 79 |
 
@@ -37,7 +37,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
-- `Capture`  (References/PlatformDocumentation/RunningExperiments/BatchSpecific.md:19)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
 - `resources/images/definingGUIExperiment/charts_datalist_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:107)
@@ -189,7 +188,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/recipes/gitWithGama/nextImportGitProject.png`
 - `resources/images/recipes/roads_structure.PNG`
 - `resources/images/recipes/unit_tests_isgreater.png`
-- `resources/images/runningExperiments/batch_Information_bar.png`
 - `resources/images/runningExperiments/launch_button_switch.png`
 - `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
 - `resources/images/runningExperiments/launch_editor_launch.png`
@@ -489,7 +487,7 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/uniform_gradient.png` | 2509x967 | ok | Tutorials/Recipes/Diffusion.md | White-background composite shows the complete one-emitter surface, both two-emitter results and all captions; none are clipped. SHA-256: C54E6839E87BC0582821EE4EE5D2C4AEEB5AB44DED73A323AA8B4FFEB13E09E5. |
 | `resources/images/recipes/unit_tests_isgreater.png` | 1250x530 | unchecked | - |  |
 | `resources/images/recipes/wall_simulation.png` | 819x459 | ok | Tutorials/Recipes/Diffusion.md | The surface output clearly shows diffusion across the wall-shaped barrier without unrelated interface content. SHA-256: D45B8F6712517340E043B9D30709F7E237DDF6E507B021A6935867FD3844D10A. |
-| `resources/images/runningExperiments/batch_Information_bar.png` | 598x38 | reshoot | - | The crop includes the batch information bar and adjacent controls, but its text is too soft to read comfortably at the published size. Recapture at native high resolution with the text sharp and legible. SHA-256: 95926369B6A11D1EBC8645401E8777DEBE9F35845643A7709400BE2A9D192149. |
+| `resources/images/runningExperiments/batch_Information_bar.png` | 700x39 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | GAMA 2026-11 Windows light capture of the batch information bar during Simulation 53, with the adjacent experiment controls at native scale. The visible truncation at the bar's right edge matches its fixed-width display; text and icons are sharp, and no tooltip or screen border is present. SHA-256: 15BCC76FC28CF251AB8DB5300C43881FA018E05C87654F7D240BA769A48DE035. |
 | `resources/images/runningExperiments/batch_Parameters_pane_exhaustive.png` | 560x345 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Matches the documented content. |
 | `resources/images/runningExperiments/batch_Parameters_pane_genetic.png` | 517x545 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Current light interface shows the full genetic calibration panel and values described by the page; all relevant rows are visible. SHA-256: C387EB1ABCF40B4C47083F2D69F155B06DE3FC40B086AB23B2E96BDBDA4CE1A5. |
 | `resources/images/runningExperiments/batch_Status_field_expanded.png` | 480x800 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Cropped to the complete journal header and entries; the run count and status messages remain readable without the unused window frame or lower blank area. SHA-256: B7702463667E76EE179F3906F75A3B596B0F9D8CB83B797A61E3E83650A681C4. |
