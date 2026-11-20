@@ -8,7 +8,7 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | The register covers 255 current image files: 222 `ok`, 33 `reshoot`, and 0 `review`; another 96 files are marked `delete` because they are obsolete or unused. The register identifies the individual assets and why each remains open. |
+| Inventory | The register covers 255 current image files: 223 `ok`, 32 `reshoot`, and 0 `review`; another 96 files are marked `delete` because they are obsolete or unused. The register identifies the individual assets and why each remains open. |
 | Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. Continue checking that menu captures retain their trigger and complete menu path. |
 | Preferences | Check Interface, Execution, Displays, Data and Operators, reset confirmation and macOS menu at native size. Advanced preferences image needs a shorter window with readable controls. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. |

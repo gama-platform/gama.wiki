@@ -122,4 +122,4 @@ The comodel explores the effect of a flood on an evacuation plan:
 
 Simulation results:
 
-![Co-modeling example: some simulation results.](resources/images/comodel/comodel_Flood_Evacuation.png)
+![Flood and evacuation co-model after the water has spread across the settlement.](resources/images/comodel/comodel_Flood_Evacuation.png)
