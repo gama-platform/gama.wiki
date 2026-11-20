@@ -220,7 +220,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 195 | `Community.md` | page | 0 | 0 | 0 | - | fait |
 | 196 | `CreatingAReleaseOfGama.md` | page | 0 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
 | 197 | `Developing-Plugins.md` | page | 0 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
-| 198 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Review six existing images and current rendering | partiel |
+| 198 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Five images reviewed; the old gray-interface SIR step-influence capture still needs a current-build reshoot | partiel |
 | 199 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
 | 200 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
 | 201 | `ExperimentAgent.md` | page | 0 | 0 | 0 | - | fait |

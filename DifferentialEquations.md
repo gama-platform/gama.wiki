@@ -29,7 +29,7 @@ Given an initial condition (initial values) at time t=0, such as
 * gamma = 0.1
 * h = 0.1
 
-one can obtain the evolution of the evolution of S, I and R over time, by integrating the ODE system using a numerical scheme.
+one can obtain the evolution of S, I and R over time by integrating the ODE system using a numerical scheme.
 
 ![Plot of SIR system integration.](resources/images/multiParadigmModeling/SIR-result.png)
 
@@ -275,17 +275,17 @@ experiment continuous_display mode: gui {
 	}
 }
 ```
-The following picture illustrates the result: the top subfigure shows the dynamics with discrete visualization and the bottom one the continuous curves.
+The top plot shows the values sampled at simulation cycles. The bottom plot uses the intermediate values recorded during integration to draw the continuous curves.
 
-![The same epidemic computed with the Euler method: the discrete version on top, where the steps of the integration are visible as plateaus, and the continuous curve below.](resources/images/multiParadigmModeling/euler_discrete_and_continuous.png)
+![The same epidemic computed with the Euler method: cycle-sampled values are shown above, and curves drawn from intermediate integration values are shown below.](resources/images/multiParadigmModeling/euler_discrete_and_continuous.png)
 
 ### Example of the influence of the integration step
 
-The `step` (of the `global`) and `step_size (of `solve) facets may have a huge influence on the results. `step_size` only has an impact on the result accuracy. The `step` facet changes the cycle duration and so the time scale and results in curves being horizontally scales.
+The `step` facet of `global` and the `step_size` facet of `solve` can have a large influence on the results. `step_size` affects the integration accuracy. Changing `step` changes how much simulated time passes in one cycle, so it changes the horizontal time scale of the curves.
 
 In the following image, the `step` facet changes from 1.0 (first simulation) to 2.0 (second simulation). The dynamics are exactly the same, but they are shown on different time scales.
 
-The following image illustrates this impact, by calling (with 3 different values of `step)`:
+The following image compares the results for three values of the simulation `step`:
 
 ![Impact of the `step` of the simulation on an ODE integration.](resources/images/multiParadigmModeling/SIR-results-step-influence.png)
 
