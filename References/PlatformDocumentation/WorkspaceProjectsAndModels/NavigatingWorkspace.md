@@ -36,7 +36,7 @@ It may happen, on some occasions, that the library of models is not synchronized
 
 ![A project context menu includes Clean and update workspace..., which rebuilds the model-library links.](resources/images/workspaceProjectsAndModels/navigator_update_library.png)
 
-![The Navigator context menu for a model.](resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png)
+![The Navigator context menu for a model, with Copy highlighted.](resources/images/workspaceProjectsAndModels/navigator_model_context_menu.png)
 
 To look up a particular model in the library, users can type in the **Search...** field placed above the navigator. The tree is filtered as you type, keeping the projects and the models whose name (or tag) matches, and expands what it keeps. A cross in the field clears the filter. By default the search looks only at titles; uncheck **Only titles** in the **More...** menu of the view (`...`, at the right of the field) to search inside the source of the models as well.
 
@@ -64,7 +64,7 @@ Each model is presented as a node in the navigation workspace, including _Experi
 * **Experiment nodes**: one node named `Experiment <name> | Double-click to run` is present for each experiment of the model that can be run (experiments declared `virtual: true` are not listed; they only serve as parents). The label states how to launch it: **double-click** on the node (a single click only selects it) to start the experiment, which switches to the simulation perspective. The contextual menu of the node offers the same command (**Run...**), together with **Set as startup...** and **Export as playable model...**. To learn more about running experiments, jump into this [section](LaunchingExperiments).
 
 ## Moving Models Around
-Model files and resources can be moved between projects in the _Navigator_. The model context menu shown above includes **Copy** and **Paste**. To make a local copy of a library model, choose **Copy**, select a project in **User**, then choose **Paste**. You can edit the copy without changing the model shipped with GAMA. Drag and drop is also supported.
+Model files and resources can be moved between projects in the _Navigator_. To make a local copy of a library model, choose **Copy** in the model's context menu, select a project in **User**, then choose **Paste** from that project's context menu. The screenshot above shows the Copy step; Paste is disabled until a resource has been copied. You can edit the copy without changing the model shipped with GAMA. Drag and drop is also supported.
 
 ## Closing and Deleting Projects
 You can close or delete a project from its context menu. The menu also includes **New...**, **Import...**, **Export...**, **Reveal in OS**, **Properties**, **Rename...**, **Copy**, **Paste**, **Refresh**, **Clean and update workspace...**, **Configure** and **Versions...**. Available commands depend on the selected resource. Closing a project keeps it in the workspace and listed in the Navigator, but its models are not built or available to open until you reopen the project.
