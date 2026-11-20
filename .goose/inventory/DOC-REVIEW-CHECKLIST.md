@@ -51,7 +51,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 4 | 0 | 0 | - | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 2 | 0 | 0 | release-matching site selection remains unverified because the current update-site index has no 2026-11 folder | partiel |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
-| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | Network screenshot shows server enabled; recapture with the default disabled | partiel |
+| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | - | fait |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | batch_Information_bar needs a native-resolution recapture | partiel |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
