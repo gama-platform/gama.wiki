@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 141 |
 | SCREENSHOT NEEDED markers | 21 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 132 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 131 |
 | examined by a human or an agent | 304 |
 | still unchecked | 79 |
 
@@ -240,7 +240,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/editor_options_edition_current.png` | 610x510 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Editor options and Edition submenu; a tight outline identifies the parent Edition entry without obscuring the text or arrow. SHA-256: 9DB60FA74652DC9FD8F6A9D84EED0B5202F4FB422A3C3E134328B8ED523913D7. |
 | `resources/images/editingModels/editor_options_presentation.png` | 610x560 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Editor options and Presentation submenu; a tight outline identifies the parent Presentation entry without obscuring the text or arrow. SHA-256: C22B97AE4227C605D4C1CE5969AC4BD9206F26F22400EC9B8BACFAFE08B2A604. |
 | `resources/images/editingModels/editor_options_validation_current.png` | 450x425 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA Editor options menu showing Automatic validation enabled and Validate now. SHA-256: C39847E5DCFF1B5622CEE6345C7043B4ADC27640E3371D98B744BF6B0E82B915. |
-| `resources/images/editingModels/editor_outline_minimap_current.png` | 553x850 | reshoot | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | This crop shows only Outline and Navigation; the editor is absent, so readers cannot locate these views in the workbench and the minimap source is too small to inspect. Recapture with the editor and both views in context, and mark the minimap without covering its contents. SHA-256: CDE6EFA75A93865CF92D34F412EA2D72F8F0C44B628811E7FE19181F6F72D819. |
+| `resources/images/editingModels/editor_outline_minimap_current.png` | 1485x1069 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA light interface shows the source editor beside the Outline and Navigation (Minimap) panes. The crop preserves the pane titles and full editor-to-view context without an external rim or added frame. SHA-256: ABA4D266D95E97F01A7D3DFE855B01BA8C051597A27A80EB8D858FAB152AF496. |
 | `resources/images/editingModels/editor_search_engine.png` | 2118x1376 | unchecked | - |  |
 | `resources/images/editingModels/editor_show_outline.png` | 2118x1376 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | - |  |
