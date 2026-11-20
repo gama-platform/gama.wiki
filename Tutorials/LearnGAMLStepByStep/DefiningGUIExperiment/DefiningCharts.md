@@ -138,8 +138,6 @@ experiment my_experiment mode: gui {
 }
 ```
 
-![Illustration of the series charts.](resources/images/definingGUIExperiment/charts_series.png)
-
 ### `histogram`
 
 The `histogram` charts represent with bars the value of several data series. The previous example can be displayed with a `histogram` chart.
