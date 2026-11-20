@@ -3,7 +3,7 @@
 # Manipulate OSM Datas
 
 [//]: # (keyword|concept_load_file)
-This tutorial shows how to prepare OpenStreetMap (OSM) data in [QGIS](https://qgis.org/) and load the resulting vector layers into GAMA. It uses one shapefile for buildings, parks and roads, then adds attributes used by the model example.
+This tutorial shows how to prepare OpenStreetMap (OSM) data in [QGIS](https://qgis.org/) and load the resulting vector layers into GAMA. It prepares separate shapefiles for buildings, parks and roads, then adds attributes used by the model example.
 
 GAMA can also read and import OpenStreetMap data natively and create agents from them, without any external tool: see [Data > OpenStreetMap Data > models > OSM File Import.gaml](https://github.com/gama-platform/gama/blob/main/gama.extension.osm/models/Data/OpenStreetMap%20Data/models/OSM%20File%20Import.gaml), available with the OpenStreetMap plugin. The tutorial below goes the other way round: it prepares the data outside GAMA and exports them to shapefiles, which GAMA reads directly.
 
@@ -15,47 +15,35 @@ OpenStreetMap data are licensed under the [Open Database License (ODbL)](https:/
 
 The downloaded file can be filtered and its attributes prepared in QGIS before loading the resulting layers into GAMA.
 
-Once you have installed correctly QGIS, launch QGIS Desktop, and start to import the topology from the osm file.
-
-Install the QuickOSM plugin from `Plugins > Manage and Install Plugins…`, search for `QuickOSM`, select it and choose **Install Plugin**. See the [QuickOSM user guide](https://quickosm.github.io/QuickOSM/user-guide/end-user/) for its current interface and query options.
+Open QGIS Desktop and install the QuickOSM plugin from `Plugins > Manage and Install Plugins…`: search for `QuickOSM`, select it and choose **Install Plugin**. The [QuickOSM user guide](https://quickosm.github.io/QuickOSM/user-guide/end-user/) describes the plugin's current query interface.
 
 ![The Plugins dialog of QGIS with QuickOSM selected in the list and the Install Plugin button, the three elements marked following the steps of the text.](resources/images/manipulateOSMDatas/02_quickosm_plugin.png)
 
-To convert a local OSM file into layers, open `Vector > QuickOSM > QuickOSM` and choose the **OSM File** workflow. Set the input file, an output folder inside the GAMA project (for example, `includes`), the output format and a file prefix, then open the resulting layers in QGIS.
-1) Select the local OSM file.
-2) Choose an output folder in the GAMA project.
-3) Select an output format supported by the QGIS workflow and GAMA.
-4) Set a file prefix, then open the resulting layers in QGIS.
+To open a downloaded `.osm` file, use QuickOSM's **Open OSM file** tool in QGIS Processing. It can produce point, line, multiline and polygon layers; the exact contents depend on the data in the file. See the [QuickOSM Processing guide](https://quickosm.github.io/QuickOSM/user-guide/processing/) for the current tool description.
 
-![The QuickOSM panel: the OSM File tab (1), the directory where the shapefiles will be written (2), the ESRI Shapefile format (3), the file prefix (4) and the Open button (5).](resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png)
+Inspect the resulting layers and their attribute tables before preparing model inputs. This example uses building polygons, park polygons and roads. QGIS may expose the OSM data in separate point, line and polygon layers; use the layer whose geometry and tags match the features you need.
 
-The converted OSM layers are added to the QGIS project.
+<!-- SCREENSHOT NEEDED: resources/images/manipulateOSMDatas/03_open_osm_file_current.png — Show the QuickOSM Open OSM file tool in the QGIS Processing interface, with the input file and output options visible; keep the Processing panel or menu route open and remove personal paths. -->
 
-Before editing attributes, check which geometry layers and tags the conversion produced. For this example, separate the features that will become different GAMA species into individual files; the model below expects separate building, park and road layers.
-
-To isolate buildings, inspect the polygon layer's attribute table and use the `building` tag to select features. OSM building values often distinguish building types, so keep the original values. In the expression-based selection dialog, use `"building" IS NOT NULL` and choose **Select Features**.
-
-![The OsmFile layer in editing mode, its buildings drawn in orange over the street network, with the Toggle Editing entry of the layer menu selected.](resources/images/manipulateOSMDatas/05_open_attributes.png)
+For this example, prepare separate building, park and road layers for the GAMA species. In the polygon layer's attribute table, select buildings with the expression `"building" IS NOT NULL`; it keeps any feature that has a `building` value. OSM uses different values for building types, so keep the original attribute values. See the [QGIS expression guide](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/expression.html) for expression syntax.
 
 ![The attribute table of OsmFile, with the building column outlined on the right: it is the field used to isolate the buildings.](resources/images/manipulateOSMDatas/06_check_existing_fields.png)
 
 <!-- SCREENSHOT NEEDED: resources/images/manipulateOSMDatas/07_select_buildings_current.png — Capture the QGIS expression selecting features where `building` is not null, with the expression, Select Features button and resulting selection visible. -->
 
-The selected building features are highlighted on the map. Save them as a new shapefile in the project's `includes` folder; this example names it `OSM_For_GAMA_Buildings`. Check the resulting layer before using it in GAMA.
+The selected building features are highlighted on the map. Save them as a new vector layer in the project's `includes` folder; this example names it `OSM_For_GAMA_Buildings`. For a vector layer, use **Export > Save Selected Features As…** from the layer's context menu, choose **ESRI Shapefile** as the format, and set the output file. The [QGIS guide to creating layers](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/create_layers.html) describes these export options. Check the resulting layer before using it in GAMA.
 
-![The Export submenu of the layer, with Save Selected Features As highlighted, so that the selected buildings are written to their own shapefile.](resources/images/manipulateOSMDatas/08_save_selected_features.png)
+<!-- SCREENSHOT NEEDED: resources/images/manipulateOSMDatas/08_save_selected_features_current.png — Show the layer context menu and complete Export submenu with Save Selected Features As highlighted, keeping the selected layer row and enough QGIS map context visible; do not crop either menu. -->
 
-Then, we can create a new field for the new buildings layer to allow a better handling in GAMA platform do differentiate colors : first, enter you attribute table of the layer.
-
-Then, go to edit mode (the pen icon on the top left corner) and select field calculator.
+Add the `attrForGam` field to the buildings layer so the GAMA model can assign colours. Open its attribute table, enable editing, and open the Field Calculator. QGIS documents the [Field Calculator and edit workflow](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/attribute_table.html#using-the-field-calculator).
 
 ![The attribute table of the buildings layer with the editing tool (1) and the field calculator (2) marked.](resources/images/manipulateOSMDatas/09_field_calculator.png)
 
-Stay on the left hand side, we will now set up the field's characteristics, you can copy what you see in the screenshot below. Pay attention to selecting "string" to the field type, otherwise you won't be able to get the proper format of attributes in the following steps of this tutorial.
+Create a new text field named `attrForGam`. Select a string field type so it can store the colour labels used by the example model.
 
 ![The left part of the Field Calculator dialog: Create a new field, the name of the attribute, its type and its length.](resources/images/manipulateOSMDatas/10_creating_attribute_1.png)
 
-The example adds a `attrForGam` text field with sample color labels. These generated values are illustrative only; replace them with attributes appropriate to the model. To assign them randomly, define a QGIS Python function. Go to the "function editor" tab, click on the "+" to add a new function file and write these lines down after having deleted the default help :
+For this example, the field values are randomly assigned `red` or `blue`. In the Field Calculator's Function Editor, add a custom function and enter:
 
 ```
 from qgis.core import *
@@ -67,17 +55,18 @@ def myFun(value1, feature, parent):
     return random.choice(["blue","red"])
 ```
 
-Save and run the function using the proper button on the bottom right corner.
+Save the function, then use it in the expression editor.
 
 ![The Function Editor of the Field Calculator, with the five elements named in the text: the length of the field (1), the button that adds a function (2), the Function Editor tab (3), the body of the Python function (4) and Save and Load Functions (5).](resources/images/manipulateOSMDatas/11_creating_attribute_2.png)
 
-Then go to the expression type and call your function by typing :
+Enter this expression to populate the field:
 `myFun('attrForGam')`
-Click on "Ok" which will get you back to your attribute table : you can now check the layer's attributes to see if the new field 'attrForGam' has been filled with random values "red" or "blue".
+
+Apply the expression, then check the attribute table to confirm the new field contains `red` or `blue` values.
 
 ![The Expression tab of the Field Calculator, where the new field is filled by an expression (2) and the preview shows the value blue.](resources/images/manipulateOSMDatas/12_creating_attribute_3.png)
 
-When you download data from OSM website, some fields might be missing. For instance, the file we downloaded here doesn't include the buildings' height. To give realistic aspects to our model, we want here to call another function to make QGIS create a "Height" field and associate automatically a height to buildings between 20 and 50 meters high. You can repeat the previous steps for the 'attrForGam' field to create a 'Height' field using the following code :
+An OSM file may not contain every attribute needed by a model. This example creates a `Height` field with values from 20 to 50 metres. Repeat the field-calculator steps with this custom function:
 
 ```
 from qgis.core import *
@@ -89,29 +78,22 @@ def myFunHeight(value1, feature, parent):
     return random.randint(20, 50)
 ```
 
-Call this function in the expression tab with `myFunHeight('Height')`. Then check that the new field has been added and save the attribute changes.
+Enter `myFunHeight('Height')` in the expression editor, apply it, and check that the field has been populated.
 
 ![The attribute table after the modification: the two new columns attrForGam and Height are filled, and the annotation points at the save button.](resources/images/manipulateOSMDatas/13_check_and_save_modifications.png)
 
-Save the building layer edits with **Save Layer Edits** before leaving edit mode. QGIS keeps edits in memory until they are saved; when editing is turned off or QGIS closes, it asks whether to save or discard unsaved changes.
-The file for buildings is now ready to be used in GAMA for modelling. We now have to take care our other polygons and lines we downloaded.
-
-We now want to add the main natural elements to our model : parks. For this, we only have to select the few parks we have in the area thanks to the spatial selection tool provided by QGIS.
-To do that, you have to use the original polygons layer you downloaded to make a spatial selection of the parks.
-To select several polygons, hold Shift while clicking each one. Locate the parks before selecting them so the chosen features match the intended area.
-1) Select the polygon layer.
-2) Select the tool "select features by area or single click" on the top panel.
-3) Hold Shift and click each polygon to add it to the selection.
+Save the building layer edits before leaving edit mode. QGIS keeps edits in memory until they are saved; see the [attribute table guide](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/attribute_table.html) for the edit and save controls.
+The building layer is ready. To prepare parks, select the relevant features from the original polygon layer. Use QGIS's spatial selection tool and hold Shift while selecting multiple park polygons. Check the selection on the map before exporting it.
 
 ![The selected park polygons are shown in yellow on the map.](resources/images/manipulateOSMDatas/14_select_parks.png)
 
-Then, save the selected polygons as a new shapefile which will only comprise parks areas. For this tutorial, we called the parks shapefile "OSM_For_GAMA_Parks".
+Export the selected parks as a new shapefile named `OSM_For_GAMA_Parks` in the project's `includes` folder.
 
-Finally, we need roads for our possible agents to travel the city. The shapefile already exists from the OSM file we downloaded. It is possible to modify it using the edition mode after selecting the lines layer, and delete the roads we don't want.
+For roads, use the line layer from the OSM data. If some roads should be excluded, select them and remove them while editing the layer; save the edits before exporting the complete road layer as `OSM_For_GAMA_Roads`.
 
 ![The road layer in editing mode: the layer (1), Toggle Editing (2), the digitizing toolbar (3) and, on a selected road, the nodes that can be moved or deleted (4).](resources/images/manipulateOSMDatas/15_modify_lines.png)
 
-Don't forget to save your layer as a .shp file in your "includes" folder of your current GAMA project. For this tutorial, we call the roads shapefile "OSM_For_GAMA_Roads".
+Save the roads shapefile in the project's `includes` folder. Keep all files belonging to each shapefile together when moving or sharing the project.
 
 These steps can be repeated as many times as needed, according to the level of detail required by the model. OSM provides a large number of land use types, which cannot all be covered here; the procedure is always the one described above.
 
@@ -177,7 +159,7 @@ experiment main mode: gui {
 }
 ```
 
-Here is the result, with a special colorization of the different elements regarding the value of the attribute "attrForGama", an elevation regarding the value of the attribute "height", and basic species creation for roads and parks.
+Here is the result: buildings are coloured according to `attrForGam` and extruded according to `Height`, while parks and roads are drawn as separate species.
 
 ![The result in GAMA: the buildings of the neighbourhood displayed in three dimensions and coloured by the attrForGam attribute, with the park in green and the streets in grey.](resources/images/manipulateOSMDatas/16_final_gama.png)
 

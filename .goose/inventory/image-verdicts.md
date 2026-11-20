@@ -168,11 +168,11 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/exploringModel/three_simulations_permanent_plot.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/01_get_openstreetmap.png | reshoot | The public export interface is from an older layout; refresh the capture against the current OpenStreetMap page and keep the selected area and Export control visible. |
 | resources/images/manipulateOSMDatas/02_quickosm_plugin.png | reshoot | The dialog shows QuickOSM 2.1.1 from 2022; replace it with a current plugin-manager capture that keeps the plugin name and installation action readable. |
-| resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | reshoot | Sharp capture, but it exposes a machine-specific workspace path; replace with a generic project path. |
-| resources/images/manipulateOSMDatas/05_open_attributes.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | delete | Removed from the tutorial because it shows the obsolete OSM File tab and exposes a personal filesystem path. |
+| resources/images/manipulateOSMDatas/05_open_attributes.png | delete | Removed because the open context menu is clipped and the old caption described a different selected command; the adjacent attribute-table capture already supports the text. |
 | resources/images/manipulateOSMDatas/06_check_existing_fields.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/07_select_buildings.png | reshoot | The displayed `"building" = 'yes'` expression no longer matches the documented `"building" IS NOT NULL` filter. |
-| resources/images/manipulateOSMDatas/08_save_selected_features.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/08_save_selected_features.png | delete | Removed because the layer context menu is clipped at the top; the complete Export submenu must be visible in a replacement capture. |
 | resources/images/manipulateOSMDatas/09_field_calculator.png | reshoot | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/10_creating_attribute_1.png | reshoot | The field setup text is visibly blurred at native size; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/11_creating_attribute_2.png | reshoot | The function code and controls are too soft to read reliably; replace with a sharp capture. |

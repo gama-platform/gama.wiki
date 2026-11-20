@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 390 |
-| images referenced by a page | 235 |
+| images on disk | 387 |
+| images referenced by a page | 232 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 155 |
-| SCREENSHOT NEEDED markers | 27 |
+| SCREENSHOT NEEDED markers | 29 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 132 |
-| examined by a human or an agent | 311 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 134 |
+| examined by a human or an agent | 308 |
 | still unchecked | 79 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -42,7 +42,9 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
-- `resources/images/manipulateOSMDatas/07_select_buildings_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:42)
+- `resources/images/manipulateOSMDatas/03_open_osm_file_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:26)
+- `resources/images/manipulateOSMDatas/07_select_buildings_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:32)
+- `resources/images/manipulateOSMDatas/08_save_selected_features_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:36)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -392,11 +394,8 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | ok | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The public export interface is from an older layout; refresh the capture against the current OpenStreetMap page and keep the selected area and Export control visible. |
 | `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The dialog shows QuickOSM 2.1.1 from 2022; replace it with a current plugin-manager capture that keeps the plugin name and installation action readable. |
-| `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | Sharp capture, but it exposes a machine-specific workspace path; replace with a generic project path. |
-| `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | reshoot | - | The displayed `"building" = 'yes'` expression no longer matches the documented `"building" IS NOT NULL` filter. |
-| `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The field setup text is visibly blurred at native size; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The function code and controls are too soft to read reliably; replace with a sharp capture. |

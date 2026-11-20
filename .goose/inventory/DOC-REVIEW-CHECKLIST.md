@@ -113,7 +113,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | fait |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
-| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 14 | 1 | 0 | - | partiel |
+| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 11 | 3 | 0 | QGIS and GAMA illustrations pending refresh | partiel |
 | 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 1 | 0 | 0 | - | partiel |
 | 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | - | partiel |
 | 97 | `Tutorials/Recipes/UsingDataframes.md` | page | 0 | 0 | 0 | - | fait |
