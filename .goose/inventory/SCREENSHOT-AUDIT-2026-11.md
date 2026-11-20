@@ -8,13 +8,13 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | All 237 referenced PNGs have a register verdict: 199 `ok`, 36 `reshoot`, and 2 `review`. The register identifies the individual assets and why each remains open. |
+| Inventory | The register covers 257 current image files: 217 `ok`, 36 `reshoot`, and 4 `review`; another 94 files are marked `delete` because they are obsolete or unused. The register identifies the individual assets and why each remains open. |
 | Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. Continue checking that menu captures retain their trigger and complete menu path. |
 | Preferences | Check Interface, Execution, Displays, Data and Operators, reset confirmation and macOS menu at native size. Advanced preferences image needs a shorter window with readable controls. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. |
 | Workspace | Retake imports and invalid resource-path examples. Preserve overview context in Navigator location images. |
 | Tutorials and recipes | Review all referenced captures, including tutorial outputs, charts, model state, external UI and diagram assets. |
-| Development | Capture procedures in a matching Eclipse installation; 16 screenshot markers remain. |
-| Graphical editor | Two screenshot markers remain. |
+| Development | Capture procedures in a matching Eclipse installation; 16 screenshot markers remain across release, plug-in, installation, Java API, skill and type pages. |
+| Other pages | One local-history illustration remains in the editor page. Two graphical-editor markers are deferred because that plug-in is not installed. |
 
-There are 20 screenshot-needed markers across 9 pages. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
+There are 20 screenshot-needed markers across 8 pages. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
