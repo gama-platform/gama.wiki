@@ -577,56 +577,79 @@ The server replies with a `SimulationStatus` message, for example `{"type":"Simu
 The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
 experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively.
 
-### Status message flow
+### Experiment lifecycle status (`SimulationStatus`)
 
-The server sends two distinct kinds of status information. The lifecycle state reports whether an experiment is
-initializing, running, paused, finished or closed. Status-bar updates carry text produced by GAMA or a model. They
-have separate message types and separate controls:
+`SimulationStatus` reports the execution state of an experiment. It is a lifecycle notification, not text from the
+GAMA status bar. The server sends it in both GUI and headless modes when the experiment-state listener receives an
+update. The load process can temporarily defer these updates so the client receives the `load` response, including
+its `exp_id`, before the deferred lifecycle state.
 
 ```mermaid
-flowchart LR
-    load["load: status=false by default"] --> gate{"Status forwarding enabled?"}
-    toggle["subscribe / unsubscribe"] --> gate
-    update["GAMA status-bar update or error"] --> gate
-    gate -->|yes| forwarded["SimulationStatusInform / Error / Neutral"]
-    gate -->|no| omitted["No status-bar message sent"]
-    transition["Experiment state transition"] --> lifecycle["SimulationStatus"]
-    request["simulation_status_request"] --> lifecycle
+flowchart TD
+    open["load / open experiment"] --> initializing["NOTREADY"]
+    initializing --> ready{"Initialization result"}
+    ready -->|autorun| running["RUNNING"]
+    ready -->|manual start| paused["PAUSED"]
+    paused -->|play| running
+    running -->|pause| paused
+    running -->|reload or step back| initializing
+    initializing -->|operation completes| ready
+    running -->|stop condition| paused
+    paused -->|SimulationEnded event| ended["Run complete; experiment remains open"]
+    paused -->|stop / close| closed["NONE"]
+    running -->|stop / close| closed
+    query["simulation_status_request"] --> snapshot["SimulationStatus snapshot"]
+    ready -. "state update" .-> notification["SimulationStatus async message"]
+    paused -. "state update" .-> notification
+    running -. "state update" .-> notification
+    closed -. "state update" .-> notification
 ```
 
-| Channel | Message types | `content` | What controls forwarding |
-|---|---|---|---|
-| Experiment lifecycle | `SimulationStatus` | State name such as `RUNNING`, `PAUSED`, `FINISHED`, `NOTREADY` or `NONE` | Sent automatically when the state changes, independently of the `load.status` option. A `simulation_status_request` asks for a snapshot even when there has been no recent transition. |
-| Status-bar updates | `SimulationStatusInform`, `SimulationStatusError`, `SimulationStatusNeutral` | A string containing JSON text, such as `{"message":"Loading","icon":"status.simulation"}`. An informational update may also include `color`. | The experiment's status forwarding setting, initially set by `load.status` (default `false`), then changed by `simulation_status_subscribe` or `simulation_status_unsubscribe`. |
-
-The lifecycle messages are not a stream of status-bar text. A lifecycle notification looks like:
+The message has the experiment identifier in `exp_id` and the state name as a plain string in `content`:
 
 ```json
 {"type":"SimulationStatus","content":"RUNNING","exp_id":"exp"}
 ```
 
-A status-bar update wraps its JSON-text payload as a string in the outer message; clients that need the individual
-`message`, `icon` or `color` values can parse `content` a second time:
+The pushed lifecycle values used by the server are `NOTREADY`, `RUNNING`, `PAUSED` and `NONE`. `NOTREADY` marks
+initialization or another controller operation that temporarily makes execution unavailable. When a controller is
+disposing, the server reports `NONE`, even if a late update would otherwise report `RUNNING` or `PAUSED`. Repeated
+updates with the same state for the same experiment and connection are suppressed. The `FINISHED` enum value is not
+the server's run-completion event: when a stop condition is reached, the experiment pauses and the server sends a
+separate `SimulationEnded` event.
+
+`simulation_status_request` returns a snapshot using the same `SimulationStatus` message format. It derives that
+snapshot from the controller: `RUNNING`, `PAUSED` or `NONE`. It does not subscribe the client to future messages, and
+the snapshot does not include transient `NOTREADY` updates. A request requires the experiment's `exp_id` in headless
+mode; it is optional in GUI mode. The requesting connection must own the experiment.
+
+During `load`, lifecycle updates are deferred until after the command response. If several state updates happen while
+loading, the server keeps the latest one for delivery. Install a WebSocket message handler before sending `load` so
+the client can store its `exp_id` from the response and then process the corresponding lifecycle notification. Other
+asynchronous message types are not necessarily deferred and can arrive before the `load` response.
+
+### Status-bar messages
+
+Status-bar messages are separate from experiment lifecycle status. GAMA or model code can publish informational,
+error or neutral text in the local status bar. The WebSocket forwards these messages only when the experiment's
+status forwarding is enabled: `load.status` defaults to `false`, and `simulation_status_subscribe` or
+`simulation_status_unsubscribe` changes the setting for the owning connection. `console` is an independent option
+that controls `SimulationOutput` and `SimulationDebug` messages.
+
+An example status-bar update wraps its JSON-text payload as a string in the outer message; clients that need the
+individual `message`, `icon` or `color` values can parse `content` a second time:
 
 ```json
 {"type":"SimulationStatusInform","content":"{\"message\":\"Loading data\",\"icon\":null}","exp_id":"exp"}
 ```
 
-Status errors use `SimulationStatusError` with a `message` field in that inner JSON text. The same experiment
-configuration also controls status-bar messages produced through GAMA's status display APIs and model `status`
-statements. Disabling this forwarding does not change what appears in the local GAMA interface. It is also
-independent of `console`, which forwards `write` and `debug` output.
-
-The lifecycle sequence is sent regardless of status-bar forwarding. State updates are deduplicated for the same
-experiment and connection; while an experiment is closing, its effective lifecycle state is `NONE`. During `load`,
-the server defers lifecycle notifications until it has sent the command response, so clients can first store the
-returned `exp_id` and then process the state message. Other asynchronous output may arrive before the `load` response.
+Status errors use `SimulationStatusError` with a `message` field in that inner JSON text. Disabling status-bar
+forwarding affects only WebSocket delivery; it does not change local GAMA status output. The lifecycle
+`SimulationStatus` messages and the `SimulationEnded` completion event are not disabled by this setting.
 
 To enable status-bar messages for an already loaded experiment, send `simulation_status_subscribe` and wait for its
-successful response. While the experiment is running, the setting change is applied between simulation cycles.
-The acknowledgement reports the new subscription state; it does not replay status messages sent before that change.
-`simulation_status_request` returns only the lifecycle state and does not enable status-bar forwarding. The
-`SimulationEnded` notification is a separate completion event and is not disabled by the status subscription.
+successful response. While the experiment is running, the change is applied between simulation cycles. The
+acknowledgement reports the new subscription state; it does not replay earlier status-bar messages.
 
 ### Responses and completion
 
