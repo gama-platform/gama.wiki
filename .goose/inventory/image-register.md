@@ -297,7 +297,7 @@ nobody has looked at the picture yet.
 | `resources/images/export/select_experiment_startup.png` | 1849x1050 | unchecked | - |  |
 | `resources/images/export/unsaved_artifacts_warning_message.png` | 996x689 | unchecked | - |  |
 | `resources/images/gamlReferences/types_hierarchy.png` | 727x426 | ok | References/GAMLReferences/DataTypes.md | Clean and readable diagram of selected built-in relationships; the page now states that the view is simplified rather than exhaustive. SHA-256: 6957A6D483E95BCE3E67B94AE8A30F2D89BBC65C7BFFF55B81344AFD4FF7CF3C. |
-| `resources/images/general/welcome_page_modeling_simulation_perspective.png` | 1868x578 | reshoot | Home.md | The composite shows an older dark GAMA interface; replace it with current light-theme captures. SHA-256: 70B33A5BD24682C3EFA60C96BD2A752AE6E5D08234DFD21A5FB8AE1563D99FEE. |
+| `resources/images/general/welcome_page_modeling_simulation_perspective.png` | 1868x578 | delete | - | Unreferenced. Home.md now uses the shared current Predator–Prey experiment image; the obsolete Welcome-page composite is not part of the current documentation. SHA-256: 70B33A5BD24682C3EFA60C96BD2A752AE6E5D08234DFD21A5FB8AE1563D99FEE. |
 | `resources/images/graphicalEditor/Frame_Aspect_layer.png` | 740x390 | unchecked | - |  |
 | `resources/images/graphicalEditor/Frame_Experiment.png` | 743x450 | unchecked | - |  |
 | `resources/images/graphicalEditor/Frame_Speciesdef1.png` | 743x600 | unchecked | - |  |
