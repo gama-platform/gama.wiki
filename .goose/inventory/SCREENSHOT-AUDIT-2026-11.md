@@ -8,8 +8,8 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | The generated register currently has 228 referenced images: 211 `ok` and 17 `reshoot`, with none missing. It records 383 images on disk and 155 unreferenced assets; 55 are marked `delete`. Every referenced image has a current verdict. |
-| Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. The display context-menu capture needs its click location marked before it is restored to the page. |
+| Inventory | The generated register currently has 229 referenced images: 212 `ok` and 17 `reshoot`, with none missing. It records 383 images on disk and 154 unreferenced assets; 55 are marked `delete`. Every referenced image has a current verdict. There are 34 screenshot-needed markers. |
+| Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. The display context-menu route is illustrated with its click location and complete Presentation submenu. |
 | Batch-specific UI | Replace the information-bar crop with a sharper native-resolution capture; retain the full batch state and adjacent controls. |
 | Preferences | The current GAMA tabs, Advanced preferences page and reset confirmation are reviewed; Execution shows monitors enabled and Network shows the server disabled. Capture the native macOS application menu route to Settings. Keep the stored defaults; no reset is needed. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. The editor, Outline and Navigation minimap image has been recaptured in one contextual frame. |
