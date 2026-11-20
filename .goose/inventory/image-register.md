@@ -7,12 +7,12 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 231 |
 | images on disk | 383 |
-| images referenced by a page | 230 |
+| images referenced by a page | 229 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 153 |
-| SCREENSHOT NEEDED markers | 33 |
+| on disk, referenced by nothing | 154 |
+| SCREENSHOT NEEDED markers | 34 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 130 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 131 |
 | examined by a human or an agent | 304 |
 | still unchecked | 79 |
 
@@ -49,6 +49,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
+- `resources/images/manipulateOSMDatas/07_select_buildings_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:42)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -153,6 +154,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/trouble_menu_about_gama.png`
 - `resources/images/introduction/youtubeVideo1.jpg`
 - `resources/images/introduction/youtubeVideo2.jpg`
+- `resources/images/manipulateOSMDatas/07_select_buildings.png`
 - `resources/images/recipes/BENactivity2019.png`
 - `resources/images/recipes/BENcognitiveengine.png`
 - `resources/images/recipes/gitWithGama/AddIgnoreCommit.png`
@@ -392,7 +394,7 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png` | 1915x978 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | Sharp capture, but it exposes a machine-specific workspace path; replace with a generic project path. |
 | `resources/images/manipulateOSMDatas/05_open_attributes.png` | 1917x961 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
-| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
+| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | reshoot | - | The displayed `"building" = 'yes'` expression no longer matches the documented `"building" IS NOT NULL` filter. |
 | `resources/images/manipulateOSMDatas/08_save_selected_features.png` | 1918x967 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Matches the documented content. |
 | `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The field setup text is visibly blurred at native size; replace with a sharp capture. |

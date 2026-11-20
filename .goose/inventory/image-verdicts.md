@@ -171,7 +171,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | reshoot | Sharp capture, but it exposes a machine-specific workspace path; replace with a generic project path. |
 | resources/images/manipulateOSMDatas/05_open_attributes.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/06_check_existing_fields.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/07_select_buildings.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/07_select_buildings.png | reshoot | The displayed `"building" = 'yes'` expression no longer matches the documented `"building" IS NOT NULL` filter. |
 | resources/images/manipulateOSMDatas/08_save_selected_features.png | ok | Matches the documented content. |
 | resources/images/manipulateOSMDatas/09_field_calculator.png | reshoot | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/10_creating_attribute_1.png | reshoot | The field setup text is visibly blurred at native size; replace with a sharp capture. |
