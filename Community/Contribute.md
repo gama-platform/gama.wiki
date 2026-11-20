@@ -16,7 +16,13 @@ The [GAMA source repository](https://github.com/gama-platform/gama) contains the
 
 ## Share a model
 
-The [model library](https://github.com/gama-platform/gama/tree/main/gama.library/models) contains example models. To propose a model or ask where it belongs, use [GitHub Discussions](https://github.com/gama-platform/gama/discussions). Keep the model, its required data and imported files together, and include the information needed to run it.
+The [GAMA model registry](https://github.com/gama-platform/gama.models) makes community models discoverable. Submit a project ZIP, an editable `.gamp` project archive or a playable `.gamx` model:
+
+1. Put the file at a direct, permanent download URL. A GitHub release asset, Zenodo or OSF can provide a stable link; a branch archive or preview page can change or fail to download directly.
+2. Fill in the [Share a GAMA model form](https://github.com/gama-platform/gama.models/issues/new?template=submit-model.yml) with the file URL, version, licence and model information. See the registry's [contribution guide](https://github.com/gama-platform/gama.models/blob/main/CONTRIBUTING.md) for the full requirements.
+3. The registry checks the archive and compiles every `.gaml` file with the selected GAMA version. If it passes, a pull request is opened for maintainer review. Compilation does not run the simulation, so include instructions and data needed to reproduce the model.
+
+The archive types serve different purposes: `.gamp` is for importing and editing a project, while `.gamx` is for launching a playable model. The [model export guide](ExportingProjectsAsSimulationLaunchers) explains how to create them and how recipients open them.
 
 ## Contact the community
 
