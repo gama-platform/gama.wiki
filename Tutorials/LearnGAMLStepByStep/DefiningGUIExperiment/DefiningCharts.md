@@ -60,7 +60,7 @@ The `datalist` statement is used to write several `data` statements in one state
 ```
 display my_display2 title: "my_display2" {
     chart "my_chart2" kind: pie {
-	datalist ["numberA","numberB"] value:  [numberA,numberB] color: [#red,#blue] ;
+    datalist legend: ["numberA", "numberB"] value: [numberA, numberB] color: [#red, #blue];
     }
 }
 ```
