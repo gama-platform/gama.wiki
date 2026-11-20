@@ -7,7 +7,9 @@ All the files related to this tutorial (images and models) are available in the 
 ## Model Overview
 The final model includes prey, predator and vegetation-cell agents. Prey consume food from their current cell, and predators consume prey in their current cell. Agents lose energy, may die when it reaches zero, and may reproduce under the model’s energy and probability conditions. Vegetation cells replenish food at each simulation step. The earlier steps introduce these features incrementally.
 
-![Tutorial models Predator-Prey.](resources/images/tutorials/predator_prey.png)
+![Predator–Prey experiment with parameter controls, two spatial displays, population counts and energy distributions.](resources/images/tutorials/predator_prey.png)
+
+*The final model after 10 cycles, with both populations and their charts visible.*
 
 ## Step List
 

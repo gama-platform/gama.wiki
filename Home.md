@@ -28,7 +28,7 @@ GAMA supports 3D displays for visualizing spatial simulations. A rich set of ins
 
 During simulations, interactive features can be made available to [inspect the population of agents](InspectorsAndMonitors), define [user-controlled action panels, or interactions with the displays](DefiningUserInteraction) and external devices. GAMA also includes specific modules and plugins to handle the interactivity with the users through networks, handhelds, and other remote devices.
 
-![GAMA experiment perspective with its parameters, two spatial displays, population chart, and energy distributions](resources/images/general/welcome_page_modeling_simulation_perspective.png)
+![GAMA experiment perspective with its parameters, two spatial displays, population chart, and energy distributions](resources/images/tutorials/predator_prey.png)
 
 *The Predator–Prey tutorial after 10 cycles, with both populations and their charts visible.*
 
