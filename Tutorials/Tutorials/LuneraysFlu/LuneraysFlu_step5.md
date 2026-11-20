@@ -6,11 +6,7 @@ This step adds a 3D view to the Luneray model. Roads are drawn as lines, buildin
 
 ## Draw roads and buildings in 3D
 
-The road aspect draws a line through the geometry's points. The building aspect extrudes its shape and uses separate roof and wall textures.
-
-![Road lines between 3D buildings in the Luneray model.](resources/images/tutorials/roads_display.png)
-
-![Textured, extruded buildings in the Luneray model.](resources/images/tutorials/buildings_display.png)
+The road aspect draws a line through the geometry's points. The building aspect extrudes its shape and uses separate roof and wall textures. The view above shows both layers in the same 3D scene.
 
 ```gaml
 species road {
