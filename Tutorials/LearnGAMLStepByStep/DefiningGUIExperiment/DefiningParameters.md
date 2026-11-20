@@ -50,7 +50,7 @@ experiment MyExperiment mode: gui {
 }
 ```
 
-![The Parameter view with several categories.](resources/images/definingGUIExperiment/parameters_3_category.png)
+<!-- SCREENSHOT NEEDED: Capture this model's parameter controls in the current GAMA light interface, showing Category 1 and Category 2 and all three declared parameters. -->
 
 Use `among:` to list the accepted values, or use `min:`, `max:` and `step:` to define a numeric range for the parameter.
 
