@@ -17,4 +17,4 @@ Review every referenced screenshot against its page, at native resolution and re
 | Development | Capture procedures in a matching Eclipse installation; 16 screenshot markers remain across release, plug-in, installation, Java API, skill and type pages. |
 | Other pages | One local-history illustration remains in the editor page. Two graphical-editor markers are deferred because that plug-in is not installed. |
 
-There are 20 screenshot-needed markers across 8 pages. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
+There are 19 screenshot-needed markers across 8 pages: 16 for development workflows, two deferred Graphical Editor captures, and one local-history illustration. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
