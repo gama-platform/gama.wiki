@@ -8,7 +8,7 @@ The **Navigator** lists projects and models in the current workspace, along with
 
 Projects and models are drawn with their category icon over which a small coloured circle reports the highest severity of the problems recorded on the resource: a **green** circle means it was validated without error nor warning (informational markers do not change the colour), an **orange** one means it carries at least one **warning**, and a **red** one means it contains **compilation errors**. A closed project carries a grey circle, and a model whose live validation has been switched off carries a "paused" one. Categories summarise the state of their content with the same circles, which is why the Tests category shows an orange circle and the mention "not yet run" until its tests have been run at least once (see [ValidationOfModels](ValidationOfModels)).
 
-<!-- SCREENSHOT NEEDED: Save as `resources/images/workspaceProjectsAndModels/navigator_validation_status_current.png`. Show the current Navigator with a neutral valid project and a model carrying a visible compilation error. Keep the project/model names and status icons readable, and crop at the GAMA pane boundary. -->
+![The Navigator shows a valid project with a green status and a project with compilation errors in red; the open model shows the error markers.](resources/images/workspaceProjectsAndModels/navigator_validation_status_current.png)
 
 ## The Different Categories of Models
 

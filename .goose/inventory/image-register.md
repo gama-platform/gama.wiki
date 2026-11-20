@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 319 |
-| images referenced by a page | 232 |
+| images on disk | 320 |
+| images referenced by a page | 233 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 87 |
-| SCREENSHOT NEEDED markers | 29 |
+| SCREENSHOT NEEDED markers | 28 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 135 |
-| examined by a human or an agent | 241 |
+| examined by a human or an agent | 242 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -37,7 +37,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
-- `Save`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
 - `Save`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
@@ -464,3 +463,4 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 615x170 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 Windows light UI. The Boids project row that opens the context menu and the complete Clean and update workspace... command remain visible together. The native 615x170 crop removes the yellow display rim, title bar and unrelated panes. SHA-256: 18bd4ca51146150a9a072ca220502029973edb6b844eea2f640da6ec09954598. |
 | `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 640x850 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light UI shows the project hierarchy and model files in the Navigator. The 640×850 crop includes the view title, search field and surrounding category tree, with no user-created fixture names or OS chrome. SHA-256: 4FD5788E91EC633117E4445924163D211BFA72457AE4B5C919331CF2F78E9DA7. |
 | `resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png` | 640x890 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash dfb152c57af1edec89b60e45478959f8e9c4f9394de701b89921c42b777d9774. The replacement is a native 640x890 crop from GAMA 2026-11 on Windows. Navigator, project, model and expanded Uses node remain visible with the four valid resource paths; no callout or edge artifact. |
+| `resources/images/workspaceProjectsAndModels/navigator_validation_status_current.png` | 1200x349 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 Windows light interface. The Navigator contrasts a green valid project with a red project containing a model whose compilation errors are visible in the editor. The crop retains the Navigator and relevant code without OS chrome, yellow rim or added background. SHA-256: 7BCBA4292B50E5E35E4B84E28038D7059C743417A515BEEA24267602413934DD. |
