@@ -553,7 +553,7 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/predator_prey_raster_map.png` | 50x50 | ok | Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md | The linked 50×50 raster is the model input file referenced in the tutorial code; its preview is small by design and opens the complete source image. SHA-256: 03AAE72D99B48984779B6AAB05669D946C0F4A2CCE1A83E5B78FD51D97BE8D79. |
 | `resources/images/tutorials/predator_prey_sheep.png` | 31x25 | unchecked | - |  |
 | `resources/images/tutorials/predator_prey_wolf.png` | 34x49 | unchecked | - |  |
-| `resources/images/tutorials/road_traffic.png` | 1784x1304 | ok | Tutorials/Tutorials/RoadTrafficModel.md | Current light GAMA capture shows the city model with agents, a short road-status chart history, and the people-objectives pie chart. Cropped to the model and result views; no unrelated Parameters or Console panes, yellow rim, or black padding. SHA-256: 58BD23CD6CEF000D333ECA6CB3DD10562DA1C26D31E1340937BA30F9E434C661. |
+| `resources/images/tutorials/road_traffic.png` | 895x1150 | ok | Tutorials/Tutorials/RoadTrafficModel.md | The crop isolates the city display; roads, buildings and agent positions remain visible at native resolution. Chart panes are excluded. No unrelated desktop content, yellow rim, or added padding. SHA-256: 7C10C339728AE5A106AA1B69B700F1F6181499814CA55094ED044AF1FCAC7A01. |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png` | 1256x486 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_clone_confirm_new.png` | 1256x506 | unchecked | - |  |
 | `resources/images/workspaceProjectsAndModels/changews_close_error_same.png` | 1256x486 | unchecked | - |  |
