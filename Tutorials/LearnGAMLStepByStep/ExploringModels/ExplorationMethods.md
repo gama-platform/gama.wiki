@@ -231,7 +231,7 @@ The [Calibration model](https://github.com/gama-platform/gama/blob/main/gama.ext
 
 ### Hill Climbing: `hill_climbing`
 
-Hill Climbing starts from an initial parameter set and evaluates parameter sets in its one-variable neighborhood. The source declares `iter_max` as a limit on moves, with each move testing the neighborhood; the number of runs per move depends on the number of explored parameters. In the [current implementation](https://github.com/gama-platform/gama/blob/main/gama.extension.batch/src/gama/extension/batch/optimization/HillClimbing.java), the non-grouped search path does not select the next solution using the evaluated fitness values, so validate its calibration result before relying on it.
+Hill Climbing starts from an initial parameter set and evaluates the neighboring sets formed by changing one explored parameter. It keeps the best fitness found and moves to that parameter set when it improves the current solution. The search stops when no neighbor improves the current solution, no neighbors remain, or the optional `iter_max` move limit is reached. It returns the best solution found, not a guarantee of a global optimum.
 
 - `iter_max` sets the maximum number of moves; it is optional.
 - `init_solution` optionally sets the starting values as a map, for example `map(["infection_rate"::0.2, "dying_proba"::0.05])`.

@@ -89,7 +89,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 67 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md` | page | 2 | 0 | 0 | - | partiel |
 | 68 | `Tutorials/LearnGAMLStepByStep/ExploringModels.md` | page | 0 | 0 | 0 | - | fait |
 | 69 | `Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md` | page | 1 | 0 | 0 | - | partiel |
-| 70 | `Tutorials/LearnGAMLStepByStep/ExploringModels/ExplorationMethods.md` | page | 0 | 0 | 0 | analysis method facets and optimization options checked against Java implementations; Hill Climbing candidate selection requires runtime confirmation | partiel |
+| 70 | `Tutorials/LearnGAMLStepByStep/ExploringModels/ExplorationMethods.md` | page | 0 | 0 | 0 | Analysis and optimization facets checked against Java; Hill Climbing's fitness updates and stopping behavior match its source implementation. Runtime results remain unverified. | partiel |
 | 71 | `Tutorials/LearnGAMLStepByStep/ExploringModels/RunSeveralSimulations.md` | page | 1 | 0 | 0 | - | fait |
 | 72 | `Tutorials/LearnGAMLStepByStep/Introduction.md` | page | 0 | 0 | 0 | - | partiel |
 | 73 | `Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies.md` | page | 0 | 0 | 0 | - | fait |
@@ -195,7 +195,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 172 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
 | 173 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
 | 174 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | fait |
-| 175 | `WikiOnly/OlderVersions.md` | page | 14 | 0 | 0 | Review historical splash image quality | partiel |
+| 175 | `WikiOnly/OlderVersions.md` | page | 14 | 0 | 0 | Historical splash images match their release entries; vintage marks are part of the original artwork. | fait |
 | 176 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | fait |
 | 177 | `WikiOnly/OperatorsAA.md` | generee | 0 | 0 | 0 | - | a faire |
 | 178 | `WikiOnly/OperatorsBC.md` | generee | 0 | 0 | 0 | - | a faire |
