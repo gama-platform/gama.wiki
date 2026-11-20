@@ -12,17 +12,15 @@ The toolbar's previous and next edit-location buttons move through the editor's 
 
 Choose **Show outline** from **Editor options** to open the Outline view. It lists model sections and lets you navigate to a section. The Outline view is also available from **Views > Show View...**.
 
-![The GAMA modeling window with a GAML model open, the Navigator and editor Outline visible side by side, and the Navigation minimap below the Outline.](resources/images/editingModels/editor_outline_minimap_current.png)
-
 ## Editor options
 
 The **Editor options** button is at the right of the GAML editor toolbar. Its **Presentation** submenu includes zoom controls, editor layout commands, line numbers, code folding, word wrap, the markers overview, inline markers and the experiment display option. The main menu also provides commands to show or hide the Outline, Navigation, versions and dependencies views when available.
 
 ![The GAML editor's Presentation submenu is open beside the Editor options menu and toolbar.](resources/images/editingModels/editor_options_presentation.png)
 
-The **Navigation** view is the editor minimap. Open it with **Show minimap** in **Editor options**, or from **Views > Show View...**.
+The **Navigation** view is the editor minimap. Open it with **Show minimap** in **Editor options**, or from **Views > Show View...**. The image shows the Outline and Navigation views open together: the Outline lists model elements, while the minimap shows the source layout and the portion currently in view.
 
-![The Navigation minimap shows a scaled overview of the active GAML source beside the editor and Navigator.](resources/images/editingModels/editor_outline_minimap_current.png)
+![The Outline lists the active model's elements above the Navigation minimap, beside the GAML editor.](resources/images/editingModels/editor_outline_minimap_current.png)
 
 ## Editing commands
 
