@@ -16,7 +16,7 @@ The batch counts two things, and each part of the interface names them its own w
 
 Whether a simulation is kept for later inspection is the `keep_simulations:` facet that decides it; the `many_not_kept` experiment of `Tests/Batch Tests/Batch Regression.gaml` runs a hundred short simulations with `keep_simulations: false` and `parallel: 4` precisely to check that discarding them does not stall the batch, which makes it the quickest experiment to watch the interface with.
 
-![The information bar of a running batch, teal, with the pause, step and delay controls beside it and the synchronize, reload and close buttons at the right.](resources/images/runningExperiments/batch_Information_bar.png)
+<!-- SCREENSHOT NEEDED: Capture the batch information bar and its adjacent controls at native high resolution so the text is sharp and fully legible. Save as resources/images/runningExperiments/batch_Information_bar.png. -->
 
 ## Status field
 

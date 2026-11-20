@@ -53,7 +53,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
 | 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | - | fait |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
-| 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | - | fait |
+| 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 3 | 1 | 0 | batch information bar image needs a sharper current capture | partiel |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
 | 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | - | fait |
 | 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 3 | 0 | 0 | - | fait |
@@ -182,10 +182,6 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 160 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 161 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step6.md` | page | 0 | 0 | 0 | - | fait |
 | 162 | `Tutorials/Tutorials/RoadTrafficModel/RoadTrafficModel_step7.md` | page | 0 | 0 | 0 | - | fait |
-| 163 | `Tutorials/Tutorials/ThreeD.md` | page | 0 | 0 | 0 | - | fait |
-| 164 | `Tutorials/Tutorials/ThreeD/ThreeD_step1.md` | page | 1 | 0 | 0 | - | fait |
-| 165 | `Tutorials/Tutorials/ThreeD/ThreeD_step2.md` | page | 1 | 0 | 0 | - | fait |
-| 166 | `Tutorials/Tutorials/ThreeD/ThreeD_step3.md` | page | 1 | 0 | 0 | - | fait |
 | | **WikiOnly** | | | | | | |
 | 167 | `WikiOnly/DevelopingExtensions.md` | page | 1 | 0 | 0 | - | fait |
 | 168 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | fait |
