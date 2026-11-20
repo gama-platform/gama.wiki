@@ -1,7 +1,7 @@
 [//]: # (startConcept|defining_charts)
 # Defining Charts
 
-To visualize results and make analysis about your model, you will certainly have to use charts. You can define several types of charts in GAML among histograms, pie, series, radar, heatmap... For each type, you will have to determine the data you want to highlight.
+Charts help visualize model results and compare values. GAML provides several kinds of charts, including histograms, pie charts, series, radar charts, heatmaps and box-and-whisker plots. Choose the kind and data that match the question you want to answer.
 
 ## Define a chart
 
@@ -19,7 +19,7 @@ experiment my_experiment mode: gui {
 }
 ```
 
-`chart` can be configured by setting by facets: in particular the labels in x and y-axis can be set (`x_serie_labels`, `y_serie_labels`), axes colors (`axes`), a third axis can be added...
+Configure a chart with facets such as `x_serie_labels` and `y_serie_labels` for axis labels, `axes` for axis colour, and additional facets for ranges, layout and style.
 
 After declaring your chart, you have to define the data you want to display in your chart.
 
@@ -30,7 +30,7 @@ Data can be specified with:
 * several [`data` statements](Statements#data) to specify each series.
 * one [`datalist` statement](Statements#datalist) to give a list of series. It can be useful if the number of series is unknown, variable or too high.
 
-The `data` statement is used to specify which expression will be displayed. You have to give your data a name (that will be displayed in your chart), the value of the expression you want to follow (using the `value` facet). You can add some optional facets such as `color` to specify the color of your data.
+Use `data` to define one series: give it a legend, set its value with the `value` facet, and optionally set facets such as `color`.
 
 ``` 
 global {
@@ -55,7 +55,7 @@ The screenshot below is a separate two-slice pie chart; it illustrates the chart
 
 ![A two-slice pie chart.](resources/images/definingGUIExperiment/charts_pie.png)
 
-The `datalist` statement is used to write several `data` statements in one statement.  Instead of giving simple values, `datalist` is expecting value lists. The previous chart is thus equivalent to the following one using the `datalist` statement:
+The `datalist` statement defines several series at once. Its `legend`, `value` and optional facets take lists, with corresponding entries describing each series. The pie chart above can therefore be written with `datalist` as follows. This excerpt belongs inside an experiment output block:
 
 ```
 display my_display2 title: "my_display2" {
@@ -119,7 +119,7 @@ It has already been illustrated above.
 
 ### `series`
 
-The `series` chart is perhaps the most basic plot: it displays each data series over time (simulation step), with time on the x-axis and the value on the y-axis. The previously defined `pie` chart can be displayed as a series by changing its `kind` to `series`.
+The `series` chart plots values over simulation steps, with time on the x-axis. The earlier pie-chart example can be displayed as a series by changing its `kind` to `series`.
 
 ``` 
 global {
@@ -142,7 +142,7 @@ experiment my_experiment mode: gui {
 
 ### `histogram`
 
-The `histogram` charts represent with bars the value of several data series. The previous example can be displayed with a `histogram` chart.
+A `histogram` chart displays values as bars. The previous example can be displayed with a `histogram` chart.
 
 The screenshot below shows a histogram of X positions, as a separate example from the age-distribution model that follows.
 
@@ -182,7 +182,7 @@ The `reverse_axis: true` facet reverses the X and Y axes, for example to display
 
 ### `xy`
 
-The `xy` displays are used when we want to display a value in function of another one (instead of plotting a value in function of the time): in this case, the x-axis does not represent the time in general. It can be used for example to plot a phase portrait, e.g. in the Lotka-Volterra model (prey-predator model) in which we want to plot the number of preys according to the number of predators. The code for the chart is then:
+An `xy` chart plots one value against another; its x-axis is not implicitly the simulation time. It can show a phase portrait, such as prey count against predator count in a Lotka–Volterra model. This excerpt belongs inside an experiment output block:
 
 ```
 display PhasePortrait  {																		 
@@ -196,7 +196,7 @@ display PhasePortrait  {
 
 ### `radar`
 
-A `radar` chart displays the evolution of expression over time in a kind of circular representation: the radar representation. If reuse the example describes previously and used in the previous types of charts, we get the following adapted model:
+A `radar` chart displays values around a circular axis. This example accumulates two values at each simulation step:
 
 ```
 global {
@@ -221,7 +221,7 @@ experiment my_experiment mode: gui {
 
 ### `heatmap`
 
-The heatmap in GAMA is close to a stack of histograms charts (allowing to keep a view of the evolution of values over time), representing the height of the bars by color in a gradient.
+In a heatmap, the colour of each cell represents a value. With a distribution across the x-axis, successive simulation steps form rows that show how the distribution changes over time.
 
 Let consider the model of a human population characterized by their age. We had a population dynamic: at each step, their age is incremented by 1. They also have a probability to die at each step (that increases with their age). When an agent dies, it creates a new agent with an age equals to 0.
 
@@ -269,7 +269,7 @@ experiment my_experiment mode: gui {
 }
 ```
 
-This displays the age distribution with a histogram and keeps a record of how that distribution changes over time in the heatmap. In the heatmap, the left Y-axis represents the time (the simulation step number); as a consequence 1 line represents the state at 1 simulation step. The x-axis represents the various ranges of the distribution (same meaning as for histograms). The right Y-axis shows the meaning of the color gradient.
+The first display shows the age distribution as a histogram. The heatmap records that distribution at each simulation step: its rows represent steps, its x-axis represents the age ranges, and its colour scale represents the count in each range.
 
 <!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_heatmap_current.png — Capture the histogram and heatmap after a short run of this model. Show the age ranges, time axis and colour scale clearly. -->
 
@@ -309,7 +309,7 @@ experiment AgeAndWeight mode: gui {
 
 The `box_whisker` chart represents a distribution with its mean, median, first and third quartiles, and minimum and maximum. The box spans the first to third quartiles; the whiskers show the minimum and maximum.
 
-For example, let consider again a population of agents representing human beings with an `age` attribute (with an aging mechanism). The following model illustrates the plot of the age distribution over the population.
+For example, this model plots the age distribution of a population as a box-and-whisker chart.
 
 ```
 model NewModel
@@ -355,15 +355,15 @@ experiment my_experiment mode: gui {
 
 <!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_box_whisker_current.png — Capture this box-and-whisker example with the complete chart title and y-axis visible. Verify that the whiskers stay within the documented age bounds. -->
 
-Note that the facet `series_label_position` (with `yaxis` value) int the `chart` statement is used to display the serie label ("age") on the y axis. With more series, we can display the labels as a legend (with the 'legend' value).
+The `series_label_position: yaxis` facet places the series label (`age`) on the y-axis. Use `series_label_position: legend` to display series labels in a legend.
 
 ## Other charts possibilities
 
-The `chart`, `data` and `datalist` come with a huge number of additional facets, allowing you to design advanced result display. We can mention here some of them.
+The `chart`, `data` and `datalist` statements provide additional facets for configuring chart layout and appearance. The examples below show a few of them.
 
 ### Error values
 
-Just as a box plot, drawing error values around a value, allows the user to visually identify a value (e.g. a mean value) and the distribution of this value around it. The `y_err_values` facet of `data` can be used to show in the data plot and a range around it (e.g. the min and max value of an expression in the agent population).
+Error bars show a value together with a range around it. The `y_err_values` facet of `data` supplies the lower and upper endpoints for each plotted value.
 
 In this example, the chart plots the average age and uses the population minimum and maximum as the lower and upper error-bar endpoints. Each pair in `y_err_values` is one low/high endpoint pair for a data series.
 ```
