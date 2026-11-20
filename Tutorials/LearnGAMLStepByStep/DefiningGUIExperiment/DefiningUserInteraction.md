@@ -24,7 +24,7 @@ global {
 species my_species {
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
 	output {
 		display my_display {
 			species my_species;
@@ -37,7 +37,7 @@ experiment my_experiment type: gui {
 ## Define User command
 
 [//]: # (keyword|statement_user_command)
-Anywhere in the `global` block, in a species or in a GUI `experiment`, a `user_command` statement declares a command the user can run from the interface. It either calls an existing action (with or without arguments) or is followed by a block describing what to do when the command is run. Its syntax can be:
+Anywhere in the `global` block, in a species or in a GUI `experiment`, a `user_command` statement declares a command the user can run from the interface. It either calls an existing action (with or without arguments) or is followed by a block describing what to do when the command is run. For a command declared directly in an experiment, `of:` selects whether it belongs to the current simulation (the default) or the experiment controller. Its syntax can be:
 
 ```
 user_command cmd_name action: action_without_arg_name;
@@ -65,7 +65,7 @@ The name of the command is what appears on the button or in the pop-up menu: it 
 
 ### Defining User command in GUI Experiment scope
 
-A user command can be declared directly inside the `experiment` block. The command is then available through the experiment interface; its exact presentation depends on where it is declared and the current interface.
+A user command can be declared directly inside the `experiment` block. By default, it targets the current simulation. Use `of: experiment` when the command should call experiment actions or update experiment attributes. The selected owner also determines how names in the command body and its `action:`, `with:`, `when:`, `color:` and `continue:` facets are resolved; there is no implicit fallback to the other owner. A simulation-owned command applies to the selected simulation, not to every simulation managed by the experiment. To affect all of them, iterate over `simulations` explicitly.
 
 ```
 model quick_user_command_model
@@ -82,7 +82,7 @@ species my_species {
 	}
 }
 
-experiment expe type: gui {
+experiment expe mode: gui {
 	user_command cmd_inside_experiment action: createAgent;
 	output {
 		display my_display {
@@ -114,7 +114,7 @@ species my_species {
 	}
 }
 
-experiment expe type: gui {
+experiment expe mode: gui {
 	output {
 		display my_display {
 			species my_species aspect: base;
@@ -146,7 +146,7 @@ species my_species {
 	}
 }
 
-experiment expe type: gui {
+experiment expe mode: gui {
 	output {
 		display my_display {
 			species my_species aspect: base;

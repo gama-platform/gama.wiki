@@ -102,14 +102,14 @@ init {
 ```
 
 ### experiment
-An `experiment` block defines how a model can be simulated (executed). Several experiments can be defined for a given model. They are defined using : `experiment exp_name type: gui/batch { [input] [output]}`
+An `experiment` block defines how a model can be simulated (executed). Several experiments can be defined for a given model. They are defined using : `experiment exp_name mode: gui/batch { [input] [output]}`
 
 * `gui`: experiment with a graphical interface, which displays its input parameters and outputs.
 * `batch`: Allows to set up a series of simulations (w/o graphical interface).
 
 In our model, we define a gui experiment called `prey_predator` :
 ```
-experiment prey_predator type: gui {
+experiment prey_predator mode: gui {
 }
 ```
 
@@ -132,7 +132,7 @@ Note that the init, min and max values can be defined in the global variable def
 
 In the experiment, the definition of a parameter from the global variable `nb_preys_init`:
 ```
-experiment prey_predator type: gui {
+experiment prey_predator mode: gui {
     parameter "Initial number of preys: " var: nb_preys_init min: 1 max: 1000 category: "Prey" ;
 }
 ```

@@ -57,7 +57,7 @@ A `grid` in GAMA is a special type of species where each cell is an agent. We de
 
 The `experiment` block defines how to run and visualize the simulation.
 
-- `type: gui`: A graphical experiment with a user interface.
+- `mode: gui`: A graphical experiment with a user interface.
 - `grid ... border: #lightgray`: Displays the grid cells.
 - `graphics "food" { ... } `: A graphics layer to draw objects manually. We ask every food cell to draw a circle at its location.
 
@@ -106,7 +106,7 @@ grid world_cell width: 10 height: 10 neighbors: 4 {
 	rgb color <- #white update: is_obstacle ? rgb(60, 60, 60) : #white;
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	output {
 		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;

@@ -8,7 +8,7 @@ To visualize results and make analysis about your model, you will certainly have
 To define a chart, use the [`chart` statement](Statements#chart) inside a display. Give the chart a name and select its kind with the `kind` facet. Available kinds include `histogram`, `pie`, `series`, `scatter`, `xy`, `radar`, `heatmap` and `box_whisker`. The older `type` facet is deprecated.
 
 ```
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     output {
 	display my_display title: "my_display" {
 	    chart "my_chart" kind:pie {
@@ -38,7 +38,7 @@ global {
     int numberB <- 10000 update: numberB-1000;
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
    float minimum_cycle_duration <- 0.1;
    output {
 	display my_display title: "my_display" {
@@ -89,7 +89,7 @@ species people {
 	}
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
     	display my_display title: "my_display" {
@@ -125,7 +125,7 @@ global {
     int numberB <- 10000 update: numberB-1000;
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
      float minimum_cycle_duration <- 0.1;
      output {
 	display my_display title: "my_display" {
@@ -161,7 +161,7 @@ species people {
     float age <- gauss(40.0, 15.0);
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
         display my_display title: "my_display" {
@@ -202,7 +202,7 @@ global {
     int numberB <- 10000 update: numberB-1000;
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display my_display title: "my_display" {
@@ -248,7 +248,7 @@ species people {
     }
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     output {
 	display my_display title: "my_display" {
 	    chart "my_chart" kind: histogram {
@@ -278,7 +278,7 @@ The scatter chart allows us to represent in a 2D space the "spatial distribution
 Here is an example of a chart of type `scatter` on the previous model example:
 
 ```
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     output {
 	display my_display title: "my_display" {
 	    chart "my_chart" kind: scatter {
@@ -320,7 +320,7 @@ species people {
 	}
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display chart_age title: "chart age" {
@@ -353,7 +353,7 @@ Just as a box plot, drawing error values around a value, allows the user to visu
 
 In this example, we plot the average age of agents in the population, with the minimum and maximum value. Here is only the experiment code related to the model shown in [the previous parts](#heatmap).
 ```
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
 	display my_display title: "my_display" {

@@ -40,7 +40,7 @@ species prey {
 The display draws the vegetation cells first, then prey agents above them.
 
 ```gaml
-experiment prey_predator type: gui {
+experiment prey_predator mode: gui {
 	parameter "Initial number of preys: " var: nb_preys_init min: 1 max: 1000 category: "Prey";
 
 	output {

@@ -30,7 +30,7 @@ global skills: [RSkill] {
     }
 }
 
-experiment main type: gui {}
+experiment main mode: gui {}
 ```
 
 The extension also provides `R_eval_script` to source a script file, `to_R_data` to convert GAMA values for R, and `to_R_dataframe` to convert a species population to an R data frame. See the extension's [example models](https://github.com/gama-platform/gama.experimental/tree/GAMA_2024-06/gama.experimental.rjava/models) for complete examples.

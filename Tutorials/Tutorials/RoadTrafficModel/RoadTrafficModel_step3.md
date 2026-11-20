@@ -64,7 +64,7 @@ species people skills: [moving] {
 The experiment exposes the population size, work-hour ranges and speed ranges as adjustable parameters. Their defaults and limits are defined in the complete model.
 
 ```gaml
-experiment road_traffic type: gui {
+experiment road_traffic mode: gui {
 	parameter "Number of people agents" var: nb_people category: "People";
 	parameter "Earliest hour to start work" var: min_work_start category: "People" min: 2 max: 8 unit: "h";
 	parameter "Latest hour to start work" var: max_work_start category: "People" min: 8 max: 12 unit: "h";

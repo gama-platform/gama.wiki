@@ -66,7 +66,7 @@ The **`color`** built-in variable is used by the optimized grid display. Indeed,
 Here an example of the display of a grid species named **cell** with black border.
 
 ```
-experiment main_xp type: gui{
+experiment main_xp mode: gui{
     output {
 	display map {
 	    grid cell border: #black ;
@@ -149,9 +149,9 @@ grid cell width: 10 height: 10 neighbors: 4 { }
 You can easily display your grid in your experiment as followed:
 
 ```
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-        display MyDisplay type: 3d {
+        display MyDisplay renderer: 3d {
             grid MyGrid;
         }
     }
@@ -161,7 +161,7 @@ experiment MyExperiment type: gui {
 The grid will be displayed, using the color you defined for each cell (with the `color` built-in attribute). You can also show the border of each cell by using the facet `border` and choosing a color:
 
 ```
-display MyDisplay type: 3d {
+display MyDisplay renderer: 3d {
     grid MyGrid border: #black;
 }
 ```
@@ -178,9 +178,9 @@ grid MyGrid {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-        display MyDisplay type: 3d {
+        display MyDisplay renderer: 3d {
             species MyGrid aspect: firstAspect;
         }
     }
@@ -252,7 +252,7 @@ grid my_gama_grid width: 11 height: 8 {
     }
 }
 
-experiment main type: gui{
+experiment main mode: gui{
     output {
         display display_grid {
             grid my_gama_grid;
@@ -327,9 +327,9 @@ grid my_grid width:30 height:30 {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-        display MyDisplay type: 2d {
+        display MyDisplay renderer: 2d {
             grid my_grid border: #black;
             species my_species aspect: default; 
         }

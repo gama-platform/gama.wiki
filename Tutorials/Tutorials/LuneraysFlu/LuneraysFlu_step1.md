@@ -56,7 +56,7 @@ global {
 The experiment lets the user set the initial number of infected people and displays each agent with its `circle` aspect.
 
 ```gaml
-experiment main type: gui {
+experiment main mode: gui {
 	parameter "Nb people infected at init" var: nb_infected_init min: 1 max: 2147;
 
 	output {

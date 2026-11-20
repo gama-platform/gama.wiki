@@ -328,7 +328,7 @@ Note that in OpenGL (3D) and Java2D (2D), the two rendering subsystems used in G
 In OpenGL display, it is possible to specify that it is not necessary to refresh a layer with the facet **`refresh`**. If in a species, the properties used for visualization (location, shape or color) are never modified, you can set **`refresh`** to false. Example:
 
 ```gaml
-display city_display_opengl type: 3d{
+display city_display_opengl renderer: 3d{
      species building aspect: base refresh: false;
      species road aspect: base refresh: false;
      species people aspect: base;

@@ -58,7 +58,7 @@ species point_agent {
     }
 }
 
-experiment connect_the_neighbors type: gui {
+experiment connect_the_neighbors mode: gui {
     output {
         display network {
             species point_agent aspect: default;

@@ -209,7 +209,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	parameter "Max steps per episode" var: max_steps_per_episode min: 50 max: 1000 category: "Simulation";
 	
 	output {

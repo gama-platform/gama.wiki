@@ -71,9 +71,9 @@ species people skills: [moving] {
 The `view3D` declaration adds the georeferenced town image as a static picture layer. Buildings and roads use their 3D aspects; the people layer refreshes with the simulation.
 
 ```gaml
-experiment main type: gui {
+experiment main mode: gui {
 	output {
-		display view3D type: 3d antialias: false {
+		display view3D renderer: 3d antialias: false {
 			light #ambient intensity: 80;
 			picture "../includes/luneray.jpg" refresh: false;
 		species building aspect: geom3D refresh: false;

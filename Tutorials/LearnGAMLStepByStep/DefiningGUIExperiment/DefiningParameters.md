@@ -14,7 +14,7 @@ global {
     int my_integer_global_value <- 5;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "My integer global value" var:my_integer_global_value;
 }
 ```
@@ -27,7 +27,7 @@ global {
     int my_integer_global_value;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "My integer global value" var: my_integer_global_value init: 5;
 }
 ```
@@ -43,7 +43,7 @@ global {
     int attr_3 <- 5 ;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "attr 1" category: "Category 1" var: attr_1 <- 5;
     parameter "attr 2" category: "Category 1" var: attr_2 <- 5;
     parameter "attr 3" category: "Category 2" var: attr_3 init: 5;
@@ -61,7 +61,7 @@ global {
     int integer_variable <- 5;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "fruit" category:"food" var: fruit <- "none" among:["none","apple","banana"] ;
     parameter "vegetable" category:"food" var: vegetable <- "none" among:["none","cabbage","carrot"];
     parameter "integer variable" category:"other"var: integer_variable <- 5 min:0 max:100 step:5;

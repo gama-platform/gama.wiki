@@ -54,7 +54,7 @@ All shapefiles are available in the model library (under Tutorials -> Road Traff
 In the experiment section, we add three parameters to allow the user to change the shapefile used directly through the UI:
 
 ```
-experiment road_traffic type: gui {
+experiment road_traffic mode: gui {
     parameter "Shapefile for the buildings:" var: shape_file_buildings category: "GIS" ;
     parameter "Shapefile for the roads:" var: shape_file_roads category: "GIS" ;
     parameter "Shapefile for the bounds:" var: shape_file_bounds category: "GIS" ;

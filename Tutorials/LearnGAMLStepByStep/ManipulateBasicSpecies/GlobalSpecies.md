@@ -20,7 +20,7 @@ global {
 
 species walker {}
 
-experiment simple_population type: gui {}
+experiment simple_population mode: gui {}
 ```
 
 The `shape` variable defines the environment geometry. Global variables and actions can be accessed from other agents through `world`, for example `world.initial_population`. See the [built-in species reference](BuiltInSpecies) for model and simulation variables and actions.

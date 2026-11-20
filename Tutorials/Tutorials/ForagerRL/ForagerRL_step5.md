@@ -263,7 +263,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	parameter "Learning Rate (α)" var: alpha min: 0.01 max: 1.0 category: "RL";
 	parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
 	parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";

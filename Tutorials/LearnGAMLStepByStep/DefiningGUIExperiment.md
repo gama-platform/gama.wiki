@@ -9,7 +9,7 @@ When you run a simulation, an experiment can define its inputs, outputs and beha
 
 A typical GUI experiment code follows this pattern:
 ```
-experiment exp_name type: gui {
+experiment exp_name mode: gui {
     [input]
     [behaviors]
     output {
@@ -39,7 +39,7 @@ The `record:` facet records simulation states so you can step backward through a
 Inside an experiment, built-in attributes include `minimum_cycle_duration`, which sets the minimum wall-clock duration of each cycle in seconds. Its default value is `0`.
 
 ```gaml
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 2.0#s;
 }
 ```
@@ -50,7 +50,7 @@ The `simulations` attribute contains the simulations currently running in the ex
 
 Finally, in the case of a GUI experiment, the facets `autorun` and `benchmark` can be used as follows:
 ```
-experiment name type: gui autorun: true benchmark: true { }
+experiment name mode: gui autorun: true benchmark: true { }
 ```
 When `autorun` is set to `true`, the experiment starts running after launch. When `benchmark` is set to `true`, GAMA records how often statements and operators run and how long they take across the experiment's simulations. The results are saved to a CSV file in a `benchmarks` folder when the experiment closes.
 

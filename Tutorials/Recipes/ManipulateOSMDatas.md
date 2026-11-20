@@ -166,7 +166,7 @@ species Roads {
 	}
 }
 
-experiment main type: gui {
+experiment main mode: gui {
     output {
     display HowToUseOpenStreetMap type:3d {
        species Buildings aspect: basic;

@@ -224,10 +224,10 @@ global {
 	}
 }
 
-experiment Advanced_Features title: "Advanced Features" type: gui {
+experiment Advanced_Features title: "Advanced Features" mode: gui {
 	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
 	output {
-		display Nodes title: "Nodes" type: 2d {
+		display Nodes title: "Nodes" renderer: 2d {
 			species node_agent;
 		}
 	}

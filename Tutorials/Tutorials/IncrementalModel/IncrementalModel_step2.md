@@ -43,7 +43,7 @@ output {
 The chart is refreshed every 10 cycles and plots the infected and susceptible counts. `marker: false` hides point markers and `style: spline` draws smooth curves.
 
 ```gaml
-display chart refresh: every(10 #cycles) type: 3d {
+display chart refresh: every(10 #cycles) renderer: 2d {
 	chart "Disease spreading" kind: series style: spline {
 		data "susceptible" value: nb_people_not_infected color: #green marker: false;
 		data "infected" value: nb_people_infected color: #red marker: false;

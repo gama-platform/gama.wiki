@@ -266,7 +266,7 @@ global {
 	}
 }
 
-experiment Virtual_Classes title: "Virtual Classes" type: gui {}
+experiment Virtual_Classes title: "Virtual Classes" mode: gui {}
 ```
 
 ## Key Takeaways

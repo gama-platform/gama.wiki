@@ -88,7 +88,7 @@ species balloon {
     }
 }
 
-experiment growing_balloons type: gui {
+experiment growing_balloons mode: gui {
     output {
         display balloons {
             species balloon aspect: default;

@@ -20,7 +20,7 @@ global {
     }
 }
 
-experiment SaveSimulationExample type: gui {}
+experiment SaveSimulationExample mode: gui {}
 ```
 
 The file stores the simulation state at the point where the statement runs. Choose a path that the GAMA process can write to. For repeated snapshots, include a changing value such as `cycle` in the file name.
@@ -40,7 +40,7 @@ global {
     }
 }
 
-experiment RestoreSimulationExample type: gui {}
+experiment RestoreSimulationExample mode: gui {}
 ```
 
 The file path is resolved by GAMA's file system. Make the snapshot available at that path before starting the model. The [`restore` statement reference](Statements#restore) documents the other supported restore targets and syntax.
@@ -60,7 +60,7 @@ global {
     }
 }
 
-experiment RecordSimulationExample type: gui record: true {}
+experiment RecordSimulationExample mode: gui record: true {}
 ```
 
 Recording keeps previous simulation states in memory. Use the experiment's **Step back** control or the [`step_back` action](ExperimentAgent#execution-actions) to return to an earlier recorded state. Without recording, there is no history to restore. Batch experiments cannot be recorded. The [`record` experiment facet](Statements#experiment) accepts a boolean expression, so recording can also be limited to selected cycles.

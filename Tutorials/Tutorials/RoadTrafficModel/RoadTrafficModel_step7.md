@@ -26,7 +26,7 @@ global {
 ```
 
 ```gaml
-experiment road_traffic type: gui {
+experiment road_traffic mode: gui {
     parameter "Number of hours between two road repairs" var: repair_time category: "Road" unit: "h";
 }
 ```

@@ -51,7 +51,7 @@ global {
 ```
 
 ```gaml
-display map_3D type: 3d {
+display map_3D renderer: 3d {
 	light #ambient intensity: 20;
 	light #default intensity: (is_night ? 127 : 255);
 	picture "../includes/soil.jpg";

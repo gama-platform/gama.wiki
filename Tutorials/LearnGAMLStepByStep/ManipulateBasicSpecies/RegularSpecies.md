@@ -29,7 +29,7 @@ species marker {
     }
 }
 
-experiment single_marker type: gui {
+experiment single_marker mode: gui {
     output {
         display map {
             species marker aspect: default;

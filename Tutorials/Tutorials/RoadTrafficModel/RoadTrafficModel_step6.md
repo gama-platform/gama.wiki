@@ -16,7 +16,7 @@ The series chart displays the mean and maximum road coefficient. The pie chart c
 
 ```gaml
 output {
-    display chart_display refresh: every(10#cycles) type: 3d {
+    display chart_display refresh: every(10#cycles) renderer: 2d {
         chart "Road Status" coordinates: #screen kind: series size: {#display_width, 0.5} position: {0, 0} {
             data "Mean road destruction" value: mean(road collect each.destruction_coeff) style: line color: #green;
             data "Max road destruction" value: road max_of each.destruction_coeff style: line color: #red;

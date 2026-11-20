@@ -51,7 +51,7 @@ global {
 
 species worker {}
 
-experiment initialization_timer type: gui {}
+experiment initialization_timer mode: gui {}
 ```
 
 ### Using the `benchmark` statement
@@ -109,7 +109,7 @@ See also the bundled **Recipes > System > Benchmarking** model. This block-level
 This is a more advanced use, the experiment in GAML has a facet called `benchmark` which can be turned to true, in that case every executed line of code will be recorded in a **csv** file along with **its number of calls and accumulated execution time**.
 
 ```gama
-experiment Benchmarking type: gui benchmark: true { }
+experiment Benchmarking mode: gui benchmark: true { }
 ```
 
 ## Using GAML to get the memory footprint of a simulation

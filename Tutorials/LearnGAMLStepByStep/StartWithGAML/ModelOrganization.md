@@ -147,7 +147,7 @@ species my_specie {
 	// definition of attributes, actions, behaviors
 }
 
-experiment my_experiment /* + specify the type: "type: gui", "type: batch", or "type: test" */
+experiment my_experiment /* + specify the type: "mode: gui", "type: batch", or "type: test" */
 {
 	// here the definition of your experiment, with...
 	// ... your inputs

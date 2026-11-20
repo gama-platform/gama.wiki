@@ -44,7 +44,7 @@ Missing/disposed controllers, unsupported controllers and failed queue submissio
 Declare recording on the experiment:
 
 ```gaml
-experiment Interactive type: gui record: true {
+experiment Interactive mode: gui record: true {
     user_command "One step" {
         do step_once;
     }
@@ -162,6 +162,44 @@ Execution control complements, rather than replaces, these existing attributes:
 | `maximum_cycle_duration` | Upper range of the GUI speed control in **seconds**, default `1`; not a timeout that aborts long-running cycles. |
 | `is_gui` | Whether the experiment is GUI-based; not a controller-capability or running-status query. |
 | `model_path`, `project_path` | Read-only absolute containing-folder paths, ending in a path separator. |
+
+## Experiment and simulation contexts
+
+An experiment is the controller for its simulations. Attributes declared by the experiment belong to that controller; model species and their populations belong to each simulation. With multiple simulations, select the intended one when creating agents or accessing a population:
+
+```gaml
+ask simulation {
+    create prey number: 10;
+    write length(prey);
+}
+```
+
+An action declared directly in an experiment normally runs in experiment context. For an adapter action whose body should work with the current simulation, set `actions_context: simulation` on the experiment declaration. The action still belongs to the experiment, and it operates on the current simulation only; use `ask simulations { ... }` when an operation should visit every simulation.
+
+Parameters and user commands declared directly in an experiment target the current simulation by default. Add `of: experiment` when a parameter or command should use experiment attributes or actions. The selected owner also determines how names in the command body and its facets are resolved; there is no automatic fallback between experiment and simulation attributes.
+
+```gaml
+global {
+    int amount <- 1;
+}
+
+experiment interactive mode: gui {
+    int amount <- 10;
+
+    parameter "Simulation amount" var: amount;
+    parameter "Experiment amount" of: experiment var: amount;
+
+    user_command "Add to simulation" {
+        amount <- amount + 1;
+    }
+
+    user_command "Add to experiment" of: experiment {
+        amount <- amount + 1;
+    }
+}
+```
+
+Use the explicit owner when migrating models that relied on unqualified cross-scope access. The [user interaction tutorial](DefiningUserInteraction#defining-user-command-in-gui-experiment-scope) shows experiment commands; the [migration guide](Migrating-from-2025-06#experiment-and-simulation-contexts) summarizes the changes.
 
 ## Migration from simulation pause/resume and paused
 

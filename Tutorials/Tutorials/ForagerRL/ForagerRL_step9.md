@@ -331,7 +331,7 @@ species forager {
 
 experiment gym_env {
 	output {
-		display Continuous_World title: "Continuous World" type: 2d {
+		display Continuous_World title: "Continuous World" renderer: 2d {
 			graphics "background" {
 				draw rectangle(world_size, world_size) at: {world_size/2, world_size/2} color: rgb(240, 240, 240);
 			}

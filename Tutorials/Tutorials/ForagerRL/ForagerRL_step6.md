@@ -373,7 +373,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	parameter "Learning Rate (α)" var: alpha min: 0.01 max: 1.0 category: "RL";
 	parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
 	parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";
@@ -393,7 +393,7 @@ experiment smart_forager type: gui {
 			}
 		}
 		
-		display Training_Progress title: "Training Progress" type: 2d {
+		display Training_Progress title: "Training Progress" renderer: 2d {
 			chart "Episode Reward" type: series size: {1.0, 0.5} position: {0, 0} {
 				data "Last Reward" value: last_episode_reward color: #blue marker: false;
 			}

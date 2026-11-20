@@ -8,7 +8,7 @@ A GUI experiment starts a model simulation. It can also create more simulations 
 The model-library example **Recipes > Define Simulations > Multi-Simulation** creates a second simulation from the experiment's `init` block. Each simulation has its own model variables, so the new instance can use different values for `nb_agents`, `agent_speed` and `agent_color`:
 
 ```gaml
-experiment main type: gui {
+experiment main mode: gui {
     init {
         create simulation(nb_agents: 5, agent_speed: 5.0, agent_color: #red);
     }
@@ -22,13 +22,13 @@ The experiment creates its first simulation automatically. The `create simulatio
 The `simulations` list lets an experiment build an output that reads values from each running simulation. The **Demos > Ants (Foraging and Sorting) > Ant Foraging** model uses an experiment named **3 Simulations** to create two additional instances and plot `food_gathered` for each one:
 
 ```gaml
-experiment "3 Simulations" type: gui parent: base {
+experiment "3 Simulations" mode: gui parent: base {
     init {
         create ants_model(ants_number: 200, evaporation_per_cycle: 100, diffusion_rate: 0.2);
         create ants_model(ants_number: 10, evaporation_per_cycle: 72, diffusion_rate: 0.6);
     }
     permanent {
-        display Comparison background: #white type: opengl4 {
+        display Comparison background: #white renderer: 3d4 {
             chart "Food Gathered" kind: series {
                 loop s over: simulations {
                     if (!dead(s)) {
@@ -56,7 +56,7 @@ The `permanent` block belongs to the experiment and can read the values of its c
 Every simulation has a random-number generator (RNG). The experiment supplies the default RNG and seed to its simulations. A `create simulation(...)` statement can set different values for an additional instance:
 
 ```gaml
-experiment compare type: gui {
+experiment compare mode: gui {
     init {
         create simulation(seed: 123.0, rng: "mersenne");
     }

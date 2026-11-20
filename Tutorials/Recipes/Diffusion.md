@@ -54,9 +54,9 @@ grid cells height: size width: size {
     rgb color <- hsb(phero,1.0,1.0) update: hsb(phero,1.0,1.0);
 }
 
-experiment diffusion type: gui {
+experiment diffusion mode: gui {
     output {
-	display a type: 3d {
+	display a renderer: 3d {
 	    // Display the grid with elevation
 	    grid cells elevation: phero * 10 triangulation: true;
 	}

@@ -41,6 +41,32 @@ The experiment also exposes `step_once`, `step_back`, `synchronize`,
 See [ExperimentAgent](ExperimentAgent) for complete signatures, examples, return values, controller limitations and existing maintenance commands. The syntax translator is not a substitute for choosing whether an old
 `paused` read meant scheduler pause or user hold.
 
+### Experiment and simulation contexts
+
+Experiment attributes belong to the experiment controller; model populations belong to each simulation. Code in an experiment must select a simulation explicitly to create or access its agents. Unqualified population access from experiment context no longer silently uses the current simulation.
+
+| Declaration inside an experiment | Default owner | When to specify an owner |
+|---|---|---|
+| `parameter` | Current simulation | Use `of: experiment` when `var:` refers to an experiment attribute. |
+| `user_command` | Current simulation | Use `of: experiment` when the command should call experiment actions or update experiment attributes. |
+| Experiment `action` | Experiment | Add `actions_context: simulation` to the experiment declaration when its directly declared actions should run against the current simulation. |
+
+`actions_context: simulation` does not transfer action ownership or make the action run on every simulation. Select or iterate over `simulations` explicitly for multi-simulation operations. Names in parameters and commands resolve against the selected owner; add `experiment.` or `simulation.` when crossing between them.
+
+The translator updates syntax but cannot decide which owner a model intended. Review experiment parameters, commands, actions and population access after conversion. See [ExperimentAgent](ExperimentAgent#experiment-and-simulation-contexts) for examples and [Defining user interaction](DefiningUserInteraction) for GUI commands.
+
+### Experiment and display facets
+
+The experiment execution mode and the display renderer now use distinct facet names:
+
+| Before | In GAMA 2026-11 |
+|---|---|
+| `experiment main type: gui { ... }` | `experiment main mode: gui { ... }` |
+| `display map type: 2d { ... }` | `display map renderer: 2d { ... }` |
+| `display scene type: 3d { ... }` | `display scene renderer: 3d { ... }` |
+
+Apply the matching change to display declarations wherever they appear. The syntax conversion tool updates these facets; see [Defining displays](DefiningDisplaysGeneralities) for their use.
+
 ### `diffuse` statement
 
 The `diffuse` statement no longer accepts the `var:` facet.

@@ -123,7 +123,7 @@ species person skills: [moving] {
     		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
     }
 }
-experiment SIR_gui type: gui {
+experiment SIR_gui mode: gui {
     parameter "Number of agents"    var: nb_agents;
     parameter "Initially infected"  var: nb_infected_init;
     parameter "Infection rate"      var: infection_rate;
@@ -131,10 +131,10 @@ experiment SIR_gui type: gui {
     parameter "Recovery time"       var: recovery_time unit: "cycles";
 
     output {
-        display "Population" type: java2D {
+        display "Population" renderer: 2d {
             species person aspect: base;
         }
-        display "SIR Chart" type: 3d {
+        display "SIR Chart" renderer: 2d {
             chart "SIR dynamics" kind: series {
                 data "Susceptible" value: nb_susceptible color: #green;
                 data "Infected"    value: nb_infected    color: #red;
@@ -165,7 +165,7 @@ experiment SIR_Stochanalyse type: batch
         sample:  100;
     permanent {
 
-        display "Stochastic spread" type: 3d {
+        display "Stochastic spread" renderer: 2d {
             chart "nb_recovered distribution across all runs" kind: histogram
                   background: #white {
                 data "nb_recovered"

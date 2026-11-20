@@ -8,10 +8,10 @@
 
 [//]: # (keyword|statement_display)
 [//]: # (keyword|statement_output)
-A display is one of the graphical outputs of your simulation. You can define several displays related to what you want to represent from your model execution. To define a display, use the keyword `display` inside the `output` scope, and specify a name (`name` facet).
+A display is one of the graphical outputs of your simulation. You can define several displays related to what you want to represent from your model execution. To define a display, use the keyword `display` inside the `output` scope, and specify a name (`name` facet). A graphical experiment is declared with `mode: gui`.
 
 ```
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     output {
 	display display1 title: "display1" {
 	}
@@ -35,10 +35,10 @@ display my_display title: "my_display" background: #red
 display my_display title: "my_display" refresh: every(10#cycle)
 ```
 
-* You can choose between two types of displays, by using the facet `type`:
+* You can choose between 2D and 3D displays with the `renderer` facet:
 
-   * `2d` displays will be used when you want to have 2D visualization. It is used for example when you manipulate charts. This is the default value for the facet type. (The former name of this value, `java2D`, is still accepted.)
-   * `3d` displays allow you to have 3D visualization. (The former name of this value, `opengl`, is still accepted.)
+   * `2d` selects the 2D renderer. This is the default.
+   * `3d` selects the 3D renderer.
 
 [//]: # (keyword|concept_autosave)
 [//]: # (keyword|concept_graphic)
@@ -46,7 +46,7 @@ display my_display title: "my_display" refresh: every(10#cycle)
 The `autosave` facet saves display images. `true` uses a 500 × 500 resolution and a generated filename; a point sets the resolution, and a string sets the filename while keeping the default resolution. If the filename is constant, a later image can overwrite the previous one. Enabling `autosave: true` synchronizes all displays in the experiment.
 
 ```
-display my_display autosave: {1200, 800} type: 2d {}
+display my_display autosave: {1200, 800} renderer: 2d {}
 ```
 
 The complete list of the display's facets are [available in the documentation](Statements#display)
@@ -62,7 +62,7 @@ Each layer will be displayed in the same order as you declare them. The last dec
 Thus, the following code:
 
 ```
-experiment expe type: gui {
+experiment expe mode: gui {
     output {
         display my_display {
             graphics "layer1" {

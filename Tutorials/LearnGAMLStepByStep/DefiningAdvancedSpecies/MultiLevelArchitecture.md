@@ -46,7 +46,7 @@ species macro_species  {
     species micro_species_in_group { }
 }
 
-experiment my_experiment type: gui { }
+experiment my_experiment mode: gui { }
 ```
 
 In the above example, we create 5 macro-species agents, and each one creates a random number of inner micro-species agents. We can see that `micro_species_in_group` refers to the list of micro-species agents inside the given macro-species agent.
@@ -257,9 +257,9 @@ species macro_species {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-	display MyDisplay type: 2d {
+	display MyDisplay renderer: 2d {
 	    species macro_species aspect: base;
 	    species micro_species aspect: base;
 	}

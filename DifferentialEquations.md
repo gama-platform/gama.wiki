@@ -263,7 +263,7 @@ Note that the current value of a variable, i.e. `S`, equals to the last value of
 Accessing the intermediate values can be useful to provide smooth continuous charts. A way to do so is to provide the display with the full list of integration times and values, such as:
 
 ```
-experiment continuous_display type: gui {
+experiment continuous_display mode: gui {
 	output {	
 		display display_charts axes: false{
 			chart 'SIR' type: series x_serie: first(agent_with_SIR_dynamic).t[] y_range: {0,1000} background: #white {

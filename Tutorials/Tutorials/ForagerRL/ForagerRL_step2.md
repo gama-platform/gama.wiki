@@ -124,7 +124,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	output {
 		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;

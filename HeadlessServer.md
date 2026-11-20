@@ -398,7 +398,7 @@ global {
     }
 }
 
-experiment exp type: gui autorun: false {
+experiment exp mode: gui autorun: false {
     parameter "param" var: var1;
 }
 ```

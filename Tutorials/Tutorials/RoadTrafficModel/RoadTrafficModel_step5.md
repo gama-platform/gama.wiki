@@ -26,7 +26,7 @@ global {
 ```
 
 ```gaml
-experiment road_traffic type: gui {
+experiment road_traffic mode: gui {
     parameter "Value of destruction when a people agent takes a road" var: destroy category: "Road" min: 0.0 step: 0.01;
 }
 ```

@@ -23,7 +23,7 @@ with:
 Example:
 
 ```
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     output {
 	monitor monitor_name value: cycle refresh: every(1#cycle);
     }

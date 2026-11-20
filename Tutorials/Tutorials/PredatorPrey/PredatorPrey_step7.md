@@ -50,13 +50,13 @@ The main display uses the icons. A second display uses the `info` aspect to show
 
 ```gaml
 output {
-	display main_display type: 3d antialias: false map_order: true {
+	display main_display renderer: 3d antialias: false map_order: true {
 		grid vegetation_cell border: #black;
 		species prey aspect: icon;
 		species predator aspect: icon;
 	}
 
-	display info_display type: 3d antialias: false map_order: true {
+	display info_display renderer: 3d antialias: false map_order: true {
 		grid vegetation_cell border: #black;
 		species prey aspect: info;
 		species predator aspect: info;
