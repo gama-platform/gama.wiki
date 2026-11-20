@@ -15,7 +15,7 @@ The following DBMS are currently supported:
 
 * SQLite
 * MySQL
-* PostGIS (PostgreSQL with spatial data support).
+* PostgreSQL, including PostGIS for spatial data.
 
 SQLite uses a database file. MySQL and PostgreSQL connections use a database server.
 
@@ -50,7 +50,7 @@ In the actions defined in the `SQLSKILL`, a parameter containing the connection 
   * `database`  (mandatory): Name of database. It is the file name including the path when we work with SQLite.
   * `user` (optional): Username. It is not required when we work with SQLite.
   * `passwd`  (optional): Password. It is not required when we work with SQLite.
-  * `srid` (optional): srid (Spatial Reference Identifier) corresponds to a spatial reference system. This value is specified when GAMA connects to spatial database. If it is absent then GAMA uses spatial reference system defined in _Preferences->External_ configuration.
+  * `crs` or `srid` (optional): coordinate reference system used when writing spatial data. `crs` accepts a CRS code; `srid` accepts an EPSG code. `crs` takes precedence when both are present. If neither is present, GAMA uses the output CRS configured in Preferences under **Data and Operators > GIS Coordinate Reference Systems**.
 
 **Example**: Definitions of connection parameters
 
@@ -91,7 +91,7 @@ The action tests the connection to a given database.
   * `false`: the agent cannot connect (either the server is not started, the database does not exist or the user/password are not correct).
 * **Arguments**:
   * `params` (type = `map <string, string>`): map of connection parameters
-* **Exceptions**: _GamaRuntimeException_
+* **Exceptions**: none are propagated by this action; a connection failure returns `false`.
 
 **Example**: Check a connection to a MySQL database.
 
@@ -400,7 +400,7 @@ Note that GAMA only supports PostGIS and MySQL as spatial DBMS.
   * `database`  (mandatory): Name of database.
   * `user` (optional): Username.
   * `passwd`  (optional): Password.
-  * `srid` (optional): srid (Spatial Reference Identifier) corresponds to a spatial reference system. This value is specified when GAMA connects to spatial database. If it is absent then GAMA uses spatial reference system defined in _Preferences->External_ configuration.
+  * `crs` or `srid` (optional): coordinate reference system used when writing spatial data. `crs` accepts a CRS code; `srid` accepts an EPSG code. `crs` takes precedence when both are present. If neither is present, GAMA uses the output CRS configured in Preferences under **Data and Operators > GIS Coordinate Reference Systems**.
   * `select` (mandatory): selection query.
 
 **Example**:
