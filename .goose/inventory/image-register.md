@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 386 |
+| images on disk | 323 |
 | images referenced by a page | 232 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 154 |
+| on disk, referenced by nothing | 91 |
 | SCREENSHOT NEEDED markers | 29 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 135 |
-| examined by a human or an agent | 308 |
+| examined by a human or an agent | 245 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -50,43 +50,24 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 
 ## On disk, referenced by no page
 
-- `resources/images/callingR/rjava_plugin_selection.png`
-- `resources/images/callingR/rjava_trust_plugin.png`
 - `resources/images/comodel/comodel_Flood_Evacuation.png`
 - `resources/images/comodel/comodel_urban_traffic.png`
-- `resources/images/definingGUIExperiment/charts_box_whisker.png`
-- `resources/images/definingGUIExperiment/charts_datalist.png`
-- `resources/images/definingGUIExperiment/charts_error.png`
-- `resources/images/definingGUIExperiment/charts_heatmap.png`
-- `resources/images/definingGUIExperiment/charts_histogram.png`
-- `resources/images/definingGUIExperiment/charts_histogram_distribution.png`
-- `resources/images/definingGUIExperiment/charts_radar.png`
-- `resources/images/definingGUIExperiment/charts_scatter.png`
 - `resources/images/definingGUIExperiment/charts_series.png`
 - `resources/images/editingModels/editor_colors.png`
-- `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png`
 - `resources/images/editingModels/editor_gaml_reference.png`
 - `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png`
 - `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png`
-- `resources/images/editingModels/editor_model_with_mini-map.png`
 - `resources/images/editingModels/editor_open_mini_map.png`
 - `resources/images/editingModels/editor_search_engine.png`
-- `resources/images/editingModels/editor_show_outline.png`
 - `resources/images/editingModels/editor_vocabulary_help.png`
 - `resources/images/editingModels/general_editbox_preferences.png`
 - `resources/images/editingModels/general_models_edition_menu.png`
 - `resources/images/editingModels/general_view_model_with_bookmarks.png`
 - `resources/images/editingModels/general_view_model_with_editbox_default.png`
-- `resources/images/editingModels/general_view_model_with_error_explanations.png`
-- `resources/images/editingModels/general_view_model_with_experiment.png`
-- `resources/images/editingModels/general_view_model_with_preferences.png`
-- `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png`
-- `resources/images/editingModels/validation_action_clean.png`
 - `resources/images/editingModels/validation_imported_error.png`
 - `resources/images/editingModels/validation_model_with_imported_errors.png`
 - `resources/images/editingModels/validation_model_with_imported_semantic_error.png`
 - `resources/images/editingModels/validation_model_with_info.png`
-- `resources/images/editingModels/validation_model_with_info_and_hover.png`
 - `resources/images/editingModels/validation_model_with_no_errors_and_hover.png`
 - `resources/images/editingModels/validation_model_with_semantic_error_different_annotation.png`
 - `resources/images/editingModels/validation_model_with_semantic_errors.png`
@@ -142,59 +123,15 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/1.workspace_choice.png`
 - `resources/images/installationAndLaunching/2.workspace_choice2.png`
 - `resources/images/installationAndLaunching/2.workspace_choice3.png`
-- `resources/images/installationAndLaunching/3.workbench_window.png`
-- `resources/images/installationAndLaunching/trouble_dialog_about_gama.png`
-- `resources/images/installationAndLaunching/trouble_dialog_configuration.png`
-- `resources/images/installationAndLaunching/trouble_gama_ini.png`
-- `resources/images/installationAndLaunching/trouble_log_file.png`
-- `resources/images/installationAndLaunching/trouble_menu_about_gama.png`
 - `resources/images/introduction/youtubeVideo1.jpg`
 - `resources/images/introduction/youtubeVideo2.jpg`
 - `resources/images/manipulateOSMDatas/07_select_buildings.png`
 - `resources/images/recipes/BENactivity2019.png`
 - `resources/images/recipes/BENcognitiveengine.png`
-- `resources/images/recipes/gitWithGama/AddIgnoreCommit.png`
-- `resources/images/recipes/gitWithGama/AddNewFileGit.png`
-- `resources/images/recipes/gitWithGama/AddedFileCommitGit.png`
-- `resources/images/recipes/gitWithGama/BranchesView.png`
-- `resources/images/recipes/gitWithGama/ChangeIconsAfterAddGit.png`
-- `resources/images/recipes/gitWithGama/ChangedIcons.png`
-- `resources/images/recipes/gitWithGama/ChangedIconsAfterCommit.png`
-- `resources/images/recipes/gitWithGama/CheckOutBranch.png`
-- `resources/images/recipes/gitWithGama/CreateLocalGitRepository.png`
-- `resources/images/recipes/gitWithGama/CreateNewBranch.png`
-- `resources/images/recipes/gitWithGama/CreateRepositoryButton.png`
-- `resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png`
-- `resources/images/recipes/gitWithGama/GamaProjectNewBranch.png`
-- `resources/images/recipes/gitWithGama/GitMerge.png`
-- `resources/images/recipes/gitWithGama/GitPush.png`
-- `resources/images/recipes/gitWithGama/HisrtoryView.png`
-- `resources/images/recipes/gitWithGama/ImportFromGit.png`
-- `resources/images/recipes/gitWithGama/ImportGitProjetBranchSelection.png`
-- `resources/images/recipes/gitWithGama/ImportGitSelectProjects.png`
-- `resources/images/recipes/gitWithGama/ImportProjectLocationNext.png`
-- `resources/images/recipes/gitWithGama/ImportProjectSelectWizardToUse.png`
-- `resources/images/recipes/gitWithGama/ImportedProjectsGit.png`
-- `resources/images/recipes/gitWithGama/MergePopUp.png`
-- `resources/images/recipes/gitWithGama/ResetGit.png`
-- `resources/images/recipes/gitWithGama/RevertFilByCompareWith.png`
-- `resources/images/recipes/gitWithGama/SelectRepositoryFolder.png`
-- `resources/images/recipes/gitWithGama/ShowViewWindow.png`
-- `resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png`
-- `resources/images/recipes/gitWithGama/cloneURIGitProject.png`
-- `resources/images/recipes/gitWithGama/gitChangesToCommit.png`
-- `resources/images/recipes/gitWithGama/nextImportGitProject.png`
-- `resources/images/recipes/roads_structure.PNG`
 - `resources/images/recipes/unit_tests_isgreater.png`
-- `resources/images/runningExperiments/launch_button_switch.png`
-- `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
-- `resources/images/runningExperiments/launch_editor_launch.png`
-- `resources/images/runningExperiments/launch_navigator_launch.png`
 - `resources/images/runningExperiments/launch_prefs_auto_run.png`
-- `resources/images/runningExperiments/launch_run_several_simulations.png`
 - `resources/images/runningExperiments/parameters_all_graphical_elements.png`
 - `resources/images/runningExperiments/parameters_parameter_view_buttons.png`
-- `resources/images/tutorials/forager_step6.png`
 - `resources/images/tutorials/predator_prey_sheep.png`
 - `resources/images/tutorials/predator_prey_wolf.png`
 - `resources/images/workspaceProjectsAndModels/changews_clone_confirm_existing.png`
@@ -216,8 +153,6 @@ nobody has looked at the picture yet.
 | `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
 | `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
-| `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/comodel/comodel_Flood_Evacuation.png` | 1306x745 | reshoot | - | The crop improves the aspect ratio, but the current GAMA build cannot compile this model because two imports are unresolved; verify or repair the project dependencies before approving a current result. SHA-256: E9BB26A9935F49B6E6B293819497ACB2A4C15EF15E50105F5CD09AF2FAC1AD77. |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | ok | Tutorials/Recipes/Comodel.md | The paired flood and evacuation displays are readable and directly support the co-model example; no unrelated desktop content is shown. SHA-256: 3B5F4FB3E0496DB33688150852FB1C03FBFFEF8F866FE2BAFF37ED13F631A058. |
 | `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | - | Replace with a current, readable capture. |
@@ -230,21 +165,13 @@ nobody has looked at the picture yet.
 | `resources/images/definingAdvancedSpecies/my_grid_model.png` | 488x492 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md | The grid and highlighted cells are sharp, complete and easy to distinguish. SHA-256: BC64A7864D49BC8BF297C40B61ED496E98DE958A3D95055D8696980E17E3DA3D. |
 | `resources/images/definingAdvancedSpecies/path_weight.png` | 1487x760 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | Both weighted paths and their full captions are visible. Transparent margins preview black in some viewers but render white in the wiki. SHA-256: 2923854B3CFB0AE7B4048C85BD7A5BB96AA206A20C56453FB46EEA1AE71F1D9A. |
 | `resources/images/definingAdvancedSpecies/shortest_path_roads_current.png` | 1342x1068 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | GAMA 2026-11 Windows light capture from the shipped Shortest paths model. The source and destination are separated across the road network, and the complete magenta route is visible with both endpoint markers. The display toolbar is retained; no callout is needed. SHA-256: 996667E796E7EFE498A5D5F31653033D619089E819DD6CD95E03645465BBAE01. |
-| `resources/images/definingGUIExperiment/charts_box_whisker.png` | 2490x1230 | delete | - | Replaced by the current local-alpha box-and-whisker capture with a population constrained to ages 0–100. SHA-256: B75D16E31B53B9788316AF69F126C2CA9459148A527ECCA445C2742F51D410FE. |
 | `resources/images/definingGUIExperiment/charts_box_whisker_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The current 26-step chart shows the mean, median, quartiles and whiskers within the documented 0–100 age bounds. SHA-256: 63621B2C5344FA1198552E9CF1611C70473DA314C8D219B345308B2701B134BF. |
-| `resources/images/definingGUIExperiment/charts_datalist.png` | 3426x2002 | delete | - | Replaced by the current Windows light-interface capture of the five changing series. SHA-256: 72FBCDF9B4839B81A01257307A119D73C95E942E7FF8253E855696F89CDEB45E. |
 | `resources/images/definingGUIExperiment/charts_datalist_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. Five agent energy series are visible with distinct markers and separate colours; the display title, time axis and legend are complete. SHA-256: 8054fafeb2ac130df4b543007c6aeaea5dedb1bb3517fab759996004cbd686a9. |
-| `resources/images/definingGUIExperiment/charts_error.png` | 2490x1230 | delete | - | Superseded by `charts_error_current.png`, which shows the verified average-age series and population range. SHA-256: 8CBC9588BA3BCFC7FBCA9A9F865C64513AB2E510390F414D42D8CB880252ACCE. |
 | `resources/images/definingGUIExperiment/charts_error_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Current local-alpha GAMA 2026-11 Windows light capture. The complete series chart shows average age with per-step error bars ending at the population minimum and maximum; axes, legend and labels are legible. SHA-256: EDD019AEC82137583A54EE03429964221777704A8F71C294E54F036B64A880AC. |
-| `resources/images/definingGUIExperiment/charts_heatmap.png` | 2524x1244 | delete | - | Replaced by the current local-alpha capture of the age distribution by simulation step. SHA-256: 1A4BE0FEC8B6061E88002690F8D03B708895A80D8C1200EFE563FE5F677B88F4. |
 | `resources/images/definingGUIExperiment/charts_heatmap_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The heatmap shows age ranges, simulation steps, a readable count scale and the complete chart title. SHA-256: 65A9A2E906CD94F0C7CD0CA9AC64AAF3EC4FF802E2AA9CC76B0165558B40F90D. |
-| `resources/images/definingGUIExperiment/charts_histogram.png` | 700x237 | delete | - | Removed as a redundant, low-resolution histogram example; the following current histogram image demonstrates this chart kind. SHA-256: C00A40A51120E406A680521899437E44F8D73DB79F821AA84D08B07D95D31318. |
-| `resources/images/definingGUIExperiment/charts_histogram_distribution.png` | 2524x1244 | delete | - | Replaced by `charts_histogram_distribution_current.png`, which matches the deterministic, documented sample. SHA-256: 24D3948777F7257D9BB7E6E52D6A575A103F05F9DE746E1EF2103F432E155196. |
 | `resources/images/definingGUIExperiment/charts_histogram_distribution_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. All ten age bins, counts, title and axis labels are visible at native resolution; bars use the documented uniform blue series colour. SHA-256: 9ae3fa11ee3b8fab51105844711a03cd8014419731f60494a758abdd6cc305bf. |
 | `resources/images/definingGUIExperiment/charts_pie.png` | 580x550 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Clear pie chart with both segments and its chart title visible. SHA-256: 76A4FCEA4DFDB7E691E38D37EA3F201FAA41B6DA3B7893230603856B56317ED6. |
-| `resources/images/definingGUIExperiment/charts_radar.png` | 3426x2002 | delete | - | Replaced by the current Windows light-interface capture of the two comparable accumulated series. SHA-256: F742F6053BCC525EE6A790D030AFA83F29156D25DD634B0ED3DDA02012DDD335. |
 | `resources/images/definingGUIExperiment/charts_radar_current.png` | 800x1004 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The red and blue accumulated series, three numbered simulation-step axes, full title and legend are visible in a tight native crop. SHA-256: bc86a23351cb3485a41d183108e0dbadb6f19132b76b87cfa0ab8f79198cf6bf. |
-| `resources/images/definingGUIExperiment/charts_scatter.png` | 2524x1244 | delete | - | Replaced by the current Windows light-interface age-and-weight scatter chart with 100 agents and complete axes. SHA-256: 0E254F0878131381E4AB8A46F1A4FCDEBE8A842008E9CB2F6ED88EC5143CF31C. |
 | `resources/images/definingGUIExperiment/charts_scatter_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The 100-point age-and-weight relationship, full title, axes and legend are visible in the native chart crop. SHA-256: b937c11ad696604b966937214234662cfa7a7e286c291b038ca3122fc8a227d4. |
 | `resources/images/definingGUIExperiment/charts_series.png` | 612x214 | omit | - | Do not show this chart: its `empty`/`carry` series are unrelated to the documented `numberA`/`numberB` example and the values flatten out. Publish a replacement only after capturing the documented example in the current GAMA interface. SHA-256: 7CA4EDA8413FE6B4B4E0A4F88D5647693D88648483F16557690BC25F8177E04C. |
 | `resources/images/definingGUIExperiment/charts_xy.png` | 895x1304 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Current GAMA light-theme phase portrait from the packaged Lotka–Volterra model; chart title, axes, trajectory and legend are visible. SHA-256: C518A0EE199C572178A02B9CE341616883F8F2BB9D65A734E987E17D46FB0A5C. |
@@ -258,11 +185,9 @@ nobody has looked at the picture yet.
 | `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | ok | WikiOnly/DevelopingExtensions/DevelopingOperators.md | The complete New GAMA Operator wizard is readable, with its fields and actions visible. SHA-256: F86700B4DAD4ED1F19A29ADA66AC02C89DC1CBA4A419DE2B6A15D887DAD2B412. |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
 | `resources/images/editingModels/editor_context_menu.png` | 1000x980 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Windows light capture of the Boids model with the complete editor context menu and adjacent source visible; no neighboring view or added frame. SHA-256: eb962955939ed68b0b8f863b48f5f2b8d316ca3be5b931684d75fa6e5e6e06ee. |
-| `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png` | 2734x1170 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |
 | `resources/images/editingModels/editor_insert_species_with_moving_skill_code.png` | 1488x538 | unchecked | - |  |
 | `resources/images/editingModels/editor_insert_species_with_moving_skill_menu.png` | 2680x1624 | unchecked | - |  |
-| `resources/images/editingModels/editor_model_with_mini-map.png` | 3584x2116 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/editor_navigation_in_editor.png` | 1465x300 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | GAMA 2026-11 editor view shows the active model tab, launch control and search field; the red outline fits the search field without obscuring its controls. SHA-256: 758C16274788FF86E1412A2450BDAEB1C20DB7FFA6750B5174E973A31AA99170. |
 | `resources/images/editingModels/editor_open_mini_map.png` | 2470x674 | unchecked | - |  |
 | `resources/images/editingModels/editor_options_edition_current.png` | 610x510 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Editor options and Edition submenu; a tight outline identifies the parent Edition entry without obscuring the text or arrow. SHA-256: 9DB60FA74652DC9FD8F6A9D84EED0B5202F4FB422A3C3E134328B8ED523913D7. |
@@ -270,7 +195,6 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/editor_options_validation_current.png` | 450x425 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA Editor options menu showing Automatic validation enabled and Validate now. SHA-256: C39847E5DCFF1B5622CEE6345C7043B4ADC27640E3371D98B744BF6B0E82B915. |
 | `resources/images/editingModels/editor_outline_minimap_current.png` | 1485x1069 | ok | References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA light interface shows the source editor beside the Outline and Navigation (Minimap) panes. The crop preserves the pane titles and full editor-to-view context without an external rim or added frame. SHA-256: ABA4D266D95E97F01A7D3DFE855B01BA8C051597A27A80EB8D858FAB152AF496. |
 | `resources/images/editingModels/editor_search_engine.png` | 2118x1376 | unchecked | - |  |
-| `resources/images/editingModels/editor_show_outline.png` | 2118x1376 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/editor_vocabulary_help.png` | 1894x1200 | unchecked | - |  |
 | `resources/images/editingModels/general_button_create_experiment.png` | 1078x270 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | The Add experiment control and all three choices are shown clearly in the editor context. SHA-256: CB14FFF3C4391ABF37F7B0646471ADF203A6B75F897D3204665B3542426F9537. |
 | `resources/images/editingModels/general_editbox_preferences.png` | 1844x1478 | unchecked | - |  |
@@ -287,20 +211,14 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/general_view_model_with_bookmarks.png` | 1202x540 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_editbox_default.png` | 1842x1300 | unchecked | - |  |
 | `resources/images/editingModels/general_view_model_with_error.png` | 760x420 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows light capture shows the full editor source around the missing closing brace, the error marker and inline parser message. The native crop excludes window chrome and display rim. SHA-256: BB8287A3721D94D7D6AD527AFBE9B2577057B8EF70DAB6B68ED0AD731A23675F. |
-| `resources/images/editingModels/general_view_model_with_error_explanations.png` | 1600x1072 | delete | - | Superseded by the current unmarked capture at `general_view_model_with_error.png`, which shows the editor error and matching Validation entry. |
-| `resources/images/editingModels/general_view_model_with_experiment.png` | 2328x1464 | delete | - | The current empty model screenshot at `general_view_model.png` shows the default GUI experiment and its launch control. |
-| `resources/images/editingModels/general_view_model_with_preferences.png` | 2072x1494 | delete | - | Superseded by `editor_context_menu.png`, which shows Preferences and the current editor context menu. |
 | `resources/images/editingModels/global_view_model_with_local_history_compare_menu.png` | 380x188 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current GAMA Windows capture shows a saved version selected in the Versions view and the Compare with current command. Cropped to the pane; the yellow display outline is excluded. |
 | `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
-| `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png` | 2914x1730 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/editingModels/validation_action_clean.png` | 1376x420 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/validation_clean_workspace_current.png` | 440x650 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA 2026-11 Windows light capture. The complete File menu and its Clean and Validate All command are visible in the Navigator context; a tight callout marks the command without covering its text or icon. No capture border or black padding. SHA-256: 9C63C088D2D5AE07828EF6C0B3122D6EA0D01E9F22604605C028B8BA3CBCB1C0. |
 | `resources/images/editingModels/validation_error.png` | 620x400 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Complete Validation view with its tab, summary and error table; the message, resource and workspace path are visible. The native crop excludes window chrome and display rim. SHA-256: 0AEBF5EC8DA20E4DF42CC311CAC6A0102E98D7F93941447AB5FCBBA449C7AC3C. |
 | `resources/images/editingModels/validation_imported_error.png` | 2560x1349 | reshoot | - | The capture uses a Documentation Image Fixtures project, many unrelated editor tabs and a large arrow across the model code. Recapture with a neutral project, only the host and imported model open, and restrained callouts that leave code readable. SHA-256: 7AD779FCE606C76D80FD6AEF85D36FB44DB236DD05560EADB0B427D1B3C714B0. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |
-| `resources/images/editingModels/validation_model_with_info_and_hover.png` | 1916x762 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/validation_model_with_no_errors_and_hover.png` | 2604x1470 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_semantic_error_different_annotation.png` | 2256x1470 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_semantic_errors.png` | 1034x300 | unchecked | - |  |
@@ -359,7 +277,6 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/1.workspace_choice.png` | 1288x712 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/2.workspace_choice2.png` | 1256x486 | ok | - | Matches the documented content. |
 | `resources/images/installationAndLaunching/2.workspace_choice3.png` | 1256x486 | ok | - | Matches the documented content. |
-| `resources/images/installationAndLaunching/3.workbench_window.png` | 2974x1650 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/installationAndLaunching/installPlugin_details.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture from the GAMA 2026-11 extension catalogue. The selected Constraint and Linear Solvers feature and its description are readable. SHA-256: F18CCE88F7F71C49A5F92D776A271AB619A8F773564E1C8A301D66475F5C89DF. |
 | `resources/images/installationAndLaunching/installPlugin_licences_current.png` | 1126x890 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Windows capture of the Review Licenses page for Constraint and Linear Solvers 1.0.0.202611101004; the GPLv3 text and both choices are readable. SHA-256: 46550A9F37D5C4D1CED8F01CDEFC53073DA4F6386B779B9E63C067148D1702BA. |
 | `resources/images/installationAndLaunching/install_gama_extensions_menu.png` | 945x402 | ok | References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md | Matches the documented content. |
@@ -368,12 +285,7 @@ nobody has looked at the picture yet.
 | `resources/images/installationAndLaunching/modeling_perspective_current.png` | 2554x1308 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | Modeling perspective overview shows Navigator, a shipped Road Traffic model in the editor, Outline, Validation and Console; colored display strips are excluded. SHA-256: 6A0A5A9CB2299C34A863A4DCE1D1621EA1F2A2E6040CCE3937E20B6D89F22BC2. |
 | `resources/images/installationAndLaunching/startup_empty_modeling.png` | 1920x1109 | ok | References/PlatformDocumentation/InstallationAndLaunching/Launching.md | The empty Modeling perspective matches the explanation and retains the surrounding GAMA panes; no operating-system chrome, yellow rim or added background is visible. SHA-256: C1B31C6BC9CFBFC2ED7549F66E2034F2B3A39C1D1AD5B269576ADD89B40FE09F. |
 | `resources/images/installationAndLaunching/support_menu_updates.png` | 560x350 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Current GAMA 2026-11 Windows light capture of the complete Support menu, with the Check for updates and Manage extensions routes called out in place. The Support menu label and Navigator context are visible; no capture border or black padding. SHA-256: F6998993CF9465526211450E1CE6F7739FC28DA89430F7AA5305E34AFFE66CCC. |
-| `resources/images/installationAndLaunching/trouble_dialog_about_gama.png` | 1310x772 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/installationAndLaunching/trouble_dialog_configuration.png` | 704x725 | delete | - | Not referenced by the current wiki; no review is needed unless it is reintroduced. |
-| `resources/images/installationAndLaunching/trouble_gama_ini.png` | 1572x1036 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/installationAndLaunching/trouble_log_file.png` | 790x590 | delete | - | Unreferenced or superseded. |
 | `resources/images/installationAndLaunching/trouble_memory_status.png` | 171x30 | ok | References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md | Matches the documented content. |
-| `resources/images/installationAndLaunching/trouble_menu_about_gama.png` | 1172x504 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/installationAndLaunching/up2.dialog_install.png` | 867x673 | ok | References/PlatformDocumentation/InstallationAndLaunching/Updating.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/windows_high_dpi_override.png` | 507x577 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
 | `resources/images/installationAndLaunching/windows_high_dpi_properties.png` | 607x814 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
@@ -444,43 +356,11 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/diffusion_computation.svg` | ? | ok | Tutorials/Recipes/Diffusion.md | Browser rendering is clear: the uniform 3-by-3 kernel, aligned initial grid, results after one and two steps, and separate propagation process are visible. The displayed values match repeated averaging from the centered unit cell. SHA-256: DEEB4AEA3D853C8B166FA851A1A4D3B13E0BC01541A1120A93CA5255A8B79B81. |
 | `resources/images/recipes/diffusion_with_wind.png` | 569x537 | reshoot | Tutorials/Recipes/Diffusion.md | The result surface does not make the wind direction or its effect clear; regenerate the model output with the directional effect readable. SHA-256: EFCE49351A361A56EE6380293F698CF6104D8C08445B913E03D7CEF9DAC0D15D. |
 | `resources/images/recipes/dot_product.png` | 674x349 | ok | Tutorials/Recipes/Diffusion.md | The input and output grids and their coordinate mapping are visible and unobstructed. SHA-256: 918CD689B32F1706C188BF1FC91BF2F4B89FE08F8418F2D2BA58C95475DCFCA9. |
-| `resources/images/recipes/gitWithGama/AddIgnoreCommit.png` | 584x922 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/AddNewFileGit.png` | 756x208 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/AddedFileCommitGit.png` | 872x220 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/BranchesView.png` | 457x275 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ChangeIconsAfterAddGit.png` | 326x90 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ChangedIcons.png` | 348x91 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ChangedIconsAfterCommit.png` | 346x85 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/CheckOutBranch.png` | 527x224 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/CreateLocalGitRepository.png` | 490x186 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/CreateNewBranch.png` | 527x358 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/CreateRepositoryButton.png` | 476x243 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/FirstCommitLocalRepo.png` | 1122x345 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/GamaProjectNewBranch.png` | 383x113 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/GitMerge.png` | 526x513 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/GitPush.png` | 652x482 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/HisrtoryView.png` | 1070x365 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ImportFromGit.png` | 576x232 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ImportGitProjetBranchSelection.png` | 590x360 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ImportGitSelectProjects.png` | 595x592 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ImportProjectLocationNext.png` | 587x392 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ImportProjectSelectWizardToUse.png` | 592x619 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ImportedProjectsGit.png` | 486x234 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/MergePopUp.png` | 385x170 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ResetGit.png` | 1060x1434 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/RevertFilByCompareWith.png` | 2238x652 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/SelectRepositoryFolder.png` | 494x113 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/ShowViewWindow.png` | 303x419 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/SourceGitRepositoryImport.png` | 586x517 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/cloneURIGitProject.png` | 541x282 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/gitChangesToCommit.png` | 383x89 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
-| `resources/images/recipes/gitWithGama/nextImportGitProject.png` | 517x406 | delete | - | Legacy Git workbench capture no longer used by the revised guide; the image set contains low-resolution interface details and workspace-specific content. |
 | `resources/images/recipes/gradient_computation.svg` | ? | ok | Tutorials/Recipes/Diffusion.md | Browser rendering is clear: the default 3-by-3 kernel (P=1, R=1, V=0, N=8), aligned initial grid, results after one and two steps, and separate propagation process are visible. The displayed values match the max-based propagation. SHA-256: 373A60886858DAF415398C264EB090D5200C6F4DF8FE54D5B8D0E3BF96658128. |
 | `resources/images/recipes/gradient_computation_from_parameters.png` | 1361x981 | ok | Tutorials/Recipes/Diffusion.md | The 5-by-5 parameterized gradient matrix and each computed value are visible and readable. SHA-256: A08DD3BD44D276F9BC8BDF3BF97CF73F81CB32E71EC346E66FC90780677D0B3A. |
 | `resources/images/recipes/irregular_gradient.png` | 1837x693 | ok | Tutorials/Recipes/Diffusion.md | The matrix, resulting surface and caption are all visible without clipping. SHA-256: B930EC8FAC82A889B4A634944137FDB04BFC2DB4503A19C4FFE05956FA1B122D. |
 | `resources/images/recipes/mask_with_on_facet.png` | 1725x635 | ok | Tutorials/Recipes/Diffusion.md | The complete diffusion statement and resulting surface are visible; transparent background is intentional. SHA-256: 052D6CACFF66D8AD0EF224C1F0A9DDC01410FEECA11C0CE10F0F60235EBBA4D9. |
 | `resources/images/recipes/roads.PNG` | 611x202 | ok | Tutorials/Recipes/UsingDrivingSkill.md | Clear lane representation that supports the explanation of multi-lane roads. |
-| `resources/images/recipes/roads_structure.PNG` | 691x414 | delete | - | Replaced by an editable Mermaid diagram showing the two directed road agents. |
 | `resources/images/recipes/simple_mask.png` | 1884x775 | ok | Tutorials/Recipes/Diffusion.md | The mask input, transformation arrow and resulting surface are complete and readable. SHA-256: 55B16A8D0CE835E422BE01D3CC13C11F812178D39B30BC39905A6F1638A15DD7. |
 | `resources/images/recipes/uniform_diffusion.png` | 2105x889 | ok | Tutorials/Recipes/Diffusion.md | The uniform diffusion matrix, both outputs and their captions are visible and unobstructed. SHA-256: 5258137C913A6966FD9302EE7C5465442BD7A107BC811325A54CD525DAC704E4. |
 | `resources/images/recipes/uniform_diffusion_near_edge.png` | 1268x638 | ok | Tutorials/Recipes/Diffusion.md | The side-by-side surfaces clearly distinguish edge wrapping from a non-wrapped grid; transparent areas are intentional. SHA-256: B90E0689800AB575F2D3CC426EB59557627FE9E4C4A6346F6B0E660354618BCA. |
@@ -511,15 +391,10 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/interactive-console-context.png` | 2560x1349 | ok | InteractiveConsole.md | Current light Modeling perspective shows the Interactive console docked directly below the Navigator; the platform header identifies the state with no running simulation. SHA-256: 3B00B2FE9D5BE52E6B15441CAAB305F15FC4067EDA29297BAE865115D99D0A019. |
 | `resources/images/runningExperiments/interactive-console-distance-to.png` | 638x400 | ok | InteractiveConsole.md | The `?distance_to` query and both documented signatures are legible in a tight console crop; the page already shows the console's workbench location in the preceding overview image. SHA-256: B16E4EB6A7470584382898E7A0C50CCA1F9D415B22074F52480592FC25B63A1D. |
 | `resources/images/runningExperiments/interactive-console.png` | 638x145 | ok | InteractiveConsole.md | Current GAMA 2026-11 light capture shows the readable expression `1 + 2 * 3` and result `7` in the Interactive console, with its prompt and toolbar. SHA-256: 1E9228E44D645A3455F6FB50F765F93F0E07E0514549643FBB8CDA1F2A14D477. |
-| `resources/images/runningExperiments/launch_button_switch.png` | 2350x1448 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_editor_current.png` | 1534x700 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | GAMA 2026-11 Windows light editor, cropped to the Boids tab, Basic and Interactive experiment buttons, and the nearby source context. SHA-256: B86C98E82EF761D50E95420E865D5A9BF5EC5DD8DD2A1150657F4DA3234E7B5B. |
-| `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png` | 1442x444 | delete | - | Not referenced by the current wiki; no review is needed unless it is reintroduced. |
-| `resources/images/runningExperiments/launch_editor_launch.png` | 2902x1660 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_experiment_param.png` | 766x425 | ok | References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md | Current GAMA 2026-11 light capture of the packaged Lotka–Volterra Parameters view. Its pane header, simulation name, all three category headings and every control/value are visible. Cropped at the pane boundary without a display rim or neighboring view. SHA-256: 39BF4BEA0B36CE1A1FA3AA34212933E90BE4B5C8A35DF18651AF4B08A4C7EA26. |
 | `resources/images/runningExperiments/launch_navigator_current.png` | 634x847 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Navigator shows a shipped Road Traffic model expanded to its road_traffic experiment entry. Cropped to the view without the yellow display edge. |
-| `resources/images/runningExperiments/launch_navigator_launch.png` | 2990x1748 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_prefs_auto_run.png` | 2332x1818 | ok | - | Matches the documented content. |
-| `resources/images/runningExperiments/launch_run_several_simulations.png` | 2990x1748 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/runningExperiments/launch_run_several_simulations_current.png` | 2554x1345 | ok | References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md | Current GAMA experiment window with three active Ant Foraging simulations and a populated comparison chart; relevant controls and full chart remain visible. SHA-256: 13AAE6E7CBFC4DAA0502DCF002458DCE70A622291A77B9035C2FA83CC49D32C1. |
 | `resources/images/runningExperiments/menuCommand_menu_agents.png` | 386x160 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | GAMA 2026-11 Windows light UI. The complete Agents menu and its application-menu trigger are visible; no yellow screen rim remains. SHA-256: aa6c22d65112c79e8d47b3c96e3130e4c34c0215bbc0ff2e7a60f2f626aefc16. |
 | `resources/images/runningExperiments/menuCommand_menu_agents_individual.png` | 656x321 | ok | References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md | GAMA 2026-11 Windows light UI. Both Agents menu levels, toolbar trigger, submenu commands and selected simulation are readable; the parent entry outline stays clear of its label, and the yellow screen rim is removed. SHA-256: b9bd652fb28f91400db61b3f4a47f4d441bd06da56b14dcc1bcc1bd7193bd33d. |
@@ -557,7 +432,6 @@ nobody has looked at the picture yet.
 | `resources/images/tutorials/Incremental_model6.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel/IncrementalModel_step6.md | Packaged GAMA capture of the running 3D multi-level model with the disease-spreading chart populated. |
 | `resources/images/tutorials/Luneray.jpg` | 988x398 | ok | Tutorials/Tutorials/LuneraysFlu.md | The location collage is clear at its current display size and introduces the tutorial setting. |
 | `resources/images/tutorials/forager_sensors.svg` | ? | ok | Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md | Current hash a30b6d4cf1619a0f439a451269fdb2c9020af558d814e3364720872f7febc72. The editable vector diagram matches the eight-ray sensor explanation; its 0°–315° labels advance clockwise from the right, with readable labels, no crop artifacts or unrelated content. |
-| `resources/images/tutorials/forager_step6.png` | 1919x1015 | delete | - | Superseded by a relevant crop that removes the machine-specific title path and unrelated panels. |
 | `resources/images/tutorials/forager_training.png` | 1340x910 | ok | Tutorials/Tutorials/ForagerRL.md, Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md | 1340x910 crop keeps the grid heatmap and training charts readable and removes the machine-specific title path. |
 | `resources/images/tutorials/incremental_model.png` | 2552x1384 | ok | Tutorials/Tutorials/IncrementalModel.md, Tutorials/Tutorials/IncrementalModel/IncrementalModel_step7.md | Packaged GAMA capture of the final running 3D model with the disease-spreading chart populated. |
 | `resources/images/tutorials/luneray1.png` | 1170x1160 | ok | Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step1.md | GAMA 2026-11, Windows, light theme. Current Model 1 result after 69 cycles, with susceptible people in green and infected people in red; the view fills a clean square crop without exposing a source path. SHA-256: EBA5F6744019D5B46E8EEE823A54B59973C7B5D923F87D200D9B23B537018E31. |
