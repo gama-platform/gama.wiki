@@ -115,7 +115,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
 | 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 11 | 3 | 0 | QGIS and GAMA illustrations pending refresh | partiel |
 | 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 1 | 0 | 0 | - | partiel |
-| 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | Corrected database list, `sql` skill identifier, connection-test failure behavior, GIS output CRS parameters and agent-creation syntax from source; continue checking examples and actions | partiel |
+| 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | Corrected database list, `sql` skill identifier, connection-test failure behavior, GIS output CRS parameters, map literals, agent-creation syntax and PostGIS setup flow from source; continue checking examples and actions | partiel |
 | 97 | `Tutorials/Recipes/UsingDataframes.md` | page | 0 | 0 | 0 | - | fait |
 | 98 | `Tutorials/Recipes/UsingDrivingSkill.md` | page | 1 | 0 | 0 | - | fait |
 | 99 | `Tutorials/Recipes/UsingFIPAACL.md` | page | 0 | 0 | 0 | Plugin models | fait |

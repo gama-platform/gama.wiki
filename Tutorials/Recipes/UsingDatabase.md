@@ -47,7 +47,7 @@ The `sql` skill actions require a map containing the connection parameters. It u
   * `dbtype` (mandatory): database type. Supported values are `mysql`, `postgres`, `postgis` and `sqlite`; the connector converts this value to lowercase.
   * `host` (optional): Host name or IP address of data server. It is absent when we work with SQlite.
   * `port` (optional): Port of connection. It is not required when we work with SQLite.
-  * `database`  (mandatory): Name of database. It is the file name including the path when we work with SQLite.
+  * `database` (required key): database name, or the SQLite database-file path. Use an empty value when connecting to a PostgreSQL or MySQL server without selecting a database.
   * `user` (optional): Username. It is not required when we work with SQLite.
   * `passwd`  (optional): Password. It is not required when we work with SQLite.
   * `crs` or `srid` (optional): coordinate reference system used when writing spatial data. `crs` accepts a CRS code; `srid` accepts an EPSG code. `crs` takes precedence when both are present. If neither is present, GAMA uses the output CRS configured in Preferences under **Data and Operators > GIS Coordinate Reference Systems**.
@@ -57,26 +57,26 @@ The `sql` skill actions require a map containing the connection parameters. It u
 ```
 // POSTGRES connection parameter
 map <string, string>  POSTGRES <- [
-     'host':'localhost',
-     'dbtype':'postgres',
-     'database':'BPH',
-     'port':'5432',
-     'user':'postgres',
-     'passwd':'abc'];
+     'host'::'localhost',
+     'dbtype'::'postgres',
+     'database'::'BPH',
+     'port'::'5432',
+     'user'::'postgres',
+     'passwd'::'abc'];
 
 //SQLite
 map <string, string>  SQLITE <- [
-    'dbtype':'sqlite',
-    'database':'../includes/meteo.db'];
+    'dbtype'::'sqlite',
+    'database'::'../includes/meteo.db'];
 
 // MySQL connection parameter
 map <string, string>  MySQL <- [
-    'host':'localhost',
-    'dbtype':'MySQL',
-    'database':'', // it may be a empty string
-    'port':'3306',
-    'user':'root',
-    'passwd':'abc'];
+    'host'::'localhost',
+    'dbtype'::'MySQL',
+    'database'::'', // it may be empty to connect to a server without selecting a database
+    'port'::'3306',
+    'user'::'root',
+    'passwd'::'abc'];
 ```
 
 ### Action `testConnection`: test a connection to a database
@@ -122,14 +122,14 @@ The action opens a database connection, executes the query and closes the connec
 **Example**: select data from table points.
 
 ```
-map <string, string>   PARAMS <- ['dbtype':'sqlite', 'database':'../includes/meteo.db'];
+map <string, string>   PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
 dataframe t <- select(PARAMS, "SELECT * FROM points;");
 ```
 
 **Example**: select data from table point with question marks from table points.
 
 ```
-map <string, string> PARAMS <- ['dbtype':'sqlite', 'database':'../includes/meteo.db'];
+map <string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
 dataframe t <- select(params: PARAMS,
                        select: "SELECT temp_min FROM points where (day>? and day<?);",
                        values: [10,20] );
@@ -155,7 +155,7 @@ The action creates a connection to a DBMS and executes the insert statement. If 
 **Example**: Insert data into table registration.
 
 ```
-map<string, string> PARAMS <- ['dbtype':'sqlite', 'database':'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../../includes/Student.db'];
 
 // several rows at once, using a dataframe
 do insert (params: PARAMS, 
@@ -165,7 +165,7 @@ do insert (params: PARAMS,
 // a single row, as a map of column:value pairs
 do insert (params: PARAMS, 
            into: "registration", 
-           data: ["id":105, "first":"Zara", "last":"Ali"]);
+           data: ["id"::105, "first"::"Zara", "last"::"Ali"]);
 
 // a single row, as a list of values in the table's column order
 int n <- insert (params: PARAMS, 
@@ -190,7 +190,7 @@ With the `sql` skill, the action opens a connection, runs the update statement a
 **Examples**: Using action `executeUpdate` to execute some SQL commands (create, insert, update, delete and drop).
 
 ```
-map<string, string> PARAMS <- ['dbtype':'sqlite',  'database':'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype'::'sqlite',  'database'::'../../includes/Student.db'];
 // Create table
 do executeUpdate (params: PARAMS, 
                   updateComm: "CREATE TABLE registration" 
@@ -202,7 +202,7 @@ do executeUpdate (params: PARAMS,
 do executeUpdate (params: PARAMS,  
                   updateComm: "INSERT INTO registration " + "VALUES(100, 'Zara', 'Ali', 18);");
 do insert (params: PARAMS, into: "registration", 
-           data: ["id":103, "first":"Zaid tim", "last":"Kha"]);
+           data: ["id"::103, "first"::"Zaid tim", "last"::"Kha"]);
 
 // executeUpdate with question marks
 do executeUpdate (params: PARAMS,
@@ -350,7 +350,7 @@ Because `AgentDB`'s connection to the database is kept alive, it can execute sev
 **Examples**:
 
 ```
-map<string, string> PARAMS <- ['dbtype':'sqlite', 'database':'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../../includes/Student.db'];
 ask agtDB {
    do connect params: PARAMS;
 
@@ -405,14 +405,14 @@ Spatial database operations support PostGIS and MySQL.
 **Example**:
 
 ```
-map<string,string> BOUNDS <- [	
-	'host':'localhost',
-        'dbtype':'postgres',
-	'database':'spatial_DB',
-	'port':'5433',
-        'user':'postgres',
-	'passwd':'tmt',
-	'select':'SELECT ST_AsBinary(geom) as geom FROM bounds;' ];
+	map<string,string> BOUNDS <- [
+		'host'::'localhost',
+		'dbtype'::'postgis',
+		'database'::'spatial_DB',
+		'port'::'5433',
+		'user'::'postgres',
+		'passwd'::'tmt',
+		'select'::'SELECT ST_AsBinary(geom) as geom FROM bounds;' ];
 ```
 
 * **Step 2**: define the boundary of the environment by using the map object defined in the first step (in the `global` block of the model).
@@ -440,12 +440,12 @@ species DB_accessor skills: [sql] {
 ```
 global {
 	map<string,string> PARAMS <- [
-					'host':'localhost',
-					'dbtype':'postgis',
-					'database':'spatial_db',
-					'port':'5432',
-					'user':'postgres',
-					'passwd':''];
+					'host'::'localhost',
+					'dbtype'::'postgis',
+					'database'::'spatial_db',
+					'port'::'5432',
+					'user'::'postgres',
+					'passwd'::''];
 	string QUERY <- "SELECT type, ST_AsEWKB(geom) as geom FROM buildings;";
 }      
 ```
@@ -462,7 +462,7 @@ init {
 
 ### Save Geometry data to database
 
-Saving agents in a database will be simply a set of insertion into the database. We can do as below:
+To create a PostGIS database and save agent geometries, first prepare an existing PostgreSQL database named `template_postgis` with the PostGIS extension installed. The target database must not already exist. Connect to the server with an empty `database` value, create the target database from the template, then update the connection map before creating its tables. This avoids trying to connect to the target before it exists.
 
 * **Step 1**: Define a species with the `sql` skill or inherit from `AgentDB`.
 
@@ -476,31 +476,24 @@ species DB_accessor skills: [sql] {
 
 ```
 global {
-	map<string,string> PARAMS <-  ['srid':'4326', // optional output CRS (EPSG code)
-					'host':'localhost','dbtype':'postgres','database':'spatial_db',
-					'port':'5432','user':'postgres','passwd':''];
+	map<string,string> PARAMS <- ['host'::'localhost', 'dbtype'::'postgres', 'database'::'',
+					'port'::'5434', 'user'::'postgres', 'passwd'::''];
+	string database_name <- "spatial_db";
 
 	init {
-	   create DB_accessor ;
-	   ask DB_accessor {
-		if (self.testConnection(PARAMS)){
-	           // create GIS database	
- 		   do executeUpdate(params:PARAMS, 
-		      updateComm: "CREATE DATABASE spatial_db with TEMPLATE = template_postgis;"); 
- 		   remove key: "database" from: PARAMS;
-		   put "spatial_db" key:"database" in: PARAMS;
-		
-                   //create table
-                   do executeUpdate params: PARAMS 
-				  updateComm : "CREATE TABLE buildings "+
-				  "( "  +
-                   	               " name character varying(255), " + 
-                                       " type character varying(255), " + 
-                                       " geom GEOMETRY " + 
-                                   ")";
-		    }else {
- 			write "Connection to MySQL can not be established ";
- 		    }	
+		create DB_Accessor;
+		ask DB_Accessor {
+			if (testConnection(PARAMS)) {
+				do executeUpdate(params: PARAMS,
+					updateComm: "CREATE DATABASE " + database_name + " WITH TEMPLATE = template_postgis;");
+				put database_name key: "database" in: PARAMS;
+				do executeUpdate(params: PARAMS, updateComm:
+					"CREATE TABLE bounds (geom GEOMETRY)");
+				do executeUpdate(params: PARAMS, updateComm:
+					"CREATE TABLE buildings (name character varying(255), type character varying(255), geom GEOMETRY)");
+			} else {
+				write "Connection to PostgreSQL cannot be established.";
+			}
 		}
 	}
 }
@@ -513,7 +506,7 @@ ask building {
    ask DB_Accessor {
 	do insert(params: PARAMS, 
                   into: "buildings",
-		  data: ["name":myself.name, "type":myself.type, "geom":myself.shape]);
+			  data: ["name"::myself.name, "type"::myself.type, "geom"::myself.shape]);
    }
 }
 ```
