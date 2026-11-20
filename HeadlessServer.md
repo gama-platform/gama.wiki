@@ -517,7 +517,7 @@ does not create missing agents.
 | `seed` | `0` (request a new engine-generated seed) | Finite numeric seed for the experiment. Supply a number to make the initialization use that seed. |
 | `until` | No client override | Boolean GAML expression evaluated in the simulation scope. If omitted, the model's experiment stop condition is retained. |
 | `console` | `true` | Forward console output (`SimulationOutput` and `SimulationDebug`). The global **Send console outputs to clients** preference must also be enabled. |
-| `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`); see [Status message flow](#status-message-flow). |
+| `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`, `SimulationStatusNeutral`); see [Status message flow](#status-message-flow). |
 | `dialog` | `false` | Forward information/error dialog messages (`SimulationDialog`, `SimulationErrorDialog`). This does not remotely answer interactive questions. |
 | `runtime` | `true` | Forward asynchronous runtime errors (`SimulationError`). Command failures are still returned when this is `false`. |
 
