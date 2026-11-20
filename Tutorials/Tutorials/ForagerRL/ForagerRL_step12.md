@@ -10,15 +10,11 @@ The Python interface follows the PettingZoo parallel step shape:
 
 ```python
 observations, infos = env.reset()
-
-while env.agents:
-    actions = {
-        agent_id: policy(observations[agent_id])
-        for agent_id in env.agents
-    }
-    observations, rewards, terminations, truncations, infos = env.step(actions)
-
-env.close()
+actions = {
+    agent_id: policy(observation)
+    for agent_id, observation in observations.items()
+}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 ```
 
-The observations, actions, rewards, terminations and truncations are mappings keyed by agent ID. The set of active agents may change during an episode, so build the actions from `env.agents` each time. Continue to the [multi-agent GAML model](ForagerRL_step13).
+This shows one parallel transition. Repeat it until the model's termination or truncation conditions end the episode, then close the environment. Observations, actions, rewards, terminations and truncations are mappings keyed by agent ID. Build each action mapping from the observations returned for the current step. Keep termination and truncation separate so the Python policy can distinguish an environment terminal state from a time limit. Continue to the [multi-agent GAML model](ForagerRL_step13).

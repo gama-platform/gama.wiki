@@ -14,8 +14,10 @@ agent = PPOAgent(state_dim=13, action_dim=2)
 agent.load("saved_models/ppo_forager.pth")
 
 env = gym.make(
-    "gama-gymnasium-v0",
-    gama_model_path="path/to/your_forager_model.gaml",
+    "gama_gymnasium_env/GamaEnv-v0",
+    gaml_experiment_path="path/to/your_forager_model.gaml",
+    gaml_experiment_name="gym_env",
+    gama_ip_address="localhost",
     gama_port=6868,
 )
 ```

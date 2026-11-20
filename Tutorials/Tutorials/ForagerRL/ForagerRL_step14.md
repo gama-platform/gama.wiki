@@ -27,15 +27,14 @@ observations, infos = env.reset()
 The bridge returns observations keyed by agent ID. Build an action for every currently active agent, then submit the mapping in one call:
 
 ```python
-while env.agents:
-    actions = {
-        agent_id: policy(observations[agent_id])
-        for agent_id in env.agents
-    }
-    observations, rewards, terminations, truncations, infos = env.step(actions)
-
-env.close()
+actions = {
+    agent_id: policy(observation)
+    for agent_id, observation in observations.items()
+}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 ```
+
+Repeat the interaction for each step of the episode, using the observations returned by the previous call to build the next action mapping. End the episode when the model reports termination or truncation for its agents, then close the environment.
 
 ## Choose a learning policy
 

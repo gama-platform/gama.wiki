@@ -9,19 +9,15 @@ list<string> agent_ids <- [
 ];
 ```
 
-Initialize each forager in a valid location and provide an observation and action-space entry for every ID. During evaluation, build the action mapping from the active-agent list so it reflects the agents still participating in the episode.
+Initialize each forager in a valid location and provide an observation and action-space entry for every ID. During evaluation, build the action mapping from the observations returned for the current step.
 
 ```python
 observations, infos = env.reset()
-
-while env.agents:
-    actions = {
-        agent_id: policy(observations[agent_id])
-        for agent_id in env.agents
-    }
-    observations, rewards, terminations, truncations, infos = env.step(actions)
-
-env.close()
+actions = {
+    agent_id: policy(observation)
+    for agent_id, observation in observations.items()
+}
+observations, rewards, terminations, truncations, infos = env.step(actions)
 ```
 
 A policy trained with fewer agents is not, by itself, evidence that the ten-agent model will work. Evaluate it with the larger model, inspect per-agent outcomes, and retrain or adjust the model if the observations, action spaces or task differ from training.

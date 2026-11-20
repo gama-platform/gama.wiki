@@ -8,22 +8,31 @@ The policy must return one action for every active agent. Use deterministic acti
 
 ```python
 observations, infos = env.reset()
-episode_rewards = {agent_id: 0.0 for agent_id in env.agents}
+agent_ids = list(observations)
+episode_rewards = {agent_id: 0.0 for agent_id in agent_ids}
+max_steps = 1000
 
-while env.agents:
+for _ in range(max_steps):
+    if not observations:
+        break
     actions = {
-        agent_id: policy(observations[agent_id])
-        for agent_id in env.agents
+        agent_id: policy(observation)
+        for agent_id, observation in observations.items()
     }
     observations, rewards, terminations, truncations, infos = env.step(actions)
     for agent_id, reward in rewards.items():
         episode_rewards[agent_id] += reward
+    if all(
+        terminations.get(agent_id, False) or truncations.get(agent_id, False)
+        for agent_id in episode_rewards
+    ):
+        break
 
 print(episode_rewards)
 env.close()
 ```
 
-Use the same action format and observation interpretation as the training policy. Record termination and truncation separately when comparing runs; they represent different episode outcomes in the API.
+Set `max_steps` to a positive episode limit appropriate for the model. The loop stops when all agents report termination or truncation, when the observations become empty, or when that limit is reached. Use the same action format and observation interpretation as the training policy. Record termination and truncation separately when comparing runs; they represent different episode outcomes in the API.
 
 ## Tutorial summary
 
