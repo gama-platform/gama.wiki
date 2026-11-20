@@ -65,7 +65,7 @@ display my_display2 title: "my_display2" {
 }
 ```
 
-`datalist` is particularly suitable in the case where the number of data series to plot can change during the simulation. As an example, when we want to plot the evolution of an attribute value for each agent (and new agents are created), we need to use this statement. As an example, in the following model, we want to plot the `energy` of each `people` agent. Each simulation step one agent is created.
+Use `datalist` when the number of series can change during a simulation. In this model, it plots each `people` agent's energy; the population starts with three agents and grows to five, so the chart adds series as agents are created.
 
 ```
 
@@ -75,7 +75,7 @@ global {
         create people number: 3;
     }
     
-    reflex population_growth when: length(people) < 8 {
+    reflex population_growth when: length(people) < 5 {
         create people number: 1;
     }
 
@@ -96,7 +96,7 @@ experiment my_experiment mode: gui {
     output {
     	display my_display title: "my_display" {
 		   chart "my_chart" kind: series {
-				datalist people collect (each.name) value:  people collect (each.energy) color: people collect (each.color) ;
+				datalist legend: people collect (person: person.name) value: people collect (person: person.energy) color: people collect (person: person.color);
 		    }
 		}
     }
@@ -148,7 +148,7 @@ The screenshot below shows a histogram of X positions, as a separate example fro
 
 ![A histogram of X positions.](resources/images/definingGUIExperiment/charts_histogram.png)
 
-Histograms are often used to display the distribution of a value inside a population. For example, consider a population of people agents with an `age` attribute. The following model uses `distribution_of` to divide their ages into 20 ranges between 0 and 100. `truncated_gauss(50.0, 50.0)` samples from a normal distribution with mean 50 and standard deviation 50, restricted to the interval between 0 and 100.
+Histograms are often used to display the distribution of a value inside a population. For example, consider a population of people agents with an `age` attribute. The following model uses `distribution_of` to divide their ages into 20 ranges between 0 and 100. `truncated_gauss(50.0, 50.0)` samples from a normal distribution with mean 50 and standard deviation 50, with values strictly between 0 and 100.
 
 ```
 model NewModel
@@ -269,25 +269,36 @@ experiment my_experiment mode: gui {
 }
 ```
 
-We thus displayed the evolution of the age distribution using both a histogram chart (for the instantaneous distribution) and a heatmap display to key a track of the evolution over time. In the heatmap, the left Y-axis represents the time (the simulation step number); as a consequence 1 line represents the state at 1 simulation step. The x-axis represents the various ranges of the distribution (same meaning as for histograms). The right Y-axis shows the meaning of the color gradient.
+This displays the age distribution with a histogram and keeps a record of how that distribution changes over time in the heatmap. In the heatmap, the left Y-axis represents the time (the simulation step number); as a consequence 1 line represents the state at 1 simulation step. The x-axis represents the various ranges of the distribution (same meaning as for histograms). The right Y-axis shows the meaning of the color gradient.
 
 <!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_heatmap_current.png — Capture the histogram and heatmap after a short run of this model. Show the age ranges, time axis and colour scale clearly. -->
 
 ### `scatter`
 
-The scatter chart plots x and y values for each sample. For example, it can show each person's age against their weight; unlike a `series` chart, its x-axis does not represent simulation time implicitly. This example assumes the `people` species has both `age` and `weight` attributes.
-
-Here is an example of a chart of type `scatter` on the previous model example:
+The scatter chart plots x and y values for each sample; unlike a `series` chart, its x-axis does not represent simulation time implicitly. This complete model plots age against weight for 100 agents.
 
 ```
-experiment my_experiment mode: gui {
+model AgeAndWeight
+
+global {
+    init {
+        create people number: 100;
+    }
+}
+
+species people {
+    float age <- truncated_gauss(50.0, 50.0);
+    float weight <- age * 0.5 + rnd(0.0, 25.0);
+}
+
+experiment AgeAndWeight mode: gui {
     output {
-	display my_display title: "my_display" {
-	    chart "Age and weight" kind: scatter {
-		data "People" value: people collect {each.age, each.weight}
-		    accumulate_values: true line_visible: false;
-	    }
-	}		
+        display "Age and weight" {
+            chart "Age and weight" kind: scatter x_label: "Age" y_label: "Weight" {
+                data "People" value: people collect (person: {person.age, person.weight})
+                    accumulate_values: false line_visible: false;
+            }
+        }
     }
 }
 ```  
