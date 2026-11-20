@@ -7,12 +7,12 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 231 |
 | images on disk | 383 |
-| images referenced by a page | 242 |
+| images referenced by a page | 241 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 141 |
-| SCREENSHOT NEEDED markers | 21 |
+| on disk, referenced by nothing | 142 |
+| SCREENSHOT NEEDED markers | 22 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 131 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 132 |
 | examined by a human or an agent | 304 |
 | still unchecked | 79 |
 
@@ -36,6 +36,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
+- `Capture`  (References/PlatformDocumentation/RunningExperiments/Displays.md:42)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
@@ -166,6 +167,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/recipes/gitWithGama/nextImportGitProject.png`
 - `resources/images/recipes/roads_structure.PNG`
 - `resources/images/recipes/unit_tests_isgreater.png`
+- `resources/images/runningExperiments/displays_java2D_more_commands.png`
 - `resources/images/runningExperiments/launch_button_switch.png`
 - `resources/images/runningExperiments/launch_editor_different_types_of_experiment.png`
 - `resources/images/runningExperiments/launch_editor_launch.png`
@@ -469,7 +471,7 @@ nobody has looked at the picture yet.
 | `resources/images/runningExperiments/batch_Status_field_expanded.png` | 480x800 | ok | References/PlatformDocumentation/RunningExperiments/BatchSpecific.md | Cropped to the complete journal header and entries; the run count and status messages remain readable without the unused window frame or lower blank area. SHA-256: B7702463667E76EE179F3906F75A3B596B0F9D8CB83B797A61E3E83650A681C4. |
 | `resources/images/runningExperiments/display_java2D.png` | 1790x1300 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Full Java2D simulation display with useful map detail and toolbar context; no visible capture outline. SHA-256: 6F74B90A7CE148D3B34946526800AB1AD0E97882A26A4C5C63F27369C5E5FB07. |
 | `resources/images/runningExperiments/displays_fullscreen_context.png` | 2554x1434 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Fullscreen Java2D display retains the simulation and both toolbar groups in context. SHA-256: D1F50F379F93B9BC4392AF0821C50CF5077AF6646075FC63C9568113C6017A8A. |
-| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 985x900 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | GAMA 2026-11 Windows light UI. The active map display, its toolbar, the complete context menu and Presentation submenu remain together; a tight box traces the parent entry without covering it. SHA-256: cc62fdd4a4ce220c967b515c11d1ddf7c03f93fa796d931679625dacc913e7c9. |
+| `resources/images/runningExperiments/displays_java2D_more_commands.png` | 985x900 | reshoot | - | The display, complete context menu and Presentation submenu are visible, but the right-click location is not identified. Capture the menu route with a pointer or click marker on the display surface, outside the menu labels. SHA-256: cc62fdd4a4ce220c967b515c11d1ddf7c03f93fa796d931679625dacc913e7c9. |
 | `resources/images/runningExperiments/displays_opengl.png` | 1790x1300 | ok | References/PlatformDocumentation/RunningExperiments/Displays.md | Full 3D simulation display with readable terrain, agents, axes and controls; no unrelated desktop content. SHA-256: DE2C0AB000055ABD8D9C0763A9115F25004D074F13D5B7CF567C5EE28B363D30. |
 | `resources/images/runningExperiments/errors_view_div0.png` | 880x404 | reshoot | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Error stack is readable but shown in the older interface; reproduce the division-by-zero example in the current build and retain its complete Errors view. SHA-256: 9382553EA794EF25200822F5382CB95C26E62DD60BB74599CBEF439AF23213C9. |
 | `resources/images/runningExperiments/errors_view_nilagent.png` | 1134x360 | reshoot | References/PlatformDocumentation/RunningExperiments/ErrorsView.md | Warning stack is readable but shown in the older interface; reproduce the nil-agent example in the current build and retain its complete Errors view. SHA-256: ACEC0C6CA18E6F59DE54DD6CF64D92D397228AE436740FFCADDF4C2E8963B2E0. |

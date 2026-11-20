@@ -8,8 +8,8 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | The generated register currently has 242 referenced images: 212 `ok` and 30 `reshoot`, with none missing. It records 383 images on disk and 141 unreferenced assets; 55 are marked `delete`. Every referenced image has a current verdict. |
-| Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. Continue checking that menu captures retain their trigger and complete menu path. |
+| Inventory | The generated register currently has 241 referenced images: 211 `ok` and 30 `reshoot`, with none missing. It records 383 images on disk and 142 unreferenced assets; 55 are marked `delete`. Every referenced image has a current verdict. |
+| Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. The display context-menu capture needs its click location marked before it is restored to the page. |
 | Preferences | The current GAMA tabs, Advanced preferences page and reset confirmation are reviewed; Execution shows monitors enabled and Network shows the server disabled. Capture the native macOS application menu route to Settings. Keep the stored defaults; no reset is needed. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. The editor, Outline and Navigation minimap image has been recaptured in one contextual frame. |
 | Workspace | Retake imports and invalid resource-path examples. Preserve overview context in Navigator location images. |
@@ -17,4 +17,4 @@ Review every referenced screenshot against its page, at native resolution and re
 | Development | Capture procedures in a matching Eclipse installation; 16 screenshot markers remain across release, plug-in, installation, Java API, skill and type pages. |
 | Other pages | One local-history illustration remains in the editor page. Two graphical-editor markers are deferred because that plug-in is not installed. |
 
-There are 21 screenshot-needed markers across 10 pages: 16 for development workflows, two deferred Graphical Editor captures, one local-history illustration, one macOS Preferences menu route, and one parameter-view illustration matching the tutorial's declared categories. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
+There are 22 screenshot-needed markers across 11 pages: 16 for development workflows, two deferred Graphical Editor captures, one local-history illustration, one macOS Preferences menu route, one parameter-view illustration matching the tutorial's declared categories, and one display context-menu capture with its click location visible. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
