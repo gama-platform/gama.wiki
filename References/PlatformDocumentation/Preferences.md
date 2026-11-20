@@ -10,6 +10,9 @@ On Linux and Windows, open **Support > Preferences**. On macOS, open the GAMA ap
 
 ![The Support menu on Linux and Windows with Preferences.](resources/images/preferences/pref_open_support_menu.png)
 
+<!-- SCREENSHOT NEEDED: resources/images/preferences/pref_macos_settings_menu.png
+Capture the native macOS GAMA application menu with Settings... visible. Keep the menu trigger and Settings... item readable, cropped to the menu and its trigger. -->
+
 The buttons at the bottom of the view provide these actions:
 
 - **Revert to defaults** restores default values for all preferences and asks before restarting the platform.

@@ -10,7 +10,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | images referenced by a page | 243 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 141 |
-| SCREENSHOT NEEDED markers | 19 |
+| SCREENSHOT NEEDED markers | 20 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 131 |
 | examined by a human or an agent | 305 |
@@ -34,6 +34,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
+- `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)

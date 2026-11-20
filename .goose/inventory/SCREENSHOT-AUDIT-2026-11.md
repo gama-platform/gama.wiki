@@ -10,7 +10,7 @@ Review every referenced screenshot against its page, at native resolution and re
 | --- | --- |
 | Inventory | The generated register currently has 243 referenced images: 212 `ok` and 31 `reshoot`, with none missing. It records 384 images on disk and 141 unreferenced assets; 55 are marked `delete`. Two previously unchecked references have been inspected and the remaining work is listed per image. |
 | Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. Continue checking that menu captures retain their trigger and complete menu path. |
-| Preferences | Check Interface, Execution, Displays, Data and Operators, reset confirmation and macOS menu at native size. Advanced preferences image needs a shorter window with readable controls. |
+| Preferences | The current GAMA tabs, Advanced preferences page and reset confirmation are reviewed; Execution shows monitors enabled and Network shows the server disabled. Capture the native macOS application menu route to Settings. Keep the stored defaults; no reset is needed. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. |
 | Workspace | Retake imports and invalid resource-path examples. Preserve overview context in Navigator location images. |
 | Tutorials and recipes | Review all referenced captures, including tutorial outputs, charts, model state, external UI and diagram assets. |
