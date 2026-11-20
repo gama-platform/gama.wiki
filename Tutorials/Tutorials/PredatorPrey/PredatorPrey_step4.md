@@ -36,11 +36,11 @@ monitor "number of preys" value: nb_preys;
 
 A species browser displays agents of a species. The image shows the species browser in the interface.
 
-![images/browser_table.png](resources/images/tutorials/predator_prey_browser.png)
+![The prey population browser lists prey agents and their visible attributes in the light GAMA interface.](resources/images/tutorials/predator_prey_browser.png)
 
 An agent inspector shows the state of an individual agent. The image shows an agent inspector.
 
-![images/inspector.png](resources/images/tutorials/predator_prey_inspector.png)
+![The inspector shows the selected prey agent's location, energy and other attributes.](resources/images/tutorials/predator_prey_inspector.png)
 
 ## Complete Model
 
