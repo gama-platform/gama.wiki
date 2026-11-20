@@ -235,7 +235,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 210 | `InstallingDevVersion.md` | page | 0 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
 | 211 | `InteractiveConsole.md` | page | 4 | 0 | 0 | - | fait |
 | 212 | `Introduction-To-Gama-Java-API.md` | page | 0 | 1 | 0 | Current API search screenshot pending | partiel |
-| 213 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
+| 213 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | Experiment mode conversion, legacy `type:` warning and recording facet checked against `ExperimentSpecies` and `GamlSyntacticConverter`; the `gui` no-recording example now preserves behavior | fait |
 | 214 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |
 | 215 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
 | 216 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Older releases identified; current tutorials linked | fait |

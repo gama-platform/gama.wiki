@@ -188,14 +188,14 @@ The `save_simulation()` action has been removed. The `Save` statement now uses `
 | `save to: "file.sim" type: "json"` | `save to: "file.sim" format: "json"` |
 | `save to: "file.sim" with: [a, b]` | `save to: "file.sim" attributes: [a, b]` |
 
-The `memorize` experiment mode has been removed. Recording is now a facet of a GUI experiment. In current syntax, use `mode: gui` for GUI experiments and `mode: batch` or `mode: test` for those execution modes. The legacy `type:` facet is accepted with a deprecation warning; new and updated models should use `mode:`.
+The `memorize` experiment mode has been removed. To preserve its state recording, use a GUI experiment with `record: true`. A GUI experiment that did not record needs only `mode: gui`. You can limit recording with an expression such as `record: every(10 #cycles)`. Changing `type:` to `mode:` does not convert the old `memorize` behavior automatically. Use `mode: batch` or `mode: test` for those execution modes. The legacy experiment `type:` facet is accepted with a deprecation warning; new and updated models should use `mode:`.
 
 | Before | After |
 |---|---|
 | `experiment e type: memorize` | `experiment e mode: gui record: true` |
-| `experiment e type: gui` (no recording) | `experiment e mode: gui record: every(10 #cycles)` to record one step out of ten |
+| `experiment e type: gui` (no recording) | `experiment e mode: gui` |
 
-`step_back` and the "Step back" control of the interface require this facet. Batch experiments cannot be recorded.
+To add rewind to a GUI experiment without recording every cycle, use `experiment e mode: gui record: every(10 #cycles)`. `step_back` and the "Step back" control of the interface require recording. Batch experiments cannot be recorded.
 
 See [Save and restore Simulations](Save-and-restore-simulations) for examples with `save`, `restore` and `record`.
 
