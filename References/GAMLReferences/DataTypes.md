@@ -8,9 +8,64 @@ There are 4 categories of types:
 * parametric types, a refinement of complex types (mainly children of container) that is dynamically constructed using an enclosing type, a contents type and a key type,
 * species types, dynamically constructed from the species declarations made by the modeler (and the built-in species present).
 
-The diagram shows selected relationships among built-in GAML types. It is a simplified view; GAML also provides other built-in types, parameterized container types and model-specific species types.
+The diagram below includes the type names listed in the GAML reference and groups them by category. Arrows inside the container branch show the Java supertype relationships declared by the corresponding GAMA types. Container parameters and species names declared by a model are open-ended, so the diagram shows their forms rather than enumerating every possible specialization.
 
-![A simplified diagram of selected relationships among built-in GAML types.](resources/images/gamlReferences/types_hierarchy.png)
+```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#eaf2f8"
+    primaryTextColor: "#203040"
+    primaryBorderColor: "#557b9d"
+    lineColor: "#52616b"
+    secondaryColor: "#edf3ea"
+    tertiaryColor: "#fff4dc"
+    actorBkg: "#eaf2f8"
+    actorBorder: "#557b9d"
+    actorTextColor: "#203040"
+    actorLineColor: "#557b9d"
+    signalColor: "#52616b"
+    signalTextColor: "#203040"
+    activationBkgColor: "#edf3ea"
+    activationBorderColor: "#70805a"
+---
+flowchart TB
+  gamaTypes["GAML types"]
+  primitive["Primitive built-in types<br/>bool · float · int · string"]
+  values["Other built-in types<br/>action · agent · date · font · gaml_type<br/>geometry · image · message · object<br/>path · point · rgb · skill · topology · unknown"]
+  plugins["Other types registered by extensions<br/>anova · BDIPlan · emotion · joint · kml<br/>mental_state · Norm · predicate · regression<br/>Sanction · social_link"]
+  container["container&lt;KeyType, ValueType&gt;"]
+  list["list&lt;T&gt;"]
+  matrix["matrix&lt;T&gt;"]
+  field["field"]
+  map["map&lt;K, V&gt;"]
+  graph["graph&lt;T&gt;"]
+  pair["pair&lt;K, V&gt;"]
+  file["file&lt;T&gt;"]
+  directory["directory"]
+  species["species&lt;T&gt;"]
+  conversation["conversation"]
+  dataframe["dataframe"]
+  declared["Species names declared in a model"]
+
+  gamaTypes --> primitive
+  gamaTypes --> values
+  gamaTypes --> plugins
+  gamaTypes --> container
+  container --> list
+  container --> matrix
+  matrix --> field
+  container --> map
+  container --> graph
+  container --> pair
+  container --> file
+  file --> directory
+  container --> species
+  container --> conversation
+  container --> dataframe
+  species --> declared
+```
 
 ## Primitive built-in types
 

@@ -20,14 +20,16 @@ automatic deletion: HTML, external consumers or unusual markup may still referen
 
 Do not edit these outputs by hand:
 
-- `References/GAMLReferences/Statements.md`, `Operators*`, `BuiltIn*`, `DataTypes*`, `FileTypes*`,
+- `References/GAMLReferences/Statements.md`, `Operators*`, `BuiltIn*`, `FileTypes*`,
   `UnitsAndConstants*`, `Exhaustive-list-of-GAMA-Keywords*`.
 - `WikiOnly/Operators*.md`.
 - `References/PluginDocumentation/Extension_*.md`.
 
-Locate the corresponding generator or source annotation in the GAMA checkout. Regenerate with the
-project's supported process and explain the source fix. If regeneration is unavailable, report the
-required fix rather than patching generated pages as if the change were durable.
+`References/GAMLReferences/DataTypes.md` is maintained in the wiki. The current
+`gama.documentation.transform.XmlToWiki.createAllWikis()` generator does not emit it. For the
+generated files above, locate the corresponding generator or source annotation in the GAMA checkout.
+Regenerate with the project's supported process and explain the source fix. If regeneration is
+unavailable, report the required fix rather than patching generated pages as if the change were durable.
 
 ## Working tree
 
