@@ -22,7 +22,7 @@ The buttons at the bottom of the view provide these actions:
 - **Export to preferences** writes stored preference values to a `.prefs` file.
 - **Cancel** discards unsaved changes; **Save** applies them.
 
-The file written by **Export to preferences** cannot currently be read back by **Import...**. To apply settings temporarily in an experiment, use **Export to GAML** as described below.
+Although both actions use the `.prefs` extension, **Import...** reads an XML preferences file while **Export to preferences** writes Java Properties text (`key=value`). The exported file therefore cannot be re-imported as a backup. To apply exposed preference values during a simulation, use **Export to GAML** and run the generated `Set __PREFS__` experiment; GAMA restores the previous values when the experiment closes.
 
 ![The confirmation shown when restoring default preferences.](resources/images/preferences/pref_revert_confirm.png)
 
