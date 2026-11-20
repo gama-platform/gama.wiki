@@ -364,23 +364,45 @@ The `chart`, `data` and `datalist` statements provide additional facets for conf
 
 ### Error values
 
-Error bars show a value together with a range around it. The `y_err_values` facet of `data` supplies the lower and upper endpoints for each plotted value.
+Error bars show a plotted value together with lower and upper bounds. For each cycle, this model plots the population's average age and uses its minimum and maximum ages as the error-bar endpoints. In `y_err_values`, each pair contains the lower endpoint followed by the upper endpoint.
 
-In this example, the chart plots the average age and uses the population minimum and maximum as the lower and upper error-bar endpoints. Each pair in `y_err_values` is one low/high endpoint pair for a data series.
 ```
-experiment my_experiment mode: gui {
-    float minimum_cycle_duration <- 0.1;
+model AgeErrorBars
+
+global {
+    init {
+        create people number: 100;
+    }
+}
+
+species people {
+    float age <- rnd(35.0, 65.0);
+
+    reflex grow {
+        age <- age + 0.2;
+    }
+
+    reflex die when: age >= 70 {
+        create people { age <- 35.0; }
+        do die();
+    }
+}
+
+experiment AgeErrorBars mode: gui {
+    float minimum_cycle_duration <- 0.2;
     output {
-	display my_display title: "my_display" {
-		chart "my_chart" kind: series {
-		data "average age" value: people mean_of each.age color: #red
-                           y_err_values: [[people min_of each.age, people max_of each.age]];
-	    }
-	}
+        display "Average age and range" {
+            chart "Average age and population range" kind: series
+                x_label: "Simulation step" y_label: "Age (years)" y_range: {40, 60} {
+                data "Average age" value: people mean_of each.age
+                    color: #red
+                    y_err_values: [[people min_of each.age, people max_of each.age]];
+            }
+        }
     }
 }
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_error_current.png — Capture the average-age series and its lower/upper error-bar endpoints from this example. Keep the complete axes and legend visible, and check that the endpoints match the population minimum and maximum. -->
+![Average age by simulation step, with error bars extending to the population minimum and maximum at each step.](resources/images/definingGUIExperiment/charts_error_current.png)
 
 [//]: # (endConcept|defining_charts)

@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 389 |
-| images referenced by a page | 234 |
+| images on disk | 390 |
+| images referenced by a page | 235 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 155 |
-| SCREENSHOT NEEDED markers | 28 |
+| SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 132 |
-| examined by a human or an agent | 310 |
+| examined by a human or an agent | 311 |
 | still unchecked | 79 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -39,7 +39,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
-- `resources/images/definingGUIExperiment/charts_error_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:384)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
@@ -234,7 +233,8 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/charts_box_whisker_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The current 26-step chart shows the mean, median, quartiles and whiskers within the documented 0–100 age bounds. SHA-256: 63621B2C5344FA1198552E9CF1611C70473DA314C8D219B345308B2701B134BF. |
 | `resources/images/definingGUIExperiment/charts_datalist.png` | 3426x2002 | delete | - | Replaced by the current Windows light-interface capture of the five changing series. SHA-256: 72FBCDF9B4839B81A01257307A119D73C95E942E7FF8253E855696F89CDEB45E. |
 | `resources/images/definingGUIExperiment/charts_datalist_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. Five agent energy series are visible with distinct markers and separate colours; the display title, time axis and legend are complete. SHA-256: 8054fafeb2ac130df4b543007c6aeaea5dedb1bb3517fab759996004cbd686a9. |
-| `resources/images/definingGUIExperiment/charts_error.png` | 2490x1230 | reshoot | - | The example bounds ages to 0–100, but the plotted lower bounds fall below zero. Capture the verified model output and retain readable axes and legend. SHA-256: 8CBC9588BA3BCFC7FBCA9A9F865C64513AB2E510390F414D42D8CB880252ACCE. |
+| `resources/images/definingGUIExperiment/charts_error.png` | 2490x1230 | delete | - | Superseded by `charts_error_current.png`, which shows the verified average-age series and population range. SHA-256: 8CBC9588BA3BCFC7FBCA9A9F865C64513AB2E510390F414D42D8CB880252ACCE. |
+| `resources/images/definingGUIExperiment/charts_error_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Current local-alpha GAMA 2026-11 Windows light capture. The complete series chart shows average age with per-step error bars ending at the population minimum and maximum; axes, legend and labels are legible. SHA-256: EDD019AEC82137583A54EE03429964221777704A8F71C294E54F036B64A880AC. |
 | `resources/images/definingGUIExperiment/charts_heatmap.png` | 2524x1244 | delete | - | Replaced by the current local-alpha capture of the age distribution by simulation step. SHA-256: 1A4BE0FEC8B6061E88002690F8D03B708895A80D8C1200EFE563FE5F677B88F4. |
 | `resources/images/definingGUIExperiment/charts_heatmap_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The heatmap shows age ranges, simulation steps, a readable count scale and the complete chart title. SHA-256: 65A9A2E906CD94F0C7CD0CA9AC64AAF3EC4FF802E2AA9CC76B0165558B40F90D. |
 | `resources/images/definingGUIExperiment/charts_histogram.png` | 700x237 | delete | - | Removed as a redundant, low-resolution histogram example; the following current histogram image demonstrates this chart kind. SHA-256: C00A40A51120E406A680521899437E44F8D73DB79F821AA84D08B07D95D31318. |
