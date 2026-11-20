@@ -185,7 +185,7 @@ See the full tutorial on [Class Definition](ClassDefinition) for a step-by-step 
 The headless server (`gama-server`) has received significant improvements in this release, making it more reliable and easier to integrate into external workflows:
 
 *   **Command-queue management** - a new preference (`pref_server_command_queue_size`, int, default 50) controls the maximum number of pending commands, preventing memory issues when sending many requests rapidly ([#1154](https://github.com/gama-platform/gama/pull/1154)).
-*   **Status listening** - clients can now subscribe to server status updates (experiment started, finished, error) in real time ([#1278](https://github.com/gama-platform/gama/pull/1278)).
+*   **Simulation status messages** - server clients receive experiment lifecycle updates and a separate run-completion event. Clients can request the current lifecycle state and enable or disable status-bar message forwarding while an experiment is loaded ([#1278](https://github.com/gama-platform/gama/pull/1278); [command details](HeadlessServer#simulation-status-subscribe)).
 *   **New `gama.server_command` extension point** - plugins can register custom commands that are available over the WebSocket protocol ([#1129](https://github.com/gama-platform/gama/pull/1129)).
 *   **Desktop server console** - the GUI includes a server console for viewing server messages and connected clients, changing the port, and starting, stopping or restarting the server. Its menu also controls startup and exchange logging; the desktop server remains disabled by default.
 *   **Server regression tests** - automated tests cover server command handling, error cases and lifecycle behavior.
