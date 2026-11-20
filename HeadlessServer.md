@@ -55,20 +55,239 @@ The default protocol accepts the commands below. Each request is a JSON object w
 | Command | Purpose |
 |---|---|
 | `load` | Compile a model and start a named experiment. Parameters, stop condition and message-forwarding options are described in [The `load` request](#the-load-request). |
-| `play`, `pause` | Start or pause the current experiment. |
-| `step` | Advance the experiment; optional `nb_step` and `sync` control the number of steps and whether the reply waits for completion. |
-| `back`, `stepBack` | Restore recorded state; `back` and `stepBack` are aliases. Recording must be enabled and a prior state available. |
-| `stop`, `reload` | Close the experiment or initialize a fresh run of its current model. `stop` does not shut down the server. |
-| `expression`, `evaluate` | Evaluate a GAML expression in the experiment context; the two names are aliases. An expression beginning with `?` returns keyword documentation. |
-| `validate` | Check a GAML expression supplied in `expr`; optional Boolean `syntax` selects syntax-only validation. |
+| `play`, `pause`, `step`, `back`, `stepBack`, `stop`, `reload` | Control an experiment. See [Experiment control commands](#experiment-control-commands) for fields, defaults and failure responses. |
+| `expression`, `evaluate` | Evaluate a GAML expression in the experiment context; the two names are aliases. An expression beginning with `?` returns keyword documentation. See [Expression evaluation](#expression-and-evaluate). |
+| `validate` | Check a GAML expression supplied in `expr`; optional Boolean `syntax` selects syntax-only validation. See [Validate](#validate). |
 | `ask` | Call an action on the experiment agent or a referenced agent, with optional JSON `args`. See [Calling agent actions](#calling-agent-actions-with-ask). |
-| `describe` | Compile a server-side model file and return its experiment, species, variable and action metadata. The `experiments`, `speciesNames`, `speciesVariables` and `speciesActions` flags select which parts to include; all default to `true`. |
-| `upload`, `download` | Write UTF-8 text to, or read UTF-8 text from, a path on the server machine. Both operate on server-side files. |
-| `simulation_status_request` | Return the current experiment status. |
-| `simulation_status_subscribe`, `simulation_status_unsubscribe` | Enable or disable forwarding of status-bar messages for the requesting connection. |
-| `get_preferences`, `set_preference` | Read or change remotely exposed platform preferences; see [Platform preference commands](#platform-preference-commands). |
+| `describe` | Compile a server-side model file and return its experiment, species, variable and action metadata. See [Describe](#describe). |
+| `upload`, `download` | Write UTF-8 text to, or read UTF-8 text from, a path on the server machine. See [Upload and download](#upload-and-download). |
+| `simulation_status_request` | Return the current experiment status; see [`simulation_status_request`](#simulation_status_request). |
+| `simulation_status_subscribe`, `simulation_status_unsubscribe` | Enable or disable forwarding of status-bar messages for the requesting connection; see [`simulation_status_subscribe`](#simulation_status_subscribe) and [`simulation_status_unsubscribe`](#simulation_status_unsubscribe). |
+| `get_preferences`, `set_preference` | Read or change remotely exposed platform preferences; see [`get_preferences`](#get_preferences) and [`set_preference`](#set_preference). |
 | `server_log` | Toggle exchange logging for the running server; see [Enable or disable logging over WebSocket](#enable-or-disable-logging-over-websocket). |
 | `exit` | Exit the GAMA server process. Use this only when shutting down that process is intended. |
+
+### Response format and errors
+
+A command response has the form `{"type":"...","content":...,"command":{...}}`. The `command` member echoes
+the request fields (the internal `server` field, when present, is omitted). A command whose result is JSON returns
+that value as JSON in `content`; it is not wrapped in a JSON string. Most commands return
+`CommandExecutedSuccessfully` with empty `content` when they succeed. See each command below for exceptions.
+
+| Response type | Meaning |
+|---|---|
+| `MalformedRequest` | A required field is missing or a field has an invalid representation. |
+| `UnableToExecuteRequest` | The request is understood but cannot be completed in the current state, or a resource, action, model, or expression cannot be used. |
+| `RuntimeError` | A GAML initialization or execution error was raised while handling a command. |
+| `GamaServerError` | An unexpected server-side error occurred; an unknown command name also uses this response. |
+| `SimulationError` | An asynchronous simulation error, independent of the response to the command that started the work. |
+
+Asynchronous messages have `type` and `content`, and may include `exp_id`; they do not contain `command`. They include
+experiment lifecycle and output notifications such as `SimulationStatus`, `SimulationEnded`, `SimulationOutput`,
+and `SimulationDebug`. Install a message handler before sending requests because initialization output can precede
+the `load` response.
+
+### Experiment control commands
+
+In headless mode, these commands require the `exp_id` returned by `load` and can address only an experiment owned
+by the requesting WebSocket connection. A missing `exp_id` returns `MalformedRequest`; an unknown, closed, or
+inaccessible experiment returns `UnableToExecuteRequest`. In desktop GUI mode, `exp_id` is optional and commands
+address GAMA's single current experiment; when no live experiment is available, the command returns
+`UnableToExecuteRequest` unless noted otherwise below.
+
+#### `play`
+
+```json
+{"type":"play","exp_id":"exp","sync":false}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode | Experiment to start. |
+| `sync` | `false` | In headless mode, wait for completion only when this is true and either the request has a non-empty `until` field or the experiment is a batch experiment. GUI mode does not use this field to defer the reply. |
+| `until` | No effect on the stop condition | In headless mode, a non-empty value marks this play request for deferred completion when `sync` is true. Set the actual stop condition on `load.until` or in the model. |
+
+Success returns `CommandExecutedSuccessfully`. Headless mode reports `UnableToExecuteRequest` if the controller cannot
+start. GUI mode reports it when no experiment is loaded, the simulation has ended, or the controller is full. In GUI
+mode, the reply acknowledges the start request; use the asynchronous `SimulationEnded` message to detect completion.
+
+#### `pause`
+
+```json
+{"type":"pause","exp_id":"exp"}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode | Experiment to pause. |
+
+Success returns `CommandExecutedSuccessfully` with empty `content`. If the controller cannot pause the experiment,
+the server returns `UnableToExecuteRequest`.
+
+#### `step`
+
+```json
+{"type":"step","exp_id":"exp","nb_step":1,"sync":false}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode | Experiment to advance. |
+| `nb_step` | `1` | Number of simulation steps to request. An integer is expected. |
+| `sync` | `false` | Wait for the requested step operation before returning when true. |
+
+Success returns `CommandExecutedSuccessfully` with empty `content`. If the simulation has ended or the controller
+cannot accept the operation, the response is `UnableToExecuteRequest`. A runtime error raised during a synchronous
+step is returned as `RuntimeError`. A non-integer `nb_step` is rejected as a server-side command error.
+
+#### `back` and `stepBack`
+
+The two command names are aliases:
+
+```json
+{"type":"back","exp_id":"exp","nb_step":1,"sync":false}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode | Experiment whose recorded state to restore. |
+| `nb_step` | `1` | Number of recorded steps to go back. An integer is expected. |
+| `sync` | `false` | Wait for the operation before returning when true. |
+
+The experiment must declare `record: true` and have a previous recorded state. Success returns
+`CommandExecutedSuccessfully` with empty `content`; otherwise the command returns `UnableToExecuteRequest`. A
+non-integer `nb_step` is reported as a server-side command error.
+
+#### `stop`
+
+```json
+{"type":"stop","exp_id":"exp"}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; not used in GUI mode | Headless mode closes the addressed experiment. GUI mode closes the current GAMA experiments. |
+
+Success returns `CommandExecutedSuccessfully` with empty `content`. Headless mode can return
+`UnableToExecuteRequest` when the experiment cannot be resolved and `GamaServerError` if closing it throws an
+unexpected error. Stop closes the experiment; it does not shut down the server. Discard the old headless `exp_id`
+and use `load` to create another experiment.
+
+#### `reload`
+
+```json
+{"type":"reload","exp_id":"exp","parameters":{"var1":42},"until":"completed >= 10","seed":7}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode | Experiment to initialize again. |
+| `parameters` | Keep current parameter values | Optional overrides, using the same object or array forms as [`load`](#the-load-request). |
+| `until` | No override; an omitted or empty value clears the existing client stop-condition override | Boolean GAML stop-condition expression. |
+| `seed` | New engine-generated seed | Finite numeric seed for the next run. |
+
+Success returns `CommandExecutedSuccessfully` with empty `content`; keep the same `exp_id`. Invalid parameter or seed
+values return `MalformedRequest`. An initialization error returns `RuntimeError`; a controller that cannot reload
+returns `UnableToExecuteRequest`. Message-forwarding options from the original load are retained. In headless mode,
+a running experiment is paused and the current cycle is allowed to finish before reinitialization; a paused experiment
+remains paused.
+
+### Expression and model commands
+
+#### `expression` and `evaluate`
+
+These names are aliases. Evaluate an expression in the current experiment context:
+
+```json
+{"type":"expression","exp_id":"exp","expr":"agents count"}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode | Experiment context in which to evaluate the expression. |
+| `expr` | Required | GAML expression, trimmed before evaluation. If it begins with `?`, the remainder is looked up as a GAML keyword or operator and its documentation is returned. |
+
+On success, `content` contains the evaluated value as JSON. Missing `expr` returns `MalformedRequest`. An expression
+that cannot be compiled or evaluated, or produces no result, returns `UnableToExecuteRequest`; its `content` contains
+the evaluation error text. The command does not modify the model source file.
+
+#### `validate`
+
+Validate GAML text without loading an experiment:
+
+```json
+{"type":"validate","expr":"int total <- 1 + 2;","syntax":false}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `expr` | Required | GAML text to validate. An empty or whitespace-only string succeeds. |
+| `syntax` | `false` | JSON boolean. `false` performs syntax and semantic validation; `true` requests syntax-only validation. |
+
+Success returns `CommandExecutedSuccessfully` with empty `content`. Missing `expr` returns `MalformedRequest`.
+Compilation errors return `UnableToExecuteRequest`; `content` is a JSON compilation-error report. A non-boolean
+`syntax` value is treated as `false`; send a JSON boolean to make the selected mode explicit.
+
+#### `describe`
+
+Compile a model file on the server and return its metadata. This command does not require a loaded experiment:
+
+```json
+{"type":"describe","model":"/path/to/model.gaml","experiments":true,"speciesNames":true,"speciesVariables":true,"speciesActions":true}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `model` | Required | Path to a GAML model file on the server machine. |
+| `experiments` | `true` | Include experiment names and parameter metadata. |
+| `speciesNames` | `true` | Include species entries. This is also forced on when either species variables or actions are requested. |
+| `speciesVariables` | `true` | Include each species' variable names and GAML types. |
+| `speciesActions` | `true` | Include each species' action names, parameter names and types, and return type. |
+
+Success returns a JSON object with `name` and `path`, and the requested `experiments` and `species` arrays. Experiment
+entries contain `name` and `parameters` (`name`, `description`, and `type`). Species entries contain `name`, and may
+contain `variables` (`name`, `type`) and `actions` (`name`, `parameters`, `type`). Missing `model` returns
+`MalformedRequest`; a missing path, non-GAML file, I/O problem, or compilation failure returns
+`UnableToExecuteRequest`. Supply the flags as JSON booleans; invalid representations can produce `GamaServerError`.
+
+#### `upload` and `download`
+
+These commands access the filesystem of the computer running GAMA. They transfer UTF-8 text; they are not binary-file
+transfer commands.
+
+Upload text to a server-side path (an existing file is overwritten):
+
+```json
+{"type":"upload","file":"/path/on/server/output.txt","content":"text to write"}
+```
+
+Download text from a server-side path:
+
+```json
+{"type":"download","file":"/path/on/server/output.txt"}
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `file` | Required | Server-side filesystem path. |
+| `content` | Required for `upload`; unused by `download` | Text to write as UTF-8. |
+
+`upload` creates or truncates the target file but does not create missing parent directories. It returns
+`CommandExecutedSuccessfully` with empty `content`; missing fields return `MalformedRequest`, and filesystem errors
+return `UnableToExecuteRequest` with the underlying error text. `download` returns the file text in `content`; line
+endings are normalized to `\n` and a final line ending is not preserved. A missing `file` returns `MalformedRequest`;
+read failures return `UnableToExecuteRequest`.
+
+#### `exit`
+
+```json
+{"type":"exit"}
+```
+
+This command takes no additional fields and terminates the entire GAMA server process (and the desktop application
+when sent to its embedded server). The implementation exits before the socket can reliably deliver its nominal
+success response. Expect the WebSocket connection and server process to close; send this only when shutting down that
+process is intended.
 
 File transfer, model loading, expression evaluation, and preference changes act on the server machine or running GAMA instance. Make the endpoint available only to trusted clients. The protocol does not provide authentication or restrict a connected client to read-only operations.
 
@@ -295,6 +514,7 @@ does not create missing agents.
 | `model` | Required | Path to a `.gaml` file on the machine running GAMA, not on the client. Absolute paths are recommended. |
 | `experiment` | Required | Name of an experiment declared in the model. |
 | `parameters` | No overrides | Either an object mapping parameter names to values (for example, `{ "var1": 42 }`) or the legacy array of `{ "name": "...", "value": ... }` objects. Names can be parameter titles (such as `"param"`) or variable names (such as `"var1"`). In the array form, `type` is optional; `"int"` and `"float"` also accept numeric strings. |
+| `seed` | `0` (request a new engine-generated seed) | Finite numeric seed for the experiment. Supply a number to make the initialization use that seed. |
 | `until` | No client override | Boolean GAML expression evaluated in the simulation scope. If omitted, the model's experiment stop condition is retained. |
 | `console` | `true` | Forward console output (`SimulationOutput` and `SimulationDebug`). The global **Send console outputs to clients** preference must also be enabled. |
 | `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`). |
@@ -306,6 +526,11 @@ Parameter values are applied **before the simulation's `global init` executes**,
 Model paths can contain spaces in both file and directory names, including on macOS. Send the plain filesystem path
 (for example, `"/Users/alice/My models/Model with spaces.gaml"`), not a URL-encoded or shell-escaped path.
 In the HTML connector's path field, omit the JSON quotes and click the checkmark to apply the model and experiment.
+
+Missing `model` or `experiment`, malformed parameter entries, or a non-finite `seed` return `MalformedRequest`.
+Missing model files, a file that is not GAML, an unknown experiment name, or a compilation failure return
+`UnableToExecuteRequest`; an error while initializing the experiment can return `RuntimeError`. The error `content`
+may contain a compilation report as JSON.
 
 Forwarding settings are associated with the experiment and its requesting connection, including during initialization and reload. In GUI mode they only control the extra WebSocket messages: they do **not** hide the local console, status bar, dialogs or errors. Local modal dialogs may still require a desktop user's response.
 
@@ -321,6 +546,10 @@ The `status` load option sets the initial forwarding preference for status-bar m
 
 This enables forwarding of `SimulationStatusInform`, `SimulationStatusError` and `SimulationStatusNeutral` messages without reloading the experiment. While a simulation is running, the change is processed at an experiment step boundary. It does not affect local GUI status output or the GUI's lifecycle `SimulationStatus` notifications. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":true}`. In headless mode, include the `exp_id` returned by `load`; GUI mode can resolve its single current experiment without an `exp_id`. Only the connection that loaded the experiment can change its status subscription.
 
+The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
+experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively. A connection other than the one
+that loaded a headless experiment cannot change that experiment's subscription.
+
 ### `simulation_status_unsubscribe`
 
 Send this request to stop forwarding status-bar messages for the experiment:
@@ -330,6 +559,10 @@ Send this request to stop forwarding status-bar messages for the experiment:
 ```
 
 The change takes effect without reloading and is processed at an experiment step boundary while a simulation is running. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":false}`. This affects WebSocket forwarding only; local GUI status output and lifecycle `SimulationStatus` notifications continue. Only the connection that loaded the experiment can change its subscription.
+
+The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
+experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively. A connection other than the one
+that loaded a headless experiment cannot change that experiment's subscription.
 
 ### `simulation_status_request`
 
@@ -341,6 +574,9 @@ Request a snapshot of the current lifecycle state:
 
 The server replies with a `SimulationStatus` message, for example `{"type":"SimulationStatus","content":"PAUSED","exp_id":"exp"}`. This snapshot is independent of the status-bar subscription, so a client can unsubscribe from status-bar messages and still request the current state. A headless request needs `exp_id`; it is optional in GUI mode.
 
+The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
+experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively.
+
 ### Responses and completion
 
 A successful GUI load returns `CommandExecutedSuccessfully` with the experiment name in `content`. Use that returned string as `exp_id` in subsequent requests. Headless mode returns its generated experiment ID instead. Missing required fields or malformed parameter objects return `MalformedRequest`; missing files, unknown experiments and invalid stop conditions return `UnableToExecuteRequest`.
@@ -351,7 +587,9 @@ Send `{"type":"play","exp_id":"exp"}` to run the experiment. GUI experiments ret
 
 In headless mode, `play` applies the start transition and sends `RUNNING` before acknowledging success,
 without waiting for a simulation cycle. The simulation still runs asynchronously. A headless `play` with
-`sync: true` and an `until` condition, or a batch experiment, retains its deferred response until completion.
+`sync: true` and a non-empty `until` field in that **play request**, or a batch experiment, retains its deferred
+response until completion. The `play.until` field only controls response timing; the stop condition itself must be
+declared by the model or supplied as `load.until`.
 
 The `stepBack` command (or its `back` alias) requires an experiment declared with `record: true`.
 In both GUI and headless modes, non-record experiments return `UnableToExecuteRequest` with an
