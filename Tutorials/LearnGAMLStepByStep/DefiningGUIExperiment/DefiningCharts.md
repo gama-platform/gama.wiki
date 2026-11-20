@@ -148,35 +148,39 @@ The screenshot below shows a histogram of X positions, as a separate example fro
 
 ![A histogram of X positions.](resources/images/definingGUIExperiment/charts_histogram.png)
 
-Histograms are often used to display the distribution of a value inside a population. For example, consider a population of people agents with an `age` attribute. The following model uses `distribution_of` to divide their ages into 20 ranges between 0 and 100. `truncated_gauss(50.0, 50.0)` samples from a normal distribution with mean 50 and standard deviation 50, with values strictly between 0 and 100.
+Histograms can summarize a list of numeric observations. This complete model groups a small, fixed sample of ages into 10 bins between 0 and 100. `distribution_of` returns the labels and counts for those bins; `series_label_position: xaxis` displays the bin labels under the bars.
 
 ```
-model NewModel
+model AgeDistribution
 
 global {
-    init {
-	create people number: 1000;
-    }
+    list<float> ages <- [5, 15, 25, 35, 45, 55, 65, 75, 85, 95,
+                         15, 25, 35, 45, 55, 65, 75, 85,
+                         25, 35, 45, 55, 65, 75,
+                         35, 45, 55, 65,
+                         45, 55];
 }
 
-species people {
-    float age <- truncated_gauss(50.0, 50.0);
-}
-
-experiment my_experiment mode: gui {
-    float minimum_cycle_duration <- 0.1;
+experiment AgeDistribution mode: gui {
     output {
-        display my_display title: "my_display" {
-	    chart "my_chart" kind: histogram {
-		datalist (distribution_of(people collect each.age,20,0,100) at "legend") 
-		    value:(distribution_of(people collect each.age,20,0,100) at "values");		
+        display "Age distribution" {
+            chart "Age distribution" kind: histogram
+                title_font: font("SansSerif", 26, #bold)
+                tick_font: font("SansSerif", 18)
+                label_font: font("SansSerif", 20)
+                x_label: "Age group" y_label: "Number of observations"
+                x_tick_values_visible: false
+                series_label_position: xaxis {
+                datalist legend: (distribution_of(ages, 10, 0, 100) at "legend")
+                    value: (distribution_of(ages, 10, 0, 100) at "values")
+                    color: rgb(70, 120, 170);
+            }
 	    }
-	}
     }
 }
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_histogram_distribution_current.png — Capture the age-distribution histogram from a short, representative run of this example. Keep the histogram, axis labels and chart title legible. -->
+![Histogram showing a sample of ages grouped into ten labelled ranges.](resources/images/definingGUIExperiment/charts_histogram_distribution_current.png)
 
 The `reverse_axis: true` facet reverses the X and Y axes, for example to display horizontal bars.
 
