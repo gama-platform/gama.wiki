@@ -71,7 +71,7 @@ grid my_grid_species width: 10 height: 10 {
     int rnd_value <- rnd(5);
 }
 
-experiment my_experiment type:gui {
+experiment my_experiment mode:gui {
     output {
 	inspect "my_species_inspector" value: first(my_species) attributes: ["int_attr","str_attr"];
 	browse "my_species_browser" value: my_species;

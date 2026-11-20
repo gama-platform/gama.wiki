@@ -378,7 +378,7 @@ grid my_grid parallel:false width:5 height:5 {
 experiment a {
 	
 	output{
-		display main type:2d antialias:false{			
+		display main renderer:2d antialias:false{
 			grid my_grid border:#black;
 		}
 		

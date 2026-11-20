@@ -86,7 +86,7 @@ Will have this output:
 Most of the layers have a `transparency` facet that you can use in order to see the layers which are under.
 
 ```
-experiment expe type:gui {
+experiment expe mode:gui {
     output {
 	display my_display {
 	    graphics "layer1" {
@@ -109,7 +109,7 @@ The `position` facet is a point at the layer's upper-left corner. In `#screen` c
 The `size` facet is a point describing the layer's extent. In `#screen` coordinates, `{1,1}` is one logical pixel by one logical pixel, not the full viewport. If omitted, the layer fills its reference extent. In `#world` coordinates, the point uses model units.
 
 ```
-experiment expe type:gui {
+experiment expe mode:gui {
     output {
 	display my_display {
 	    graphics "layer1" coordinates: #screen position:{0,0} size:{0.5,0.8} {

@@ -110,7 +110,7 @@ species road {
     }
 }
 
-experiment main_experiment type:gui{
+experiment main_experiment mode:gui{
     output {
 	display map {
 	    species road aspect:geom;		

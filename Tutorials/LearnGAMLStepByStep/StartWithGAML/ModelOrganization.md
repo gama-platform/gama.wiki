@@ -96,7 +96,7 @@ Common experiment types include:
 
 * A [GUI experiment](DefiningGUIExperiment) allows you to display a graphical interface with input parameters and outputs. It is declared with the following structure:
 ```
-experiment gui_experiment type:gui {
+experiment gui_experiment mode:gui {
    [parameters]
    [output]
    [...]
@@ -124,7 +124,7 @@ experiment test_experiment type:test autorun: true {
 The `record:` facet stores simulation states for the experiment’s backward controls (see [Save and restore simulations](Save-and-restore-simulations)). It cannot be used with batch experiments:
 
 ```
-experiment recorded_experiment type:gui record: true {
+experiment recorded_experiment mode:gui record: true {
    [parameters]
    [output]
    [...]
