@@ -211,9 +211,9 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/installationAndLaunching/trouble_memory_status.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/trouble_gama_ini.png | delete | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | resources/images/installationAndLaunching/up2.dialog_install.png | ok | Matches the documented content. |
-| resources/images/installationAndLaunching/up3.dialog_install_2.png | reshoot | Replace with a current, readable capture. |
-| resources/images/installationAndLaunching/up3.dialog_install_3.png | reshoot | Replace with a current, readable capture. |
-| resources/images/installationAndLaunching/up4.dialog_install_4_licence.png | reshoot | Replace with a current, readable capture. |
+| resources/images/installationAndLaunching/up3.dialog_install_2.png | delete | The file is absent and no wiki page references it; it is superseded by the current installation instructions. |
+| resources/images/installationAndLaunching/up3.dialog_install_3.png | delete | The file is absent and no wiki page references it; it is superseded by the current installation instructions. |
+| resources/images/installationAndLaunching/up4.dialog_install_4_licence.png | delete | The file is absent and no wiki page references it; it is superseded by the current installation instructions. |
 | resources/images/installationAndLaunching/up5.warning_install.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/up6.install_restart.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/up7.open_advanced.png | delete | Superseded by the complete Preferences window, which shows Advanced... in context. |
