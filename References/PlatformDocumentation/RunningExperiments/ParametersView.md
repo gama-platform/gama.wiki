@@ -14,7 +14,7 @@ global {
     float rate <- 0.5 min: 0.0 max: 1.0;
 }
 
-experiment example type: gui {
+experiment example mode: gui {
     parameter "Population size" var: population_size;
     parameter "Rate" var: rate;
     output {}

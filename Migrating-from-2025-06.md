@@ -188,12 +188,12 @@ The `save_simulation()` action has been removed. The `Save` statement now uses `
 | `save to: "file.sim" type: "json"` | `save to: "file.sim" format: "json"` |
 | `save to: "file.sim" with: [a, b]` | `save to: "file.sim" attributes: [a, b]` |
 
-The `memorize` experiment type has been removed: experiments are now only `gui`, `batch` or `test`. Recording is a facet of the experiment, so `experiment e type: memorize` becomes `experiment e type: gui record: true`.
+The `memorize` experiment type has been removed. Recording is now a facet of a GUI experiment. In current syntax, use `mode: gui` for GUI experiments and `type: batch` or `type: test` for those execution types.
 
 | Before | After |
 |---|---|
-| `experiment e type: memorize` | `experiment e type: gui record: true` |
-| `experiment e type: gui` (no recording) | `experiment e type: gui record: every(10 #cycles)` to record one step out of ten |
+| `experiment e type: memorize` | `experiment e mode: gui record: true` |
+| `experiment e type: gui` (no recording) | `experiment e mode: gui record: every(10 #cycles)` to record one step out of ten |
 
 `step_back` and the "Step back" control of the interface require this facet. Batch experiments cannot be recorded.
 

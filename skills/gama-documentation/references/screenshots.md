@@ -14,6 +14,11 @@ Do not crop a submenu away from its parent menu. Remove distracting tooltips, se
 errors and unrelated windows unless they are the subject. Capture the command and its relevant result
 completely.
 
+For a right-click context menu, make the origin of the click clear. Keep the clicked row or object in the
+frame and show the pointer or a small click marker when it is not already selected or highlighted. For a
+menu opened from a non-row surface, mark the click location if the surrounding interface does not make it
+obvious. Keep the pointer or marker away from menu labels and controls.
+
 Use the available screenshot and accessibility tools. Accessibility helps identify controls and
 verify exact text; it does not prove that a panel is visible, unclipped or correctly framed.
 If no suitable capture tool/application is available, leave a precise screenshot-needed marker and

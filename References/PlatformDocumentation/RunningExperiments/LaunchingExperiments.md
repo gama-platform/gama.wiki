@@ -20,7 +20,7 @@ In the **Navigator** view, expand a project and model to see its experiment entr
 To make one experiment start automatically when it is launched, add the `autorun` facet to its declaration:
 
 ```gaml
-experiment example type: gui autorun: true {
+experiment example mode: gui autorun: true {
     output {}
 }
 ```

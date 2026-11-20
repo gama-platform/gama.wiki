@@ -20,15 +20,9 @@ experiment exp_name mode: gui {
 }
 ```
 
-## Common experiment types
+## Experiment execution facets
 
-The `type` facet selects how an experiment runs. Common values include:
-
-* **`gui`** experiments run with the graphical interface and display their outputs. They are used when you want to interact with the simulation.
-* **`batch`** experiments run simulations repeatedly, often with different input values, for model exploration. See [batch experiments](BatchExperiments).
-* **`test`** experiments run model tests. See [writing tests](Writing_Tests).
-
-These are common values rather than a complete list; other experiment types are available for specific use cases.
+In current GAML syntax, use `mode: gui` for an interactive experiment. Use `type: batch` for a batch experiment that runs simulations repeatedly, often with different parameter values, and `type: test` for model tests. See [batch experiments](BatchExperiments) and [writing tests](Writing_Tests). Older models may use `type: gui`; see the [migration guide](Migrating-from-2025-06#experiment-and-display-facets).
 
 ## Recording simulations
 
