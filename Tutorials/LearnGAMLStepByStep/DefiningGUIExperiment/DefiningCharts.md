@@ -156,7 +156,7 @@ global {
 }
 
 species people {
-    float age <- truncated_gauss([50.0, 50.0]);
+    float age <- truncated_gauss(50.0, 50.0);
 }
 
 experiment my_experiment mode: gui {
@@ -231,7 +231,7 @@ global {
 }
 
 species people {
-    float age <- truncated_gauss([50.0, 50.0]);
+    float age <- truncated_gauss(50.0, 50.0);
 
     reflex older {
 	age <- age + 1;
