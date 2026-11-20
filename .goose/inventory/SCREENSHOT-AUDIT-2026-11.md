@@ -8,7 +8,7 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | 237 referenced PNGs are registered: 196 `ok`, 38 `reshoot`, 2 `review`, and 1 without a register row. The register identifies the individual assets and the reason each remains open. |
+| Inventory | All 237 referenced PNGs have a register verdict: 196 `ok`, 39 `reshoot`, and 2 `review`. The register identifies the individual assets and why each remains open. |
 | Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. Continue checking that menu captures retain their trigger and complete menu path. |
 | Preferences | Check Interface, Execution, Displays, Data and Operators, reset confirmation and macOS menu at native size. Advanced preferences image needs a shorter window with readable controls. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. |
