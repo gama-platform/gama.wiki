@@ -2,7 +2,7 @@
 
 ## Major changes from 2025-06 to 2026-11
 
-This major release follows the 2025-06 stable release. For modelers, the main changes are: faster simulations (spatial queries, matrix operations, and data serialization), a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, a cleaner GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), extended chart customization, and a set of new plugins (neural network inference, optimization solvers, ROS robotics, gamepad input).
+This major release follows the 2025-06 stable release. For modelers, the main changes are: faster simulations (spatial queries, matrix operations, and data serialization), a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, a cleaner GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), extended chart customization, a solver plugin with shared GAML syntax for constraint programming and mixed-integer linear programming (MILP), ONNX neural network inference, ROS robotics, and gamepad input.
 
 For developers, this release also brings reworked external client libraries (Python and TypeScript/JavaScript) to drive GAMA programmatically from outside the platform, a headless server with command-queue management, and a reworked batch experiment architecture.
 
@@ -20,7 +20,7 @@ For developers, this release also brings reworked external client libraries (Pyt
 - **Two new tutorials** - Forager reinforcement learning and SIR sensitivity analysis. Both tutorials include example GAML models in the GAMA model library.
 - **New geospatial capabilities** - GeoPackage import/export, raster grid writing via `GamaGridFile`, and improved grid pathfinding.
 - **Improved charts** - new color palettes, font controls, grid/axis customization, series styling, and a pluggable chart engine for easier extension.
-- **New plugins** - ONNX neural network inference, MILP optimization solvers, ROS robotics integration, gamepad input, LLM integration, PMML, Flooding, and graphical modeling.
+- **New plugins** - ONNX neural network inference, a solver plugin with shared GAML syntax for constraint programming and mixed-integer linear programming (MILP), ROS robotics integration, and gamepad input. LLM integration, PMML, Flooding, and graphical modeling plugins are also updated.
 - **Reworked external client libraries** - the Python library (`pip install gama-client`) has been completely reworked (v2.0, breaking changes), and the TypeScript/JavaScript library has been fully refactored (v2.1). Both now offer a clean, typed API to control GAMA headless from external programs.
 - **More robust headless server** - command-queue management, status listening, logging, and a new extension point for custom commands.
 
@@ -371,7 +371,7 @@ All new preferences can be read and set from GAML via the `platform` species.
 
 ### Plugins
 
-Plugins extend GAMA with additional skills, operators, UI views, or example models. See the [plugin installation guide](InstallingPlugins) for details on how to install and manage them. In this release, four new plugins are introduced (ONNX, Solvers/MILP, ROS, Gamepad) and four existing ones have been updated (LLM, Graphical Modeling, PMML, Flooding).
+Plugins extend GAMA with additional skills, operators, UI views, or example models. See the [plugin installation guide](InstallingPlugins) for details on how to install and manage them. In this release, four new plugins are introduced (ONNX, Solvers, ROS, Gamepad) and four existing ones have been updated (LLM, Graphical Modeling, PMML, Flooding).
 
 #### LLM (updated)
 
@@ -393,11 +393,9 @@ Examples: Example models demonstrating model loading and inference within a simu
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.onnx)
 
-#### Solvers / MILP (new)
+#### Solvers (new)
 
-Provides Mixed Integer Linear Programming (MILP) solving capabilities inside GAMA. Agents or the global block can formulate optimization problems (maximize/minimize a linear objective subject to linear constraints, with some integer variables) and solve them directly in the simulation. Useful for resource allocation, scheduling, routing, and any combinatorial optimization that needs to be embedded in an agent-based model.
-
-Operators to build constraint programs, set objective functions, and retrieve optimal solutions. Integrates a MILP solver accessible from GAML.
+Provides a shared GAML syntax for constraint programming and Mixed Integer Linear Programming (MILP). Models can formulate and solve either kind of problem from GAML.
 
 [Repository](https://github.com/gama-platform-plugins/gama.plugin.solvers)
 
