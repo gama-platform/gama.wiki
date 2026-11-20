@@ -43,7 +43,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait |
 | 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 11 | 12 | 0 | old editor captures | partiel |
 | 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 0 | 6 | 0 | old editor captures | partiel |
-| 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 1 | 4 | 0 | old validation captures | partiel |
+| 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 4 | 1 | 0 | imported-model validation capture pending | partiel |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 5 | 0 | 0 | - | partiel |

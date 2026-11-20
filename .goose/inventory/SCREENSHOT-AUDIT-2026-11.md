@@ -8,7 +8,7 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | The generated register currently has 240 referenced images: 211 `ok` and 29 `reshoot`, with none missing. It records 383 images on disk and 143 unreferenced assets; 55 are marked `delete`. Every referenced image has a current verdict. |
+| Inventory | The generated register currently has 239 referenced images: 211 `ok` and 28 `reshoot`, with none missing. It records 383 images on disk and 144 unreferenced assets; 55 are marked `delete`. Every referenced image has a current verdict. |
 | Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. The display context-menu capture needs its click location marked before it is restored to the page. |
 | Batch-specific UI | Replace the information-bar crop with a sharper native-resolution capture; retain the full batch state and adjacent controls. |
 | Preferences | The current GAMA tabs, Advanced preferences page and reset confirmation are reviewed; Execution shows monitors enabled and Network shows the server disabled. Capture the native macOS application menu route to Settings. Keep the stored defaults; no reset is needed. |
@@ -18,4 +18,4 @@ Review every referenced screenshot against its page, at native resolution and re
 | Development | Capture procedures in a matching Eclipse installation; 16 screenshot markers remain across release, plug-in, installation, Java API, skill and type pages. |
 | Other pages | One local-history illustration remains in the editor page. Two graphical-editor markers are deferred because that plug-in is not installed. |
 
-There are 23 screenshot-needed markers across 12 pages: 16 for development workflows, two deferred Graphical Editor captures, one local-history illustration, one macOS Preferences menu route, one parameter-view illustration matching the tutorial's declared categories, one display context-menu capture with its click location visible, and one sharper batch information-bar capture. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.
+There are 24 screenshot-needed markers across 13 pages: 16 for development workflows, two deferred Graphical Editor captures, one local-history illustration, one macOS Preferences menu route, one parameter-view illustration matching the tutorial's declared categories, one display context-menu capture with its click location visible, one sharper batch information-bar capture, and one imported-model validation example. Remove a marker only after a current capture is inspected and linked. Tracking records remain internal and are removed once the review is complete.

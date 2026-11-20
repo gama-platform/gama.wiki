@@ -7,10 +7,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 231 |
 | images on disk | 383 |
-| images referenced by a page | 240 |
+| images referenced by a page | 239 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 143 |
-| SCREENSHOT NEEDED markers | 23 |
+| on disk, referenced by nothing | 144 |
+| SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 133 |
 | examined by a human or an agent | 304 |
@@ -36,6 +36,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
+- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/RunningExperiments/BatchSpecific.md:19)
 - `Capture`  (References/PlatformDocumentation/RunningExperiments/Displays.md:42)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
@@ -66,6 +67,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/general_view_model_with_preferences.png`
 - `resources/images/editingModels/global_view_model_with_local_history_side_by_side.png`
 - `resources/images/editingModels/validation_action_clean.png`
+- `resources/images/editingModels/validation_imported_error.png`
 - `resources/images/editingModels/validation_model_with_imported_errors.png`
 - `resources/images/editingModels/validation_model_with_imported_semantic_error.png`
 - `resources/images/editingModels/validation_model_with_info.png`
@@ -272,7 +274,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/validation_action_clean.png` | 1376x420 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/editingModels/validation_clean_workspace_current.png` | 318x663 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | GAMA Windows light File menu with the complete Clean and Validate All row highlighted by a tight callout; the label, check icon, File menu label and remaining commands are visible. The measured crop removes the dark strip at the left. SHA-256: D1F588C7EA5F20504C5E26E16BE4A36120CFB788390FD611B2AFCDF481658F4A. |
 | `resources/images/editingModels/validation_error.png` | 620x400 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Complete Validation view with its tab, summary and error table; the message, resource and workspace path are visible. The native crop excludes window chrome and display rim. SHA-256: 0AEBF5EC8DA20E4DF42CC311CAC6A0102E98D7F93941447AB5FCBBA449C7AC3C. |
-| `resources/images/editingModels/validation_imported_error.png` | 2560x1349 | reshoot | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | The capture uses a Documentation Image Fixtures project, many unrelated editor tabs and a large arrow across the model code. Recapture with a neutral project, only the host and imported model open, and restrained callouts that leave code readable. SHA-256: 7AD779FCE606C76D80FD6AEF85D36FB44DB236DD05560EADB0B427D1B3C714B0. |
+| `resources/images/editingModels/validation_imported_error.png` | 2560x1349 | reshoot | - | The capture uses a Documentation Image Fixtures project, many unrelated editor tabs and a large arrow across the model code. Recapture with a neutral project, only the host and imported model open, and restrained callouts that leave code readable. SHA-256: 7AD779FCE606C76D80FD6AEF85D36FB44DB236DD05560EADB0B427D1B3C714B0. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |
