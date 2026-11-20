@@ -40,19 +40,17 @@ Highlighting draws a colored frame around the agent on every display; the color 
 ![The complete Preferences window on Displays, with Default highlight color in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
 
 ## Monitor
-A monitor displays the current value of a GAML expression. A model can declare monitors with the `monitor` statement, as in the **Predator Prey** tutorial. The dedicated **Monitors** view provides pause and remove controls for each monitor.
+A monitor displays the current value of a GAML expression. A model can declare monitors with the `monitor` statement, as in the **Predator Prey** tutorial. With the default settings, the [Parameters view](ParametersView) includes a **Monitors** section for declared monitors, with controls to pause or remove each one.
 
-![The Monitors view showing the two monitors declared by the Predator Prey tutorial.](resources/images/runningExperiments/inspectMonitor_monitor.png)
+![The Predator Prey experiment in the Parameters view, with its Monitors section highlighted.](resources/images/runningExperiments/inspectMonitor_parameters_monitors.png)
 
 A monitor can be defined inside a model (see [this page](DefiningMonitorsAndInspectors)) or through the interface.
 
-During an experiment, choose **Views > Add Monitor**. With the default settings, the [Parameters view](ParametersView) includes a **Monitors** section for monitors added through the interface. Enter the expression you want to follow in the monitor's editor.
+During an experiment, choose **Views > Add Monitor** to define one through the interface. Enter the expression you want to follow in the monitor's editor.
 
 ![The Views menu of the simulation perspective, open on Add Monitor.](resources/images/runningExperiments/inspectMonitor_add_monitor.png)
 
-![The Parameters view with its Monitors section, shown with the default setting.](resources/images/runningExperiments/inspectMonitor_parameters_monitors.png)
-
-To use the dedicated **Monitors** view shown above, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). In the dedicated view, use **Title** and **Expression** to edit the monitor. A green outline around the expression indicates that it compiles.
+To show the monitor list in a dedicated **Monitors** view, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). In the dedicated view, use **Title** and **Expression** to edit the monitor. A green outline around the expression indicates that it compiles.
 
 For example, a monitor titled **Total number of agents** can use `length(prey) + length(predator)` to add the sizes of the two populations.
 
