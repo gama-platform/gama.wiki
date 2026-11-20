@@ -1,38 +1,37 @@
 # Implementing diffusion
 
-GAMA provides you the possibility to represent and simulate the diffusion of a variable through a grid topology.
+GAMA can simulate a variable diffusing through a grid topology or field.
 
 ## Diffuse statement
 
-The statement to use for the diffusion is `diffuse`. It has to be used in a `grid` species. The `diffuse` uses the following facets:
+The `diffuse` statement applies a named variable across a diffusion target. Write the variable name immediately after `diffuse`; the required `on:` facet identifies the grid population, field or selected grid agents to use as diffusion sources. The statement can be placed in a behavior such as a reflex in `global`; it does not have to be declared inside a `grid` species. Declare the diffused variable on the grid agents when the target is a grid.
 
-* **`var`** (an identifier), (omissible) : the variable to be diffused
-* **`on`** (species, field or list of grid agents): the grid population or grid cells on which the diffusion will occur
-* `avoid_mask` (boolean): if true, values that would enter masked cells are redistributed to neighboring unmasked cells, scaled by `proportion` (no signal loss). If false, values can enter masked cells, but those cells do not propagate them onward. The default is `false`.
-* `cycle_length` (int): the number of diffusion operation applied in one simulation step
-* `mask` (matrix): a matrix masking the diffusion (matrix created from an image for example). The cells corresponding to the values smaller than "-1" in the mask matrix will not diffuse, and the other will diffuse.
-* `matrix` (matrix): the diffusion matrix ("kernel" or "filter" in image processing). Can have any size, as long as dimensions are odd values.
-* `method` (an identifier), takes values in: {convolution, dot_product}: the diffusion method
-* `min` (float): if a value is smaller than this value, it will not be diffused. By default, this value is equal to 0.0. This value cannot be smaller than 0.
-* `propagation` (a label), takes values in {diffusion, gradient} represents both the way the signal is propagated and the way to treat multiple propagations of the same signal occurring at once from different places. If propagation equals 'diffusion', the intensity of a signal is shared between its neighbors with respect to 'proportion', 'variation' and the number of neighbors of the environment places (4, 6 or 8). I.e., for a given signal S propagated from place P, the value transmitted to its N neighbors is S' = (S / N / proportion) - variation. The intensity of S is then diminished by S `*` proportion on P. In diffusion, the different signals of the same name see their intensities added to each other on each place. If propagation equals 'gradient', the original intensity is not modified, and each neighbor receives the intensity: S / proportion - variation. If multiple propagations occur at once, only the maximum intensity is kept on each place. If 'propagation' is not defined, it is assumed that it is equal to 'diffusion'.
-* `proportion` (float): a diffusion rate
-* `radius` (int): a diffusion radius (in number of cells from the center)
-* `variation` (float): an absolute value to decrease at each neighbor
+The variable name is written after `diffuse`, not as a `var:` facet. The statement uses these facets:
 
-Declare the variable to diffuse in a grid species. Place the `diffuse` statement in a behavior block, such as a reflex in `global`. The `on` facet identifies the grid population, field or selected grid agents that participate. Use `var` to name the variable; the other facets configure the diffusion. The sections below cover [matrix-based diffusion](#diffusion-with-matrix) and [parameter-based diffusion](#diffusion-with-parameters).
+* `on` (species, field or list of grid agents): the target. A list selects the grid agents whose values contribute as sources; it does not by itself limit the destination cells.
+* `matrix` (matrix): an explicit diffusion kernel. Its row and column counts must be odd.
+* `method` (identifier): `convolution` (default) or `dot_product`.
+* `min` (float, default `0.0`): the minimum input value considered by the diffusion; it cannot be negative.
+* `mask` (matrix): values below `-1` exclude the corresponding cells as sources; other values leave them eligible.
+* `avoid_mask` (boolean, default `false`): when true, contributions directed to masked cells are redistributed among eligible neighboring cells. With the default false, a masked cell can receive a value but does not propagate it onward.
+* `propagation` (label): `diffusion` (default) adds contributions that meet at a cell; `gradient` keeps the maximum contribution and does not reduce the source value.
+* `proportion` (float), `radius` (int) and `variation` (float): parameters used to build the kernel when `matrix` is omitted. They cannot be combined with `matrix`.
+* `cycle_length` (int, default `1`): repeats the kernel computation within one simulation step.
 
-Here is the template of code we will use for the next following part of this page:
+The sections below cover [matrix-based diffusion](#diffusion-with-matrix) and [parameter-based diffusion](#diffusion-with-parameters).
+
+This complete model is used in the examples below:
 
 ```
 global {
-    int size <- 64; // the size has to be a power of 2.
+    int size <- 64;
     cells selected_cells;
 
-    // Initialize the emitter cell as the cell at the center of the word
+    // Select the cell at the world location.
     init {
 	selected_cells <- location as cells;
     }
-    // Affecting "1" to each step
+    // Set the selected cell's value before each diffusion step.
     reflex new_Value {
 	ask(selected_cells){
 	    phero <- 1.0;
@@ -40,9 +39,7 @@ global {
     }
 
     reflex diff {
-	// Declare a diffusion on the grid "cells" and on "quick_cells". 
-        // The diffusion declared on "quick_cells" will make 10 computations at each step to accelerate the process. 
-	// The value of the diffusion will be store in the new variable "phero" of the cell.
+	// Apply the diffusion kernel to the variable "phero" on the grid "cells".
 	diffuse phero on: cells /*HERE WRITE DOWN THE DIFFUSION PROPERTIES*/;			
     }
 }
@@ -64,7 +61,7 @@ experiment diffusion mode: gui {
 }
 ```
 
-This model adds 1 to the center cell's variable at each step, then diffuses the values across the grid. The display uses color and elevation to show the result.
+This model sets the selected cell's variable to 1 before each diffusion step, then diffuses values across the grid. The display uses color and elevation to show the result.
 
 ## Diffusion with matrix
 
@@ -145,43 +142,29 @@ reflex diff {
 }
 ```
 
-### Executing several diffusion matrix
+### Combining diffusion effects
 
-If you execute several times the statement `diffuse` with different matrix on the same variable, their values will be added (and centered if their dimensions are not equal).
-
-Thus, the following 3 matrices will be combined to create one unique matrix:
-
-![Example of matrix combinations.](resources/images/recipes/addition_matrix.png)
+When a specific combined distribution is needed, add the weights in one explicit matrix and use it in a single `diffuse` statement. This makes the kernel's coefficients and orientation clear.
 
 ## Diffusion with parameters
 
-Sometimes writing diffusion matrix is not exactly what you want, and you may prefer to just give some parameters to compute the correct diffusion matrix. You can use the following facets in order to do that: `propagation`, `variation` and `radius`.
+Sometimes writing an explicit matrix is not convenient. You can instead configure the generated kernel with `proportion`, `radius`, `variation` and `propagation`.
 
-Depending on which `propagation` you choose, and how many neighbors your grid has, the propagation matrix will be computed differently. The propagation matrix will have the size: range*2+1.
-
-Let's note **P** for the propagation value, **V** for the variation, **R** for the range and **N** for the number of neighbors.
+The grid neighborhood and selected propagation mode determine how the kernel weights are computed. A radius of `R` produces a kernel with `2*R+1` rows and columns.
 
 * **With diffusion propagation**
 
-For diffusion propagation, we compute following the following steps:
-
-(1) We determine the "minimale" matrix according to N (if N = 8, the matrix will be `[[P/9,P/9,P/9][P/9,1/9,P/9][P/9,P/9,P/9]]`. if N = 4, the matrix will be `[[0,P/5,0][P/5,1/5,P/5][0,P/5,0]]`).
-
-(2) If R != 1, we propagate the matrix R times to obtain a `[2*R+1][2*R+1]` matrix (same computation as for `cycle_length`).
-
-(3) If V != 0, we substract each value by V*DistanceFromCenter (DistanceFromCenter depends on N).
-
-Ex with the default values (P=1, R=1, V=0, N=8):
+For `propagation: diffusion`, the generated kernel depends on the grid neighborhood. With an eight-neighbor grid, the center weight is `1/9` and each surrounding weight is `proportion/9`. With a four-neighbor grid, the center and four orthogonal weights are `proportion/5`; diagonal weights are zero. A radius greater than one builds a wider kernel by repeatedly combining this base kernel. A positive `variation` is subtracted according to each cell's distance from the center.
 
 * **With gradient propagation**
 
-The value of each cell will be equal to **P/POW(N,DistanceFromCenter)-DistanceFromCenter*V**. (DistanceFromCenter depends on N).
+For `propagation: gradient`, the generated value at distance `d` from the center is `proportion / N^d - d * variation`, where `N` is the grid's neighbor count. Distance uses the maximum coordinate offset for an eight-neighbor grid and the sum of coordinate offsets for a four-neighbor grid. Negative weights are set to zero. Overlapping propagations keep the maximum contribution, and the source value is not reduced.
 
-Ex with R=2, other parameters default values (R=2, P=1, V=0, N=8):
+For example, with `radius: 2`, `proportion: 1`, `variation: 0` and an eight-neighbor grid:
 
 ![resources/images/recipes/gradient_computation_from_parameters.png](resources/images/recipes/gradient_computation_from_parameters.png)
 
-Note that if you declared a diffusion matrix, you cannot use those 3 facets (it will raise a warning). Note also that if you use parameters, you will only have a uniform matrix.
+Do not combine an explicit `matrix` with `proportion`, `radius`, `variation` or `propagation`; the validator reports these combinations as errors. Parameter-based diffusion generates an isotropic kernel aligned with the grid neighborhood. `cycle_length` can also be used with an explicit matrix; it repeats the kernel composition for additional cycles.
 
 ## Computation methods
 
@@ -232,7 +215,7 @@ A simple way to use mask is by loading an image :
 
 ![Use of a mask to constrain the diffusion.](resources/images/recipes/simple_mask.png)
 
-Note that when you use the `on` facet for the `diffuse` statement, you can choose only some cells, and not every cell. In fact, when you restrain the values to be diffuse, it is exactly the same process as if you were defining a mask.
+When `on:` receives a list of grid agents, only those cells contribute source values. This is similar to a source mask: it does not restrict which unmasked cells can receive the diffusion.
 
 ![Constraint on the diffusion using filtering on cells.](resources/images/recipes/mask_with_on_facet.png)
 
