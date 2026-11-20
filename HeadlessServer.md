@@ -587,19 +587,22 @@ its `exp_id`, before the deferred lifecycle state.
 ```mermaid
 flowchart TD
     open["load / open experiment"] --> initializing["NOTREADY"]
-    initializing --> ready{"Initialization result"}
-    ready -->|autorun| running["RUNNING"]
-    ready -->|manual start| paused["PAUSED"]
+    initializing --> initialized{"Initialization complete"}
+    initialized -->|autorun| running["RUNNING"]
+    initialized -->|manual start| paused["PAUSED"]
     paused -->|play| running
     running -->|pause| paused
-    running -->|reload or step back| initializing
-    initializing -->|operation completes| ready
+    paused -->|step back| paused
+    running -->|reload| reloading["NOTREADY"]
+    paused -->|reload| reloading
+    reloading -->|resumed / autorun| running
+    reloading -->|remains paused| paused
     running -->|stop condition| paused
     paused -->|SimulationEnded event| ended["Run complete; experiment remains open"]
     paused -->|stop / close| closed["NONE"]
     running -->|stop / close| closed
     query["simulation_status_request"] --> snapshot["SimulationStatus snapshot"]
-    ready -. "state update" .-> notification["SimulationStatus async message"]
+    initializing -. "state update" .-> notification["SimulationStatus async message"]
     paused -. "state update" .-> notification
     running -. "state update" .-> notification
     closed -. "state update" .-> notification
