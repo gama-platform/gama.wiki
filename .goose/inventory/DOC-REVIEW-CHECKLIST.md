@@ -41,30 +41,30 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait |
 | 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait |
 | 22 | `References/PlatformDocumentation/EditingModels.md` | page | 0 | 0 | 0 | Models Library; Plugin models | fait |
-| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 11 | 12 | 0 | old editor captures | partiel |
-| 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 0 | 6 | 0 | old editor captures | partiel |
+| 23 | `References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md` | page | 15 | 1 | 0 | old editor captures | partiel |
+| 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 5 | 0 | 0 | old editor captures | partiel |
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 4 | 1 | 0 | imported-model validation capture pending | partiel |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
 | 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 5 | 0 | 0 | - | partiel |
-| 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 1 | 2 | 0 | launcher archives | partiel |
+| 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 3 | 0 | 0 | launcher archives | partiel |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 4 | 0 | 0 | - | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 2 | 0 | 0 | release-matching site selection remains unverified because the current update-site index has no 2026-11 folder | partiel |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
-| 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | - | fait |
+| 33 | `References/PlatformDocumentation/Preferences.md` | page | 9 | 1 | 0 | macOS Settings route illustration pending | partiel |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | - | fait |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
-| 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | - | fait |
-| 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 3 | 0 | 0 | - | fait |
-| 39 | `References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md` | page | 9 | 0 | 0 | Tutorials/Predator Prey Tutorial, Demos/Multi-Level Usage | fait |
+| 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | Both current-build captures pending | partiel |
+| 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 2 | 0 | 0 | - | fait |
+| 39 | `References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md` | page | 10 | 0 | 0 | Tutorials/Predator Prey Tutorial, Demos/Multi-Level Usage | fait |
 | 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 3 | 0 | 0 | - | fait |
-| 41 | `References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md` | page | 12 | 0 | 0 | gama.ui.experiment | fait |
+| 41 | `References/PlatformDocumentation/RunningExperiments/MenusAndCommands.md` | page | 9 | 0 | 0 | gama.ui.experiment | fait |
 | 42 | `References/PlatformDocumentation/RunningExperiments/ParametersView.md` | page | 2 | 0 | 0 | - | fait |
 | 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait |
-| 44 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md` | page | 0 | 3 | 0 | - | partiel |
-| 45 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md` | page | 0 | 3 | 0 | - | partiel |
-| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 17 | 2 | 0 | external refresh, project categories, invalid-resource and validation-status examples | partiel |
+| 44 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md` | page | 3 | 0 | 0 | - | partiel |
+| 45 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md` | page | 4 | 0 | 0 | - | partiel |
+| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 12 | 2 | 0 | external refresh, project categories, invalid-resource and validation-status examples | partiel |
 | 47 | `References/PluginDocumentation/Extension_gama.extension.dxf.md` | generee | 0 | 0 | 0 | - | a faire |
 | | **Tutorials** | | | | | | |
 | 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | fait |
@@ -75,17 +75,17 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | fait |
 | 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 55 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies.md` | page | 0 | 0 | 0 | - | fait |
-| 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | fait |
+| 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 4 | 0 | 0 | - | fait |
 | 57 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md` | page | 2 | 0 | 0 | - | partiel |
 | 58 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MirrorSpecies.md` | page | 1 | 0 | 0 | - | fait |
-| 59 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MultiLevelArchitecture.md` | page | 1 | 0 | 0 | - | partiel |
+| 59 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MultiLevelArchitecture.md` | page | 0 | 0 | 0 | - | partiel |
 | 60 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment.md` | page | 0 | 0 | 0 | - | fait |
 | 61 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md` | page | 8 | 0 | 0 | - | partiel |
-| 62 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md` | page | 3 | 7 | 0 | seven current chart captures required, including distribution and error-bar examples | partiel |
+| 62 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md` | page | 9 | 0 | 0 | - | fait |
 | 63 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md` | page | 3 | 0 | 0 | - | partiel |
 | 64 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningExportFiles.md` | page | 0 | 0 | 0 | - | partiel |
 | 65 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningMonitorsAndInspectors.md` | page | 0 | 0 | 0 | - | partiel |
-| 66 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md` | page | 2 | 0 | 0 | - | partiel |
+| 66 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md` | page | 1 | 1 | 0 | - | partiel |
 | 67 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md` | page | 2 | 0 | 0 | - | partiel |
 | 68 | `Tutorials/LearnGAMLStepByStep/ExploringModels.md` | page | 0 | 0 | 0 | - | fait |
 | 69 | `Tutorials/LearnGAMLStepByStep/ExploringModels/BatchExperiments.md` | page | 1 | 0 | 0 | - | partiel |
@@ -113,11 +113,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | fait |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
-| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 15 | 0 | 0 | - | partiel |
-| 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 3 | 0 | 0 | - | partiel |
+| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 14 | 1 | 0 | - | partiel |
+| 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 1 | 0 | 0 | - | partiel |
 | 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | - | partiel |
 | 97 | `Tutorials/Recipes/UsingDataframes.md` | page | 0 | 0 | 0 | - | fait |
-| 98 | `Tutorials/Recipes/UsingDrivingSkill.md` | page | 2 | 0 | 0 | - | fait |
+| 98 | `Tutorials/Recipes/UsingDrivingSkill.md` | page | 1 | 0 | 0 | - | fait |
 | 99 | `Tutorials/Recipes/UsingFIPAACL.md` | page | 0 | 0 | 0 | Plugin models | fait |
 | 100 | `Tutorials/Recipes/UsingNetwork.md` | page | 0 | 0 | 0 | Plugin models | fait |
 | 101 | `Tutorials/Recipes/Using_Git.md` | page | 0 | 0 | 0 | - | fait |
@@ -141,7 +141,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 119 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step3.md` | page | 0 | 0 | 0 | - | partiel |
 | 120 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step4.md` | page | 0 | 0 | 0 | - | partiel |
 | 121 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step5.md` | page | 0 | 0 | 0 | - | partiel |
-| 122 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md` | page | 0 | 0 | 0 | - | partiel |
+| 122 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md` | page | 1 | 0 | 0 | - | partiel |
 | 123 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step7.md` | page | 0 | 0 | 0 | - | partiel |
 | 124 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step8.md` | page | 0 | 0 | 0 | - | fait |
 | 125 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md` | page | 1 | 0 | 0 | - | fait |
@@ -158,20 +158,20 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 136 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step2.md` | page | 1 | 0 | 0 | - | partiel |
 | 137 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step3.md` | page | 1 | 0 | 0 | - | partiel |
 | 138 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step4.md` | page | 1 | 0 | 0 | - | partiel |
-| 139 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md` | page | 4 | 0 | 0 | - | partiel |
+| 139 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step5.md` | page | 1 | 0 | 0 | - | partiel |
 | 140 | `Tutorials/Tutorials/LuneraysFlu/LuneraysFlu_step6.md` | page | 0 | 0 | 0 | - | partiel |
 | 141 | `Tutorials/Tutorials/PredatorPrey.md` | page | 1 | 0 | 0 | Models Library | partiel |
 | 142 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step1.md` | page | 0 | 0 | 0 | - | partiel |
 | 143 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step10.md` | page | 0 | 0 | 0 | - | partiel |
 | 144 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step11.md` | page | 0 | 0 | 0 | - | partiel |
-| 145 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md` | page | 1 | 0 | 0 | - | partiel |
+| 145 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step12.md` | page | 0 | 0 | 0 | - | partiel |
 | 146 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step13.md` | page | 0 | 0 | 0 | - | partiel |
 | 147 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step2.md` | page | 0 | 0 | 0 | - | partiel |
 | 148 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step3.md` | page | 0 | 0 | 0 | - | partiel |
 | 149 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step4.md` | page | 2 | 0 | 0 | - | partiel |
-| 150 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step5.md` | page | 1 | 0 | 0 | - | partiel |
+| 150 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step5.md` | page | 0 | 0 | 0 | - | partiel |
 | 151 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step6.md` | page | 0 | 0 | 0 | - | partiel |
-| 152 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md` | page | 2 | 0 | 0 | - | partiel |
+| 152 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step7.md` | page | 0 | 0 | 0 | - | partiel |
 | 153 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step8.md` | page | 0 | 0 | 0 | - | partiel |
 | 154 | `Tutorials/Tutorials/PredatorPrey/PredatorPrey_step9.md` | page | 0 | 0 | 0 | - | fait |
 | 155 | `Tutorials/Tutorials/RoadTrafficModel.md` | page | 1 | 0 | 0 | - | fait |
@@ -187,15 +187,15 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 164 | `WikiOnly/DevelopingExtensions/DevelopingControlArchitectures.md` | page | 0 | 0 | 0 | - | fait |
 | 165 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | fait |
 | 166 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | fait |
-| 167 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 2 | 0 | 1 | - | partiel |
-| 168 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 1 | 0 | New GAMA Skill wizard capture | partiel |
+| 167 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 1 | 0 | 1 | - | partiel |
+| 168 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 0 | 1 | 0 | New GAMA Skill wizard capture | partiel |
 | 169 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 170 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
-| 171 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 1 | 0 | New GAMA Type wizard capture | partiel |
+| 171 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 0 | 1 | 0 | New GAMA Type wizard capture | partiel |
 | 172 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
 | 173 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
 | 174 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | fait |
-| 175 | `WikiOnly/OlderVersions.md` | page | 15 | 0 | 0 | Review historical splash image quality | partiel |
+| 175 | `WikiOnly/OlderVersions.md` | page | 14 | 0 | 0 | Review historical splash image quality | partiel |
 | 176 | `WikiOnly/OperatorsDefinition.md` | page | 0 | 0 | 0 | - | fait |
 | 177 | `WikiOnly/OperatorsAA.md` | generee | 0 | 0 | 0 | - | a faire |
 | 178 | `WikiOnly/OperatorsBC.md` | generee | 0 | 0 | 0 | - | a faire |
@@ -218,8 +218,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 193 | `Changelog.md` | meta | 0 | 0 | 0 | - | fait |
 | 194 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
 | 195 | `Community.md` | page | 0 | 0 | 0 | - | fait |
-| 196 | `CreatingAReleaseOfGama.md` | page | 1 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
-| 197 | `Developing-Plugins.md` | page | 2 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
+| 196 | `CreatingAReleaseOfGama.md` | page | 0 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
+| 197 | `Developing-Plugins.md` | page | 0 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
 | 198 | `DifferentialEquations.md` | page | 6 | 0 | 0 | Review six existing images and current rendering | partiel |
 | 199 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
 | 200 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
@@ -232,22 +232,22 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 207 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | fait |
 | 208 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
 | 209 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
-| 210 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
+| 210 | `InstallingDevVersion.md` | page | 0 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
 | 211 | `InteractiveConsole.md` | page | 4 | 0 | 0 | - | fait |
-| 212 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | Current API search screenshot pending | partiel |
+| 212 | `Introduction-To-Gama-Java-API.md` | page | 0 | 1 | 0 | Current API search screenshot pending | partiel |
 | 213 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
 | 214 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |
 | 215 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
 | 216 | `Resources_TrainingVideos.md` | meta | 0 | 0 | 0 | Older releases identified; current tutorials linked | fait |
 | 217 | `RunningHeadless.md` | page | 0 | 0 | 0 | - | fait |
 | 218 | `SIRAnalysis.md` | page | 1 | 0 | 0 | - | fait |
-| 219 | `SIRAnalysis_step1.md` | page | 0 | 0 | 0 | - | fait |
+| 219 | `SIRAnalysis_step1.md` | page | 1 | 0 | 0 | - | fait |
 | 220 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | fait |
-| 221 | `SIRAnalysis_step3.md` | page | 1 | 0 | 0 | - | partiel |
-| 222 | `SIRAnalysis_step4.md` | page | 1 | 0 | 0 | - | partiel |
-| 223 | `SIRAnalysis_step5.md` | page | 1 | 0 | 0 | - | partiel |
-| 224 | `SIRAnalysis_step6.md` | page | 1 | 0 | 0 | - | partiel |
-| 225 | `SIRAnalysis_step7.md` | page | 1 | 0 | 0 | - | partiel |
+| 221 | `SIRAnalysis_step3.md` | page | 0 | 0 | 0 | - | partiel |
+| 222 | `SIRAnalysis_step4.md` | page | 0 | 0 | 0 | - | partiel |
+| 223 | `SIRAnalysis_step5.md` | page | 0 | 0 | 0 | - | partiel |
+| 224 | `SIRAnalysis_step6.md` | page | 0 | 0 | 0 | - | partiel |
+| 225 | `SIRAnalysis_step7.md` | page | 0 | 0 | 0 | - | partiel |
 | 226 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | fait |
 | 227 | `Team.md` | meta | 0 | 0 | 0 | - | fait |
 | 228 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
