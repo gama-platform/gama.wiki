@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 321 |
+| images on disk | 319 |
 | images referenced by a page | 232 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 89 |
+| on disk, referenced by nothing | 87 |
 | SCREENSHOT NEEDED markers | 29 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 134 |
-| examined by a human or an agent | 243 |
+| examined by a human or an agent | 241 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -36,7 +36,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
-- `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
+- `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Save`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
 - `Save`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
@@ -64,7 +64,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/editingModels/general_models_edition_menu.png`
 - `resources/images/editingModels/general_view_model_with_bookmarks.png`
 - `resources/images/editingModels/general_view_model_with_editbox_default.png`
-- `resources/images/editingModels/validation_imported_error.png`
 - `resources/images/editingModels/validation_model_with_imported_errors.png`
 - `resources/images/editingModels/validation_model_with_imported_semantic_error.png`
 - `resources/images/editingModels/validation_model_with_info.png`
@@ -125,7 +124,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/installationAndLaunching/2.workspace_choice3.png`
 - `resources/images/introduction/youtubeVideo1.jpg`
 - `resources/images/introduction/youtubeVideo2.jpg`
-- `resources/images/manipulateOSMDatas/07_select_buildings.png`
 - `resources/images/recipes/BENactivity2019.png`
 - `resources/images/recipes/BENcognitiveengine.png`
 - `resources/images/recipes/unit_tests_isgreater.png`
@@ -213,7 +211,6 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/validation_clean_workspace_current.png` | 440x650 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA 2026-11 Windows light capture. The complete File menu and its Clean and Validate All command are visible in the Navigator context; a tight callout marks the command without covering its text or icon. No capture border or black padding. SHA-256: 9C63C088D2D5AE07828EF6C0B3122D6EA0D01E9F22604605C028B8BA3CBCB1C0. |
 | `resources/images/editingModels/validation_error.png` | 620x400 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Complete Validation view with its tab, summary and error table; the message, resource and workspace path are visible. The native crop excludes window chrome and display rim. SHA-256: 0AEBF5EC8DA20E4DF42CC311CAC6A0102E98D7F93941447AB5FCBBA449C7AC3C. |
-| `resources/images/editingModels/validation_imported_error.png` | 2560x1349 | reshoot | - | The capture uses a Documentation Image Fixtures project, many unrelated editor tabs and a large arrow across the model code. Recapture with a neutral project, only the host and imported model open, and restrained callouts that leave code readable. SHA-256: 7AD779FCE606C76D80FD6AEF85D36FB44DB236DD05560EADB0B427D1B3C714B0. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |
@@ -304,7 +301,6 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The public export interface is from an older layout; refresh the capture against the current OpenStreetMap page and keep the selected area and Export control visible. |
 | `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The dialog shows QuickOSM 2.1.1 from 2022; replace it with a current plugin-manager capture that keeps the plugin name and installation action readable. |
 | `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | The attribute table and building field are legible at native size; its callout isolates the relevant column without obscuring values. SHA-256: FD6D6C7531C16814F455644DFB3E5089F64AFB92D71E3C58636DAEF847DB1D87. |
-| `resources/images/manipulateOSMDatas/07_select_buildings.png` | 1918x933 | reshoot | - | The displayed `"building" = 'yes'` expression no longer matches the documented `"building" IS NOT NULL` filter. |
 | `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The field setup text is visibly blurred at native size; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/11_creating_attribute_2.png` | 1918x932 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The function code and controls are too soft to read reliably; replace with a sharp capture. |
