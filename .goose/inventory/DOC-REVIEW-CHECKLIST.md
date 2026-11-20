@@ -31,7 +31,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |
 | 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | fait |
-| 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | - | a faire |
+| 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | Source XSL still says all operators are side-effect free; correct the generator in the GAMA source repository and regenerate. | partiel |
 | 14 | `References/GAMLReferences/OperatorsSplitted.md` | generee | 0 | 0 | 0 | - | a faire |
 | 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | fait |
 | 16 | `References/GAMLReferences/Statements.md` | generee | 0 | 0 | 0 | - | a faire |
