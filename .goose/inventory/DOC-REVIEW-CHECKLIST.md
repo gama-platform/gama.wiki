@@ -27,7 +27,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 6 | `References/GAMLReferences/BuiltInFIPA.md` | generee | 0 | 0 | 0 | - | a faire |
 | 7 | `References/GAMLReferences/BuiltInSkills.md` | generee | 0 | 0 | 0 | - | fait |
 | 8 | `References/GAMLReferences/BuiltInSpecies.md` | generee | 0 | 0 | 0 | - | fait |
-| 9 | `References/GAMLReferences/DataTypes.md` | page | 0 | 0 | 0 | - | fait |
+| 9 | `References/GAMLReferences/DataTypes.md` | page | 0 | 0 | 0 | Verify Mermaid rendering on the published GitHub wiki | partiel |
 | 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |
 | 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | fait |
