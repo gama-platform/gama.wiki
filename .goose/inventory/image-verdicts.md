@@ -170,16 +170,16 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/manipulateOSMDatas/02_quickosm_plugin.png | reshoot | The dialog shows QuickOSM 2.1.1 from 2022; replace it with a current plugin-manager capture that keeps the plugin name and installation action readable. |
 | resources/images/manipulateOSMDatas/03_import_and_open_osm_file.png | delete | Removed from the tutorial because it shows the obsolete OSM File tab and exposes a personal filesystem path. |
 | resources/images/manipulateOSMDatas/05_open_attributes.png | delete | Removed because the open context menu is clipped and the old caption described a different selected command; the adjacent attribute-table capture already supports the text. |
-| resources/images/manipulateOSMDatas/06_check_existing_fields.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/06_check_existing_fields.png | ok | The attribute table and building field are legible at native size; its callout isolates the relevant column without obscuring values. SHA-256: FD6D6C7531C16814F455644DFB3E5089F64AFB92D71E3C58636DAEF847DB1D87. |
 | resources/images/manipulateOSMDatas/07_select_buildings.png | reshoot | The displayed `"building" = 'yes'` expression no longer matches the documented `"building" IS NOT NULL` filter. |
 | resources/images/manipulateOSMDatas/08_save_selected_features.png | delete | Removed because the layer context menu is clipped at the top; the complete Export submenu must be visible in a replacement capture. |
 | resources/images/manipulateOSMDatas/09_field_calculator.png | reshoot | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/10_creating_attribute_1.png | reshoot | The field setup text is visibly blurred at native size; replace with a sharp capture. |
 | resources/images/manipulateOSMDatas/11_creating_attribute_2.png | reshoot | The function code and controls are too soft to read reliably; replace with a sharp capture. |
-| resources/images/manipulateOSMDatas/12_creating_attribute_3.png | ok | Matches the documented content. |
-| resources/images/manipulateOSMDatas/13_check_and_save_modifications.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/12_creating_attribute_3.png | ok | The Field Calculator expression and preview value are legible, and the screenshot retains the dialog context. SHA-256: 8D2D4D8B936BBB4A4FF3CB06C09EC740672D4353F1BDDFEF36A137E5AF074B08. |
+| resources/images/manipulateOSMDatas/13_check_and_save_modifications.png | ok | The attribute table shows populated `attrForGam` and `Height` columns; the save control and annotation are visible without covering the values. SHA-256: 15F2AAA5A776A8F56584F2C0613901510690DD4441EEEBC28793A8611D259FD6. |
 | resources/images/manipulateOSMDatas/14_select_parks.png | ok | Tight map crop shows the selected park polygons in yellow; the oversized frame and unrelated interface areas are excluded. SHA-256: AB836C00B6E6CB0A5508C1EE828BE44BE84D8E305029ACD636573898FA4CD11C. |
-| resources/images/manipulateOSMDatas/15_modify_lines.png | ok | Matches the documented content. |
+| resources/images/manipulateOSMDatas/15_modify_lines.png | ok | The QGIS view retains the road layer, editing controls, selected road and editable vertices; numbered markers locate the four elements named in the caption. SHA-256: 86D7CEC0AF597745A030150493B785AC214D91E67F44ACC49D3851AE174C5B15. |
 | resources/images/manipulateOSMDatas/16_final_gama.png | reshoot | Replace with a current, readable capture. |
 | resources/images/multiParadigmModeling/euler_discrete_and_continuous.png | ok | Matches the documented content. |
 | resources/images/workspaceProjectsAndModels/navigator_first.png | ok | Current GAMA 2026-11 light workbench capture. The full Navigator, open model editor and Outline are visible together, so the Navigator is located in the surrounding interface without a callout. Crop ends at the workbench pane boundary; no OS chrome or rim. SHA-256: 90FB05E3BAF1F5771E719C4B48E19AB95F8E9B67C4A33549B1BE2E65AE2C69EF. |
