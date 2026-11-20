@@ -51,7 +51,9 @@ experiment my_experiment mode: gui {
 }
 ```
 
-![Simple example of a simple chart (pie) display.](resources/images/definingGUIExperiment/charts_pie.png)
+The screenshot below is a separate two-slice pie chart; it illustrates the chart form, while the code above shows how to declare data and colors.
+
+![A two-slice pie chart.](resources/images/definingGUIExperiment/charts_pie.png)
 
 The `datalist` statement is used to write several `data` statements in one statement.  Instead of giving simple values, `datalist` is expecting value lists. The previous chart is thus equivalent to the following one using the `datalist` statement:
 
@@ -142,7 +144,9 @@ experiment my_experiment mode: gui {
 
 The `histogram` charts represent with bars the value of several data series. The previous example can be displayed with a `histogram` chart.
 
-![Illustration of the histogram charts.](resources/images/definingGUIExperiment/charts_histogram.png)
+The screenshot below shows a histogram of X positions, as a separate example from the age-distribution model that follows.
+
+![A histogram of X positions.](resources/images/definingGUIExperiment/charts_histogram.png)
 
 Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100. The bounded normal samples use a mean of 50 and a range of 50, so all generated ages stay within those histogram limits.
 
