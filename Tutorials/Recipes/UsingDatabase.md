@@ -1,6 +1,6 @@
 # Using Database Access
 
-GAMA provides SQL actions through the `gama.extension.database` extension. A species can use the `SQLSKILL` skill for actions that open a connection for each operation, or inherit from `AgentDB` to reuse an explicitly opened connection across operations. Use `AgentDB` when the model needs to manage a persistent connection; call `connect` before querying and `close` when finished.
+GAMA provides SQL actions through the `gama.extension.database` extension. A species can use the `sql` skill for actions that open a connection for each operation, or inherit from `AgentDB` to reuse an explicitly opened connection across operations. Use `AgentDB` when the model needs to manage a persistent connection; call `connect` before querying and `close` when finished.
 
 Both approaches support SQL queries for reading and modifying relational databases. Query results can be used to create agents or to initialize model data, and simulation results can be written back to a database.
 
@@ -26,14 +26,14 @@ The main SQL actions are:
 * `insert`: that will execute the INSERT SQL queries. It will return the number of records that are affected by the SQL query.
 * `executeUpdate`: that can execute any CREATE/INSERT/DROP/DELETE SQL queries (basically all the queries that do not return a dataset. It generalizes the `insert` action.
 
-## SQLSKILL skill
+## The `sql` skill
 
-### Define a species that uses the `SQLSKILL` skill
+### Define a species that uses the `sql` skill
 
 Example of declaration:
 
 ```
-species toto skills: [SQLSKILL] {
+species toto skills: [sql] {
 	//insert your descriptions here
 }
 ```
@@ -42,9 +42,9 @@ Agents with such a skill can use new actions defined in the skill. All these act
 
 ### Map of connection parameters for SQL
 
-In the actions defined in the `SQLSKILL`, a parameter containing the connection parameters is required. It is a map with key/value entries with the following **keys**:
+The `sql` skill actions require a map containing the connection parameters. It uses the following **keys**:
 
-  * `dbtype` (mandatory): DBMS type value. Its value is a string. We must use "mysql" when we want to connect to a MySQL. That is the same for "postgres", "sqlite" (ignore case sensitive)
+  * `dbtype` (mandatory): database type. Supported values are `mysql`, `postgres`, `postgis` and `sqlite`; the connector converts this value to lowercase.
   * `host` (optional): Host name or IP address of data server. It is absent when we work with SQlite.
   * `port` (optional): Port of connection. It is not required when we work with SQLite.
   * `database`  (mandatory): Name of database. It is the file name including the path when we work with SQLite.
@@ -96,7 +96,7 @@ The action tests the connection to a given database.
 **Example**: Check a connection to a MySQL database.
 
 ```
-// Needs to be executed in the context of an agent with the SQLSKILL skill.
+// Needs to be executed in the context of an agent with the sql skill.
 // MySQL is the connection parameters map defined above.
 if (testConnection(MySQL)){
 	write "Connection is OK" ;
@@ -178,7 +178,7 @@ int n <- insert (params: PARAMS,
 **Syntax**:
 
 > _**executeUpdate** (params: map<string,string>, updateComm: string, values: list)_
-With `SQLSKILL`, the action opens a connection, runs the update statement and closes the connection. It throws a `GamaRuntimeException` if the connection or statement fails.
+With the `sql` skill, the action opens a connection, runs the update statement and closes the connection. It throws a `GamaRuntimeException` if the connection or statement fails.
 
 * **Return**: int. It returns a number of records affected by the SQL query.
 * **Arguments**:
@@ -277,7 +277,7 @@ This action checks if an agent is connected to a database.
 
 ```
 ask agtDB {
-	if (self isConnected){
+	if (self.isConnected()){
               write "It already has a connection";
 	}else{
               do connect (params: POSTGRES);
@@ -345,7 +345,7 @@ ask agtDB {
 ```
 
 ### Retrieve data from a database by using `AgentDB`
-Because `AgentDB`'s connection to the database is kept alive, it can execute several SQL queries using only the `connect` action once. Hence `AgentDB` can do actions such as `select`, `insert`, `executeUpdate` with the same parameters as those of `SQLSKILL` _except for the **params** parameter which is always absent_.
+Because `AgentDB`'s connection to the database is kept alive, it can execute several SQL queries after one call to `connect`. It provides the `select`, `insert` and `executeUpdate` actions; these use the same arguments as their `sql` skill counterparts, except that the **params** argument is omitted because the connection is already open.
 
 **Examples**:
 
@@ -386,28 +386,26 @@ ask agtDB {
 
 ## Using database features to define the environment and create agents
 
-In GAMA, it is possible to initialize the simulations from data stored in a database: we can use the results of the `select` action of `SQLSKILL` or `AgentDB` to create agents or to define the boundary of the environment in the same way we do with shape files. Further more, we can also save simulation data that are generated by the simulation including geometry data.
+Database query results can initialize simulations: the `select` action returns a dataframe that can define the environment boundary or create agents, in the same way as data from a shape file. Simulation data, including geometries, can also be written to a database.
 
-Note that GAMA only supports PostGIS and MySQL as spatial DBMS.
+Spatial database operations support PostGIS and MySQL.
 
 ### Define the boundary of the environment from the database
 
 * **Step 1**: specify the SELECT query by declaring a map object with keys as below:
 
-  * `dbtype` (mandatory): DBMS type value. Its value is a string. We must use "mysql" when we want to connect to a MySQL. That is the same for "postgres", "sqlite" (ignore case sensitive)
+  * `dbtype` (mandatory): use `postgis` or `mysql` for spatial queries. The value is case-insensitive.
   * `host` (optional): Host name or IP address of data server.
   * `port` (optional): Port of connection.
   * `database`  (mandatory): Name of database.
   * `user` (optional): Username.
   * `passwd`  (optional): Password.
-  * `crs` or `srid` (optional): coordinate reference system used when writing spatial data. `crs` accepts a CRS code; `srid` accepts an EPSG code. `crs` takes precedence when both are present. If neither is present, GAMA uses the output CRS configured in Preferences under **Data and Operators > GIS Coordinate Reference Systems**.
   * `select` (mandatory): selection query.
 
 **Example**:
 
 ```
 map<string,string> BOUNDS <- [	
-	//'srid':'32648',
 	'host':'localhost',
         'dbtype':'postgres',
 	'database':'spatial_DB',
@@ -429,10 +427,10 @@ Note: We can do the same way if we work with MySQL and we must convert Geometry 
 
 If we are familiar with how to create agents from a shapefile then it becomes very simple to create agents from datbase data. We can do as below:
 
-* **Step 1**: Define a species with `SQLSKILL` or `AgentDB`
+* **Step 1**: Define a species with the `sql` skill or inherit from `AgentDB`.
 
 ```
-species DB_accessor skills: SQLSKILL {
+species DB_accessor skills: [sql] {
 	//insert your descriptions here	
 }	
 ```
@@ -441,7 +439,7 @@ species DB_accessor skills: SQLSKILL {
 
 ```
 global {
-	map<string,string> PARAMS <- [	//'srid':'32648', // optional
+	map<string,string> PARAMS <- [
 					'host':'localhost',
 					'dbtype':'postgis',
 					'database':'spatial_db',
@@ -468,10 +466,10 @@ init {
 
 Saving agents in a database will be simply a set of insertion into the database. We can do as below:
 
-* **Step 1**: Define a species with SQLSKILL or AgentDB
+* **Step 1**: Define a species with the `sql` skill or inherit from `AgentDB`.
 
 ```
-species DB_accessor skills: SQLSKILL {  
+species DB_accessor skills: [sql] {
 	//insert your descriptions here
 } 
 ```
@@ -480,7 +478,7 @@ species DB_accessor skills: SQLSKILL {
 
 ```
 global {
-	map<string,string> PARAMS <-  [//'srid':'4326', // optional
+	map<string,string> PARAMS <-  ['srid':'4326', // optional output CRS (EPSG code)
 					'host':'localhost','dbtype':'postgres','database':'spatial_db',
 					'port':'5432','user':'postgres','passwd':''];
 
