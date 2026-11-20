@@ -8,7 +8,7 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | The register covers 255 current image files: 222 `ok`, 33 `reshoot`, and 0 `review`; another 96 files are marked `delete` because they are obsolete or unused. The register identifies the individual assets and why each remains open. |
+| Inventory | The generated register currently has 243 referenced images: 212 `ok` and 31 `reshoot`, with none missing. It records 384 images on disk and 141 unreferenced assets; 55 are marked `delete`. Two previously unchecked references have been inspected and the remaining work is listed per image. |
 | Menus and controls | Keep the current full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation). The prior duplicate-toolbar crop is unreferenced and marked for deletion. Continue checking that menu captures retain their trigger and complete menu path. |
 | Preferences | Check Interface, Execution, Displays, Data and Operators, reset confirmation and macOS menu at native size. Advanced preferences image needs a shorter window with readable controls. |
 | Editing | Retake the three-experiment illustration and Add experiment popup; complete saved-version comparison and imported-file validation examples. |
