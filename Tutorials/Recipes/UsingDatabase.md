@@ -414,7 +414,7 @@ Spatial database operations support PostGIS and MySQL.
 		'port'::'5433',
 		'user'::'postgres',
 		'passwd'::'tmt',
-		'select'::'SELECT ST_AsBinary(geom) as geom FROM bounds;' ];
+		'select'::'SELECT ST_AsEWKB(geom) as geom FROM bounds;' ];
 ```
 
 * **Step 2**: define the boundary of the environment by using the map object defined in the first step (in the `global` block of the model).
@@ -423,7 +423,7 @@ Spatial database operations support PostGIS and MySQL.
 geometry shape <- envelope(BOUNDS);
 ```
 
-Note: We can do the same way if we work with MySQL and we must convert Geometry format in GIS database to binary format.
+For PostGIS, the packaged example selects geometry with `ST_AsEWKB`. The packaged MySQL example selects its `geom` column directly. The database extension converts geometry result columns to GAMA geometries, so whether a query needs a database-specific conversion depends on the database and column type.
 
 ### Create agents from the result of a `select` action
 
