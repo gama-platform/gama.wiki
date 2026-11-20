@@ -517,7 +517,7 @@ does not create missing agents.
 | `seed` | `0` (request a new engine-generated seed) | Finite numeric seed for the experiment. Supply a number to make the initialization use that seed. |
 | `until` | No client override | Boolean GAML expression evaluated in the simulation scope. If omitted, the model's experiment stop condition is retained. |
 | `console` | `true` | Forward console output (`SimulationOutput` and `SimulationDebug`). The global **Send console outputs to clients** preference must also be enabled. |
-| `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`). |
+| `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`); see [Status message flow](#status-message-flow). |
 | `dialog` | `false` | Forward information/error dialog messages (`SimulationDialog`, `SimulationErrorDialog`). This does not remotely answer interactive questions. |
 | `runtime` | `true` | Forward asynchronous runtime errors (`SimulationError`). Command failures are still returned when this is `false`. |
 
@@ -576,6 +576,57 @@ The server replies with a `SimulationStatus` message, for example `{"type":"Simu
 
 The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
 experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively.
+
+### Status message flow
+
+The server sends two distinct kinds of status information. The lifecycle state reports whether an experiment is
+initializing, running, paused, finished or closed. Status-bar updates carry text produced by GAMA or a model. They
+have separate message types and separate controls:
+
+```mermaid
+flowchart LR
+    load["load: status=false by default"] --> gate{"Status forwarding enabled?"}
+    toggle["subscribe / unsubscribe"] --> gate
+    update["GAMA status-bar update or error"] --> gate
+    gate -->|yes| forwarded["SimulationStatusInform / Error / Neutral"]
+    gate -->|no| omitted["No status-bar message sent"]
+    transition["Experiment state transition"] --> lifecycle["SimulationStatus"]
+    request["simulation_status_request"] --> lifecycle
+```
+
+| Channel | Message types | `content` | What controls forwarding |
+|---|---|---|---|
+| Experiment lifecycle | `SimulationStatus` | State name such as `RUNNING`, `PAUSED`, `FINISHED`, `NOTREADY` or `NONE` | Sent automatically when the state changes, independently of the `load.status` option. A `simulation_status_request` asks for a snapshot even when there has been no recent transition. |
+| Status-bar updates | `SimulationStatusInform`, `SimulationStatusError`, `SimulationStatusNeutral` | A string containing JSON text, such as `{"message":"Loading","icon":"status.simulation"}`. An informational update may also include `color`. | The experiment's status forwarding setting, initially set by `load.status` (default `false`), then changed by `simulation_status_subscribe` or `simulation_status_unsubscribe`. |
+
+The lifecycle messages are not a stream of status-bar text. A lifecycle notification looks like:
+
+```json
+{"type":"SimulationStatus","content":"RUNNING","exp_id":"exp"}
+```
+
+A status-bar update wraps its JSON-text payload as a string in the outer message; clients that need the individual
+`message`, `icon` or `color` values can parse `content` a second time:
+
+```json
+{"type":"SimulationStatusInform","content":"{\"message\":\"Loading data\",\"icon\":null}","exp_id":"exp"}
+```
+
+Status errors use `SimulationStatusError` with a `message` field in that inner JSON text. The same experiment
+configuration also controls status-bar messages produced through GAMA's status display APIs and model `status`
+statements. Disabling this forwarding does not change what appears in the local GAMA interface. It is also
+independent of `console`, which forwards `write` and `debug` output.
+
+The lifecycle sequence is sent regardless of status-bar forwarding. State updates are deduplicated for the same
+experiment and connection; while an experiment is closing, its effective lifecycle state is `NONE`. During `load`,
+the server defers lifecycle notifications until it has sent the command response, so clients can first store the
+returned `exp_id` and then process the state message. Other asynchronous output may arrive before the `load` response.
+
+To enable status-bar messages for an already loaded experiment, send `simulation_status_subscribe` and wait for its
+successful response. While the experiment is running, the setting change is applied between simulation cycles.
+The acknowledgement reports the new subscription state; it does not replay status messages sent before that change.
+`simulation_status_request` returns only the lifecycle state and does not enable status-bar forwarding. The
+`SimulationEnded` notification is a separate completion event and is not disabled by the status subscription.
 
 ### Responses and completion
 
