@@ -36,7 +36,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | fait |
 | 16 | `References/GAMLReferences/Statements.md` | generee | 0 | 0 | 0 | - | a faire |
 | 17 | `References/GAMLReferences/UnitsAndConstants.md` | generee | 0 | 0 | 0 | - | a faire |
-| 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | - | a faire |
+| 18 | `References/GAMLReferences/UnitsAndConstantsPDF.md` | generee | 0 | 0 | 0 | linked from the GAML references sidebar as the complete list | fait |
 | 19 | `References/GAMLReferences/VariablesAndAttributes.md` | page | 0 | 0 | 0 | - | fait |
 | 20 | `References/GamlReference.md` | page | 0 | 0 | 0 | - | fait |
 | 21 | `References/PlatformDocumentation.md` | page | 0 | 0 | 0 | - | fait |
