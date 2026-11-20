@@ -8,7 +8,7 @@ The **Navigator** lists projects and models in the current workspace, along with
 
 Projects and models are drawn with their category icon over which a small coloured circle reports the highest severity of the problems recorded on the resource: a **green** circle means it was validated without error nor warning (informational markers do not change the colour), an **orange** one means it carries at least one **warning**, and a **red** one means it contains **compilation errors**. A closed project carries a grey circle, and a model whose live validation has been switched off carries a "paused" one. Categories summarise the state of their content with the same circles, which is why the Tests category shows an orange circle and the mention "not yet run" until its tests have been run at least once (see [ValidationOfModels](ValidationOfModels)).
 
-![Projects with and without errors.](resources/images/workspaceProjectsAndModels/navigator_error.png)
+<!-- SCREENSHOT NEEDED: Show the current Navigator with a neutral valid project and a model carrying a visible compilation error. Keep the project/model names and status icons readable, and crop at the GAMA pane boundary without red marker remnants. -->
 
 ## The Different Categories of Models
 
@@ -55,7 +55,7 @@ Each model is presented as a node in the navigation workspace, including _Experi
 * **Uses node**: The node _Uses_ is present if your model uses some external resources, **and if the path to the resource is correct** (if the path to the resource is not correct, the resource will not be displayed under _Uses_).
 
 ![When the model includes external files they are listed in the _Uses_ node.](resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png)
-![When the path is not correct, external files are not listed in the _Uses_ node.](resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png)
+<!-- SCREENSHOT NEEDED: Show a current GAMA model with a deliberately invalid external-resource path and an expanded Uses node that does not list that resource. Use a neutral shipped or capture-fixture project and keep enough Navigator/editor context to identify the model. -->
 
 * **Tags node**: The node _Tags_ lists all the tags that have been specified in the header of the model.
 

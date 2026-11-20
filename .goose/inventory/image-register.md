@@ -7,10 +7,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 231 |
 | images on disk | 383 |
-| images referenced by a page | 239 |
+| images referenced by a page | 237 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 144 |
-| SCREENSHOT NEEDED markers | 24 |
+| on disk, referenced by nothing | 146 |
+| SCREENSHOT NEEDED markers | 26 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 133 |
 | examined by a human or an agent | 304 |
@@ -39,6 +39,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (References/PlatformDocumentation/RunningExperiments/BatchSpecific.md:19)
 - `Capture`  (References/PlatformDocumentation/RunningExperiments/Displays.md:42)
+- `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
+- `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
@@ -189,6 +191,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/workspaceProjectsAndModels/changews_close_error_same.png`
 - `resources/images/workspaceProjectsAndModels/changews_close_error_subdir.png`
 - `resources/images/workspaceProjectsAndModels/import_dialog_import.png`
+- `resources/images/workspaceProjectsAndModels/navigator_error.png`
+- `resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png`
 
 ## Per image
 
@@ -569,7 +573,7 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/navigator_close_result.png` | 633x270 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 light Navigator capture shows the closed Boids project still listed under Demos. The view title, search field and nearby projects establish context; no display rim or neighboring pane is included. SHA-256: 291D720DCE7D3880C94E7106B700C8BDFDFD4DFEF0F664591D90EAC522F41E63. |
 | `resources/images/workspaceProjectsAndModels/navigator_delete_dialog.png` | 561x238 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light Delete Resources dialog shows the project location field, Preview control, and unchecked option to delete project contents. No window frame or display rim. SHA-256: CF4843AA0FDD5DD8380C09566925E84DA2A2FEE305312523B3F7D794986AB1DE. |
 | `resources/images/workspaceProjectsAndModels/navigator_demos_expanded.png` | 640x836 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 Windows light capture. The expanded Demos tree has a clear Navigator heading, readable project names and an empty search field; the panel fills the crop, which excludes the system chrome, capture rim and blank adjacent pane. The list continues below the visible area. SHA-256: 475f15a2649367c55445c4f785f89bc828974dfd2525e158a6c48cdbf0ad594e. |
-| `resources/images/workspaceProjectsAndModels/navigator_error.png` | 560x195 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash a660a055d994cf9d97a1f4adc0278a52ffdecfd24953ee8cca18b0965647d8c6. The error/valid distinction is visible, but the fixture is named Wiki_Captures and exposes Broken Model/Valid Model capture-test entries; replace with a neutral example. The stray red marker at the far right should also be excluded. |
+| `resources/images/workspaceProjectsAndModels/navigator_error.png` | 560x195 | reshoot | - | Current hash a660a055d994cf9d97a1f4adc0278a52ffdecfd24953ee8cca18b0965647d8c6. The error/valid distinction is visible, but the fixture is named Wiki_Captures and exposes Broken Model/Valid Model capture-test entries; replace with a neutral example. The stray red marker at the far right should also be excluded. |
 | `resources/images/workspaceProjectsAndModels/navigator_first.png` | 2560x886 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light workbench capture. The full Navigator, open model editor and Outline are visible together, so the Navigator is located in the surrounding interface without a callout. Crop ends at the workbench pane boundary; no OS chrome or rim. SHA-256: 90FB05E3BAF1F5771E719C4B48E19AB95F8E9B67C4A33549B1BE2E65AE2C69EF. |
 | `resources/images/workspaceProjectsAndModels/navigator_imports.png` | 645x136 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light Navigator capture shows an expanded Imports node, its imported Ant Foraging model, and nearby model nodes for context. No neighboring view, OS chrome or added callout. SHA-256: 04694D19B78A2AA30DE64E7A3F72F02B90A4A86173326394307AC51827E0BEB8. |
 | `resources/images/workspaceProjectsAndModels/navigator_menu_search.png` | 640x850 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 Windows light UI; the BDI query and matching project/model entries are readable in the current Navigator, with no display rim or OS chrome. Native 640x850 crop. SHA-256: ac36aaf41a15072646833ef0b203b9552c440a6197ed029c3d7981c7878e814e. |
@@ -579,4 +583,4 @@ nobody has looked at the picture yet.
 | `resources/images/workspaceProjectsAndModels/navigator_update_library.png` | 615x170 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | GAMA 2026-11 Windows light UI. The Boids project row that opens the context menu and the complete Clean and update workspace... command remain visible together. The native 615x170 crop removes the yellow display rim, title bar and unrelated panes. SHA-256: 18bd4ca51146150a9a072ca220502029973edb6b844eea2f640da6ec09954598. |
 | `resources/images/workspaceProjectsAndModels/navigator_user_expanded.png` | 640x850 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current GAMA 2026-11 light UI shows the project hierarchy and model files in the Navigator. The 640×850 crop includes the view title, search field and surrounding category tree, with no user-created fixture names or OS chrome. SHA-256: 4FD5788E91EC633117E4445924163D211BFA72457AE4B5C919331CF2F78E9DA7. |
 | `resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png` | 640x890 | ok | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash dfb152c57af1edec89b60e45478959f8e9c4f9394de701b89921c42b777d9774. The replacement is a native 640x890 crop from GAMA 2026-11 on Windows. Navigator, project, model and expanded Uses node remain visible with the four valid resource paths; no callout or edge artifact. |
-| `resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png` | 3087x1036 | reshoot | References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md | Current hash 84aa1dfbee8ed261c411091dfead867aadcc799fcd8dce73cba1aac8133359d3. The screenshot shows a Uses list and highlighted valid file references in an older interface, contradicting the caption about an invalid path. Replace with a current example where the invalid resource is absent from Uses. |
+| `resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png` | 3087x1036 | reshoot | - | Current hash 84aa1dfbee8ed261c411091dfead867aadcc799fcd8dce73cba1aac8133359d3. The screenshot shows a Uses list and highlighted valid file references in an older interface, contradicting the caption about an invalid path. Replace with a current example where the invalid resource is absent from Uses. |
