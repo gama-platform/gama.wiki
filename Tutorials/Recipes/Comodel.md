@@ -102,7 +102,9 @@ The following examples are included in the GAMA model library.
 
 ### Urbanization model with a Traffic model
 
-![Co-modeling example: urbanization model with a Traffic model.](resources/images/comodel/comodel_urban_traffic.png)
+Open `Demos/Comodels/Urban and Traffic/Urbanization And Traffic Comodel.gaml` from the Models view to inspect the complete example.
+
+<!-- SCREENSHOT NEEDED: Capture the current urbanization and traffic co-model in local-alpha, with its coupled simulations running and enough context to distinguish the two displays. Use a clean model state without machine-specific paths. -->
 
 ### Flood model with Evacuation model
 
@@ -120,6 +122,4 @@ The comodel explores the effect of a flood on an evacuation plan:
 
 ![Co-modeling example: coupling of the flood and evacuation models.](resources/images/comodel/comodel_disp_Flood_Evacuation.png)
 
-Simulation results:
-
-![Flood and evacuation co-model after the water has spread across the settlement.](resources/images/comodel/comodel_Flood_Evacuation.png)
+<!-- SCREENSHOT NEEDED: Capture the current flood and evacuation co-model in local-alpha after verifying that its imports resolve and both simulations run. Show the interaction clearly in the display without pixelated scaling or unrelated panels. -->

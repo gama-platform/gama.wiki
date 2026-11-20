@@ -7,10 +7,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 |---|---|
 | pages read | 231 |
 | images on disk | 383 |
-| images referenced by a page | 237 |
+| images referenced by a page | 235 |
 | referenced but absent | 0 |
-| on disk, referenced by nothing | 146 |
-| SCREENSHOT NEEDED markers | 26 |
+| on disk, referenced by nothing | 148 |
+| SCREENSHOT NEEDED markers | 28 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 133 |
 | examined by a human or an agent | 304 |
@@ -42,6 +42,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
+- `Capture`  (Tutorials/Recipes/Comodel.md:105)
+- `Capture`  (Tutorials/Recipes/Comodel.md:125)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
 - `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
@@ -49,6 +51,8 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 
 - `resources/images/callingR/rjava_plugin_selection.png`
 - `resources/images/callingR/rjava_trust_plugin.png`
+- `resources/images/comodel/comodel_Flood_Evacuation.png`
+- `resources/images/comodel/comodel_urban_traffic.png`
 - `resources/images/definingGUIExperiment/charts_series.png`
 - `resources/images/editingModels/editor_colors.png`
 - `resources/images/editingModels/editor_format_the_text_in_contextual_menu.png`
@@ -207,9 +211,9 @@ nobody has looked at the picture yet.
 | `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Replace with a current, readable capture. |
 | `resources/images/callingR/rjava_plugin_selection.png` | 957x871 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
 | `resources/images/callingR/rjava_trust_plugin.png` | 884x444 | delete | - | Not referenced by the current wiki; no replacement capture is needed unless it is reintroduced. |
-| `resources/images/comodel/comodel_Flood_Evacuation.png` | 1306x745 | reshoot | Tutorials/Recipes/Comodel.md | The crop improves the aspect ratio, but the current GAMA build cannot compile this model because two imports are unresolved; verify or repair the project dependencies before approving a current result. SHA-256: E9BB26A9935F49B6E6B293819497ACB2A4C15EF15E50105F5CD09AF2FAC1AD77. |
+| `resources/images/comodel/comodel_Flood_Evacuation.png` | 1306x745 | reshoot | - | The crop improves the aspect ratio, but the current GAMA build cannot compile this model because two imports are unresolved; verify or repair the project dependencies before approving a current result. SHA-256: E9BB26A9935F49B6E6B293819497ACB2A4C15EF15E50105F5CD09AF2FAC1AD77. |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | ok | Tutorials/Recipes/Comodel.md | The paired flood and evacuation displays are readable and directly support the co-model example; no unrelated desktop content is shown. SHA-256: 3B5F4FB3E0496DB33688150852FB1C03FBFFEF8F866FE2BAFF37ED13F631A058. |
-| `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | Tutorials/Recipes/Comodel.md | Replace with a current, readable capture. |
+| `resources/images/comodel/comodel_urban_traffic.png` | 1920x1048 | reshoot | - | Replace with a current, readable capture. |
 | `resources/images/comodel/continuous_move_model_display.png` | 1325x591 | ok | Tutorials/Recipes/Comodel.md | The 3D display clearly shows agents moving across the terrain and supports the example; no unrelated desktop content is shown. SHA-256: D82872AE65FC300286BF37481AB2C8954D63DEDE05BED3639540DA7C717F4806. |
 | `resources/images/comodel/hydro_model_display.png` | 1325x780 | ok | Tutorials/Recipes/Comodel.md | The display clearly shows the hydrological surface and road network described by the example; no unrelated desktop content is shown. SHA-256: 8517E3E30F3537B8C2E405DE5C28AC076A48C5C08A60B05035975102335D5526. |
 | `resources/images/definingAdvancedSpecies/graph_related_to.png` | 392x383 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | The complete graph and its labels are legible against a clean background. SHA-256: 62DD7DE829A10086172D959B29A637773D97E1C92AB73BF87C88E3BFA6A3012D. |
