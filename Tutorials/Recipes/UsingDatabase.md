@@ -79,6 +79,8 @@ map <string, string>  MySQL <- [
     'passwd'::'abc'];
 ```
 
+The SQLite query examples below use the supplied `meteo.db` file. Examples that create or modify the `registration` table use a separate `registration.db` file; point this to a writable database file that you can discard after experimenting.
+
 ### Action `testConnection`: test a connection to a database
 
 **Syntax**:
@@ -155,7 +157,7 @@ The action creates a connection to a DBMS and executes the insert statement. If 
 **Example**: Insert data into table registration.
 
 ```
-map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'registration.db'];
 
 // several rows at once, using a dataframe
 do insert (params: PARAMS, 
@@ -190,7 +192,7 @@ With the `sql` skill, the action opens a connection, runs the update statement a
 **Examples**: Using action `executeUpdate` to execute some SQL commands (create, insert, update, delete and drop).
 
 ```
-map<string, string> PARAMS <- ['dbtype'::'sqlite',  'database'::'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype'::'sqlite',  'database'::'registration.db'];
 // Create table
 do executeUpdate (params: PARAMS, 
                   updateComm: "CREATE TABLE registration" 
@@ -350,7 +352,7 @@ Because `AgentDB`'s connection to the database is kept alive, it can execute sev
 **Examples**:
 
 ```
-map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'registration.db'];
 ask agtDB {
    do connect params: PARAMS;
 
