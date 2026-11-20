@@ -90,6 +90,8 @@ class ActorCritic(nn.Module):
 - **Critic head**: Outputs a single value estimate (how good is this state?)
 - **Normal distribution**: Actions are sampled from `Normal(mean, std)`, giving smooth continuous control
 
+The sampled Normal value is not bounded by the `tanh` applied to its mean. A PPO implementation for the `[-1, 1]` action space must constrain sampled actions and calculate the corresponding log probability consistently; that action-distribution code is not included here.
+
 ---
 
 ## The PPO Update
@@ -152,7 +154,10 @@ for ep in range(1, NUM_EPISODES + 1):
         buffer.logprobs.append(torch.tensor(log_prob))
         buffer.values.append(torch.tensor(value))
         buffer.rewards.append(reward)
-        buffer.dones.append(done)
+        # Keep the two episode flags separate for return and value bootstrapping.
+        buffer.terminated.append(terminated)
+        buffer.truncated.append(truncated)
+        buffer.next_observations.append(torch.FloatTensor(next_obs))
 
         obs = next_obs
         step += 1
@@ -164,9 +169,15 @@ for ep in range(1, NUM_EPISODES + 1):
             buffer.clear()
             total_steps = 0
 
+# Process the final partial rollout instead of discarding it.
+if buffer.states:
+    agent.update(buffer)
+
 agent.save("saved_models/ppo_forager.pth")
 env.close()
 ```
+
+`done` above controls when Python resets the episode. The omitted rollout and update implementations must keep the termination flags distinct: a terminal state does not bootstrap, while a time-limit truncation uses the final observation's value estimate. The buffer fields shown illustrate the information required; this page does not define a runnable `PPOAgent` or `RolloutBuffer`.
 
 ---
 
