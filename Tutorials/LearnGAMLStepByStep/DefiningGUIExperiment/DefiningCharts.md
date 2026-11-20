@@ -310,51 +310,51 @@ experiment AgeAndWeight mode: gui {
 
 The `box_whisker` chart represents a distribution with its mean, median, first and third quartiles, and minimum and maximum. The box spans the first to third quartiles; the whiskers show the minimum and maximum.
 
-For example, this model plots the age distribution of a population as a box-and-whisker chart.
+For example, this model plots the population's age distribution at each simulation step. The value list supplies the mean, median, first and third quartiles, minimum and maximum, in that order. The boxes span the quartiles, the horizontal lines mark the medians, and the whiskers show the bounds.
 
 ```
-model NewModel
+model BoxWhiskerAge
 
 global {
     init {
-	create people number: 100;
+        create people number: 100;
     }
 }
 
 species people {
-    float age <- truncated_gauss(50.0, 50.0);
-    reflex older {
-	age <- age + 1;
+    float age <- rnd(0.0, 100.0);
+
+    reflex grow {
+        age <- age + 1;
     }
 
-    reflex die when: age >= 100 or flip(age / 1000) {
-	create people {
-	    age <- 0.0;
-	}
-	do die();
-	}
+    reflex die when: age >= 100 {
+        create people { age <- 0.0; }
+        do die();
+    }
 }
 
-experiment my_experiment mode: gui {
-    float minimum_cycle_duration <- 0.1;
+experiment BoxWhiskerAge mode: gui {
+    float minimum_cycle_duration <- 0.2;
     output {
-	display chart_age title: "chart age" {
-	    chart "age" kind: box_whisker
-	    series_label_position:yaxis
-	    {
-		data "age"
-		   value: [mean(people collect each.age),median(people collect each.age),
-		   	quantile((people sort_by each.age) collect each.age,0.25),quantile((people sort_by each.age)collect each.age,0.75),
-		   	min(people collect each.age),max(people collect each.age)]
-		   	color: #green
-			accumulate_values: true;
-	    } 
-	  }
+        display "Age distribution over time" {
+            chart "Age distribution" kind: box_whisker
+                x_label: "Simulation step" y_label: "Age (years)" {
+                data "People"
+                    value: [mean(people collect each.age),
+                        median(people collect each.age),
+                        quantile((people sort_by each.age) collect each.age, 0.25),
+                        quantile((people sort_by each.age) collect each.age, 0.75),
+                        min(people collect each.age),
+                        max(people collect each.age)]
+                    color: #green accumulate_values: true;
+            }
+        }
     }
 }
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_box_whisker_current.png — Capture this box-and-whisker example with the complete chart title and y-axis visible. Verify that the whiskers stay within the documented age bounds. -->
+![Box-and-whisker charts show the age distribution at each simulation step; all whiskers remain within 0 and 100 years.](resources/images/definingGUIExperiment/charts_box_whisker_current.png)
 
 The `series_label_position: yaxis` facet places the series label (`age`) on the y-axis. Use `series_label_position: legend` to display series labels in a legend.
 
