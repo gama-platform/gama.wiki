@@ -111,14 +111,14 @@ if (testConnection(MySQL)){
 
 **Syntax**:
 
-> _**select** (params: map<string,string>, select: string, values: list)_
+> _**select** (params: map<string,string>, select: string)_
 The action opens a database connection, executes the query and closes the connection. If the connection or query fails, it throws a `GamaRuntimeException`.
 
 * **Return**: a `dataframe` containing the query result.
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters
   * `select` (type = string): A SQL query returning values, i.e. a SELECT query. The selection query can be a parametric query (i.e. it can contain question marks).
-  * `values` (type = list): List of values that are used to replace question marks. This is an optional parameter.
+  * `values` (type = list, optional): Values used to replace question marks in a parameterized query. Omit this argument when the query has no placeholders.
 * **Exceptions**: _GamaRuntimeException_
 
 **Example**: select data from table points.
@@ -179,14 +179,14 @@ int n <- insert (params: PARAMS,
 
 **Syntax**:
 
-> _**executeUpdate** (params: map<string,string>, updateComm: string, values: list)_
+> _**executeUpdate** (params: map<string,string>, updateComm: string)_
 With the `sql` skill, the action opens a connection, runs the update statement and closes the connection. It throws a `GamaRuntimeException` if the connection or statement fails.
 
 * **Return**: int. It returns a number of records affected by the SQL query.
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters,
   * `updateComm` (type = string): SQL query string. It may be one of the SQL commands: _create_, _update_, _delete_ and _drop_ with or without question marks.
-  * `values` (type=list): list of values that are used to replace question marks if appropriate. This is an optional parameter.
+  * `values` (type=list, optional): Values used to replace question marks in a parameterized query. Omit this argument when the query has no placeholders.
 * **Exceptions**: _GamaRuntimeException_
 
 **Examples**: Using action `executeUpdate` to execute some SQL commands (create, insert, update, delete and drop).
@@ -226,7 +226,7 @@ do executeUpdate (params: PARAMS, updateComm: "DROP TABLE registration");
 
 ## AgentDB
 
-`AgentDB` is an abstract species that provides database actions. Call `connect` explicitly to open a connection; later actions reuse it until `close` is called or connection parameters are changed.
+`AgentDB` is an abstract species that provides database actions. Call `connect` explicitly to open a connection; later actions reuse it until `close` is called or connection parameters are changed. Calling `connect` while a connection is already open raises an error. The query and update actions also raise an error if called before a connection is established.
 
 ### Define a species that is an inheritance of `AgentDB`
 
@@ -292,7 +292,7 @@ ask agtDB {
 **Syntax**:
 
 > _**close**_
-This action closes the current database connection of the current agent. If the agent does not have any database connection then it throws a GamaRuntimeException.
+This action closes the current database connection of the current agent. If no connection exists, it throws a `GamaRuntimeException`.
 
 **Example**: close the connection of all the agtDB agents.
 
@@ -328,7 +328,7 @@ ask agtDB {
 **Syntax**:
 
 > _**setParameter** (params: map<string,string>)_
-This action sets new values for connection parameters and closes the current connection of the agent. If it can not close the current connection then it will throw GamaRuntimeException. If the species wants to make the connection to database with the new values then action `connect` must be called.
+This action sets new values for connection parameters and closes the current connection of the agent, if one is open. If it cannot close the current connection, it throws a `GamaRuntimeException`. Call `connect` to open a connection with the new values.
 
 * **Return**: null
 * **Arguments**:
