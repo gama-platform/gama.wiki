@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 155 |
 | SCREENSHOT NEEDED markers | 35 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 133 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 132 |
 | examined by a human or an agent | 304 |
 | still unchecked | 79 |
 
@@ -236,7 +236,7 @@ nobody has looked at the picture yet.
 | `resources/images/definingAdvancedSpecies/mirror_model.png` | 599x384 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MirrorSpecies.md | The mirrored 3D grid is fully visible and clearly illustrates the model output. SHA-256: 71A0B4C003F145A33054C90EF402D104075C146E3801A334CEC9A20EB889536D. |
 | `resources/images/definingAdvancedSpecies/my_grid_model.png` | 488x492 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md | The grid and highlighted cells are sharp, complete and easy to distinguish. SHA-256: BC64A7864D49BC8BF297C40B61ED496E98DE958A3D95055D8696980E17E3DA3D. |
 | `resources/images/definingAdvancedSpecies/path_weight.png` | 1487x760 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | Both weighted paths and their full captions are visible. Transparent margins preview black in some viewers but render white in the wiki. SHA-256: 2923854B3CFB0AE7B4048C85BD7A5BB96AA206A20C56453FB46EEA1AE71F1D9A. |
-| `resources/images/definingAdvancedSpecies/shortest_path_roads_current.png` | 1790x1306 | reshoot | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | Source and destination are too close for the route to make a useful visual example; capture a run with endpoints farther apart. SHA-256: a54754edc3dec4af0651cb9d1abfbcbe292736cc3981c1c5b583cc7d2d11fe6e. |
+| `resources/images/definingAdvancedSpecies/shortest_path_roads_current.png` | 1342x1068 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | GAMA 2026-11 Windows light capture from the shipped Shortest paths model. The source and destination are separated across the road network, and the complete magenta route is visible with both endpoint markers. The display toolbar is retained; no callout is needed. SHA-256: 996667E796E7EFE498A5D5F31653033D619089E819DD6CD95E03645465BBAE01. |
 | `resources/images/definingGUIExperiment/charts_box_whisker.png` | 2490x1230 | reshoot | - | The example bounds ages to 0–100, but this chart's whiskers extend below zero. Capture the verified model output with age bounds consistent with the documented GAML. SHA-256: B75D16E31B53B9788316AF69F126C2CA9459148A527ECCA445C2742F51D410FE. |
 | `resources/images/definingGUIExperiment/charts_datalist.png` | 3426x2002 | reshoot | - | The screenshot uses an older macOS interface and exposes a personal path; its long series legend is too dense to read. SHA-256: 72FBCDF9B4839B81A01257307A119D73C95E942E7FF8253E855696F89CDEB45E. |
 | `resources/images/definingGUIExperiment/charts_error.png` | 2490x1230 | reshoot | - | The example bounds ages to 0–100, but the plotted lower bounds fall below zero. Capture the verified model output and retain readable axes and legend. SHA-256: 8CBC9588BA3BCFC7FBCA9A9F865C64513AB2E510390F414D42D8CB880252ACCE. |
