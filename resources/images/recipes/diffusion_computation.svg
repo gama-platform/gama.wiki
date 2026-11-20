@@ -1,54 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="520" viewBox="0 0 1700 520" role="img" aria-labelledby="title desc">
-<title id="title">Diffusion kernel and its effect over two steps</title>
-<desc id="desc">The initial matrix has one unit in its center. A 3 by 3 diffusion matrix assigns one ninth to each cell. Applying it once gives a 3 by 3 matrix of one ninth values; applying it twice gives the shown 5 by 5 matrix.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+<title id="title">Diffusion propagation</title>
+<desc id="desc">Overlapping contributions are added at each cell.</desc>
 <style>
-  .title { font: 700 30px Arial, sans-serif; fill: #182533; }
-  .subtitle { font: 18px Arial, sans-serif; fill: #465566; }
-  .stage { font: 700 22px Arial, sans-serif; fill: #182533; }
-  .caption { font: 16px Arial, sans-serif; fill: #465566; }
-  .matrix { font: 21px Consolas, monospace; fill: #203040; }
-  .smallmatrix { font: 19px Consolas, monospace; fill: #203040; }
-  .arrow { stroke: #61758a; stroke-width: 3; fill: none; marker-end: url(#arrow); }
-  .arrow-label { font: 15px Arial, sans-serif; fill: #526273; }
-  .card { fill: #f8fafc; stroke: #c7d3df; stroke-width: 2; rx: 12; }
-  .kernel { fill: #edf3ea; stroke: #70805a; }
+text { font-family: Arial, sans-serif; fill: #203040; }
+.title { font-size: 30px; font-weight: 700; } .subtitle { font-size: 18px; fill: #52616b; }
+.section { font-size: 22px; font-weight: 700; } .stage { font-size: 21px; font-weight: 700; }
+.note { font-size: 16px; fill: #52616b; } .cell { font-family: Consolas, monospace; fill: #203040; }
+.card { fill: #f8fafc; stroke: #c7d3df; stroke-width: 2; } .process { fill: #edf3ea; stroke: #70805a; stroke-width: 2; }
+.bracket { fill: none; stroke: #557b9d; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.arrow { fill: none; stroke: #52616b; stroke-width: 3; marker-end: url(#arrow); }
 </style>
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#61758a"/></marker></defs>
-<rect width="1700" height="520" fill="#ffffff"/>
-<text x="850" y="42" text-anchor="middle" class="title">Diffusion: apply the kernel, then add overlapping contributions</text>
-<text x="850" y="72" text-anchor="middle" class="subtitle">Away from the grid edge, a uniform 3 × 3 matrix with weights 1/9 preserves the total value.</text>
-
-<rect x="55" y="118" width="260" height="310" class="card"/>
-<text x="185" y="155" text-anchor="middle" class="stage">Initial values</text>
-<text x="185" y="182" text-anchor="middle" class="caption">One unit at the center</text>
-<text x="185" y="257" text-anchor="middle" class="matrix">[ 0   0   0 ]</text>
-<text x="185" y="297" text-anchor="middle" class="matrix">[ 0   1   0 ]</text>
-<text x="185" y="337" text-anchor="middle" class="matrix">[ 0   0   0 ]</text>
-
-<rect x="450" y="118" width="260" height="310" class="card kernel"/>
-<text x="580" y="155" text-anchor="middle" class="stage">Diffusion matrix</text>
-<text x="580" y="182" text-anchor="middle" class="caption">The explicit 3 × 3 kernel</text>
-<text x="580" y="257" text-anchor="middle" class="matrix">[ 1/9  1/9  1/9 ]</text>
-<text x="580" y="297" text-anchor="middle" class="matrix">[ 1/9  1/9  1/9 ]</text>
-<text x="580" y="337" text-anchor="middle" class="matrix">[ 1/9  1/9  1/9 ]</text>
-
-<rect x="845" y="118" width="260" height="310" class="card"/>
-<text x="975" y="155" text-anchor="middle" class="stage">After one step</text>
-<text x="975" y="182" text-anchor="middle" class="caption">Each neighbor receives 1/9</text>
-<text x="975" y="257" text-anchor="middle" class="matrix">[ 1/9  1/9  1/9 ]</text>
-<text x="975" y="297" text-anchor="middle" class="matrix">[ 1/9  1/9  1/9 ]</text>
-<text x="975" y="337" text-anchor="middle" class="matrix">[ 1/9  1/9  1/9 ]</text>
-
-<rect x="1240" y="118" width="405" height="310" class="card"/>
-<text x="1442" y="155" text-anchor="middle" class="stage">After two steps</text>
-<text x="1442" y="182" text-anchor="middle" class="caption">Contributions from overlaps are added</text>
-<text x="1442" y="239" text-anchor="middle" class="smallmatrix">[ 1/81  2/81  3/81  2/81  1/81 ]</text>
-<text x="1442" y="274" text-anchor="middle" class="smallmatrix">[ 2/81  4/81  6/81  4/81  2/81 ]</text>
-<text x="1442" y="309" text-anchor="middle" class="smallmatrix">[ 3/81  6/81   1/9  6/81  3/81 ]</text>
-<text x="1442" y="344" text-anchor="middle" class="smallmatrix">[ 2/81  4/81  6/81  4/81  2/81 ]</text>
-<text x="1442" y="379" text-anchor="middle" class="smallmatrix">[ 1/81  2/81  3/81  2/81  1/81 ]</text>
-
-<path d="M 330 280 L 425 280" class="arrow"/><text x="377" y="260" text-anchor="middle" class="arrow-label">spread</text>
-<path d="M 725 280 L 820 280" class="arrow"/><text x="772" y="260" text-anchor="middle" class="arrow-label">apply</text>
-<path d="M 1120 280 L 1215 280" class="arrow"/><text x="1167" y="260" text-anchor="middle" class="arrow-label">apply again</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52616b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="800" y="48" text-anchor="middle" class="title">Diffusion propagation</text>
+<text x="800" y="80" text-anchor="middle" class="subtitle">Overlapping contributions are added at each cell.</text>
+<text x="80" y="122" class="section">Grid values at each stage</text>
+<rect x="80" y="145" width="440" height="330" rx="12" class="card"/>
+<text x="300.0" y="184" text-anchor="middle" class="stage">Initial state</text>
+<text x="300.0" y="212" text-anchor="middle" class="note">One unit at the center</text>
+<path class="bracket" d="M 175.0 243.0 C 159.0 255.0, 159.0 300.0, 161.0 312.0 C 159.0 324.0, 159.0 369.0, 175.0 381.0"/>
+<path class="bracket" d="M 425.0 243.0 C 441.0 255.0, 441.0 300.0, 439.0 312.0 C 441.0 324.0, 441.0 369.0, 425.0 381.0"/>
+<text x="218.0" y="274" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="300.0" y="274" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="382.0" y="274" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="218.0" y="320" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="300.0" y="320" text-anchor="middle" class="cell" font-size="26">1</text>
+<text x="382.0" y="320" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="218.0" y="366" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="300.0" y="366" text-anchor="middle" class="cell" font-size="26">0</text>
+<text x="382.0" y="366" text-anchor="middle" class="cell" font-size="26">0</text>
+<rect x="580" y="145" width="440" height="330" rx="12" class="card"/>
+<text x="800.0" y="184" text-anchor="middle" class="stage">After one step</text>
+<text x="800.0" y="212" text-anchor="middle" class="note">Each cell receives 1/9</text>
+<path class="bracket" d="M 675.0 243.0 C 659.0 255.0, 659.0 300.0, 661.0 312.0 C 659.0 324.0, 659.0 369.0, 675.0 381.0"/>
+<path class="bracket" d="M 925.0 243.0 C 941.0 255.0, 941.0 300.0, 939.0 312.0 C 941.0 324.0, 941.0 369.0, 925.0 381.0"/>
+<text x="718.0" y="274" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="800.0" y="274" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="882.0" y="274" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="718.0" y="320" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="800.0" y="320" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="882.0" y="320" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="718.0" y="366" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="800.0" y="366" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<text x="882.0" y="366" text-anchor="middle" class="cell" font-size="26">1/9</text>
+<rect x="1080" y="145" width="440" height="330" rx="12" class="card"/>
+<text x="1300.0" y="184" text-anchor="middle" class="stage">After two steps</text>
+<text x="1300.0" y="212" text-anchor="middle" class="note">Neighbor contributions add</text>
+<path class="bracket" d="M 1138.0 237.0 C 1122.0 249.0, 1122.0 320.0, 1124.0 332.0 C 1122.0 344.0, 1122.0 415.0, 1138.0 427.0"/>
+<path class="bracket" d="M 1462.0 237.0 C 1478.0 249.0, 1478.0 320.0, 1476.0 332.0 C 1478.0 344.0, 1478.0 415.0, 1462.0 427.0"/>
+<text x="1172.0" y="264" text-anchor="middle" class="cell" font-size="20">1/81</text>
+<text x="1236.0" y="264" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1300.0" y="264" text-anchor="middle" class="cell" font-size="20">3/81</text>
+<text x="1364.0" y="264" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1428.0" y="264" text-anchor="middle" class="cell" font-size="20">1/81</text>
+<text x="1172.0" y="302" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1236.0" y="302" text-anchor="middle" class="cell" font-size="20">4/81</text>
+<text x="1300.0" y="302" text-anchor="middle" class="cell" font-size="20">6/81</text>
+<text x="1364.0" y="302" text-anchor="middle" class="cell" font-size="20">4/81</text>
+<text x="1428.0" y="302" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1172.0" y="340" text-anchor="middle" class="cell" font-size="20">3/81</text>
+<text x="1236.0" y="340" text-anchor="middle" class="cell" font-size="20">6/81</text>
+<text x="1300.0" y="340" text-anchor="middle" class="cell" font-size="20">1/9</text>
+<text x="1364.0" y="340" text-anchor="middle" class="cell" font-size="20">6/81</text>
+<text x="1428.0" y="340" text-anchor="middle" class="cell" font-size="20">3/81</text>
+<text x="1172.0" y="378" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1236.0" y="378" text-anchor="middle" class="cell" font-size="20">4/81</text>
+<text x="1300.0" y="378" text-anchor="middle" class="cell" font-size="20">6/81</text>
+<text x="1364.0" y="378" text-anchor="middle" class="cell" font-size="20">4/81</text>
+<text x="1428.0" y="378" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1172.0" y="416" text-anchor="middle" class="cell" font-size="20">1/81</text>
+<text x="1236.0" y="416" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1300.0" y="416" text-anchor="middle" class="cell" font-size="20">3/81</text>
+<text x="1364.0" y="416" text-anchor="middle" class="cell" font-size="20">2/81</text>
+<text x="1428.0" y="416" text-anchor="middle" class="cell" font-size="20">1/81</text>
+<line x1="80" y1="510" x2="1520" y2="510" stroke="#d7e0e8" stroke-width="2"/>
+<text x="80" y="550" class="section">How each step updates the grid</text>
+<rect x="120" y="585" width="380" height="165" rx="12" class="process"/>
+<text x="310.0" y="633" text-anchor="middle" class="stage">1 · Start</text>
+<text x="310.0" y="672" text-anchor="middle" class="note">Read the current values</text>
+<text x="310.0" y="697" text-anchor="middle" class="note">from every grid cell.</text>
+<rect x="610" y="585" width="380" height="165" rx="12" class="process"/>
+<text x="800.0" y="633" text-anchor="middle" class="stage">2 · Propagate</text>
+<text x="800.0" y="672" text-anchor="middle" class="note">Spread each value to</text>
+<text x="800.0" y="697" text-anchor="middle" class="note">neighboring cells.</text>
+<rect x="1100" y="585" width="380" height="165" rx="12" class="process"/>
+<text x="1290.0" y="633" text-anchor="middle" class="stage">3 · Combine</text>
+<text x="1290.0" y="672" text-anchor="middle" class="note">Add all contributions that reach the same cell.</text>
+<path class="arrow" d="M 510 667 L 590 667"/>
+<path class="arrow" d="M 1000 667 L 1080 667"/>
+<text x="800" y="790" text-anchor="middle" class="note">The matrices above show the initial state and the results after one and two steps.</text>
 </svg>

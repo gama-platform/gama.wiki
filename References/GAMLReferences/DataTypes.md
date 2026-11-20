@@ -40,7 +40,7 @@ flowchart TB
   matrix["matrix&lt;T&gt;"]
   field["field"]
   map["map&lt;K, V&gt;"]
-  graph["graph&lt;T&gt;"]
+  graphType["graph&lt;T&gt;"]
   pair["pair&lt;K, V&gt;"]
   file["file&lt;T&gt;"]
   directory["directory"]
@@ -57,7 +57,7 @@ flowchart TB
   container --> matrix
   matrix --> field
   container --> map
-  container --> graph
+  container --> graphType
   container --> pair
   container --> file
   file --> directory

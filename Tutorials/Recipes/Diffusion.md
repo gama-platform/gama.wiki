@@ -91,7 +91,7 @@ An explicit `matrix` uses diffusion propagation, which combines contributions fr
 
 A _diffusion_ (the default value of the facet `propagation`) will spread the values to the neighbors' cells according to the diffusion matrix, and all those values will be added together, as it is the case in the following example:
 
-![The explicit 3-by-3 diffusion matrix and the resulting values after one and two steps.](resources/images/recipes/diffusion_computation.svg)
+![The initial grid values and their evolution after one and two steps of diffusion propagation.](resources/images/recipes/diffusion_computation.svg)
 
 Away from grid edges (or with a torus), and without masks or a `min` threshold, the sum after one step is the input sum multiplied by the sum of the matrix weights. If the matrix weights sum to more than 1, values can grow over successive steps; a matrix whose weights sum to 1 preserves the total under these conditions.
 
@@ -105,7 +105,7 @@ Here are some matrix examples you can use, played with the template model:
 
 For parameter-based diffusion, set `propagation: gradient` to keep the strongest contribution at each cell instead of adding contributions together. This mode uses `proportion`, `radius` and `variation` to build the propagation kernel; it does not use an explicit `matrix`.
 
-![The radius-one gradient kernel and the values retained after one and two steps.](resources/images/recipes/gradient_computation.svg)
+![The initial grid values and their evolution after one and two steps of gradient propagation.](resources/images/recipes/gradient_computation.svg)
 
 Because overlapping contributions use the maximum instead of addition, the sum of the kernel weights does not determine the resulting total in gradient propagation.
 
