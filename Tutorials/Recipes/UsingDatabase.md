@@ -483,8 +483,8 @@ global {
 	string database_name <- "spatial_db";
 
 	init {
-		create DB_Accessor;
-		ask DB_Accessor {
+		create DB_accessor;
+		ask DB_accessor {
 			if (testConnection(PARAMS)) {
 				do executeUpdate(params: PARAMS,
 					updateComm: "CREATE DATABASE " + database_name + " WITH TEMPLATE = template_postgis;");
@@ -505,7 +505,7 @@ global {
 
 ```
 ask building {
-   ask DB_Accessor {
+   ask DB_accessor {
 	do insert(params: PARAMS, 
                   into: "buildings",
 			  data: ["name"::myself.name, "type"::myself.type, "geom"::myself.shape]);
