@@ -31,7 +31,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 10 | `References/GAMLReferences/Expressions.md` | page | 0 | 0 | 0 | - | fait |
 | 11 | `References/GAMLReferences/FileTypes.md` | generee | 0 | 0 | 0 | - | a faire |
 | 12 | `References/GAMLReferences/Literals.md` | page | 0 | 0 | 0 | - | fait |
-| 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | Source XSL still says all operators are side-effect free; correct the generator in the GAMA source repository and regenerate. | partiel |
+| 13 | `References/GAMLReferences/Operators.md` | generee | 0 | 0 | 0 | Generator wording corrected on source branch; regenerated operator output remains pending because the extension `target/docGAMA.xml` inputs are unavailable. | partiel |
 | 14 | `References/GAMLReferences/OperatorsSplitted.md` | generee | 0 | 0 | 0 | - | a faire |
 | 15 | `References/GAMLReferences/PseudoVariables.md` | page | 0 | 0 | 0 | - | fait |
 | 16 | `References/GAMLReferences/Statements.md` | generee | 0 | 0 | 0 | - | a faire |
@@ -208,8 +208,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 185 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
 | 186 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
-| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | Replace the soft-focus Hoan Kiem image; review small labels in CityScope; verify publication links | partiel |
-| 188 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Review historical image quality and source links | partiel |
+| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | Replace the out-of-focus HoanKiemAir project photo with a sharp authorized image; CityScope remains clear as a project illustration despite small secondary labels; publication links have no known dead targets, with some publisher/legacy sites restricted or unverified | partiel |
+| 188 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Historical photos have manual verdicts; Tam Dao source links return 403 to automated checks and remain unverified, not confirmed dead | partiel |
 | | **racine** | | | | | | |
 | 189 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |
 | 190 | `AnalysingCodePerformance.md` | page | 0 | 0 | 0 | - | fait |

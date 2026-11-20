@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 87 |
 | SCREENSHOT NEEDED markers | 29 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 134 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 135 |
 | examined by a human or an agent | 241 |
 | still unchecked | 78 |
 
@@ -333,7 +333,7 @@ nobody has looked at the picture yet.
 | `resources/images/preferences/pref_revert_confirm.png` | 500x150 | ok | References/PlatformDocumentation/Preferences.md | The complete Revert to default confirmation, message and both choices are visible at readable scale. SHA-256: 99C2C3D3DBB1269F1F5A9D9F4CE19AA801CB3FD4966E1630C8826CCA31A1D6EA. |
 | `resources/images/project/ESCAPE_hanoi.jpg` | 1507x648 | ok | Community/Projects.md | The project visualization is clean and directly illustrates the Hanoi flood model; no interface or unrelated desktop content appears. SHA-256: 88A6B722763D6A5DEE645F525064E2B35D2C1FAF7BFD48A74B64889DA5A76D94. |
 | `resources/images/project/GENSTAR_poc.png` | 1633x872 | ok | Community/Projects.md | Map output is complete and clear; the application frame and private source path are absent. SHA-256: C2222B345E0F87962B7C7DDEBD41EA17E7715C55E4D3C508BA23D5766272AAF4. |
-| `resources/images/project/HKA_visual.JPG` | 4608x2592 | ok | Community/Projects.md | Historical project photograph of the physical HoanKiemAir city projection, matching the project description; it is not an application screenshot. SHA-256: 14AC21D9DAA581109C977F7954DB15C01A794F86AD6F01E70AFE570E27628BEF. |
+| `resources/images/project/HKA_visual.JPG` | 4608x2592 | reshoot | Community/Projects.md | The physical HoanKiemAir model matches the project description, but the photograph is visibly out of focus at native size; replace it with a sharp authorized project image. SHA-256: 14AC21D9DAA581109C977F7954DB15C01A794F86AD6F01E70AFE570E27628BEF. |
 | `resources/images/project/MAELIA.png` | 1502x1066 | ok | Community/Projects.md | The map and numbered legend are visible and identify the project layers without unrelated interface content. SHA-256: BE467592BC74313877ED9EA562FE41386C196B8C8AB1CCBE93E07E9436F0415D. |
 | `resources/images/project/cityscope.png` | 1778x557 | ok | Community/Projects.md | The photo clearly shows CityScope as a physical and digital urban-planning display; small overlay labels are not needed to understand the project description. SHA-256: 6F62303D186FE01784B704DE024F308AEE8367149EC495168E40F7339DDF7059. |
 | `resources/images/project/projects_comokit.png` | 584x365 | ok | Community/Projects.md | Matches the documented content. |
