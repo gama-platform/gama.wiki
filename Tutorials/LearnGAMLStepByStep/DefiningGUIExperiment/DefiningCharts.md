@@ -104,7 +104,7 @@ experiment my_experiment mode: gui {
 
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_datalist_current.png — Capture the datalist example in the current GAMA light interface, with the full chart and its changing series visible. Keep enough workbench context to identify the chart without exposing a personal path. -->
+![A series chart showing the energy values of five agents with separate colours and markers.](resources/images/definingGUIExperiment/charts_datalist_current.png)
 
 `datalist` provides you some additional facets you can use. If you want to learn more about them, [please read the documentation](Statements#datalist).
 
@@ -200,28 +200,35 @@ display PhasePortrait  {
 
 ### `radar`
 
-A `radar` chart displays values around a circular axis. This example accumulates two values at each simulation step:
+A `radar` chart displays values around a circular axis. This example accumulates two values at each simulation step. The numbered axes show the recorded steps, and the red and blue polygons compare the two series:
 
 ```
+model RadarExample
+
 global {
-    int numberA <- 2 update: numberA + 3;
-    int numberB <- 30 update: numberB + 1;
+    int numberA <- 2 update: numberA + 1;
+    int numberB <- 4 update: numberB + 2;
 }
 
-experiment my_experiment mode: gui {
-    float minimum_cycle_duration <- 0.1;
+experiment RadarExample mode: gui {
     output {
-	display my_display title: "my_display" {
-	    chart "my_chart" kind: radar background: #white axes:#black {
-		data "numberA" value: numberA color: #red accumulate_values: true;
-		data "numberB" value: numberB color: #blue accumulate_values: true;
-	    }
-	}
+        display "Radar example" {
+            chart "Accumulated values" kind: radar
+                style: line background: #white axes: #black
+                title_font: font("SansSerif", 26, #bold)
+                tick_font: font("SansSerif", 20)
+                legend_font: font("SansSerif", 18)
+                y_range: {0, 12} {
+                    data "numberA" value: numberA color: #red accumulate_values: true;
+                    data "numberB" value: numberB color: #blue accumulate_values: true;
+                }
+            }
+        }
     }
 }
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/definingGUIExperiment/charts_radar_current.png — Capture this two-series radar chart in the current GAMA light interface, with both series and labels readable. -->
+![A radar chart comparing two accumulated value series across three simulation steps.](resources/images/definingGUIExperiment/charts_radar_current.png)
 
 ### `heatmap`
 

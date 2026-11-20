@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 384 |
-| images referenced by a page | 230 |
+| images on disk | 386 |
+| images referenced by a page | 232 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 154 |
-| SCREENSHOT NEEDED markers | 33 |
+| SCREENSHOT NEEDED markers | 31 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 131 |
-| examined by a human or an agent | 305 |
+| examined by a human or an agent | 307 |
 | still unchecked | 79 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -39,12 +39,10 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:11)
 - `Show`  (References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md:58)
-- `resources/images/definingGUIExperiment/charts_datalist_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:107)
-- `resources/images/definingGUIExperiment/charts_radar_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:224)
-- `resources/images/definingGUIExperiment/charts_heatmap_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:278)
-- `resources/images/definingGUIExperiment/charts_scatter_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:310)
-- `resources/images/definingGUIExperiment/charts_box_whisker_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:360)
-- `resources/images/definingGUIExperiment/charts_error_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:387)
+- `resources/images/definingGUIExperiment/charts_heatmap_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:285)
+- `resources/images/definingGUIExperiment/charts_scatter_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:317)
+- `resources/images/definingGUIExperiment/charts_box_whisker_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:367)
+- `resources/images/definingGUIExperiment/charts_error_current.png`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md:394)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
@@ -235,14 +233,16 @@ nobody has looked at the picture yet.
 | `resources/images/definingAdvancedSpecies/path_weight.png` | 1487x760 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | Both weighted paths and their full captions are visible. Transparent margins preview black in some viewers but render white in the wiki. SHA-256: 2923854B3CFB0AE7B4048C85BD7A5BB96AA206A20C56453FB46EEA1AE71F1D9A. |
 | `resources/images/definingAdvancedSpecies/shortest_path_roads_current.png` | 1342x1068 | ok | Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md | GAMA 2026-11 Windows light capture from the shipped Shortest paths model. The source and destination are separated across the road network, and the complete magenta route is visible with both endpoint markers. The display toolbar is retained; no callout is needed. SHA-256: 996667E796E7EFE498A5D5F31653033D619089E819DD6CD95E03645465BBAE01. |
 | `resources/images/definingGUIExperiment/charts_box_whisker.png` | 2490x1230 | reshoot | - | The example bounds ages to 0–100, but this chart's whiskers extend below zero. Capture the verified model output with age bounds consistent with the documented GAML. SHA-256: B75D16E31B53B9788316AF69F126C2CA9459148A527ECCA445C2742F51D410FE. |
-| `resources/images/definingGUIExperiment/charts_datalist.png` | 3426x2002 | reshoot | - | The screenshot uses an older macOS interface and exposes a personal path; its long series legend is too dense to read. SHA-256: 72FBCDF9B4839B81A01257307A119D73C95E942E7FF8253E855696F89CDEB45E. |
+| `resources/images/definingGUIExperiment/charts_datalist.png` | 3426x2002 | delete | - | Replaced by the current Windows light-interface capture of the five changing series. SHA-256: 72FBCDF9B4839B81A01257307A119D73C95E942E7FF8253E855696F89CDEB45E. |
+| `resources/images/definingGUIExperiment/charts_datalist_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. Five agent energy series are visible with distinct markers and separate colours; the display title, time axis and legend are complete. SHA-256: 8054fafeb2ac130df4b543007c6aeaea5dedb1bb3517fab759996004cbd686a9. |
 | `resources/images/definingGUIExperiment/charts_error.png` | 2490x1230 | reshoot | - | The example bounds ages to 0–100, but the plotted lower bounds fall below zero. Capture the verified model output and retain readable axes and legend. SHA-256: 8CBC9588BA3BCFC7FBCA9A9F865C64513AB2E510390F414D42D8CB880252ACCE. |
 | `resources/images/definingGUIExperiment/charts_heatmap.png` | 2524x1244 | reshoot | - | The rendered age distribution is dominated by large empty pale regions and a saturated red band. Reproduce a short, representative run and verify the values against the model before using it as the explanatory example. SHA-256: 1A4BE0FEC8B6061E88002690F8D03B708895A80D8C1200EFE563FE5F677B88F4. |
 | `resources/images/definingGUIExperiment/charts_histogram.png` | 700x237 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Tight chart crop removes unused whitespace while retaining the complete title, axes and all bins. SHA-256: C00A40A51120E406A680521899437E44F8D73DB79F821AA84D08B07D95D31318. |
 | `resources/images/definingGUIExperiment/charts_histogram_distribution.png` | 2524x1244 | delete | - | Replaced by `charts_histogram_distribution_current.png`, which matches the deterministic, documented sample. SHA-256: 24D3948777F7257D9BB7E6E52D6A575A103F05F9DE746E1EF2103F432E155196. |
 | `resources/images/definingGUIExperiment/charts_histogram_distribution_current.png` | 1340x1069 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. All ten age bins, counts, title and axis labels are visible at native resolution; bars use the documented uniform blue series colour. SHA-256: 9ae3fa11ee3b8fab51105844711a03cd8014419731f60494a758abdd6cc305bf. |
 | `resources/images/definingGUIExperiment/charts_pie.png` | 580x550 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Clear pie chart with both segments and its chart title visible. SHA-256: 76A4FCEA4DFDB7E691E38D37EA3F201FAA41B6DA3B7893230603856B56317ED6. |
-| `resources/images/definingGUIExperiment/charts_radar.png` | 3426x2002 | reshoot | - | The radar chart is legible, but the capture uses an older macOS interface and exposes a personal workspace path. SHA-256: F742F6053BCC525EE6A790D030AFA83F29156D25DD634B0ED3DDA02012DDD335. |
+| `resources/images/definingGUIExperiment/charts_radar.png` | 3426x2002 | delete | - | Replaced by the current Windows light-interface capture of the two comparable accumulated series. SHA-256: F742F6053BCC525EE6A790D030AFA83F29156D25DD634B0ED3DDA02012DDD335. |
+| `resources/images/definingGUIExperiment/charts_radar_current.png` | 800x1004 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | GAMA 2026-11 local-alpha Windows light capture. The red and blue accumulated series, three numbered simulation-step axes, full title and legend are visible in a tight native crop. SHA-256: bc86a23351cb3485a41d183108e0dbadb6f19132b76b87cfa0ab8f79198cf6bf. |
 | `resources/images/definingGUIExperiment/charts_scatter.png` | 2524x1244 | reshoot | - | The current points follow a sparse rising sequence and do not clearly illustrate the text's age distribution across agents. Choose an example with a meaningful second variable and capture its complete axes. SHA-256: 0E254F0878131381E4AB8A46F1A4FCDEBE8A842008E9CB2F6ED88EC5143CF31C. |
 | `resources/images/definingGUIExperiment/charts_series.png` | 612x214 | omit | - | Do not show this chart: its `empty`/`carry` series are unrelated to the documented `numberA`/`numberB` example and the values flatten out. Publish a replacement only after capturing the documented example in the current GAMA interface. SHA-256: 7CA4EDA8413FE6B4B4E0A4F88D5647693D88648483F16557690BC25F8177E04C. |
 | `resources/images/definingGUIExperiment/charts_xy.png` | 895x1304 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md | Current GAMA light-theme phase portrait from the packaged Lotka–Volterra model; chart title, axes, trajectory and legend are visible. SHA-256: C518A0EE199C572178A02B9CE341616883F8F2BB9D65A734E987E17D46FB0A5C. |
