@@ -8,14 +8,14 @@
 
 [//]: # (keyword|statement_display)
 [//]: # (keyword|statement_output)
-A display is one of the graphical outputs of your simulation. You can define several displays related to what you want to represent from your model execution. To define a display, use the keyword `display` inside the `output` scope, and specify a name (`name` facet). A graphical experiment is declared with `mode: gui`.
+A display is one of the graphical outputs of a simulation. Define it inside the experiment's `output` block with an identifier after `display`; use the optional `title:` facet for the label shown in the interface. A graphical experiment is declared with `mode: gui`.
 
 ```
 experiment my_experiment mode: gui {
     output {
 	display display1 title: "display1" {
 	}
-	display name:"display2" {
+	display display2 title: "Second display" {
 	}
     }
 }
