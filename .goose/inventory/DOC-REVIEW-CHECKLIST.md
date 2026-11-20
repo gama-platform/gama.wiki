@@ -49,11 +49,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 5 | 0 | 0 | - | partiel |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 1 | 2 | 0 | launcher archives | partiel |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 4 | 0 | 0 | - | partiel |
-| 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 9 | 0 | 0 | menu Support | fait |
+| 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 2 | 0 | 0 | release-matching site selection remains unverified because the current update-site index has no 2026-11 folder | partiel |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
 | 33 | `References/PlatformDocumentation/Preferences.md` | page | 16 | 0 | 0 | Network screenshot shows server enabled; recapture with the default disabled | partiel |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
-| 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | gama.extension.batch | fait |
+| 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | batch_Information_bar needs a native-resolution recapture | partiel |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
 | 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | - | fait |
 | 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 3 | 0 | 0 | - | fait |
@@ -75,13 +75,13 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 53 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step4.md` | page | 0 | 0 | 0 | - | fait |
 | 54 | `Tutorials/LearnGAMLStepByStep/ClassDefinition_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 55 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies.md` | page | 0 | 0 | 0 | - | fait |
-| 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | - | partiel |
+| 56 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GraphSpecies.md` | page | 5 | 0 | 0 | shortest-path screenshot needs endpoints far enough apart to make the route visible | partiel |
 | 57 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/GridSpecies.md` | page | 2 | 0 | 0 | - | partiel |
 | 58 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MirrorSpecies.md` | page | 1 | 0 | 0 | - | fait |
 | 59 | `Tutorials/LearnGAMLStepByStep/DefiningAdvancedSpecies/MultiLevelArchitecture.md` | page | 1 | 0 | 0 | - | partiel |
 | 60 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment.md` | page | 0 | 0 | 0 | - | fait |
 | 61 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/Defining3DDisplays.md` | page | 8 | 0 | 0 | - | partiel |
-| 62 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md` | page | 11 | 0 | 0 | - | partiel |
+| 62 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningCharts.md` | page | 11 | 0 | 0 | existing chart screenshots are old or poorly legible; reshoot with compact, readable examples | partiel |
 | 63 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md` | page | 3 | 0 | 0 | - | partiel |
 | 64 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningExportFiles.md` | page | 0 | 0 | 0 | - | partiel |
 | 65 | `Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningMonitorsAndInspectors.md` | page | 0 | 0 | 0 | - | partiel |
@@ -237,7 +237,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 212 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
 | 213 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
 | 214 | `InstallingDevVersion.md` | page | 10 | 10 | 0 | Ten current Eclipse walkthrough screenshots pending | partiel |
-| 215 | `InteractiveConsole.md` | page | 3 | 0 | 0 | Two small/dated console images need current review | partiel |
+| 215 | `InteractiveConsole.md` | page | 4 | 0 | 0 | - | fait |
 | 216 | `Introduction-To-Gama-Java-API.md` | page | 1 | 1 | 0 | Current API search screenshot pending | partiel |
 | 217 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | type: memorize | partiel |
 | 218 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |

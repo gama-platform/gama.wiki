@@ -28,8 +28,8 @@ GAMA provides a **Modeling** perspective for editing models and a **Simulation**
 
 ![The Modeling perspective shows the Navigator, an open GAML editor, Outline, and the Validation and Console tabs.](resources/images/installationAndLaunching/modeling_perspective_current.png)
 
-When no model is open, GAMA can display a Welcome page with links to the GAMA website, documentation, tutorials, and user group. The page is supplied with the application.
+When no model is open, the Modeling perspective shows an empty editor with shortcuts for creating a model or opening the documentation. The Models view and other panes remain available around it.
 
-![GAMA's Welcome page with links to the website, documentation, tutorials and user group.](resources/images/installationAndLaunching/welcome_page_current.png)
+![The empty Modeling perspective shown when no model is open.](resources/images/installationAndLaunching/startup_empty_modeling.png)
 
 From the Models view, you can [create or edit a model](EditingModels), [browse the model library](NavigatingWorkspace), or [import a project](ImportingModels).

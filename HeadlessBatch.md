@@ -1,6 +1,6 @@
 # Headless Batch
 
-A batch experiment is declared in a GAML model with `type: batch`. The headless runner can execute it without opening the GAMA user interface.
+A batch experiment is declared in a GAML model with `mode: batch`. The headless runner can execute it without opening the GAMA user interface.
 
 ## Run a batch experiment
 

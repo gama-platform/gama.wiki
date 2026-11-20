@@ -70,12 +70,12 @@ in increasing cost, none of them specific to an operating system:
   file quoted by an `import`, or a model a page tells the reader to open. It is also where a correct usage
   of a difficult operator can be found, in code that compiles in this release.
 - **Compiling an example.** The release ships a headless application. Wrapping the example in an
-  `experiment ... type: test` block and passing it to the batch mode of the headless launcher exits `0`
+  `experiment ... mode: test` block and passing it to the batch mode of the headless launcher exits `0`
   when the model parses and passes the static validation of that build, and non-zero when it does not.
   Give it a scratch workspace with `-ws`, outside the repository; a `gui` experiment does not terminate on
   its own, so use `test`. The message is generic ("GAMA encountered an error and crashed", with no file,
   no line, no cause), so treat the exit code as a boolean oracle and use the two routes above, or the
-  generated operator reference, for the reason. The experiment must be `type: test` and carry no output:
+  generated operator reference, for the reason. The experiment must be `mode: test` and carry no output:
   an experiment that declares a `display` exits 1 whatever its type (`step`, `batch`, `record`, `memorize`
   and a deliberately invented type all behave alike), so the batch can never decide whether an experiment
   type, an output or a display is valid.

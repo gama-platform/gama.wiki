@@ -7,7 +7,7 @@ This step adds a batch experiment that samples the SIR model's five parameters w
 The parameter ranges define the search space. `sample: 100` requests 100 parameter configurations. The `until:` facet uses the same infection-end and cycle-limit conditions as the model's global stop reflex.
 
 ```gaml
-experiment SIR_LHS type: batch repeat: 1 keep_seed: false
+experiment SIR_LHS mode: batch repeat: 1 keep_seed: false
 	until: (cycle >= 1000 or nb_infected = 0) {
 	parameter "Number of agents" var: nb_agents min: 50 max: 500;
 	parameter "Initially infected" var: nb_infected_init min: 1 max: 50;

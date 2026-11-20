@@ -105,7 +105,7 @@ experiment gui_experiment mode:gui {
 
 * A [Batch experiment](BatchExperiments) allows you to execute numerous successive simulation runs (often used for model exploration). It is declared with the following structure:
 ```
-experiment batch_experiment type:batch {
+experiment batch_experiment mode:batch {
    [parameters]
    [exploration method]
    [...]
@@ -114,7 +114,7 @@ experiment batch_experiment type:batch {
 
 * A [Test experiment](Writing_Tests) allows you to write unit tests on a model (used to ensure its quality). It is declared with the following structure:
 ```
-experiment test_experiment type:test autorun: true {
+experiment test_experiment mode:test autorun: true {
    [setup]
    [tests]
    [...]
@@ -147,7 +147,7 @@ species my_specie {
 	// definition of attributes, actions, behaviors
 }
 
-experiment my_experiment /* + specify the type: "mode: gui", "type: batch", or "type: test" */
+experiment my_experiment /* Choose one execution mode: mode: gui, mode: batch, or mode: test. */
 {
 	// here the definition of your experiment, with...
 	// ... your inputs

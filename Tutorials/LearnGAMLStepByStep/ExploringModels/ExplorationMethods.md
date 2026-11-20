@@ -63,7 +63,7 @@ method exploration with: [
 To use a CSV file instead, put parameter names in its first row and one parameter set per following row:
 
 ```
-experiment exploration type: batch keep_seed:true until:( time > 5000 ) repeat:40 {
+experiment exploration mode: batch keep_seed:true until:( time > 5000 ) repeat:40 {
 	method exploration from:"../includes/my_custom_batch_exploration.csv";
 }
 ```
@@ -71,7 +71,7 @@ experiment exploration type: batch keep_seed:true until:( time > 5000 ) repeat:4
 When you want GAMA to generate parameter sets, select a sampling method with `sampling:`. For example:
 
 ```
-experiment exploration type: batch keep_seed:true until:( time > 5000 ) repeat:40 {
+experiment exploration mode: batch keep_seed:true until:( time > 5000 ) repeat:40 {
 	method exploration sample:100 sampling:"uniform";
 }
 ```
@@ -85,7 +85,7 @@ When no `sampling:`, `with:` or `from:` facet is specified, `exploration` evalua
 Example:
 
 ```
-experiment Batch type: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
+experiment Batch mode: batch repeat: 2 keep_seed: true until: (food_gathered = food_placed ) or ( time > 400 ) {
     parameter 'Evaporation:' var: evaporation_rate among: [ 0.1 , 0.2 , 0.5 , 0.8 , 1.0 ] unit: 'rate every cycle (1.0 means 100%)';
     parameter 'Diffusion:' var: diffusion_rate min: 0.1 max: 1.0 unit: 'rate every cycle (1.0 means 100%)' step: 0.3;
 }
@@ -103,7 +103,7 @@ The order of the simulations depends on the order of the parameters. In our exam
 When `sampling:"factorial"` is selected, use `factorial:` to set the number of slices per parameter, or `sample:` to request a total number of parameter sets. If neither is specified, the implementation uses 255 sample sets. Parameter definitions that already specify values determine which combinations can be generated.
 
 ```
-experiment exploration_with_explicit_factorial  type: batch repeat: 3 until: (food_gathered = food_placed ) or ( time > 400 ) {
+experiment exploration_with_explicit_factorial  mode: batch repeat: 3 until: (food_gathered = food_placed ) or ( time > 400 ) {
 	method exploration sampling:"factorial" factorial:4;
 }
 ```
@@ -112,7 +112,7 @@ In the example above, each parameter will have 4 values, taken uniformly from `m
 When the `sample` facet is used, Gama scattered the parameters to obtain a given number of point.
 
 ```
-experiment exploration_with_sampled_factorial  type: batch repeat: 3 until: (food_gathered = food_placed ) or ( time > 400 ) {
+experiment exploration_with_sampled_factorial  mode: batch repeat: 3 until: (food_gathered = food_placed ) or ( time > 400 ) {
 	method exploration sampling:"factorial" sample:100;
 }
 ```
@@ -125,7 +125,7 @@ Provides a quick and simple way to explore the parameter space, drawing uniforml
 Example:
 
 ```
-experiment exploration type: batch until:( time > 5000 ) repeat:40 {
+experiment exploration mode: batch until:( time > 5000 ) repeat:40 {
 	method exploration sample:100 sampling:"uniform";
 }
 ```
@@ -137,7 +137,7 @@ The procedure of Latin Hypercube Sampling (LHS) works upon a grid view of the pa
 Example:
 
 ```
-experiment exploration type: batch until:( time > 5000 ) repeat:40 {
+experiment exploration mode: batch until:( time > 5000 ) repeat:40 {
 	method exploration sample:100 sampling:"latinhypercube";
 }
 ```
@@ -149,7 +149,7 @@ Orthogonal sampling uses an orthogonal-array-based plan. Its `iterations:` facet
 Example:
 
 ```
-experiment exploration type: batch until:( time > 5000 ) repeat:40 {
+experiment exploration mode: batch until:( time > 5000 ) repeat:40 {
 	method exploration sample:100 sampling:"orthogonal";
 }
 ```

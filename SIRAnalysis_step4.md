@@ -147,7 +147,7 @@ experiment SIR_gui mode: gui {
         monitor "Cycle"       value: cycle;
     }
 }
-experiment SIR_Stochanalyse type: batch
+experiment SIR_Stochanalyse mode: batch
     repeat:     25
     keep_seed:  false
     until: (cycle >= 1000 or nb_infected = 0) {

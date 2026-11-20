@@ -188,7 +188,7 @@ The `save_simulation()` action has been removed. The `Save` statement now uses `
 | `save to: "file.sim" type: "json"` | `save to: "file.sim" format: "json"` |
 | `save to: "file.sim" with: [a, b]` | `save to: "file.sim" attributes: [a, b]` |
 
-The `memorize` experiment type has been removed. Recording is now a facet of a GUI experiment. In current syntax, use `mode: gui` for GUI experiments and `type: batch` or `type: test` for those execution types.
+The `memorize` experiment mode has been removed. Recording is now a facet of a GUI experiment. In current syntax, use `mode: gui` for GUI experiments and `mode: batch` or `mode: test` for those execution modes. The legacy `type:` facet is accepted with a deprecation warning; new and updated models should use `mode:`.
 
 | Before | After |
 |---|---|

@@ -34,8 +34,8 @@ The `data` statement is used to specify which expression will be displayed. You 
 
 ``` 
 global {
-    int numberA <- 2 update: numberA*2;
-    int numberB <- 10000 update: numberB-1000;
+    int numberA <- 2 update: numberA + 3;
+    int numberB <- 30 update: numberB + 1;
 }
 
 experiment my_experiment mode: gui {
@@ -70,23 +70,23 @@ display my_display2 title: "my_display2" {
 global {
     
     init {
-	create people number:15;    	
+        create people number: 3;
     }
     
-    reflex population_growth when: length(people) < 50 {
-    	create people number:1;
+    reflex population_growth when: length(people) < 8 {
+        create people number: 1;
     }
 
 }
 
 species people {
 	
-        int energy 	<- rnd(100) min:0;
-	rgb color 	<- rnd_color(255);
+        int energy <- rnd(100) min: 0;
+        rgb color <- rnd_color(255);
 	
-	reflex aging {
-	    energy <- energy - 3;
-	}
+    reflex aging {
+        energy <- energy - 3;
+    }
 }
 
 experiment my_experiment mode: gui {
@@ -117,12 +117,12 @@ It has already been illustrated above.
 
 ### `series`
 
-The `series` type is perhaps the most basic plot: it displays in an x-y coordinates space the value of each data series over time (simulation step): the x-axis displays the simulation step, the y-axis represents the value of the data series. The previously defined `pie` chart, can be displayed using a `series` simply by changing the chart `type`.
+The `series` chart is perhaps the most basic plot: it displays each data series over time (simulation step), with time on the x-axis and the value on the y-axis. The previously defined `pie` chart can be displayed as a series by changing its `kind` to `series`.
 
 ``` 
 global {
-    int numberA <- 2 update: numberA*2;
-    int numberB <- 10000 update: numberB-1000;
+    int numberA <- 2 update: numberA + 3;
+    int numberB <- 30 update: numberB + 1;
 }
 
 experiment my_experiment mode: gui {
@@ -146,19 +146,19 @@ The `histogram` charts represent with bars the value of several data series. The
 
 ![Illustration of the histogram charts.](resources/images/definingGUIExperiment/charts_histogram.png)
 
-Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100.
+Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100. The bounded normal samples use a mean of 50 and a range of 50, so all generated ages stay within those histogram limits.
 
 ```
 model NewModel
 
 global {
     init {
-	create people number: 10000;
+	create people number: 1000;
     }
 }
 
 species people {
-    float age <- gauss(40.0, 15.0);
+    float age <- truncated_gauss(50.0, 50.0);
 }
 
 experiment my_experiment mode: gui {
@@ -198,8 +198,8 @@ A `radar` chart displays the evolution of expression over time in a kind of circ
 
 ```
 global {
-    int numberA <- 2 update: numberA*2;
-    int numberB <- 10000 update: numberB-1000;
+    int numberA <- 2 update: numberA + 3;
+    int numberB <- 30 update: numberB + 1;
 }
 
 experiment my_experiment mode: gui {
@@ -233,13 +233,13 @@ global {
 }
 
 species people {
-    float age <- gauss(40.0, 15.0);
+    float age <- truncated_gauss(50.0, 50.0);
 
     reflex older {
 	age <- age + 1;
     }
 
-    reflex die when: flip(age / 1000) {
+    reflex die when: age >= 100 or flip(age / 1000) {
 	create people {
 	    age <- 0.0;
 	}
@@ -307,12 +307,12 @@ global {
 }
 
 species people {
-    float age <- gauss(40.0, 15.0);
+    float age <- truncated_gauss(50.0, 50.0);
     reflex older {
 	age <- age + 1;
     }
 
-    reflex die when: flip(age / 1000) {
+    reflex die when: age >= 100 or flip(age / 1000) {
 	create people {
 	    age <- 0.0;
 	}

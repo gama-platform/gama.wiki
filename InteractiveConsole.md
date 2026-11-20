@@ -15,10 +15,7 @@ The view is available from **Views > Show View...**. When it is attached to a ru
 
 Type an expression after the prompt and press Enter. The expression is evaluated in the context of the experiment that is currently running, and the result is printed below the prompt:
 
-```
-gaml> 1 + 2 * 3
-7
-```
+![The Interactive console evaluating 1 + 2 * 3 in a running simulation and returning 7.](resources/images/runningExperiments/interactive-console.png)
 
 In a running experiment, the console has access to the agents, the species and the global variables of the model, as if the expression had been written in the model itself. Variables declared in the console remain available to later commands in the same console session and active experiment:
 
@@ -34,17 +31,7 @@ Changing the active experiment clears these console variables. When no experimen
 
 Prefixing a keyword with `?` prints the documentation of the corresponding operator, statement, skill or facet, together with its signature and the type of the value it returns:
 
-```
-gaml> ?distance_to
-|| Operators ||
-== operator distance_to(point source, point target), returns float
-An Euclidean distance between two points.
-== operator distance_to(geometry source, geometry target), returns float
-A distance between two geometries (geometries, agents or points) considering the topology of
-the agent applying the operator. Returns 0.0 if the two geometries are equal or at the same location.
-Returns 0.0 if one geometry contains the other (i.e. the topological distance
-between overlapping geometries is 0).
-```
+![The Interactive console showing the documentation returned by ?distance_to.](resources/images/runningExperiments/interactive-console-distance-to.png)
 
 This is the quickest way to check the exact signature of an operator. The same keywords are listed, with links to their documentation, in the [exhaustive list of GAMA keywords](Exhaustive-list-of-GAMA-Keywords).
 

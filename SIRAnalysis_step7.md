@@ -155,7 +155,7 @@ experiment SIR_gui mode: gui {
         monitor "Cycle"       value: cycle;
     }
 }
-experiment SIR_Betad type: batch
+experiment SIR_Betad mode: batch
     repeat:    1
     keep_seed: false
     until: (cycle >= 1000 or nb_infected = 0) {

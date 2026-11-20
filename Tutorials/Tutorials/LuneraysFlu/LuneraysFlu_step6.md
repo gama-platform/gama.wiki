@@ -7,7 +7,7 @@ This final step illustrates how to explore the model through the introduction of
 * Add an experiment to explore the impact of the `proba_leave` parameter.
 * Add an experiment to calibrate the model.
 
-These 3 additions will add each a new experiment of type batch, more details about [batch experiment on this page](BatchExperiments).
+These three additions each declare an experiment with `mode: batch`. See the [batch experiment guide](BatchExperiments) for details.
 
 ## Model Definition
 
@@ -22,7 +22,7 @@ To this purpose we need to define a new experiment with the following facet valu
 * `repeat`: the number of simulations to run with the same parameter values (number of replications), here 10.
 
 ```
-experiment test_robustness type: batch until: time > 2#h repeat: 10 {
+experiment test_robustness mode: batch until: time > 2#h repeat: 10 {
     reflex information {
 	list<float> vals <- simulations collect each.infected_rate;
 	write "mean: " + mean(vals) + " standard deviation: " + standard_deviation(vals);	
@@ -37,7 +37,7 @@ The experiment reflex reads the completed runs from `simulations`, collects thei
 The aim here is to explore the impact of one parameter over the simulations' results. We keep the same indicator. We add the `parameter` to explore the `experiment` and specify the possibility it can take with either the `among` facet or the combination of `min`, `max`, and `step` facets.
 
 ```
-experiment explore_model type: batch until: time > 2#h repeat: 2 {
+experiment explore_model mode: batch until: time > 2#h repeat: 2 {
     parameter "proba_leave" var: proba_leave among: [0, 0.01, 0.05, 0.1, 1.0];
 	
     reflex save_results {
@@ -62,7 +62,7 @@ The calibration process corresponds to the search of parameter values that maxim
 Here we choose to minimize the value `abs(infected_rate - 0.5)` (i.e. we want to find parameters' value that makes the simulation having an `infected_rate` as close as possible to 0.5) after 2hours of simulation. The chosen optimization method is a genetic algorithm ([more details on this page](ExplorationMethods)).
 
 ```
-experiment calibration_model type: batch until: time > 2#h repeat: 3 {
+experiment calibration_model mode: batch until: time > 2#h repeat: 3 {
     parameter "infection distance" var: infection_distance min: 1.0 max: 20.0 step: 1;
     parameter "proba infection" var: proba_infection min: 0.01 max: 1.0 step: 0.01;
 	

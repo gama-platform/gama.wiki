@@ -1,6 +1,6 @@
 # Writing tests in GAML
 
-GAML tests group assertions and report which checks pass or fail. Use the `test` statement for the checks, `assert` for expected conditions, and an experiment of type `test` to display a test report.
+GAML tests group assertions and report which checks pass or fail. Use the `test` statement for the checks, `assert` for expected conditions, and an experiment declared with `mode: test` to display a test report. The legacy experiment facet `type:` is accepted with a deprecation warning; use `mode:` in new models.
 
 ## A complete test model
 
@@ -9,7 +9,7 @@ This model checks a few geometry operations. Each test has a name and can contai
 ```gaml
 model GeometryTests
 
-experiment GeometryTests type: test autorun: true {
+experiment GeometryTests mode: test autorun: true {
     geometry base <- square(10) at_location {5, 5};
     geometry shifted <- square(10) at_location {10, 5};
     geometry distant <- square(10) at_location {50, 50};
@@ -26,7 +26,7 @@ experiment GeometryTests type: test autorun: true {
 }
 ```
 
-When a test runs, GAMA evaluates each assertion in it. A failed assertion marks the test as failed; the remaining assertions in that test are still evaluated. Tests run as part of the model, but the test report is provided by an experiment declared with `type: test`.
+When a test runs, GAMA evaluates each assertion in it. A failed assertion marks the test as failed; the remaining assertions in that test are still evaluated. Tests run as part of the model, but the test report is provided by an experiment declared with `mode: test`.
 
 ## Assertions
 
@@ -42,7 +42,7 @@ global {
     }
 }
 
-experiment AssertionExample type: test autorun: true {}
+experiment AssertionExample mode: test autorun: true {}
 ```
 
 An assertion can also have a `label` to make a failure easier to identify, or the `warning: true` facet when a failed check should be reported as a warning. See the [`assert` reference](Statements#assert).
@@ -54,7 +54,7 @@ Use `setup` when several tests share mutable state that must be reset before eac
 ```gaml
 model SetupExample
 
-experiment SetupExample type: test autorun: true {
+experiment SetupExample mode: test autorun: true {
     geometry subject;
 
     setup {
@@ -79,4 +79,4 @@ Each test starts with a newly initialized `subject`, so one test cannot affect a
 
 Tests can be declared in the model, a species, or an experiment. Put a test near the state or behavior it checks. An experiment-level test is useful when the test setup and assertions should be separate from the model's regular experiment interface.
 
-The `type: test` facet is not a replacement for assertions: it selects the experiment that reports test results. See [experiment declarations](ModelOrganization#experiment-declarations) and the GAMA library's [unit test examples](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Unit%20Test).
+The `mode: test` facet is not a replacement for assertions: it selects the experiment that reports test results. See [experiment declarations](ModelOrganization#experiment-declarations) and the GAMA library's [unit test examples](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Unit%20Test).

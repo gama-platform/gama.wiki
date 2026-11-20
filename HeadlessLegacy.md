@@ -1,6 +1,6 @@
 # Headless Legacy
 
-The legacy headless runner accepts XML experiment plans. Use it when an existing script or pipeline depends on that format. For new experiments, define the exploration in a GAML `type: batch` experiment and use [Headless Batch](HeadlessBatch).
+The legacy headless runner accepts XML experiment plans. Use it when an existing script or pipeline depends on that format. For new experiments, define the exploration in a GAML `mode: batch` experiment and use [Headless Batch](HeadlessBatch).
 
 ## Generate and run an XML plan
 

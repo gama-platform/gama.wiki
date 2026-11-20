@@ -15,7 +15,7 @@ reflex stop when: cycle >= 1000 or nb_infected = 0 {
 The `SIR_LHS` batch experiment repeats the same condition in its `until:` facet. This keeps the experiment's stop rule alongside the run configuration.
 
 ```gaml
-experiment SIR_LHS type: batch repeat: 1 keep_seed: false
+experiment SIR_LHS mode: batch repeat: 1 keep_seed: false
 	until: (cycle >= 1000 or nb_infected = 0) {
 	parameter "Number of agents" var: nb_agents min: 50 max: 500;
 	parameter "Initially infected" var: nb_infected_init min: 1 max: 50;

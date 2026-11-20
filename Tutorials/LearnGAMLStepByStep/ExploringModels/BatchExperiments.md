@@ -5,7 +5,7 @@ A batch experiment runs simulations for a set of parameter values. It can suppor
 A batch experiment declares its stopping condition, parameters and exploration method inside the experiment block:
 
 ```
-experiment model_sweep type: batch until: stop_condition {
+experiment model_sweep mode: batch until: stop_condition {
     parameter "Parameter label" var: parameter_value min: lower_bound max: upper_bound;
     method exploration;
 }

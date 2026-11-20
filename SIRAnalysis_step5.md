@@ -148,7 +148,7 @@ experiment SIR_gui mode: gui {
         monitor "Cycle"       value: cycle;
     }
 }
-experiment SIR_Morris type: batch
+experiment SIR_Morris mode: batch
     repeat: 1
     keep_seed: false
     until: (cycle >= 1000 or nb_infected = 0) {

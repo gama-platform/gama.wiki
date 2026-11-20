@@ -21,7 +21,7 @@ global {
 The batch experiment repeats each configuration twice, keeps the seed for corresponding replications, stops after simulation time 200 and searches the parameter ranges shown below.
 
 ```gaml
-experiment Optimization type: batch repeat: 2 keep_seed: true until: (time > 200) {
+experiment Optimization mode: batch repeat: 2 keep_seed: true until: (time > 200) {
 	parameter "Prey max transfer:" var: prey_max_transfer min: 0.05 max: 0.5 step: 0.05;
 	parameter "Prey energy reproduce:" var: prey_energy_reproduce min: 0.05 max: 0.75 step: 0.05;
 	parameter "Predator energy transfer:" var: predator_energy_transfer min: 0.1 max: 1.0 step: 0.1;

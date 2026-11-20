@@ -22,7 +22,7 @@ experiment exp_name mode: gui {
 
 ## Experiment execution facets
 
-In current GAML syntax, use `mode: gui` for an interactive experiment. Use `type: batch` for a batch experiment that runs simulations repeatedly, often with different parameter values, and `type: test` for model tests. See [batch experiments](BatchExperiments) and [writing tests](Writing_Tests). Older models may use `type: gui`; see the [migration guide](Migrating-from-2025-06#experiment-and-display-facets).
+In current GAML syntax, use `mode: gui` for an interactive experiment. Use `mode: batch` for a batch experiment that runs simulations repeatedly, often with different parameter values, and `mode: test` for model tests. The legacy `type:` facet is accepted with a deprecation warning; see the [migration guide](Migrating-from-2025-06#experiment-and-display-facets) when updating older models. See also [batch experiments](BatchExperiments) and [writing tests](Writing_Tests).
 
 ## Recording simulations
 

@@ -174,7 +174,7 @@ config:
     activationBkgColor: "#edf3ea"
     activationBorderColor: "#70805a"
 ---
-flowchart LR
+flowchart TB
   world["World"] -->|contains| micro["Micro agents"]
   micro -->|captured as| nested["Nested micro agents"]
   nested -->|hosted by| macro["Macro agent"]

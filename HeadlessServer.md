@@ -1,8 +1,6 @@
 # Headless Server
 
-GAMA's WebSocket server can control experiments in the **desktop GUI as well as headless mode**. Both modes accept the same `load` options. In GUI mode, the experiment opens normally with its displays and parameter view, but the client can choose its initial parameter values and receive simulation messages.
-
-GAMA can run this server in desktop GUI mode or without a GUI. The same WebSocket protocol is available in both modes.
+GAMA's WebSocket server can control experiments in the **desktop GUI as well as headless mode**. The GUI experiment opens with its displays and parameter view; a client can choose its initial parameter values and receive simulation messages. Both modes use the same WebSocket protocol.
 
 ### Headless command-line help and server options
 
@@ -49,6 +47,30 @@ gama-headless.bat -socket 1000
 ```
 
 Use `-ssocket` to start a secure WebSocket server. Run the launcher with `-help` to see the startup options supported by that installation. These options configure the server process; WebSocket commands are described below.
+
+## Default WebSocket commands
+
+The default protocol accepts the commands below. Each request is a JSON object whose `type` field contains the command name. Experiment-scoped requests use the `exp_id` returned by `load` in headless mode; the desktop server addresses its single current experiment. Plug-ins can add commands, so installations may expose more than this default set.
+
+| Command | Purpose |
+|---|---|
+| `load` | Compile a model and start a named experiment. Parameters, stop condition and message-forwarding options are described in [The `load` request](#the-load-request). |
+| `play`, `pause` | Start or pause the current experiment. |
+| `step` | Advance the experiment; optional `nb_step` and `sync` control the number of steps and whether the reply waits for completion. |
+| `back`, `stepBack` | Restore recorded state; `back` and `stepBack` are aliases. Recording must be enabled and a prior state available. |
+| `stop`, `reload` | Close the experiment or initialize a fresh run of its current model. `stop` does not shut down the server. |
+| `expression`, `evaluate` | Evaluate a GAML expression in the experiment context; the two names are aliases. An expression beginning with `?` returns keyword documentation. |
+| `validate` | Check a GAML expression supplied in `expr`; optional Boolean `syntax` selects syntax-only validation. |
+| `ask` | Call an action on the experiment agent or a referenced agent, with optional JSON `args`. See [Calling agent actions](#calling-agent-actions-with-ask). |
+| `describe` | Compile a server-side model file and return its experiment, species, variable and action metadata. The `experiments`, `speciesNames`, `speciesVariables` and `speciesActions` flags select which parts to include; all default to `true`. |
+| `upload`, `download` | Write UTF-8 text to, or read UTF-8 text from, a path on the server machine. Both operate on server-side files. |
+| `simulation_status_request` | Return the current experiment status. |
+| `simulation_status_subscribe`, `simulation_status_unsubscribe` | Enable or disable forwarding of status-bar messages for the requesting connection. |
+| `get_preferences`, `set_preference` | Read or change remotely exposed platform preferences; see [Platform preference commands](#platform-preference-commands). |
+| `server_log` | Toggle exchange logging for the running server; see [Enable or disable logging over WebSocket](#enable-or-disable-logging-over-websocket). |
+| `exit` | Exit the GAMA server process. Use this only when shutting down that process is intended. |
+
+File transfer, model loading, expression evaluation, and preference changes act on the server machine or running GAMA instance. Make the endpoint available only to trusted clients. The protocol does not provide authentication or restrict a connected client to read-only operations.
 
 ## Enable the desktop server
 
@@ -372,7 +394,7 @@ on the previous shutdown race or notification suppression may need adjustments.
 
 ### Headless batch experiments
 
-For a `type: batch` experiment, `play` runs the complete exploration, including all parameter sets and repetitions.
+For a `mode: batch` experiment, `play` runs the complete exploration, including all parameter sets and repetitions.
 The experiment's `until` condition (or its override supplied by `load`) stops each individual simulation, not the
 whole batch. The server emits one `SimulationEnded` event when the exploration finishes, even without a client-supplied
 `until`. A batch `play` with `sync: true` defers its response until that event. Further `play` and `step` requests are

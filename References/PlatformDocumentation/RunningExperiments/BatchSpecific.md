@@ -1,6 +1,6 @@
 # Batch Specific UI
 
-An [experiment of type `batch`](BatchExperiments) runs the same model several times, once per set of parameter values, and drives those runs with an algorithm: the exploration, analysis or calibration method given in its [`method` statement](ExplorationMethods). Its interface is therefore different from that of a GUI experiment: it reports the progress of the runs rather than that of a single simulation, and the parameters view shows which values the method is free to change.
+An [experiment declared with `mode: batch`](BatchExperiments) runs the same model several times, once per set of parameter values, and drives those runs with an algorithm: the exploration, analysis or calibration method given in its [`method` statement](ExplorationMethods). Its interface is therefore different from that of a GUI experiment: it reports the progress of the runs rather than that of a single simulation, and the parameters view shows which values the method is free to change. The legacy `type: batch` facet is accepted with a deprecation warning; use `mode: batch` in new models.
 
 ## Starting a batch
 
@@ -51,7 +51,7 @@ The lines that hold a result are marked with a yellow background, the parameters
 The experiment below builds on the shipped `Demos/Ants (Foraging and Sorting)/models/Ant Foraging.gaml`, whose global section declares the four variables the parameters act on. The exploration version, which visits every combination of the values, reads:
 
 ```
-experiment Batch type: batch repeat: 2 keep_seed: true
+experiment Batch mode: batch repeat: 2 keep_seed: true
               until: (food_gathered = food_placed) or (time > 400) {
    parameter 'Size of the grid:' var: gridsize init: 75 unit: 'width and height';
    parameter 'Number:' var: ants_number init: 200 unit: 'ants';
