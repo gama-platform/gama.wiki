@@ -42,7 +42,7 @@ Agents with such a skill can use new actions defined in the skill. All these act
 
 ### Map of connection parameters for SQL
 
-In the actions defined in the `SQLSKILL`, a parameter containing the connection parameters is required. It is a map with _key::value_ pairs with the following **keys**:
+In the actions defined in the `SQLSKILL`, a parameter containing the connection parameters is required. It is a map with key/value entries with the following **keys**:
 
   * `dbtype` (mandatory): DBMS type value. Its value is a string. We must use "mysql" when we want to connect to a MySQL. That is the same for "postgres", "sqlite" (ignore case sensitive)
   * `host` (optional): Host name or IP address of data server. It is absent when we work with SQlite.
@@ -57,26 +57,26 @@ In the actions defined in the `SQLSKILL`, a parameter containing the connection 
 ```
 // POSTGRES connection parameter
 map <string, string>  POSTGRES <- [
-     'host'::'localhost',
-     'dbtype'::'postgres',
-     'database'::'BPH',
-     'port'::'5432',
-     'user'::'postgres',
-     'passwd'::'abc'];
+     'host':'localhost',
+     'dbtype':'postgres',
+     'database':'BPH',
+     'port':'5432',
+     'user':'postgres',
+     'passwd':'abc'];
 
 //SQLite
 map <string, string>  SQLITE <- [
-    'dbtype'::'sqlite',
-    'database'::'../includes/meteo.db'];
+    'dbtype':'sqlite',
+    'database':'../includes/meteo.db'];
 
 // MySQL connection parameter
 map <string, string>  MySQL <- [
-    'host'::'localhost',
-    'dbtype'::'MySQL',
-    'database'::'', // it may be a empty string
-    'port'::'3306',
-    'user'::'root',
-    'passwd'::'abc'];
+    'host':'localhost',
+    'dbtype':'MySQL',
+    'database':'', // it may be a empty string
+    'port':'3306',
+    'user':'root',
+    'passwd':'abc'];
 ```
 
 ### Action `testConnection`: test a connection to a database
@@ -122,14 +122,14 @@ The action opens a database connection, executes the query and closes the connec
 **Example**: select data from table points.
 
 ```
-map <string, string>   PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
+map <string, string>   PARAMS <- ['dbtype':'sqlite', 'database':'../includes/meteo.db'];
 dataframe t <- select(PARAMS, "SELECT * FROM points;");
 ```
 
 **Example**: select data from table point with question marks from table points.
 
 ```
-map <string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
+map <string, string> PARAMS <- ['dbtype':'sqlite', 'database':'../includes/meteo.db'];
 dataframe t <- select(params: PARAMS,
                        select: "SELECT temp_min FROM points where (day>? and day<?);",
                        values: [10,20] );
@@ -155,17 +155,17 @@ The action creates a connection to a DBMS and executes the insert statement. If 
 **Example**: Insert data into table registration.
 
 ```
-map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype':'sqlite', 'database':'../../includes/Student.db'];
 
 // several rows at once, using a dataframe
 do insert (params: PARAMS, 
            into: "registration", 
            data: dataframe_with(["id","first","last","age"], [[102,'Mahnaz','Fatma',25],[103,'Zaid','Kha',30]]));
 
-// a single row, as a map of column::value pairs
+// a single row, as a map of column:value pairs
 do insert (params: PARAMS, 
            into: "registration", 
-           data: ["id"::105, "first"::"Zara", "last"::"Ali"]);
+           data: ["id":105, "first":"Zara", "last":"Ali"]);
 
 // a single row, as a list of values in the table's column order
 int n <- insert (params: PARAMS, 
@@ -190,7 +190,7 @@ With `SQLSKILL`, the action opens a connection, runs the update statement and cl
 **Examples**: Using action `executeUpdate` to execute some SQL commands (create, insert, update, delete and drop).
 
 ```
-map<string, string> PARAMS <- ['dbtype'::'sqlite',  'database'::'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype':'sqlite',  'database':'../../includes/Student.db'];
 // Create table
 do executeUpdate (params: PARAMS, 
                   updateComm: "CREATE TABLE registration" 
@@ -202,7 +202,7 @@ do executeUpdate (params: PARAMS,
 do executeUpdate (params: PARAMS,  
                   updateComm: "INSERT INTO registration " + "VALUES(100, 'Zara', 'Ali', 18);");
 do insert (params: PARAMS, into: "registration", 
-           data: ["id"::103, "first"::"Zaid tim", "last"::"Kha"]);
+           data: ["id":103, "first":"Zaid tim", "last":"Kha"]);
 
 // executeUpdate with question marks
 do executeUpdate (params: PARAMS,
@@ -253,12 +253,12 @@ This action opens a database connection. It throws a `GamaRuntimeException` if t
 ```
 // POSTGRES connection parameter
 map <string, string>  POSTGRES <- [
-                                        'host'::'localhost',
-                                        'dbtype'::'postgres',
-                                        'database'::'BPH',
-                                        'port'::'5433',
-                                        'user'::'postgres',
-                                        'passwd'::'abc'];
+                                        'host':'localhost',
+                                        'dbtype':'postgres',
+                                        'database':'BPH',
+                                        'port':'5433',
+                                        'user':'postgres',
+                                        'passwd':'abc'];
 ask agtDB {
       do connect (params: POSTGRES);
 }
@@ -350,7 +350,7 @@ Because `AgentDB`'s connection to the database is kept alive, it can execute sev
 **Examples**:
 
 ```
-map<string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../../includes/Student.db'];
+map<string, string> PARAMS <- ['dbtype':'sqlite', 'database':'../../includes/Student.db'];
 ask agtDB {
    do connect params: PARAMS;
 
@@ -364,7 +364,7 @@ ask agtDB {
    do executeUpdate updateComm: "INSERT INTO registration " 
         + "VALUES(100, 'Zara', 'Ali', 18);";
    do insert into: "registration" 
-	     data: ["id"::103, "first"::"Zaid tim", "last"::"Kha"];
+	     data: ["id":103, "first":"Zaid tim", "last":"Kha"];
  
    // executeUpdate with question marks
    do executeUpdate updateComm: "INSERT INTO registration VALUES(?, ?, ?, ?);" 
@@ -407,14 +407,14 @@ Note that GAMA only supports PostGIS and MySQL as spatial DBMS.
 
 ```
 map<string,string> BOUNDS <- [	
-	//'srid'::'32648',
-	'host'::'localhost',								
-        'dbtype'::'postgres',
-	'database'::'spatial_DB',
-	'port'::'5433',								
-        'user'::'postgres',
-	'passwd'::'tmt',
-	'select'::'SELECT ST_AsBinary(geom) as geom FROM bounds;' ];
+	//'srid':'32648',
+	'host':'localhost',
+        'dbtype':'postgres',
+	'database':'spatial_DB',
+	'port':'5433',
+        'user':'postgres',
+	'passwd':'tmt',
+	'select':'SELECT ST_AsBinary(geom) as geom FROM bounds;' ];
 ```
 
 * **Step 2**: define the boundary of the environment by using the map object defined in the first step (in the `global` block of the model).
@@ -441,13 +441,13 @@ species DB_accessor skills: SQLSKILL {
 
 ```
 global {
-	map<string,string> PARAMS <- [	//'srid'::'32648', // optional
-					'host'::'localhost',
-					'dbtype'::'postgis',
-					'database'::'spatial_db',
-					'port'::'5432',
-					'user'::'postgres',
-					'passwd'::''];	
+	map<string,string> PARAMS <- [	//'srid':'32648', // optional
+					'host':'localhost',
+					'dbtype':'postgis',
+					'database':'spatial_db',
+					'port':'5432',
+					'user':'postgres',
+					'passwd':''];
 	string QUERY <- "SELECT type, ST_AsEWKB(geom) as geom FROM buildings;";
 }      
 ```
@@ -480,9 +480,9 @@ species DB_accessor skills: SQLSKILL {
 
 ```
 global {
-	map<string,string> PARAMS <-  [//'srid'::'4326', // optional
-					'host'::'localhost','dbtype'::'postgres','database'::'spatial_db',
-					'port'::'5432','user'::'postgres','passwd'::''];
+	map<string,string> PARAMS <-  [//'srid':'4326', // optional
+					'host':'localhost','dbtype':'postgres','database':'spatial_db',
+					'port':'5432','user':'postgres','passwd':''];
 
 	init {
 	   create DB_accessor ;
@@ -517,7 +517,7 @@ ask building {
    ask DB_Accessor {
 	do insert(params: PARAMS, 
                   into: "buildings",
-		  data: ["name"::myself.name, "type"::myself.type, "geom"::myself.shape]);
+		  data: ["name":myself.name, "type":myself.type, "geom":myself.shape]);
    }
 }
 ```
