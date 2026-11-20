@@ -204,7 +204,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 181 | `WikiOnly/OperatorsNR.md` | generee | 0 | 0 | 0 | - | a faire |
 | 182 | `WikiOnly/OperatorsSZ.md` | generee | 0 | 0 | 0 | - | a faire |
 | 183 | `WikiOnly/Overview.md` | page | 0 | 0 | 0 | - | fait |
-| 184 | `WikiOnly/References.md` | page | 0 | 0 | 0 | Validate publication links | partiel |
+| 184 | `WikiOnly/References.md` | page | 0 | 0 | 0 | External-link inventory reports no known dead URL; 49 URLs remain unverified; 71 restricted and 2 rate-limited URLs remain unresolved | partiel |
 | 185 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
 | 186 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |

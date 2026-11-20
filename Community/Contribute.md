@@ -8,7 +8,7 @@ Use [GitHub Discussions](https://github.com/gama-platform/gama/discussions) for 
 
 ## Improve the documentation
 
-The wiki source is maintained in the [`gama-platform/gama.wiki` repository](https://github.com/gama-platform/gama.wiki). Open the page you want to change on GitHub and use its edit action, or edit the corresponding Markdown file in a clone of that repository. The public documentation site is built from this wiki source by the [website repository's workflow](https://github.com/gama-platform/gama-platform.github.io/blob/sources/.github/workflows/github-travis.yml); an edit appears on the website after that build completes.
+The wiki source is maintained in the [GAMA GitHub wiki](https://github.com/gama-platform/gama/wiki). Open the page you want to change on GitHub and use its edit action, or edit the corresponding Markdown file in a clone of the wiki repository. The public documentation site is built from this wiki source by the [website repository's workflow](https://github.com/gama-platform/gama-platform.github.io/blob/sources/.github/workflows/github-travis.yml); an edit appears on the website after that build completes.
 
 ## Contribute code or an extension
 
