@@ -19,10 +19,7 @@ Choose **GAMA > Create GAMA artefacts > New GAMA Plugin** (or *File > New > Othe
 | **Layout** | Optional `libs/` folder for third-party jars, and selected model folders from the wizard list: `Data`, `Recipes`, `Tests` and `Library models`. The folder name `Library models` is not a navigator category; GAMA displays its projects under `Library`. The wizard can also add an example operator and its test model (selected by default). |
 | **Integration in the GAMA build** | Either add the plugin to `gama.feature.extensions`, or create a dedicated feature `gama.feature.extension.<shortcut>` referenced in the update site (`gama.p2site/category.xml`). The **Register...** checkbox also adds the module(s) to `gama.parent/pom.xml`. |
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png
-     Shows: the "New GAMA Plugin" wizard page filled with an example id (e.g. gama.extension.foo), with the Layout and "Integration in the GAMA build" groups visible
-     When the image is added, replace this comment with: ![The New GAMA Plugin wizard](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png)
--->
+![New GAMA Plugin wizard with the plugin identity, optional folders and build integration choices](resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png)
 
 On **Finish**, the wizard creates the project(s), applies the registration (missing `gama.parent`,
 `gama.feature.extensions` or `gama.p2site` projects are reported in a notification instead), opens the example class (or the manifest) and starts a clean and rebuild of the new plugin, which generates its
@@ -40,10 +37,7 @@ gama.extension.foo/
   .classpath  .factorypath  .settings/ (APT, JDT, encoding)
 ```
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developing-plugins-new-plugin-layout.png
-     Shows: the Package Explorer (or Project Explorer) with a freshly created plugin expanded: src with the example operator class, gaml with gaml.additions.<shortcut>/GamlAdditions.java, models/Tests with the test model, and the configuration files
-     When the image is added, replace this comment with: ![Layout of a new GAMA plugin](resources/images/developingGAMA/developing-plugins-new-plugin-layout.png)
--->
+![Package Explorer showing the generated operator source, GAML additions, test model and plugin configuration files](resources/images/developingGAMA/developing-plugins-new-plugin-layout.png)
 
 What the wizard configures, for reference (and as a checklist for plugins created by hand or by older versions):
 
