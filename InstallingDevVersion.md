@@ -50,8 +50,9 @@ After restarting Eclipse, choose **GAMA > Get started...**, or accept the startu
    continues running on its existing JVM; downloading/installing the JDK is manual.
 3. **Install sources:** the wizard checks whether the core projects are available and offers the core and community source installers. If required core projects are missing, use **Install core plugins...**; optional repositories can be selected with **Install community plugins...**. Required projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when missing. Review checkout, branch, project, working-set and optional preference choices. This page defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
 4. **Clean and build:** click **Clean and build now** to save editors, refresh, repair plugin settings,
-   clean/rebuild and report generated-addition, build and target-platform issues. A completed build
-   attempt lets you continue even if errors remain; review the reported problems before proceeding.
+   clean/rebuild and report generated-addition, build and target-platform issues. The summary separates
+   GAML generation, plug-in configuration and target-platform status. A completed build attempt lets you
+   continue even if errors remain; review the reported problems before proceeding.
 5. **Run GAMA:** select Run, Debug or configuration-only. The wizard uses the associated GUI launch
    or can generate a fresh default while retaining the old configuration. Launch validation and a
    cancellable workspace refresh happen before a requested launch.
@@ -65,15 +66,9 @@ file needs to be imported. Missing bundles are diagnosed with links to **Install
 
 ![The source step reports missing core projects and offers the core and community installers.](resources/images/developingGAMA/installingdevversion-getting-started-sources.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-build.png
-     Shows: The Get started wizard's Clean and build page with its build action and completed diagnostic results.
-     When the image is added, replace this comment with: ![Building and reviewing diagnostics in Get started](resources/images/developingGAMA/installingdevversion-getting-started-build.png)
--->
+![The completed workspace build reports generated GAML additions and a resolved target platform, alongside a stale annotation-processor warning.](resources/images/developingGAMA/installingdevversion-getting-started-build.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-launch.png
-     Shows: The Get started wizard's Run GAMA page with run/debug/configuration-only choices and the selected JDK 25.
-     When the image is added, replace this comment with: ![Choosing how to run GAMA in Get started](resources/images/developingGAMA/installingdevversion-getting-started-launch.png)
--->
+![The Run GAMA page lists run, debug and configuration-only choices and the JDK 25 for the generated launch configuration.](resources/images/developingGAMA/installingdevversion-getting-started-launch.png)
 
 ## 4. Use the individual source installer
 
