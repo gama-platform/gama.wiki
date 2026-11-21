@@ -25,7 +25,7 @@ The forager agent has three responsibilities:
 
 Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** - this creates smooth, natural trajectories instead of instant direction changes.
 
-> **Why friction?** Without it, the forager would accelerate indefinitely. `friction = 0.8` means each step, 20% of velocity is lost. To maintain speed, the agent must keep "pushing". To stop, it just outputs `[0, 0]` and the velocity decays naturally.
+> **Why friction?** Each step, `friction = 0.8` retains 80% of the previous velocity before new acceleration is added, so 20% is lost. The separate `max_speed` value caps the resulting speed. To stop, the agent outputs `[0, 0]` and its remaining velocity decays naturally.
 
 ### Compared to Part 1
 
