@@ -35,7 +35,7 @@ Highlighting draws a colored frame around the agent on every display; the color 
 
 ![The prey149 context menu with Highlight on all displays visible.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight.png)
 
-![The prey agent marked with an orange outline in main_display.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight_result.png)
+![An orange-highlighted prey is visible among nearby agents in the zoomed main_display.](resources/images/runningExperiments/inspectMonitor_Inspector_highlight_result.png)
 
 ![The complete Preferences window on Displays, with Default highlight color in the Default Rendering Properties group.](resources/images/runningExperiments/inspectMonitor_Inspector_change_highlight_color.png)
 
