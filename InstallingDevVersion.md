@@ -38,10 +38,7 @@ Most of the setup is automated by the **GAMA Developer Tools**, an Eclipse plugi
 
 Install them in the Eclipse IDE used for development, not in a GAMA application. A **GAMA** menu and a GAMA toolbar are added to Eclipse. Later updates are installed with **GAMA > Update GAMA tools...**; the menu item reads **Update GAMA tools... (update available)** when a newer version is published.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-gama-menu.png
-     Shows: the GAMA menu of Eclipse opened, with the "Install GAMA sources" submenu expanded (Install core plugins... and Install community plugins...), and the other entries (Run GAMA, Clean GAMA plugins, Repair GAMA plugins, Check workspace..., etc.) visible.
-     When the image is added, replace this comment with: ![The GAMA menu added by the developer tools](resources/images/developingGAMA/installingdevversion-gama-menu.png)
--->
+![The GAMA menu in Eclipse with Install GAMA sources open, showing the core and community installers.](resources/images/developingGAMA/installingdevversion-gama-menu.png)
 
 ## 3. Recommended: use Get started...
 
@@ -159,7 +156,9 @@ To update the sources, run **GAMA > Install GAMA sources > Install core plugins.
 
 ## Graphical editor and community plugins
 
-The **Install GAMA sources** submenu provides the core and community source installers. The separate **Install graphical editor...** command is not present in the current developer-tools menu. To develop the Graphical Editor, clone [its repository](https://github.com/gama-platform-plugins/gama.graphical.modeling) and import its Eclipse projects manually with **File > Import... > General > Existing Projects into Workspace**. For installing the Graphical Editor in a GAMA application, see [Using extensions](Using-extensions).
+The **Install GAMA sources** submenu provides the core and community source installers. There is no separate **Install graphical editor...** command. To develop the Graphical Editor, use **Advanced...** in the core source installer and select `gama.graphical.modeling` in the **Visualisation** category. The current repository list shows branch `GAMA_2026-06`; check the branch displayed for compatibility with the GAMA source checkout before importing it. The installer checks out selected repositories; it does not install them into the running Eclipse. To install the Graphical Editor in a GAMA application, see [Using extensions](Using-extensions).
+
+The **Advanced...** page also groups other source repositories by category. The current list shows `gama.copilot` under **AI, LLMs, ML** (`main`), `gama` under **Core components** (`main`), and `gama.shared.models` under **Model library** (`main`). Branches can differ by repository; check the displayed branch before selecting an optional checkout.
 
 - **Install community plugins...** lists repositories from the
   [gama-platform-plugins](https://github.com/gama-platform-plugins) organization that have a `GAMA_2026-11`
