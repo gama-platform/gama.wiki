@@ -227,7 +227,7 @@ Masks can be used to simulate a lot of environments. Here are some ideas for you
 
 #### Wall blocking the diffusion
 
-If you want to simulate a wall blocking a uniform diffusion, you can declare a second diffusion matrix that will be applied only on the cells where your wall will be. This diffusion matrix will "push" the values outside from himself, but conserving the values (the sum of the values of the diffusion still have to be equal to 1) :
+To direct values away from a wall, this example uses a second kernel on wall cells. Its non-zero weights point toward the open side. The weights shown sum to `8/9`, so this particular kernel does not conserve the total value; a mass-preserving kernel must sum to `1`.
 
 ```
 matrix<float> mat_diff <- matrix([
@@ -246,9 +246,9 @@ reflex diff {
 }
 ```
 
-![Diffusion limited by a wall, using a mask.](resources/images/recipes/wall_simulation.png)
+![Diffusion near a wall using separate kernels for wall and non-wall cells.](resources/images/recipes/wall_simulation.png)
 
-Note that almost the same result can be obtained by using the facet `avoid_mask`: the value of all masked cells will remain at 0, and the value which was supposed to be affected to the masked cell will be distributed to the neighboring cells. Notice that the results can be slightly different if you are using the `convolution` or the `dot_product` method: the algorithm of redistribution of the value to the neighboring cells is a bit different. We advise you to use the `dot_product` with the `avoid_mask` facet, the results are more accurate.
+The `avoid_mask` facet offers another way to handle masked destinations: contributions that would enter masked cells are redistributed among eligible cells, while existing values in masked cells remain unchanged. The `convolution` and `dot_product` methods can differ in this redistribution, so choose the method for the behavior required by the model.
 
 #### Wind pushing the diffusion
 
@@ -285,7 +285,7 @@ Note that when your world is not a torus, it has the same effect as a _mask_, si
 
 ![Comparison of diffusion with and without torus environment.](resources/images/recipes/uniform_diffusion_near_edge.png)
 
-You can "fake" the fact that your world is endless by adding a different diffusion for the cells with `grid_x=0` to have almost the same result :
+You can approximate the edge behavior by applying a different diffusion to cells with `grid_y = 0`:
 
 ![Attempt to fake torus environment with different matrices.](resources/images/recipes/uniform_diffusion_near_edge_with_mask.png)
 
@@ -306,40 +306,6 @@ reflex diff {
 }
 ```
 
-## Pseudo-code
+## When diffusion takes effect
 
-_This section is more for a better understanding of the source code._
-
-Here is the pseudo-code for the computation of diffusion :
-
-1) : Execute the statement `diffuse`, store the diffusions in a map (from class _DiffusionStatement_ to class _GridDiffuser_) :
-
-```
-- Get all the facet values
-- Compute the "real" mask, from the facet "mask:" and the facet "on:".
-  - If no value for "mask:" and "on:" all the grid, the mask is equal to null.
-- Compute the matrix of diffusion
-  - If no value for "matrix:", compute with "nb_neighbors", "is_gradient", "proportion", "propagation", "variation", "range".
-  - Then, compute the matrix of diffusion with "cycle_length".
-- Store the diffusion properties in a map
-  - Map : ["method_diffu", "is_gradient", "matrix", "mask", "min_value"] is value, ["var_diffu", "grid_name"] is key.
-  - If the key exists in the map, try to "mix" the diffusions
-    - If "method_diffu", "mask" and "is_gradient" equal for the 2 diffusions, mix the diffusion matrix.
-```
-
-2) : At the end of the step, execute the diffusions (class _GridDiffuser_) :
-
-```
-- For each key of the map,
-  - Load the couple "var_diffu" / "grid_name"
-  - Build the "output" and "input" array with the dimension of the grid. 
-  - Initialize the "output" array with -Double.MAX_VALUE.
-  - For each value of the map for that key,
-    - Load all the properties : "method_diffu", "is_gradient", "matrix", "mask", "min_value"
-    - Compute :
-      - If the cell is not masked, if the value of input is > min_value, diffuse to the neighbors.
-        - If the value of the cell is equal to -Double.MAX_VALUE, remplace it by input[idx] * matDiffu[i][j].
-        - Else, do the computation (gradient or diffusion).
-    - Finish the diffusion :
-      - If output[idx] > -Double.MAX_VALUE, write the new value in the cell.
-```
+GAMA applies registered `diffuse` operations at the end of the simulation cycle. Regular behaviors can update the source variable during the cycle; the diffusion then uses those values and updates the target before the next cycle. `cycle_length` repeats the kernel within that end-of-cycle operation.
