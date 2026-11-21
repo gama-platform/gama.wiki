@@ -24,10 +24,15 @@ On Windows, in addition to running GAMA from the zip file, there are two ways of
 This is the standard way of installing GAMA on Windows.
 1. [Download](https://gama-platform.org/download) the installer `.exe` for Windows
 1. Double-click on the downloaded `.exe` file
-1. Accept to run the app: Microsoft Defender SmartScreen warns that the app comes from an unrecognised publisher, and `Run anyway` is the button that proceeds.
+1. Choose the installation folder and any optional shortcuts in the setup wizard.
 
-4. Follow the installer with the onscreen steps
-5. Done, you can start GAMA from your computer now.
+   ![The Windows setup wizard's destination page, where the installation folder can be changed.](resources/images/Installation/windows-installer-destination-2026-11.png)
+
+1. Review the selected options, install GAMA, and finish the wizard. If **Launch Gama** is selected on the final page, the installer starts GAMA when you finish.
+
+   ![The completed Windows setup wizard with Launch Gama selected.](resources/images/Installation/windows-installer-finish-2026-11.png)
+
+Windows may display a Microsoft Defender SmartScreen warning for an installer with limited reputation. If a warning appears, confirm that the installer came from the official GAMA downloads page and review the warning before deciding whether to continue; Windows security policy can prevent running it. SmartScreen behavior and wording vary by Windows version and device configuration.
 
 > NB: If you need to launch [GAMA Headless](RunningHeadless), GAMA is installed under `C:\Program Files\Gama` by default
 
@@ -51,9 +56,7 @@ On macOS there are two ways of installing GAMA: the `.dmg` installer, or the `ho
 1. Double-click on the downloaded `.dmg` file
 1. Drag the Gama icon onto the Applications shortcut of the window that opens
 
-4. Done, you can start GAMA from your computer now. At the first launch of GAMA, a popup window will appear warning you that `"Gama.app" is an app downloaded from the internet` and asking whether you want to open it. Click on the Open button.
-
-![The confirmation dialog naming "Gama.app", with its Open, Show Web Page and Cancel buttons.](resources/images/Installation/macOS-confirmOpen.png)
+4. Start GAMA from Applications. macOS may ask you to confirm the first launch or block the app if it cannot verify it. If you downloaded GAMA from the official downloads page and macOS blocks it, open **System Settings > Privacy & Security**, find the message for GAMA and choose **Open Anyway**, then confirm **Open** in the next alert. The wording and availability of this option depend on the macOS version and device policy; see [Apple's instructions for safely opening apps](https://support.apple.com/en-us/102445).
 
 > NB: Note that the first launch of GAMA should be made in GUI mode (clicking on the icon) and not in headless mode.
 > NB2: If you need to launch [GAMA Headless](RunningHeadless) after, GAMA is installed where you _dragged and dropped_ the Gama.app

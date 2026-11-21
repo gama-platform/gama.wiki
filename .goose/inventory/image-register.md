@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 320 |
-| images referenced by a page | 235 |
+| images on disk | 321 |
+| images referenced by a page | 236 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
 | SCREENSHOT NEEDED markers | 23 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 124 |
-| examined by a human or an agent | 242 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 125 |
+| examined by a human or an agent | 243 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -137,7 +137,8 @@ nobody has looked at the picture yet.
 
 | image | size | verdict | used by | note |
 |---|---|---|---|---|
-| `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
+| `resources/images/Installation/windows-installer-destination-2026-11.png` | 598x464 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Windows installer, GAMA 2026.11.1-SNAPSHOT. The destination field and complete wizard page are readable; it illustrates the optional install-folder choice. SHA-256: 686798A5858DC756C5A62FA811EC63AB96A47980FA4690F52EF140A0BFAD40A2. |
+| `resources/images/Installation/windows-installer-finish-2026-11.png` | 598x464 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Windows installer, GAMA 2026.11.1-SNAPSHOT. The complete final page shows installation completion and the Launch Gama option. SHA-256: 9BBCBBC7F33D2A0FC850C7CC00C0E91F2D7943B031911383FEBFEC95DAA30ECC. |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | ok | Tutorials/Recipes/Comodel.md | The paired flood and evacuation displays are readable and directly support the co-model example; no unrelated desktop content is shown. SHA-256: 3B5F4FB3E0496DB33688150852FB1C03FBFFEF8F866FE2BAFF37ED13F631A058. |
 | `resources/images/comodel/continuous_move_model_display.png` | 1325x591 | ok | Tutorials/Recipes/Comodel.md | The 3D display clearly shows agents moving across the terrain and supports the example; no unrelated desktop content is shown. SHA-256: D82872AE65FC300286BF37481AB2C8954D63DEDE05BED3639540DA7C717F4806. |
 | `resources/images/comodel/hydro_model_display.png` | 1325x780 | ok | Tutorials/Recipes/Comodel.md | The display clearly shows the hydrological surface and road network described by the example; no unrelated desktop content is shown. SHA-256: 8517E3E30F3537B8C2E405DE5C28AC076A48C5C08A60B05035975102335D5526. |

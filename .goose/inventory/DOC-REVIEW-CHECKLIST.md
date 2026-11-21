@@ -45,7 +45,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 24 | `References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md` | page | 5 | 0 | 0 | old editor captures | partiel |
 | 25 | `References/PlatformDocumentation/EditingModels/ValidationOfModels.md` | page | 4 | 1 | 0 | imported-model validation capture pending | partiel |
 | 26 | `References/PlatformDocumentation/InstallationAndLaunching.md` | page | 0 | 0 | 0 | - | fait |
-| 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 6 | 0 | 0 | Gama 1.8.2 (deux captures) | partiel |
+| 27 | `References/PlatformDocumentation/InstallationAndLaunching/Installation.md` | page | 4 | 0 | 0 | Windows installer flow is illustrated; Linux and macOS installation and security cases are covered in text | fait |
 | 28 | `References/PlatformDocumentation/InstallationAndLaunching/InstallingPlugins.md` | page | 5 | 0 | 0 | - | partiel |
 | 29 | `References/PlatformDocumentation/InstallationAndLaunching/Launching.md` | page | 3 | 0 | 0 | launcher archives | partiel |
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 4 | 0 | 0 | - | partiel |

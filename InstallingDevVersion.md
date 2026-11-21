@@ -39,7 +39,7 @@ Most of the setup is automated by the **GAMA Developer Tools**, an Eclipse plugi
 Install them in the Eclipse IDE used for development, not in a GAMA application. A **GAMA** menu and a GAMA toolbar are added to Eclipse. Later updates are installed with **GAMA > Update GAMA tools...**; the menu item reads **Update GAMA tools... (update available)** when a newer version is published.
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-gama-menu.png
-     Shows: the GAMA menu of Eclipse opened, with the "Install GAMA sources" submenu expanded (Install core plugins..., Install graphical editor..., Install community plugins...), the other entries (Run GAMA, Clean GAMA plugins, Repair GAMA plugins, Check workspace..., etc.) visible.
+     Shows: the GAMA menu of Eclipse opened, with the "Install GAMA sources" submenu expanded (Install core plugins... and Install community plugins...), and the other entries (Run GAMA, Clean GAMA plugins, Repair GAMA plugins, Check workspace..., etc.) visible.
      When the image is added, replace this comment with: ![The GAMA menu added by the developer tools](resources/images/developingGAMA/installingdevversion-gama-menu.png)
 -->
 
@@ -53,10 +53,7 @@ After restarting Eclipse, choose **GAMA > Get started...**, or accept the startu
 2. **Configure JDK 25:** select a detected full JDK 25 or browse to one. **Next** registers it.
    Making it the workspace default and associating it with `JavaSE-25` and `JavaSE-21` are selected
    by default. Eclipse continues running on its existing JVM; downloading/installing the JDK is manual.
-3. **Install sources:** the page opens the core, graphical editor and community installers. Required
-   core projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when
-   missing. Review checkout, branch, project, working-set and optional preference choices. This page
-   defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
+3. **Install sources:** use the core source installer to import the required projects. Optional plugin repositories can be imported separately. Required projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when missing. Review checkout, branch, project, working-set and optional preference choices. This page defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
 4. **Clean and build:** click **Clean and build now** to save editors, refresh, repair plugin settings,
    clean/rebuild and report generated-addition, build and target-platform issues. A completed build
    attempt lets you continue even if errors remain; review the reported problems before proceeding.
@@ -170,12 +167,9 @@ To update the sources, run **GAMA > Install GAMA sources > Install core plugins.
 
 ## Graphical editor and community plugins
 
-The **Install GAMA sources** submenu provides two other variants of the same wizard:
+The **Install GAMA sources** submenu provides the core and community source installers. The separate **Install graphical editor...** command is not present in the current developer-tools menu. To develop the Graphical Editor, clone [its repository](https://github.com/gama-platform-plugins/gama.graphical.modeling) and import its Eclipse projects manually with **File > Import... > General > Existing Projects into Workspace**. For installing the Graphical Editor in a GAMA application, see [Using extensions](Using-extensions).
 
-- **Install graphical editor...** uses
-  [gama-platform-plugins/gama.graphical.modeling](https://github.com/gama-platform-plugins/gama.graphical.modeling),
-  branch `GAMA_2026-11`, with all its projects preselected.
-- **Install community plugins...** lists the repositories of the
+- **Install community plugins...** lists repositories from the
   [gama-platform-plugins](https://github.com/gama-platform-plugins) organization that have a `GAMA_2026-11`
   branch with Eclipse projects. Load the list and select the projects explicitly: only the repositories
   containing selected projects are cloned (one subdirectory per repository), and the projects are added to
