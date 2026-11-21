@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 85 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 131 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 130 |
 | examined by a human or an agent | 241 |
 | still unchecked | 78 |
 
@@ -293,7 +293,7 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateBasicSpecies/green_and_red_species.png` | 568x568 | ok | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/AttachingSkills.md | The simulation output clearly shows green and red agents connected in pairs; no application chrome or unrelated content is included. SHA-256: 7E812AEF509AB096F49803C9CEE39B43C872BF77F739E6FD14D95FE9BB923AC1. |
 | `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | ok | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1916x823 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The public export interface is from an older layout; refresh the capture against the current OpenStreetMap page and keep the selected area and Export control visible. |
-| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 1919x932 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The dialog shows QuickOSM 2.1.1 from 2022; replace it with a current plugin-manager capture that keeps the plugin name and installation action readable. |
+| `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 887x741 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 4.2.3 Windows light Plugin Manager capture. The QuickOSM entry is selected after filtering; its current stable version and install action are readable. Native 887x741 dialog capture; no added callout or background. SHA-256: 949995DAB8F20385E0353900E9F3ACA1CCB0BA5307D68485322BC7E5EDB6ADCF. |
 | `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | The attribute table and building field are legible at native size; its callout isolates the relevant column without obscuring values. SHA-256: FD6D6C7531C16814F455644DFB3E5089F64AFB92D71E3C58636DAEF847DB1D87. |
 | `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1918x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The interface and field labels are visibly blurred at native size; replace with a sharp capture. |
 | `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 1916x935 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | The field setup text is visibly blurred at native size; replace with a sharp capture. |

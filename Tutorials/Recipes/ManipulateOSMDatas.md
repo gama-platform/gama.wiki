@@ -17,7 +17,7 @@ The downloaded file can be filtered and its attributes prepared in QGIS before l
 
 Open QGIS Desktop and install the QuickOSM plugin from `Plugins > Manage and Install Plugins…`: search for `QuickOSM`, select it and choose **Install Plugin**. The [QuickOSM user guide](https://quickosm.github.io/QuickOSM/user-guide/end-user/) describes the plugin's current query interface.
 
-![The Plugins dialog of QGIS with QuickOSM selected in the list and the Install Plugin button, the three elements marked following the steps of the text.](resources/images/manipulateOSMDatas/02_quickosm_plugin.png)
+![QGIS Plugin Manager filtered to QuickOSM, with the plugin selected and its installation action available.](resources/images/manipulateOSMDatas/02_quickosm_plugin.png)
 
 To open a downloaded `.osm` file, use QuickOSM's **Open OSM file** tool in QGIS Processing. It can produce point, line, multiline and polygon layers; the exact contents depend on the data in the file. See the [QuickOSM Processing guide](https://quickosm.github.io/QuickOSM/user-guide/processing/) for the current tool description.
 
