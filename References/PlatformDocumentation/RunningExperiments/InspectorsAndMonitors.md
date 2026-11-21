@@ -50,10 +50,10 @@ During an experiment, choose **Views > Add Monitor** to define one through the i
 
 ![The Views menu of the simulation perspective, open on Add Monitor.](resources/images/runningExperiments/inspectMonitor_add_monitor.png)
 
-To show the monitor list in a dedicated **Monitors** view, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). In the dedicated view, use **Title** and **Expression** to edit the monitor. A green outline around the expression indicates that it compiles.
+To show the monitor list in a dedicated **Monitors** view, turn off **Display monitors in the parameters view** under **Execution** in [Preferences](Preferences). Expand a monitor in this view to edit its **Title** and **Expression**. When the expression evaluates successfully, the monitor header displays its current value.
 
 For example, a monitor titled **Total number of agents** can use `length(prey) + length(predator)` to add the sizes of the two populations.
 
-![A monitor being defined: the Title field, and the Expression field containing length(prey) + length(predator), surrounded by the green rectangle that says the expression compiles.](resources/images/runningExperiments/inspectMonitor_monitor_definition.png)
+![The expanded Total number of agents monitor shows its editable Title and Expression fields and the current value 220.](resources/images/runningExperiments/inspectMonitor_monitor_definition.png)
 
 The expression is written in the GAML language. See [this page](GamlReference) for more details about it.
