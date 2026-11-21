@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 320 |
-| images referenced by a page | 233 |
+| images on disk | 319 |
+| images referenced by a page | 232 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 87 |
 | SCREENSHOT NEEDED markers | 28 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 135 |
-| examined by a human or an agent | 242 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 136 |
+| examined by a human or an agent | 241 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -342,7 +342,6 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/BEN2019Angl.png` | 962x812 | ok | Tutorials/Recipes/Using-BEN-simple-bdi.md | Clear conceptual diagram with legible labels at the provided resolution. |
 | `resources/images/recipes/BENactivity2019.png` | 366x508 | ok | - | Activity flow diagram is legible and its sequence is easy to follow. |
 | `resources/images/recipes/BENcognitiveengine.png` | 609x641 | ok | - | Decision flow diagram is legible and supports the decision-process section. |
-| `resources/images/recipes/addition_matrix.png` | 1873x867 | ok | Tutorials/Recipes/Diffusion.md | The matrices, addition signs and resulting matrix are complete and readable; transparent areas become white on a white background. SHA-256: 1205884D64BA31B8019555CDFBF6A357A6E14995531BEA0A89F4035D85E0F21A. |
 | `resources/images/recipes/anisotropic_diffusion.png` | 2149x889 | ok | Tutorials/Recipes/Diffusion.md | The anisotropic kernel and the normal-versus-torus output are fully visible; transparency is intentional. SHA-256: B815F7A00AA2DF08B257D23AA360CBA6FBFD40E4648FD15C681BF7FAC1CB4F1C. |
 | `resources/images/recipes/convolution.png` | 661x369 | ok | Tutorials/Recipes/Diffusion.md | Input, flipped kernel, output and mapping lines are all visible and readable. SHA-256: 4332657B29D81F8E6E74CFABFB7974FB28A086258EFD6EB6B8B447B67096B091. |
 | `resources/images/recipes/cycle_length.png` | 1563x528 | ok | Tutorials/Recipes/Diffusion.md | The input kernel, cycle-length output and transformation arrow are complete and legible. SHA-256: 4519F44DF15BE0FCD17085D438D95C5B02C84F120E5D3265EE39673AB29ABCCD. |

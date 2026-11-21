@@ -8,7 +8,7 @@ Review every referenced screenshot against its page, at native resolution and re
 
 | Batch | Remaining work |
 | --- | --- |
-| Inventory | The generated register currently has 233 referenced images: 217 `ok` and 16 `reshoot`, with none missing. It records 320 images on disk and 87 unreferenced assets; 68 reviewed deletions have been applied. There are 28 screenshot-needed markers. The register contains 242 reviewed assets and 78 still unchecked; all 78 unchecked files are unreferenced assets, so every currently referenced image has a manual verdict. |
+| Inventory | The generated register currently has 232 referenced images: 216 `ok` and 16 `reshoot`, with none missing. It records 319 images on disk and 87 unreferenced assets; 117 reviewed deletions have been applied. There are 28 screenshot-needed markers. The register contains 241 reviewed assets and 78 still unchecked; all 78 unchecked files are unreferenced assets, so every currently referenced image has a manual verdict. |
 | Menus and controls | The full-perspective toolbar image and the two distinct status-popover images (single simulation and multi-simulation) are current. The duplicate toolbar crop is unreferenced and marked for deletion. The display context-menu route shows its click location and complete Presentation submenu. |
 | Batch-specific UI | The information-bar illustration is current and sharp, with its adjacent experiment controls visible. |
 | Preferences | The current GAMA tabs, Advanced preferences page and reset confirmation are reviewed; Execution shows monitors enabled and Network shows the server disabled. Capture the native macOS application menu route to Settings. Keep the stored defaults; no reset is needed. |
