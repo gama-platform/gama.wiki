@@ -119,6 +119,8 @@ it can repair the fixable plugin settings or open the core source installer. Not
 
 Use **GAMA > Run GAMA > Run UI** (or the blue *Run* icon of the GAMA toolbar).
 
+![The GAMA menu's Run GAMA submenu lists the configuration command and GUI, headless, test and debug actions.](resources/images/developingGAMA/installingdevversion-run-gama-menu.png)
+
 - **First launch.** **Run GAMA > Configure...** opens: select an existing *Eclipse Application* launch
   configuration or generate a default one (`GAMA - GUI`, `GAMA - Headless`, `GAMA - Tests`) using the
   registered JDK 25. Defaults are generated from `gama.product/gama.product` (or
@@ -137,10 +139,7 @@ Use **GAMA > Run GAMA > Run UI** (or the blue *Run* icon of the GAMA toolbar).
   (in the original run or debug mode) only happens if every `GamlAdditions` class was regenerated without
   build errors.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-configure-launches.png
-     Shows: the "Configure GAMA Launches" dialog (GAMA > Run GAMA > Configure...), with the GUI / Headless / Tests flavors, the associated configurations and the buttons to edit or restore generated defaults.
-     When the image is added, replace this comment with: ![Configuring the GAMA launch configurations](resources/images/developingGAMA/installingdevversion-configure-launches.png)
--->
+![Configure GAMA Launches selects a flavor and launch configuration, shows the JDK 25 and provides controls to edit or restore generated defaults.](resources/images/developingGAMA/installingdevversion-configure-launches.png)
 
 ## Keeping up to date
 
