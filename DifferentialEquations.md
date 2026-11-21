@@ -283,11 +283,11 @@ The top plot shows the values sampled at simulation cycles. The bottom plot uses
 
 The `step` facet of `global` and the `step_size` facet of `solve` can have a large influence on the results. `step_size` affects the integration accuracy. Changing `step` changes how much simulated time passes in one cycle, so it changes the horizontal time scale of the curves.
 
-In the following image, the `step` facet changes from 1.0 (first simulation) to 2.0 (second simulation). The dynamics are exactly the same, but they are shown on different time scales.
+The example compares SIR runs with simulation steps of 2 seconds and 10 seconds per cycle. Since each cycle advances by a different amount of model time, the plots cover different time ranges.
 
-The following image compares the results for three values of the simulation `step`:
+![SIR populations with a 2-second simulation step.](resources/images/multiParadigmModeling/SIR-step-size-2s.png)
 
-![Impact of the `step` of the simulation on an ODE integration.](resources/images/multiParadigmModeling/SIR-results-step-influence.png)
+![SIR populations with a 10-second simulation step.](resources/images/multiParadigmModeling/SIR-step-size-10s.png)
 
 When changing this facet, be sure that the time scale of the ODE system remains consistent with the one of the other agents.
 

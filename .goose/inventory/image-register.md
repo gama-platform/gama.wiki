@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 318 |
-| images referenced by a page | 233 |
+| images on disk | 319 |
+| images referenced by a page | 234 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 134 |
-| examined by a human or an agent | 240 |
+| examined by a human or an agent | 241 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -307,7 +307,8 @@ nobody has looked at the picture yet.
 | `resources/images/multiParadigmModeling/SIR-compartment.png` | 1254x212 | ok | DifferentialEquations.md | The SIR compartment flow is clean and readable, with all three compartments and transition labels visible. SHA-256: 34252DCC3D1C00EC7825CE87770BA2D2567AC7266DFB90FBCEF2B744E6FF2EBD. |
 | `resources/images/multiParadigmModeling/SIR-equations.png` | 1566x720 | ok | DifferentialEquations.md | All three SIR equations are fully visible and legible on a clean white background. SHA-256: 38E30F977FA3AA03560496421887F50778A6A835D7120A90324D6CF366F8A440. |
 | `resources/images/multiParadigmModeling/SIR-result.png` | 1362x462 | ok | DifferentialEquations.md | The SIR curves, time axis and legend are fully visible and readable. SHA-256: FBE99619759DA0907DE33CB56F4DF30FA7B9209EA08A3EFD06E20F7ED4DADC64. |
-| `resources/images/multiParadigmModeling/SIR-results-step-influence.png` | 2348x1742 | reshoot | DifferentialEquations.md | The three chart panels use an older gray interface and show old display chrome; regenerate them in the current build. SHA-256: F7C1A66ACDA92AE6137FB52F41E08C6014051FF766995B954D68E94585AFEC42. |
+| `resources/images/multiParadigmModeling/SIR-step-size-10s.png` | 666x533 | ok | DifferentialEquations.md | Current GAMA 2026-11 `local-alpha` output from the shipped SIR simulation-step example. The complete 10 s time-series display has readable axes and legend; the crop excludes console output and unrelated panels. Native crop 666x533. SHA-256: A5EF92046A3D600CEA78BA49680F2D48704C5915AFB8FE382B2F758BB4CD2A86. |
+| `resources/images/multiParadigmModeling/SIR-step-size-2s.png` | 668x533 | ok | DifferentialEquations.md | Current GAMA 2026-11 `local-alpha` output from the shipped SIR simulation-step example. The complete 2 s time-series display has readable axes and legend; the crop excludes console output and unrelated panels. Native crop 668x533. SHA-256: C168A9A82C0DE882E764F62F8740629FCB4821708E1CD7E69A2CF4F7B2487335. |
 | `resources/images/multiParadigmModeling/equation.png` | 1524x638 | ok | Tutorials/LearnGAMLStepByStep/MultiParadigmModeling.md | Legible 1524x638 SIR trajectory plot; supports the link to the differential-equation example. |
 | `resources/images/multiParadigmModeling/euler_discrete_and_continuous.png` | 825x845 | ok | DifferentialEquations.md | Matches the documented content. |
 | `resources/images/optimizingModels/aggregation_methods_duration.png` | 481x289 | ok | Tutorials/LearnGAMLStepByStep/OptimizingModels/OptimizingModels.md | Matches the documented content. |
