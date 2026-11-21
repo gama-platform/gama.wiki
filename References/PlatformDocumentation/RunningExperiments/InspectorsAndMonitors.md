@@ -42,7 +42,7 @@ Highlighting draws a colored frame around the agent on every display; the color 
 ## Monitor
 A monitor displays the current value of a GAML expression. A model can declare monitors with the `monitor` statement, as in the **Predator Prey** tutorial. With the default settings, the [Parameters view](ParametersView) includes a **Monitors** section for declared monitors, with controls to pause or remove each one.
 
-![The Predator Prey experiment in the Parameters view, with its Monitors section highlighted.](resources/images/runningExperiments/inspectMonitor_parameters_monitors.png)
+![The Parameters view shows the declared Number of preys monitor in its Monitors section.](resources/images/runningExperiments/inspectMonitor_parameters_monitors.png)
 
 A monitor can be defined inside a model (see [this page](DefiningMonitorsAndInspectors)) or through the interface.
 
