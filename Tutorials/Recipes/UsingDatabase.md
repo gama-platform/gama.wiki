@@ -19,12 +19,12 @@ The following DBMS are currently supported:
 
 SQLite uses a database file. MySQL and PostgreSQL connections use a database server.
 
-All the actions are independent from the chosen DBMS. Only the connection parameters are DBMS-dependent.
+The GAMA action interface is the same across these DBMS, but connection parameters and SQL syntax can differ. Spatial queries can also use database-specific functions.
 
 The main SQL actions are:
-* `select`: that will execute the SELECT SQL queries. It will return a result dataset.
-* `insert`: that will execute the INSERT SQL queries. It will return the number of records that are affected by the SQL query.
-* `executeUpdate`: that can execute any CREATE/INSERT/DROP/DELETE SQL queries (basically all the queries that do not return a dataset. It generalizes the `insert` action.
+* `select`: executes a SELECT query and returns its result as a dataframe.
+* `insert`: inserts one or more rows and returns the number of inserted rows.
+* `executeUpdate`: executes a SQL statement that does not return a result set, such as CREATE, INSERT, UPDATE, DELETE or DROP.
 
 ## The `sql` skill
 
@@ -79,7 +79,7 @@ map <string, string>  MySQL <- [
     'passwd'::'abc'];
 ```
 
-The SQLite query examples below use the supplied `meteo.db` file. Examples that create or modify the `registration` table use a separate `registration.db` file; point this to a writable database file that you can discard after experimenting.
+The SQLite query examples below use the supplied `meteo.db` file. Its `../includes/meteo.db` path matches the bundled example models; change it to the relative path from your own model to the database file. Examples that create or modify the `registration` table use a separate `registration.db` file; point this to a writable database file that you can discard after experimenting. Create the table with the `CREATE TABLE` example in the `executeUpdate` section before running the `insert` examples.
 
 ### Action `testConnection`: test a connection to a database
 
@@ -111,14 +111,14 @@ if (testConnection(MySQL)){
 
 **Syntax**:
 
-> _**select** (params: map<string,string>, select: string)_
+> _**select** (params: map<string,string>, select: string, values: list (optional))_
 The action opens a database connection, executes the query and closes the connection. If the connection or query fails, it throws a `GamaRuntimeException`.
 
 * **Return**: a `dataframe` containing the query result.
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters
   * `select` (type = string): A SQL query returning values, i.e. a SELECT query. The selection query can be a parametric query (i.e. it can contain question marks).
-  * `values` (type = list, optional): Values used to replace question marks in a parameterized query. Omit this argument when the query has no placeholders.
+  * `values` (type = list, optional): Values used to replace question marks in a parameterized query. Omit it, or pass `nil` or an empty list, when the query has no placeholders.
 * **Exceptions**: _GamaRuntimeException_
 
 **Example**: select data from table points.
@@ -128,7 +128,7 @@ map <string, string>   PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/m
 dataframe t <- select(PARAMS, "SELECT * FROM points;");
 ```
 
-**Example**: select data from table point with question marks from table points.
+**Example**: Select data from the `points` table with a parameterized query.
 
 ```
 map <string, string> PARAMS <- ['dbtype'::'sqlite', 'database'::'../includes/meteo.db'];
@@ -179,14 +179,14 @@ int n <- insert (params: PARAMS,
 
 **Syntax**:
 
-> _**executeUpdate** (params: map<string,string>, updateComm: string)_
+> _**executeUpdate** (params: map<string,string>, updateComm: string, values: list (optional))_
 With the `sql` skill, the action opens a connection, runs the update statement and closes the connection. It throws a `GamaRuntimeException` if the connection or statement fails.
 
-* **Return**: int. It returns a number of records affected by the SQL query.
+* **Return**: int. It returns the update count reported by the database driver; statements that do not change rows, such as table creation, may return zero.
 * **Arguments**:
   * `params` (type = map<string,string>): map containing the connection parameters,
-  * `updateComm` (type = string): SQL query string. It may be one of the SQL commands: _create_, _update_, _delete_ and _drop_ with or without question marks.
-  * `values` (type=list, optional): Values used to replace question marks in a parameterized query. Omit this argument when the query has no placeholders.
+  * `updateComm` (type = string): SQL statement that does not return a result set, such as _create_, _insert_, _update_, _delete_ or _drop_. It may contain question-mark placeholders.
+  * `values` (type=list, optional): Values used to replace question marks in a parameterized query. Omit it, or pass `nil` or an empty list, when the statement has no placeholders.
 * **Exceptions**: _GamaRuntimeException_
 
 **Examples**: Using action `executeUpdate` to execute some SQL commands (create, insert, update, delete and drop).
@@ -427,7 +427,7 @@ For PostGIS, the packaged example selects geometry with `ST_AsEWKB`. The package
 
 ### Create agents from the result of a `select` action
 
-If we are familiar with how to create agents from a shapefile then it becomes very simple to create agents from datbase data. We can do as below:
+The query result is a dataframe. In the `create ... from:` statement, each row initializes one agent, and the values in the init facet identify result-column names. For example, the packaged PostGIS model maps the `type` column to `nature` and the `geom` column to `shape`:
 
 * **Step 1**: Define a species with the `sql` skill or inherit from `AgentDB`.
 
