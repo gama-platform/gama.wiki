@@ -103,14 +103,14 @@ Each episode, we collect a trajectory (states, actions, rewards), then:
 3. Run **K gradient epochs**: update the network using the PPO clipped objective
 
 ```python
-# Core PPO loss (simplified)
+# Mathematical sketch of the clipped PPO objective, not executable Python.
 ratio = exp(new_log_prob - old_log_prob)
 surr1 = ratio * advantages
 surr2 = clamp(ratio, 1 - eps, 1 + eps) * advantages
 loss = -min(surr1, surr2) + vf_coef * value_loss - ent_coef * entropy
 ```
 
-The **clipping** prevents the policy from changing too much in one update - that's what makes PPO stable.
+This sketch omits the tensor operations, value loss, entropy calculation and optimization steps required by a working implementation. The **clipping** limits the policy update measured by the probability ratio; PPO still needs the rest of the objective and update procedure.
 
 ---
 
@@ -191,11 +191,10 @@ The training result depends on the chosen model, environment settings and random
 
 The code on this page is illustrative: it does not define a complete `PPOAgent`, `RolloutBuffer`, the training constants or a runnable Forager PPO script. The GAML environment itself is listed in [Step 9](ForagerRL_step9). For complete runnable examples of the package interface, see the [GAMA-Gymnasium basic example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/basic_example/README.md) and its [CartPole DQN example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/cartpole%20DQN/README.md). The CartPole example uses DQN and a different GAMA model; it is not the Forager PPO program shown here.
 
-The example's PPO components have these roles:
+The illustrative PPO components have these roles:
 
 | Component | Purpose |
 |-----------|---------|
 | `ActorCritic` | Neural network (shared backbone + actor/critic heads) |
 | `RolloutBuffer` | Stores trajectory data (states, actions, rewards, etc.) |
 | `PPOAgent` | Wraps the network with action selection + PPO update |
-| `plot_training()` | Saves reward curves after training |

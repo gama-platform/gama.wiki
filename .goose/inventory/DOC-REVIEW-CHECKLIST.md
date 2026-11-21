@@ -130,8 +130,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 108 | `Tutorials/Tutorials/BDIAgents/BDIAgents_step5.md` | page | 0 | 0 | 0 | - | fait |
 | 109 | `Tutorials/Tutorials/ForagerRL.md` | page | 1 | 0 | 0 | - | fait |
 | 110 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step1.md` | page | 0 | 0 | 0 | - | partiel |
-| 111 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step10.md` | page | 0 | 0 | 0 | - | partiel |
-| 112 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step11.md` | page | 0 | 0 | 0 | - | partiel |
+| 111 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step10.md` | page | 0 | 0 | 0 | PPO loss marked as mathematical pseudocode; missing agent, buffer and constrained-action implementation remain explicit; training execution unverified. | partiel |
+| 112 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step11.md` | page | 0 | 0 | 0 | Evaluation dependencies identified as external to the page; Forager PPO execution unverified. | partiel |
 | 113 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step12.md` | page | 0 | 0 | 0 | - | partiel |
 | 114 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step13.md` | page | 0 | 0 | 0 | - | partiel |
 | 115 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step14.md` | page | 0 | 0 | 0 | - | partiel |
