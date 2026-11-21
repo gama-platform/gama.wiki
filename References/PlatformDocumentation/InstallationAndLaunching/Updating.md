@@ -12,7 +12,7 @@ The **Support** menu contains the commands for updating GAMA and installing exte
 * **Install third-party extensions...** opens the available-software dialog so you can select an update site and choose software from it.
 * **Manage extensions...** opens the installed software list, where extensions can be removed; see [Installing plugins](InstallingPlugins).
 
-![The Support menu of the release, with the two commands this page is about: Check for updates... and Manage extensions..., between the two entries that install new ones.](resources/images/installationAndLaunching/support_menu_updates.png)
+![The current GAMA Support menu with Check for updates... and Manage extensions... visible.](resources/images/installationAndLaunching/support_menu_updates.png)
 
 Choose the command that matches your task. The available-software dialog opens with no site selected:
 
