@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 319 |
-| images referenced by a page | 234 |
+| images on disk | 316 |
+| images referenced by a page | 231 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 126 |
-| examined by a human or an agent | 241 |
+| examined by a human or an agent | 238 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -141,10 +141,7 @@ nobody has looked at the picture yet.
 
 | image | size | verdict | used by | note |
 |---|---|---|---|---|
-| `resources/images/Installation/gamaInstall-windows1.png` | 475x448 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Capture the complete Microsoft Defender SmartScreen warning for the current GAMA installer, including the app and publisher details and the Run anyway control. The current image duplicates the dialog and contains large black and white gaps. |
 | `resources/images/Installation/macOS-confirmOpen.png` | 372x468 | ok | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Matches the documented content. |
-| `resources/images/Installation/macOS-dragndrop.jpg` | 575x187 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Capture a current macOS DMG window with the GAMA app and Applications shortcut visible; the existing low-resolution image shows an old app icon. |
-| `resources/images/Installation/ubuntuinstall.png` | 576x414 | reshoot | References/PlatformDocumentation/InstallationAndLaunching/Installation.md | Capture the current GNOME Software listing for GAMA with the Install control and package details readable; the existing image shows version 1.8.2. |
 | `resources/images/comodel/comodel_disp_Flood_Evacuation.png` | 1325x879 | ok | Tutorials/Recipes/Comodel.md | The paired flood and evacuation displays are readable and directly support the co-model example; no unrelated desktop content is shown. SHA-256: 3B5F4FB3E0496DB33688150852FB1C03FBFFEF8F866FE2BAFF37ED13F631A058. |
 | `resources/images/comodel/continuous_move_model_display.png` | 1325x591 | ok | Tutorials/Recipes/Comodel.md | The 3D display clearly shows agents moving across the terrain and supports the example; no unrelated desktop content is shown. SHA-256: D82872AE65FC300286BF37481AB2C8954D63DEDE05BED3639540DA7C717F4806. |
 | `resources/images/comodel/hydro_model_display.png` | 1325x780 | ok | Tutorials/Recipes/Comodel.md | The display clearly shows the hydrological surface and road network described by the example; no unrelated desktop content is shown. SHA-256: 8517E3E30F3537B8C2E405DE5C28AC076A48C5C08A60B05035975102335D5526. |

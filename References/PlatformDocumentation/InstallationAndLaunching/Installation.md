@@ -26,8 +26,6 @@ This is the standard way of installing GAMA on Windows.
 1. Double-click on the downloaded `.exe` file
 1. Accept to run the app: Microsoft Defender SmartScreen warns that the app comes from an unrecognised publisher, and `Run anyway` is the button that proceeds.
 
-![Windows protected your PC: the Microsoft Defender SmartScreen dialog, with the Run anyway button at the bottom right.](resources/images/Installation/gamaInstall-windows1.png)
-
 4. Follow the installer with the onscreen steps
 5. Done, you can start GAMA from your computer now.
 
@@ -52,8 +50,6 @@ On macOS there are two ways of installing GAMA: the `.dmg` installer, or the `ho
     * There is a build specifically for Apple silicon Macs (the M series). You can check which machine you have by clicking on the apple at the top left of the screen and choosing `About This Mac`: the window shows a `Chip:` line (Apple M...) on Apple silicon, and a `Processor:` line (Intel) on the older machines.
 1. Double-click on the downloaded `.dmg` file
 1. Drag the Gama icon onto the Applications shortcut of the window that opens
-
-![The mounted GAMA disk image: the Gama icon, with an arrow pointing to where it must be dropped.](resources/images/Installation/macOS-dragndrop.jpg)
 
 4. Done, you can start GAMA from your computer now. At the first launch of GAMA, a popup window will appear warning you that `"Gama.app" is an app downloaded from the internet` and asking whether you want to open it. Click on the Open button.
 
@@ -96,8 +92,6 @@ echo "deb [trusted=yes] https://ppa.gama-platform.org ./" | tee -a /etc/apt/sour
     - From the [github release page](https://github.com/gama-platform/gama/releases)
 2. Double-click on the downloaded `.deb` file
 3. Click on `install`, which GNOME Software offers on the page of the package
-
-![GNOME Software showing the gama-platform package page, with the Install button.](resources/images/Installation/ubuntuinstall.png)
 
 4. You could be asked for your password
 5. Done, you can start GAMA from your computer now

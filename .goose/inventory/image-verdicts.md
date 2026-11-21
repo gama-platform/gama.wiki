@@ -197,10 +197,10 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/workspaceProjectsAndModels/navigator_models_library_expanded.png | delete | Unreferenced or superseded. |
 | resources/images/workspaceProjectsAndModels/navigator_uses_non_correct_paths.png | delete | Unreferenced old capture shows valid resource paths and contradicts the page text; the page now has a screenshot-needed marker for a current invalid-path example. SHA-256: 84aa1dfbee8ed261c411091dfead867aadcc799fcd8dce73cba1aac8133359d3. |
 | resources/images/workspaceProjectsAndModels/navigator_imports.png | ok | Current GAMA 2026-11 light Navigator capture shows an expanded Imports node, its imported Ant Foraging model, and nearby model nodes for context. No neighboring view, OS chrome or added callout. SHA-256: 04694D19B78A2AA30DE64E7A3F72F02B90A4A86173326394307AC51827E0BEB8. |
-| resources/images/Installation/gamaInstall-windows1.png | reshoot | Capture the complete Microsoft Defender SmartScreen warning for the current GAMA installer, including the app and publisher details and the Run anyway control. The current image duplicates the dialog and contains large black and white gaps. |
-| resources/images/Installation/macOS-dragndrop.jpg | reshoot | Capture a current macOS DMG window with the GAMA app and Applications shortcut visible; the existing low-resolution image shows an old app icon. |
+| resources/images/Installation/gamaInstall-windows1.png | delete | No replacement capture is available. Keep the SmartScreen instruction in text and remove the obsolete image, which duplicates the dialog and shows GAMA 1.8.2 with black and white gaps. |
+| resources/images/Installation/macOS-dragndrop.jpg | delete | No replacement macOS capture is available. Keep the drag-and-drop instruction in text and remove the low-resolution image with the old GAMA icon. |
 | resources/images/Installation/macOS-confirmOpen.png | ok | Matches the documented content. |
-| resources/images/Installation/ubuntuinstall.png | reshoot | Capture the current GNOME Software listing for GAMA with the Install control and package details readable; the existing image shows version 1.8.2. |
+| resources/images/Installation/ubuntuinstall.png | delete | No replacement Linux capture is available. Keep the GNOME Software installation instruction in text and remove the obsolete image showing version 1.8.2. |
 | resources/images/installationAndLaunching/1.workspace_choice.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/2.workspace_choice2.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/2.workspace_choice3.png | ok | Matches the documented content. |
