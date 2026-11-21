@@ -6,37 +6,26 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 325 |
-| images referenced by a page | 240 |
+| images on disk | 337 |
+| images referenced by a page | 252 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 19 |
+| SCREENSHOT NEEDED markers | 8 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 125 |
-| examined by a human or an agent | 247 |
+| examined by a human or an agent | 259 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
 - `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:20)
-- `resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png`  (Developing-Plugins.md:22)
-- `resources/images/developingGAMA/developing-plugins-new-plugin-layout.png`  (Developing-Plugins.md:43)
 - `resources/images/graphicalEditor/live-model-diagram.png`  (G__GraphicalEditor.md:17)
 - `resources/images/graphicalEditor/diagram-snapshot-controls.png`  (G__GraphicalEditor.md:22)
-- `resources/images/developingGAMA/installingdevversion-execution-environments.png`  (InstallingDevVersion.md:29)
-- `resources/images/developingGAMA/installingdevversion-getting-started-build.png`  (InstallingDevVersion.md:71)
-- `resources/images/developingGAMA/installingdevversion-getting-started-launch.png`  (InstallingDevVersion.md:76)
-- `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:108)
-- `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:113)
-- `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:148)
-- `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
-- `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
-- `resources/images/developingGAMA/developingtypes-new-type-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingTypes.md:162)
 
 ## On disk, referenced by no page
 
@@ -161,12 +150,24 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/layers_transparency.png` | 311x269 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md | The clean diagram clearly demonstrates transparency where two layers overlap. SHA-256: 8846E5EA6F9C236A48B2A2CD7F0C4A9602E28DDD967B720536A0752E068AB05C. |
 | `resources/images/definingGUIExperiment/parameters_possible_values.png` | 767x370 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Current GAMA 2026-11 parameter view shows the Palette choices open; both accepted values and the field label are readable. SHA-256: ED07423348E81890ED176A86A43EFB446AC02F31B98309F1C9438F57707F3EB5. |
 | `resources/images/definingGUIExperiment/user_command_inside_expe.png` | 758x320 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
+| `resources/images/developingGAMA/developing-plugins-new-plugin-layout.png` | 478x620 | ok | Developing-Plugins.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The Package Explorer shows the generated Java operator, GAML additions, generated docs node, test model and plugin configuration files. The crop retains the view title and surrounding project list and omits the workspace branch label. SHA-256: C0ACA90952F259ED6746959F79F8C43E520347520AF800C912F1F5BFD33BF198. |
+| `resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png` | 1181x773 | ok | Developing-Plugins.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete New GAMA Plugin form shows example identity values, the default model/operator choices and build integration controls; registration into the source build is unchecked. The destination is a temporary folder. SHA-256: 8F5EBF1B7298A6428A1BCA2CBA702E996EBD2C6C9C045FDED8AFC359987AA8C4. |
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | ok | WikiOnly/DevelopingExtensions.md | The application menu, highlighted parent entry and complete list of six artefact wizards are visible. The page describes opening the submenu to view the choices; no individual wizard is singled out, so an extra callout is unnecessary. SHA-256: 4FAFA735C6631047A2AC8AC8C4B20889C435E094951028370FDC3DBEF1D94A94. |
 | `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | ok | WikiOnly/DevelopingExtensions/DevelopingOperators.md | The complete New GAMA Operator wizard is readable, with its fields and actions visible. SHA-256: F86700B4DAD4ED1F19A29ADA66AC02C89DC1CBA4A419DE2B6A15D887DAD2B412. |
+| `resources/images/developingGAMA/developingskills-new-skill-wizard.png` | 548x431 | ok | WikiOnly/DevelopingExtensions/DevelopingSkills.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete New GAMA Skill dialog shows the selected plugin, Java package, class name and GAML skill name; no callout is needed. SHA-256: 3A5B44410FA012B8C8C0C51D881A85B45814B3F784EB6551D7223A73D6668B3C. |
+| `resources/images/developingGAMA/developingtypes-new-type-wizard.png` | 510x431 | ok | WikiOnly/DevelopingExtensions/DevelopingTypes.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete New GAMA Type dialog shows the selected plugin, Java package, value class and GAML type name; no callout is needed. SHA-256: A468C222E77407107AD69E0C6DF190B51690F5C28ECBEB131A12F7AE73604860. |
+| `resources/images/developingGAMA/installingdevversion-configure-launches.png` | 613x304 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete Configure GAMA Launches dialog shows its flavor and launch-configuration selectors, registered JDK 25, Edit configuration and Restore generated defaults controls, and Cancel. Tight dialog crop contains no underlying interface. The flavor selector offers GUI, Headless and Tests. SHA-256: 7374DD9DC2A31C613298F7B6AB2A776F66B21ECD0ABE411A703BBFDFA6F8E83D. |
+| `resources/images/developingGAMA/installingdevversion-execution-environments.png` | 756x860 | ok | InstallingDevVersion.md | Eclipse 2026-03 Preferences, Java > Installed JREs > Execution Environments. JavaSE-21 is selected and JDK 25 is checked in the compatible-JRE list; the complete Preferences window and its controls are visible. No preference was changed. SHA-256: B7D89D828E0B3994D6474ACC41FED38415256B01D63DC0FE51F57C5C1FD3C4E8. |
 | `resources/images/developingGAMA/installingdevversion-gama-menu.png` | 900x392 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The full GAMA menu and complete Install GAMA sources submenu are visible together, including the menu-bar origin. Tight crop removes the capture rim without covering menu entries. SHA-256: A91FBE5C021943ABA97F9EED22E3796A5C1E46C6A2980CB79C171EC84B117551. |
+| `resources/images/developingGAMA/installingdevversion-getting-started-build.png` | 737x686 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The completed wizard page reports successful GAML addition generation and target-platform resolution, and one stale annotation-processor JAR warning. The whole wizard dialog and diagnostic message are visible. SHA-256: 802BC6158DC146B923C7EDA2986825A1C921AE873366030FF657F039E5CCF148. |
 | `resources/images/developingGAMA/installingdevversion-getting-started-jdk.png` | 721x679 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The detected JDK 25, workspace-association warnings, selected default-JRE and execution-environment options, and complete wizard controls are visible. SHA-256: EEEBC6E1FF2C7C76791EED8F835A303C92AAF7F7B832C5FA5EAF08C8869CFCC7. |
+| `resources/images/developingGAMA/installingdevversion-getting-started-launch.png` | 737x686 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete Run GAMA wizard page shows the launch JDK and the Run, Debug and configuration-only choices. Configuration-only is selected; GAMA was not launched. SHA-256: 97B2194C00A63FAD789A05D58E017D583CFA75B191A4A17B99808941EA90F1AC. |
 | `resources/images/developingGAMA/installingdevversion-getting-started-prompt.png` | 1003x760 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete first-start prompt, workspace-only checkbox and Eclipse context are visible; a tight window crop excludes the neighboring application and desktop. SHA-256: 35E9E1CB24DF453C6164FB5406892E9AAD4ABB4D50A7BD7A62912BE51B38BED3. |
 | `resources/images/developingGAMA/installingdevversion-getting-started-sources.png` | 721x679 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The source step shows the missing-core status, both available installers and the full wizard controls. Tight window crop excludes adjacent applications. SHA-256: E189E9D54AD091667AC514AD2321000BD30DF8688909E28966DAD45B7C4F62D4. |
+| `resources/images/developingGAMA/installingdevversion-install-core-options.png` | 1176x788 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete workspace-options page shows working-set choices, opt-in preferences, the selected close-parent option, the additional-source build choice and the full footer controls. The crop removes the performance overlay and adjacent desktop. SHA-256: 24DEDED9FA707EE58FF806A17CBBF0D4314DACD3983AB5B37E1C4537845E4EE0. |
+| `resources/images/developingGAMA/installingdevversion-install-core-projects.png` | 1176x788 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The project-selection page, preselected modules, required gama.annotations row, required-module explanation and complete navigation controls are visible. The crop removes the performance overlay and adjacent desktop; it preserves the full project list viewport. SHA-256: 4AAD0C8E5A5CA1FB1917E729D78484B68281B509E090A57297C8163353F3C4A9. |
+| `resources/images/developingGAMA/installingdevversion-run-gama-menu.png` | 982x370 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete Run GAMA submenu remains attached to the GAMA parent menu; Configure, Run UI, headless and test actions are readable in the surrounding workbench. Tight crop excludes unrelated panes and desktop. SHA-256: AD6EE47BE1852DDE538F8DBA89541A3241CB330F9F9D9DCADE7E0A37442E123D. |
+| `resources/images/developingGAMA/java-api-search-gaml-keyword.png` | 600x500 | ok | Introduction-To-Gama-Java-API.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete Search GAML keyword dialog shows the `draw` match and its Java source location; the visible-window capture retains the dialog title and clean edges. SHA-256: 21BAB5157D1465989CF1C5AD160DF72A6BE55D458D9CA391FEC8C60FC60C5769. |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
 | `resources/images/editingModels/editor_context_menu.png` | 1000x980 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Windows light capture of the Boids model with the complete editor context menu and adjacent source visible; no neighboring view or added frame. SHA-256: eb962955939ed68b0b8f863b48f5f2b8d316ca3be5b931684d75fa6e5e6e06ee. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |

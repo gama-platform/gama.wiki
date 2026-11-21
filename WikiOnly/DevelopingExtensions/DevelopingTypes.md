@@ -159,10 +159,7 @@ Without the wizard, create the type and value classes in the plugin's `src/` fol
 
 The offset of the id is computed from the name of the type. If it collides with the id of another type, change it.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingtypes-new-type-wizard.png
-     Shows: the "New GAMA Type" wizard page with the plugin, package, class name and type name fields filled in.
-     When the image is added, replace this comment with: ![The New GAMA Type wizard](resources/images/developingGAMA/developingtypes-new-type-wizard.png)
--->
+![New GAMA Type wizard with the plugin, Java package, value class and GAML type name](resources/images/developingGAMA/developingtypes-new-type-wizard.png)
 
 ## Alternative: GAML classes
 

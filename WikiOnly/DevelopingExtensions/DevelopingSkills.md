@@ -12,10 +12,7 @@ The skill must be in a GAMA plugin (see [Developing Plugins](Developing-Plugins)
 
 The **GAMA** menu and GAMA-specific toolbar buttons are provided by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin; they are recommended shortcuts, not part of base Eclipse. Choose **GAMA > Create GAMA artefacts > New GAMA Skill** (or *File > New > Other... > GAMA Development*), then select the **GAMA plugin**, the **Package**, the **Class name** (e.g. `GreetingSkill`) and the **Skill name** used in GAML (computed from the class name, e.g. `greeting`).
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingskills-new-skill-wizard.png
-     Shows: the "New GAMA Skill" wizard page with the GAMA plugin, Package, Class name and Skill name fields filled in
-     When the image is added, replace this comment with: ![The New GAMA Skill wizard](resources/images/developingGAMA/developingskills-new-skill-wizard.png)
--->
+![New GAMA Skill wizard with the plugin, Java package, class name and GAML skill name](resources/images/developingGAMA/developingskills-new-skill-wizard.png)
 
 The generated class contains a documented skill with one attribute (`greetings_count`, with its getter and setter) and one action (`greet`, with an optional argument `to`). Rename and adapt them. **New GAMA Action** generates a skill with a single action, which can also be copied into an existing skill.
 
