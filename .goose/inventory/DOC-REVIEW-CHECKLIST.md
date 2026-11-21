@@ -243,11 +243,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 218 | `SIRAnalysis.md` | page | 1 | 0 | 0 | - | fait |
 | 219 | `SIRAnalysis_step1.md` | page | 1 | 0 | 0 | - | fait |
 | 220 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | fait |
-| 221 | `SIRAnalysis_step3.md` | page | 0 | 0 | 0 | - | partiel |
-| 222 | `SIRAnalysis_step4.md` | page | 0 | 0 | 0 | Report measures and thresholds checked against `Stochanalysis`; legacy bundled report identified; model execution remains unverified. | partiel |
-| 223 | `SIRAnalysis_step5.md` | page | 0 | 0 | 0 | - | partiel |
-| 224 | `SIRAnalysis_step6.md` | page | 0 | 0 | 0 | - | partiel |
-| 225 | `SIRAnalysis_step7.md` | page | 0 | 0 | 0 | - | partiel |
+| 221 | `SIRAnalysis_step3.md` | page | 0 | 0 | 0 | LHS method and result-saving example checked against bundled model; execution remains unverified. | partiel |
+| 222 | `SIRAnalysis_step4.md` | page | 0 | 0 | 0 | Report measures and thresholds checked against `Stochanalysis`; legacy bundled report identified; duplicate model listing replaced by packaged model link; execution remains unverified. | partiel |
+| 223 | `SIRAnalysis_step5.md` | page | 0 | 0 | 0 | Morris facets and run count checked against source; duplicate model listing replaced by packaged model link; execution remains unverified. | partiel |
+| 224 | `SIRAnalysis_step6.md` | page | 0 | 0 | 0 | Sobol run formula and report columns checked against source; duplicate model listing replaced by packaged model link; execution remains unverified. | partiel |
+| 225 | `SIRAnalysis_step7.md` | page | 0 | 0 | 0 | Beta^d report, sampling expansion and `bootstrap` default checked against source; duplicate model listing replaced by packaged model link; execution remains unverified. | partiel |
 | 226 | `Save-and-restore-simulations.md` | page | 0 | 0 | 0 | - | fait |
 | 227 | `Team.md` | meta | 0 | 0 | 0 | - | fait |
 | 228 | `Using-extensions.md` | page | 0 | 0 | 0 | - | fait |
