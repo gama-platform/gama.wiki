@@ -37,11 +37,11 @@ The selected building features are highlighted on the map. Save them as a new ve
 
 Add the `attrForGam` field to the buildings layer so the GAMA model can assign colours. Open its attribute table, enable editing, and open the Field Calculator. QGIS documents the [Field Calculator and edit workflow](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/attribute_table.html#using-the-field-calculator).
 
-![The attribute table of the buildings layer with the editing tool (1) and the field calculator (2) marked.](resources/images/manipulateOSMDatas/09_field_calculator.png)
+![QGIS shows the buildings layer on the map and in its attribute table, with the editing and field-calculator controls marked.](resources/images/manipulateOSMDatas/09_field_calculator.png)
 
 Create a new text field named `attrForGam`. Select a string field type so it can store the colour labels used by the example model.
 
-![The left part of the Field Calculator dialog: Create a new field, the name of the attribute, its type and its length.](resources/images/manipulateOSMDatas/10_creating_attribute_1.png)
+![The Field Calculator set to create the new text field attrForGam with length 10.](resources/images/manipulateOSMDatas/10_creating_attribute_1.png)
 
 For this example, the field values are randomly assigned `red` or `blue`. In the Field Calculator's Function Editor, add a custom function and enter:
 
@@ -57,7 +57,7 @@ def myFun(value1, feature, parent):
 
 Save the function, then use it in the expression editor.
 
-![The Function Editor of the Field Calculator, with the five elements named in the text: the length of the field (1), the button that adds a function (2), the Function Editor tab (3), the body of the Python function (4) and Save and Load Functions (5).](resources/images/manipulateOSMDatas/11_creating_attribute_2.png)
+![The Field Calculator Function Editor shows the custom myFun function for assigning red or blue values to attrForGam.](resources/images/manipulateOSMDatas/11_creating_attribute_2.png)
 
 Enter this expression to populate the field:
 `myFun('attrForGam')`
