@@ -50,7 +50,7 @@ Use the same port for the GAMA server and the Python environment. The GAMA-Gymna
 | `lr` | `3e-4` | How fast the network updates |
 | `gamma` | `0.99` | Discount factor (same concept as Part 1) |
 | `K_epochs` | `10` | Iterate 10 times over the collected data |
-| `eps_clip` | `0.2` | PPO's key innovation: limits how much the policy can change per update |
+| `eps_clip` | `0.2` | Half-width of the probability-ratio interval used by the clipped surrogate objective |
 | `ent_coef` | `0.01` | Entropy bonus - encourages exploration |
 
 ---
