@@ -122,4 +122,4 @@ The comodel explores the effect of a flood on an evacuation plan:
 
 ![Co-modeling example: coupling of the flood and evacuation models.](resources/images/comodel/comodel_disp_Flood_Evacuation.png)
 
-<!-- SCREENSHOT NEEDED: Capture the current flood and evacuation co-model in local-alpha after verifying that its imports resolve and both simulations run. Show the interaction clearly in the display without pixelated scaling or unrelated panels. -->
+![The co-model display combines the flood grid, evacuation agents and routes, and the casualty counter after several simulation steps.](resources/images/comodel/comodel_disp_Flood_Evacuation.png)
