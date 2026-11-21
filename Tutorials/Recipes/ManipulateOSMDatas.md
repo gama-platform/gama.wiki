@@ -29,11 +29,15 @@ For this example, prepare separate building, park and road layers for the GAMA s
 
 ![The attribute table of OsmFile, with the building column outlined on the right: it is the field used to isolate the buildings.](resources/images/manipulateOSMDatas/06_check_existing_fields.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/manipulateOSMDatas/07_select_buildings_current.png — Capture the QGIS expression selecting features where `building` is not null, with the expression, Select Features button and resulting selection visible. -->
+![QGIS's Select by Expression dialog with the expression `"building" IS NOT NULL` entered and the Select Features command available.](resources/images/manipulateOSMDatas/07_select_buildings_expression_current.png)
 
-The selected building features are highlighted on the map. Save them as a new vector layer in the project's `includes` folder; this example names it `OSM_For_GAMA_Buildings`. For a vector layer, use **Export > Save Selected Features As…** from the layer's context menu, choose **ESRI Shapefile** as the format, and set the output file. The [QGIS guide to creating layers](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/create_layers.html) describes these export options. Check the resulting layer before using it in GAMA.
+The selected building features are highlighted on the map.
 
-<!-- SCREENSHOT NEEDED: resources/images/manipulateOSMDatas/08_save_selected_features_current.png — Show the layer context menu and complete Export submenu with Save Selected Features As highlighted, keeping the selected layer row and enough QGIS map context visible; do not crop either menu. -->
+![The selected building polygons are highlighted in yellow on the QGIS map; the status bar reports the number of selected features.](resources/images/manipulateOSMDatas/07_select_buildings_result_current.png)
+
+Save the selected features as a new vector layer in the project's `includes` folder; this example names it `OSM_For_GAMA_Buildings`. For a vector layer, use **Export > Save Selected Features As…** from the layer's context menu, choose **ESRI Shapefile** as the format, and set the output file. The [QGIS guide to creating layers](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/create_layers.html) describes these export options. Check the resulting layer before using it in GAMA.
+
+![The layer context menu's complete Export submenu in QGIS, with Save selected features as highlighted and the selected polygon layer and map still visible.](resources/images/manipulateOSMDatas/08_save_selected_features_current.png)
 
 Add the `attrForGam` field to the buildings layer so the GAMA model can assign colours. Open its attribute table, enable editing, and open the Field Calculator. QGIS documents the [Field Calculator and edit workflow](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/attribute_table.html#using-the-field-calculator).
 
