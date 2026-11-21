@@ -47,9 +47,9 @@ The forager builds a rich observation using its position, food direction, and ob
 
 ### Ray-Cast Sensors (8 values)
 
-The forager casts eight rays at 45° intervals to detect obstacles. The diagram shows the sensor directions used by the observation vector: 0° points right and angles increase clockwise.
+The forager casts eight rays at 45° intervals to detect obstacles. In the GAMA coordinate plane, 0° points along +x and increasing angles turn toward +y, so the sensors progress counterclockwise from right to upper-right, up, and around.
 
-![Eight obstacle sensor directions around the forager, labeled from 0° at the right clockwise to 315°.](resources/images/tutorials/forager_sensors.svg)
+![Eight obstacle sensor directions around the forager, labeled from 0° at the right counterclockwise toward +y to 315°.](resources/images/tutorials/forager_sensors.svg)
 
 Each sensor returns a value between 0 and 1:
 - **0.0** = obstacle is touching the agent
@@ -66,13 +66,13 @@ Each sensor returns a value between 0 and 1:
 | 3 | `(cos(angle)+1)/2` | [0, 1] | Food direction (X) |
 | 4 | `(sin(angle)+1)/2` | [0, 1] | Food direction (Y) |
 | 5 | sensor 0° | [0, 1] | Obstacle right |
-| 6 | sensor 45° | [0, 1] | Obstacle down-right |
-| 7 | sensor 90° | [0, 1] | Obstacle down |
-| 8 | sensor 135° | [0, 1] | Obstacle down-left |
+| 6 | sensor 45° | [0, 1] | Obstacle up-right |
+| 7 | sensor 90° | [0, 1] | Obstacle up |
+| 8 | sensor 135° | [0, 1] | Obstacle up-left |
 | 9 | sensor 180° | [0, 1] | Obstacle left |
-| 10 | sensor 225° | [0, 1] | Obstacle up-left |
-| 11 | sensor 270° | [0, 1] | Obstacle up |
-| 12 | sensor 315° | [0, 1] | Obstacle up-right |
+| 10 | sensor 225° | [0, 1] | Obstacle down-left |
+| 11 | sensor 270° | [0, 1] | Obstacle down |
+| 12 | sensor 315° | [0, 1] | Obstacle down-right |
 
 ---
 

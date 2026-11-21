@@ -144,7 +144,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 122 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step6.md` | page | 1 | 0 | 0 | - | partiel |
 | 123 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step7.md` | page | 0 | 0 | 0 | - | partiel |
 | 124 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step8.md` | page | 0 | 0 | 0 | Bridge fields checked against package interface; model execution remains unverified. | partiel |
-| 125 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md` | page | 1 | 0 | 0 | Reward labels and episode-flag explanation checked against the listed model; execution remains unverified. | partiel |
+| 125 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step9.md` | page | 1 | 0 | 0 | Reward and episode-flag explanation checked against the listed model; ray headings corrected against GAMA trigonometric and direction operators; model execution remains unverified. | partiel |
 | 126 | `Tutorials/Tutorials/IncrementalModel.md` | page | 1 | 0 | 0 | Models Library | partiel |
 | 127 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step1.md` | page | 1 | 0 | 0 | - | partiel |
 | 128 | `Tutorials/Tutorials/IncrementalModel/IncrementalModel_step2.md` | page | 1 | 0 | 0 | - | partiel |
