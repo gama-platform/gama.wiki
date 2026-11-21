@@ -123,7 +123,8 @@ Use **GAMA > Run GAMA > Run UI** (or the blue *Run* icon of the GAMA toolbar).
 
 - **First launch.** **Run GAMA > Configure...** opens: select an existing *Eclipse Application* launch
   configuration or generate a default one (`GAMA - GUI`, `GAMA - Headless`, `GAMA - Tests`) using the
-  registered JDK 25. Defaults are generated from `gama.product/gama.product` (or
+  registered JDK 25. The **GAMA flavor** selector provides GUI, Headless and Tests. Defaults are generated
+   from `gama.product/gama.product` (or
   `gama.product/gama.headless.product`). **Edit configuration...** opens the standard Eclipse launch
   properties (memory, arguments, plugins); **Restore generated defaults...** creates a fresh configuration
   and keeps the old one.
