@@ -1,19 +1,19 @@
 # Errors View
 
-Whenever a runtime error, or a warning, is issued by the currently running experiment, a view called **Errors** is opened automatically. It provides, together with the error or warning itself, the contextual information needed to place it: who raised it (which agent, at which cycle) and where (which portion of the model code). As with other statuses in GAMA, errors are written in red and warnings in orange; the two colours are themselves preferences, `Text color of errors` and `Text color of warnings`, in the "Runtime errors" group of the "Execution" tab of the [preferences](Preferences).
+With **Show execution errors** enabled (the default), GAMA opens the **Errors** view when the current experiment reports a runtime error or warning. Each entry shows its cycle and message; expanded entries provide the affected agent or agents, when available, and model context. Errors appear in red and warnings in orange. Their colors can be changed in the **Runtime errors** group on the **Execution** preferences page.
 
-Since an error lying in the code is likely to be raised by several agents at once, GAMA groups similar errors together, indicating which agent raised them. The header of an entry names that agent and the cycle at which the message appeared, followed by the message itself:
+An entry initially shows the cycle and message. Equivalent reports raised by several agents are grouped together. Expand the entry to see the affected agent or agents, when available, and the model context. For example, this error occurs during experiment initialization, so its collapsed entry shows the cycle and message without an agent name:
 
-    1 occurence in ant_grid6356 at cycle 0:  Division by zero
+    Cycle 0: Division by zero
 
-Unfolding the entry lists the statements that led to it, from the failing expression down to the `init` or `step` block that reached it, each line prefixed by its depth in that path. Clicking one of these lines opens the model and highlights the corresponding statement, which is the behaviour the "Automatically open an editor and point at the faulty part of the model if an error or a warning is thrown" preference controls.
+Click a context line to open the model and highlight the corresponding statement. With **Stop simulation at first error** and **Show errors in editors** enabled, GAMA also opens the source automatically when the first error is reported.
 
-![The Errors view, unfolded, for an arithmetic error: the header names the agent and the cycle, "Division by zero" is written in red, and the list below gives the statements that led to it.](resources/images/runningExperiments/errors_view_div0.png)
+![The Errors view shows the collapsed cycle-zero Division by zero entry beside the source statement selected in the editor.](resources/images/runningExperiments/errors_view_div0.png)
 
-One of the most common (and sometimes the most mysterious) problems is accessing an attribute of an agent that does not exist, that is, of an agent whose value is `nil`. GAMA reports it in orange, naming the attribute that could not be read:
+Accessing an attribute through an agent variable whose value is `nil` produces a warning. This example tries to read `target.label`; the Errors view identifies `label` and explains that the target agent is nil:
 
-    Cannot evaluate name as the target agent is nil
+    Cycle 0: Cannot evaluate label as the target agent is nil
 
-Modelers then have to check that every agent variable they read holds an agent: testing the value against `nil` before accessing its attributes is what usually makes the message disappear.
+Check that an agent variable is not `nil` before reading its attributes.
 
-![The Errors view showing a nil access: the message is written in orange, as a warning, and names the attribute that could not be evaluated.](resources/images/runningExperiments/errors_view_nilagent.png)
+![The Errors view shows the cycle-zero nil-agent warning in orange beside the selected source line that reads an attribute from nil.](resources/images/runningExperiments/errors_view_nilagent.png)

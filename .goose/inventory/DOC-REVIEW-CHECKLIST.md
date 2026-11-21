@@ -55,7 +55,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | - | fait |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
-| 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | Both current-build captures pending | partiel |
+| 37 | `References/PlatformDocumentation/RunningExperiments/ErrorsView.md` | page | 2 | 0 | 0 | Division-by-zero and nil-agent reports are shown beside their selected source statements in the current interface | fait |
 | 38 | `References/PlatformDocumentation/RunningExperiments/ExperimentsUserInterface.md` | page | 2 | 0 | 0 | - | fait |
 | 39 | `References/PlatformDocumentation/RunningExperiments/InspectorsAndMonitors.md` | page | 10 | 0 | 0 | Tutorials/Predator Prey Tutorial, Demos/Multi-Level Usage | fait |
 | 40 | `References/PlatformDocumentation/RunningExperiments/LaunchingExperiments.md` | page | 3 | 0 | 0 | - | fait |
