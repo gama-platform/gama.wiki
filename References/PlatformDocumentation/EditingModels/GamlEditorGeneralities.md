@@ -103,6 +103,6 @@ The versions view lists saved versions. Select a version to compare it with the 
 
 The comparison identifies changes between the selected version and the current file.
 
-<!-- SCREENSHOT NEEDED: Capture the current file beside a saved local version with one changed line highlighted. Save as resources/images/editingModels/global_view_model_with_local_history_side_by_side.png. -->
+![The comparison shows the current GAML file beside a saved local version, with the changed line highlighted.](resources/images/editingModels/global_view_model_with_local_history_side_by_side.png)
 
 This short introduction to GAML editors is now over. You might want to take a look, now, at [how the models you edit are parsed, validated and compiled](ValidationOfModels), and how this information is accessible to the modeler.
