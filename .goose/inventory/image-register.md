@@ -6,19 +6,18 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 337 |
-| images referenced by a page | 252 |
+| images on disk | 338 |
+| images referenced by a page | 253 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 8 |
+| SCREENSHOT NEEDED markers | 7 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 125 |
-| examined by a human or an agent | 259 |
+| examined by a human or an agent | 260 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
 
-- `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png`  (CreatingAReleaseOfGama.md:20)
 - `resources/images/graphicalEditor/live-model-diagram.png`  (G__GraphicalEditor.md:17)
 - `resources/images/graphicalEditor/diagram-snapshot-controls.png`  (G__GraphicalEditor.md:22)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
@@ -150,6 +149,7 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/layers_transparency.png` | 311x269 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md | The clean diagram clearly demonstrates transparency where two layers overlap. SHA-256: 8846E5EA6F9C236A48B2A2CD7F0C4A9602E28DDD967B720536A0752E068AB05C. |
 | `resources/images/definingGUIExperiment/parameters_possible_values.png` | 767x370 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Current GAMA 2026-11 parameter view shows the Palette choices open; both accepted values and the field label are readable. SHA-256: ED07423348E81890ED176A86A43EFB446AC02F31B98309F1C9438F57707F3EB5. |
 | `resources/images/definingGUIExperiment/user_command_inside_expe.png` | 758x320 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
+| `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png` | 1080x650 | ok | CreatingAReleaseOfGama.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete GAMA Local Release success dialog and console show BUILD SUCCESS, completed packaging and the output location. The crop keeps the success controls and console text readable, with no personal path, outer display rim or operating-system frame. SHA-256: 8AD8E4B00A1DCA89AAD6C3959092877030CDC778C20BC6686255179AB752DC09. |
 | `resources/images/developingGAMA/developing-plugins-new-plugin-layout.png` | 478x620 | ok | Developing-Plugins.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The Package Explorer shows the generated Java operator, GAML additions, generated docs node, test model and plugin configuration files. The crop retains the view title and surrounding project list and omits the workspace branch label. SHA-256: C0ACA90952F259ED6746959F79F8C43E520347520AF800C912F1F5BFD33BF198. |
 | `resources/images/developingGAMA/developing-plugins-new-plugin-wizard.png` | 1181x773 | ok | Developing-Plugins.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete New GAMA Plugin form shows example identity values, the default model/operator choices and build integration controls; registration into the source build is unchecked. The destination is a temporary folder. SHA-256: 8F5EBF1B7298A6428A1BCA2CBA702E996EBD2C6C9C045FDED8AFC359987AA8C4. |
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | ok | WikiOnly/DevelopingExtensions.md | The application menu, highlighted parent entry and complete list of six artefact wizards are visible. The page describes opening the submenu to view the choices; no individual wizard is singled out, so an extra callout is unnecessary. SHA-256: 4FAFA735C6631047A2AC8AC8C4B20889C435E094951028370FDC3DBEF1D94A94. |

@@ -17,10 +17,7 @@ The build snapshots the source, then builds `gama.annotations`, `gama.processor`
 
 On macOS, the output is `Gama.app`. On Windows and Linux, it is a `Gama` folder containing the launcher and selected JDK. Build and launch logs are included. Existing releases are not overwritten; choose another destination or move the previous output first. macOS security prompts may apply to this unsigned build.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png
-     Shows: the success dialog for GAMA > Run GAMA > Build local release... and the GAMA Local Release console behind it.
-     When the image is added, replace this comment with: ![A local release successfully built from Eclipse](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png)
--->
+![Successful local release build in Eclipse, with the GAMA Local Release console and output dialog visible](resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png)
 
 See the [local release instructions](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#building-a-local-gama-release) for the complete setup and behavior.
 

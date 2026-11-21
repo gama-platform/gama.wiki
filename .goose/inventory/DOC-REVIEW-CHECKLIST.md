@@ -188,10 +188,10 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 165 | `WikiOnly/DevelopingExtensions/DevelopingIScope.md` | page | 0 | 0 | 0 | - | fait |
 | 166 | `WikiOnly/DevelopingExtensions/DevelopingIndexAnnotations.md` | page | 0 | 0 | 1 | - | fait |
 | 167 | `WikiOnly/DevelopingExtensions/DevelopingOperators.md` | page | 1 | 0 | 1 | - | partiel |
-| 168 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 0 | 1 | 0 | New GAMA Skill wizard capture | partiel |
+| 168 | `WikiOnly/DevelopingExtensions/DevelopingSkills.md` | page | 1 | 0 | 0 | - | partiel |
 | 169 | `WikiOnly/DevelopingExtensions/DevelopingSpecies.md` | page | 0 | 0 | 0 | - | fait |
 | 170 | `WikiOnly/DevelopingExtensions/DevelopingStatements.md` | page | 0 | 0 | 0 | - | fait |
-| 171 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 0 | 1 | 0 | New GAMA Type wizard capture | partiel |
+| 171 | `WikiOnly/DevelopingExtensions/DevelopingTypes.md` | page | 1 | 0 | 0 | - | partiel |
 | 172 | `WikiOnly/DevelopingExtensions/Documentation.md` | page | 0 | 0 | 0 | - | fait |
 | 173 | `WikiOnly/DevelopingExtensions/GamaArchitecture.md` | page | 0 | 0 | 0 | Mermaid rendering on target GitHub renderer not verified | partiel |
 | 174 | `WikiOnly/GamlLanguage.md` | page | 0 | 0 | 0 | - | fait |
@@ -218,8 +218,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 193 | `Changelog.md` | meta | 0 | 0 | 0 | - | fait |
 | 194 | `CleaningGISData.md` | page | 0 | 0 | 0 | - | fait |
 | 195 | `Community.md` | page | 0 | 0 | 0 | - | fait |
-| 196 | `CreatingAReleaseOfGama.md` | page | 0 | 1 | 0 | Local release success capture; Mermaid target rendering | partiel |
-| 197 | `Developing-Plugins.md` | page | 0 | 2 | 1 | Two wizard/layout screenshots pending | partiel |
+| 196 | `CreatingAReleaseOfGama.md` | page | 1 | 0 | 0 | Mermaid target rendering | partiel |
+| 197 | `Developing-Plugins.md` | page | 2 | 0 | 1 | Verify the remaining model path | partiel |
 | 198 | `DifferentialEquations.md` | page | 7 | 0 | 0 | All seven illustrations are current, readable and match the adjacent explanations | fait |
 | 199 | `Ensure-model-reproducibility.md` | page | 0 | 0 | 0 | - | fait |
 | 200 | `Exhaustive-list-of-GAMA-Keywords.md` | generee | 0 | 0 | 0 | - | a faire |
@@ -232,9 +232,9 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 207 | `HeadlessLegacy.md` | page | 0 | 0 | 0 | - | fait |
 | 208 | `HeadlessServer.md` | page | 0 | 0 | 0 | - | fait |
 | 209 | `Home.md` | meta | 2 | 0 | 0 | - | fait |
-| 210 | `InstallingDevVersion.md` | page | 4 | 6 | 0 | Six current Eclipse walkthrough screenshots pending | partiel |
+| 210 | `InstallingDevVersion.md` | page | 11 | 0 | 0 | - | partiel |
 | 211 | `InteractiveConsole.md` | page | 4 | 0 | 0 | - | fait |
-| 212 | `Introduction-To-Gama-Java-API.md` | page | 0 | 1 | 0 | Current API search screenshot pending | partiel |
+| 212 | `Introduction-To-Gama-Java-API.md` | page | 1 | 0 | 0 | - | partiel |
 | 213 | `Migrating-from-2025-06.md` | page | 0 | 0 | 0 | Experiment mode conversion, legacy `type:` warning and recording facet checked against `ExperimentSpecies` and `GamlSyntacticConverter`; the `gui` no-recording example now preserves behavior | fait |
 | 214 | `Pedagogical-Materials.md` | meta | 0 | 0 | 0 | - | fait |
 | 215 | `PreviousConferences.md` | meta | 0 | 0 | 0 | - | fait |
