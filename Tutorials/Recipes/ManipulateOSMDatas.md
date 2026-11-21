@@ -11,7 +11,7 @@ Choose a small area on [openstreetmap.org](https://www.openstreetmap.org/) and u
 
 OpenStreetMap data are licensed under the [Open Database License (ODbL)](https://www.openstreetmap.org/copyright). If you share a map, dataset or derived work, follow the attribution and share-alike requirements that apply to that use.
 
-![The Export panel of openstreetmap.org, showing the bounding box of the neighbourhood of New York that will be downloaded and the Export button.](resources/images/manipulateOSMDatas/01_get_openstreetmap.png)
+![The OpenStreetMap Export panel with a selected area in Lower Manhattan, its bounding-box coordinates and the Export button.](resources/images/manipulateOSMDatas/01_get_openstreetmap.png)
 
 The downloaded file can be filtered and its attributes prepared in QGIS before loading the resulting layers into GAMA.
 
