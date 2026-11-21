@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 321 |
-| images referenced by a page | 236 |
+| images on disk | 324 |
+| images referenced by a page | 239 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 23 |
+| SCREENSHOT NEEDED markers | 20 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 125 |
-| examined by a human or an agent | 243 |
+| examined by a human or an agent | 246 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -25,14 +25,11 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/graphicalEditor/diagram-snapshot-controls.png`  (G__GraphicalEditor.md:22)
 - `resources/images/developingGAMA/installingdevversion-execution-environments.png`  (InstallingDevVersion.md:29)
 - `resources/images/developingGAMA/installingdevversion-gama-menu.png`  (InstallingDevVersion.md:41)
-- `resources/images/developingGAMA/installingdevversion-getting-started-prompt.png`  (InstallingDevVersion.md:70)
-- `resources/images/developingGAMA/installingdevversion-getting-started-jdk.png`  (InstallingDevVersion.md:75)
-- `resources/images/developingGAMA/installingdevversion-getting-started-sources.png`  (InstallingDevVersion.md:80)
-- `resources/images/developingGAMA/installingdevversion-getting-started-build.png`  (InstallingDevVersion.md:85)
-- `resources/images/developingGAMA/installingdevversion-getting-started-launch.png`  (InstallingDevVersion.md:90)
-- `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:122)
-- `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
-- `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
+- `resources/images/developingGAMA/installingdevversion-getting-started-build.png`  (InstallingDevVersion.md:74)
+- `resources/images/developingGAMA/installingdevversion-getting-started-launch.png`  (InstallingDevVersion.md:79)
+- `resources/images/developingGAMA/installingdevversion-install-core-projects.png`  (InstallingDevVersion.md:111)
+- `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:116)
+- `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:151)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
@@ -167,6 +164,9 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/user_command_inside_expe.png` | 758x320 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
 | `resources/images/developingGAMA/developingextensions-create-artefacts-menu.png` | 1020x400 | ok | WikiOnly/DevelopingExtensions.md | The application menu, highlighted parent entry and complete list of six artefact wizards are visible. The page describes opening the submenu to view the choices; no individual wizard is singled out, so an extra callout is unnecessary. SHA-256: 4FAFA735C6631047A2AC8AC8C4B20889C435E094951028370FDC3DBEF1D94A94. |
 | `resources/images/developingGAMA/developingoperators-new-operator-wizard.png` | 510x423 | ok | WikiOnly/DevelopingExtensions/DevelopingOperators.md | The complete New GAMA Operator wizard is readable, with its fields and actions visible. SHA-256: F86700B4DAD4ED1F19A29ADA66AC02C89DC1CBA4A419DE2B6A15D887DAD2B412. |
+| `resources/images/developingGAMA/installingdevversion-getting-started-jdk.png` | 721x679 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The detected JDK 25, workspace-association warnings, selected default-JRE and execution-environment options, and complete wizard controls are visible. SHA-256: EEEBC6E1FF2C7C76791EED8F835A303C92AAF7F7B832C5FA5EAF08C8869CFCC7. |
+| `resources/images/developingGAMA/installingdevversion-getting-started-prompt.png` | 1003x760 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete first-start prompt, workspace-only checkbox and Eclipse context are visible; a tight window crop excludes the neighboring application and desktop. SHA-256: 35E9E1CB24DF453C6164FB5406892E9AAD4ABB4D50A7BD7A62912BE51B38BED3. |
+| `resources/images/developingGAMA/installingdevversion-getting-started-sources.png` | 721x679 | ok | InstallingDevVersion.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The source step shows the missing-core status, both available installers and the full wizard controls. Tight window crop excludes adjacent applications. SHA-256: E189E9D54AD091667AC514AD2321000BD30DF8688909E28966DAD45B7C4F62D4. |
 | `resources/images/editingModels/editor_colors.png` | 193x754 | unchecked | - |  |
 | `resources/images/editingModels/editor_context_menu.png` | 1000x980 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md, References/PlatformDocumentation/EditingModels/GamlEditorToolbar.md | Current GAMA Windows light capture of the Boids model with the complete editor context menu and adjacent source visible; no neighboring view or added frame. SHA-256: eb962955939ed68b0b8f863b48f5f2b8d316ca3be5b931684d75fa6e5e6e06ee. |
 | `resources/images/editingModels/editor_gaml_reference.png` | 2708x1748 | unchecked | - |  |

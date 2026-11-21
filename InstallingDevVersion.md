@@ -52,8 +52,9 @@ After restarting Eclipse, choose **GAMA > Get started...**, or accept the startu
    or change `eclipse.ini`. A heap of about 2 GB (`-Xmx2048m` after `-vmargs`) is recommended.
 2. **Configure JDK 25:** select a detected full JDK 25 or browse to one. **Next** registers it.
    Making it the workspace default and associating it with `JavaSE-25` and `JavaSE-21` are selected
-   by default. Eclipse continues running on its existing JVM; downloading/installing the JDK is manual.
-3. **Install sources:** use the core source installer to import the required projects. Optional plugin repositories can be imported separately. Required projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when missing. Review checkout, branch, project, working-set and optional preference choices. This page defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
+   by default. The page identifies any workspace associations that still need applying. Eclipse
+   continues running on its existing JVM; downloading/installing the JDK is manual.
+3. **Install sources:** the wizard checks whether the core projects are available and offers the core and community source installers. If required core projects are missing, use **Install core plugins...**; optional repositories can be selected with **Install community plugins...**. Required projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when missing. Review checkout, branch, project, working-set and optional preference choices. This page defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
 4. **Clean and build:** click **Clean and build now** to save editors, refresh, repair plugin settings,
    clean/rebuild and report generated-addition, build and target-platform issues. A completed build
    attempt lets you continue even if errors remain; review the reported problems before proceeding.
@@ -64,20 +65,11 @@ After restarting Eclipse, choose **GAMA > Get started...**, or accept the startu
 The wizard is interactive and does not automatically download JDKs, install Eclipse components, run the build, or launch GAMA. The running Eclipse installation is the PDE target; no GAMA `.target`
 file needs to be imported. Missing bundles are diagnosed with links to **Install New Software...** and **Target Platform**, but the wizard does not install them or create/activate a target definition.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-prompt.png
-     Shows: The first-start "GAMA Development" yes/no prompt, including the workspace-only "Do not ask again" checkbox.
-     When the image is added, replace this comment with: ![The GAMA developer-tools startup prompt](resources/images/developingGAMA/installingdevversion-getting-started-prompt.png)
--->
+![The first-start GAMA Development prompt in Eclipse, with the workspace-only Do not ask again option.](resources/images/developingGAMA/installingdevversion-getting-started-prompt.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-jdk.png
-     Shows: The Get started wizard's Configure JDK 25 page, with a registered or detected JDK and both default-JRE and execution-environment options visible.
-     When the image is added, replace this comment with: ![Selecting and configuring JDK 25 in Get started](resources/images/developingGAMA/installingdevversion-getting-started-jdk.png)
--->
+![The Configure JDK 25 page shows a detected JDK, pending workspace associations and the selected options to apply them.](resources/images/developingGAMA/installingdevversion-getting-started-jdk.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-sources.png
-     Shows: The Get started wizard's Install the GAMA sources page, with core, graphical editor and community installer buttons and project status.
-     When the image is added, replace this comment with: ![Installing sources from Get started](resources/images/developingGAMA/installingdevversion-getting-started-sources.png)
--->
+![The source step reports missing core projects and offers the core and community installers.](resources/images/developingGAMA/installingdevversion-getting-started-sources.png)
 
 <!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-build.png
      Shows: The Get started wizard's Clean and build page with its build action and completed diagnostic results.
