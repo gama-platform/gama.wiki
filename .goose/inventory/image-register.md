@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 85 |
 | SCREENSHOT NEEDED markers | 24 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 125 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 124 |
 | examined by a human or an agent | 242 |
 | still unchecked | 78 |
 
@@ -300,7 +300,7 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateOSMDatas/13_check_and_save_modifications.png` | 1917x930 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | The attribute table shows populated `attrForGam` and `Height` columns; the save control and annotation are visible without covering the values. SHA-256: 15F2AAA5A776A8F56584F2C0613901510690DD4441EEEBC28793A8611D259FD6. |
 | `resources/images/manipulateOSMDatas/14_select_parks.png` | 330x310 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | Tight map crop shows the selected park polygons in yellow; the oversized frame and unrelated interface areas are excluded. SHA-256: AB836C00B6E6CB0A5508C1EE828BE44BE84D8E305029ACD636573898FA4CD11C. |
 | `resources/images/manipulateOSMDatas/15_modify_lines.png` | 1917x928 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | The QGIS view retains the road layer, editing controls, selected road and editable vertices; numbered markers locate the four elements named in the caption. SHA-256: 86D7CEC0AF597745A030150493B785AC214D91E67F44ACC49D3851AE174C5B15. |
-| `resources/images/manipulateOSMDatas/16_final_gama.png` | 1915x933 | reshoot | Tutorials/Recipes/ManipulateOSMDatas.md | Capture the output of the example model on this page: 3D buildings coloured by attrForGam and extruded by Height, with parks in green and roads in grey. |
+| `resources/images/manipulateOSMDatas/16_final_gama.png` | 1344x1068 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | The GAMA display shows the example result: 3D buildings coloured red and blue, green parks and grey roads. The crop retains the display title and controls, with no unrelated panes or screen edges. SHA-256: 79F433CD35F89B5A9486A92DA4BA1971F9BF086524EBFFF943A3E279D9D17EB8. |
 | `resources/images/multiParadigmModeling/SI-split-results.png` | 1872x432 | ok | DifferentialEquations.md | The split-model results and all four plotted series are visible with a readable legend. SHA-256: 34DE928B421CC7CDC77D2F51228DC0F701A5C5FF1F017F4EFD1DFD1439AD28F3. |
 | `resources/images/multiParadigmModeling/SIR-compartment.png` | 1254x212 | ok | DifferentialEquations.md | The SIR compartment flow is clean and readable, with all three compartments and transition labels visible. SHA-256: 34252DCC3D1C00EC7825CE87770BA2D2567AC7266DFB90FBCEF2B744E6FF2EBD. |
 | `resources/images/multiParadigmModeling/SIR-equations.png` | 1566x720 | ok | DifferentialEquations.md | All three SIR equations are fully visible and legible on a clean white background. SHA-256: 38E30F977FA3AA03560496421887F50778A6A835D7120A90324D6CF366F8A440. |

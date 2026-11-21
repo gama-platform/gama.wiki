@@ -101,7 +101,7 @@ Save the roads shapefile in the project's `includes` folder. Keep all files belo
 
 These steps can be repeated as many times as needed, according to the level of detail required by the model. OSM provides a large number of land use types, which cannot all be covered here; the procedure is always the one described above.
 
-You can now load the three shapefiles from the project's `includes` folder in GAMA. Keep all component files that belong to each shapefile together when moving or sharing the project.
+You can now load the three shapefiles from the project's `includes` folder in GAMA. Keep all component files that belong to each shapefile together when moving or sharing the project. Export the layers in the same coordinate reference system and keep the `.prj` files with them. The model reads the CRS from the buildings shapefile and applies it to the other two layers.
 
 ```
 model OSMtutorial
@@ -109,18 +109,18 @@ model OSMtutorial
 global {
     // Global variables related to the Management units
 
-	file shapeFile1 <- file("../includes/OSM_For_GAMA_Buildings.shp");
-    file shapeFile2 <- file("../includes/OSM_For_GAMA_Parks.shp");
-	file shapeFile3 <- file("../includes/OSM_For_GAMA_Roads.shp");
+    string dataCRS <- crs(file("../includes/OSM_For_GAMA_Buildings.shp"));
+    file shapeFile1 <- shape_file("../includes/OSM_For_GAMA_Buildings.shp", dataCRS);
+    file shapeFile2 <- shape_file("../includes/OSM_For_GAMA_Parks.shp", dataCRS);
+    file shapeFile3 <- shape_file("../includes/OSM_For_GAMA_Roads.shp", dataCRS);
 
-    //definition of the environment size from the shapefile.
-    //Note that is possible to define it from several files by using: geometry shape <- envelope(envelope(file1) + envelope(file2) + ...);
-    geometry shape <- envelope(envelope(shapeFile1) + envelope(shapeFile2) + envelope(shapeFile3));
+    // Focus the environment on the buildings in the selected area.
+    geometry shape <- envelope(shapeFile1);
 
     init {
     //Creation of Buildings agents from the shapefile (and reading some of the shapefile attributes)
     create Buildings from: shapeFile1
-        with: (elementId: int(read('full_id')), elementHeight: int(read('Height')), elementColor: string(read('attrForGam'))) ;
+        with: (elementHeight: int(read('Height')), elementColor: string(read('attrForGam')));
 
     create Parks from: shapeFile2;
 
@@ -129,7 +129,6 @@ global {
 }
 
 species Buildings{
-    int elementId;
     int elementHeight;
     string elementColor;
 
