@@ -22,7 +22,7 @@ Warnings and information markers provide additional compiler feedback. Their dis
 
 Validation also considers errors reported in imported models. The editor can report **Error(s) in imported files** when an import contains a problem. Follow the marker or its message to identify the imported resource that needs attention.
 
-<!-- SCREENSHOT NEEDED: Save as `resources/images/editingModels/validation_imported_error_current.png`. Capture HostModel importing a valid ImportedModel.gaml that contains a reproducible validation error. Show the host import, imported model's error, and the Validation view identifying the imported file. Keep the editor context clear and avoid unrelated tabs or callouts over code. -->
+![The host model imports ImportedModel.gaml, and the Validation view identifies the imported file's error at line 3.](resources/images/editingModels/validation_imported_error_current.png)
 
 ## Change marker display
 

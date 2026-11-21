@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 339 |
-| images referenced by a page | 254 |
+| images on disk | 340 |
+| images referenced by a page | 255 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 6 |
+| SCREENSHOT NEEDED markers | 5 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 125 |
-| examined by a human or an agent | 261 |
+| examined by a human or an agent | 262 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -21,7 +21,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/graphicalEditor/live-model-diagram.png`  (G__GraphicalEditor.md:17)
 - `resources/images/graphicalEditor/diagram-snapshot-controls.png`  (G__GraphicalEditor.md:22)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
-- `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
 
@@ -200,6 +199,7 @@ nobody has looked at the picture yet.
 | `resources/images/editingModels/global_view_model_with_local_history_menu.png` | 2554x489 | ok | References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md | Current Windows capture shows the Editor options menu and the Show versions command in the editor context; the colored outer display outline is cropped. |
 | `resources/images/editingModels/validation_clean_workspace_current.png` | 440x650 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Current GAMA 2026-11 Windows light capture. The complete File menu and its Clean and Validate All command are visible in the Navigator context; a tight callout marks the command without covering its text or icon. No capture border or black padding. SHA-256: 9C63C088D2D5AE07828EF6C0B3122D6EA0D01E9F22604605C028B8BA3CBCB1C0. |
 | `resources/images/editingModels/validation_error.png` | 620x400 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | Complete Validation view with its tab, summary and error table; the message, resource and workspace path are visible. The native crop excludes window chrome and display rim. SHA-256: 0AEBF5EC8DA20E4DF42CC311CAC6A0102E98D7F93941447AB5FCBBA449C7AC3C. |
+| `resources/images/editingModels/validation_imported_error_current.png` | 1280x700 | ok | References/PlatformDocumentation/EditingModels/ValidationOfModels.md | GAMA 2026-11 local-alpha on Windows, light theme. The host source shows its import of `ImportedModel.gaml`; the editor reports an imported-file error and the Validation view identifies `ImportedModel.gaml` at line 3. Framed to show the model tree, import and filtered validation result together. SHA-256: 167665AD93D9C61E52F861C0A56EDF7876B81FD6C2B401C6FFAFF9BF740C8E4F. |
 | `resources/images/editingModels/validation_model_with_imported_errors.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_imported_semantic_error.png` | 2744x1748 | unchecked | - |  |
 | `resources/images/editingModels/validation_model_with_info.png` | 2138x1470 | unchecked | - |  |
