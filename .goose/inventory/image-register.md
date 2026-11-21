@@ -12,7 +12,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | on disk, referenced by nothing | 85 |
 | SCREENSHOT NEEDED markers | 27 |
 | hotlinked from another site (forbidden) | 0 |
-| flagged FOREIGN/STALE by oscheck or a verdict | 127 |
+| flagged FOREIGN/STALE by oscheck or a verdict | 126 |
 | examined by a human or an agent | 241 |
 | still unchecked | 78 |
 
@@ -342,7 +342,7 @@ nobody has looked at the picture yet.
 | `resources/images/recipes/convolution.png` | 661x369 | ok | Tutorials/Recipes/Diffusion.md | Input, flipped kernel, output and mapping lines are all visible and readable. SHA-256: 4332657B29D81F8E6E74CFABFB7974FB28A086258EFD6EB6B8B447B67096B091. |
 | `resources/images/recipes/cycle_length.png` | 1563x528 | ok | Tutorials/Recipes/Diffusion.md | The input kernel, cycle-length output and transformation arrow are complete and legible. SHA-256: 4519F44DF15BE0FCD17085D438D95C5B02C84F120E5D3265EE39673AB29ABCCD. |
 | `resources/images/recipes/diffusion_computation.svg` | ? | ok | Tutorials/Recipes/Diffusion.md | Browser rendering is clear: the uniform 3-by-3 kernel, aligned initial grid, results after one and two steps, and separate propagation process are visible. The displayed values match repeated averaging from the centered unit cell. SHA-256: DEEB4AEA3D853C8B166FA851A1A4D3B13E0BC01541A1120A93CA5255A8B79B81. |
-| `resources/images/recipes/diffusion_with_wind.png` | 569x537 | reshoot | Tutorials/Recipes/Diffusion.md | The result surface does not make the wind direction or its effect clear; regenerate the model output with the directional effect readable. SHA-256: EFCE49351A361A56EE6380293F698CF6104D8C08445B913E03D7CEF9DAC0D15D. |
+| `resources/images/recipes/diffusion_with_wind.png` | 1340x900 | ok | Tutorials/Recipes/Diffusion.md | Current GAMA 2026-11 local-alpha Windows light capture of the documented wind-adjusted diffusion. The elevation and colour surface shows the source peak and an asymmetric plume extending across the grid. Native 1340x900 crop; no external rim or added background. SHA-256: 048ADAFF97CDF8ACD2478920CAE1EDCB17192A5237CCF6B5B6CA81A5120B4A66. |
 | `resources/images/recipes/dot_product.png` | 674x349 | ok | Tutorials/Recipes/Diffusion.md | The input and output grids and their coordinate mapping are visible and unobstructed. SHA-256: 918CD689B32F1706C188BF1FC91BF2F4B89FE08F8418F2D2BA58C95475DCFCA9. |
 | `resources/images/recipes/gradient_computation.svg` | ? | ok | Tutorials/Recipes/Diffusion.md | Browser rendering is clear: the default 3-by-3 kernel (P=1, R=1, V=0, N=8), aligned initial grid, results after one and two steps, and separate propagation process are visible. The displayed values match the max-based propagation. SHA-256: 373A60886858DAF415398C264EB090D5200C6F4DF8FE54D5B8D0E3BF96658128. |
 | `resources/images/recipes/gradient_computation_from_parameters.png` | 1361x981 | ok | Tutorials/Recipes/Diffusion.md | The 5-by-5 parameterized gradient matrix and each computed value are visible and readable. SHA-256: A08DD3BD44D276F9BC8BDF3BF97CF73F81CB32E71EC346E66FC90780677D0B3A. |

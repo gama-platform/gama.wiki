@@ -277,7 +277,7 @@ reflex diff {
 }
 ```
 
-![Diffusion impacted with a wind.](resources/images/recipes/diffusion_with_wind.png)
+![The 3D grid surface shows a concentration peak at its source and an elongated plume in the wind direction.](resources/images/recipes/diffusion_with_wind.png)
 
 #### Endless world
 
