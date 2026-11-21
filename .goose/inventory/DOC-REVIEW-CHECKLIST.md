@@ -108,8 +108,8 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 86 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/BasicProgrammingConceptsInGAML.md` | page | 0 | 0 | 0 | - | fait |
 | 87 | `Tutorials/LearnGAMLStepByStep/StartWithGAML/ModelOrganization.md` | page | 0 | 0 | 0 | - | fait |
 | 88 | `Tutorials/Recipes.md` | page | 0 | 0 | 0 | - | fait |
-| 89 | `Tutorials/Recipes/Comodel.md` | page | 3 | 2 | 0 | current urban traffic and flood-evacuation results | partiel |
-| 90 | `Tutorials/Recipes/Diffusion.md` | page | 16 | 0 | 0 | text checked against diffusion source; wind result still needs a current capture | partiel |
+| 89 | `Tutorials/Recipes/Comodel.md` | page | 3 | 2 | 0 | flood-evacuation result current; the urban-traffic example compiles but fails at runtime because its child `Traffic.transform` action has no current simulation | partiel |
+| 90 | `Tutorials/Recipes/Diffusion.md` | page | 16 | 0 | 0 | Diffusion text checked against source; the wind example has a current, readable 2D result capture | fait |
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | fait |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
@@ -208,7 +208,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 185 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
 | 186 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
-| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | The available HoanKiemAir project photo is retained; no replacement image is available. CityScope remains clear as a project illustration despite small secondary labels; publication links have no known dead targets, with some publisher/legacy sites restricted or unverified | partiel |
+| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | The available HoanKiemAir photo is retained because no replacement is available. CityScope remains a usable project illustration despite small secondary labels; publication links have no known dead targets, with some publisher/legacy sites restricted or unverified | fait |
 | 188 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Historical photos have manual verdicts; Tam Dao source links return 403 to automated checks and remain unverified, not confirmed dead | partiel |
 | | **racine** | | | | | | |
 | 189 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |

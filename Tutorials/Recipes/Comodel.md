@@ -104,7 +104,7 @@ The following examples are included in the GAMA model library.
 
 Open `Demos/Comodels/Urban and Traffic/Urbanization And Traffic Comodel.gaml` from the Models view to inspect the complete example.
 
-<!-- SCREENSHOT NEEDED: Capture the current urbanization and traffic co-model in local-alpha, with its coupled simulations running and enough context to distinguish the two displays. Use a clean model state without machine-specific paths. -->
+<!-- SCREENSHOT NEEDED: Capture the synchronized Comodel Display after both child simulations run. The example declares one shared display for agents from both models, not two separate display panes. In the current build, launching it reports that no current simulation is available for the Traffic transform action; capture only after the example runs successfully. -->
 
 ### Flood model with Evacuation model
 

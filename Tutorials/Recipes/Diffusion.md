@@ -277,7 +277,7 @@ reflex diff {
 }
 ```
 
-![The 3D grid surface shows a concentration peak at its source and an elongated plume in the wind direction.](resources/images/recipes/diffusion_with_wind.png)
+![The 2D grid shows the concentration peak and its elongated plume after applying the wind-adjusted diffusion matrices.](resources/images/recipes/diffusion_with_wind.png)
 
 #### Endless world
 
