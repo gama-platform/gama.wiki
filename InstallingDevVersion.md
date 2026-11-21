@@ -102,18 +102,18 @@ The guided wizard is recommended. You can also use the source installer directly
      review this choice before importing them.
    - *Close `gama.parent`* (recommended, selected by default): disables the Maven compilation of the parent
      project inside Eclipse. It does not remove anything from the checkout.
-4. **Finish** imports the projects, applies the selected settings, then schedules a workspace refresh, a
+   - *Include additional imported source features in GAMA launches and Maven/release builds*: applies to
+     additional repositories, not the base GAMA checkout. It updates the GUI product, the mapped
+     feature-based GUI launch and the GAMA Maven reactor. Standalone repositories keep their own Maven
+     parents and modules; their p2 repositories are made available to GAMA, while their dependencies must
+     be resolved separately in Eclipse’s target platform. A plugin without a feature can be added with its
+     **GAMA > Add to GAMA build...** project context-menu command.
+4. **Finish** saves editors, imports the projects, applies the selected settings, then schedules a workspace refresh, a
    clean and a full build. The first build takes a while: follow it in the Progress view.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-install-core-projects.png
-     Shows: the "Install core plugins" wizard, project selection page, with the core projects preselected and gama.annotations / gama.processor / gaml.grammar shown as required (checked and not deselectable).
-     When the image is added, replace this comment with: ![Selecting the core projects to import](resources/images/developingGAMA/installingdevversion-install-core-projects.png)
--->
+![The core source installer shows preselected projects and identifies gama.annotations, gama.processor and gaml.grammar as required imports.](resources/images/developingGAMA/installingdevversion-install-core-projects.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-install-core-options.png
-     Shows: the last page of the "Install core plugins" wizard, with the working set choices, the three opt-in preference checkboxes and the "close gama.parent" option checked.
-     When the image is added, replace this comment with: ![Working sets, preferences and gama.parent options](resources/images/developingGAMA/installingdevversion-install-core-options.png)
--->
+![The core installer workspace options show working sets, optional Eclipse preferences, the recommended gama.parent setting and the additional-source build option.](resources/images/developingGAMA/installingdevversion-install-core-options.png)
 
 Cancelling or a failure keeps what has already been cloned or imported; nothing is rolled back.
 
