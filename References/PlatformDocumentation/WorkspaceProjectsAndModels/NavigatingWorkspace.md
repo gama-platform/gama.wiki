@@ -2,7 +2,7 @@
 
 The **Navigator** lists projects and models in the current workspace, along with projects linked from the GAMA installation. You can open a model or manage its project from this view.
 
-![The Models (Navigator) view in the GAMA workbench.](resources/images/workspaceProjectsAndModels/navigator_first.png)
+![The Navigator in GAMA's Modeling perspective, outlined beside an open model editor.](resources/images/workspaceProjectsAndModels/navigator_first.png)
 
 ## Status of projects and models
 
@@ -55,7 +55,7 @@ Each model is presented as a node in the navigation workspace, including _Experi
 * **Uses node**: The node _Uses_ lists local files referenced by the model when those paths resolve. If a model has both valid and invalid local resource paths, only the resolved files appear; if none resolve, the _Uses_ node is omitted. Remote URLs are not listed as workspace files.
 
 ![When the model includes external files they are listed in the _Uses_ node.](resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png)
-<!-- SCREENSHOT NEEDED: Save as `resources/images/workspaceProjectsAndModels/navigator_uses_invalid_path_current.png`. Show a model that references one resolvable local file and one deliberately invalid local path. Expand its Uses node so the valid file is visible but the invalid one is absent, and keep the invalid path visible in the model editor. Use a neutral shipped or capture-fixture project and enough Navigator/editor context to identify the model. -->
+![The expanded Uses node lists the valid local file, while the model editor shows both the valid path and a missing local path.](resources/images/workspaceProjectsAndModels/navigator_uses_invalid_path_current.png)
 
 * **Tags node**: The node _Tags_ lists all the tags that have been specified in the header of the model.
 
