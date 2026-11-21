@@ -17,17 +17,14 @@ The model file for this step can be found in:
 
 ## How `stochanalyse` works
 
-For each sampled parameter point, the method evaluates output variability across replications. The checked-in model sets `sample: 100`, `repeat: 25` and `keep_seed: false`. Its report includes these summaries:
+For each sampled parameter point, the method evaluates output variability across replications. The checked-in model sets `sample: 100`, `repeat: 25` and `keep_seed: false`. The current implementation reports two measures for each output:
 
 | Report measure | Meaning |
 |---|---|
-| **Coefficient of variation** | Summary across replication counts and configured thresholds. |
-| **Standard error** | Summary across replication counts and configured thresholds. |
-| **Critical effect size and power test** | Reported estimates for the listed effect sizes and test settings. |
+| **Coefficient of variation** | The replication count where the marginal decrease in the coefficient of variation first falls within the configured threshold. |
+| **Standard error** | The replication count where the marginal decrease in standard error first falls within the configured threshold. |
 
-The report provides estimates for coefficient of variation, standard error and critical effect size. These are diagnostics for repeated runs; they do not by themselves select a universally appropriate `repeat` value for another experiment.
-
-The model sets `repeat: 25` and `sample: 100`, for up to 2,500 parameter-point replications according to those settings.
+For each measure, the report gives the minimum, maximum and average replication count across sampled parameter points. The thresholds are `0.05`, `0.01` and `0.001`; they set how small the marginal decrease must be relative to the minimum observed statistic before that replication count is selected. If no count meets a threshold, the largest tested replication count is reported. The model's settings request 100 parameter samples × 25 replications, for 2,500 simulation runs. These diagnostics do not select a universally appropriate `repeat` value.
 
 ---
 
@@ -44,7 +41,7 @@ method stochanalyse
     sample:  100;
 ```
 
-> **Note:** The default sampling strategy is factorial - precise the sampling method if you want to use another strategy.
+> **Note:** This model sets `sampling: uniform` explicitly. Set the `sampling:` facet to use a different sampling strategy.
 
 ---
 
@@ -54,11 +51,11 @@ The report is written to `../results/stoch_report.txt`.
 
 Generate the report for the sampling and replication settings used in your run, then interpret its estimates alongside those settings.
 
-**Coefficient of variation and standard error** summarize the number of replications at which the marginal decrease in the statistic falls below each threshold. The report records minimum, maximum and average values over sampled parameter points.
+The `stoch_report.txt` file bundled with the example contains legacy critical-effect and power-test result sections. The current implementation generates result sections only for coefficient of variation and standard error, although its report header still mentions the effect-size and test settings. Rerun the experiment to generate a report with current results.
 
-**Critical effect size and power test** report replication estimates for configured effect sizes and test settings. These estimates depend on the experiment settings and the chosen effect size. Read them as diagnostics for the sampled model, not as a guarantee that a particular number of replications is sufficient for every analysis.
+For each output and measure, the report lists the minimum, maximum and average replication count across sampled parameter points at each threshold. Interpret these values alongside the output, parameter ranges and sampling settings.
 
-Choose the replication count based on the output, parameter ranges, thresholds and effect sizes relevant to the analysis. The following Morris, Sobol and Beta^d experiments define their own `repeat` settings; this tutorial does not infer one shared setting from the bundled report.
+Choose the replication count based on the output, parameter ranges and thresholds relevant to the analysis. The following Morris, Sobol and Beta^d experiments define their own `repeat` settings; this tutorial does not infer one shared setting from the stochastic-analysis report.
 
 ---
 

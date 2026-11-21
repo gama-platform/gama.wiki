@@ -244,7 +244,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 219 | `SIRAnalysis_step1.md` | page | 1 | 0 | 0 | - | fait |
 | 220 | `SIRAnalysis_step2.md` | page | 0 | 0 | 0 | - | fait |
 | 221 | `SIRAnalysis_step3.md` | page | 0 | 0 | 0 | - | partiel |
-| 222 | `SIRAnalysis_step4.md` | page | 0 | 0 | 0 | - | partiel |
+| 222 | `SIRAnalysis_step4.md` | page | 0 | 0 | 0 | Report measures and thresholds checked against `Stochanalysis`; legacy bundled report identified; model execution remains unverified. | partiel |
 | 223 | `SIRAnalysis_step5.md` | page | 0 | 0 | 0 | - | partiel |
 | 224 | `SIRAnalysis_step6.md` | page | 0 | 0 | 0 | - | partiel |
 | 225 | `SIRAnalysis_step7.md` | page | 0 | 0 | 0 | - | partiel |
