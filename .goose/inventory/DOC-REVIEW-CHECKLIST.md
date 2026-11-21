@@ -115,7 +115,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
 | 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 11 | 3 | 0 | QGIS and GAMA illustrations pending refresh | partiel |
 | 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 1 | 0 | 0 | - | partiel |
-| 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | SQLSkill and AgentDB signatures, lifecycle, SQLite paths, and PostGIS/MySQL query-to-agent examples checked against Java and shipped models. SQLite runtime execution remains unverified. | partiel |
+| 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | SQLSkill and AgentDB signatures, lifecycle, SQLite paths, and PostGIS/MySQL query-to-agent examples checked against Java and shipped models; PostgreSQL map example uses current GAML `::` pair syntax. SQLite runtime execution remains unverified. | partiel |
 | 97 | `Tutorials/Recipes/UsingDataframes.md` | page | 0 | 0 | 0 | - | fait |
 | 98 | `Tutorials/Recipes/UsingDrivingSkill.md` | page | 1 | 0 | 0 | - | fait |
 | 99 | `Tutorials/Recipes/UsingFIPAACL.md` | page | 0 | 0 | 0 | Plugin models | fait |

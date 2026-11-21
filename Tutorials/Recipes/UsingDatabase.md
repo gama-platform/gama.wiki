@@ -255,12 +255,12 @@ This action opens a database connection. It throws a `GamaRuntimeException` if t
 ```
 // POSTGRES connection parameter
 map <string, string>  POSTGRES <- [
-                                        'host':'localhost',
-                                        'dbtype':'postgres',
-                                        'database':'BPH',
-                                        'port':'5433',
-                                        'user':'postgres',
-                                        'passwd':'abc'];
+                                        'host'::'localhost',
+                                        'dbtype'::'postgres',
+                                        'database'::'BPH',
+                                        'port'::'5433',
+                                        'user'::'postgres',
+                                        'passwd'::'abc'];
 ask agtDB {
       do connect (params: POSTGRES);
 }
