@@ -26,10 +26,7 @@ Most of the setup is automated by the **GAMA Developer Tools**, an Eclipse plugi
    `JavaSE-21` is used by `gama.annotations`, which keeps a Java 21 compatibility target; JDK 25 can compile
    for both. Keep the compiler settings checked in with the projects.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-execution-environments.png
-     Shows: Eclipse Preferences > Java > Installed JREs > Execution Environments, with JavaSE-21 selected and the JDK 25 checked as compatible JRE in the right-hand list.
-     When the image is added, replace this comment with: ![Associating JDK 25 with the JavaSE-21 and JavaSE-25 execution environments](resources/images/developingGAMA/installingdevversion-execution-environments.png)
--->
+![Eclipse Preferences shows JavaSE-21 selected and JDK 25 checked as a compatible JRE.](resources/images/developingGAMA/installingdevversion-execution-environments.png)
 
 ## 2. Install the GAMA Developer Tools
 
