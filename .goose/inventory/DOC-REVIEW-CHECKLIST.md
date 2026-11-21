@@ -64,7 +64,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 43 | `References/PlatformDocumentation/WorkspaceProjectsAndModels.md` | page | 0 | 0 | 0 | - | fait |
 | 44 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ChangingWorkspace.md` | page | 3 | 0 | 0 | - | partiel |
 | 45 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/ImportingModels.md` | page | 4 | 0 | 0 | - | partiel |
-| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 12 | 1 | 0 | external refresh, project categories and invalid-resource example | partiel |
+| 46 | `References/PlatformDocumentation/WorkspaceProjectsAndModels/NavigatingWorkspace.md` | page | 12 | 1 | 0 | external refresh and project categories; Uses behavior checked against Navigator source, but the mixed valid/invalid resource example still needs a capture | partiel |
 | 47 | `References/PluginDocumentation/Extension_gama.extension.dxf.md` | generee | 0 | 0 | 0 | - | a faire |
 | | **Tutorials** | | | | | | |
 | 48 | `Tutorials/LearnGAMLStepByStep.md` | page | 0 | 0 | 0 | - | fait |

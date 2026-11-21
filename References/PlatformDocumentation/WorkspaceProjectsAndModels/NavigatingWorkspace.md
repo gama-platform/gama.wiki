@@ -52,10 +52,10 @@ Each model is presented as a node in the navigation workspace, including _Experi
 
 ![_Imports_ node lists all the imported models.](resources/images/workspaceProjectsAndModels/navigator_imports.png)
 
-* **Uses node**: The node _Uses_ is present if your model uses some external resources, **and if the path to the resource is correct** (if the path to the resource is not correct, the resource will not be displayed under _Uses_).
+* **Uses node**: The node _Uses_ lists local files referenced by the model when those paths resolve. If a model has both valid and invalid local resource paths, only the resolved files appear; if none resolve, the _Uses_ node is omitted. Remote URLs are not listed as workspace files.
 
 ![When the model includes external files they are listed in the _Uses_ node.](resources/images/workspaceProjectsAndModels/navigator_uses_correct_paths.png)
-<!-- SCREENSHOT NEEDED: Save as `resources/images/workspaceProjectsAndModels/navigator_uses_invalid_path_current.png`. Show a current GAMA model with a deliberately invalid external-resource path and an expanded Uses node that does not list that resource. Use a neutral shipped or capture-fixture project and keep enough Navigator/editor context to identify the model. -->
+<!-- SCREENSHOT NEEDED: Save as `resources/images/workspaceProjectsAndModels/navigator_uses_invalid_path_current.png`. Show a model that references one resolvable local file and one deliberately invalid local path. Expand its Uses node so the valid file is visible but the invalid one is absent, and keep the invalid path visible in the model editor. Use a neutral shipped or capture-fixture project and enough Navigator/editor context to identify the model. -->
 
 * **Tags node**: The node _Tags_ lists all the tags that have been specified in the header of the model.
 
