@@ -1,6 +1,6 @@
-# 16. Evaluate with ten agents
+# 16. Configure ten agent identifiers
 
-Increase the agent list in the GAML model to evaluate the environment with ten foragers. The bridge's `agents_list` and the per-agent space maps must use the same identifiers.
+To configure a ten-agent experiment, list the identifiers once and use the same values as keys in the model's `possible_agents`, observation-space and action-space data. The `agents` list can contain the subset that is currently active. This complete GAML declaration shows the identifiers only; it does not define a simulation or space descriptors:
 
 ```gaml
 list<string> agent_ids <- [
@@ -9,17 +9,4 @@ list<string> agent_ids <- [
 ];
 ```
 
-Initialize each forager in a valid location and provide an observation and action-space entry for every ID. During evaluation, build the action mapping from the observations returned for the current step.
-
-```python
-observations, infos = env.reset()
-actions = {
-    agent_id: policy(observation)
-    for agent_id, observation in observations.items()
-}
-observations, rewards, terminations, truncations, infos = env.step(actions)
-```
-
-A policy trained with fewer agents is not, by itself, evidence that the ten-agent model will work. Evaluate it with the larger model, inspect per-agent outcomes, and retrain or adjust the model if the observations, action spaces or task differ from training.
-
-This is an evaluation procedure, not a reported training result. Use the GAMA-PettingZoo [model interface](https://github.com/gama-platform/gama-pettingzoo) and [PettingZoo Parallel API](https://pettingzoo.farama.org/api/parallel/) when configuring the environment.
+The wrapper reads the possible-agent list and space maps when it creates the environment, so those maps must include every identifier that may be active. At reset, the model reports the agents active in the episode and their observations. Use those observations to build one action per active agent. Test the complete model, reward logic and episode flags together before using it for training; this page does not report a ten-agent run.

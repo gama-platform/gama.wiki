@@ -1,59 +1,35 @@
 # 13. The multi-agent GAML bridge
 
-The [GAMA-PettingZoo package README](https://github.com/gama-platform/gama-pettingzoo) defines a `GamaMultiAgent` species as the model-side interface. It holds one entry per agent in maps for spaces, observations, rewards, termination flags and actions.
+The `GamaParallelEnv` wrapper reads the `PetzAgent` species from the GAMA model. Its fields and returned data keys are visible in the [Python client wrapper](https://github.com/gama-platform/gama-pettingzoo/blob/8cf01c3228e7f430468ce8c9830a4951c0b2540e/src/gama_pettingzoo/gama_client_wrapper.py) and the [shipped Prison Escape controller](https://github.com/gama-platform/gama-pettingzoo/blob/8cf01c3228e7f430468ce8c9830a4951c0b2540e/examples/Prison%20Escape/controler.gaml). The package README at that revision instead describes `GamaMultiAgent` with different names and keys, so this page follows the wrapper and controller rather than the README example.
 
 ## Define the bridge species
 
-Use the field names and data keys expected by the package:
+The wrapper reads the active and possible agent identifiers, per-agent spaces, observations and infos; it writes actions and reads the `data` map after each GAMA step. The controller example publishes observations, rewards, terminations, truncations and infos under these exact keys:
 
 ```gaml
-species GamaMultiAgent {
-    map<string, unknown> action_spaces;
+species PetzAgent {
+    list<string> agents;
+    list<string> possible_agents;
     map<string, unknown> observation_spaces;
-    list<string> agents_list;
-    map<string, unknown> states;
+    map<string, unknown> action_spaces;
+    map<string, unknown> observations;
     map<string, float> rewards;
-    map<string, bool> terminated;
-    map<string, bool> truncated;
-    map<string, unknown> infos;
-    map<string, unknown> next_actions;
-    map<string, unknown> data;
+    map<string, bool> terminations;
+    map<string, bool> truncations;
+    map<string, map<string, unknown>> infos;
+    map<string, unknown> actions;
+    map<string, map<string, unknown>> data;
 
     action update_data {
         data <- [
-            "States"::states,
+            "Observations"::observations,
             "Rewards"::rewards,
-            "Terminated"::terminated,
-            "Truncated"::truncated,
-            "Infos"::infos,
-            "Agents"::agents_list
+            "Terminations"::terminations,
+            "Truncations"::truncations,
+            "Infos"::infos
         ];
     }
 }
 ```
 
-## Register the agents and their spaces
-
-Create one bridge agent and register the identifiers used by the model and Python policy. Each agent needs an action-space and observation-space entry whose definitions match the values produced and consumed by the model.
-
-```gaml
-global {
-    init {
-        create GamaMultiAgent {
-            agents_list <- ["forager_0", "forager_1"];
-            action_spaces <- [
-                "forager_0"::["type"::"Box", "low"::[-1.0, -1.0], "high"::[1.0, 1.0], "shape"::[2], "dtype"::"float"],
-                "forager_1"::["type"::"Box", "low"::[-1.0, -1.0], "high"::[1.0, 1.0], "shape"::[2], "dtype"::"float"]
-            ];
-            observation_spaces <- [
-                "forager_0"::["type"::"Box", "low"::0.0, "high"::1.0, "shape"::[15], "dtype"::"float"],
-                "forager_1"::["type"::"Box", "low"::0.0, "high"::1.0, "shape"::[15], "dtype"::"float"]
-            ];
-        }
-    }
-}
-```
-
-During each simulation cycle, the model reads each agent's action from `next_actions`, updates its state and reward, sets `terminated` or `truncated` when appropriate, then calls `update_data` to publish the resulting maps. The package README provides a general model example; the sensor and reward calculations for a particular forager model must match its declared spaces.
-
-The bridge supports per-agent space definitions. The two foragers here use the same shapes, but the map entries can describe different spaces when a model requires them. Continue to [training multiple agents](ForagerRL_step14).
+`possible_agents` identifies every agent for which the model provides spaces; `agents` contains those currently active in the episode. Define both space maps with one entry per possible agent. Each descriptor must be supported by the package's Gymnasium space converter and must match the values the model sends and accepts. The [shipped controller](https://github.com/gama-platform/gama-pettingzoo/blob/8cf01c3228e7f430468ce8c9830a4951c0b2540e/examples/Prison%20Escape/controler.gaml) shows a complete model-specific example of their initialization and update. This species declaration describes the package interface; it is not a complete Forager simulation. The Forager bridge, scheduling and reward logic still need joint validation.

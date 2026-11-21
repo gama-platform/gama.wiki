@@ -1,20 +1,20 @@
 # 12. From one forager to multiple agents
 
-Part 2 exposes one GAMA forager through Gymnasium. This part uses the [GAMA-PettingZoo package](https://github.com/gama-platform/gama-pettingzoo) to expose several agents through PettingZoo's [Parallel API](https://pettingzoo.farama.org/api/parallel/). In a parallel environment, the policy receives observations for the active agents and supplies an action for each of them in the same step.
+Part 2 exposes one GAMA forager through Gymnasium. This part introduces the [GAMA-PettingZoo package](https://github.com/gama-platform/gama-pettingzoo) and PettingZoo's [Parallel API](https://pettingzoo.farama.org/api/parallel/), where a step accepts actions and returns observations, rewards and episode flags as mappings keyed by agent identifier.
 
-The GAMA-PettingZoo README describes a bridge species named `GamaMultiAgent`. It carries per-agent spaces, states, rewards, episode flags and actions in maps keyed by agent identifier. The next step shows the bridge fields and how the model registers agents.
+At package revision [`8cf01c3`](https://github.com/gama-platform/gama-pettingzoo/tree/8cf01c3228e7f430468ce8c9830a4951c0b2540e), the README documents a `GamaMultiAgent` interface, but the Python wrapper reads a `PetzAgent` and the shipped Prison Escape example uses that same `PetzAgent` interface. Their field names and result keys differ. The following steps describe the wrapper and shipped example; check the package sources for changes before adapting the interface to another model.
 
 ## Parallel interaction
 
-The Python interface follows the PettingZoo parallel step shape:
+The Python environment returns one entry per agent in each mapping:
 
 ```python
 observations, infos = env.reset()
 actions = {
-    agent_id: policy(observation)
+    agent_id: policy(agent_id, observation)
     for agent_id, observation in observations.items()
 }
 observations, rewards, terminations, truncations, infos = env.step(actions)
 ```
 
-This shows one parallel transition. Repeat it until the model's termination or truncation conditions end the episode, then close the environment. Observations, actions, rewards, terminations and truncations are mappings keyed by agent ID. Build each action mapping from the observations returned for the current step. Keep termination and truncation separate so the Python policy can distinguish an environment terminal state from a time limit. Continue to the [multi-agent GAML model](ForagerRL_step13).
+Build each action mapping from the observations returned by the current step. Keep termination and truncation separate: they represent different episode outcomes. This excerpt assumes that `env` is a configured `GamaParallelEnv` and `policy` returns an action accepted by that agent's action space; a policy can use the agent identifier to select agent-specific parameters. The next step shows the model-side fields used by the package wrapper.

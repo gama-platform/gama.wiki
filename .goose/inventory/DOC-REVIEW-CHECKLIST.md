@@ -132,11 +132,11 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 110 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step1.md` | page | 0 | 0 | 0 | - | partiel |
 | 111 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step10.md` | page | 0 | 0 | 0 | PPO loss marked as mathematical pseudocode; missing agent, buffer and constrained-action implementation remain explicit; training execution unverified. | partiel |
 | 112 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step11.md` | page | 0 | 0 | 0 | Evaluation dependencies identified as external to the page; Forager PPO execution unverified. | partiel |
-| 113 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step12.md` | page | 0 | 0 | 0 | - | partiel |
-| 114 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step13.md` | page | 0 | 0 | 0 | - | partiel |
-| 115 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step14.md` | page | 0 | 0 | 0 | - | partiel |
-| 116 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step15.md` | page | 0 | 0 | 0 | - | partiel |
-| 117 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step16.md` | page | 0 | 0 | 0 | - | partiel |
+| 113 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step12.md` | page | 0 | 0 | 0 | Parallel API example checked against wrapper; README and implementation mismatch disclosed. Forager execution remains unverified. | partiel |
+| 114 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step13.md` | page | 0 | 0 | 0 | PetzAgent fields and data keys checked against pinned wrapper and shipped controller; Forager bridge remains unverified. | partiel |
+| 115 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step14.md` | page | 0 | 0 | 0 | Constructor arguments, default port and ParallelEnv class checked against pinned package source; server/model connection not run. | partiel |
+| 116 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step15.md` | page | 0 | 0 | 0 | Evaluation example limited to wrapper return contract; model-specific lifecycle and Forager training remain unverified. | partiel |
+| 117 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step16.md` | page | 0 | 0 | 0 | Identifier configuration corrected to wrapper's possible_agents/agents distinction; ten-agent model not run. | partiel |
 | 118 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step2.md` | page | 0 | 0 | 0 | - | partiel |
 | 119 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step3.md` | page | 0 | 0 | 0 | - | partiel |
 | 120 | `Tutorials/Tutorials/ForagerRL/ForagerRL_step4.md` | page | 0 | 0 | 0 | - | partiel |

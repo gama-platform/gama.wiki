@@ -1,22 +1,22 @@
-# 14. Training with a parallel environment
+# 14. Connect a parallel environment
 
-Install the Python requirements listed by the current [GAMA-PettingZoo README](https://github.com/gama-platform/gama-pettingzoo). The README currently specifies Python 3.10–3.12 and shows GAMA's headless server on port `1001`.
+The GAMA-PettingZoo README lists its Python requirements and shows a GAMA socket server on port `1001`. Start the server with the command for your operating system, then configure the Python client to use the same host and port:
 
 ```sh
 gama-headless.bat -socket 1001
 ```
 
-On Linux or macOS, use `gama-headless.sh -socket 1001`. The package's Python environment must connect to that same host and port.
+On Linux or macOS, use `gama-headless.sh -socket 1001`. The `GamaParallelEnv` constructor defaults to port `6868`; when the server uses `1001`, pass that port explicitly as shown below. The package README lists Python 3.10–3.12; check its [pinned dependency information](https://github.com/gama-platform/gama-pettingzoo/blob/8cf01c3228e7f430468ce8c9830a4951c0b2540e/README.md) when setting up an environment.
 
-## Connect to GAMA
+## Create the environment
 
-`GamaParallelEnv` is the environment class provided by the package. Set the GAML model path, experiment name, server host and port:
+The constructor takes a GAML file path and experiment name. This example assumes that the model defines the `PetzAgent` interface from the previous step and that GAMA is listening on the selected socket:
 
 ```python
 from gama_pettingzoo.gama_parallel_env import GamaParallelEnv
 
 env = GamaParallelEnv(
-    gaml_experiment_path="path/to/forager_model.gaml",
+    gaml_experiment_path="path/to/model.gaml",
     gaml_experiment_name="main",
     gama_ip_address="localhost",
     gama_port=1001,
@@ -24,20 +24,14 @@ env = GamaParallelEnv(
 observations, infos = env.reset()
 ```
 
-The bridge returns observations keyed by agent ID. Build an action for every currently active agent, then submit the mapping in one call:
+Use the observations to build one action per active agent, then send them together in one `step` call:
 
 ```python
 actions = {
-    agent_id: policy(observation)
+    agent_id: policy(agent_id, observation)
     for agent_id, observation in observations.items()
 }
 observations, rewards, terminations, truncations, infos = env.step(actions)
 ```
 
-Repeat the interaction for each step of the episode, using the observations returned by the previous call to build the next action mapping. End the episode when the model reports termination or truncation for its agents, then close the environment.
-
-## Choose a learning policy
-
-The bridge accepts per-agent actions; it does not require a particular reinforcement-learning algorithm or network arrangement. A shared policy can be called once per observation, while independent policies can use the agent ID to select separate models. Parameter sharing is a learner design choice, and its performance depends on the model and training data.
-
-The PettingZoo [Parallel API](https://pettingzoo.farama.org/api/parallel/) describes the dictionary-based `reset` and `step` results. The package README links examples and defines the GAMA-side `GamaMultiAgent` contract. Continue to [evaluate a multi-agent policy](ForagerRL_step15).
+Repeat with the observations from each step and close the environment when finished. This uses the package's `ParallelEnv` interface; its README quick-start also shows `agent_iter()` and `last()`, which are methods of PettingZoo's AEC interaction pattern and do not match the `GamaParallelEnv` class. The wrapper's [implementation](https://github.com/gama-platform/gama-pettingzoo/blob/8cf01c3228e7f430468ce8c9830a4951c0b2540e/src/gama_pettingzoo/gama_parallel_env.py) defines the parallel `reset` and `step` results.
