@@ -88,7 +88,7 @@ A well-designed reward function is critical for learning. We use **reward shapin
 | **Get closer** | `+delta × 2.0` | Encourages approach. If agent moves 1.5 units closer → reward = +3.0 |
 | **Get farther** | `-delta × 2.0` | Penalizes moving away from food |
 | **Each step** | `-0.01` | Small living penalty to encourage speed |
-| **Wall friction** | `-1.00` | Penalty if agent bumps or rubs against a wall |
+| **Obstacle collision** | `-1.00` | Penalty when the proposed move intersects a configured obstacle |
 | **Timeout** | `-1.0` | Mild penalty for not finding food in 300 steps |
 
 ### `terminated` vs `truncated`
@@ -97,7 +97,7 @@ This is a Gymnasium convention:
 - **`terminated = true`**: The episode ended because of the environment logic (food found).
 - **`truncated = true`**: The episode ended because of a time limit (max steps).
 
-Python handles them identically (both trigger `env.reset()`), but they mean different things for logging.
+Both flags end the current episode, so the Python loop can reset after either. Keep them separate for logging and for learning algorithms that bootstrap value estimates at a time-limit truncation.
 
 ---
 
