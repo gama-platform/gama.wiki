@@ -161,7 +161,7 @@ Verdicts: `ok` (matches its use), `reshoot` (needs a current readable capture), 
 | resources/images/project/projects_simple.png | ok | Matches the documented content. |
 | resources/images/project/projects_moovhanoi.png | ok | The application title and global toolbar are cropped out; the project and display controls remain fully framed. |
 | resources/images/project/projects_comokit.png | ok | Matches the documented content. |
-| resources/images/project/HKA_visual.JPG | reshoot | The physical HoanKiemAir model matches the project description, but the photograph is visibly out of focus at native size; replace it with a sharp authorized project image. SHA-256: 14AC21D9DAA581109C977F7954DB15C01A794F86AD6F01E70AFE570E27628BEF. |
+| resources/images/project/HKA_visual.JPG | ok | This is the available photograph of the Hoan Kiem Air project; no replacement image is available. Retain the supplied image. SHA-256: 14AC21D9DAA581109C977F7954DB15C01A794F86AD6F01E70AFE570E27628BEF. |
 | resources/images/project/cityscope.png | ok | The photo clearly shows CityScope as a physical and digital urban-planning display; small overlay labels are not needed to understand the project description. SHA-256: 6F62303D186FE01784B704DE024F308AEE8367149EC495168E40F7339DDF7059. |
 | resources/images/installationAndLaunching/windows_high_dpi_properties.png | ok | Matches the documented content. |
 | resources/images/installationAndLaunching/windows_high_dpi_override.png | ok | Matches the documented content. |
