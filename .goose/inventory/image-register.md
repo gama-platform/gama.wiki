@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 338 |
-| images referenced by a page | 253 |
+| images on disk | 339 |
+| images referenced by a page | 254 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 7 |
+| SCREENSHOT NEEDED markers | 6 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 125 |
-| examined by a human or an agent | 260 |
+| examined by a human or an agent | 261 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -22,7 +22,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/graphicalEditor/diagram-snapshot-controls.png`  (G__GraphicalEditor.md:22)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
-- `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
 
@@ -147,6 +146,7 @@ nobody has looked at the picture yet.
 | `resources/images/definingGUIExperiment/layers_order.png` | 624x327 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md | The clean diagram clearly shows three overlapping layers and the order labels. SHA-256: 5FCD0AD51A92C363AE39E3AA24F8DCA3241BB256F2F729E9E9FB156E1A44D9A8. |
 | `resources/images/definingGUIExperiment/layers_size_position.png` | 433x427 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md | Clear diagram of layer position and extent. |
 | `resources/images/definingGUIExperiment/layers_transparency.png` | 311x269 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningDisplaysGeneralities.md | The clean diagram clearly demonstrates transparency where two layers overlap. SHA-256: 8846E5EA6F9C236A48B2A2CD7F0C4A9602E28DDD967B720536A0752E068AB05C. |
+| `resources/images/definingGUIExperiment/parameters_categories_current.png` | 680x290 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | GAMA 2026-11 local-alpha on Windows, light theme. The Parameters view shows all three declared controls in their two categories. Cropped from the native GAMA window to retain the top simulation controls and complete Parameters pane without the empty display area. SHA-256: 5E4261DE96D13C9E51C89C080822D5DD462180E6E734B0B7116FCC066B87CD59. |
 | `resources/images/definingGUIExperiment/parameters_possible_values.png` | 767x370 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md | Current GAMA 2026-11 parameter view shows the Palette choices open; both accepted values and the field label are readable. SHA-256: ED07423348E81890ED176A86A43EFB446AC02F31B98309F1C9438F57707F3EB5. |
 | `resources/images/definingGUIExperiment/user_command_inside_expe.png` | 758x320 | ok | Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningUserInteraction.md | Current Windows capture from the packaged GAMA 2026-11 application; experiment-level commands are visible as buttons in the Parameters view. |
 | `resources/images/developingGAMA/creatingareleaseofgama-local-release-done.png` | 1080x650 | ok | CreatingAReleaseOfGama.md | Eclipse 2026-03 with GAMA Developer Tools 2026-11. The complete GAMA Local Release success dialog and console show BUILD SUCCESS, completed packaging and the output location. The crop keeps the success controls and console text readable, with no personal path, outer display rim or operating-system frame. SHA-256: 8AD8E4B00A1DCA89AAD6C3959092877030CDC778C20BC6686255179AB752DC09. |
