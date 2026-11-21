@@ -19,11 +19,11 @@ Open QGIS Desktop and install the QuickOSM plugin from `Plugins > Manage and Ins
 
 ![QGIS Plugin Manager filtered to QuickOSM, with the plugin selected and its installation action available.](resources/images/manipulateOSMDatas/02_quickosm_plugin.png)
 
-To open a downloaded `.osm` file, use QuickOSM's **Open OSM file** tool in QGIS Processing. It can produce point, line, multiline and polygon layers; the exact contents depend on the data in the file. See the [QuickOSM Processing guide](https://quickosm.github.io/QuickOSM/user-guide/processing/) for the current tool description.
+In QuickOSM, choose **OSM File**, select a local `.osm` or `.pbf` file, then choose the geometry types and output destination. QuickOSM can expose point, line, multiline and multipolygon layers; the available features depend on the source file. See the [QuickOSM Processing guide](https://quickosm.github.io/QuickOSM/user-guide/processing/) for additional import and processing options.
+
+![QuickOSM's OSM File panel, with the local source field ready and the geometry types and output settings visible.](resources/images/manipulateOSMDatas/03_open_osm_file_current.png)
 
 Inspect the resulting layers and their attribute tables before preparing model inputs. This example uses building polygons, park polygons and roads. QGIS may expose the OSM data in separate point, line and polygon layers; use the layer whose geometry and tags match the features you need.
-
-<!-- SCREENSHOT NEEDED: resources/images/manipulateOSMDatas/03_open_osm_file_current.png — Show the QuickOSM Open OSM file tool in the QGIS Processing interface, with the input file and output options visible; keep the Processing panel or menu route open and remove personal paths. -->
 
 For this example, prepare separate building, park and road layers for the GAMA species. In the polygon layer's attribute table, select buildings with the expression `"building" IS NOT NULL`; it keeps any feature that has a `building` value. OSM uses different values for building types, so keep the original attribute values. See the [QGIS expression guide](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_vector/expression.html) for expression syntax.
 

@@ -6,14 +6,14 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | measure | value |
 |---|---|
 | pages read | 231 |
-| images on disk | 316 |
-| images referenced by a page | 231 |
+| images on disk | 317 |
+| images referenced by a page | 232 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 27 |
+| SCREENSHOT NEEDED markers | 26 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 125 |
-| examined by a human or an agent | 238 |
+| examined by a human or an agent | 239 |
 | still unchecked | 78 |
 
 ## SCREENSHOT NEEDED markers (work still to do)
@@ -40,7 +40,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
 - `Capture`  (Tutorials/Recipes/Comodel.md:107)
 - `Capture`  (Tutorials/Recipes/Comodel.md:125)
-- `resources/images/manipulateOSMDatas/03_open_osm_file_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:26)
 - `resources/images/manipulateOSMDatas/07_select_buildings_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:32)
 - `resources/images/manipulateOSMDatas/08_save_selected_features_current.png`  (Tutorials/Recipes/ManipulateOSMDatas.md:36)
 - `resources/images/developingGAMA/developingskills-new-skill-wizard.png`  (WikiOnly/DevelopingExtensions/DevelopingSkills.md:15)
@@ -291,6 +290,7 @@ nobody has looked at the picture yet.
 | `resources/images/manipulateBasicSpecies/torus.png` | 1177x782 | ok | Tutorials/LearnGAMLStepByStep/ManipulateBasicSpecies/GlobalSpecies.md | Clearly contrasts an agent crossing an edge with its reappearance on the opposite side. |
 | `resources/images/manipulateOSMDatas/01_get_openstreetmap.png` | 1869x1106 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | OpenStreetMap Export panel with a selected area in Lower Manhattan; the coordinates, complete ODbL notice and Export button remain legible with surrounding map context. Windows Firefox page content; browser chrome and side panel excluded. Native 1869x1106 crop, no added callout or background. SHA-256: 490FD2FB0306BF24584F9F1E569CEA170ECD78F55FDB03173CCFEC118939D979. |
 | `resources/images/manipulateOSMDatas/02_quickosm_plugin.png` | 887x741 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 4.2.3 Windows light Plugin Manager capture. The QuickOSM entry is selected after filtering; its current stable version and install action are readable. Native 887x741 dialog capture; no added callout or background. SHA-256: 949995DAB8F20385E0353900E9F3ACA1CCB0BA5307D68485322BC7E5EDB6ADCF. |
+| `resources/images/manipulateOSMDatas/03_open_osm_file_current.png` | 990x490 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QuickOSM OSM File panel showing the source field, geometry choices, output directory and format. Optional configuration and execution controls are outside this detail crop. Windows QGIS capture, native 990x490 crop. SHA-256: 3620123D1AD327E7B71FC9C3B232D585245A1FA662FF02A561629509D2E09A28. |
 | `resources/images/manipulateOSMDatas/06_check_existing_fields.png` | 1918x933 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | The attribute table and building field are legible at native size; its callout isolates the relevant column without obscuring values. SHA-256: FD6D6C7531C16814F455644DFB3E5089F64AFB92D71E3C58636DAEF847DB1D87. |
 | `resources/images/manipulateOSMDatas/09_field_calculator.png` | 1120x700 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 4.2.3 Windows light interface. The buildings layer, map and attribute table are shown together; tight outlines identify Toggle Editing and Open Field Calculator without covering either icon. Native 1120x700 crop. SHA-256: 96750CA8E97300CE99031E7F163C4716A12791AFE4319C2340BF7AA6C6904DCF. |
 | `resources/images/manipulateOSMDatas/10_creating_attribute_1.png` | 681x624 | ok | Tutorials/Recipes/ManipulateOSMDatas.md | QGIS 4.2.3 Windows light interface. The complete Field Calculator dialog shows a new text field named attrForGam with length 10. Native 681x624 dialog capture. SHA-256: 798C073AB3532A6EAC47F4C922C9AB7B26DF492F1DD3EA0B92849B0CBEDDB3E4. |
