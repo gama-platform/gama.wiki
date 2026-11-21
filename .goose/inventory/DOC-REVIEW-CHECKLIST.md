@@ -51,7 +51,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 30 | `References/PlatformDocumentation/InstallationAndLaunching/Troubleshooting.md` | page | 4 | 0 | 0 | - | partiel |
 | 31 | `References/PlatformDocumentation/InstallationAndLaunching/Updating.md` | page | 2 | 0 | 0 | release-matching site selection remains unverified because the current update-site index has no 2026-11 folder | partiel |
 | 32 | `References/PlatformDocumentation/PlatformAgent.md` | page | 0 | 0 | 0 | - | fait |
-| 33 | `References/PlatformDocumentation/Preferences.md` | page | 9 | 1 | 0 | macOS Settings route illustration pending | partiel |
+| 33 | `References/PlatformDocumentation/Preferences.md` | page | 9 | 0 | 0 | Current preference captures reviewed; platform-specific route documented in text | fait |
 | 34 | `References/PlatformDocumentation/RunningExperiments.md` | page | 0 | 0 | 0 | - | fait |
 | 35 | `References/PlatformDocumentation/RunningExperiments/BatchSpecific.md` | page | 4 | 0 | 0 | - | fait |
 | 36 | `References/PlatformDocumentation/RunningExperiments/Displays.md` | page | 4 | 0 | 0 | - | fait |
@@ -113,7 +113,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 91 | `Tutorials/Recipes/GamAnalyzer.md` | page | 0 | 0 | 0 | - | fait |
 | 92 | `Tutorials/Recipes/ManipulateDates.md` | page | 0 | 0 | 0 | - | fait |
 | 93 | `Tutorials/Recipes/ManipulateLight.md` | page | 7 | 0 | 0 | - | fait |
-| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 11 | 3 | 0 | OpenStreetMap Export, QGIS and final GAMA illustrations pending refresh | partiel |
+| 94 | `Tutorials/Recipes/ManipulateOSMDatas.md` | page | 14 | 0 | 0 | OpenStreetMap, QGIS workflow and final GAMA result illustrations reviewed and current | fait |
 | 95 | `Tutorials/Recipes/Using-BEN-simple-bdi.md` | page | 1 | 0 | 0 | - | partiel |
 | 96 | `Tutorials/Recipes/UsingDatabase.md` | page | 0 | 0 | 0 | SQLSkill and AgentDB signatures, lifecycle, SQLite paths, and PostGIS/MySQL query-to-agent examples checked against Java and shipped models; PostgreSQL map example uses current GAML `::` pair syntax. SQLite runtime execution remains unverified. | partiel |
 | 97 | `Tutorials/Recipes/UsingDataframes.md` | page | 0 | 0 | 0 | - | fait |
@@ -208,7 +208,7 @@ Cette checklist suit l’état des pages du wiki et les points restant à traite
 | 185 | `WikiOnly/WritingModels.md` | page | 0 | 0 | 0 | - | fait |
 | | **Community** | | | | | | |
 | 186 | `Community/Contribute.md` | page | 0 | 0 | 0 | - | fait |
-| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | Replace the out-of-focus HoanKiemAir project photo with a sharp authorized image; CityScope remains clear as a project illustration despite small secondary labels; publication links have no known dead targets, with some publisher/legacy sites restricted or unverified | partiel |
+| 187 | `Community/Projects.md` | page | 9 | 0 | 0 | The available HoanKiemAir project photo is retained; no replacement image is available. CityScope remains clear as a project illustration despite small secondary labels; publication links have no known dead targets, with some publisher/legacy sites restricted or unverified | partiel |
 | 188 | `Community/TrainingSession.md` | page | 3 | 0 | 0 | Historical photos have manual verdicts; Tam Dao source links return 403 to automated checks and remain unverified, not confirmed dead | partiel |
 | | **racine** | | | | | | |
 | 189 | `AGENTS.md` | interne | 0 | 0 | 0 | - | hors périmètre |

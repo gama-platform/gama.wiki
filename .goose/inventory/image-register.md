@@ -10,7 +10,7 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 | images referenced by a page | 235 |
 | referenced but absent | 0 |
 | on disk, referenced by nothing | 85 |
-| SCREENSHOT NEEDED markers | 24 |
+| SCREENSHOT NEEDED markers | 23 |
 | hotlinked from another site (forbidden) | 0 |
 | flagged FOREIGN/STALE by oscheck or a verdict | 124 |
 | examined by a human or an agent | 242 |
@@ -34,7 +34,6 @@ never edit this file by hand, edit `.goose/inventory/image-verdicts.md` instead.
 - `resources/images/developingGAMA/installingdevversion-install-core-options.png`  (InstallingDevVersion.md:127)
 - `resources/images/developingGAMA/installingdevversion-configure-launches.png`  (InstallingDevVersion.md:162)
 - `resources/images/developingGAMA/java-api-search-gaml-keyword.png`  (Introduction-To-Gama-Java-API.md:176)
-- `resources/images/preferences/pref_macos_settings_menu.png`  (References/PlatformDocumentation/Preferences.md:13)
 - `Capture`  (References/PlatformDocumentation/EditingModels/GamlEditorGeneralities.md:106)
 - `Save`  (References/PlatformDocumentation/EditingModels/ValidationOfModels.md:25)
 - `Capture`  (Tutorials/LearnGAMLStepByStep/DefiningGUIExperiment/DefiningParameters.md:53)
