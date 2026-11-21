@@ -75,13 +75,13 @@
 * **if**
   * [else](#else), 
 * **output**
-  * [display](#display), [inspect](#inspect), [layout](#layout), [monitor](#monitor), 
+  * [display](#display), [inspect](#inspect), [layout](#layout), [let](#let), [monitor](#monitor), 
 * **overlay**
   * [ui_button](#ui_button), 
 * **parallel_bdi**
   * [coping](#coping), [rule](#rule), 
 * **permanent**
-  * [display](#display), [inspect](#inspect), [monitor](#monitor), 
+  * [display](#display), [inspect](#inspect), [let](#let), [monitor](#monitor), 
 * **probabilistic_tasks**
   * [task](#task), 
 * **rules**
@@ -100,6 +100,14 @@
   * [assert](#assert), 
 * **try**
   * [catch](#catch), 
+* **ui_button**
+  * [action](#action), 
+* **ui_radio**
+  * [action](#action), 
+* **ui_slider**
+  * [action](#action), 
+* **ui_switch**
+  * [action](#action), 
 * **user_command**
   * [user_input](#user_input), 
 * **user_first**
@@ -255,7 +263,7 @@ species children parent: parent_species {
 #### Embedments
 
 * The `action` statement is of type: **Sequence of statements or action**
-* The `action` statement can be embedded into: Species, Experiment, Model, Class, 
+* The `action` statement can be embedded into: ui_button, ui_switch, ui_slider, ui_radio, Species, Experiment, Model, Class, 
 * The `action` statement embeds statements: [assert](#assert),  [return](#return),  
 
 ----
@@ -416,8 +424,8 @@ display Segregation {
 
 * `aggregation` (a label), takes values in: {min, max}: the agregation method
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
-* `maximize` (float): the value the algorithm tries to maximize
-* `minimize` (float): the value the algorithm tries to minimize
+* `maximize` (float): the fitness expression to maximize, evaluated in each completed simulation
+* `minimize` (float): the fitness expression to minimize, evaluated in each completed simulation
 * `nb_iter_cst_temp` (int): number of iterations per level of temperature
 * `temp_decrease` (float): temperature decrease coefficient. At each iteration, the current temperature is multiplied by this coefficient.
 * `temp_end` (float): final temperature
@@ -425,7 +433,7 @@ display Segregation {
  	
 #### Definition
 
-This algorithm is an implementation of the Simulated Annealing algorithm. See the wikipedia article and [batch161 the batch dedicated page].
+This algorithm is an implementation of the Simulated Annealing algorithm. See the wikipedia article and [batch161 the batch dedicated page]. Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -625,7 +633,7 @@ assert 'abc' is string warning: true
 * `console` (bool): Whether to display the minimum, maximum, and average durations in the console (default: true). Setting this to false does not disable timing or collection through returns:, and does not suppress output written by statements inside the block
 * `end` (string): The string appended to the summary. By default, a platform-specific newline is appended
 * `repeat` (int): The number of executions of the block (default: 1). Must be strictly positive; zero or a negative value raises a runtime error. Each execution is timed separately
-* `returns` (a new identifier): Declares a new temporary list<float> variable containing one duration in milliseconds per execution, in execution order. It is available after the benchmark in the enclosing scope; do not predeclare it. The list has repeat elements (one by default), and its entries can be indexed directly without a cast 
+* `returns` (a new identifier): An existing compatible variable or a new temporary list<float> variable receiving one duration in milliseconds per execution, in execution order. The list has repeat elements (one by default), and its entries can be indexed directly without a cast 
  	
 #### Definition
 
@@ -666,7 +674,7 @@ write "Average duration: " + mean(durations) + " ms";
 ### betad 
 #### Facets 
   
-* **`outputs`** (list): The list of output variables to analyse  
+* **`outputs`** (list): The list of output variables to analyse. Names refer to variables of each completed simulation  
 * **`report`** (string): The path to the file where the Betad report will be written  
 * **`sampling`** (an identifier): The SAMPLING method to build parameters sets that must be factorial based to some extends - available are: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
 * `bootstrap` (int): The number of time each parameter value is boostraped (or resampled in another context)
@@ -675,7 +683,7 @@ write "Average duration: " + mean(durations) + " ms";
  	
 #### Definition
 
-This algorithm runs an exploration with a given SAMPLING to compute BetadKu - see doi: 10.1007/s10588-021-09358-5
+This algorithm runs an exploration with a given SAMPLING to compute BetadKu - see doi: 10.1007/s10588-021-09358-5 Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -763,7 +771,7 @@ See: [inspect](#inspect)
   
 * **`target`** (any type in [agent, container]), (omissible) : an expression that is evaluated as an agent or a list of the agent to be captured
 * `as` (species): the species that the captured agent(s) will become, this is a micro-species of the calling agent's species
-* `returns` (a new identifier): a list of the newly captured agent(s) 
+* `returns` (a new identifier): an existing compatible variable or a new temporary variable receiving the list of newly captured agent(s) 
  	
 #### Definition
 
@@ -874,7 +882,7 @@ Allows to define a category of parameters that will serve to group parameters in
 * `flat` (bool): Whether or not to draw 'flat' histograms. Defaut value is true
 * `gap` (float): minimum gap between bars (in proportion)
 * `include_init` (bool): Whether or not to record the chart data during initialization. The default value is true
-* `kind` (an identifier), takes values in: {xy, scatter, histogram, series, pie, radar, heatmap, box_whisker}: the kind of chart. To choose among histogram, scatter, series, xy, pie, radar, heatmap or box_whisker. The difference between series and xy is that the former adds an implicit x-axis that refers to the numbers of cycles, while the latter considers the first declaration of data to be its x-axis.
+* `kind` (an identifier), takes values in: {xy, scatter, histogram, series, pie, radar, heatmap, box_whisker}: the kind of chart. To choose among histogram, scatter, series, xy, pie, radar, heatmap or box_whisker. The difference between series and xy is that the former adds an implicit x-axis that refers to the numbers of cycles, while the latter considers the first declaration of data to be its x-axis. Legacy `type:` is accepted with a deprecation warning.
 * `label_background_color` (rgb): Color of the label background (for Pie chart)
 * `label_font` (any type in [string, font]): Label font face. Either the name of a font face or a font
 * `label_text_color` (rgb): Color of the label text (for Pie chart)
@@ -929,7 +937,7 @@ Allows to define a category of parameters that will serve to group parameters in
 
 ``` 
 display chart_display { 
-   chart "chart name" type: series [additional options] { 
+   chart "chart name" kind: series [additional options] { 
       [Set of data, datalists statements] 
    } 
 }
@@ -939,7 +947,7 @@ display chart_display {
 * The body of a chart is re-evaluated at every step, so data can be declared conditionally, in loops, or with dynamic legends. In the following series chart, 'Instant' appears at cycle 2 and the series 'Even cycles' is frozen during odd cycles:
 
 ``` 
-chart "dynamic" type: series { 
+chart "dynamic" kind: series { 
    if (cycle > 1) { data "Instant" value: cycle; } 
    if (even(cycle)) { data "Even cycles" value: 2 * cycle; } 
    loop i from: 1 to: nb_groups { data "group " + i value: i * cycle; } 
@@ -1118,12 +1126,12 @@ coping emotion: new_emotion("fear") when: flip(0.5) new_desire: new_predicate("t
 * `species` (any type in [species, agent]), (omissible) : the species of the agents to be created. In the case of simulations, the name 'simulation', which represents the current instance of simulation, can also be used as a proxy to their species
 * `from` (any type): a geometry, a container of geometries, a string (the path of a file), a file (shapefile, a .csv, a .asc or a OSM file), or a dataframe such as one returned by a database query. For a dataframe, initialization arguments name columns, rather than providing attribute values.
 * `number` (int): the number of agents to create
-* `returns` (a new identifier): a new temporary variable name containing the list of created agents (a list, even if only one agent has been created). A species name or an expression of type species<agent_type> both produce a list<agent_type>.
+* `returns` (a new identifier): an existing compatible variable or a new temporary variable name receiving the list of created agents (a list, even if only one agent has been created). A species name or an expression of type species<agent_type> both produce a list<agent_type>.
 * `with` (map): an expression that evaluates to a map, for each pair the key is a species attribute and the value the assigned value 
  	
 #### Definition
 
-Allows an agent to create one or more agents of a given `species`. Agents can be created with explicit initial attribute values, from a file (shapefile, .csv, .asc, OSM), from a set of geometries, or from a database query result. When the species is known at compile time, the preferred form is the functional notation `species_name(attribute: value, ...)` rather than the `create` statement with a `with:` facet. An experiment declared by an imported comodel can also be created inside an experiment of the model that imports it. This creates an experiment agent in the host experiment's comodel population and immediately initializes that agent and its initial simulation, using the host simulation's topology. The child is not a second top-level GAMA experiment: it does not replace the current experiment or launch an independent GAMA run. This permission applies only to experiments declared by a model directly imported by the host model; it does not grant access to experiments in unrelated models.
+Allows an agent to create one or more agents of a given `species`. Agents can be created with explicit initial attribute values, from a file (shapefile, .csv, .asc, OSM), from a set of geometries, or from a database query result. When the species is known at compile time, the preferred form is the functional notation `species_name(attribute: value, ...)` rather than the `create` statement with a `with:` facet. From an experiment, agents belonging to a simulation must be created in an explicit simulation context, for example `ask simulation { create a_species; }`. Select a particular simulation if needed and ensure it exists. Known invalid creation is rejected during compilation; dynamic population access can fail at runtime. An experiment declared by an imported comodel can also be created inside an experiment of the model that imports it. This creates an experiment agent in the host experiment's comodel population and immediately initializes that agent and its initial simulation, using the host simulation's topology. The child is not a second top-level GAMA experiment: it does not replace the current experiment or launch an independent GAMA run. This permission applies only to experiments declared by a model directly imported by the host model; it does not grant access to experiments in unrelated models.
 
 #### Usages
 
@@ -1179,7 +1187,7 @@ create species(self) number: rnd(4) returns: children {
 ```
 
 
-* Creating an experiment defined by an imported comodel from the host experiment's `init`. The alias identifies the imported model, and `Simple` is the experiment declared in that model. `returns:` holds a list of created experiment agents (also a list when there is only one); use that reference to interact with them. Creation registers the child with the current experiment and immediately initializes its agent, initial simulation, and outputs. The child is not a separately loaded top-level experiment, and this does not allow creating an experiment from an unrelated model.
+* Creating an experiment defined by an imported comodel from the host experiment's `init`. The alias identifies the imported model, and `Simple` is the experiment declared in that model. Creation arguments such as `create exploration.Simple (preyinit: 20);` can initialize experiment attributes or model globals; globals are forwarded before the child simulation initializes. The optional creation block runs in the experiment's context before its simulation exists: access simulation populations only after `create` returns. `returns:` holds a list of created experiment agents (also a list when there is only one); use that reference to interact with them. Creation registers the child with the current experiment and immediately initializes its agent, initial simulation, and outputs. The child is not a separately loaded top-level experiment, and this does not allow creating an experiment from an unrelated model.
 
 ``` 
 model batchtests
@@ -1318,7 +1326,7 @@ Used in a switch match structure, the block prefixed by default is executed only
 * `matrix` (matrix): the diffusion matrix ("kernel" or "filter" in image processing). Can have any size, as long as dimensions are odd values.
 * `method` (an identifier), takes values in: {convolution, dot_product}: the diffusion method. One of 'convolution' or 'dot_product'
 * `min` (float): if a value is smaller than this value, it will not be diffused. By default, this value is equal to 0.0. This value cannot be smaller than 0.
-* `propagation` (a label), takes values in: {diffusion, gradient}: represents both the way the signal is propagated and the way to treat multiple propagation of the same signal occurring at once from different places. If propagation equals 'diffusion', the intensity of a signal is shared between its neighbors with respect to 'proportion', 'variation' and the number of neighbors of the environment places (4, 6 or 8). I.e., for a given signal S propagated from place P, the value transmitted to its N neighbors is : S' = (S / N / proportion) - variation. The intensity of S is then diminished by S `*` proportion on P. In a diffusion, the different signals of the same name see their intensities added to each other on each place. If propagation equals 'gradient', the original intensity is not modified, and each neighbors receives the intensity : S / proportion - variation. If multiple propagation occur at once, only the maximum intensity is kept on each place. If 'propagation' is not defined, it is assumed that it is equal to 'diffusion'.
+* `propagation` (a label), takes values in: {diffusion, gradient}: represents both the way the signal is propagated and the way to treat multiple propagation of the same signal occurring at once from different places. If propagation equals 'diffusion', the intensity of a signal is shared between its neighbors with respect to 'proportion', 'variation' and the number of neighbors of the environment places (4, 6 or 8). I.e., for a given signal S propagated from place P, the value transmitted to its N neighbors is : S' = (S / N / proportion) - variation. The intensity of S is then diminished by S `*` proportion on P. In a diffusion, the different signals of the same name see their intensities added to each other on each place. If propagation equals 'gradient', the original intensity is not modified, and each neighbors receives the intensity : S / proportion - variation. If multiple propagation occur at once, only the maximum intensity is kept on each place. If 'propagation' is not defined, it is assumed that it is equal to 'diffusion'. 'propagation' can also be combined with 'matrix:': with 'gradient', the new value of each cell is the maximum, over the cells covered by the matrix (including itself), of their value multiplied by the corresponding coefficient of the matrix. This allows to define irregular (non-isotropic) gradients.
 * `proportion` (float): a diffusion rate
 * `radius` (int): a diffusion radius (in number of cells from the center)
 * `variation` (float): an absolute value to decrease at each neighbors 
@@ -1341,6 +1349,14 @@ diffuse var: phero on: cells matrix: math_diff;
 
 ``` 
 diffuse var: phero on: cells matrix: math_diff mask: mymask;
+```
+
+
+* A custom matrix can also be used with a gradient propagation, for instance to build an irregular gradient:
+
+``` 
+matrix<float> mat_grad <- matrix([[2/4,3/4,3/4],[1/4,1,1],[2/4,3/4,3/4]]); 
+diffuse var: phero on: cells matrix: mat_grad propagation: gradient;
 ```
 
 
@@ -1379,16 +1395,16 @@ diffuse var: phero on: cells proportion: 1/9 radius: 1;
 * `map_order` (bool): In OpenGL displays, draw world layers and drawings in traversal order instead of using 3D depth. Intended for flat maps: later drawings cover earlier drawings regardless of elevation. Overrides the OpenGL map-order preference; defaults to that preference, initially false.
 * `parent` (an identifier): Declares that this display inherits its layers and attributes from the parent display named as the argument. Expects the identifier of the parent display or a string if the name of the parent contains spaces
 * `refresh` (bool): Indicates the condition under which this output should be refreshed (default is true)
+* `renderer` (an identifier): Selects the rendering subsystem, e.g. Java2D for planar models or OpenGL for 3D models. Defaults to the renderer configured in preferences. Legacy `type:` is accepted with a deprecation warning.
 * `title` (string): the title of the display, which will be shown in the UI. If not specified, the identifier of the display will be used
 * `toolbar` (any type in [bool, rgb]): Indicates whether the top toolbar of the display view should be initially visible or not. If a color is passed, then the background of the toolbar takes this color
-* `type` (an identifier): Allows to use either Java2D (for planar models) or OpenGL (for 3D models) as the rendering subsystem
 * `virtual` (bool): Declaring a display as virtual makes it invisible on screen, and only usable for display inheritance
 * `z_far` (float): Set the distances to the far depth clipping planes. Must be positive.
 * `z_near` (float): Set the distances to the near depth clipping planes. Must be positive. To preserve depth-buffer precision, values smaller than z_far / 100000 are raised to that limit. 
  	
 #### Definition
 
-A display refers to an independent and mobile part of the interface that can display species, images, texts or charts.
+A display refers to an independent and mobile part of the interface that can display species, images, texts or charts. Declare persistent presentation variables in the enclosing output or permanent block, not directly inside the display. These locals are available in display facets, layers and inline handlers, including remote callbacks. Ordinary temporary declarations inside graphics blocks and event handlers retain their execution lifetime.
 
 #### Usages
 
@@ -1402,7 +1418,7 @@ display my_display [additional options] { ... }
 * Each display can include different layers (like in a GIS).
 
 ``` 
-display gridWithElevationTriangulated type: opengl { 
+display gridWithElevationTriangulated renderer: opengl { 
 	grid cell elevation: true triangulation: true; 
 	species people aspect: base; 
 }
@@ -1848,12 +1864,12 @@ error 'This is an error raised by ' + self;
 #### Facets 
   
 * **`trigger`** (string), (omissible) : The trigger: #key_listener or #mouse_listener for generic input; a mouse-event constant, a keyboard-event constant, a single character, or an explicit keyboard combination such as 'ctrl+shift+a', 'alt+arrow_up', #ctrl + 'a', or #cmd + '+' + #enter. Keyboard constants include #arrow_down, #arrow_up, #arrow_left, #arrow_right, #escape, #tab, #enter, #page_up, #page_down, #ctrl, #cmd, #shift and #alt. Mouse constants include #mouse_up, #mouse_down, #mouse_click, #mouse_move, #mouse_exit, #mouse_enter, #mouse_menu and #mouse_drag.
-* `action` (26): The identifier of the action to be executed in the context of the simulation. This action needs to be defined in 'global' or in the current experiment, without any arguments. The location of the mouse in the world can be retrieved in this action with the pseudo-constant #user_location
-* `device` (string): The device used to generate events. Defaults to 'default', which encompasses keyboard and mouse 
+* `action` (26): An action without arguments, defined in the owner selected by output of: simulation (default) or output of: experiment (also spelled permanent). It executes on that output's owner. Use #user_location for the originating display's mouse position.
+* `device` (string): The device used to generate events. Defaults to 'default', which encompasses keyboard and mouse. Legacy `type:` is accepted with a deprecation warning. 
  	
 #### Definition
 
-`event` allows to interact with the simulation by capturing mouse or key events and doing an action. The name of this action can be defined with the 'action:' facet, in which case the action needs to be defined in 'global' or in the current experiment, without any arguments. The location of the mouse in the world can be retrieved in this action with the pseudo-constant #user_location. The statements to execute can also be defined in the block at the end of this statement, in which case they will be executed in the context of the experiment. Use `event #key_listener` to observe each key press reaching the focused display. Inside its block or called actions, #key_pressed is the produced character (a literal space for the space bar), a named key such as #enter or #arrow_up, or `key_<native code>` for an unrecognized key. Character case follows the input; when a modifier produces a control character, the unmodified key is used. Function keys are named f1, f2, etc. Pressing a modifier can generate its own event, and holding a key can generate repeated events. Use `event #mouse_listener` to observe mouse input. #mouse_action is one of #mouse_down, #mouse_up, #mouse_click, #mouse_move, #mouse_drag, #mouse_enter, #mouse_exit or #mouse_menu. #mouse_button is 'left', 'middle', 'right', 'button_N' for another button, or 'none' when no button is associated. A drag reports the first pressed button known to the backend; a menu can report 'none'. A click follows its press and release; click detection and menu delivery depend on the platform. These three input values belong only to the current generic-listener callback, including actions it calls and nested ask blocks; outside the corresponding listener they are empty strings, not the last input. During a mouse listener, #user_location and #user_location_in_display are snapshots for the originating display. Store values in a model variable if they are needed later. Event callbacks are scheduled on the simulation thread between simulation steps; they do not block the display thread. Mouse events retain the position at which they were received, even if execution is delayed. When there is no simulation, callbacks are scheduled on the experiment instead. Consecutive specific #mouse_move or #mouse_drag events for the same layer may be coalesced to the latest position, normally at most once every 33 milliseconds; an intervening event flushes the pending position first. Other events are not coalesced; #mouse_listener continues to observe every supported mouse event. Generic listeners observe rather than consume input: existing specific event layers, display navigation and contextual menus continue to operate. Mouse movement and drag callbacks can be frequent. Mouse wheel and key-release events are not included. Keyboard and mouse events intercepted by the operating system or workbench may never reach the display. Keyboard combinations can be written as strings, e.g. 'ctrl+shift+a', 'alt+arrow_up' or 'cmd+enter'. Modifiers (ctrl, shift, alt, cmd) are case-insensitive and must match exactly; modifier order does not matter. For example, 'ctrl+a' does not match CTRL+SHIFT+A; declare 'ctrl+shift+a' for that combination. Existing constants retain their values: #ctrl + 'a' evaluates to 'ctrla', a supported compact spelling of 'ctrl+a'. Likewise #ctrl + #shift + 'a' means 'ctrl+shift+a'. Explicit separators such as #ctrl + '+a' or #alt + '+' + #arrow_up are recommended for readability. The aliases control, command, meta, win and windows are accepted; cmd/win denotes the Command key on macOS and the Windows/Meta key elsewhere, not CTRL. Letters in combinations are case-insensitive; use shift explicitly for shifted letters. Use 'space' for the space key and 'ctrl++' for CTRL with plus. Punctuation follows the character produced by the keyboard layout; include shift in the declaration if producing that character requires it (e.g. 'ctrl+shift++'). The final key can be a single character, space, arrow_up, arrow_down, arrow_left, arrow_right, escape, tab, enter, page_up or page_down. A combination requires at least one modifier and one non-modifier key; duplicate modifiers, unknown keys and mouse-event combinations are errors. Combinations run on key press (including auto-repeat) alongside existing single-key events and built-in shortcuts, without overriding them. Click the display to give it keyboard focus. No key-release event is introduced; holding a key may repeatedly execute its block. Standalone #ctrl, #cmd, #shift and #alt events retain their existing behavior; adding combination events does not change legacy character or special-key dispatch. Shortcuts intercepted by the operating system or workbench may not reach the display. On Windows, CTRL-based events receive an additional warning about conflicts with OpenGL camera interaction. OpenGL camera controls use CMD only on macOS and CTRL only on Windows/Linux; macOS CTRL is not a camera modifier. CTRL-click on macOS retains its contextual-menu behavior. An action defined in 'global' must be called on the simulation from this block (e.g. `ask simulation { do myAction(); }`).
+`event` allows interaction through mouse or key events. Event blocks and named actions execute in the context selected by output of: simulation (the default) or output of: experiment (also spelled permanent). A named action must be defined in that context and accept no arguments. The location of the mouse in the world can be retrieved with #user_location. Use an explicit 'ask experiment' block inside a simulation event to access experiment-only members. Use `event #key_listener` to observe each key press reaching the focused display. Inside its block or called actions, #key_pressed is the produced character (a literal space for the space bar), a named key such as #enter or #arrow_up, or `key_<native code>` for an unrecognized key. Character case follows the input; when a modifier produces a control character, the unmodified key is used. Function keys are named f1, f2, etc. Pressing a modifier can generate its own event, and holding a key can generate repeated events. Use `event #mouse_listener` to observe mouse input. #mouse_action is one of #mouse_down, #mouse_up, #mouse_click, #mouse_move, #mouse_drag, #mouse_enter, #mouse_exit or #mouse_menu. #mouse_button is 'left', 'middle', 'right', 'button_N' for another button, or 'none' when no button is associated. A drag reports the first pressed button known to the backend; a menu can report 'none'. A click follows its press and release; click detection and menu delivery depend on the platform. These three input values belong only to the current generic-listener callback, including actions it calls and nested ask blocks; outside the corresponding listener they are empty strings, not the last input. During a mouse listener, #user_location and #user_location_in_display are snapshots for the originating display. Store values in a model variable if they are needed later. Simulation output callbacks are scheduled on the owning simulation thread between steps; experiment output callbacks use the experiment thread even when simulations exist. They do not block the display thread. Mouse events retain the position at which they were received, even if execution is delayed. Consecutive specific #mouse_move or #mouse_drag events for the same layer may be coalesced to the latest position, normally at most once every 33 milliseconds; an intervening event flushes the pending position first. Other events are not coalesced; #mouse_listener continues to observe every supported mouse event. Generic listeners observe rather than consume input: existing specific event layers, display navigation and contextual menus continue to operate. Mouse movement and drag callbacks can be frequent. Mouse wheel and key-release events are not included. Keyboard and mouse events intercepted by the operating system or workbench may never reach the display. Keyboard combinations can be written as strings, e.g. 'ctrl+shift+a', 'alt+arrow_up' or 'cmd+enter'. Modifiers (ctrl, shift, alt, cmd) are case-insensitive and must match exactly; modifier order does not matter. For example, 'ctrl+a' does not match CTRL+SHIFT+A; declare 'ctrl+shift+a' for that combination. Existing constants retain their values: #ctrl + 'a' evaluates to 'ctrla', a supported compact spelling of 'ctrl+a'. Likewise #ctrl + #shift + 'a' means 'ctrl+shift+a'. Explicit separators such as #ctrl + '+a' or #alt + '+' + #arrow_up are recommended for readability. The aliases control, command, meta, win and windows are accepted; cmd/win denotes the Command key on macOS and the Windows/Meta key elsewhere, not CTRL. Letters in combinations are case-insensitive; use shift explicitly for shifted letters. Use 'space' for the space key and 'ctrl++' for CTRL with plus. Punctuation follows the character produced by the keyboard layout; include shift in the declaration if producing that character requires it (e.g. 'ctrl+shift++'). The final key can be a single character, space, arrow_up, arrow_down, arrow_left, arrow_right, escape, tab, enter, page_up or page_down. A combination requires at least one modifier and one non-modifier key; duplicate modifiers, unknown keys and mouse-event combinations are errors. Combinations run on key press (including auto-repeat) alongside existing single-key events and built-in shortcuts, without overriding them. Click the display to give it keyboard focus. No key-release event is introduced; holding a key may repeatedly execute its block. Standalone #ctrl, #cmd, #shift and #alt events retain their existing behavior; adding combination events does not change legacy character or special-key dispatch. Shortcuts intercepted by the operating system or workbench may not reach the display. On Windows, CTRL-based events receive an additional warning about conflicts with OpenGL camera interaction. OpenGL camera controls use CMD only on macOS and CTRL only on Windows/Linux; macOS CTRL is not a camera modifier. CTRL-click on macOS retains its contextual-menu behavior. From an experiment output, calling an action defined in global requires an explicit simulation target (e.g. `ask simulation { do myAction(); }`).
 
 #### Usages
 
@@ -1886,7 +1902,7 @@ event #mouse_listener {
 ```
 
 
-* Keyboard combinations use one or more modifiers and a final key. These forms can be used inside a display; event blocks execute in the experiment context:
+* Keyboard combinations use one or more modifiers and a final key. These forms can be used inside a display; event blocks execute on the output's owner:
 
 ``` 
 event 'ctrl+shift+a' { write 'CTRL+SHIFT+A'; } 
@@ -1912,7 +1928,7 @@ global {
    } 
 } 
  
-experiment Simple type:gui { 
+experiment Simple mode:gui { 
    display my_display { 
       event #mouse_up action: myAction; 
    } 
@@ -1974,18 +1990,19 @@ state s_init initial: true {
 ### experiment 
 #### Facets 
   
-* **`name`** (a label), (omissible) : identifier of the experiment  
-* **`type`** (a label): The type of the experiment: `gui`, `batch`, `test`, etc.
+* **`name`** (a label), (omissible) : identifier of the experiment
+* `actions_context` (a label), takes values in: {experiment, simulation}: The execution context of actions declared directly in this experiment: experiment (the default), or its current simulation. Simulation-context actions remain callable on the experiment and fail if it has no current simulation.
 * `autorun` (bool): Whether this experiment should be run automatically when launched (false by default)
 * `benchmark` (bool): If true, make GAMA record the number of invocations and running time of the statements and operators of the simulations launched in this experiment. The results are automatically saved in a csv file in a folder called 'benchmarks' when the experiment is closed
 * `group_parameter_sets` (bool): For batch experiments, whether to group simulations from different parameter sets for evaluation (true by default, including in headless mode). Evaluated once when evaluation starts. false processes one parameter set at a time. Grouping changes when experiment behaviors and outputs are stepped and may change optimization behavior. The parallel facet independently limits the number of concurrent simulations.
 * `keep_seed` (bool): Allows to keep the same seed between simulations. Mainly useful for batch experiments
 * `keep_simulations` (bool): In the case of a batch experiment, specifies whether or not the simulations should be kept in memory for further analysis or immediately discarded with only their fitness kept in memory
+* `mode` (a label): The mode of the experiment: `gui` (default), `batch`, `test`, etc. Legacy `type:` is accepted with a deprecation warning.
 * `parallel` (any type in [bool, int]): Controls how many simulations of this experiment can step concurrently. If omitted or false, simulations run sequentially. true uses the configured thread count; a positive integer sets the maximum number of concurrent simulations. Headless non-batch experiments remain sequential.
 * `parent` (an identifier): the parent experiment (in case of inheritance between experiments)
-* `record` (bool): Cannot be used in batch experiments. Whether the simulations run by this experiment are recorded so that they be run backward. Boolean expression expected, which will be evaluated by simulations at each cycle, so that the recording can occur based on specific conditions (for instance 'every(10#cycles)'). A value of 'true' will record each step.
+* `record` (bool): Cannot be used in batch experiments. Whether the simulations run by this experiment are recorded so that they can be run backward. The boolean expression is compiled in the model context and evaluated separately in each simulation when recording is considered (for example 'every(10#cycles)'). Use experiment.attribute for experiment state. A value of 'true' records each step.
 * `repeat` (int): In the case of a batch experiment, expresses hom many times the simulations must be repeated
-* `until` (bool): In the case of a batch experiment, an expression that will be evaluated to know when a simulation should be terminated
+* `until` (bool): In a batch experiment, an expression compiled in the model context and evaluated in each simulation to determine when it should be terminated. Use experiment.attribute to access experiment state explicitly.
 * `virtual` (bool): Whether the experiment is virtual (cannot be instantiated, but only used as a parent, false by default) 
  	
 #### Definition
@@ -2015,7 +2032,7 @@ Declaration of a particular type of agent that can manage simulations. If the ex
 * `iterations` (int): The number of iteration for orthogonal SAMPLING, 5 by default
 * `levels` (int): The number of levels for morris SAMPLING, 4 by default
 * `outer_iter` (int): The number of outer iterations for Latin Hypercube Sampling (ESE), 50 by default
-* `outputs` (list): The list of output variables to track throughout exploration
+* `outputs` (list): The list of output variables to track throughout exploration. Names refer to variables of each completed simulation
 * `results` (string): The path to the file where the raw results will be written
 * `sample` (int): The number of sample required, 255 by default
 * `sampling` (string): The name of the SAMPLING method among: latinhypercube, orthogonal, factorial, uniform, saltelli, morris
@@ -2023,7 +2040,7 @@ Declaration of a particular type of agent that can manage simulations. If the ex
  	
 #### Definition
 
-This is the standard batch method. The exploration mode is defined by default when there is no method element present in the batch section. It explores all the combination of parameter values in a sequential way. You can also choose a SAMPLING method for the exploration. See [batch161 the batch dedicated page].
+This is the standard batch method. The exploration mode is defined by default when there is no method element present in the batch section. It explores all the combination of parameter values in a sequential way. You can also choose a SAMPLING method for the exploration. See [batch161 the batch dedicated page]. Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -2152,8 +2169,8 @@ focus_on my_species(0);
 * `crossover_prob` (float): crossover probability between two individual solutions
 * `improve_sol` (bool): if true, use a hill climbing algorithm to improve the solutions at each generation
 * `max_gen` (int): number of generations
-* `maximize` (float): the value the algorithm tries to maximize
-* `minimize` (float): the value the algorithm tries to minimize
+* `maximize` (float): the fitness expression to maximize, evaluated in each completed simulation
+* `minimize` (float): the fitness expression to minimize, evaluated in each completed simulation
 * `mutation_prob` (float): mutation probability for an individual solution
 * `nb_prelim_gen` (int): number of random populations used to build the initial population
 * `pop_dim` (int): size of the population (number of individual solutions)
@@ -2161,7 +2178,7 @@ focus_on my_species(0);
  	
 #### Definition
 
-This is a simple implementation of Genetic Algorithms (GA). See the wikipedia article and [batch161 the batch dedicated page]. The principle of the GA is to search an optimal solution by applying evolution operators on an initial population of solutions. There are three types of evolution operators: crossover, mutation and selection. Different techniques can be applied for this selection. Most of them are based on the solution quality (fitness).
+This is a simple implementation of Genetic Algorithms (GA). See the wikipedia article and [batch161 the batch dedicated page]. The principle of the GA is to search an optimal solution by applying evolution operators on an initial population of solutions. There are three types of evolution operators: crossover, mutation and selection. Different techniques can be applied for this selection. Most of them are based on the solution quality (fitness). Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -2345,12 +2362,12 @@ highlight my_species(0) color: #blue;
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
 * `iter_max` (int): number of iterations. this number corresponds to the number of "moves" in the parameter space. For each move, the algorithm will test the whole neighborhood of the current solution, each neighbor corresponding to a particular set of parameters and thus to a run. Thus, there can be several runs per iteration (maximum: 2^(number of parameters)).
-* `maximize` (float): the value the algorithm tries to maximize
-* `minimize` (float): the value the algorithm tries to minimize 
+* `maximize` (float): the fitness expression to maximize, evaluated in each completed simulation
+* `minimize` (float): the fitness expression to minimize, evaluated in each completed simulation 
  	
 #### Definition
 
-This algorithm is an implementation of the Hill Climbing algorithm. See the wikipedia article and [batch161 the batch dedicated page].
+This algorithm is an implementation of the Hill Climbing algorithm. See the wikipedia article and [batch161 the batch dedicated page]. Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -2473,7 +2490,7 @@ See: [reflex](#reflex)
  	
 #### Definition
 
-`inspect` (and `browse`) statements allows modeler to inspect a set of agents, in a table with agents and all their attributes or an agent inspector per agent, depending on the type: chosen. Modeler can choose which attributes to display. When `browse` is used, type: default value is table, whereas when`inspect` is used, type: default value is agent.
+`inspect` (and `browse`) statements allow modelers to inspect agents. Use `inspect` for an inspector per agent and `browse` for a table. Modelers can choose which attributes to display. Legacy `type: agent` and `type: table` are translated to `inspect` and `browse`, respectively, with a deprecation warning; remove the `type:` facet.
 
 #### Usages
 
@@ -2592,7 +2609,7 @@ layout horizontal([vertical([0::5000,1::5000])::5000,vertical([2::5000,3::5000])
  	
 #### Definition
 
-Declaration and initialization of a temporary variable. Lists and maps declared without an initializer receive a new empty container on each execution. Explicit nil initialization or assignment stores nil, not an empty container.
+Declaration and initialization of a temporary variable. Lists and maps declared without an initializer receive a new empty container on each execution. Explicit nil initialization or assignment stores nil, not an empty container. Direct declarations in output and permanent blocks are persistent lexical locals, initialized once per owning instance before its facets and shared by its child outputs. Declare presentation variables there, not directly inside displays. They remain available in nested remote layers and inline callbacks without becoming agent attributes.
 
 #### Usages
 
@@ -2600,7 +2617,7 @@ Declaration and initialization of a temporary variable. Lists and maps declared 
 #### Embedments
 
 * The `let` statement is of type: **Single statement**
-* The `let` statement can be embedded into: Behavior, Sequence of statements or action, Layer, 
+* The `let` statement can be embedded into: output, permanent, Behavior, Sequence of statements or action, Layer, 
 * The `let` statement embeds statements: 
 
 ----
@@ -2618,7 +2635,7 @@ Declaration and initialization of a temporary variable. Lists and maps declared 
 * `direction` (point): the direction of the light (only for direction and spot light). (default value : {0.5,0.5,-1})
 * `dynamic` (bool): specify if the parameters of the light need to be updated every cycle or treated as constants. (default value : true).
 * `intensity` (any type in [int, rgb]): an int / rgb / rgba value to specify either the color+intensity of the light or simply its intensity. (default value if not specified can be set in the __PREFS__. If not, it is equal to: (160,160,160,255) ).
-* `kind` (string): the kind of light to create. A value among {#point, #direction, #spot}
+* `kind` (string): the kind of light to create. A value among {#point, #direction, #spot}. Legacy `type:` is accepted with a deprecation warning.
 * `linear_attenuation` (float): the linear attenuation of the positionnal light. (default value : 0)
 * `location` (point): the location of the light (only for point and spot light) in model coordinates. Default is {0,0,20}
 * `quadratic_attenuation` (float): the quadratic attenuation of the positionnal light. (default value : 0)
@@ -2626,16 +2643,16 @@ Declaration and initialization of a temporary variable. Lists and maps declared 
  	
 #### Definition
 
-`light` allows to define diffusion lights in your 3D display. They must be given a name, which will help track them in the UI. Two names have however special meanings: #ambient, which designates the ambient luminosity and color of the scene (with a default intensity of (180,180,180,255) or the value set in the Preferences) and #default, which designates the default directional light applied to a scene (with a default medium intensity of (180,180,180,255) or the value set in the Preferences in the direction given by (0.5,0.5,1)). Redefining a light named #ambient or #regular will then modify these default lights (for example changing their color or deactivating them). To be more precise, and given all the default values of the facets, the existence of these two lights is effectively equivalent to redefining:light #ambient intensity: gama.pref_display_light_intensity; light #default type: #direction intensity: gama.pref_display_light_intensity direction: {0.5,0.5,-1};
+`light` allows to define diffusion lights in your 3D display. They must be given a name, which will help track them in the UI. Two names have however special meanings: #ambient, which designates the ambient luminosity and color of the scene (with a default intensity of (180,180,180,255) or the value set in the Preferences) and #default, which designates the default directional light applied to a scene (with a default medium intensity of (180,180,180,255) or the value set in the Preferences in the direction given by (0.5,0.5,1)). Redefining a light named #ambient or #regular will then modify these default lights (for example changing their color or deactivating them). To be more precise, and given all the default values of the facets, the existence of these two lights is effectively equivalent to redefining:light #ambient intensity: gama.pref_display_light_intensity; light #default kind: #direction intensity: gama.pref_display_light_intensity direction: {0.5,0.5,-1};
 
 #### Usages
 
 * The general syntax is:
 
 ``` 
-light 1 type:point location:{20,20,20} color:255, linear_attenuation:0.01 quadratic_attenuation:0.0001 show:true dynamic:false; 
-light 'spot1' type: #spot location:{20,20,20} direction:{0,0,-1} color:255 angle:25 linear_attenuation:0.01 quadratic_attenuation:0.0001 draw:true dynamic: false; 
-light 'point2' type: #point direction:{1,1,-1} color:255 draw:true dynamic: false;
+light 1 kind: #point location:{20,20,20} intensity: 255 linear_attenuation:0.01 quadratic_attenuation:0.0001 show:true dynamic:false; 
+light 'spot1' kind: #spot location:{20,20,20} direction:{0,0,-1} intensity: 255 angle:25 linear_attenuation:0.01 quadratic_attenuation:0.0001 show:true dynamic: false; 
+light 'point2' kind: #point location:{1,1,-1} intensity: 255 show:true dynamic: false;
 ```
 
     
@@ -2882,7 +2899,7 @@ display my_display {
   
 * **`source`** (any type in [agent, species, container, an identifier]), (omissible) : An agent, a species, or a container of agents to migrate. Source agents must be living micro-agents of the executing agent.  
 * **`target`** (species): target species/population that source agent(s) migrate to.
-* `returns` (a new identifier): the list of returned agents in a new local variable 
+* `returns` (a new identifier): an existing compatible variable or a new temporary variable receiving the list of migrated agents 
  	
 #### Definition
 
@@ -2946,7 +2963,7 @@ monitor "nb preys" value: length(prey as list) refresh_every: 5;
 ### morris 
 #### Facets 
   
-* **`outputs`** (list): The list of output variables to analyze through morris method  
+* **`outputs`** (list): The list of output variables to analyze through morris method. Names refer to variables of each completed simulation  
 * **`report`** (string): The path to the file where the Morris report will be written
 * `csv` (string): The path of morris sample .csv file. If don't use, automatic morris SAMPLING will be perform and saved in the corresponding file
 * `levels` (int): Number of level each trajectories is made of, can't be 1 / should be even - 4 by default
@@ -2955,7 +2972,7 @@ monitor "nb preys" value: length(prey as list) refresh_every: 5;
  	
 #### Definition
 
-This algorithm runs a Morris exploration - it has been built upon the SILAB librairy - disabled the repeat facet of the experiment
+This algorithm runs a Morris exploration - it has been built upon the SILAB librairy - disabled the repeat facet of the experiment Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -3013,13 +3030,27 @@ a norm indicates what action the agent has to do in a certain context and with a
 #### Facets 
 
 * `autosave` (any type in [bool, string]): Allows to save the whole screen on disk. A value of true/false will save it with the resolution of the physical screen. Passing it a string allows to define the filename Note that setting autosave to true (or to any other value than false) will synchronize all the displays defined in the experiment
+* `of` (a label), takes values in: {experiment, simulation}: The owner of these outputs: simulation (default, independent outputs for each simulation) or experiment (shared outputs lasting for the experiment).
 * `synchronized` (bool): Indicates whether the displays that compose this output should be synchronized with the simulation cycles 
  	
 #### Definition
 
-`output` blocks define how to visualize a simulation (with one or more display blocks that define separate windows). It will include a set of displays, monitors and files statements. It will be taken into account only if the experiment type is `gui`.
+`output` blocks define how to visualize a simulation (with one or more display blocks that define separate windows). It will include a set of displays, monitors and files statements. It will be taken into account only if the experiment type is `gui`. of: simulation (the default) compiles and evaluates expressions in the owning simulation's context. Each simulation owns independent output instances. of: experiment compiles and evaluates them in the declaring experiment, with the same lifetime as the legacy permanent block. All layers and their callbacks inherit the selected context. Typed declarations directly inside the block are persistent lexical locals, not attributes of self, simulation or experiment. They are initialized in declaration order, once per owner/output instance, before the block's facets and child outputs. Experiment-owned locals needed by layout facets are initialized during GUI preparation, after experiment attributes but before its init behavior. Locals remain live across refreshes and inline remote callbacks; recreating the owner recreates their values. Displays use the enclosing output's locals and cannot declare their own persistent variables. Ordinary initialization and assignment are supported; attribute update/function facets are not.
 
 #### Usages
+
+* Declare presentation variables in the output for use by its displays:
+
+``` 
+output {
+    font label_font <- font("Helvetica", 14);
+    rgb accent <- #teal;
+    display main background: accent {
+        graphics labels { draw "Hello" font: label_font color: accent; }
+    }
+}
+```
+
 
 * Its basic syntax is: 
 
@@ -3039,7 +3070,7 @@ experiment exp_name type: gui {
 
 * The `output` statement is of type: **Output**
 * The `output` statement can be embedded into: Model, Experiment, 
-* The `output` statement embeds statements: [display](#display),  [inspect](#inspect),  [layout](#layout),  [monitor](#monitor),  
+* The `output` statement embeds statements: [display](#display),  [inspect](#inspect),  [layout](#layout),  [let](#let),  [monitor](#monitor),  
 
 ----
 
@@ -3118,7 +3149,7 @@ overlay position: {0, 0.9} size: {#display_width, 0.1} { ... } // band covering 
 ### parameter 
 #### Facets 
   
-* **`var`** (an identifier): the name of the variable (that should be declared in global)
+* **`var`** (an identifier): The target variable, looked up only in the owner selected by of: (simulation by default).
 * `name` (a label), (omissible) : The message displayed in the interface
 * `among` (list): the list of possible values that this parameter can take
 * `category` (string): a category label, used to group parameters in the interface
@@ -3131,7 +3162,8 @@ overlay position: {0, 0.9} size: {#display_width, 0.1} { ... } // band covering 
 * `labels` (list): The labels that will be displayed for switches (instead of True/False)
 * `max` (any type): the maximum value
 * `min` (any type): the minimum value
-* `on_change` (any type): Provides a block of statements that will be executed whenever the value of the parameter changes
+* `of` (a label), takes values in: {experiment, simulation}: The owner of the target variable and parameter expressions: simulation (default) or experiment. There is no implicit fallback between owners.
+* `on_change` (any type): An action or block executed on the owning experiment for experiment parameters, or on the explicitly selected simulation for simulation parameters. Simulation callbacks are not executed when changing configuration without a simulation context.
 * `read_only` (bool): Whether this parameter is read-only or editable
 * `slider` (bool): Whether or not to display a slider for entering an int or float value. Default is true when max and min values are defined, false otherwise. If no max or min value is defined, setting this facet to true will have no effect
 * `step` (float): the increment step (mainly used in batch mode to express the variation step between simulation)
@@ -3141,7 +3173,7 @@ overlay position: {0, 0.9} size: {#display_width, 0.1} { ... } // band covering 
  	
 #### Definition
 
-The parameter statement specifies which global attributes (i) will change through the successive simulations (in batch experiments), (ii) can be modified by user via the interface (in gui experiments). In GUI experiments, parameters are displayed depending on their type.
+The parameter statement specifies which global or experiment attributes can change between batch simulations or through the GUI. of: simulation (the default) selects the model context; of: experiment selects the experiment context, including for names shared by both owners such as seed. Before a simulation is selected, expressions use configured parameter values and the initial values of other globals, never values borrowed from a running simulation; self and world are unavailable in that configuration context. Dynamic bounds and display facets use the selected simulation when explicitly evaluated in its scope. Experiment-owned parameters retain their experiment context.
 
 #### Usages
 
@@ -3253,7 +3285,7 @@ perceive name_of_perception target: the_agents_you_want_to_perceive in: distance
  	
 #### Definition
 
-Represents the outputs of the experiment itself. In a batch experiment, the permanent section allows to define an output block that will NOT be re-initialized at the beginning of each simulation but will be filled at the end of each simulation.
+Legacy spelling of output of: experiment. Represents the outputs of the experiment itself, evaluated in the experiment context. In a batch experiment, these outputs are not re-initialized at the beginning of each simulation. Direct typed declarations are persistent lexical locals shared by child outputs, with the same initialization, visibility and lifetime as output of: experiment.
 
 #### Usages
 
@@ -3275,7 +3307,7 @@ permanent {
 
 * The `permanent` statement is of type: **Output**
 * The `permanent` statement can be embedded into: Experiment, 
-* The `permanent` statement embeds statements: [display](#display),  [inspect](#inspect),  [monitor](#monitor),  
+* The `permanent` statement embeds statements: [display](#display),  [inspect](#inspect),  [let](#let),  [monitor](#monitor),  
 
 ----
 
@@ -3397,8 +3429,8 @@ define an action plan performed by an agent using the BDI engine
   
 * **`iter_max`** (int): number of iterations
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
-* `maximize` (float): the value the algorithm tries to maximize
-* `minimize` (float): the value the algorithm tries to minimize
+* `maximize` (float): the fitness expression to maximize, evaluated in each completed simulation
+* `minimize` (float): the fitness expression to minimize, evaluated in each completed simulation
 * `num_particles` (int): number of particles
 * `weight_cognitive` (float): weight for the cognitive component
 * `weight_inertia` (float): weight for the inertia component
@@ -3406,7 +3438,7 @@ define an action plan performed by an agent using the BDI engine
  	
 #### Definition
 
-This algorithm is an implementation of the Particle Swarm Optimization algorithm. Only usable for numerical paramaters and based on a continuous parameter space search. See the wikipedia article for more details.
+This algorithm is an implementation of the Particle Swarm Optimization algorithm. Only usable for numerical paramaters and based on a continuous parameter space search. See the wikipedia article for more details. Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -3510,8 +3542,8 @@ putMap[] <- -30 ; // putMap equals ["x"::-30,"y"::-30, "z"::-30]
 * `cycle_size_min` (int): maximal size of the considered cycles
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
 * `iter_max` (int): number of iterations. this number corresponds to the number of "moves" in the parameter space. For each move, the algorithm will test the whole neighborhood of the current solution, each neighbor corresponding to a particular set of parameters and thus to a run. Thus, there can be several runs per iteration (maximum: 2^(number of parameters)).
-* `maximize` (float): the value the algorithm tries to maximize
-* `minimize` (float): the value the algorithm tries to minimize
+* `maximize` (float): the fitness expression to maximize, evaluated in each completed simulation
+* `minimize` (float): the fitness expression to minimize, evaluated in each completed simulation
 * `nb_tests_wthout_col_max` (int): number of movements without collision before shortening the tabu list
 * `tabu_list_size_init` (int): initial size of the tabu list
 * `tabu_list_size_max` (int): maximal size of the tabu list
@@ -3519,7 +3551,7 @@ putMap[] <- -30 ; // putMap equals ["x"::-30,"y"::-30, "z"::-30]
  	
 #### Definition
 
-This algorithm is a simple implementation of the Reactive Tabu Search algorithm ((Battiti et al., 1993)). This Reactive Tabu Search is an enhance version of the Tabu search. It adds two new elements to the classic Tabu Search. The first one concerns the size of the tabu list: in the Reactive Tabu Search, this one is not constant anymore but it dynamically evolves according to the context. Thus, when the exploration process visits too often the same solutions, the tabu list is extended in order to favor the diversification of the search process. On the other hand, when the process has not visited an already known solution for a high number of iterations, the tabu list is shortened in order to favor the intensification of the search process. The second new element concerns the adding of cycle detection capacities. Thus, when a cycle is detected, the process applies random movements in order to break the cycle. See the batch dedicated page.
+This algorithm is a simple implementation of the Reactive Tabu Search algorithm ((Battiti et al., 1993)). This Reactive Tabu Search is an enhance version of the Tabu search. It adds two new elements to the classic Tabu Search. The first one concerns the size of the tabu list: in the Reactive Tabu Search, this one is not constant anymore but it dynamically evolves according to the context. Thus, when the exploration process visits too often the same solutions, the tabu list is extended in order to favor the diversification of the search process. On the other hand, when the process has not visited an already known solution for a high number of iterations, the tabu list is shortened in order to favor the intensification of the search process. The second new element concerns the adding of cycle detection capacities. Thus, when a cycle is detected, the process applies random movements in order to break the cycle. See the batch dedicated page. Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -3602,7 +3634,7 @@ abort { write "Last actions before being removed "; }
 * **`target`** (any type in [agent, list]), (omissible) : an expression that is evaluated as an agent/a list of the agents to be released
 * `as` (species): an expression that is evaluated as a species in which the micro-agent will be released
 * `in` (agent): an expression that is evaluated as an agent that will be the macro-agent in which micro-agent will be released, i.e. their new host
-* `returns` (a new identifier): a new variable containing a list of the newly released agent(s) 
+* `returns` (a new identifier): an existing compatible variable or a new temporary variable receiving the list of newly released agent(s) 
  	
 #### Definition
 
@@ -4168,7 +4200,7 @@ species Tester {
 ### sobol 
 #### Facets 
   
-* **`outputs`** (list): The list of output variables to analyse through sobol indexes  
+* **`outputs`** (list): The list of output variables to analyse through sobol indexes. Names refer to variables of each completed simulation  
 * **`report`** (string): The path to the file where the Sobol report will be written  
 * **`sample`** (an identifier): The size of the sample for the sobol sequence
 * `path` (string): The path to the saltelli sample csv file. If the file doesn't exist automatic Saltelli SAMPLING will be performed and saved in the corresponding location
@@ -4176,7 +4208,7 @@ species Tester {
  	
 #### Definition
 
-This algorithm runs a Sobol exploration - it has been built upon the moea framework at https://github.com/MOEAFramework/MOEAFramework - disabled the repeat facet of the experiment
+This algorithm runs a Sobol exploration - it has been built upon the moea framework at https://github.com/MOEAFramework/MOEAFramework - disabled the repeat facet of the experiment Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -4350,7 +4382,7 @@ grid ant_grid file: grid_file neighbors: 8 use_regular_agents: false { }
  	
 #### Definition
 
-The `species_layer` statement is using the `species` keyword. It allows modeler to display all the agent of a given species in the current display. In particular, modeler can choose the aspect used to display them.
+The `species_layer` statement is using the `species` keyword. It allows modeler to display all the agent of a given species in the current display. In particular, modeler can choose the aspect used to display them. A top-level species layer uses a population owned by the output's agent: the simulation for output or output of: simulation, and the experiment for output of: experiment or permanent. Experiment outputs do not implicitly select the current simulation. Put layers of simulation populations in output of: simulation. Nested species layers display micro-populations of the agents drawn by their enclosing species layer.
 
 #### Usages
 
@@ -4512,7 +4544,7 @@ status ("This is my status " + self) color: #yellow;
 ### stochanalyse 
 #### Facets 
   
-* **`outputs`** (list): The list of output variables to analyse  
+* **`outputs`** (list): The list of output variables to analyse. Names refer to variables of each completed simulation  
 * **`report`** (string): The path to the file where the Stochasticity Analysis report will be written
 * `results` (string): The path to the file where the raw results will be written
 * `sample` (int): The number of sample required , 10 by default
@@ -4520,7 +4552,7 @@ status ("This is my status " + self) color: #yellow;
  	
 #### Definition
 
-This algorithm runs an exploration with a given SAMPLING to compute a Stochasticity Analysis
+This algorithm runs an exploration with a given SAMPLING to compute a Stochasticity Analysis Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -4621,13 +4653,13 @@ switch 3 {
 * `aggregation` (a label), takes values in: {min, max, avr}: the agregation method
 * `init_solution` (map): init solution: key: name of the variable, value: value of the variable
 * `iter_max` (int): number of iterations. this number corresponds to the number of "moves" in the parameter space. For each move, the algorithm will test the whole neighborhood of the current solution, each neighbor corresponding to a particular set of parameters and thus to a run. Thus, there can be several runs per iteration (maximum: 2^(number of parameters)).
-* `maximize` (float): the value the algorithm tries to maximize
-* `minimize` (float): the value the algorithm tries to minimize
+* `maximize` (float): the fitness expression to maximize, evaluated in each completed simulation
+* `minimize` (float): the fitness expression to minimize, evaluated in each completed simulation
 * `tabu_list_size` (int): size of the tabu list 
  	
 #### Definition
 
-This algorithm is an implementation of the Tabu Search algorithm. See the wikipedia article and [batch161 the batch dedicated page].
+This algorithm is an implementation of the Tabu Search algorithm. See the wikipedia article and [batch161 the batch dedicated page]. Configuration facets are evaluated in the experiment context.
 
 #### Usages
 
@@ -4884,7 +4916,7 @@ catch {
  	
 #### Definition
 
-Screen-overlay controls. A final block handles activation/change, never drawing. var: binds directly; value: requires a handler. Inline handlers run on the experiment, like event blocks. Pointer activation commits on release, except sliders with continuous: true, which commit as their value changes during press and drag.
+Screen-overlay controls. A final block handles activation/change, never drawing. var: binds directly; value: requires a handler. Handlers run in the context selected by the enclosing output's of: facet (simulation by default). Pointer activation commits on release, except sliders with continuous: true, which commit as their value changes during press and drag.
 
 #### Usages
 
@@ -4893,7 +4925,7 @@ Screen-overlay controls. A final block handles activation/change, never drawing.
 
 * The `ui_button` statement is of type: **Sequence of statements or action**
 * The `ui_button` statement can be embedded into: overlay, 
-* The `ui_button` statement embeds statements: 
+* The `ui_button` statement embeds statements: [action](#action),  
 
 ----
 
@@ -4963,16 +4995,17 @@ unconscious_contagion emotion:fearConfirmed charisma: 0.5 receptivity: 0.5;
 #### Facets 
   
 * **`name`** (a label), (omissible) : the identifier of the user_command
-* `action` (26): the identifier of the action to be executed. This action should be accessible in the context in which the user_command is defined (an experiment, the global section or a species). A special case is allowed to maintain the compatibility with older versions of GAMA, when the user_command is declared in an experiment and the action is declared in 'global'. In that case, all the simulations managed by the experiment will run the action in response to the user executing the command
+* `action` (a label): the identifier of an action accessible in the selected execution context
 * `category` (string): a category label, used to group parameters in the interface
 * `color` (rgb): The color of the button to display
 * `continue` (bool): Whether or not the button, when clicked, should dismiss the user panel it is defined in. Has no effect in other contexts (menu, parameters, inspectors)
+* `of` (a label), takes values in: {experiment, simulation}: Only for a command directly declared in an experiment. Selects its execution context: the current simulation (default) or the experiment. Names, actions, arguments, the block and dynamic facets use that owner; there is no implicit fallback.
 * `when` (bool): the condition that should be fulfilled (in addition to the user clicking it) in order to execute this action
 * `with` (map): the map of the parameters::values required by the action 
  	
 #### Definition
 
-Anywhere in the global block, in a species or in an (GUI) experiment, user_command statements allows to either call directly an existing action (with or without arguments) or to be followed by a block that describes what to do when this command is run.
+A user_command can call an action or execute a block. When directly declared in an experiment, of: simulation (the default) runs it in the current simulation, while of: experiment runs it in the experiment. Its expressions, action and block use the selected context, without fallback to the other owner. A simulation command runs on one simulation, not all of them, and reports an error if no simulation is available. Use explicit experiment references or ask to cross contexts. Commands declared in global, a species or a user_panel retain their declaring agent's context.
 
 #### Usages
 
@@ -5025,7 +5058,7 @@ Used in the user control architecture, user_init is executed only once when the 
 #### Facets 
   
 * **`init`** (any type): the init value  
-* **`returns`** (a new identifier): a new local variable containing the value given by the user
+* **`returns`** (a new identifier): an existing compatible variable or a new local variable receiving the value given by the user
 * `name` (a label), (omissible) : the displayed name
 * `among` (list): the set of acceptable values, only for string inputs
 * `max` (float): the maximum value
