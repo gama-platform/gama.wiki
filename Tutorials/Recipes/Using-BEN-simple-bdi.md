@@ -508,7 +508,9 @@ species miner control: simple_bdi {
 
 ## Making Decision
 
-The decision-making part of the architecture is mandatory. A cognitive engine can be coupled with a normative engine to choose an intention and a plan to execute. The flow below summarizes the seven decision steps; the list that follows explains each one.
+The decision-making part of the architecture is mandatory. A cognitive engine can be coupled with a normative engine to choose an intention and a plan to execute. The two flows below summarize the seven decision steps; the list that follows explains each one.
+
+**Keep the current intention and plan when possible:**
 
 ```mermaid
 ---
@@ -547,21 +549,66 @@ config:
     activationBkgColor: "#dcfce7"
     activationBorderColor: "#39805a"
 ---
-flowchart TD
-  step1{"1. Keep<br/>intention?"}
-  step1 -->|Yes| step2{"2. Keep<br/>plan/norm?"}
-  step1 -->|No| step3{"3. Eligible<br/>obligation?"}
-  step2 -->|Yes| step7["7. Execute the current plan/norm"]
-  step2 -->|No| step3
-  step3 -->|Yes| step4["4. Select an obligation<br/>as the intention"]
-  step3 -->|No| step5["5. Select a desire<br/>as the intention"]
-  step4 --> step6["6. Choose a plan/norm<br/>for the intention"]
-  step5 --> step6
-  step6 --> step7
+flowchart LR
+  step1["1. Keep intention?"] -->|Yes| step2["2. Keep plan/norm?"]
+  step2 -->|Yes| step7["7. Execute"]
+  step1 -->|No| select["Select again<br/>(steps 3–6 below)"]
+  step2 -->|No| select
   classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
   class step7 result
   classDef decision fill:#fff1cc,stroke:#a66b16,color:#713f12
-  class step1,step2,step3 decision
+  class step1,step2 decision
+```
+
+**Otherwise, select an intention and a plan:**
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart LR
+  step3["3. Eligible obligation?"] -->|Yes| step4["4. Select obligation"]
+  step3 -->|No| step5["5. Select desire"]
+  step4 --> step6["6. Choose plan/norm"]
+  step5 --> step6
+  step6 --> step7["7. Execute"]
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class step7 result
+  classDef decision fill:#fff1cc,stroke:#a66b16,color:#713f12
+  class step3 decision
 ```
 
 * **Step 1**: the engine checks the current intention. If it is still valid, the intention is kept so the agent may continue to carry out its current plan.
