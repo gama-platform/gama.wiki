@@ -585,27 +585,108 @@ update. The load process can temporarily defer these updates so the client recei
 its `exp_id`, before the deferred lifecycle state.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 flowchart TD
     open["load / open experiment"] --> initializing["NOTREADY"]
-    initializing --> initialized{"Initialization complete"}
+    initializing --> initialized["Initialization complete"]
     initialized -->|autorun| running["RUNNING"]
     initialized -->|manual start| paused["PAUSED"]
     paused -->|play| running
     running -->|pause| paused
     paused -->|step back| paused
-    running -->|reload| reloading["NOTREADY"]
-    paused -->|reload| reloading
-    reloading -->|resumed / autorun| running
-    reloading -->|remains paused| paused
-    running -->|stop condition| paused
-    paused -->|SimulationEnded event| ended["Run complete; experiment remains open"]
+    running -->|reload| initializing
+    paused -->|reload| initializing
+    initializing -->|resumed / autorun| running
+    initializing -->|remains paused| paused
+    running -. "stop condition / SimulationEnded" .-> ended["Run complete<br/>Experiment remains open"]
+    paused -. "final step / SimulationEnded" .-> ended
+    ended -->|stop / close| closed
     paused -->|stop / close| closed["NONE"]
     running -->|stop / close| closed
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class running result
+```
+
+Status queries and asynchronous state notifications are separate from execution commands:
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart LR
     query["simulation_status_request"] --> snapshot["SimulationStatus snapshot"]
-    initializing -. "state update" .-> notification["SimulationStatus async message"]
-    paused -. "state update" .-> notification
-    running -. "state update" .-> notification
-    closed -. "state update" .-> notification
+    initializing["NOTREADY"] -. "state update" .-> notification["SimulationStatus async message"]
+    paused["PAUSED"] -. "state update" .-> notification
+    running["RUNNING"] -. "state update" .-> notification
+    closed["NONE"] -. "state update" .-> notification
 ```
 
 The message has the experiment identifier in `exp_id` and the state name as a plain string in `content`:

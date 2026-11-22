@@ -8,33 +8,97 @@ There are 4 categories of types:
 * parametric types, a refinement of complex types (mainly children of container) that is dynamically constructed using an enclosing type, a contents type and a key type,
 * species types, dynamically constructed from the species declarations made by the modeler (and the built-in species present).
 
-The diagram below includes the type names listed in the GAML reference and groups them by category. Arrows inside the container branch show the Java supertype relationships declared by the corresponding GAMA types. Container parameters and species names declared by a model are open-ended, so the diagram shows their forms rather than enumerating every possible specialization.
+The diagrams below group GAML types by category and show the Java supertype relationships of container types. Container parameters and species names declared by a model are open-ended, so the diagram shows their forms rather than enumerating every possible specialization.
 
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
-flowchart TB
+flowchart LR
   gamaTypes["GAML types"]
-  primitive["Primitive built-in types<br/>bool · float · int · string"]
-  values["Other built-in types<br/>action · agent · date · font · gaml_type<br/>geometry · image · message · object<br/>path · point · rgb · skill · topology · unknown"]
-  plugins["Other types registered by extensions<br/>anova · BDIPlan · emotion · joint · kml<br/>mental_state · Norm · predicate · regression<br/>Sanction · social_link"]
+  primitive["Primitive built-in types<br/>bool, float, int, string"]
+  values["Other built-in value types<br/>See the reference below"]
+  plugins["Extension types<br/>Depend on installed plugins"]
+  container["Container types<br/>See hierarchy below"]
+  declared["Agent types introduced<br/>by model species"]
+  gamaTypes --> primitive & values & plugins & container & declared
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class declared result
+```
+
+The `species<T>` container holds agents of a species; a model species declaration introduces an agent type, not a subtype of that container. The following hierarchy shows container type inheritance.
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart LR
   container["container&lt;KeyType, ValueType&gt;"]
   list["list&lt;T&gt;"]
   matrix["matrix&lt;T&gt;"]
@@ -47,12 +111,6 @@ flowchart TB
   species["species&lt;T&gt;"]
   conversation["conversation"]
   dataframe["dataframe"]
-  declared["Species names declared in a model"]
-
-  gamaTypes --> primitive
-  gamaTypes --> values
-  gamaTypes --> plugins
-  gamaTypes --> container
   container --> list
   container --> matrix
   matrix --> field
@@ -64,7 +122,6 @@ flowchart TB
   container --> species
   container --> conversation
   container --> dataframe
-  species --> declared
 ```
 
 ## Primitive built-in types

@@ -15,6 +15,40 @@ A type declaration associates a Java type class with one or more Java value clas
 The annotation processor (`gama.processor`) registers the type in the plugin's generated `gaml/` folder (class `gaml.additions.<shortcut>.GamlAdditions`). Never edit that code by hand. See [Developing Plugins](Developing-Plugins) for the plugin set-up.
 
 ```mermaid
+---
+config:
+  class:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 classDiagram
     class GamaType~Support~ {
         <<abstract>>

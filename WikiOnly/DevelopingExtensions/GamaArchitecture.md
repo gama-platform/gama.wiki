@@ -80,22 +80,39 @@ The graph below shows selected direct `Require-Bundle` relationships; Eclipse an
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
 graph BT
     annotations[gama.annotations]
@@ -138,48 +155,46 @@ Notes:
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
-graph LR
-    subgraph gui[gama.product]
-        fcore[gama.feature.core]
-        fdeps[gama.feature.dependencies]
-        flib[gama.feature.library]
-        fext[gama.feature.extensions]
-        fimg[gama.feature.extension.image]
-        fsnd[gama.feature.extension.sound]
-        fstats[gama.feature.extension.stats]
-        fui[gama.feature.ui]
-        fuideps[gama.feature.ui.dependencies]
-        fedit[gama.feature.ui.editor]
-        fexp[gama.feature.ui.experiment]
-        fexport[gama.feature.export]
-        fuiexport[gama.feature.ui.export]
-        fshared[gama.feature.shared.models]
-    end
-    subgraph headlessp[gama.headless.product]
-        hcore[gama.feature.core]
-        hdeps[gama.feature.dependencies]
-        hlib[gama.feature.library]
-        hext[gama.feature.extensions]
-        himg[gama.feature.extension.image]
-        hexport[gama.feature.export]
-    end
+flowchart TD
+  common["Shared features<br/>core · dependencies · library<br/>extensions · extension.image"]
+  common --> desktop["gama.product<br/>+ ui · ui.dependencies · ui.editor<br/>+ ui.experiment · export<br/>+ extension.sound · extension.stats"]
+  common --> headless["gama.headless.product<br/>Shared features only"]
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class desktop,headless result
 ```
 
 | Feature | Plugins |
@@ -202,8 +217,8 @@ The feature and product files are the reference for their exact contents: check 
 
 The product files list the features assembled into each application:
 
-* **Headless** (`gama.product/gama.headless.product`) lists `gama.feature.core`, `gama.feature.library`, `gama.feature.extensions`, `gama.feature.dependencies`, `gama.feature.extension.image` and `gama.feature.export`.
-* **Desktop** (`gama.product/gama.product`) lists `gama.feature.core`, `gama.feature.library`, `gama.feature.extensions`, `gama.feature.dependencies`, `gama.feature.ui`, `gama.feature.ui.editor`, `gama.feature.ui.experiment`, `gama.feature.ui.dependencies`, `gama.feature.export`, `gama.feature.ui.export`, the image/sound/statistics extension features and `gama.feature.shared.models`.
+* **Headless** (`gama.product/gama.headless.product`) lists `gama.feature.core`, `gama.feature.library`, `gama.feature.extensions`, `gama.feature.dependencies`, `gama.feature.extension.image` only.
+* **Desktop** (`gama.product/gama.product`) lists `gama.feature.core`, `gama.feature.library`, `gama.feature.extensions`, `gama.feature.dependencies`, `gama.feature.ui`, `gama.feature.ui.editor`, `gama.feature.ui.experiment`, `gama.feature.ui.dependencies`, `gama.feature.export`, the image/sound/statistics extension features.
 
 In a development workspace, the [GAMA Developer Tools](InstallingDevVersion) plugin adds the **GAMA > Get started...**, **Install GAMA sources** and **Check workspace...** commands. These are recommended shortcuts. Without the plugin, follow the manual setup in [Installing the development version](InstallingDevVersion): import projects into Eclipse or build them with Maven, then configure a launch. The source installer imports the projects in `gama.parent/pom.xml` plus `gama.annotations`, `gama.processor` and `gaml.grammar` when required.
 
@@ -227,19 +242,57 @@ At compile time, `gama.processor` generates, for a plugin whose symbolic name en
 At startup, `gama.core.CoreActivator` initializes the factories, then calls `GamaBundleLoader.buildContributions()` (`gama.api/src/gama/api/additions/GamaBundleLoader.java`):
 
 ```mermaid
+---
+config:
+  sequence:
+    actorMargin: 24
+    width: 120
+    height: 40
+    boxMargin: 6
+    messageMargin: 24
+    mirrorActors: false
+    wrap: true
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 sequenceDiagram
-    participant C as CoreActivator (gama.core)
-    participant L as GamaBundleLoader (gama.api)
+    participant C as CoreActivator
+    participant L as Bundle loader
     participant R as Extension registry
     participant G as GamlAdditions
-    C->>C: initializeFactories()
+    C->>C: Initialize factories
     C->>L: buildContributions()
     L->>R: plugins contributing to "gaml.extension"
     L->>G: loadGamlExtensions(gama.api), then (gama.core)
     loop other plugins, ordered by their dependencies
-        L->>G: loadGamlExtensions(bundle): new gaml.additions.{shortcut}.GamlAdditions().initialize()
+        L->>G: loadGamlExtensions(bundle)<br/>Instantiate GamlAdditions and initialize()
     end
-    L->>R: delegates: gama.create, gama.save, gama.draw,<br/>gama.event_layer, gama.metadata, gama.server_command, ...
+    L->>R: Register extension delegates<br/>(create, save, draw, events, metadata, server commands)
 ```
 
 * `gama.api` and `gama.core` are loaded first; if they fail, GAMA exits. A failing additional plugin is reported and skipped.

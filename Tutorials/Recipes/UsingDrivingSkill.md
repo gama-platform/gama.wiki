@@ -10,6 +10,42 @@ The driving extension represents roads, intersections and vehicles as agents. It
 Road agents represent directed roads between intersection agents. A road can have multiple lanes. For a two-way road, define a road in each direction and set each road's `linked_road` to the other; this lets vehicles use the lanes of the linked road when the model permits it.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 flowchart LR
   A[Intersection A] -->|Road A to B| B[Intersection B]
   B -->|Linked road B to A| A

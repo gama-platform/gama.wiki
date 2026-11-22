@@ -22,6 +22,40 @@ Before you start, read [Developing Skills](DevelopingSkills) and [Developing Sta
 There is no dedicated annotation for architectures. **An architecture is a class annotated with `@skill` that implements `gama.api.kernel.skill.IArchitecture`.** The name of the skill is the keyword used in `control:`. GAMA recognizes the class as an architecture because it implements `IArchitecture`.
 
 ```mermaid
+---
+config:
+  class:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 classDiagram
     class ISkill
     class IStatement
@@ -55,6 +89,44 @@ classDiagram
 GAMA creates **one instance of the architecture for each species** (in `GamlSpecies`), not one per agent. Store the state of each agent in the agent's attributes, as `fsm` does with the current state. The methods are called in this order:
 
 ```mermaid
+---
+config:
+  sequence:
+    actorMargin: 24
+    width: 120
+    height: 40
+    boxMargin: 6
+    messageMargin: 24
+    mirrorActors: false
+    wrap: true
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 sequenceDiagram
     participant S as GamlSpecies
     participant P as Population

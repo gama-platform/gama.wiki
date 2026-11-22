@@ -26,24 +26,41 @@ In Part 1, we built a Smart Forager using **Tabular Q-Learning** directly in GAM
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
-flowchart LR
+flowchart TD
   subgraph gama["GAMA (headless)"]
     model["Continuous GAML model"]
     world["Continuous world and obstacles"]
@@ -61,6 +78,8 @@ flowchart LR
   end
   bridge <-->|"observations and actions"| environment
   environment <--> training
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class policy result
 ```
 
 ---

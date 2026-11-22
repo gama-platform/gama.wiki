@@ -14,34 +14,53 @@ The BEN Architecture used by agents to make a decision at each time step is repr
 
 Each social agent has its own instance of the BEN architecture to make a decision. The architecture is composed of 4 main parts connected to the agent's knowledge bases, seated on the agent's personality. Each part is made up of processes that are automatically computed (in blue) or which need to be manually defined by the modeler (in pink). Some of these processes are mandatory (in solid line) and some others are optional (in dotted line). This modularity enables each modeler to only use components that seem pertinent to the studied situation without creating heavy and useless computations.
 
-The flow below shows the order in which the BEN modules are activated. It also distinguishes manual processes from automatic ones and marks the optional modules. The sections that follow describe each process and how the GAMA implementation relates to the architecture.
+The flow below shows the order in which the BEN modules are activated. It marks the optional modules; the architecture image above distinguishes manual and automatic processes. The sections that follow describe each process and how the GAMA implementation relates to the architecture.
 
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
 flowchart TD
-  start((Start)) --> perception["Perception (optional)<br/>Create beliefs (manual)<br/>Emotional contagion (manual)<br/>Create social relations (manual)<br/>Apply sanctions (manual)"]
-  perception --> knowledge["Managing knowledge (optional)<br/>Inference rules (manual)<br/>Laws (manual)<br/>Emotional engine (automatic)<br/>Social engine (automatic)"]
-  knowledge --> decision["Decision making (required)<br/>Coping (manual)<br/>Normative engine (automatic)<br/>Cognitive engine (automatic)<br/>Execute plan (automatic)"]
-  decision --> dynamics["Knowledge dynamics (optional)<br/>Degrade mental states (automatic)<br/>Degrade emotions (automatic)<br/>Update norm status (automatic)"]
+  start((Start)) --> perception["Perception (optional)"]
+  perception --> knowledge["Managing knowledge (optional)"]
+  knowledge --> decision["Decision making (required)"]
+  decision --> dynamics["Knowledge dynamics (optional)"]
   dynamics --> finish((End))
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class decision result
 ```
 
 ## Predicates, knowledge and personality
@@ -494,35 +513,55 @@ The decision-making part of the architecture is mandatory. A cognitive engine ca
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
 flowchart TD
-  start((Start)) --> step1{1. Keep current intention?}
-  step1 -->|Yes| step2{2. Keep current plan/norm?}
-  step1 -->|No| step3{3. Does an applicable obligation meet the obedience threshold?}
+  step1{"1. Keep<br/>intention?"}
+  step1 -->|Yes| step2{"2. Keep<br/>plan/norm?"}
+  step1 -->|No| step3{"3. Eligible<br/>obligation?"}
   step2 -->|Yes| step7["7. Execute the current plan/norm"]
   step2 -->|No| step3
-  step3 -->|Yes| step4["4. Select an obligation as the intention"]
-  step3 -->|No| step5["5. Select a desire as the intention"]
-  step4 --> step6["6. Choose a plan/norm for the intention"]
+  step3 -->|Yes| step4["4. Select an obligation<br/>as the intention"]
+  step3 -->|No| step5["5. Select a desire<br/>as the intention"]
+  step4 --> step6["6. Choose a plan/norm<br/>for the intention"]
   step5 --> step6
   step6 --> step7
-  step7 --> finish(((End)))
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class step7 result
+  classDef decision fill:#fff1cc,stroke:#a66b16,color:#713f12
+  class step1,step2,step3 decision
 ```
 
 * **Step 1**: the engine checks the current intention. If it is still valid, the intention is kept so the agent may continue to carry out its current plan.

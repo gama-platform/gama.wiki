@@ -10,34 +10,51 @@ Choose the Mermaid diagram type that matches the relationship being explained, s
 
 ## Shared Mermaid appearance
 
-Keep the same visual language across pages. For custom-colored diagrams, copy the following Mermaid frontmatter unchanged. It sets the shared GAMA palette for flowcharts and sequence diagrams. Do not create page-specific palettes or decorative styles. Mermaid supports this frontmatter configuration with the `base` theme; see [Mermaid theme configuration](https://mermaid.js.org/config/theming.html).
+Keep the same visual language across pages. For custom-colored diagrams, use the following shared Mermaid frontmatter. Keep the palette unchanged and include only the layout section for the diagram type. It sets the shared GAMA palette for flowcharts and sequence diagrams. Do not create page-specific palettes or decorative styles. Mermaid supports this frontmatter configuration with the `base` theme; see [Mermaid theme configuration](https://mermaid.js.org/config/theming.html).
 
 ```mermaid
 ---
 config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
   theme: base
   themeVariables:
-    primaryColor: "#eaf2f8"
-    primaryTextColor: "#203040"
-    primaryBorderColor: "#557b9d"
-    lineColor: "#52616b"
-    secondaryColor: "#edf3ea"
-    tertiaryColor: "#fff4dc"
-    actorBkg: "#eaf2f8"
-    actorBorder: "#557b9d"
-    actorTextColor: "#203040"
-    actorLineColor: "#557b9d"
-    signalColor: "#52616b"
-    signalTextColor: "#203040"
-    activationBkgColor: "#edf3ea"
-    activationBorderColor: "#70805a"
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
 ---
 flowchart LR
   model["Model"] --> experiment["Experiment"]
   experiment --> simulation["Simulation"]
 ```
 
-Use the renderer's default appearance when the shared configuration is unsupported. Avoid local configuration that overrides the shared theme. Use Mermaid's frontmatter configuration rather than deprecated directives when custom settings are needed.
+Use the renderer's default appearance when the shared configuration is unsupported. Keep labels short and wrap long labels with `<br/>`. Use 14 px text, reduce spacing rather than shrinking text further, and prefer several focused diagrams to a single wide chart. Use blue for ordinary elements, green for results or concrete implementations, and amber for decisions or optional paths. Apply these roles consistently with `classDef`; do not add gradients, shadows or page-specific palettes. For sequence diagrams, use `actorMargin: 24`, `width: 120`, `height: 40`, `boxMargin: 6`, `messageMargin: 24`, `mirrorActors: false` and `wrap: true`. For class diagrams, use `nodeSpacing: 24`, `rankSpacing: 32` and `padding: 8`. Use Mermaid's frontmatter configuration rather than deprecated directives when custom settings are needed.
 
 ## Render and review
 

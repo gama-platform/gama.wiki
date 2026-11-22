@@ -5,13 +5,49 @@ The GAMA documentation is made of the pages of the [GAMA wiki](https://gama-plat
 ## Overview
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 flowchart TD
-    J["Java sources + annotations<br/>(@operator, @symbol, @skill, @doc, @example, @test...)"]
+    J["Java sources + annotations"]
     P["gama.processor<br/>(annotation processor, at compile time)"]
     X["docGAMA.xml per plugin<br/>gaml/ (Eclipse) or target/ (Maven)"]
     T["Generated test models<br/>gaml/models/Tests/Generated From ..."]
     U["gama.documentation: MainGenerateWiki<br/>merge into files/gen/java2xml/docGAMAglobal.xml"]
-    W["gama.wiki clone<br/>References/GAMLReferences/*.md, WikiOnly/Operators*.md,<br/>Exhaustive-list-of-GAMA-Keywords.md, References/PluginDocumentation/*.md"]
+    W["gama.wiki clone<br/>Generated reference pages"]
     R["files/gen/prism/prism-gaml.js"]
     S["GAMA website<br/>(gama-platform.github.io)"]
     G["prism-gaml repository"]
@@ -23,6 +59,8 @@ flowchart TD
     U -->|XSLT| R
     W --> S
     R --> G
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class W,R result
 ```
 
 1. **At compile time**, the annotation processor `gama.processor` (class `gama.processor.doc.DocProcessor`)
