@@ -53,6 +53,16 @@ The **Editors** tab contains options for saving editors, formatting on save, edi
 
 ![The complete Preferences window with the Editors tab selected.](resources/images/preferences/pref_editors.png)
 
+### Syntax highlighting configurations
+
+In the **Editors** tab, **Syntax highlighting configurations** offers **GAMA 2026** (the default), **GAMA 2025**, **Swiss**, **Warm Amber** and **Mineral**. Each syntax category has a color and independent **Bold** and **Italic** controls for light and dark themes. Editor backgrounds are also stored per theme; font family and size still follow the editor font. Existing custom syntax colors are preserved.
+
+**Load...** stages a configuration for both themes. **Save as...** exports both themes, including unsaved edits, to a shareable `.gama-syntax` file named after the chosen filename. The preferences dialog's **Save** applies the staged configuration; **Cancel** discards it, but does not undo an explicitly exported file. Restore a custom configuration with **Load...**.
+
+Configuration files are Java properties. Current exports use `version=2`, a `name`, `light.background` and `dark.background` RGB values, and one entry per category and theme. For example, `light.keyword=8e44ad,true,false` specifies an RGB hex color, bold and italic. Both themes and all categories are required; invalid files are rejected before settings are changed. Version 1 configurations remain readable, using the older default backgrounds when no background is supplied.
+
+Bundled presets use the same format as exported configurations and live in [`gama.ui.shared/syntax/`](https://github.com/gama-platform/gama/tree/main/gama.ui.shared/syntax). See [Vintage color palettes](https://github.com/gama-platform/gama/blob/main/PALETTES.md) for Swiss, Warm Amber and Mineral simulation/chart palettes, editor configurations and paper-and-ink examples.
+
 ## Execution
 
 The **Execution** tab groups preferences for experiments, parameters, tests, memory, runtime errors and parallelism. The **Parameters** group includes **Display monitors in the parameters view**; when enabled, monitors appear in the Parameters view. See [Inspectors and monitors](InspectorsAndMonitors) for the dedicated Monitors view and monitor controls.

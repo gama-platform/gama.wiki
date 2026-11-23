@@ -6,6 +6,12 @@ GAMA validates GAML models and reports errors, warnings and information markers.
 
 Automatic validation is enabled for each GAML file by default. The **Editor options** menu contains **Automatic validation**. When it is disabled for the open file, choose **Validate now** from that menu to validate it.
 
+For large models, uncheck **Automatic validation** in the editor's top-right options menu to pause semantic validation and documentation rebuilding. The setting is remembered per file in workspace metadata, including after saving or reopening it. Parsing and syntax coloring remain active.
+
+A grey circle on navigator and editor-tab icons indicates that automatic validation is disabled and diagnostics may be outdated. **Validate now** is enabled only while automatic validation is disabled; it checks the current editor content and refreshes error annotations without re-enabling automatic validation. Both validation commands are at the end of the options menu.
+
+Running an experiment still compiles the model. Rechecking **Automatic validation** immediately validates the file, rebuilds its documentation and resumes automatic updates.
+
 The **Validation** view lists workspace markers and lets you show or hide warnings and information markers. Its **Validate all projects** control starts a validation of the workspace projects. Open the view from **Views > Show View... > Validation** if it is not already visible.
 
 ![The GAML editor's options menu shows Automatic validation enabled and Validate now.](resources/images/editingModels/editor_options_validation_current.png)

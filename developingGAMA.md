@@ -39,6 +39,7 @@ Set up your workspace with [Installing the development version](InstallingDevVer
     8. [Index of annotations](DevelopingIndexAnnotations)
 4. [Creating a release of GAMA](CreatingAReleaseOfGama)
 5. [Generation of the documentation](Documentation)
+6. [Export formats and player internals](ExportPluginTechnicalDocumentation)
+7. [Desktop startup and deferred initialization](DesktopStartup)
 
-New contributors should start with [Installing the development version](InstallingDevVersion), choose the guided **Get started...** path or the manual instructions, then read the [architecture](GamaArchitecture) overview. Plugin developers migrating code written for earlier versions should also read the
-[GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md). Before contributing, see the [contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md).
+New contributors should start with [Installing the development version](InstallingDevVersion), choose the guided **Get started...** path or the manual instructions, then read the [architecture](GamaArchitecture) overview. For older models, start with the [migration guide](Migrating-from-2025-06); plugin developers should also consult the [Java/API migration reference](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md). Before contributing, see the [contribution guidelines](https://github.com/gama-platform/gama/blob/main/.github/CONTRIBUTING.md).

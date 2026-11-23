@@ -329,6 +329,12 @@ Restore now uses the `restore` statement instead of a model loading action.
 
 See [Save and restore Simulations](Save-and-restore-simulations).
 
+## Playable models and editable project archives
+
+Playable models now use `.gamx` and open in GAMA's player. Previously exported playable `.gamp` files must be renamed to `.gamx`; their archive format is unchanged. The `.gamp` extension now identifies editable project archives for importing into a modeling workspace, not playable-model documents.
+
+See [Playable models](PlayableModels) for export, runtime compatibility, extra plugins and output recovery, or [Editable project archives](ProjectArchives) for project transfer. When reusing a workspace with another installation, follow [workspace repair](Troubleshooting#repair-a-workspace-after-switching-installations).
+
 ## Checklists
 
 ### Quick checklist (most common changes)

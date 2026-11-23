@@ -8,6 +8,19 @@ This openness allows the more than 2000 users of GAMA to use it for a wide varie
 
 The latest version of GAMA, labeled **2026-11**, can be freely [downloaded](https://gama-platform.github.io/download) or built from [source](https://github.com/gama-platform/gama/), and comes with hundreds of templates, [tutorials](Tutorials), and extensive [online documentation](#Documentation).
 
+## Start here
+
+| I want to... | Guide |
+|---|---|
+| Install or update GAMA | [Installation and launching](InstallationAndLaunching) |
+| Upgrade existing models | [Migrating to GAMA 2026](Migrating-from-2025-06) |
+| Learn to model | [Learn GAML step by step](LearnGAMLStepByStep) and [tutorials](Tutorials) |
+| Share a model or editable project | [Exporting models and projects](ExportingProjectsAsSimulationLaunchers), [playable models](PlayableModels) and [project archives](ProjectArchives) |
+| Run experiments remotely or without the desktop | [Headless and server guides](RunningHeadless) |
+| Develop GAMA or a plugin | [Developing GAMA](developingGAMA) |
+| Diagnose a problem | [Troubleshooting](Troubleshooting) |
+| See what changed | [Changelog](Changelog) |
+
 ## Data-driven models
 
 The relevance of agent-based models depends largely on the quality of the data on which they are built and the ease with which they can access it. GAMA offers the possibility to load and manipulate easily GIS (Geographic Information System) data in the models, in order to make them the environment of artificial agents. It is also possible to directly import and use directly in models a [large number of data types](DataTypes), such as CSV files, Shapefiles, [OSM](ManipulateOSMDatas) data, grids, images, SVG files, but also 3D files, such as 3DS or OBJ. GAMA also offers models the possibility to connect directly to [databases](UsingDatabase) and to use external tools and environments such as [R](CallingR).

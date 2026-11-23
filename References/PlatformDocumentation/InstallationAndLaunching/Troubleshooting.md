@@ -12,9 +12,23 @@ If you start GAMA from a terminal, save any error text printed there. You can al
 
 Open the model's entry in the [Validation view](ValidationOfModels) and read the reported errors and warnings. Check that the model's project is open and that imported models and required data files are available. See [Importing models and projects](ImportingModels) for projects that are stored outside the current workspace.
 
+## Repair a workspace after switching installations
+
+GAMA reconciles bundled model projects with the running installation at startup, including workspaces previously opened from Eclipse or another release. Library ownership is stored in workspace metadata independently of installation paths. A user project is not replaced merely because its name matches a library project; the bundled project is imported with a `(library)` suffix instead.
+
+Use **Clean and update workspace...** in the Models navigator to retry reconciliation and rebuild file metadata and projects. Library projects, including legacy projects and projects changed in an older installation, are relinked to the running installation's versions. No user copies or backups of library projects are created. Generated test projects from packaged and development installations are reconciled as the same projects; duplicate workspace references are removed without deleting their files. Original library files and genuine user projects are not deleted.
+
+The result dialog reports unresolved projects and discovery failures. The full latest report, including old and new locations, is in `<workspace>/.metadata/gama-library-repair.log`. Exported standalone simulations do not reconcile the model library.
+
 ## Displays are blank or render incorrectly
 
 Try the other display type available to the model, if it provides one. OpenGL displays use the computer's graphics stack; Java2D displays provide an alternative. Include the display type and relevant graphics hardware and driver versions when reporting a reproducible rendering problem.
+
+### macOS Java2D mouse stutter
+
+The desktop product includes the JVM option `-Dsun.java2d.metal=false` on macOS to reduce mouse-movement stalls inside Java2D displays. For a source launch or older installation without it, add the option to the launch configuration's VM arguments, or on its own line after `-vmargs` in the launcher's `.ini` file, then restart GAMA. Remove the option and restart to restore Java's default pipeline.
+
+The option disables the Java2D Metal pipeline for the entire JVM, not GAMA's OpenGL displays. It can reduce stuttering but may not eliminate it; Java2D performance may differ between models and systems.
 
 ## GAMA or a model runs out of memory
 

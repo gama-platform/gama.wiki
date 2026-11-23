@@ -31,7 +31,9 @@
     1. [Getting Started](HeadlessServer)
     2. [Headless Legacy](HeadlessLegacy)
     3. [Headless Batch](HeadlessBatch)
-6. [Exporting Projects As Simulation Launchers](ExportingProjectsAsSimulationLaunchers)
+6. [Exporting models and projects](ExportingProjectsAsSimulationLaunchers)
+    1. [Playable models (.gamx)](PlayableModels)
+    2. [Editable project archives (.gamp)](ProjectArchives)
 7. [Preferences](Preferences)
 8. [gama platform agent](PlatformAgent)
 9. [Troubleshooting](Troubleshooting)
@@ -139,6 +141,7 @@
 5. [Export plugin : Technical Documentation](ExportPluginTechnicalDocumentation)
 6. [Creating a release of GAMA](CreatingAReleaseOfGama)
 7. [Documentation generation](Documentation)
+8. [Desktop startup and deferred initialization](DesktopStartup)
 ---
 ## [Tutorials](Tutorials)
 1. [Predator Prey](PredatorPrey)

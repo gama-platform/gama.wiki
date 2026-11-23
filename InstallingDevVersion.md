@@ -169,6 +169,14 @@ The **Advanced...** page also groups other source repositories by category. The 
 | "No JDK 25" or launch failures about preview features | Register a full JDK 25 in **Installed JREs**, associate it with `JavaSE-25` and `JavaSE-21`, and select it in the launch configuration. |
 | A problem with the developer tools themselves | **GAMA > Report an issue...** opens a new issue in [gama-platform/gama.devtools](https://github.com/gama-platform/gama.devtools/issues). |
 
+### Mandatory GAML initialization failures
+
+If the mandatory `gama.api` or `gama.core` generated `GamlAdditions` cannot be loaded, constructed or initialized, GAMA terminates the JVM with status **42** (`GamaBundleLoader.EXIT_GAML_INITIALIZATION_FAILED`). This includes missing or incompatible generated classes/methods, linkage errors and static-initializer failures encountered while loading those additions. Diagnostics are still logged.
+
+The status applies to both GUI and headless launches; GUI application routing does not replace the JVM exit status. Launch tooling can recognize it to offer a clean/rebuild and relaunch without parsing console output. The GAMA Developer Tools plugin provides the recovery choices described in [Run GAMA](#6-run-gama); without it, clean and rebuild the source projects manually before relaunching.
+
+Status 42 is not a catch-all for startup failures. Errors in optional plugins remain logged without this fatal exit. Failures before the loader runs or outside mandatory-additions loading retain their existing handling, including the headless application's status 2 when its post-loading `ERRORED` check fails. Normal successful exits are unchanged.
+
 ## Manual alternative (without developer tools)
 
 For this route, use the Eclipse and JDK requirements in section 1, skip the developer-tools installation in section 2, and set up the workspace by hand:

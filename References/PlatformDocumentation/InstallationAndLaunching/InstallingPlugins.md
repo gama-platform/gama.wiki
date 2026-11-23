@@ -18,6 +18,10 @@ Copilot is not part of the platform: it is maintained separately in [gama.copilo
 
 You need a GitHub account with access to a Copilot plan. GitHub offers a limited free plan for eligible individual users; available features and usage limits depend on the plan. Check [GitHub's current Copilot plans](https://docs.github.com/en/copilot/get-started/plans). Copilot prompts you to sign in when authentication is needed. Its completion proposals appear in the GAML editor.
 
+The dedicated update site hosts GAMA's integration only: compatible Copilot components are downloaded from Microsoft, and platform dependencies from Eclipse **2026-03**. Installation therefore requires access to all these sites. Copilot is not bundled with GAMA or built by this repository's Maven reactor; use the standalone repository's dependency and build instructions when developing it.
+
+Use **Support > Check for updates...** for later updates. Report GAMA-specific Copilot packaging and integration problems in [gama.copilot's issue tracker](https://github.com/gama-platform/gama.copilot/issues); general GAML editor problems belong in [GAMA's issue tracker](https://github.com/gama-platform/gama/issues). See the [extension installation and maintainer notes](https://github.com/gama-platform/gama/blob/main/.github/SUPPORT.md#installing-gama-extensions) for dependency resolution and provisioning details.
+
 ### The models provided by a plugin
 
 Plugins that extend GAMA usually ship example models. They appear in the [navigator](NavigatingWorkspace) under the category they are shipped in (`models/<Category>` inside the plugin, `Library` otherwise); there is no separate `Plugin models` node any more. If they do not show up, use **Clean and update workspace...** from the contextual menu of a category to relink the library to the current installation.
