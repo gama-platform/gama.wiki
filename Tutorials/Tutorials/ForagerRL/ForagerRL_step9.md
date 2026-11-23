@@ -17,63 +17,15 @@ The forager agent has three responsibilities:
 2. **Compute its observation** (what it "sees")
 3. **Compute the reward** (how well it did)
 
-```gaml
-species forager {
-    float sensor_range <- 30.0;
-    float previous_distance <- 0.0;
-    
-    GymAgent gym_agent <- GymAgent[0];
-    
-    init {
-        previous_distance <- location distance_to food_location;
-        do compute_observation();
-    }
-}
-```
-
 ---
 
 ## Continuous Movement
 
 ### Action Format
 
-Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** — this creates smooth, natural trajectories instead of instant direction changes.
+Python sends a 2D acceleration vector `[ax, ay]`, where each component is in `[-1, 1]`. The forager has **velocity** with **friction** - this creates smooth, natural trajectories instead of instant direction changes.
 
-```gaml
-// Velocity variables on the forager species
-float velocity_x  <- 0.0;
-float velocity_y  <- 0.0;
-float friction    <- 0.8;      // damping per step
-float accel_force <- 1.5;      // how much the action pushes
-float max_speed   <- 3.0;      // speed cap
-bool  bumped      <- false;    // tracking collision for penalty
-
-action apply_action() {
-    if (empty(gym_agent.next_action)) { return; }
-    list act <- list(gym_agent.next_action);
-    if (length(act) < 2) { return; }
-    float ax <- float(act[0]);   // acceleration [-1, 1]
-    float ay <- float(act[1]);
-    
-    // Update velocity: friction + acceleration
-    velocity_x <- velocity_x * friction + ax * accel_force;
-    velocity_y <- velocity_y * friction + ay * accel_force;
-    
-    // Cap speed
-    float speed <- sqrt(velocity_x^2 + velocity_y^2);
-    if (speed > max_speed) {
-        velocity_x <- velocity_x * max_speed / speed;
-        velocity_y <- velocity_y * max_speed / speed;
-    }
-    
-    float move_x <- velocity_x;
-    float move_y <- velocity_y;
-    // ... collision + sliding (see complete model) ...
-    current_step <- current_step + 1;
-}
-```
-
-> **Why friction?** Without it, the forager would accelerate indefinitely. `friction = 0.8` means each step, 20% of velocity is lost. To maintain speed, the agent must keep "pushing". To stop, it just outputs `[0, 0]` and the velocity decays naturally.
+> **Why friction?** Each step, `friction = 0.8` retains 80% of the previous velocity before new acceleration is added, so 20% is lost. The separate `max_speed` value caps the resulting speed. To stop, the agent outputs `[0, 0]` and its remaining velocity decays naturally.
 
 ### Compared to Part 1
 
@@ -91,57 +43,13 @@ The forager builds a rich observation using its position, food direction, and ob
 
 ### Position & Food (5 values)
 
-```gaml
-float dist <- location distance_to food_location;
-float angle <- location towards food_location;
-
-gym_agent.state <- [
-    location.x / world_size,                 // [0] Normalized X
-    location.y / world_size,                 // [1] Normalized Y
-    min([1.0, dist / (world_size * 1.414)]), // [2] Normalized distance to food
-    (cos(angle) + 1.0) / 2.0,               // [3] Food direction X (normalized)
-    (sin(angle) + 1.0) / 2.0                // [4] Food direction Y (normalized)
-];
-```
-
 > **Why normalize?** Neural networks learn much better when all inputs are in the same range `[0, 1]`. Raw values like `x=85.0` and `dist=120.0` would create imbalance.
 
 ### Ray-Cast Sensors (8 values)
 
-The forager casts 8 rays around itself (every 45°) to detect obstacles:
+The forager casts eight rays at 45° intervals to detect obstacles. In the GAMA coordinate plane, 0° points along +x and increasing angles turn toward +y, so the sensors progress counterclockwise from right to upper-right, up, and around.
 
-```
-     45°  ·  90°
-          \|/
-    0° ───●─── 135°
-          /|\
-    315°  ·  225°
-         270°
-```
-
-```gaml
-list<float> sensors;
-loop i from: 0 to: 7 {
-    float ray_angle <- float(i) * 45.0;
-    point ray_end <- {
-        location.x + sensor_range * cos(ray_angle),
-        location.y + sensor_range * sin(ray_angle)
-    };
-    geometry ray <- line([location, ray_end]);
-    
-    float closest <- 1.0;  // 1.0 = nothing detected
-    loop obs over: obstacles {
-        if (ray intersects obs) {
-            geometry inter <- ray inter obs;
-            if (inter != nil) {
-                float d <- (location distance_to inter.location) / sensor_range;
-                closest <- min([closest, d]);
-            }
-        }
-    }
-    add closest to: sensors;
-}
-```
+![Eight obstacle sensor directions around the forager, labeled from 0° at the right counterclockwise toward +y to 315°.](resources/images/tutorials/forager_sensors.svg)
 
 Each sensor returns a value between 0 and 1:
 - **0.0** = obstacle is touching the agent
@@ -158,13 +66,13 @@ Each sensor returns a value between 0 and 1:
 | 3 | `(cos(angle)+1)/2` | [0, 1] | Food direction (X) |
 | 4 | `(sin(angle)+1)/2` | [0, 1] | Food direction (Y) |
 | 5 | sensor 0° | [0, 1] | Obstacle right |
-| 6 | sensor 45° | [0, 1] | Obstacle down-right |
-| 7 | sensor 90° | [0, 1] | Obstacle down |
-| 8 | sensor 135° | [0, 1] | Obstacle down-left |
+| 6 | sensor 45° | [0, 1] | Obstacle up-right |
+| 7 | sensor 90° | [0, 1] | Obstacle up |
+| 8 | sensor 135° | [0, 1] | Obstacle up-left |
 | 9 | sensor 180° | [0, 1] | Obstacle left |
-| 10 | sensor 225° | [0, 1] | Obstacle up-left |
-| 11 | sensor 270° | [0, 1] | Obstacle up |
-| 12 | sensor 315° | [0, 1] | Obstacle up-right |
+| 10 | sensor 225° | [0, 1] | Obstacle down-left |
+| 11 | sensor 270° | [0, 1] | Obstacle down |
+| 12 | sensor 315° | [0, 1] | Obstacle down-right |
 
 ---
 
@@ -172,54 +80,16 @@ Each sensor returns a value between 0 and 1:
 
 A well-designed reward function is critical for learning. We use **reward shaping** to guide the agent.
 
-```gaml
-action compute_reward() {
-    float dist <- location distance_to food_location;
-    
-    // Goal reached!
-    if (dist < food_radius) {
-        gym_agent.reward <- 100.0;
-        gym_agent.terminated <- true;
-        gym_agent.truncated <- false;
-        gym_agent.info <- map([]);
-        ask gym_agent { do update_data(); }
-        return;
-    }
-    
-    // Timeout
-    if (current_step >= max_steps) {
-        gym_agent.reward <- -1.0;
-        gym_agent.terminated <- false;
-        gym_agent.truncated <- true;
-        gym_agent.info <- map([]);
-        ask gym_agent { do update_data(); }
-        return;
-    }
-    
-    // Shaping: encourage getting closer
-    float delta <- previous_distance - dist;
-    float step_reward <- delta * 2.0 - 0.01;
-    if (bumped) { step_reward <- step_reward - 1.0; }
-    gym_agent.reward <- step_reward;
-    previous_distance <- dist;
-    
-    gym_agent.terminated <- false;
-    gym_agent.truncated <- false;
-    gym_agent.info <- map([]);
-    ask gym_agent { do update_data(); }
-}
-```
-
 ### Reward Breakdown
 
 | Event | Reward | Why? |
 |-------|--------|------|
 | **Reach food** | `+100.0` | Large positive reward for completing the task |
 | **Get closer** | `+delta × 2.0` | Encourages approach. If agent moves 1.5 units closer → reward = +3.0 |
-| **Get farther** | `−delta × 2.0` | Penalizes moving away from food |
-| **Each step** | `−0.01` | Small living penalty to encourage speed |
-| **Wall friction** | `−1.00` | Penalty if agent bumps or rubs against a wall |
-| **Timeout** | `−1.0` | Mild penalty for not finding food in 300 steps |
+| **Get farther** | `-delta × 2.0` | Penalizes moving away from food |
+| **Each step** | `-0.01` | Small living penalty to encourage speed |
+| **Obstacle collision** | `-1.00` | Penalty when the proposed move intersects a configured obstacle |
+| **Timeout** | `-1.0` | Mild penalty for not finding food in 300 steps |
 
 ### `terminated` vs `truncated`
 
@@ -227,24 +97,19 @@ This is a Gymnasium convention:
 - **`terminated = true`**: The episode ended because of the environment logic (food found).
 - **`truncated = true`**: The episode ended because of a time limit (max steps).
 
-Python handles them identically (both trigger `env.reset()`), but they mean different things for logging.
+Both flags end the current episode, so the Python loop can reset after either. Keep them separate for logging and for learning algorithms that bootstrap value estimates at a time-limit truncation.
 
 ---
 
 ## Forager Aspect
-
-```gaml
-aspect default {
-    draw circle(0.8) color: #blue;
-    draw circle(sensor_range) color: rgb(0, 0, 255, 30) border: rgb(0, 0, 255, 80);
-}
-```
 
 The forager is drawn as a blue circle with a semi-transparent sensor range indicator.
 
 ---
 
 ## Complete Model
+
+The complete model below combines the movement, observation and reward behavior with the bridge defined in the previous step.
 
 ```gaml
 /**
@@ -264,8 +129,6 @@ global {
 	list<geometry> obstacles <- [];
 	int max_steps <- 300;
 	int current_step <- 0;
-	int gama_server_port <- 0;
-	
 	init {
 		// Same 6 obstacle cells as native, each = 10×10 square
 		obstacles << square(10) at_location {25.0, 25.0};  // cell (2,2)
@@ -307,22 +170,15 @@ global {
 species GymAgent {
 	map<string, unknown> action_space;
 	map<string, unknown> observation_space;
-	list<float> state <- list_with(13, 0.0);
+	unknown state <- list_with(13, 0.0);
 	float reward <- 0.0;
 	bool terminated <- false;
 	bool truncated <- false;
 	map<string, unknown> info <- [];
-	list<float> next_action;
+	unknown next_action;
 	map<string, unknown> data <- [];
 	
-	// Called by gama-gymnasium with a JSON string like '[0.32, -0.08]'
-	// Generic: works for any action type and any number of dimensions
-	action set_action(string json_str) {
-		next_action <- list(from_json(json_str));
-		return "ok";
-	}
-	
-	action update_data() {
+	action update_data {
 		data <- [
 			"State"::state,
 			"Reward"::reward,
@@ -474,9 +330,8 @@ species forager {
 }
 
 experiment gym_env {
-	parameter "communication_port" var: gama_server_port;
 	output {
-		display Continuous_World title: "Continuous World" type: 2d {
+		display Continuous_World title: "Continuous World" renderer: 2d {
 			graphics "background" {
 				draw rectangle(world_size, world_size) at: {world_size/2, world_size/2} color: rgb(240, 240, 240);
 			}
@@ -493,4 +348,3 @@ experiment gym_env {
 	}
 }
 ```
-

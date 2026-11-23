@@ -1,5 +1,9 @@
 # Inheritance
 
+Open the complete class example from the model library: [Classes - 03 - Inheritance](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2003%20-%20Inheritance.gaml).
+
+The examples before the full listing are focused excerpts. The final listing includes every class used in its experiment.
+
 ## Declaring a Parent Class
 
 Every class that does not declare an explicit parent extends the built-in root class `object`. Use `parent:` to declare inheritance:
@@ -37,7 +41,7 @@ class car parent: vehicle {
 	float move() {
 		if fuel <= 0.0 {
 			speed <- 0.0;
-			return 0.0;   // out of fuel — can't move
+			return 0.0;   // out of fuel - can't move
 		}
 		float d <- super.move();                       // parent handles distance
 		fuel <- max(0.0, fuel - d * consumption_per_km);  // consume fuel
@@ -59,7 +63,6 @@ class car parent: vehicle {
 
 * `parent: ClassName` makes the new class extend that class.
 * `super.action(args)` calls the parent's version of a **typed action** (one that returns a value).
-* `invoke action(args)` calls the parent's version of a **void procedure** (action with no return).
 * Redefining an action with the same signature overrides it (dynamic dispatch).
 
 ## Second Child with Same Parent
@@ -73,7 +76,7 @@ class bicycle parent: vehicle {
 	float max_speed <- 30.0;                       // override parent max
 	string rider <- "nobody";                       // new attribute
 	
-	// Does NOT override move() — the parent implementation is used as-is.
+	// Does NOT override move() - the parent implementation is used as-is.
 	// Only overrides summary().
 	string summary() {
 		return super.summary() + "  rider=" + rider;
@@ -86,7 +89,7 @@ class bicycle parent: vehicle {
 A child can extend another child, creating a hierarchy:
 
 ```
-class sports_car parent: car {     // car extends vehicle — so sports_car extends both
+class sports_car parent: car {     // car extends vehicle - so sports_car extends both
 	
 	string name <- "sports_car";
 	float max_speed <- 250.0;         // override car's max_speed
@@ -131,7 +134,7 @@ c  is vehicle;     // true (parent)
 sc is sports_car;  // true
 sc is car;         // true (sc extends car, which extends vehicle)
 sc is vehicle;     // true (transitive)
-b  is car;         // false (sibling — both extend vehicle but are unrelated)
+b  is car;         // false (sibling - both extend vehicle but are unrelated)
 ```
 
 ## Polymorphic Lists
@@ -143,7 +146,6 @@ list<vehicle> fleet <- [c, b, sc];
 
 loop v over: fleet {
 	v.move();            // dispatches to the actual object's overridden move()
-	v.accelerate(20.0);  // shared inherited action — same for all
 	write v.summary();   // dispatches to each class's overridden summary()
 }
 ```
@@ -163,6 +165,8 @@ write only_cars collect each.name;   // ["sedan", "gt500"]
 ## Example: Full Model
 
 ```
+model Inheritance
+
 class vehicle {
 	string name <- "vehicle";
 	float speed <- 0.0;
@@ -199,6 +203,16 @@ class car parent: vehicle {
 	}
 }
 
+class bicycle parent: vehicle {
+	string name <- "bicycle";
+	float max_speed <- 30.0;
+	string rider <- "nobody";
+
+	string summary() {
+		return super.summary() + "  rider=" + rider;
+	}
+}
+
 global {
 	init {
 		car c <- car(name: "sedan", speed: 80.0, fuel: 40.0, max_speed: 180.0);
@@ -222,7 +236,7 @@ global {
 	}
 }
 
-experiment Inheritance title: "Inheritance" type: gui {}
+experiment Inheritance title: "Inheritance" mode: gui {}
 ```
 
 ## Key Takeaways

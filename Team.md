@@ -1,8 +1,10 @@
 # Team
 
-## Development Teams
+This page credits organizations and people associated with GAMA's development. Affiliations, roles and contribution descriptions can change; use the linked institutional profiles for current information.
 
-GAMA is developed by several teams under the umbrella of the IRD/SU international research unit [UMMISCO](http://www.ummisco.fr/):
+## Organizations
+
+The institutions and research groups below have contributed to GAMA; [UMMISCO](http://www.ummisco.fr/) coordinates part of this work:
 
 * [UMI 209 UMMISCO](https://www.ummisco.fr/), IRD/SU, 32 Avenue Henri Varagnat, 93143 Bondy Cedex, France.
 * [ACROSS International Joint Lab](https://across-lab.org), Thuyloi University, Hanoi, Vietnam (since 2021)
@@ -13,11 +15,11 @@ GAMA is developed by several teams under the umbrella of the IRD/SU internationa
 * [UMR 8623 LRI](http://www.lri.fr), CNRS/University Paris-Sud, France (2011 - 2019).
 * [MSI Research Team](https://ifi.vnu.edu.vn/en/news/Research/Modeling-and-Simulation-Lab-MSI-LAB-346.html), Vietnam National University, Hanoi, Vietnam (2007 - 2015).
 
-## Developers
-GAMA is being designed, developed and maintained by an active group of researchers coming from these different institutions. Please find below a short introduction to each of them and a summary of their contributions to the platform:
+## Contributors
+The following people have contributed to the platform. The summaries describe areas of contribution and are not a current staff directory:
 
 * **[Alexis Drogoul](https://www.researchgate.net/profile/Alexis_Drogoul)**, Senior Researcher at the [IRD](http://www.ird.fr), member of the [UMMISCO](http://www.ummisco.ird.fr) International Research Unit. Mostly working on agent-based modeling and simulation. Has contributed and still contributes to the original design of the platform, including the GAML language (from the meta-model to the editor) and simulation facilities like Java2D displays.
-* **[Patrick Taillandier](https://www.researchgate.net/profile/Patrick_Taillandier)**, Senior Researcher at [INRAE](http://www.inrae.fr/en/), member of the [MIAT](https://mia.toulouse.inra.fr) Research Unit. Contributes since 2008 to the spatial and graph features (GIS integration, spatial operators), graphical modeling, human behavior modeling, model exploration and traffic simulation. 
+* **[Patrick Taillandier](https://www.researchgate.net/profile/Patrick_Taillandier)**, Senior Researcher at [INRAE](http://www.inrae.fr/en/), member of the [MIAT](https://mia.toulouse.inra.fr) Research Unit. Contributes since 2008 to the spatial and graph features (GIS integration, spatial operators), graphical modeling, human behavior modeling, model exploration and traffic simulation.
 * **[Benoit Gaudou](http://www.researchgate.net/profile/Benoit_Gaudou)**, Associate Professor at the [University Toulouse 1 Capitole](http://www.ut-capitole.fr/), member of the [IRIT](http://www.irit.fr/) CNRS Mixed Research Unit. Contributes since 2010 to documentation and unit test generation and coupling mathematical (ODE and PDE) and agent paradigms.
 * **[Arnaud Grignard](https://www.media.mit.edu/people/agrignar/overview/)**, Computer Scientist at [Université de Lyon](https://www.universite-lyon.fr/) as a Marie Curie Fellowship and research associate at the [MIT Media Lab](https://www.media.mit.edu/) [CityScience](https://www.media.mit.edu/groups/city-science/overview/),  software engineer and PhD fellow ([PDI-MSC](http://www.ummisco.ird.fr/pdi/)) at [SU](http://www.upmc.fr/). Contributes since 2011 to the development of new features related to visualization, interaction, online analysis and tangible interfaces.
 * **[Huynh Quang Nghi](https://www.researchgate.net/profile/Huynh_Quang_Nghi2)**, software engineering lecturer at [CTU](http://www.ctu.edu.vn) and PhD fellow ([PDI-MSC](http://www.ummisco.ird.fr/pdi/)) at [SU](http://www.upmc.fr/). Contributes since 2012 to the development of new features related to GAML parser, coupling formalisms in EBM-ABM and ABM-ABM, GAMA server and co-modeling.
@@ -30,6 +32,11 @@ GAMA is being designed, developed and maintained by an active group of researche
 * **[Jean-Daniel Zucker](https://www.researchgate.net/profile/Jean-daniel_Zucker)**, Senior Researcher at [IRD](http://www.ird.fr), member and director of [UMMISCO](http://www.ummisco.ird.fr). Mostly working on Machine Learning and also optimization using agent-based modeling and simulation. Has contributed to different models and advised different students on GAMA since its beginning.
 * **[Arthur Brugiere](https://scholar.google.com/citations?hl=en&user=Zk8mYXoAAAAJ)**, Lead Technical Officer at UMMISCO Vietnam. In charge of the build tools and the architecture of GAMA repositories. Working mainly on multi-level capabilities inside GAMA.
 * **[Baptiste Lesquoy](https://github.com/lesquoyb)**, International volunteer at UMMISCO Vietnam. In charge of the co-development of GAMA server. Working mainly on coupling GAMA with various environments (Unreal Engine, Python, R, Matlab...).
-* **[Srirama Bhamidipati](https://scholar.google.com/citations?hl=en&user=1c5w1z8AAAAJ)**, Independent researcher. In charge of the development of the communication and documentation around GAMA, community manager of the GAMA Google Group. 
-* **Tri Nguyen Huu**, researcher at [IRD](http://www.ird.fr), member of UMMISCO. In charge of the development and maintenance of the `maths` plugin. Has contributed a number of library models on the coupling of equation-based modelling and agent-based modelling. 
-* **[Yann Pomie](https://github.com/WoodenMaiden)**, software engineer (devops), member of DIADE (University of Montpellier, IRD). In charge of the continuous integration on GitHub and various build strategies. 
+* **[Srirama Bhamidipati](https://scholar.google.com/citations?hl=en&user=1c5w1z8AAAAJ)**, Independent researcher. In charge of the development of the communication and documentation around GAMA, community manager of the GAMA Google Group.
+* **Tri Nguyen Huu**, researcher at [IRD](http://www.ird.fr), member of UMMISCO. In charge of the development and maintenance of the `maths` plugin. Has contributed a number of library models on the coupling of equation-based modelling and agent-based modelling.
+* **[Yann Pomie](https://github.com/WoodenMaiden)**, software engineer (devops), member of DIADE (University of Montpellier, IRD). In charge of the continuous integration on GitHub and various build strategies.
+
+## Related community pages
+
+- [Projects using GAMA](Projects)
+- [Previous conferences](PreviousConferences)

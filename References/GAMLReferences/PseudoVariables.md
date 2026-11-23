@@ -1,6 +1,6 @@
 # Pseudo-variables
 
-The expressions known as **pseudo-variables** are special read-only variables that are not declared anywhere (at least not in a species), and which represent a value that changes depending on the context of execution.
+The expressions known as **pseudo-variables** are special read-only variables that are not declared anywhere (at least not in a species), and which represent a value that changes depending on the context of execution. Five of them exist, one per expression class in the compiler: `self`, `super`, `myself`, `each` and `experiment`, each described below. A sixth name, `@`, is the same mechanism as `each`: it designates the accumulator inside the body of `reduce` and `scan`. A name that looks like one of them is not one: `my_speed`, for instance, is simply a variable that a model has declared under that name.
 
 ## self
 The pseudo-variable `self` always holds a reference to the agent executing the current statement.
@@ -59,6 +59,9 @@ create species (self) number: 10 {
    }
 }
 ```
+
+## experiment
+The pseudo-variable `experiment` holds the experiment currently running, and is how a statement reaches the experiment itself rather than the simulation or an agent. Its type is `experiment`. It responds to three actions of the platform on the running experiment: `update_outputs`, which takes a `recompute` argument, `update_parameters`, and `compact_memory`.
 
 ## each
 `each` is available only in the right-hand argument of [iterators](OperatorsSZ#Iterator-operators).  It is a pseudo-variable that represents, in turn, each of the elements of the left-hand container. It can then take any type depending on the context.

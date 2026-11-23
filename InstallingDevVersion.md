@@ -1,12 +1,8 @@
 # Installing the development version
 
-This page explains how to set up an Eclipse workspace to develop GAMA from its sources. The development
-version lives in the `main` branch of [gama-platform/gama](https://github.com/gama-platform/gama). Changes
-made in other branches only reach a GAMA release through a reviewed pull request.
+This page explains how to set up an Eclipse workspace to develop GAMA from its sources. The development version lives in the `main` branch of [gama-platform/gama](https://github.com/gama-platform/gama). Changes made in other branches only reach a GAMA release through a reviewed pull request.
 
-Most of the setup is automated by the **GAMA Developer Tools**, an Eclipse plugin that clones the sources,
-imports the projects, checks the workspace, launches GAMA and repairs generated code. This page covers
-both guided and manual setup. The complete reference of the tools is the
+Most of the setup is automated by the **GAMA Developer Tools**, an Eclipse plugin that clones the sources, imports the projects, checks the workspace, launches GAMA and repairs generated code. This page covers both guided and manual setup. The complete reference of the tools is the
 [GAMA Developer Tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md).
 
 ## 1. Prepare the environment
@@ -30,73 +26,49 @@ both guided and manual setup. The complete reference of the tools is the
    `JavaSE-21` is used by `gama.annotations`, which keeps a Java 21 compatibility target; JDK 25 can compile
    for both. Keep the compiler settings checked in with the projects.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-execution-environments.png
-Shows: Eclipse Preferences > Java > Installed JREs > Execution Environments, with JavaSE-21 selected and the JDK 25 checked as compatible JRE in the right-hand list.
-When added, replace this comment with: ![Associating JDK 25 with the JavaSE-21 and JavaSE-25 execution environments](resources/images/developingGAMA/installingdevversion-execution-environments.png) -->
+![Eclipse Preferences shows JavaSE-21 selected and JDK 25 checked as a compatible JRE.](resources/images/developingGAMA/installingdevversion-execution-environments.png)
 
 ## 2. Install the GAMA Developer Tools
 
 1. Choose **Help > Install New Software...** and add the update site `https://gama-platform.org/gama.devtools/`.
 2. Select **GAMA Developer Tools**, finish the installation and restart Eclipse.
 
-Install them in the Eclipse IDE used for development, not in a GAMA application. A **GAMA** menu and a GAMA
-toolbar are added to Eclipse. Later updates are installed with **GAMA > Update GAMA tools...**; the menu item
-reads **Update GAMA tools... (update available)** when a newer version is published.
+Install them in the Eclipse IDE used for development, not in a GAMA application. A **GAMA** menu and a GAMA toolbar are added to Eclipse. Later updates are installed with **GAMA > Update GAMA tools...**; the menu item reads **Update GAMA tools... (update available)** when a newer version is published.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-gama-menu.png
-Shows: the GAMA menu of Eclipse opened, with the "Install GAMA sources" submenu expanded (Install core plugins..., Install graphical editor..., Install community plugins...), the other entries (Run GAMA, Clean GAMA plugins, Repair GAMA plugins, Check workspace..., etc.) visible.
-When added, replace this comment with: ![The GAMA menu added by the developer tools](resources/images/developingGAMA/installingdevversion-gama-menu.png) -->
+![The GAMA menu in Eclipse with Install GAMA sources open, showing the core and community installers.](resources/images/developingGAMA/installingdevversion-gama-menu.png)
 
 ## 3. Recommended: use Get started...
 
-After restarting Eclipse, choose **GAMA > Get started...**, or accept the startup prompt in a workspace
-without a `gama.core` project. A closed `gama.core` project also suppresses the prompt. Declining it
-without selecting **Do not ask again in this workspace** allows it to appear at the next startup.
-The prompt can be re-enabled in **Preferences > GAMA Developer Tools**; the menu remains available.
-This guided route checks prerequisites, helps register JDK 25, opens the source installers, provides an
-explicit clean-and-build step, and lets you create or use a GUI launch configuration.
+After restarting Eclipse, choose **GAMA > Get started...**, or accept the startup prompt in a workspace without a `gama.core` project. A closed `gama.core` project also suppresses the prompt. Declining it without selecting **Do not ask again in this workspace** allows it to appear at the next startup. The prompt can be re-enabled in **Preferences > GAMA Developer Tools**; the menu remains available. This guided route checks prerequisites, helps register JDK 25, opens the source installers, provides an explicit clean-and-build step, and lets you create or use a GUI launch configuration.
 
 1. **Check Eclipse:** review the version (2026-03 or newer), Java runtime (21+), JDT, PDE, Xtext/MWE2
    and memory checks. The wizard links to installation help; it does not install Eclipse components
    or change `eclipse.ini`. A heap of about 2 GB (`-Xmx2048m` after `-vmargs`) is recommended.
 2. **Configure JDK 25:** select a detected full JDK 25 or browse to one. **Next** registers it.
    Making it the workspace default and associating it with `JavaSE-25` and `JavaSE-21` are selected
-   by default. Eclipse continues running on its existing JVM; downloading/installing the JDK is manual.
-3. **Install sources:** the page opens the core, graphical editor and community installers. Required
-   core projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when
-   missing. Review checkout, branch, project, working-set and optional preference choices. This page
-   defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
+   by default. The page identifies any workspace associations that still need applying. Eclipse
+   continues running on its existing JVM; downloading/installing the JDK is manual.
+3. **Install sources:** the wizard checks whether the core projects are available and offers the core and community source installers. If required core projects are missing, use **Install core plugins...**; optional repositories can be selected with **Install community plugins...**. Required projects `gama.annotations`, `gama.processor` and `gaml.grammar` cannot be deselected when missing. Review checkout, branch, project, working-set and optional preference choices. This page defers the installer-scheduled clean/build; Eclipse automatic building may still occur.
 4. **Clean and build:** click **Clean and build now** to save editors, refresh, repair plugin settings,
-   clean/rebuild and report generated-addition, build and target-platform issues. A completed build
-   attempt lets you continue even if errors remain; review the reported problems before proceeding.
+   clean/rebuild and report generated-addition, build and target-platform issues. The summary separates
+   GAML generation, plug-in configuration and target-platform status. A completed build attempt lets you
+   continue even if errors remain; review the reported problems before proceeding.
 5. **Run GAMA:** select Run, Debug or configuration-only. The wizard uses the associated GUI launch
    or can generate a fresh default while retaining the old configuration. Launch validation and a
    cancellable workspace refresh happen before a requested launch.
 
-The wizard is interactive and does not automatically download JDKs, install Eclipse components,
-run the build, or launch GAMA. The running Eclipse installation is the PDE target; no GAMA `.target`
-file needs to be imported. Missing bundles are diagnosed with links to **Install New Software...**
-and **Target Platform**, but the wizard does not install them or create/activate a target definition.
+The wizard is interactive and does not automatically download JDKs, install Eclipse components, run the build, or launch GAMA. The running Eclipse installation is the PDE target; no GAMA `.target`
+file needs to be imported. Missing bundles are diagnosed with links to **Install New Software...** and **Target Platform**, but the wizard does not install them or create/activate a target definition.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-prompt.png
-Shows: The first-start "GAMA Development" yes/no prompt, including the workspace-only "Do not ask again" checkbox.
-When added, replace this comment with: ![The GAMA developer-tools startup prompt](resources/images/developingGAMA/installingdevversion-getting-started-prompt.png) -->
+![The first-start GAMA Development prompt in Eclipse, with the workspace-only Do not ask again option.](resources/images/developingGAMA/installingdevversion-getting-started-prompt.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-jdk.png
-Shows: The Get started wizard's Configure JDK 25 page, with a registered or detected JDK and both default-JRE and execution-environment options visible.
-When added, replace this comment with: ![Selecting and configuring JDK 25 in Get started](resources/images/developingGAMA/installingdevversion-getting-started-jdk.png) -->
+![The Configure JDK 25 page shows a detected JDK, pending workspace associations and the selected options to apply them.](resources/images/developingGAMA/installingdevversion-getting-started-jdk.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-sources.png
-Shows: The Get started wizard's Install the GAMA sources page, with core, graphical editor and community installer buttons and project status.
-When added, replace this comment with: ![Installing sources from Get started](resources/images/developingGAMA/installingdevversion-getting-started-sources.png) -->
+![The source step reports missing core projects and offers the core and community installers.](resources/images/developingGAMA/installingdevversion-getting-started-sources.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-build.png
-Shows: The Get started wizard's Clean and build page with its build action and completed diagnostic results.
-When added, replace this comment with: ![Building and reviewing diagnostics in Get started](resources/images/developingGAMA/installingdevversion-getting-started-build.png) -->
+![The completed workspace build reports generated GAML additions and a resolved target platform, alongside a stale annotation-processor warning.](resources/images/developingGAMA/installingdevversion-getting-started-build.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-getting-started-launch.png
-Shows: The Get started wizard's Run GAMA page with run/debug/configuration-only choices and the selected JDK 25.
-When added, replace this comment with: ![Choosing how to run GAMA in Get started](resources/images/developingGAMA/installingdevversion-getting-started-launch.png) -->
+![The Run GAMA page lists run, debug and configuration-only choices and the JDK 25 for the generated launch configuration.](resources/images/developingGAMA/installingdevversion-getting-started-launch.png)
 
 ## 4. Use the individual source installer
 
@@ -122,34 +94,37 @@ The guided wizard is recommended. You can also use the source installer directly
      review this choice before importing them.
    - *Close `gama.parent`* (recommended, selected by default): disables the Maven compilation of the parent
      project inside Eclipse. It does not remove anything from the checkout.
-4. **Finish** imports the projects, applies the selected settings, then schedules a workspace refresh, a
+   - *Include additional imported source features in GAMA launches and Maven/release builds*: applies to
+     additional repositories, not the base GAMA checkout. It updates the GUI product, the mapped
+     feature-based GUI launch and the GAMA Maven reactor. Standalone repositories keep their own Maven
+     parents and modules; their p2 repositories are made available to GAMA, while their dependencies must
+     be resolved separately in Eclipse’s target platform. A plugin without a feature can be added with its
+     **GAMA > Add to GAMA build...** project context-menu command.
+4. **Finish** saves editors, imports the projects, applies the selected settings, then schedules a workspace refresh, a
    clean and a full build. The first build takes a while: follow it in the Progress view.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-install-core-projects.png
-Shows: the "Install core plugins" wizard, project selection page, with the core projects preselected and gama.annotations / gama.processor / gaml.grammar shown as required (checked and not deselectable).
-When added, replace this comment with: ![Selecting the core projects to import](resources/images/developingGAMA/installingdevversion-install-core-projects.png) -->
+![The core source installer shows preselected projects and identifies gama.annotations, gama.processor and gaml.grammar as required imports.](resources/images/developingGAMA/installingdevversion-install-core-projects.png)
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-install-core-options.png
-Shows: the last page of the "Install core plugins" wizard, with the working set choices, the three opt-in preference checkboxes and the "close gama.parent" option checked.
-When added, replace this comment with: ![Working sets, preferences and gama.parent options](resources/images/developingGAMA/installingdevversion-install-core-options.png) -->
+![The core installer workspace options show working sets, optional Eclipse preferences, the recommended gama.parent setting and the additional-source build option.](resources/images/developingGAMA/installingdevversion-install-core-options.png)
 
 Cancelling or a failure keeps what has already been cloned or imported; nothing is rolled back.
 
 ## 5. Check the workspace
 
-When the build is finished, choose **GAMA > Check workspace...**. It reports missing workspace projects,
-target-platform bundles required by the GUI product, plugin configuration problems (annotation processing,
+When the build is finished, choose **GAMA > Check workspace...**. It reports missing workspace projects, target-platform bundles required by the GUI product, plugin configuration problems (annotation processing,
 `gaml/` source folder, `plugin.xml`, encoding...) and the absence of a compatible JDK 25. After confirmation,
-it can repair the fixable plugin settings or open the core source installer. Nothing is changed without
-confirmation.
+it can repair the fixable plugin settings or open the core source installer. Nothing is changed without confirmation.
 
 ## 6. Run GAMA
 
 Use **GAMA > Run GAMA > Run UI** (or the blue *Run* icon of the GAMA toolbar).
 
+![The GAMA menu's Run GAMA submenu lists the configuration command and GUI, headless, test and debug actions.](resources/images/developingGAMA/installingdevversion-run-gama-menu.png)
+
 - **First launch.** **Run GAMA > Configure...** opens: select an existing *Eclipse Application* launch
   configuration or generate a default one (`GAMA - GUI`, `GAMA - Headless`, `GAMA - Tests`) using the
-  registered JDK 25. Defaults are generated from `gama.product/gama.product` (or
+  registered JDK 25. The **GAMA flavor** selector provides GUI, Headless and Tests. Defaults are generated
+   from `gama.product/gama.product` (or
   `gama.product/gama.headless.product`). **Edit configuration...** opens the standard Eclipse launch
   properties (memory, arguments, plugins); **Restore generated defaults...** creates a fresh configuration
   and keeps the old one.
@@ -165,26 +140,20 @@ Use **GAMA > Run GAMA > Run UI** (or the blue *Run* icon of the GAMA toolbar).
   (in the original run or debug mode) only happens if every `GamlAdditions` class was regenerated without
   build errors.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/installingdevversion-configure-launches.png
-Shows: the "Configure GAMA Launches" dialog (GAMA > Run GAMA > Configure...), with the GUI / Headless / Tests flavors, the associated configurations and the buttons to edit or restore generated defaults.
-When added, replace this comment with: ![Configuring the GAMA launch configurations](resources/images/developingGAMA/installingdevversion-configure-launches.png) -->
+![Configure GAMA Launches selects a flavor and launch configuration, shows the JDK 25 and provides controls to edit or restore generated defaults.](resources/images/developingGAMA/installingdevversion-configure-launches.png)
 
 ## Keeping up to date
 
-To update the sources, run **GAMA > Install GAMA sources > Install core plugins...** again on the same
-checkout: the wizard fetches and **fast-forwards** it (only fast-forward updates are performed), and lists
-new projects to import. Commit, stash or reconcile local changes first (with EGit or the command line). You
-can also pull with any Git client. After an update, run **GAMA > Clean GAMA plugins**.
+To update the sources, run **GAMA > Install GAMA sources > Install core plugins...** again on the same checkout: the wizard fetches and **fast-forwards** it (only fast-forward updates are performed), and lists new projects to import. Commit, stash or reconcile local changes first (with EGit or the command line). You can also pull with any Git client. After an update, run **GAMA > Clean GAMA plugins**.
 
 ## Graphical editor and community plugins
 
-The **Install GAMA sources** submenu provides two other variants of the same wizard:
+The **Install GAMA sources** submenu provides the core and community source installers. There is no separate **Install graphical editor...** command. To develop the Graphical Editor, use **Advanced...** in the core source installer and select `gama.graphical.modeling` in the **Visualisation** category. The current repository list shows branch `GAMA_2026-06`; check the branch displayed for compatibility with the GAMA source checkout before importing it. The installer checks out selected repositories; it does not install them into the running Eclipse. To install the Graphical Editor in a GAMA application, see [Using extensions](Using-extensions).
 
-- **Install graphical editor...** uses
-  [gama-platform-plugins/gama.graphical.modeling](https://github.com/gama-platform-plugins/gama.graphical.modeling),
-  branch `GAMA_2026-06`, with all its projects preselected.
-- **Install community plugins...** lists the repositories of the
-  [gama-platform-plugins](https://github.com/gama-platform-plugins) organization that have a `GAMA_2026-06`
+The **Advanced...** page also groups other source repositories by category. The current list shows `gama.copilot` under **AI, LLMs, ML** (`main`), `gama` under **Core components** (`main`), and `gama.shared.models` under **Model library** (`main`). Branches can differ by repository; check the displayed branch before selecting an optional checkout.
+
+- **Install community plugins...** lists repositories from the
+  [gama-platform-plugins](https://github.com/gama-platform-plugins) organization that have a `GAMA_2026-11`
   branch with Eclipse projects. Load the list and select the projects explicitly: only the repositories
   containing selected projects are cloned (one subdirectory per repository), and the projects are added to
   the **COMMUNITY** working set. Repositories without that branch are shown as unavailable.
@@ -202,8 +171,7 @@ The **Install GAMA sources** submenu provides two other variants of the same wiz
 
 ## Manual alternative (without developer tools)
 
-For this route, use the Eclipse and JDK requirements in section 1, skip the developer-tools
-installation in section 2, and set up the workspace by hand:
+For this route, use the Eclipse and JDK requirements in section 1, skip the developer-tools installation in section 2, and set up the workspace by hand:
 
 1. Clone `https://github.com/gama-platform/gama.git` (branch `main`) with EGit or any Git client.
 2. Import the projects with **File > Import... > General > Existing Projects into Workspace**, selecting the
@@ -233,5 +201,4 @@ installation in section 2, and set up the workspace by hand:
    Launch GAMA by opening `gama.product/gama.product` and using **Launch an Eclipse application** in its
    *Overview* tab, with a JDK 25 runtime and the product's VM arguments including `--enable-preview`.
 
-Generated launch configurations, workspace checks, automatic repairs and the exit-42 recovery are then not
-available.
+Generated launch configurations, workspace checks, automatic repairs and the exit-42 recovery are then not available.

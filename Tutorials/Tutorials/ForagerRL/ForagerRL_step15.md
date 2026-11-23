@@ -1,157 +1,45 @@
-# 15. Testing & Tutorial Summary
+# 15. Evaluate a multi-agent policy
 
-By **Killian Trouillet**
+Use a fresh episode and the same model and space definitions as during training. The excerpt below assumes that `env` is a configured `GamaParallelEnv` and that `policy` accepts an agent identifier and observation and returns a valid action for that agent.
 
----
+## Run an evaluation episode
 
-# Step 15: Testing & Tutorial Summary
-
-## Testing the Trained Multi-Agent Policy
-
-After training, we load the shared PPO model and run both foragers in the GAMA GUI.
-
-### Starting GAMA GUI
-
-Open GAMA normally. The GUI server runs on port **1000** by default.
-
-### Loading the Shared Model
+PettingZoo's parallel step returns dictionaries of observations, rewards, terminations and truncations. Accumulate rewards by agent, and preserve the distinction between an environment termination and a truncation such as a time limit:
 
 ```python
-from train_forager_petz import PPOAgent
+observations, infos = env.reset()
+episode_agent_ids = list(observations)
+episode_rewards = {agent_id: 0.0 for agent_id in episode_agent_ids}
+max_steps = 1000
 
-agent = PPOAgent(state_dim=15, action_dim=2)
-agent.load("saved_models/ppo_forager.pth")
+for _ in range(max_steps):
+    if not observations:
+        break
+    actions = {
+        agent_id: policy(agent_id, observation)
+        for agent_id, observation in observations.items()
+    }
+    observations, rewards, terminations, truncations, infos = env.step(actions)
+    for agent_id, reward in rewards.items():
+        episode_rewards[agent_id] += reward
+    if all(
+        terminations.get(agent_id, False) or truncations.get(agent_id, False)
+        for agent_id in episode_agent_ids
+    ):
+        break
+
+print(episode_rewards)
+env.close()
 ```
 
-One model, shared by both foragers — just like training.
+Choose a positive `max_steps` appropriate for the model. This loop assumes the GAMA model returns termination or truncation entries for every agent registered at reset; adapt the stop condition if the model uses a different episode lifecycle. The PettingZoo package wrapper and the Forager-specific bridge and training logic have not been validated together, so this example illustrates evaluation over the parallel API and does not report Forager results.
 
-### Running a Cooperative Episode
+## Tutorial summary
 
-```python
-obs, _ = env.reset()
-done = False
-while not done:
-    actions = {}
-    for agent_id in env.agents:
-        action, _, _ = agent.select_action(
-            np.array(obs[agent_id], dtype=np.float32),
-            test=True   # ← deterministic: use mean action
-        )
-        actions[agent_id] = action
+| Part | Method | Main representation |
+|---|---|---|
+| [1. Tabular Q-learning](ForagerRL_step1) | GAML implementation | Grid states and a Q-table |
+| [2. Continuous forager](ForagerRL_step7) | Gymnasium bridge | Continuous observations and actions |
+| [3. Multi-agent foragers](ForagerRL_step12) | PettingZoo parallel interface | Per-agent observations, actions and rewards |
 
-    obs, rewards, terminations, truncations, _ = env.step(actions)
-    done = all(terminations.values()) or all(truncations.values())
-    time.sleep(0.1)
-```
-
-### What You Should See
-
-In the GAMA GUI:
-- **Blue** `forager_0` navigates with its LIDAR cone around the left obstacles.
-- **Teal** `forager_1` follows a slightly different path due to its starting position.
-- The first to arrive at the green food **turns orange** and freezes.
-- When **both** are orange, the episode ends: cooperative success.
-
----
-
-## Running the Test Script
-
-```bash
-cd models/petz
-python test_forager_petz.py
-```
-
-### Expected Console Output
-
-```
-=======================================================
-  Smart Forager — MARL Test (gama-pettingzoo GUI)
-=======================================================
-Model loaded (shared by both foragers)
-
-Running 1 cooperative test episodes...
-
-  Episode 1/1: ✓ COOPERATIVE SUCCESS! | Steps: 50
-    forager_0: reward = 309.5
-    forager_1: reward = 322.9
-
-=======================================================
-  Test Results Summary
-=======================================================
-  Episodes    : 1
-  Success Rate: 100%
-  Avg Steps   : 50
-  forager_0 avg reward: 309.5
-  forager_1 avg reward: 322.9
-=======================================================
-```
-
----
-
-## Full Tutorial Summary
-
-### Part 1 – Internal RL (GAML only)
-
-| Step | Concept introduced |
-|------|------|
-| 1 | Grid world with `grid` species |
-| 2 | Forager agent with random movement |
-| 3 | Reward function and episodes |
-| 4 | Q-Table as `map<string, float>` |
-| 5 | Q-Learning / Bellman equation |
-| 6 | Charts, heatmap, test mode |
-
-### Part 2 – Deep RL with Gymnasium
-
-| Step | Concept introduced |
-|------|------|
-| 7 | Continuous world, architecture overview |
-| 8 | `GymAgent` bridge species |
-| 9 | LIDAR ray-cast sensors, movement, reward shaping |
-| 10 | Headless training with custom PyTorch PPO |
-| 11 | GUI testing, deterministic evaluation |
-
-### Part 3 – Multi-Agent RL with PettingZoo
-
-| Step | Concept introduced |
-|------|------|
-| 12 | PettingZoo Parallel API, `PetzAgent` bridge, cooperative rewards |
-| 13 | Multi-agent GAML model, `as_map`, team obs, episode-end signal |
-| 14 | Parameter-Shared PPO, batch inference, `GamaParallelEnv` directly |
-| 15 | GUI testing, series recap |
-
----
-
-## Key Concepts Across All 3 Parts
-
-| Concept | Part 1 | Part 2 | Part 3 |
-|---------|--------|--------|--------|
-| World | 10×10 grid | 100×100 continuous | Same |
-| Agents | 1 | 1 | 2 |
-| Actions | 4 discrete | 2D continuous `[dx, dy]` | Same |
-| Sensors | Grid position | 8 LIDAR rays | 8 LIDAR + teammate pos |
-| Algorithm | Q-Learning | PPO | Parameter-Shared PPO |
-| Bridge | None | `GymAgent` | `PetzAgent` |
-| Library | None | `gama-gymnasium` | `gama-pettingzoo` |
-| RL Framework | None | PyTorch (custom PPO) | Same |
-| Task | Solo food | Solo food | Cooperative food |
-
----
-
-## Key GAML Concepts Introduced in Part 3
-
-`PetzAgent`, `agents`, `possible_agents`, `observations`, `rewards`, `terminations`, `truncations`, `actions`, `update_data`, `as_map`, `all_match`, `contains_key`, episode-end via `agents <- []`
-
-## Key Python Concepts Introduced in Part 3
-
-`GamaParallelEnv`, `env.agents`, `env.observation_space(agent_id)`, `env.action_space(agent_id)`, `env.reset()` → `dict`, `env.step(actions_dict)` → `dict`, parameter sharing, batch inference, `select_actions_batch()`, per-agent `RolloutBuffer`
-
----
-
-## Key Files
-
-| File | Description |
-|------|-------------|
-| `models/petz/forager_petz.gaml` | GAMA model with `PetzAgent` bridge |
-| `models/petz/train_forager_petz.py` | MARL training script (headless) |
-| `models/petz/test_forager_petz.py` | Testing script (GUI visualization) |
+The PettingZoo wrapper contract and the package README are not aligned at the referenced revision. The next step shows how to extend the agent identifiers; it does not claim that a ten-agent Forager model has been run or trained.

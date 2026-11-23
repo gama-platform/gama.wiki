@@ -2,112 +2,54 @@
 
 **Extension:** `gama.extension.sound`
 
-The Sound extension provides a collection of statements that are associated with sound effects.
+The Sound extension allows agents to play audio files. The supported formats are aif, au, mp3 and wav, the decoders being shipped with the extension. No audio hardware is required to run a model: a file which cannot be read simply raises an error at run time.
 
 ## Statements
 
+| Statement | Description |
+|---|---|
+| `start_sound` | Starts a file on the player of the agent which executes the statement |
+| `stop_sound` | Stops that player |
+| `pause_sound` | Pauses it |
+| `resume_sound` | Resumes a paused player |
+
+An agent owns at most one player, and the three control statements take no facet: they always act on the player of the current agent, never on the sound another agent is playing. All four are sequence statements: they accept a block of statements which is executed after the sound command has been sent.
+
 ### `start_sound`
 
-Starts a sound effect.
-
 | Facet | Type | Description |
 |---|---|---|
-| **`filename`** | `string` | Audio file (wav, mp3, ...). This path is relative to the path of the model (no facet name required) |
-| `volume` | `float` | Volume (0-1) |
-| `repeat` | `bool` | Should the sound be repeated or not? (default: `false`) |
-| `mode` | `identifier` | Mode: `overwrite` or `ignore` (default: `overwrite`) |
+| **`source`** | `string` | Audio file. The path is relative to the folder of the model (no facet name required) |
+| `mode` | `identifier` | `overwrite` (the default) interrupts the sound already playing on the player and starts the new one; `ignore` leaves the current sound untouched |
+| `repeat` | `bool` | Plays the file in a loop until `stop_sound` (default: `false`) |
 
 **Example:**
-```
-global {
-    start_sound "mysound.wav";
+
+```gaml
+species speaker {
+    reflex greet when: my_age = 1#min {
+        start_sound "hello.wav";
+    }
+    reflex theme {
+        // mode: ignore prevents the theme from restarting at every cycle
+        start_sound "theme.mp3" mode: ignore repeat: true;
+    }
+    reflex leave when: my_age > 10#min {
+        stop_sound;
+    }
 }
 ```
 
-### `start_sound_music`
+The pool holds only two players for the whole platform. While both are taken, `start_sound` does nothing: the statement is silently ignored. A player is released when its agent dies, or when it has stopped and was not repeating, which makes `stop_sound` the way to give a player back to the other agents.
 
-Plays a music file.
+## The `music` skill
 
-| Facet | Type | Description |
-|---|---|---|
-| **`filename`** | `string` | Audio file (wav, mp3, ...) (no facet name required) |
-| `volume` | `float` | Volume (0-1) |
-| `repeat` | `bool` | Should the sound be repeated or not? (default: `false`) |
-| `mode` | `identifier` | Mode: `overwrite` or `ignore` (default: `overwrite`) |
+The extension also registers a skill named `music`, backed by the MIDI synthesizer of the virtual machine. It is declared in `GamlAdditions` without any member: in 2026-11 it exposes no action to GAML, and `skills: [music]` on a species has no visible effect.
 
-**Example:**
-```
-global {
-    start_sound_music "mymusic.mp3" repeat:true;
-}
-```
+## Runnable model
 
-### `stop_sound`
-
-Stops a sound effect.
-
-| Facet | Type | Description |
-|---|---|---|
-| **`filename`** | `string` | Name of the sound file to be stopped (no facet name required) |
-
-### `stop_sound_music`
-
-Stops a music file.
-
-No facets required.
-
-### `pause_sound`
-
-Pauses a sound effect.
-
-| Facet | Type | Description |
-|---|---|---|
-| **`filename`** | `string` | Name of the sound file to be paused (no facet name required) |
-
-### `pause_sound_music`
-
-Pauses a music file.
-
-No facets required.
-
-### `resume_sound`
-
-Resumes a paused sound effect.
-
-| Facet | Type | Description |
-|---|---|---|
-| **`filename`** | `string` | Name of the sound file to be resumed (no facet name required) |
-
-### `resume_sound_music`
-
-Resumes a paused music file.
-
-No facets required.
-
-## Species
-
-### `SoundEffect` Species / `SoundPlayer` Species
-
-The extension provides a species that agents can be defined as if agents need to play sound effects.
-
-**Example:**
-```
-species SoundEffect type: sound_player skills: [fipa] {
-   ... 
-}
-```
-
-### `SoundMusic` / `MusicPlayer` Species
-
-The extension provides a species that agents can be defined as if agents need to play musics.
-
-**Example:**
-```
-species SoundMusic type: music_player {
-   ...
-}
-```
+The extension ships `Tests > Sound Tests > SoundAdvancedTest.gaml`, which checks that a missing file and a file which is not audio are both reported as errors instead of being ignored.
 
 ## See Also
 
-- [headless documentation](HeadlessServer)
+- [Extensions](Extension)

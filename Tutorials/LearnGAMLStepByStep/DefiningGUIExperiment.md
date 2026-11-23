@@ -1,15 +1,15 @@
 [//]: # (startConcept|gui_experiments)
 # Defining GUI Experiment
 
-When you execute your simulation, you will often need to display some information. For each simulation, you can define some inputs, outputs and behaviors:
+When you run a simulation, an experiment can define its inputs, outputs and behaviors:
 
-* The inputs will be composed of parameters manipulated by the user for each simulation.
-* The behaviors will be used to define behavior executed at each step of the **experiment**.
-* The outputs will be composed of displays, monitors and inspectors. They will be defined inside the scope `output`. The definition of their layout can also be set with the `layout` statement.
+* Inputs are parameters the user can set for a simulation.
+* Behaviors define experiment-level actions and reflexes.
+* Outputs can include displays, monitors and inspectors. Declare them inside `output` and use the `layout` statement to arrange them.
 
 A typical GUI experiment code follows this pattern:
 ```
-experiment exp_name type: gui {
+experiment exp_name mode: gui {
     [input]
     [behaviors]
     output {
@@ -20,39 +20,35 @@ experiment exp_name type: gui {
 }
 ```
 
-## Types of experiments
+## Experiment execution facets
 
-You can define fours types of experiments (through the facet `type`):
+In current GAML syntax, use `mode: gui` for an interactive experiment. Use `mode: batch` for a batch experiment that runs simulations repeatedly, often with different parameter values, and `mode: test` for model tests. The legacy `type:` facet is accepted with a deprecation warning; see the [migration guide](Migrating-from-2025-06#experiment-and-display-facets) when updating older models. See also [batch experiments](BatchExperiments) and [writing tests](Writing_Tests).
 
-* **`gui`** experiments (the default type) are used to play an experiment and displays its outputs. It is also used when the user wants to interact with the simulation.
-* **`batch`** experiments are used to play an experiment several times (usually with other input values), used for model exploration. We will [come back to this notion a bit further in the tutorial](BatchExperiments).
-* **`test`** experiments are used to [write unit tests](Writing_Tests) on a model (used to ensure its quality).
-* **`memorize`** experiments are GUI experiments in which [the simulation state is kept in memory and the user can backtrack to any previous step](Save-and-restore-simulations).
+## Recording simulations
 
+The `record:` facet records simulation states so you can step backward through a run (see [save and restore simulations](Save-and-restore-simulations)). Batch experiments cannot be recorded.
 
 ## Experiment attributes
 
-Inside experiment scope, you can access to some built-in attributes which can be useful, such as `minimum_cycle_duration`, to force the duration of one cycle. 
+Inside an experiment, built-in attributes include `minimum_cycle_duration`, which sets the minimum wall-clock duration of each cycle in seconds. Its default value is `0`.
 
-```
-experiment my_experiment type: gui {
-    float minimum_cycle_duration <- 2.0#minute;
+```gaml
+experiment my_experiment mode: gui {
+    float minimum_cycle_duration <- 2.0#s;
 }
 ```
 
-In addition, the attribute `simulations` contain the list of all the simulation agents that are running in the current experiment. Whereas the attribute `simulation` represents a single simulation, the last element of the simulation list.
-
+The `simulations` attribute contains the simulations currently running in the experiment. The `simulation` attribute refers to the current simulation; it is `nil` if no simulation has been created and refers to the latest simulation when several exist.
 
 ## Experiment facets
 
 Finally, in the case of a GUI experiment, the facets `autorun` and `benchmark` can be used as follows:
 ```
-experiment name type: gui autorun: true benchmark: true { }
+experiment name mode: gui autorun: true benchmark: true { }
 ```
-When `autorun` is set to `true` the launch of the experiment will be followed automatically by its run. When `benchmark` is set to true, GAMA records the number of invocations and running time of the statements and operators of the simulations launched in this experiment. The results are automatically saved in a csv file in a folder called 'benchmarks' when the experiment is closed.
+When `autorun` is set to `true`, the experiment starts running after launch. When `benchmark` is set to `true`, GAMA records how often statements and operators run and how long they take across the experiment's simulations. The results are saved to a CSV file in a `benchmarks` folder when the experiment closes.
 
-Other built-ins are available, to learn more about, go to the page **[experiment built-in](Statements#experiment)**.
-
+For other experiment built-ins, see the [experiment reference](Statements#experiment).
 
 ## Defining displays layout
 
@@ -61,4 +57,4 @@ A `layout` can be added to `output` to specify the layout of the various display
 ## Defining elements of the GUI experiment
 
 [//]: # (endConcept|gui_experiments)
-In this part, we will focus on the **gui experiments**. We will start with learning how to **[define input parameters](DefiningParameters)**, then we will study the outputs, such as **[displays](DefiningDisplaysGeneralities)**, **[monitors and inspectors](DefiningMonitorsAndInspectors)**, and **[export files](DefiningExportFiles)**. We will finish this part with how to define **[user commands](DefiningUserInteraction)**.
+This section covers the different parts of a GUI experiment: [defining input parameters](DefiningParameters), and the outputs of the experiment, namely [displays](DefiningDisplaysGeneralities), [monitors and inspectors](DefiningMonitorsAndInspectors) and [export files](DefiningExportFiles). It ends with the definition of [user commands](DefiningUserInteraction).

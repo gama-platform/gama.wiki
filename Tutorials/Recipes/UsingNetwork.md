@@ -1,146 +1,73 @@
-# Using network
+# Using the Network Skill
 
-## Introduction
+The `network` skill connects GAMA agents to other agents or network services. It provides connection and group actions and uses the messaging actions `send`, `has_more_message` and `fetch_message` to exchange data.
 
-GAMA provides features to allow agents to communicate with other agents (and other applications) through network and to exchange messages of various types (from simple number to agents). To this purpose, the `network` skill should be used on agents intending to use these capabilities.
+## Choose a protocol
 
-Notice that in this communication, roles are asymetric: the simulations should contain a server and some clients to communicate. Message exchanges are made between agents through this server. 6 protocols are supported (TCP, UDP, MQTT, HTTP, Websocket, Arduino):
+The `connect` action supports these protocol values:
 
-* **when TCP, UDP or Websocket protocols are used:** Agents can be either clients or server depending on the needs of the simulation.
-* **when the MQTT protocol is used:** all the agents are clients and the server is an external software. A free solution (ActiveMQ) can be freely downloaded from: http://activemq.apache.org.
-* **when HTTP is used:** the agents can interact with webpages/webservices through raw GET, POST, PUT, and DELETE requests
-* **when arduino is used:** one agent of the simulation can connect to an Arduino as a client.
+| Protocol | Connection role |
+|---|---|
+| `tcp_server`, `tcp_client` | Create a TCP server or connect as a client. |
+| `websocket_server`, `websocket_client` | Create a WebSocket server or connect as a client. |
+| `udp_server`, `udp_emitter` | Receive UDP packets or send them to a UDP server. |
+| `MQTT` | Connect to an MQTT broker. This is the default when no protocol is specified. |
+| `http` | Send HTTP requests to a web service. |
+| `arduino` | Connect through the Arduino connector. |
 
-## Which protocol to use ?
+The server or broker required by the chosen protocol must be available before clients connect. HTTP uses a web service as the endpoint; Arduino connections require a compatible device and setup. See the bundled **Plugin models / Network** examples for protocol-specific configuration.
 
-In the GAMA network, 6 kinds of protocol can be used. Each of them has a particular purpose.
+## Connect an agent
 
-* **MQTT**: this is the default protocol that should be used to make agents of various GAMA instances to communicate through a MQTT server (that should be run as an external application, e.g. ActiveMQ that can be downloaded from: http://activemq.apache.org/),
-* **UDP**: this protocol should be limited to fast (and unsecured) exchanges of small pieces of data between GAMA and an external application (for example, mouse location from a Processing application to GAMA, c.f. model library),
-* **TCP and Websocket**: these protocols can be used both to communicate between GAMA agents in a simulation or between GAMA and an external application.
-* **HTTP requests**: this protocol should be used to communicate with an external webservice.
-* **Arduino**: this protocol should be used to communicate with an arduino device
+Attach `network` to the species that will communicate. For example, this client connects to a TCP server listening on port `9876`:
 
-## Disclaimer
-
-**In all the models using any network communication, the server should be launched before the clients.**
-As a consequence, when TCP, Websocket or UDP protocols are used, a model creating a server agent should always be run first. Using MQTT protocol, the external software server should be launched before running any model using it.
-
-
-## Declaring a network species
-
-To create agents able to communicate through a network, their species should have the skill `network`:
-```
-species Networking_Client skills: [network] {
-    ...
+```gaml
+species NetworkClient skills: [network] {
+  init {
+    do connect(
+      to: 'localhost',
+      protocol: 'tcp_client',
+      port: 9876,
+      with_name: name
+    );
+  }
 }
 ```
 
-An exhaustive list of the additional attributes and actions provided by this skill is available in the [network skill preference page](https://github.com/gama-platform/gama/wiki/BuiltInSkills#network).
+For a TCP server, use `protocol: 'tcp_server'` with the same host and port. `connect` returns `true` when the connection succeeds. When it fails, GAMA reports a connection error and returns `false`; inside a `try`/`catch`, the failure is thrown to the catch block.
 
+## Send and receive messages
 
-## Creation of a network agent
+Send a message to a connected agent by its network name. In this example, the other agent connects with the name `Server`. Poll the mailbox in a reflex and fetch each available message:
 
-The network agents are created as any other agents, but (in general) at the creation of the agents, the connection is also created, using the `connect` built-in action:
+```gaml
+species NetworkClient skills: [network] {
+  reflex send_update when: time = 1 {
+    do send(to: 'Server', contents: 'Hello from GAMA');
+  }
 
-```
-create Networking_Client {
-    do connect to: "localhost" protocol: "tcp_client" port: 3001 with_name: "Client";
-}
-```
-
-Each protocol has its specificities regarding the connection:
-
-* **TCP**: 
-  * **`protocol`**: the 2 possibles keywords are `tcp_server` or `tcp_client`, depending on the wanted role of the agent in the communication.
-  * **`port`**: traditionally the port `3001` is used.
-  * **`raw`**: false by default for compatibility purposes, however it is highly recommended to turn it to `true` when communicating with external applications as it will remove all the wrapper information used for communication inside gama and prevent some bugs when communicating inside gama. 
-* **Websocket**: 
-  * **`protocol`**: the 2 possibles keywords are `websocket_server` or `websocket_client`, depending on the wanted role of the agent in the communication.
-  * **`port`**: traditionally the port `3001` is used.
-  * **`raw`**: false by default, it is better to turn it to `true` when communicating with external applications as it will remove all the wrapper informations used for communication inside gama.
-* **UDP**: 
-  * **`protocol`**: the 2 possibles keywords are `udp_server` or `udp_emitter`, depending on the wanted role of the agent in the communication.
-  * **`port`**: traditionally the port `9876` is used.
-* **MQTT**: 
-  * **`protocol`**: MQTT is the default protocol value (if no value is given, MQTT will be used)
-  * **`port`**: traditionally the port `1883` is used (when ActiveMQ is used as the server application)
-  * **`admin`** and **`password`**: traditionally the default login and password are "admin" (when ActiveMQ is used as the server application)
-* **HTTP requests**: 
-  * **`protocol`**: the only keyword to use is `http`.
-  * **`port`**: traditionally the port `80` is used for http connections and `443` for https.
-
-Note: if no connection information is provided with the MQTT protocol (no `port`), then GAMA connects to an MQTT server provided by the GAMA community (for test purpose only!).
-
-## Sending messages
-
-To send any message, the agent has to use the `send` action:
-```		
-do send to: "server" contents: name + " " + cycle + " sent to server";
-```
-
-The network skill in GAMA allows the modeler to send simple string messages between agents but also to send more complex objects (and in particular agents). In this case, the use of the MQTT protocol is highly recommended.
-
-```
-do send to: "receiver" contents: (9 among NetworkingAgent);	
-```
-
-## Receiving messages
-
-### Asynchronous reading
-
-The messages sent by other agents are received in the `mailbox` attribute of each agent. So to get its new message, the agent has simply to check whether it has a new message (with action `has_more_message()` ) and fetch it (that gets it and remove it from the mailing box) with the action `fetch_message()`.
-```
-reflex fetch when: has_more_message() {	
-    message mess <- fetch_message();
-    write name + " fecth this message: " + mess.contents;	
-}
-```
-
-Note that when an agent is received, the fetch of the message will recreate the agent in the current simulation.
-
-Alternatively, the `mailbox` attribute can be directly accessed (notice that the `mailbox` is a list of messages):
-```
-reflex receive {  
-    if (length(mailbox) > 0) {
-        write mailbox;
+  reflex receive_messages when: has_more_message() {
+    loop while: has_more_message() {
+      message received <- fetch_message();
+      write string(received.contents);
     }
+  }
 }
 ```
 
-### Synchronous reading
-In certain cases you need to wait for a message from another application to continue the execution of your simulation.
-To do so, you can use the `fetch_message_from_network` action to force the mailbox to refresh (which normally is only done once per cycle) until you receive a message:
-```
-reflex fetch {
-	write "waiting for server to send data"; 
-	loop while: !has_more_message()  { 
-		do fetch_message_from_network();
-	}
-	
-	//This second loop will only be reached once a message has been found into the agent's mailbox
-	loop while: has_more_message() {
-		message s <- fetch_message();
-		write "at cycle: " + cycle + ", received from server: " + s.contents;
-	}
-}
+`fetch_message` removes and returns the first message in the mailbox. The `mailbox` variable can also be read directly. The messaging actions are processed during the simulation cycle; `fetch_message_from_network` forces an immediate network refresh and is intended for specific cases.
+
+The `send` action accepts a GAML value as its contents. What can be exchanged with a non-GAMA application depends on the selected connector and the format expected by that application. For HTTP, the bundled GET and POST models show how to set up the request and read the response.
+
+## Send to a group
+
+An agent can join a named group and send a message to that group. Members that have joined the group can receive the broadcast:
+
+```gaml
+do join_group(with_name: 'observers');
+do send(to: 'observers', contents: 'Simulation update');
 ```
 
+Use `leave_group(with_name: 'observers')` when an agent should stop receiving messages from the group. The built-in group `ALL` contains all agents connected through the network skill.
 
-## Broadcasting a message to all the agents' members of a given group
-
-Each time an agent creates a connection to another agent as a client, a way to communicate with it is stored in the `network_groups` attribute. 
-So an agent can use this attribute to broadcast messages to all the agents with whose it can communicate: 
-```
-reflex broad {
-    loop id over: network_groups {
-        do send to: id contents: "I am Server " + name + " I give order to " + id;
-    }
-}
-```
-
-To go further:
-
-* [network skill reference page](BuiltInSkills#network).
-* example models can be found in the GAMA model library, in: `Plugin models > Network`.
-
+Call `disconnect` to close the connections of an agent. For protocol guidance and additional examples, see the [network guide on the GAMA site](https://gama-platform.org/wiki/next/UsingNetwork). For the complete attribute and action syntax, see the [`network` skill reference](BuiltInSkills#network).

@@ -1,156 +1,39 @@
-# 2. Stop Condition and Simulation Timer
+# 2. Stop conditions
 
-This second step adds a stop condition to the model so that the simulation halts 
-automatically. This is a necessary prerequisite before running any batch experiment — 
-without it, each simulation run would continue indefinitely and the batch scheduler 
-would never move to the next parameter configuration.
+The SIR models stop when the infection has ended or the simulation reaches cycle 1000. The GUI and batch model files express this in different places: `SIR.gaml` calls `experiment.pause()` in a global reflex, while `SIR_LHS.gaml` has a global stop reflex and an `until:` condition on its batch experiment.
 
-In particular, this step presents:
-- Why `do halt` must be used instead of `do pause` in the context of batch experiments
-- How to combine two stopping criteria with `or`
-- How the `until:` facet of a batch experiment relates to the model's stop condition
+## Stop when the infection ends or the cycle limit is reached
 
-The model file for this step can be found in:
-`Library models/Tutorials/SIRAnalysis/models/SIR.gaml`
-
----
-
-## `do halt` vs `do pause`
-
-GAMA provides two ways to stop a running simulation:
-
-| Statement | Effect |
-|---|---|
-| `do pause` | Freezes the **entire experiment**, including the batch scheduler. Subsequent runs never start. |
-| `do halt` | Terminates only the **current simulation instance**. The batch scheduler continues to the next run. |
-
-For a GUI experiment used interactively, both work fine. But as soon as you introduce a 
-batch experiment, `do pause` breaks the exploration — every run stops at the first 
-simulation and the batch never completes. **Always use `do halt` in models intended for 
-batch.**
-
----
-
-## Adding the stop condition
-
-A single reflex added to the `global` block is sufficient. It fires when either of two 
-conditions is true: the epidemic is over (no infected agents remain) or the simulation 
-has run for the maximum number of cycles.
+In the batch model, the global reflex uses the `die` action when either condition is true:
 
 ```gaml
-global {
-    // ... (unchanged from step 1)
-    int max_steps <- 1000;
-
-    reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt();
-    }
+reflex stop when: cycle >= 1000 or nb_infected = 0 {
+	do die();
 }
 ```
 
-> **Note:** `nb_infected` is already updated each step by the `update_counts` reflex 
-> defined in step 1. The two reflexes are independent — GAMA executes all reflexes whose 
-> `when:` condition is true at each step, in the order they are declared.
-
----
-
-## Complete model
-
-The only changes from step 1 are the addition of `max_steps` and the `stop` reflex. 
-Everything else is identical.
+The `SIR_LHS` batch experiment repeats the same condition in its `until:` facet. This keeps the experiment's stop rule alongside the run configuration.
 
 ```gaml
-model SIR
+experiment SIR_LHS mode: batch repeat: 1 keep_seed: false
+	until: (cycle >= 1000 or nb_infected = 0) {
+	parameter "Number of agents" var: nb_agents min: 50 max: 500;
+	parameter "Initially infected" var: nb_infected_init min: 1 max: 50;
+	parameter "Infection rate" var: infection_rate min: 0.0 max: 1.0;
+	parameter "Infection distance" var: infection_distance min: 1 max: 20 unit: "m";
+	parameter "Recovery time" var: recovery_time min: 10 max: 200 unit: "cycles";
 
-global {
-    int    nb_agents          <- 200  min: 50   max: 500;
-    int    nb_infected_init   <- 5    min: 1    max: 50;
-    float  infection_rate     <- 0.5  min: 0.0  max: 1.0;
-    int    infection_distance <- 5    min: 1    max: 20;
-    int    recovery_time      <- 50   min: 10   max: 200;
-    int    max_steps          <- 1000;
+	method exploration sampling: "latinhypercube" sample: 100;
 
-    int nb_susceptible <- 0;
-    int nb_infected    <- 0;
-    int nb_recovered   <- 0;
-
-    init {
-        create person number: nb_agents;
-        ask nb_infected_init among (person as list) {
-            status          <- "infected";
-            infection_timer <- recovery_time;
-        }
-    }
-
-    reflex update_counts {
-        nb_susceptible <- person count (each.status = "susceptible");
-        nb_infected    <- person count (each.status = "infected");
-        nb_recovered   <- person count (each.status = "recovered");
-    }
-
-    reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt();
-    }
-}
-
-species person skills: [moving] {
-    string status <- "susceptible";
-    int infection_timer <- 0;
-    float speed <- 1.0;
-
-    reflex move {
-        do wander();
-    }
-
-    reflex infect when: status = "infected" {
-        ask (person at_distance infection_distance) where (each.status = "susceptible") {
-            if flip(infection_rate) {
-                status          <- "infected";
-                infection_timer <- recovery_time;
-            }
-        }
-        infection_timer <- infection_timer - 1;
-        if infection_timer <= 0 {
-            status <- "recovered";
-        }
-    }
-
-    aspect base {
-        draw circle(1) at: location color:
-    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
-    }
-}
-
-experiment SIR_gui type: gui {
-    parameter "Number of agents"    var: nb_agents;
-    parameter "Initially infected"  var: nb_infected_init;
-    parameter "Infection rate"      var: infection_rate;
-    parameter "Infection distance"  var: infection_distance;
-    parameter "Recovery time"       var: recovery_time;
-
-    output {
-        display Population title: "Population" type: 2d {
-            species person aspect: base;
-        }
-        display SIR_Chart title: "SIR Chart" type: 2d {
-            chart "SIR dynamics" type: series {
-                data "Susceptible" value: nb_susceptible color: #green;
-                data "Infected"    value: nb_infected    color: #red;
-                data "Recovered"   value: nb_recovered   color: #blue;
-            }
-        }
-        monitor "Susceptible" value: nb_susceptible;
-        monitor "Infected"    value: nb_infected;
-        monitor "Recovered"   value: nb_recovered;
-        monitor "Cycle"       value: cycle;
-    }
+	reflex save_results {
+		ask simulations {
+			save [int(self), self.nb_agents, self.nb_infected_init,
+				self.infection_rate, self.infection_distance, self.recovery_time,
+				self.nb_recovered, self.cycle]
+				to: "../results/lhs_results.csv" rewrite: false header: true;
+		}
+	}
 }
 ```
 
----
-
-## What's next?
-
-In [Step 3](SIRAnalysis_step3), we add a **batch experiment** to the model and use 
-**Latin Hypercube Sampling** to systematically explore the five-dimensional parameter 
-space and save the results to a CSV file.
+See [SIR.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR.gaml) for the GUI version and [SIR_LHS.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_LHS.gaml) for the batch version. Both belong to the `SIR Analysis` Models Library project.

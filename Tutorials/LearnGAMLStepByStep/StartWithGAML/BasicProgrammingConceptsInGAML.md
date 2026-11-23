@@ -1,13 +1,11 @@
 [//]: # (startConcept|programming_basis)
 # Basic programming concepts in GAML
 
-In this part, we will focus on the very basic structures in GAML, such as how to declare a variable, how to use loops, or how to manipulate lists. 
-We will overfly quickly all those basic programming concepts, admitting that you already have some basics in coding.
+This page introduces basic GAML structures: declaring variables, using loops, and manipulating lists. It is intended for readers with some programming experience; links point to reference pages for more detail.
 
 ## Variables
 
-Variables are declared very easily in GAML, starting with the keyword for [the type](DataTypes), following by the name you want for your variable. 
-NB: The declaration has to be inside the `global`, the `experiment`, or the `species` scope.
+Declare a variable by writing its [type](DataTypes) followed by its name. Attributes are declared in `global`, `experiment` or `species` scopes; temporary variables can also be declared inside statement blocks and actions.
 
 ```
 typeName myVariableName;
@@ -20,18 +18,19 @@ typeName myVariableName;
 [//]: # (keyword|type_string)
 [//]: # (keyword|type_bool)
 [//]: # (keyword|operator_<-)
-All the "basic" types are present in GAML:`int`, `float`, `string`, `bool` (see [the data type page](DataTypes) for information about all the available datatype).
-The operator for the affectation in GAML is `<-` (the operator `=` is used to test the equality).
+The basic GAML types include `int`, `float`, `string` and `bool`. See [data types](DataTypes) for the full list.
+
+Each code block below is a separate example. Use `<-` to assign a value and `=` to test equality.
 
 ```
 int integerVariable <- 3;
 float floatVariable <- 2.5;
-string stringVariable <- "test"; // you can also write simple ' : <- 'test'
+string stringVariable <- "test"; // single quotes are also accepted: 'test'
 bool booleanVariable <- true; // or false
 ```
 
 [//]: # (keyword|concept_write)
-To follow the behavior of a variable, we can `write` their value in the console. Let's go back to our basic skeleton of a model, and let's create a reflex in the global scope (to be short, a reflex is a procedure that is executed in each step. We will [come back to this concept later](DefiningActionsAndBehaviors)). The `write` statement works very easily, simply writing down the keyword `write` and the name of the variable we want to be displayed.
+Use `write` to display a variable value in the console. This example adds a reflex to the model’s `global` scope; a reflex runs as part of the agent behavior each step. See [behaviors and reflexes](DefiningActionsAndBehaviors) for details.
 
 ```
 model firstModel
@@ -39,7 +38,7 @@ model firstModel
 global {
     int integerVariable <- 3;
     float floatVariable <- 2.5;
-    string stringVariable <- "test"; // you can also write simple ' : <- 'test'
+    string stringVariable <- "test"; // single quotes are also accepted: 'test'
     bool booleanVariable <- true; // or false
     
     reflex writeDebug {
@@ -53,10 +52,10 @@ global {
 experiment myExperiment {}
 ```
 
-The statement `write` is overloaded for each type of variable (even for the more complex type, such as containers).
+`write` accepts values of different types, including containers.
 
 [//]: # (keyword|concept_nil)
-Note that before being initialized, a variable has the value `nil`.
+A variable’s default value depends on its type. For example, an unassigned string can be `nil`, while an unassigned integer is `0`.
 
 ```
 reflex update {
@@ -83,13 +82,13 @@ reflex update {
 [//]: # (keyword|type_point)
 ### The point type
 
-Another variable type you should know is the `point` type. This type of variable is used to describe coordinates. It is in fact a complex variable, composed of two float variables (or three if you are working in 3D). To declare it, you have to use the curly bracket `{`:
+The [`point`](DataTypes) type represents coordinates. A point has x and y coordinates, and can also have a z coordinate. Use braces to declare a point:
 
 ```
 point p <- {0.2,2.4};
 ```
 
-The first field is related to the `x` value, and the second one to the `y` value. You can easily get this value as follows:
+Read its coordinates with `x`, `y` and, when present, `z`:
 
 ```
 point p <- {0.2,2.4};
@@ -97,7 +96,7 @@ write p.x; // the output will be 0.2
 write p.y; // the output will be 2.4
 ```
 
-You cannot modify directly the value. But if you want, you can do a simple operation to get what you want:
+To change a point, assign it a new point value. For example:
 
 ```
 point p <- {0.2,2.4};
@@ -106,7 +105,7 @@ write p.y; // the output will be 3.4
 ```
 
 [//]: # (keyword|concept_dimension)
-### A world about dimensions
+### Working with units
 
 When manipulating float values, you can specify the dimension (also [called unit](UnitsAndConstants)) of your value. Dimensions are preceded by # or ° (exactly the same).
 
@@ -117,9 +116,9 @@ float c <- a + b; // c is equal to 5.0399999 (it's not equal to 5.04 because it 
 ```
 
 [//]: # (keyword|concept_facet)
-## Declare variables using facet
+## Declaring variables with facets
 
-Facets are used to describe the behavior of a variable during its declaration, by adding the keyword `facet` just after the variable name, followed by the value you want for the facet (or also just after the initial value). See [the page related to the variable declaration for all the facets](Statements#variable_number). 
+Facets set additional properties on a variable declaration, such as its initial value, bounds or update expression. Write each facet after the variable name or initial value. See [variable declarations](Statements#variable_number) for the available facets.
 
 ```
 type variableName <- initialValue facet1:valueForFacet1 facet2:valueForFacet2;
@@ -129,14 +128,13 @@ variableName <- initialValue;
 ```
 
 [//]: # (keyword|concept_update)
-You can use the facet `update` if you want the value of your variable to change at every simulation step. For example, to increment your integer variable each step, you can do as follow:
+The `update` facet defines an expression that is reevaluated when the variable updates. This example increments an integer and limits it to the range 0–10:
 
 ```
 int integerVariable <- 3 min: 0 max: 10 update: integerVariable+1;
-// nb: the operator "++" doesn't exist in gaml.
 ```
 
-You can use the facets `min` and `max` to constraint the value in a specific range of values:
+The `min` and `max` facets constrain the value to a range:
 
 ```
 int integerVariable <- 3 min: 0 max: 10 update: integerVariable+1;
@@ -144,7 +142,7 @@ int integerVariable <- 3 min: 0 max: 10 update: integerVariable+1;
 ```
 
 [//]: # (keyword|concept_enumeration)
-The facet `among` can also be useful (that can be seen as an enum):
+The `among` facet lists values the variable is allowed to take:
 
 ```
 string fruits <- "banana" among: ["pear","apple","banana"];
@@ -153,7 +151,7 @@ string fruits <- "banana" among: ["pear","apple","banana"];
 [//]: # (keyword|concept_operator)
 ## Operators in GAMA
 
-In GAML language, you can use a lot of different operators. **An operator is a function, i.e. a way to get the result of a computation.** Here are the most useful ones:
+GAML operators compute values or test relationships. The following examples introduce common operator groups:
 
 [//]: # (keyword|operator_+)
 [//]: # (keyword|operator_-)
@@ -162,13 +160,13 @@ In GAML language, you can use a lot of different operators. **An operator is a f
 [//]: # (keyword|operator_^)
 ### Mathematical operators
 
-The basic arithmetical operators, such as `+`(add), `-`(substract), `*`(multiply), `/`(divide), `^`(power) are used this way: 
+Arithmetic operators include `+` (addition), `-` (subtraction), `*` (multiplication), `/` (division) and `^` (power):
 
 ```
 // FirstOperand BinaryOperator SecondOperand 
 //   --> ex: 5 * 3; // return 15
 
-int fif <- 5 * 3;
+int fifteen <- 5 * 3;
 ```
 
 [//]: # (keyword|operator_cos)
@@ -176,7 +174,7 @@ int fif <- 5 * 3;
 [//]: # (keyword|operator_tan)
 [//]: # (keyword|operator_sqrt)
 [//]: # (keyword|operator_round)
-Some other operators, such as `cos`(cosinus), `sin`(sinus), `tan`(tangent), `sqrt`(square root), `round`(rounding) etc... are used this way:
+Other mathematical operators include `cos`, `sin`, `tan`, `sqrt` and `round`:
 
 ```
 // UnaryOperator(Operand) 
@@ -191,7 +189,7 @@ float sq <- sqrt(49);
 [//]: # (keyword|operator_and)
 [//]: # (keyword|operator_or)
 [//]: # (keyword|operator_!)
-Logical operators such as `and`(and), `or`(inclusive or) are used the same way as basic arithmetical operators. The operator `!`(negation) has to be placed just before the operand. They return a boolean result.
+Logical operators such as `and` and `or` combine boolean expressions. The `!` operator negates a boolean expression. These operators return boolean values.
 
 ```
 // FirstOperand Operator SecondOperand 
@@ -207,7 +205,7 @@ Logical operators such as `and`(and), `or`(inclusive or) are used the same way a
 [//]: # (keyword|operator_=)
 ### Comparison operators
 
-The comparison operators `!=`(different than), `<`(smaller than), `<=`(smaller of equal), `=`(equal), `>`(bigger than), `>=`(bigger or equal) are used the same way as basic arithmetical operators:
+Comparison operators return a boolean: `!=` (not equal), `<` (less than), `<=` (less than or equal to), `=` (equal), `>` (greater than) and `>=` (greater than or equal to):
 
 ```
 // FirstOperand Operator SecondOperand 
@@ -221,7 +219,7 @@ bool cmp <- 5 < 3;
 ### Type casting operators
 
 You can cast an operand to a special type using casting operator:
-	
+
 ```
 // Operator(Operand); 
 //  --> ex: int(2.1); // return 2
@@ -231,16 +229,16 @@ int intTwo <- int(2.1);
 
 ### Other operators
 
-A lot of other operators exist in GAML. The standard way to use those operators is as followed:
+A lot of other operators exist in GAML. Many operators use a function-like form:
 
 ```
 Operator(FirstOperand,SecondOperand,...) --> ex: rnd(1,8);
 ```
 
-Some others are used in a more intuitive way:
+Other operators use infix or postfix syntax:
 
 ```
-FirstOperand Operator SecondOperand --> ex: 2[6,4,5] contains(5);
+FirstOperand Operator SecondOperand --> ex: [6,4,5] contains 5;
 ```
 
 [//]: # (keyword|concept_condition)
@@ -276,7 +274,7 @@ stringVariable <- (booleanVariable) ? "booleanVariable = true" : "booleanVariabl
 [//]: # (keyword|statement_loop)
 ## Loop
 
-Loops in GAML are designed by the [keyword `loop`](Statements#loop). As for variables, a loop have multiple facets to determine its behavior:
+Use the [`loop` statement](Statements#loop) to repeat a block of statements. Its facets determine the iteration:
 
 * The facet `times`, to repeat a fixed number of times a set of statements:
 
@@ -292,7 +290,7 @@ loop times: 2 {
 ```
 loop while: true {
 }
-// infinity loop
+// without a break or another exit, this loop does not terminate
 ```
 
 * The facet `from` / `to`, to repeat a set of statements while an index iterates over a range of values with a fixed step of 1:
@@ -313,7 +311,7 @@ loop i from: 0 to: 5 step: 2 {
 // the output will be 0 - 2 - 4
 ```
 
-* The facet `over` to browse containers, as we will see in the next part.
+* The facet `over` to browse containers, described in the next section.
 
 ```
 loop i over: [0, 2, 4] {
@@ -323,17 +321,17 @@ loop i over: [0, 2, 4] {
 ```
 
 [//]: # (keyword|statement_break)
-Nb: you can interrupt a loop at any time by using the `break` statement.
+Use `break` to exit a loop early.
 
 [//]: # (keyword|concept_container)
 [//]: # (keyword|type_list)
 ## Manipulate containers
 
-We saw in the previous parts "simple" types of variable. You also have multiple containers types, such as list, matrix, map, pair... In this section, we will only focus on the container `list` (you can learn the other by reading the [section about datatypes](DataTypes#complex-built-in-types)).
+The previous sections presented the "simple" types of variable. GAML also provides several container types, such as list, matrix, map or pair. Only the `list` container is described here: the others are covered in the [section about datatypes](DataTypes#complex-built-in-types).
 
 **How to declare a list?**
 
-To declare a list, you can either or not specify the type of the data of its elements:
+A list declaration can specify the element type or let GAML infer it from the values:
 
 ```
 list<int> listOfInt <- [5,4,9,8];
@@ -388,7 +386,7 @@ int result <- [4,2,3,4,5,4] index_of 4;  // result equals 0
 You can use the operator `contains` (return a boolean):
 
 ```
-bool result <- [{1,2}, {3,4}, {5,6}] contains {3,4};  // result equals true
+bool result <- [{1,2}, {3,4}, {5,6}] contains {3,4};  // true
 ```
 
 [//]: # (keyword|statement_remove)
@@ -396,7 +394,7 @@ bool result <- [{1,2}, {3,4}, {5,6}] contains {3,4};  // result equals true
 [//]: # (keyword|statement_put)
 **How to insert/remove an element to/from a list?**
 
-For those operation, you can use dedicated statements. The statements `add` and `put` are used to insert/modify an element, while the statement `remove` is used to remove an element. Here are some examples of how to use those 3 statements with the most common facets:
+Use `add` to insert elements, `put` to set an element at an index, and `remove` to delete an element. Examples:
 
 ```
 list<int> list_int <- [1,5,7,6,7];
@@ -417,19 +415,19 @@ put 2 in: list_int key: 2; // put 2 in the 3rd position
 write list_int; // the output is : [3,6,2,7,0]
 ```
 
-Note that the `+` and `-` operators can be used to add an element at the end of a list and to remove the last element of a list:
+For lists, `+` appends an element. The `-` operator removes the first occurrence of the specified element, if present:
 ```
 list<int> list_int <- [1,5,7,6,7];
 
 list_int <- list_int + 8;
 write list_int;  // the output is : [1,5,7,6,7,8]
 list_int <- list_int - 7;
-write list_int;  // the output is : [1,5,7,6,8]
+write list_int;  // the output is : [1,5,6,7]
 ```
 
 **How to add 2 lists?**
 
-You can add 2 lists by creating a third one and browsing the 2 first one, but you can do it much easily by using the operator `+` : 
+Use `+` to concatenate two lists:
 
 ```
 list<int> list_int1 <- [1,5,7,6,7];
@@ -467,22 +465,22 @@ Here are some other operators which can be useful to manipulate lists: `sort`, `
 [//]: # (keyword|concept_probability)
 ## Random values
 
-When you will implement your model, you will have to manipulate some random values quite often. 
+Models often need random values.
 
 [//]: # (keyword|operator_rnd)
-To get a random value in a range of value, use the operator [`rnd`](OperatorsNR#rnd). You can use this operator in many ways:
+To get a random value in a range, use the operator [`rnd`](OperatorsNR#rnd). You can use this operator in many ways:
 
 ```
-int var0 <- rnd (2);    // var0 equals 0, 1 or 2
-float var1 <- rnd (1000) / 1000;    // var1 equals a float between 0 and 1 with a precision of 0.001
-float var2 <- rnd(3.4);     // var4 equals a random float between 0.0 and 3.4
-point var3 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0}, 1);    // var2 equals a point with x = 2.0, y equal to 2.0, 3.0 or 4.0 and z between 0.0 and 10.0 every 1.0
-float var4 <- rnd (2.0, 4.0, 0.5);  // var3 equals a float number between 2.0 and 4.0 every 0.5
-int var5 <- rnd (2, 4);     // var7 equals 2, 3 or 4
-int var6 <- rnd (2, 12, 4);     // var5 equals 2, 6 or 10
-point var7 <- rnd ({2.5,3, 0.0});   // var6 equals {x,y} with x in [0.0,2.0], y in [0.0,3.0], z = 0.0
-point var8 <- rnd ({2.0, 4.0}, {2.0, 5.0, 10.0});   // var8 equals a point with x = 2.0, y between 2.0 and 4.0 and z between 0.0 and 10.0
-float var9 <- rnd (2.0, 4.0);   // var9 equals a float number between 2.0 and 4.0
+int var0 <- rnd(2); // var0 is 0, 1, or 2
+float var1 <- rnd(1000) / 1000; // var1 is between 0 and 1 in increments of 0.001
+float var2 <- rnd(3.4); // var2 is between 0.0 and 3.4
+point var3 <- rnd({2.0, 4.0}, {2.0, 5.0, 10.0}, 1); // x = 2.0, y = 2.0, 3.0, or 4.0; z is between 0.0 and 10.0 in increments of 1.0
+float var4 <- rnd(2.0, 4.0, 0.5); // var4 is between 2.0 and 4.0 in increments of 0.5
+int var5 <- rnd(2, 4); // var5 is 2, 3, or 4
+int var6 <- rnd(2, 12, 4); // var6 is 2, 6, or 10
+point var7 <- rnd({2.5, 3, 0.0}); // x is between 0.0 and 2.5, y between 0.0 and 3.0, and z is 0.0
+point var8 <- rnd({2.0, 4.0}, {2.0, 5.0, 10.0}); // x = 2.0, y is between 2.0 and 4.0, and z between 0.0 and 10.0
+float var9 <- rnd(2.0, 4.0); // var9 is between 2.0 and 4.0
 ```
 
 [//]: # (keyword|operator_flip)
@@ -493,7 +491,7 @@ bool result <- flip(0.2); // result will have 20% of chance to be true
 ```
 
 [//]: # (keyword|operator_shuffle)
-You can use randomness in list, by using the operator [`shuffle`](OperatorsSZ#shuffle), or also by using the operator [`among`](OperatorsAA#among) to pick randomly one (or several) element of your list:
+Use [`shuffle`](OperatorsSZ#shuffle) to randomize a list or [`among`](OperatorsAA#among) to sample one or more elements:
 
 ```
 list TwoRandomValuesFromTheList <- 2 among [5,4,9,8];
@@ -501,6 +499,6 @@ list TwoRandomValuesFromTheList <- 2 among [5,4,9,8];
 ```
 
 [//]: # (keyword|concept_distribution)
-You can use probabilistic laws, using operators such as [`gauss`](OperatorsDH#gauss), [`poisson`](OperatorsNR#poisson), [`binomial`](OperatorsBC#binomial), or [`truncated_gauss`](OperatorsSZ#truncated_gauss) (we invite you to read the documentation for those operators).
+GAML also provides probability distributions such as [`gauss`](OperatorsDH#gauss), [`poisson`](OperatorsNR#poisson), [`binomial`](OperatorsBC#binomial) and [`truncated_gauss`](OperatorsSZ#truncated_gauss).
 
 [//]: # (endConcept|programming_basis)

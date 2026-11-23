@@ -1,37 +1,38 @@
 # Installation
 
-We made efforts to make the latest releases of GAMA as easy as possible to install, by providing a version with an embedded Java JDK, limiting the installation to a 3-steps procedure: download, install and launch.
+GAMA is distributed as one application, in two flavours: a version that embeds the Java runtime it needs, and a lighter version that expects **Java 25** to be installed on the machine, since the product refuses to start with an older runtime. The published archives without a suffix carry no runtime; the ones named `..._with_JDK...` embed it. If you do not maintain a Java installation yourself, take the version with the runtime.
 
 ## Download GAMA
 
-GAMA comes in a version for each 3 environments Windows, macOS and Linux packaged in easy to use installers. You simply have to go on the [downloads page](https://gama-platform.org/download) and pick the one for your system.
+GAMA is published for Windows, macOS and Linux. The macOS releases are built twice, for Apple silicon and for Intel machines, and the [downloads page](https://gama-platform.org/download) offers both: the machine decides which one you need, not the version of macOS.
 
-> For advanced users : 
-> * GAMA provide also some versions without embedded JDK allowing you to download a lighter archive
->   * This version requires **Java 25 JDK** to be installed on your computer
-> * It's also possible to download these 2 kinds of releases in simple zip archive (i.e. without installers), if you do so, please refer to the [post-installation procedure](#windows-post-installation-setting-only-for-zip-install) at the end of this page
-> 
+> For advanced users:
+> * Versions without an embedded Java runtime are published as well, as lighter archives. They require **Java 25** on your computer.
+> * It's also possible to download these 2 kinds of releases in simple zip archives (i.e. without installers), for Windows and Linux; the macOS releases come as `.dmg` only. If you do install from a zip archive on Windows, please refer to the [post-installation procedure](#windows-post-installation-setting-only-for-zip-install) at the end of this page
+>
 > You'll find them on the [Github Release page](https://github.com/gama-platform/gama/releases/latest)
-
 
 ## Install procedure
 
-After downloading the chosen GAMA version from the [Downloads page](https://gama-platform.org/download) for your computer, you only have run the installer, follow steps, and [launch GAMA](Launching).
+After downloading the chosen GAMA version from the [Downloads page](https://gama-platform.org/download) for your computer, you only have to run the installer, follow the steps on the screen, and [launch GAMA](Launching). Each platform also offers a command line route, described below.
 
 ### Step-by-step Windows
 
-On windows, in addition to running GAMA from the zip file, we have to ways of installing it: the standard installer that you can get from our website, or the winget command.
+On Windows, in addition to running GAMA from the zip file, there are two ways of installing it: the standard installer that you can get from our website, or the winget command.
 
 #### Installer from the website
-This is the standard way of installing GAMA on windows.
+This is the standard way of installing GAMA on Windows.
 1. [Download](https://gama-platform.org/download) the installer `.exe` for Windows
 1. Double-click on the downloaded `.exe` file
-1. Accept to run the app
+1. Choose the installation folder and any optional shortcuts in the setup wizard.
 
-![Pass Microsoft Defender SmartScreen](resources/images/Installation/gamaInstall-windows1.png)
+   ![The Windows setup wizard's destination page, where the installation folder can be changed.](resources/images/Installation/windows-installer-destination-2026-11.png)
 
-4. Follow the installer with the onscreen steps
-5. Done, you can start GAMA from your computer now.
+1. Review the selected options, install GAMA, and finish the wizard. If **Launch Gama** is selected on the final page, the installer starts GAMA when you finish.
+
+   ![The completed Windows setup wizard with Launch Gama selected.](resources/images/Installation/windows-installer-finish-2026-11.png)
+
+Windows may display a Microsoft Defender SmartScreen warning for an installer with limited reputation. If a warning appears, confirm that the installer came from the official GAMA downloads page and review the warning before deciding whether to continue; Windows security policy can prevent running it. SmartScreen behavior and wording vary by Windows version and device configuration.
 
 > NB: If you need to launch [GAMA Headless](RunningHeadless), GAMA is installed under `C:\Program Files\Gama` by default
 
@@ -44,24 +45,18 @@ winget.exe install GamaPlatform.Gama
 ```
 That's it, GAMA is installed on your computer!
 
-
-
 ### Step-by-step macOS
 
-In macOS we have two ways of installing gama: either the regular and user friendly `.dmg` installer, or the command line way with the `homebrew` package manager.
+On macOS there are two ways of installing GAMA: the `.dmg` installer, or the `homebrew` package manager from the command line.
 
 #### DMG version
 
 1. [Download](https://gama-platform.org/download) the installer `.dmg` for macOS
-    * There is a built specifically for Macintosh M1 (also called *with Apple silicon*). You can check by clicking on the top-left apple, `About this Mac`: the pop-up window will give details about the processor. If you're not sure and your Macintosh is from 2021 (or earlier) you probably need this specific version
+    * There is a build specifically for Apple silicon Macs (the M series). You can check which machine you have by clicking on the apple at the top left of the screen and choosing `About This Mac`: the window shows a `Chip:` line (Apple M...) on Apple silicon, and a `Processor:` line (Intel) on the older machines.
 1. Double-click on the downloaded `.dmg` file
-1. Drag'n'drop GAMA icon to your computer (Applications folder or Desktop for instance)
+1. Drag the Gama icon onto the Applications shortcut of the window that opens
 
-![drag-n-drop](resources/images/Installation/macOS-dragndrop.jpg)
-
-4. Done, you can start GAMA from your computer now. At the first launch of GAMA, a popup window will appear warning you that GAMA is a software downloaded from internet and asking whether you want to open it. Click on the Open button.
-
-![Open GAMA](resources/images/Installation/macOS-confirmOpen.png)
+4. Start GAMA from Applications. macOS may ask you to confirm the first launch or block the app if it cannot verify it. If you downloaded GAMA from the official downloads page and macOS blocks it, open **System Settings > Privacy & Security**, find the message for GAMA and choose **Open Anyway**, then confirm **Open** in the next alert. The wording and availability of this option depend on the macOS version and device policy; see [Apple's instructions for safely opening apps](https://support.apple.com/en-us/102445).
 
 > NB: Note that the first launch of GAMA should be made in GUI mode (clicking on the icon) and not in headless mode.
 > NB2: If you need to launch [GAMA Headless](RunningHeadless) after, GAMA is installed where you _dragged and dropped_ the Gama.app
@@ -70,8 +65,7 @@ In macOS we have two ways of installing gama: either the regular and user friend
 
 1. Install brew on your computer: just follow the instruction from the [website](https://brew.sh/).
 2. Open a terminal
-3. Run the command `brew install gama` or `brew install gama-jdk` for the JDK version
-
+3. Run the command `brew install gama-platform` or `brew install gama-jdk` for the version with the embedded JDK
 
 ### Step-by-step Linux
 
@@ -89,7 +83,7 @@ apt update
 apt install ca-certificates # This might be needed if you are on debian, install it just in case
 echo "deb [trusted=yes] https://ppa.gama-platform.org ./" | tee -a /etc/apt/sources.list
 ```
-3. You can now install GAMA with the command `apt install gama-platform` or `apt install gama-platform-jdk` for the JDK version. If you want to see all available packages head over to the [ppa page](https://ppa.gama-platform.org/).
+3. You can now install GAMA with the command `apt install gama-platform` or `apt install gama-platform-jdk` for the JDK version. If you want to see all available packages head over to the [ppa page](https://ppa.gama-platform.org/). The repository publishes `amd64` packages only, and keeps two channels: `gama-platform` for releases, `gama-platform-alpha` for snapshots.
 
 4. If you want to update GAMA, just run `apt update && apt upgrade` when a new release comes out.
 
@@ -100,18 +94,16 @@ echo "deb [trusted=yes] https://ppa.gama-platform.org ./" | tee -a /etc/apt/sour
     - From the [ppa page](https://ppa.gama-platform.org/) under the "All Packages" section.
     - From the [github release page](https://github.com/gama-platform/gama/releases)
 2. Double-click on the downloaded `.deb` file
-3. Click on `install`
-
-![install in app store](resources/images/Installation/ubuntuinstall.png)
+3. Click on `install`, which GNOME Software offers on the page of the package
 
 4. You could be asked for your password
-5. Done, you can start GAMA from your computer now 
+5. Done, you can start GAMA from your computer now
 
 > Note: If you need to launch [GAMA Headless](RunningHeadless), GAMA is always installed under `/opt/gama-platform`
 
 #### Arch Linux based
 
-AUR packages with latest version of GAMA exists for both version with and without embedded JDK. You can download them with a command as follows:
+AUR packages exist for both versions, with and without embedded JDK. You can download them with a command as follows:
 
 ```
 yay -S gama-platform{-jdk}
@@ -122,24 +114,24 @@ yay -S gama-platform{-jdk}
 A Docker image of GAMA exists to execute [GAMA Headless](RunningHeadless) inside a container.
 
 1. Install docker on your system following the [official documentation](https://docs.docker.com/engine/install/)
-1. Pull the GAMA's docker you want to use (e.g. `docker pull gamaplatform/gama:latest`)
-1. Run this GAMA's docker with your headless command (e.g. `docker run gamaplatform/gama:latest -help`)
+1. Pull the GAMA image you want to use (e.g. `docker pull gamaplatform/gama:latest`)
+1. Run the image with your headless command (e.g. `docker run gamaplatform/gama:latest -help`)
 
-You can found all the tags and more detailed documentation on the [Docker Hub](https://hub.docker.com/r/gamaplatform/gama) or on the corresponding [Github's Repository](https://github.com/gama-platform/gama.docker)
+All the tags and more detailed documentation are on the [Docker Hub](https://hub.docker.com/r/gamaplatform/gama) and in the [GitHub repository of the image](https://github.com/gama-platform/gama.docker).
 
 ## System Requirements
 
-GAMA requires approximately 540MB of disk space and a minimum of 2GB of RAM (to increase the portion of memory usable by GAMA, please refer to [these instructions](Troubleshooting#Memory_problems)). 
+GAMA requires Java 25. Install a package with an embedded Java runtime if you do not already have a compatible Java installation. The memory limits used by GAMA depend on the package and platform. If GAMA fails to start or a model runs out of memory, see [Memory problems](Troubleshooting#memory-problems) before changing the launch configuration.
 
 ## Windows post-installation setting (only for `zip` install)
 
-If you decided to install gama yourself from the `zip` file, it is important that you change the Windows HDPI compatibility settings.
-To do so, go to your `Gama.exe` file, right click and it and select `properties`, then go to the `Compatibility` tab and click on the `Change high DPI settings` button:
+If you installed GAMA yourself from the `zip` archive, change the Windows high DPI compatibility settings first.
+To do so, go to your `Gama.exe` file, right click on it and select `Properties`, then go to the `Compatibility` tab and click on the `Change high DPI settings` button:
 
-![image](https://user-images.githubusercontent.com/6374469/226245626-d9e0652d-82e3-445f-839f-a0892dbc4a62.png)
+![The Compatibility tab of the properties of Gama.exe, with the Change high DPI settings button circled.](resources/images/installationAndLaunching/windows_high_dpi_properties.png)
 
-In the new window, check the `Override high DPI scaling behavior` option and select the `System` value. 
+In the new window, check the `Override high DPI scaling behavior` option and select the `System` value.
 
-![image](https://user-images.githubusercontent.com/6374469/226247023-d233cd47-919b-48cc-804d-000c3d72c8ef.png)
+![The High DPI settings dialog of Gama.exe: Override high DPI scaling behavior is checked and scaling is performed by System.](resources/images/installationAndLaunching/windows_high_dpi_override.png)
 
-These options are necessary to avoid most graphical problem using gama on Windows
+These options are necessary to avoid most graphical problems when using GAMA on Windows.

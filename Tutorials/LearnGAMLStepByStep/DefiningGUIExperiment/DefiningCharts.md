@@ -1,17 +1,17 @@
 [//]: # (startConcept|defining_charts)
 # Defining Charts
 
-To visualize results and make analysis about your model, you will certainly have to use charts. You can define several types of charts in GAML among histograms, pie, series, radar, heatmap... For each type, you will have to determine the data you want to highlight.
+Charts help visualize model results and compare values. GAML provides several kinds of charts, including histograms, pie charts, series, radar charts, heatmaps and box-and-whisker plots. Choose the kind and data that match the question you want to answer.
 
 ## Define a chart
 
-To define a chart, we have to use [the `chart` statement](Statements#chart). A chart has to be named (with the `name` facet), and the type has to be specified (with the `type` facet). The value of the `type` facet can be `histogram`, `pie`, `series`, `scatter`, `xy`, `radar`, `heatmap` or `box_whisker`. A chart has to be defined inside a display.
+To define a chart, use the [`chart` statement](Statements#chart) inside a display. Give the chart a name and select its kind with the `kind` facet. Available kinds include `histogram`, `pie`, `series`, `scatter`, `xy`, `radar`, `heatmap` and `box_whisker`. The older `type` facet of the `chart` statement is deprecated.
 
 ```
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type:pie {
+	    chart "my_chart" kind:pie {
             
             }
 	}
@@ -19,7 +19,7 @@ experiment my_experiment type: gui {
 }
 ```
 
-`chart` can be configured by setting by facets: in particular the labels in x and y-axis can be set (`x_serie_labels`, `y_serie_labels`), axes colors (`axes`), a third axis can be added...
+Configure a chart with facets such as `x_serie_labels` and `y_serie_labels` for axis labels, `axes` for axis colour, and additional facets for ranges, layout and style.
 
 After declaring your chart, you have to define the data you want to display in your chart.
 
@@ -29,20 +29,20 @@ Data can be specified with:
 
 * several [`data` statements](Statements#data) to specify each series.
 * one [`datalist` statement](Statements#datalist) to give a list of series. It can be useful if the number of series is unknown, variable or too high.
- 
-The `data` statement is used to specify which expression will be displayed. You have to give your data a name (that will be displayed in your chart), the value of the expression you want to follow (using the `value` facet). You can add some optional facets such as `color` to specify the color of your data.
+
+Use `data` to define one series: give it a legend, set its value with the `value` facet, and optionally set facets such as `color`.
 
 ``` 
 global {
-    int numberA <- 2 update: numberA*2;
-    int numberB <- 10000 update: numberB-1000;
+    int numberA <- 2 update: numberA + 3;
+    int numberB <- 30 update: numberB + 1;
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
    float minimum_cycle_duration <- 0.1;
    output {
 	display my_display title: "my_display" {
-	    chart "my_chart" type: pie {
+	    chart "my_chart" kind: pie {
 		data "numberA" value: numberA color: #red;
 		data "numberB" value: numberB color: #blue;
 	    }
@@ -51,50 +51,52 @@ experiment my_experiment type: gui {
 }
 ```
 
-![Simple example of a simple chart (pie) display.](resources/images/definingGUIExperiment/charts_pie.png)
+The screenshot below is a separate two-slice pie chart; it illustrates the chart form, while the code above shows how to declare data and colors.
 
-The `datalist` statement is used to write several `data` statements in one statement.  Instead of giving simple values, `datalist` is expecting value lists. The previous chart is thus equivalent to the following one using the `datalist` statement:
+![A two-slice pie chart.](resources/images/definingGUIExperiment/charts_pie.png)
+
+The `datalist` statement defines several series at once. Its `legend`, `value` and optional facets take lists, with corresponding entries describing each series. The pie chart above can therefore be written with `datalist` as follows. This excerpt belongs inside an experiment output block:
 
 ```
 display my_display2 title: "my_display2" {
-    chart "my_chart2" type: pie {
-	datalist ["numberA","numberB"] value:  [numberA,numberB] color: [#red,#blue] ;
+    chart "my_chart2" kind: pie {
+    datalist legend: ["numberA", "numberB"] value: [numberA, numberB] color: [#red, #blue];
     }
 }
 ```
 
-`datalist` is particularly suitable in the case where the number of data series to plot can change during the simulation. As an example, when we want to plot the evolution of an attribute value for each agent (and new agents are created), we need to use this statement. As an example, in the following model, we want to plot the `energy` of each `people` agent. Each simulation step one agent is created.
+Use `datalist` when the number of series can change during a simulation. In this model, it plots each `people` agent's energy; the population starts with three agents and grows to five, so the chart adds series as agents are created.
 
 ```
 
 global {
     
     init {
-	create people number:15;    	
+        create people number: 3;
     }
     
-    reflex population_growth when: length(people) < 50 {
-    	create people number:1;
+    reflex population_growth when: length(people) < 5 {
+        create people number: 1;
     }
 
 }
 
 species people {
 	
-        int energy 	<- rnd(100) min:0;
-	rgb color 	<- rnd_color(255);
+        int energy <- rnd(100) min: 0;
+        rgb color <- rnd_color(255);
 	
-	reflex aging {
-	    energy <- energy - 3;
-	}
+    reflex aging {
+        energy <- energy - 3;
+    }
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
     float minimum_cycle_duration <- 0.1;
     output {
     	display my_display title: "my_display" {
-	   		chart "my_chart" type: series {
-				datalist people collect (each.name) value:  people collect (each.energy) color: people collect (each.color) ;
+		   chart "my_chart" kind: series {
+				datalist legend: people collect (person: person.name) value: people collect (person: person.energy) color: people collect (person: person.color);
 		    }
 		}
     }
@@ -102,13 +104,13 @@ experiment my_experiment type: gui {
 
 ```
 
-![Illustration of the datalist statement when the number of series to plot change during the simulation.](resources/images/definingGUIExperiment/charts_datalist.png)
+![A series chart showing the energy values of five agents with separate colours and markers.](resources/images/definingGUIExperiment/charts_datalist_current.png)
 
 `datalist` provides you some additional facets you can use. If you want to learn more about them, [please read the documentation](Statements#datalist).
 
 ## Various types of charts
 
-As we already said, you can display several types of graphs: the histograms, the pies, the series, the radars, heatmap... 
+As we already said, you can display several types of graphs: the histograms, the pies, the series, the radars, heatmap...
 
 ### `pie`
 
@@ -117,19 +119,19 @@ It has already been illustrated above.
 
 ### `series`
 
-The `series` type is perhaps the most basic plot: it displays in an x-y coordinates space the value of each data series over time (simulation step): the x-axis displays the simulation step, the y-axis represents the value of the data series. The previously defined `pie` chart, can be displayed using a `series` simply by changing the chart `type`.
+The `series` chart plots values over simulation steps, with time on the x-axis. The earlier pie-chart example can be displayed as a series by changing its `kind` to `series`.
 
 ``` 
 global {
-    int numberA <- 2 update: numberA*2;
-    int numberB <- 10000 update: numberB-1000;
+    int numberA <- 2 update: numberA + 3;
+    int numberB <- 30 update: numberB + 1;
 }
 
-experiment my_experiment type: gui {
+experiment my_experiment mode: gui {
      float minimum_cycle_duration <- 0.1;
      output {
 	display my_display title: "my_display" {
-		chart "my_chart" type: series {
+		chart "my_chart" kind: series {
 			data "numberA" value: numberA color: #red;
 			data "numberB" value: numberB color: #blue;
 		}
@@ -138,53 +140,53 @@ experiment my_experiment type: gui {
 }
 ```
 
-![Illustration of the series charts.](resources/images/definingGUIExperiment/charts_series.png)
-
 ### `histogram`
 
-The `histogram` charts represent with bars the value of several data series. The previous example can be displayed with a `histogram` chart.
+A `histogram` chart displays values as bars. The previous example can be displayed with a `histogram` chart.
 
-![Illustration of the histogram charts.](resources/images/definingGUIExperiment/charts_histogram.png)
-
-Histograms are often used to display the distribution of a value inside a population. For example, let consider a population of agents representing human beings with an `age` attribute. The following model illustrates the plot of the age distribution over the population. We used the operator `distribution_of` to compute the distribution to plot: here we display the number of people agent in 20 ranges computed among the ages between 0 and 100. 
+Histograms can summarize a list of numeric observations. This complete model groups a small, fixed sample of ages into 10 bins between 0 and 100. `distribution_of` returns the labels and counts for those bins; `series_label_position: xaxis` displays the bin labels under the bars.
 
 ```
-model NewModel
+model AgeHistogramExample
 
 global {
-    init {
-	create people number: 10000;
-    }
+    list<float> ages <- [5, 15, 25, 35, 45, 55, 65, 75, 85, 95,
+                         15, 25, 35, 45, 55, 65, 75, 85,
+                         25, 35, 45, 55, 65, 75,
+                         35, 45, 55, 65,
+                         45, 55];
 }
 
-species people {
-    float age <- gauss(40.0, 15.0);
-}
-
-experiment my_experiment type: gui {
-    float minimum_cycle_duration <- 0.1;
+experiment AgeHistogramExample mode: gui {
     output {
-        display my_display title: "my_display" {
-	    chart "my_chart" type: histogram {
-		datalist (distribution_of(people collect each.age,20,0,100) at "legend") 
-		    value:(distribution_of(people collect each.age,20,0,100) at "values");		
+        display "Age distribution" {
+            chart "Age distribution" kind: histogram
+                title_font: font("SansSerif", 26, #bold)
+                tick_font: font("SansSerif", 18)
+                label_font: font("SansSerif", 20)
+                x_label: "Age group" y_label: "Number of observations"
+                x_tick_values_visible: false
+                series_label_position: xaxis {
+                datalist legend: (distribution_of(ages, 10, 0, 100) at "legend")
+                    value: (distribution_of(ages, 10, 0, 100) at "values")
+                    color: rgb(70, 120, 170);
+            }
 	    }
-	}
     }
 }
 ```
 
-![Illustration of the histogram charts to plot the age distribution in an agent population.](resources/images/definingGUIExperiment/charts_histogram_distribution.png)
+![Histogram showing a sample of ages grouped into ten labelled ranges.](resources/images/definingGUIExperiment/charts_histogram_distribution_current.png)
 
-Note that the facet `reverse_axes` (with `true` value) can be added to the `chart` statement to display horizontal bars.
+The `reverse_axis: true` facet reverses the X and Y axes, for example to display horizontal bars.
 
 ### `xy`
 
-The `xy` displays are used when we want to display a value in function of another one (instead of plotting a value in function of the time): in this case, the x-axis does not represent the time in general. It can be used for example to plot a phase portrait, e.g. in the Lotka-Volterra model (prey-predator model) in which we want to plot the number of preys according to the number of predators. The code for the chart is then:
+An `xy` chart plots one value against another; its x-axis is not implicitly the simulation time. It can show a phase portrait, such as prey count against predator count in a Lotka–Volterra model. This excerpt belongs inside an experiment output block:
 
 ```
 display PhasePortrait  {																		 
-    chart "Lotka Volterra Phase Portrait" type: xy {							
+    chart "Lotka Volterra Phase Portrait" kind: xy {
         data 'Preys/Predators' value: {first(LotkaVolterra_agent).nb_prey, first(LotkaVolterra_agent).nb_predator} color: #black ;		
     }
 }
@@ -194,178 +196,213 @@ display PhasePortrait  {
 
 ### `radar`
 
-A `radar` chart displays the evolution of expression over time in a kind of circular representation: the radar representation. If reuse the example describes previously and used in the previous types of charts, we get the following adapted model:
+A `radar` chart displays values around a circular axis. This example accumulates two values at each simulation step. The numbered axes show the recorded steps, and the red and blue polygons compare the two series:
 
 ```
+model RadarExample
+
 global {
-    int numberA <- 2 update: numberA*2;
-    int numberB <- 10000 update: numberB-1000;
+    int numberA <- 2 update: numberA + 1;
+    int numberB <- 4 update: numberB + 2;
 }
 
-experiment my_experiment type: gui {
-    float minimum_cycle_duration <- 0.1;
+experiment RadarExample mode: gui {
     output {
-	display my_display title: "my_display" {
-	    chart "my_chart" type: radar background: #white axes:#black {
-		data "numberA" value: numberA color: #red accumulate_values: true;
-		data "numberB" value: numberB color: #blue accumulate_values: true;
-	    }
-	}
+        display "Radar example" {
+            chart "Accumulated values" kind: radar
+                style: line background: #white axes: #black
+                title_font: font("SansSerif", 26, #bold)
+                tick_font: font("SansSerif", 20)
+                legend_font: font("SansSerif", 18)
+                y_range: {0, 12} {
+                    data "numberA" value: numberA color: #red accumulate_values: true;
+                    data "numberB" value: numberB color: #blue accumulate_values: true;
+                }
+            }
+        }
     }
 }
 ```
 
-![Simple example of a radar representation for 2 data series.](resources/images/definingGUIExperiment/charts_radar.png)
+![A radar chart comparing two accumulated value series across three simulation steps.](resources/images/definingGUIExperiment/charts_radar_current.png)
 
 ### `heatmap`
 
-The heatmap in GAMA is close to a stack of histograms charts (allowing to keep a view of the evolution of values over time), representing the height of the bars by color in a gradient. 
+In a heatmap, the colour of each cell represents a value. With a distribution across the x-axis, successive simulation steps form rows that show how the distribution changes over time.
 
-Let consider the model of a human population characterized by their age. We had a population dynamic: at each step, their age is incremented by 1. They also have a probability to die at each step (that increases with their age). When an agent dies, it creates a new agent with an age equals to 0.
+This model starts a population of 1,000 people. At each step, their age increases by one. Older agents have a higher probability of dying; each replacement starts at age zero.
 
 ```
-model NewModel
+model AgeDistribution
 
 global {
     init {
-	create people number: 10000;
+        create people number: 1000;
     }
 }
 
 species people {
-    float age <- gauss(40.0, 15.0);
+    float age <- truncated_gauss(50.0, 50.0);
 
     reflex older {
-	age <- age + 1;
+        age <- age + 1;
     }
 
-    reflex die when: flip(age / 1000) {
-	create people {
-	    age <- 0.0;
-	}
-
-	do die();
+    reflex die when: age >= 100 or flip(age / 1000) {
+        create people { age <- 0.0; }
+        do die();
     }
 }
 
-experiment my_experiment type: gui {
+experiment AgeDistribution mode: gui {
+    float minimum_cycle_duration <- 0.2;
     output {
-	display my_display title: "my_display" {
-	    chart "my_chart" type: histogram {
-		datalist (distribution_of(people collect each.age, 20, 0, 100) at "legend") 
-                    value: (distribution_of(people collect each.age, 20, 0, 100) at "values");
-	    }
-	}
-
-	display DistributionPosition {
-	    chart "Distribution of age" type: heatmap 
-                  x_serie_labels: (distribution_of(people collect each.age, 20, 0, 100) at "legend") {
-		data "Agedistrib" value: (distribution_of(people collect each.age, 20, 0, 100) at "values") color: #red; 
-	    }
-	}
+        display "Age distribution by simulation step" {
+            chart "Age distribution by simulation step" kind: heatmap
+                x_serie_labels: (distribution_of(people collect each.age, 20, 0, 100) at "legend")
+                x_label: "Age range" y_label: "Simulation step" {
+                data "Age distribution"
+                    value: (distribution_of(people collect each.age, 20, 0, 100) at "values")
+                    color: #red;
+            }
+        }
     }
 }
 ```
 
-We thus displayed the evolution of the age distribution using both a histogram chart (for the instantaneous distribution) and a heatmap display to key a track of the evolution over time. In the heatmap, the left Y-axis represents the time (the simulation step number); as a consequence 1 line represents the state at 1 simulation step. The x-axis represents the various ranges of the distribution (same meaning as for histograms). The right Y-axis shows the meaning of the color gradient.
+Each row records one simulation step. The x-axis groups agents by age range, and the colour indicates the number of people in each range.
 
-![Distribution of the age in an agent population and its evolution in a heatmap.](resources/images/definingGUIExperiment/charts_heatmap.png)
+![Heatmap showing the population count in each age range over simulation steps.](resources/images/definingGUIExperiment/charts_heatmap_current.png)
 
 ### `scatter`
 
-The scatter chart allows us to represent in a 2D space the "spatial distribution" of a set of values. As an example, it allows us to plot the `age` of all the `people` agents: the X-axis represents the possible age value and not the time as in a `series` charts.
-
-Here is an example of a chart of type `scatter` on the previous model example:
+The scatter chart plots x and y values for each sample; unlike a `series` chart, its x-axis does not represent simulation time implicitly. This complete model plots age against weight for 100 agents.
 
 ```
-experiment my_experiment type: gui {
+model AgeAndWeight
+
+global {
+    init {
+        create people number: 100;
+    }
+}
+
+species people {
+    float age <- truncated_gauss(50.0, 50.0);
+    float weight <- age * 0.5 + rnd(0.0, 25.0);
+}
+
+experiment AgeAndWeight mode: gui {
     output {
-	display my_display title: "my_display" {
-	    chart "my_chart" type: scatter {
-		data "Avg age" value: (people collect each.age) accumulate_values: true line_visible:false ;
-	    }
-	}		
+        display "Age and weight" {
+            chart "Age and weight" kind: scatter x_label: "Age" y_label: "Weight" {
+                data "People" value: people collect (person: {person.age, person.weight})
+                    accumulate_values: false line_visible: false;
+            }
+        }
     }
 }
 ```  
 
-![Display of the age distribution using a scatter chart.](resources/images/definingGUIExperiment/charts_scatter.png)
+![A scatter chart showing the positive relationship between age and weight for 100 people.](resources/images/definingGUIExperiment/charts_scatter_current.png)
 
 ### `box_whisker`
 
-The `box_whisker` charts represent the distribution of a value. A circle for the average, a horizontal line for the median, a filled bar (the "box") for the top 75% and the bottom 25% and a line (the "whisker") for the maximum and minimum values.
+The `box_whisker` chart represents a distribution with its mean, median, first and third quartiles, and minimum and maximum. The box spans the first to third quartiles; the whiskers show the minimum and maximum.
 
-For example, let consider again a population of agents representing human beings with an `age` attribute (with an aging mechanism). The following model illustrates the plot of the age distribution over the population.  
+For example, this model plots the population's age distribution at each simulation step. The value list supplies the mean, median, first and third quartiles, minimum and maximum, in that order. The boxes span the quartiles, the horizontal lines mark the medians, and the whiskers show the bounds.
 
 ```
-model NewModel
+model BoxWhiskerAge
 
 global {
     init {
-	create people number: 100;
+        create people number: 100;
     }
 }
 
 species people {
-    float age <- gauss(40.0, 15.0);
-    reflex older {
-	age <- age + 1;
+    float age <- rnd(0.0, 100.0);
+
+    reflex grow {
+        age <- age + 1;
     }
 
-    reflex die when: flip(age / 1000) {
-	create people {
-	    age <- 0.0;
-	}
-	do die();
-	}
+    reflex die when: age >= 100 {
+        create people { age <- 0.0; }
+        do die();
+    }
 }
 
-experiment my_experiment type: gui {
-    float minimum_cycle_duration <- 0.1;
+experiment BoxWhiskerAge mode: gui {
+    float minimum_cycle_duration <- 0.2;
     output {
-	display chart_age title: "chart age" {
-	    chart "age" type: box_whisker 
-	    series_label_position:yaxis
-	    {
-		data "age"
-		   value: [mean(people collect each.age),median(people collect each.age),
-		   	quantile((people sort_by each.age) collect each.age,0.25),quantile((people sort_by each.age)collect each.age,0.75),
-		   	min(people collect each.age),max(people collect each.age)]
-		   	color: #green
-			accumulate_values: true;
-	    } 
-	  }
+        display "Age distribution over time" {
+            chart "Age distribution" kind: box_whisker
+                x_label: "Simulation step" y_label: "Age (years)" {
+                data "People"
+                    value: [mean(people collect each.age),
+                        median(people collect each.age),
+                        quantile((people sort_by each.age) collect each.age, 0.25),
+                        quantile((people sort_by each.age) collect each.age, 0.75),
+                        min(people collect each.age),
+                        max(people collect each.age)]
+                    color: #green accumulate_values: true;
+            }
+        }
     }
 }
 ```
 
-![Illustration of the box_whisker charts.](resources/images/definingGUIExperiment/charts_box_whisker.png)
+![Box-and-whisker charts show the age distribution at each simulation step; all whiskers remain within 0 and 100 years.](resources/images/definingGUIExperiment/charts_box_whisker_current.png)
 
-Note that the facet `series_label_position` (with `yaxis` value) int the `chart` statement is used to display the serie label ("age") on the y axis. With more series, we can display the labels as a legend (with the 'legend' value).
+The `series_label_position: yaxis` facet places the series label (`age`) on the y-axis. Use `series_label_position: legend` to display series labels in a legend.
 
 ## Other charts possibilities
 
-The `chart`, `data` and `datalist` come with a huge number of additional facets, allowing you to design advanced result display. We can mention here some of them.
+The `chart`, `data` and `datalist` statements provide additional facets for configuring chart layout and appearance. The examples below show a few of them.
 
-### Error values 
+### Error values
 
-Just as a box plot, drawing error values around a value, allows the user to visually identify a value (e.g. a mean value) and the distribution of this value around it. The `y_err_values` facet of `data` can be used to show in the data plot and a range around it (e.g. the min and max value of an expression in the agent population). 
+Error bars show a plotted value together with lower and upper bounds. For each cycle, this model plots the population's average age and uses its minimum and maximum ages as the error-bar endpoints. In `y_err_values`, each pair contains the lower endpoint followed by the upper endpoint.
 
-In this example, we plot the average age of agents in the population, with the minimum and maximum value. Here is only the experiment code related to the model shown in [the previous parts](#heatmap).
 ```
-experiment my_experiment type: gui {
-    float minimum_cycle_duration <- 0.1;
+model AgeErrorBars
+
+global {
+    init {
+        create people number: 100;
+    }
+}
+
+species people {
+    float age <- rnd(35.0, 65.0);
+
+    reflex grow {
+        age <- age + 0.2;
+    }
+
+    reflex die when: age >= 70 {
+        create people { age <- 35.0; }
+        do die();
+    }
+}
+
+experiment AgeErrorBars mode: gui {
+    float minimum_cycle_duration <- 0.2;
     output {
-	display my_display title: "my_display" {
-	    chart "my_chart" type: series {
-		data "average age" value: people mean_of each.age color: #red 
-                           y_err_values: [people min_of each.age,people max_of each.age];
-	    }
-	}
+        display "Average age and range" {
+            chart "Average age and population range" kind: series
+                x_label: "Simulation step" y_label: "Age (years)" y_range: {40, 60} {
+                data "Average age" value: people mean_of each.age
+                    color: #red
+                    y_err_values: [[people min_of each.age, people max_of each.age]];
+            }
+        }
     }
 }
 ```
 
- ![Display of the mean of the age distribution with vertical min and max values.](resources/images/definingGUIExperiment/charts_error.png)
+![Average age by simulation step, with error bars extending to the population minimum and maximum at each step.](resources/images/definingGUIExperiment/charts_error_current.png)
 
 [//]: # (endConcept|defining_charts)

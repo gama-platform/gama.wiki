@@ -2,7 +2,7 @@
 
 ## Introduction
 
-ODEs (Ordinary Differential Equations) models are often used in physics, chemistry, biology, ecology and epidemiology. They allow tracking continuous changes of a system, and offer the possibility of a mathematical analysis. The possibility to find a numerical solution (for a given Cauchy problem) of first order differential equations has been implemented in Gama.
+ODEs (Ordinary Differential Equations) models are often used in physics, chemistry, biology, ecology and epidemiology. They allow tracking continuous changes of a system, and offer the possibility of a mathematical analysis. GAMA can numerically integrate systems of first-order ordinary differential equations (ODEs).
 
 In population dynamics, systems of ODEs are used to describe the macroscopic evolution over time of a population, which is usually split into several compartments. The state of the population is described by the number of individuals in each compartment. Each equation of the ODE system describes the evolution of the number of individuals in a compartment. In such an approach, individuals are not taken into account individually, with own features and behaviors. On the contrary, they are aggregated and only the population density is considered.
 
@@ -10,7 +10,7 @@ Compartmental models are widely used to represent the spread of a disease in a p
 
 In SIR class models, the population is split into 3 (or more) compartments: S (Susceptible), I (Infected), R (Recovered). It is not usually possible to find an analytical solution of the ODE system, and an approximate solution has to be found, using various numerical schemes (such as Euler, Runge-Kutta, Dormand-Prince...)
 
-## Example of a SIR model 
+## Example of a SIR model
 
 In the SIR model, the population is split into 3 compartments: S (Susceptible), I (Infected), R (Recovered). Susceptible individuals become infected (move from compartment S to I) at a rate proportional to the size of both S and I populations. People recover (are removed from compartment I) at a constant rate. This can be represented by the following Forrester diagram: boxes represent compartments and arrows are flows. Arrows hold the rate of a compartment population flowing to another compartment.
 
@@ -26,17 +26,16 @@ Given an initial condition (initial values) at time t=0, such as
 * I = 1
 * R = 0
 * beta = 0.4
-* gamma = 0.1 
+* gamma = 0.1
 * h = 0.1
 
-one can obtain the evolution of the evolution of S, I and R over time, by integrating the ODE system using a numerical scheme.
+one can obtain the evolution of S, I and R over time by integrating the ODE system using a numerical scheme.
 
 ![Plot of SIR system integration.](resources/images/multiParadigmModeling/SIR-result.png)
 
-
 ## Why and when can we use ODE in agent-based models?
 
-ODE models are often used when a system can be considered at a macro (population) level, i.e when the individual variability as little influence on dynamics at the aggregated level.
+ODE models are often used when a system can be considered at a macro (population) level, i.e when individual variability has little influence on dynamics at the aggregated level.
 
 It is relevant to use ODE in agent-based models in several cases:
 
@@ -57,13 +56,13 @@ As a consequence, the GAML language has been increased by two main concepts (as 
 * equations can be written with the `equation` statement. An `equation` block is composed of a set of `diff` statement describing the evolution of species attributes.
 * an equation can be numerically integrated using the `solve` statement
 
-Additionnally, Gama provides an intuitive, flexible and natural framework to build ODE models, since an ODE system may be split among several entities. For example, if there are three species (resp. agent) involved in a common dynamics, it is possible to declare each equation inside the corresponding species (resp. agent) definition. An example is shown [below](#Split-a-system-into-several-agents).
+An ODE system can also be distributed across several species and agents. For example, if there are three species (resp. agent) involved in a common dynamics, it is possible to declare each equation inside the corresponding species (resp. agent) definition. An example is shown [below](#Split-a-system-into-several-agents).
 
-## Defining and solving an ODE system 
+## Defining and solving an ODE system
 
 ### Defining an ODE system with `equation`
 
-Defining a new ODE system needs to define a new `equation` block in a species. As an example, the following `eqSI` system describes the evolution of a population with 2 compartments (S and I) and the flow from S to I compartments: 
+Defining a new ODE system needs to define a new `equation` block in a species. As an example, the following `eqSI` system describes the evolution of a population with 2 compartments (S and I) and the flow from S to I compartments:
 
 ``` 
 species userSI {
@@ -83,12 +82,11 @@ species userSI {
 
 This equation has to be defined in a species with `t`, `S` and `I` attributes. `beta` (and other similar parameters) can be defined either in the specific species (if it is specific to each agent) or in the `global` if it is a constant.
 
-Note: it is mandatory to declare a differenciation variable (here `t`) as an attribute in the species. It is automatically updated using the `solve` statement and contains the time elapsed in the equation integration.
-
+Note: it is mandatory to declare a differentiation variable (here `t`) as an attribute in the species. It is automatically updated using the `solve` statement and contains the time elapsed in the equation integration.
 
 ## `solve` an ODE system
 
-Once the equation or system of equations has been defined, it is necessary to execute a `solve` statement inside a reflex in order to numerically integrate the ODE system. The reflex is executed at each cycle, and the values of the attributes used in the equations (`S` and `I` in the previous example) are updated with the values obtained by integrating the system between the start time end and end time of the current cycle.
+Once the equation or system of equations has been defined, it is necessary to execute a `solve` statement inside a reflex in order to numerically integrate the ODE system. The reflex is executed at each cycle, and the values of the attributes used in the equations (`S` and `I` in the previous example) are updated with the values obtained by integrating the system over the integration interval for the current cycle.
 
 ```
 reflex solving {
@@ -101,9 +99,9 @@ Several numerical schemes are available to solve the ODE system. More details ab
 
 ### Split a system into several agents
 
-An equation system can be split into several species and each part of the system are synchronized using the `simultaneously` facet of `equation`. The system split into several agents can be integrated using a single call to the `solve` statement. Notice that all the `equation` definition must have the same name.
+An equation system can be split into several species and each part of the system are synchronized using the `simultaneously` facet of `equation`. The linked equations can be integrated by one call to the `solve` statement. Notice that all the `equation` definition must have the same name.
 
-For example, the SI system presented above can be defined in two different species `S_agt` (containing the equation defining the evolution of the S value) and `I_agt` (containing the equation defining the evolution of the I value). These two equations are linked using the `simultaneously` facet of the `equation` statement. This facet expects a set of agents. The integration is called only once in a simulation step, e.g. in the `S_agt` agent.
+For example, the SI system presented above can be defined in two different species `S_agt` (containing the equation defining the evolution of the S value) and `I_agt` (containing the equation defining the evolution of the I value). These two equations are linked using the `simultaneously` facet of the `equation` statement. The facet identifies the other agents whose equations belong to the same system. The integration is called only once in a simulation step, e.g. in the `S_agt` agent.
 ```
 global {	
     int N <- 1000;
@@ -156,21 +154,17 @@ global {
 }
 ``` 
 
-The results are computed using the RK4 (Runge-Kutta 4) method with:
+The example model in the GAMA library uses the RK4 method. Its complete source, including initialization and experiment setup, is available in [SIR (Split in Agents)](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Epidemiology/models/SIR%20%28Split%20in%20Agents%29.gaml). The example shown here uses:
 
-* number_S = 495 
-* number_I = 5  
+* number_S = 495
+* number_I = 5
 * nb_I = 2
-* gbeta = 0.3 
-* hKR4 = 0.1 
+* gbeta = 0.3
+* hKR4 = 0.1
 
 ![SI-split-results.png](resources/images/multiParadigmModeling/SI-split-results.png)
 
-Important note: the `solve` statement must be called once and only once per cycle. In this example, is it executed in the 'solving' reflex of the only `S_agt` agent. There is no 'solving' reflex in the `I_agt` agents: since the equations definitions blocks are connected through the `simultaneously` facet, there equation blocks will be integrated by the `S_agt` agent. Note also that if they were several `S_agt` agents, with the same definition of the 'solving' reflex, the `solve` statement would be executed several times, which could result in wrong results. To ensure that it is called only once, the 'solving' reflex should be rewritten. For example, it is possible to write this:
-
-```
-    reflex solving when: (int(self)=0) {solve evol method: #rk4 step_size: hRK4 ;}	
-```
+Important: `solve` integrates every equation system that has the matching name, including systems linked through `simultaneously`. Call it once per intended system and simulation cycle. If the species containing the `solve` reflex has multiple agents, guard the reflex so only one of them performs the integration. The runnable [SIR model split across agents](https://github.com/gama-platform/gama/blob/main/gama.library/models/Demos/Epidemiology/models/SIR%20%28Split%20in%20Agents%29.gaml) demonstrates one solve call for linked equations.
 
 ## More details
 
@@ -182,24 +176,22 @@ For fixed integration step numerical schemes such as Runge-Kutta 4, the length o
 
 #### Integration method with the `method` facet
 
-Several integration methods can be used in the `method` facet. GAMA relies on the [Apache Commons Math library](http://commons.apache.org/math/) to provide numerical schemes; it thus provides access to the various solvers integrated into the library. The list of all the solver is detailed [in this page, section 15.4 Available integrators](http://commons.apache.org/proper/commons-math/userguide/ode.html). The GAML constants associated with each of them (to use in the `method` statement) are:
-)
+Several integration methods are available through the `method` facet. The GAMA build uses Apache Commons Math 3.6.1. See the [versioned ODE integrator reference](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/package-summary.html) for the corresponding classes. The GAML constants are:
 
 * Fixed Step Integrators
-  * `#Euler` for [Euler](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/EulerIntegrator.html). It implements [the Euler integration method](https://en.wikipedia.org/wiki/Euler_method), which is mainly used for academic illustration of numerical schemes. It should not be used outside of this purpose due to its lack of precision (a very small integration step is required for an acceptable precision).
-  * `#Midpoint` for [Midpoint](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/MidpointIntegrator.html)
-  * `#rk4` for [Runge-Kutta 4](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/ClassicalRungeKuttaIntegrator.html). It implements [the Runge-Kutta 4 integration method](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods). It provides a faster convergence than the Euler method, and thus does not require very small integration steps. However the user has to determine manually the ideal integration step. For that reason, it is recommended to try first an adaptative stepsize integrator such as the Dorman-Prince 5(4) integration method.
-  * `#Gill` for [Gill](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/GillIntegrator.html)
-  * `#ThreeEighthes` for [3/8](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/ThreeEighthesIntegrator.html)
-  * `#Luther` for [Luther](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/LutherIntegrator.html)
+  * `#Euler` for [Euler](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/EulerIntegrator.html). It implements [the Euler integration method](https://en.wikipedia.org/wiki/Euler_method), which is mainly used for academic illustration of numerical schemes. It should not be used outside of this purpose due to its lack of precision (a very small integration step is required for an acceptable precision).
+  * `#Midpoint` for [Midpoint](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/MidpointIntegrator.html)
+  * `#rk4` for [Runge-Kutta 4](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/ClassicalRungeKuttaIntegrator.html). It implements [the Runge-Kutta 4 integration method](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods). It provides a faster convergence than the Euler method, and thus does not require very small integration steps. The user must choose the integration step. For that reason, it is recommended to try an adaptive-step integrator such as the Dormand-Prince 5(4) method first.
+  * `#Gill` for [Gill](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/GillIntegrator.html)
+  * `#ThreeEighthes` for [3/8](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/ThreeEighthesIntegrator.html)
+  * `#Luther` for [Luther](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/LutherIntegrator.html)
 * Adaptive Stepsize Integrators
-  * `#HighamHall54` for [Higham and Hall](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/HighamHall54Integrator.html)
-  * `#DormandPrince54` for [Dormand-Prince 5(4)](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/DormandPrince54Integrator.html) It implements [the Dorman-Prince 5(4) integration method](https://en.wikipedia.org/wiki/Dormand%E2%80%93Prince_method). It is similar to the `ode45`in Matlab. This method is based on the Runge-Kutta solvers family. It evaluates the error between the numerical solution and the analytic solution, and adapt the integration step in order to minimize it. It is recommended to try this method first, even it may not the best one in case of [stiff problems](https://en.wikipedia.org/wiki/Stiff_equation).
-  * `#dp853` for [Dormand-Prince 8(5,3)](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/DormandPrince853Integrator.html). 
-  * `#GraggBulirschStoer` for [Gragg-Bulirsch-Stoer](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/GraggBulirschStoerIntegrator.html)
-  * `#AdamsBashforth` for [Adams-Bashforth](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/AdamsBashforthIntegrator.html)
-  * `#AdamsMoulton` for [Adams-Moulton](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/ode/nonstiff/AdamsMoultonIntegrator.html)
-
+  * `#HighamHall54` for [Higham and Hall](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/HighamHall54Integrator.html)
+  * `#DormandPrince54` for [Dormand-Prince 5(4)](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/DormandPrince54Integrator.html). It implements [the Dormand-Prince 5(4) integration method](https://en.wikipedia.org/wiki/Dormand%E2%80%93Prince_method). It is similar to MATLAB's `ode45`. This method is based on the Runge-Kutta solver family. It estimates the local error and adapts the step size to keep it within tolerance. It is recommended to try this method first, even though it may not be the best one for [stiff problems](https://en.wikipedia.org/wiki/Stiff_equation).
+  * `#dp853` for [Dormand-Prince 8(5,3)](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/DormandPrince853Integrator.html).
+  * `#GraggBulirschStoer` for [Gragg-Bulirsch-Stoer](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/GraggBulirschStoerIntegrator.html)
+  * `#AdamsBashforth` for [Adams-Bashforth](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/AdamsBashforthIntegrator.html)
+  * `#AdamsMoulton` for [Adams-Moulton](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/ode/nonstiff/AdamsMoultonIntegrator.html)
 
 #### Integration steps
 
@@ -207,21 +199,19 @@ The length of the integration step has a huge impact on precision: a smaller int
 
 * `step_size` (float): integration step, use with most fixed steps integrator methods (default value: `0.005*step`)
 
-Adaptative stepsize integrators (e.g. `#DormandPrince54`) automatically determine and set the integration step according to a given error tolerance.
-Some of them also use different integration steps all over the computation, since parts of the solution that are stable enough do not require a very small integration step, while parts with high variations need more precision. Such integrators require thus more information, through the following mandatory facets:
+Adaptive step-size integrators (e.g. `#DormandPrince54`) automatically determine and set the integration step according to a given error tolerance.
+Some of them also use different integration steps all over the computation, since parts of the solution that are stable enough do not require a very small integration step, while parts with high variations need more precision. The `dp853` method accepts the following additional facets:
 
 * `min_step`, `max_step` (float): these 2 values define the range of variation for the integration step. As an example, we can use: `min_step:0.01 max_step:0.1`.
-* `scalAbsoluteTolerance` and `scalRelativeTolerance` (float): they defined the allowed absolute (resp. relative) error. As an example, we can use: `scalAbsoluteTolerance:0.0001 scalRelativeTolerance:0.0001`.
-
+* `scalAbsoluteTolerance` and `scalRelativeTolerance` (float): allowed absolute and relative errors for the `dp853` method. For example: `method: "dp853" min_step: 0.01 max_step: 0.1 scalAbsoluteTolerance: 0.0001 scalRelativeTolerance: 0.0001`.
 
 #### Synchronization between simulation and integration
 
-**The simulation and the integration are synchronized**: if one simulation step represents 1 second, then one call of the `solve` statement will integrate over 1s in the ODE system. This means that the `step` attribute of the `global` has an impact on the integration. See below to observe this influence. 
+**The simulation and the integration are synchronized**: if one simulation step represents 1 second, then one call of the `solve` statement will integrate over 1s in the ODE system. This means that the `step` attribute of the `global` has an impact on the integration. See below to observe this influence.
 
 It is thus important to specify the unit of the parameters used in the ODE system (in particular relatively to time).
 
 It is also important to notice that the integration step `step_size` will only control the precision of the integration. If `step` (of the `global`) is `1#s`, then after 1 call of `solve`, `1#s` has flowed in the equation system. If `step_size` is set to `1#s` or to `0.01#s` will not impact this fact. The only difference is that in the latter case, the solver made 100x more computations than in the former one (increasing the precision of the final result).
-
 
 #### Additional facets
 
@@ -266,14 +256,14 @@ species agent_with_SIR_dynamic {
 }
 ``` 
 
-We can use `S[]`, `I[]`, `R[]` and `t[]` to access the list of intermediate variables of these 4 variables. Since`S[]` is a list the first element can be accessed with `S[][0]`. 
+We can use `S[]`, `I[]`, `R[]` and `t[]` to access the list of intermediate variables of these 4 variables. Since`S[]` is a list the first element can be accessed with `S[][0]`.
 
 Note that the current value of a variable, i.e. `S`, equals to the last value of the list `S[]`: `S` = `last(S[])`.
 
 Accessing the intermediate values can be useful to provide smooth continuous charts. A way to do so is to provide the display with the full list of integration times and values, such as:
 
 ```
-experiment continuous_display type: gui {
+experiment continuous_display mode: gui {
 	output {	
 		display display_charts axes: false{
 			chart 'SIR' type: series x_serie: first(agent_with_SIR_dynamic).t[] y_range: {0,1000} background: #white {
@@ -285,21 +275,19 @@ experiment continuous_display type: gui {
 	}
 }
 ```
-The following picture illustrates the result: the top subfigure shows the dynamics with discrete visualization and the bottom one the continuous curves.
+The top plot shows the values sampled at simulation cycles. The bottom plot uses the intermediate values recorded during integration to draw the continuous curves.
 
-![image](https://user-images.githubusercontent.com/18676913/167254903-a4f439f2-7474-4759-84f6-40381e900ccb.png)
-
-
+![The same epidemic computed with the Euler method: cycle-sampled values are shown above, and curves drawn from intermediate integration values are shown below.](resources/images/multiParadigmModeling/euler_discrete_and_continuous.png)
 
 ### Example of the influence of the integration step
 
-The `step` (of the `global`) and `step_size (of `solve) facets may have a huge influence on the results. `step_size` only has an impact on the result accuracy. The `step` facet changes the cycle duration and so the time scale and results in curves being horizontally scales.
+The `step` facet of `global` and the `step_size` facet of `solve` can have a large influence on the results. `step_size` affects the integration accuracy. Changing `step` changes how much simulated time passes in one cycle, so it changes the horizontal time scale of the curves.
 
-In the following image, the `step`facet has been change from 1.0 (first simulation) to 2.0 (second simulation). The dynamics are exactly the same, but they are viewed at different time scales.
+The example compares SIR runs with simulation steps of 2 seconds and 10 seconds per cycle. Since each cycle advances by a different amount of model time, the plots cover different time ranges.
 
-The following image illustrates this impact, by calling (with 3 different values of `step)`:
+![SIR populations with a 2-second simulation step.](resources/images/multiParadigmModeling/SIR-step-size-2s.png)
 
-![Impact of the `step` of the simulation on an ODE integration.](resources/images/multiParadigmModeling/SIR-results-step-influence.png)
+![SIR populations with a 10-second simulation step.](resources/images/multiParadigmModeling/SIR-step-size-10s.png)
 
 When changing this facet, be sure that the time scale of the ODE system remains consistent with the one of the other agents.
 

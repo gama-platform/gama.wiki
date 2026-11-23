@@ -24,12 +24,6 @@ Trainers: Alexis Drogoul, Arthur Brugière, Baptiste Lesquoy
 
 Trainers: Kevin Chapuis, Arnaud Grignard, Julius Millano Bañgate
 
-## Multi-platform International Summer School on Agent-Based Modelling & Simulation for Renewable Resources Management (MISS-ABMS) 2023
-
-**_September - Agropolis, Montpellier, France_**
-
-GAMA Trainers: Kevin Chapuis, Julius Millano Bañgate, Benoit Gaudou
-
 ## GAMA classes at USTH 2022
 
 **_June-July - Hanoi, Vietnam_**
@@ -48,15 +42,13 @@ Trainers: Alexis Drogoul, Patrick Taillandier, Julius Millano Bañgate
 
 Trainers: Kevin Chapuis, Loïc Sadou
 
-
 ## SEARCA Philippines 2021 (Online)
 
 **_22-26 March, 2021_**
 
 Trainers: Alexis Drogoul, Arthur Brugière, Patrick Taillandier, Nguyen Ngoc Doanh
 
-
-## AWP 2021(Online)
+## AWP 2021 (Online)
 
 **_1-5 March, 2021_**
 
@@ -100,7 +92,7 @@ Trainers: Patrick Taillandier, Doryan Kaced, Renauld Misslin, Frèdéric Amblard
 
 ## Training session Brasilia 2019
 
-**_Feb 201 - Brasilia, Brazil_**
+**_February 2019 - Brasilia, Brazil_**
 
 Trainers: Benoit Gaudou, Ch. Le Page
 
@@ -179,8 +171,6 @@ The training session was divided into 2 parts:
 |---|---|
 
 Trainers: Drogoul Alexis, Gaudou Benoit, Trung Quang, Philippon Damien, Mazars Julien.
-
-
 
 ## Epidemiological risks and the integration of regional health policies (JTD 2015)
 
@@ -273,11 +263,11 @@ Trainers: Alexis Drogoul, Patrick Taillandier, Benoit Gaudou, Vo Duc An, Jean-Da
 
 ## Formation à IRD Bondy
 
-**_Octorber 2010 - Bondy (France)_**
+**_October 2010 - Bondy (France)_**
 
 This training session was held at IRD Bondy. The topic of this session was about the future of GAMA and a glance at agent-based models were built based on the GAMA platform.
- 
-Trainers: Alexis Drogould, Patrick Taillandier, Edouard Amouroux 
+
+Trainers: Alexis Drogould, Patrick Taillandier, Edouard Amouroux
 
 ## Introduction to the GAMA and PAMS platforms (IFI 2009)
 

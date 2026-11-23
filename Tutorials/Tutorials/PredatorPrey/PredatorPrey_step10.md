@@ -2,14 +2,11 @@
 
 This 10th step illustrates how to define charts.
 
-
-
 ## Formulation
 
 * Addition of a new display to visualize:
   * One chart representing the evolution of the quantity of prey and predator agents over time.
   * Two histograms representing the energy distribution of the prey and predator agents.
-
 
 ## Model Definition
 
@@ -21,12 +18,12 @@ GAMA can display various chart types:
 * Pie charts
 * Histograms
 
-A chart must be defined in a display: it behaves exactly like any other layer.
+A chart is defined inside a display, alongside other output layers.
 
 Definition of a chart:
 
 ```
-chart chart_name type: chart_type {
+chart "Chart name" kind: series {
     [data]
 }
 ```
@@ -37,40 +34,29 @@ The data to draw are defined inside the `chart` block as follow, using the `data
 data data_legend value: data_value
 ```
 
-We add a new display called **`Population_information`** that refreshes every 5 simulation steps.
-Inside this display, we define 3 charts: one of type `series` (i.e. time series chart), two of type `histogram`:
+The model adds a `Population_information` display that refreshes every five cycles. It contains one series chart for population counts and two histograms that group prey and predator energies into ranges:
 
-* "Species evolution"; background: white; size: {1, 0.5}; position: {0, 0}
-  * data1: `nb_preys`; color : blue
-  * data2: `nb_predators`; color : red
+* "Species evolution" shows the prey and predator counts over time.
 
-* "Prey Energy Distribution"; background: lightGray; size: {0.5, 0.5}; position: {0, 0.5}
-  * data "]0;0.25]": number of preys with (each.energy <= 0.25) ;
-  * data "]0.25;0.5]": number of preys with ((each.energy > 0.25) and (each.energy <= 0.5)) ;
-  * data "]0.5;0.75]": number of preys with ((each.energy > 0.5) and (each.energy <= 0.75)) ;
-  * data "]0.75;1]": number of preys with  (each.energy > 0.75) ;
+* "Prey Energy Distribution" groups prey by energy intervals from 0 to 1.
 
-* "Predator Energy Distribution"; background: lightGray; size: {0.5, 0.5}; position: {0.5, 0.5}
-  * data "]0;0.25]": number of predators with (each.energy <= 0.25) ;
-  * data "]0.25;0.5]": number of predators with ((each.energy > 0.25) and (each.energy <= 0.5)) ;
-  * data "]0.5;0.75]": number of predators with ((each.energy > 0.5) and (each.energy <= 0.75)) ;
-  * data "]0.75;1]": number of predators with  (each.energy > 0.75) ;
+* "Predator Energy Distribution" groups predator energy by the same intervals.
 
 To evaluate the value of the data of the two histogram, we use the operator **`list count condition`** that returns the number of elements of `list` for which the condition is true.
 
 ```
-display Population_information refresh:every(5#cycles) {
-    chart "Species evolution" type: series size: {1,0.5} position: {0, 0} {
+display Population_information refresh: every(5 #cycles) renderer: 2d {
+    chart "Species evolution" coordinates: #screen kind: series size: {1,0.5} position: {0, 0} {
 	data "number_of_preys" value: nb_preys color: #blue ;
 	data "number_of_predator" value: nb_predators color: #red ;
     }
-    chart "Prey Energy Distribution" type: histogram background: #lightgray size: {0.5,0.5} position: {0, 0.5} {
+    chart "Prey Energy Distribution" coordinates: #screen kind: histogram background: #lightgray size: {0.5,0.5} position: {0, 0.5} {
 	data "]0;0.25]" value: prey count (each.energy <= 0.25) color:#blue;
 	data "]0.25;0.5]" value: prey count ((each.energy > 0.25) and (each.energy <= 0.5)) color:#blue;
 	data "]0.5;0.75]" value: prey count ((each.energy > 0.5) and (each.energy <= 0.75)) color:#blue;
 	data "]0.75;1]" value: prey count (each.energy > 0.75) color:#blue;
     }
-    chart "Predator Energy Distribution" type: histogram background: #lightgray size: {0.5,0.5} position: {0.5, 0.5} {
+    chart "Predator Energy Distribution" coordinates: #screen kind: histogram background: #lightgray size: {0.5,0.5} position: {0.5, 0.5} {
 	data "]0;0.25]" value: predator count (each.energy <= 0.25) color: #red ;
 	data "]0.25;0.5]" value: predator count ((each.energy > 0.25) and (each.energy <= 0.5)) color: #red ;
 	data "]0.5;0.75]" value: predator count ((each.energy > 0.5) and (each.energy <= 0.75)) color: #red ;
@@ -79,9 +65,8 @@ display Population_information refresh:every(5#cycles) {
 }
 ```
 
-
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Predator%20Prey/models/Model%2010.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey%20Tutorial/models/Model%2010.gaml
 ```

@@ -1,18 +1,19 @@
 # Predator Prey
 
-This tutorial presents the structure of a GAMA model as well as the use of a grid topology. In particular, this tutorial shows how to define a basic model, to define "grid agents" which are able to move within the constraints. It also introduces the displays and agents' aspect.
+This tutorial builds a predator–prey model in 13 steps, introducing species, a grid environment, agent behavior, experiment outputs and batch exploration.
 
 All the files related to this tutorial (images and models) are available in the Models Library (project Tutorials/Predator Prey).
 
 ## Model Overview
-In this model, three types of entities are considered: preys, predators and vegetation cells. Preys
-eat grass on the vegetation cells and predators eat preys. At each simulation step, grass grows on the vegetation cells. Concerning the predators and preys, at each simulation step, they move (to a neighbor cell), eat, die if they do not have enough energy, and eventually reproduce.
+The final model includes prey, predator and vegetation-cell agents. Prey consume food from their current cell, and predators consume prey in their current cell. Agents lose energy, may die when it reaches zero, and may reproduce under the model’s energy and probability conditions. Vegetation cells replenish food at each simulation step. The earlier steps introduce these features incrementally.
 
-![Tutorial models Predator-Prey.](resources/images/tutorials/predator_prey.png)
+![Predator–Prey experiment with parameter controls, two spatial displays, population counts and energy distributions.](resources/images/tutorials/predator_prey.png)
+
+*The final model after 10 cycles, with both populations and their charts visible.*
 
 ## Step List
 
-This tutorial is composed of 13 steps corresponding to 13 models which are incremental representation of the same model, starting with the simplest model 1 and finishing with the latest one, model 13. For each step, we will present its purpose, an explicit formulation and the corresponding GAML code of the model.
+The 13 models in the Models Library project add features progressively. Each step page describes a change and links to its GAML source.
 
 1. [Basic model (prey agents)](PredatorPrey_step1)
 1. [Dynamic of the vegetation (grid)](PredatorPrey_step2)

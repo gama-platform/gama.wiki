@@ -1,20 +1,18 @@
-# 6. Charts, Automatic Test and Visualization
+# 6. Training charts and policy evaluation
 
 By **Killian Trouillet**
 
 ---
 
-# Step 6: Charts, Test Mode and Visualization
-
 ## Content
 
-This final step adds visual feedback to monitor the training process, a **training stop condition**, and an **automatic test mode**.
+This final step adds training charts, a training stop condition and a slower evaluation mode that uses the learned Q-values.
 
 - A **reward chart** showing the reward per episode over time
 - An **epsilon decay chart** showing how exploration decreases
 - A **Q-value heatmap** on the grid, coloring cells based on learned values
 - A **training stop** after a configurable number of episodes
-- An **automatic test phase** that triggers after training
+- A post-training evaluation phase that runs after training pauses and the simulation resumes
 - A **mode indicator** and **success rate** monitor
 
 ## Formulation
@@ -23,7 +21,7 @@ This final step adds visual feedback to monitor the training process, a **traini
 - Addition of training control: `max_episodes`, `training_done` flag, `test_episode` counter
 - Definition of a heatmap update action that colors grid cells based on Q-values
 - Addition of `chart` displays (series type) for reward and epsilon
-- Addition of comprehensive `monitor` elements
+- Addition of `monitor` elements
 
 ## Model Definition
 
@@ -31,111 +29,69 @@ This final step adds visual feedback to monitor the training process, a **traini
 
 We add global variables to control training length and perform slow-motion evaluation:
 
-```gaml
-    // Training & Test control
-    int max_episodes <- 500;       // Training stops after this many episodes
-    bool training_done <- false;   // Flag: true when training is complete
-    int test_step_delay <- 5;      // In test mode, act every N cycles (slower pace)
-    int test_episode <- 0;         // Counter for test episodes
-```
-
 - `max_episodes`: The agent trains for this many episodes, then the simulation pauses.
 - `training_done`: Set to `true` automatically when the episode count reaches `max_episodes`.
 - `test_step_delay`: In test mode, the forager only acts every N cycles, making the movement slow enough to follow visually.
 
 ### Separate Training and Test reflexes
 
-To avoid GAMA's parameter reset issue, we split the logic into two automatic phases. Training runs at full speed, while the test phase uses cycle throttling for visualization.
+The model uses separate reflexes for training and evaluation. The evaluation reflex uses `test_step_delay` to reduce the number of moves per simulation cycle.
 
 #### Training Phase
 
+In `global`, this reflex counts training steps and ends an episode when the forager reaches the food or the step limit. `end_training_episode` handles reward logging, the heatmap, and the transition after the configured episode count.
+
 ```gaml
-    reflex manage_training when: not training_done {
-        step_count <- step_count + 1;
-        if (food_found or step_count >= max_steps_per_episode) {
-            do end_training_episode();
-        }
+reflex manage_training when: not training_done {
+    step_count <- step_count + 1;
+    if (food_found or step_count >= max_steps_per_episode) {
+        do end_training_episode();
     }
+}
 ```
 
 #### Test Phase
 
+After training is complete, a separate reflex advances the evaluation episode at a slower rate:
+
 ```gaml
-    reflex manage_test when: training_done {
-        // Slow down for visualization
-        if (mod(cycle, test_step_delay) != 0) { return; }
-        
-        step_count <- step_count + 1;
-        if (food_found or step_count >= max_steps_per_episode) {
-            do end_test_episode();
-        }
+reflex manage_test when: training_done {
+    if (mod(cycle, test_step_delay) != 0) {
+        return;
     }
+    step_count <- step_count + 1;
+    if (food_found or step_count >= max_steps_per_episode) {
+        do end_test_episode();
+    }
+}
 ```
 
 ### Training transition and Pause
 
-When training ends, we print a summary and prepare the first test run, then use `do pause()` to freeze GAMA so the user can read the console.
+When training ends, the model prints a summary, prepares the first evaluation episode and pauses. After the simulation resumes, the test reflex runs the slower evaluation episode.
 
-```gaml
-    if (episode >= max_episodes) {
-        training_done <- true;
-        // ... summary ...
-        do prepare_test();
-        do pause();
-    }
-```
-
-Pressing **Play ▶️** after this point will run a test episode.
+The evaluation episode runs when the paused simulation resumes.
 
 ### Q-value heatmap
 
 After each episode, we color the grid cells based on the maximum Q-value the agent has learned for that cell.
 
-```gaml
-    action update_heatmap() {
-        ask world_cell where (not each.is_obstacle and not each.is_food) {
-            string state_key <- string(grid_x) + "_" + string(grid_y);
-            float max_q <- 0.0;
-            loop a over: forager[0].action_list {
-                float q_val <- forager[0].get_q(state_key, a);
-                if (q_val > max_q) {
-                    max_q <- q_val;
-                }
-            }
-            if (max_q > 0) {
-                // Multiply by 3 to spread the color range:
-                // a Q-value of ~85 (typical food-adjacent cell) maps to full blue
-                int intensity <- min([255, int(max_q * 3)]);
-                color <- rgb(255 - intensity, 255 - intensity, 255);
-            } else {
-                color <- #white;
-            }
-        }
-    }
-```
-
 ### Charts
 
-```gaml
-display Training_Progress title: "Training Progress" type: 2d {
-    chart "Episode Reward" type: series size: {1.0, 0.5} position: {0, 0} {
-        data "Last Reward" value: last_episode_reward color: #blue marker: false;
-    }
-    chart "Epsilon Decay" type: series size: {1.0, 0.5} position: {0, 0.5} {
-        data "Epsilon" value: epsilon color: #red marker: false;
-    }
-}
-```
+![Grid heatmap and training charts showing learned values, episode reward and epsilon](resources/images/tutorials/forager_training.png)
+
+*The grid heatmap and reward and epsilon charts during training.*
+
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 
 ```gaml
 /**
-* Name: SmartForager - Step 6: Charts, Visualization & Test Mode
+* Name: SmartForager - Step 6: Training Charts and Policy Evaluation
 * Author: Killian Trouillet
 * Description: This final step adds training charts, colored Q-value heatmap on the grid,
-*              a training stop condition, and an AUTOMATIC TEST MODE to evaluate the learned policy.
-*              After training completes, press Play to watch the agent use its learned policy.
+*              a training stop condition, and a post-training evaluation mode for the learned policy.
 * Tags: reinforcement-learning, q-learning, chart, visualization, test, tutorial
 */
 
@@ -161,13 +117,11 @@ global {
 	float epsilon_min <- 0.01;
 	float epsilon_decay <- 0.995;
 	
-	// === Training & Test control ===
 	int max_episodes <- 500;       // Training stops after this many episodes
 	bool training_done <- false;   // Flag: true when training is complete
 	int test_step_delay <- 5;      // In test mode, act every N cycles (slower pace)
 	int test_episode <- 0;         // Counter for test episodes
 	
-	// === Statistics tracking ===
 	list<float> reward_history;
 	int total_food_found <- 0;
 	float best_reward <- -1000.0;
@@ -187,7 +141,7 @@ global {
 		}
 	}
 	
-	// === TRAINING PHASE ===
+	// Training phase
 	reflex manage_training when: not training_done {
 		step_count <- step_count + 1;
 		if (food_found or step_count >= max_steps_per_episode) {
@@ -231,8 +185,7 @@ global {
 			write "  Success rate: " + round(total_food_found / episode * 100) + "%";
 			write "  Q-Table size: " + length(forager[0].q_table);
 			write "========================================";
-			write "  Press PLAY to watch the learned policy!";
-			write "  (each Play runs one slow test episode)";
+			write "  Resume the simulation to run a slow evaluation episode.";
 			write "========================================";
 			
 			// Prepare for first test
@@ -254,7 +207,7 @@ global {
 		do update_heatmap();
 	}
 	
-	// === TEST PHASE ===
+	// Evaluation phase
 	reflex manage_test when: training_done {
 		// Only act every N cycles for slow visualization
 		if (mod(cycle, test_step_delay) != 0) {
@@ -286,7 +239,7 @@ global {
 		write "===== TEST " + test_episode + " FINISHED =====";
 		write "  Steps: " + step_count + " | Reward: " + round(episode_reward);
 		write "  Food found: " + food_found;
-		write "  Press PLAY for another test.";
+		write "  Resume the simulation for another evaluation episode.";
 		write "====================================";
 		
 		// Prepare for next test (reset position)
@@ -294,7 +247,7 @@ global {
 		do pause();
 	}
 	
-	// === Q-value heatmap ===
+	// Q-value heatmap
 	action update_heatmap() {
 		ask world_cell where (not each.is_obstacle and not each.is_food) {
 			string state_key <- string(grid_x) + "_" + string(grid_y);
@@ -358,7 +311,7 @@ species forager {
 		return best_action;
 	}
 	
-	action update_q_value (string s, string a, float r, string s_next) {
+	action update_q_value (string s, string a, float r, string s_next, bool terminal) {
 		float old_q <- get_q(s, a);
 		float max_next_q <- get_q(s_next, action_list[0]);
 		loop act over: action_list {
@@ -367,7 +320,8 @@ species forager {
 				max_next_q <- q_val;
 			}
 		}
-		float new_q <- old_q + alpha * (r + gamma_rl * max_next_q - old_q);
+		float future_value <- terminal ? 0.0 : gamma_rl * max_next_q;
+		float new_q <- old_q + alpha * (r + future_value - old_q);
 		q_table[s + "::" + a] <- new_q;
 	}
 	
@@ -408,7 +362,7 @@ species forager {
 		string new_state <- get_state();
 		// Only update Q-values during training
 		if (not training_done) {
-			do update_q_value(current_state, action_taken, step_reward, new_state);
+			do update_q_value(current_state, action_taken, step_reward, new_state, food_found);
 		}
 		
 		episode_reward <- episode_reward + step_reward;
@@ -419,7 +373,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	parameter "Learning Rate (α)" var: alpha min: 0.01 max: 1.0 category: "RL";
 	parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
 	parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";
@@ -439,7 +393,7 @@ experiment smart_forager type: gui {
 			}
 		}
 		
-		display Training_Progress title: "Training Progress" type: 2d {
+		display Training_Progress title: "Training Progress" renderer: 2d {
 			chart "Episode Reward" type: series size: {1.0, 0.5} position: {0, 0} {
 				data "Last Reward" value: last_episode_reward color: #blue marker: false;
 			}
@@ -464,10 +418,10 @@ experiment smart_forager type: gui {
 
 ### How to use
 
-1. **Train**: Launch the experiment and press ▶️. The forager (blue) trains for 500 episodes.
-2. **Wait**: When the console prints `TRAINING COMPLETE`, the simulation **pauses automatically**.
-3. **Test**: Press ▶️ again. The forager turns **orange** and moves **slowly** following the optimal policy.
-4. **Observe**: Reach the food, the simulation **pauses** with results. Press ▶️ for more tests.
+1. **Train**: Launch the experiment and press **Play**. The forager (blue) trains for 500 episodes.
+2. **Wait**: When the console prints `TRAINING COMPLETE`, the simulation pauses.
+3. **Evaluate**: Resume the simulation to run an episode using the learned Q-values. The forager turns orange during this phase.
+4. **Observe**: When the episode ends, the model prints the result and pauses again.
 
 ---
 

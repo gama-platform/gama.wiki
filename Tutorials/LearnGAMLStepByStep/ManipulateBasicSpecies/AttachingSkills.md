@@ -2,154 +2,32 @@
 [//]: # (keyword|concept_skill)
 # Attaching Skills
 
-GAMA allows the modeler to increase the capabilities of the GAMA agents by attaching skills to them through the facet `skills`. Skills are built-in modules that provide a set of related built-in attributes and built-in actions (in addition to those already proposed by GAMA) to the species that declare them. The [list of the available skills can be found on the dedicated page](BuiltInSkills).
+Skills add a reusable set of variables and actions to a species. Attach one or more skills with the `skills` facet in the species declaration. GAMA includes built-in skills, and extensions can provide additional ones; see the [built-in skills reference](BuiltInSkills) and the documentation for the relevant extension.
 
-## Skills
+## Attach a skill
 
-A declaration of skill is done by filling the `skills` facet in the species definition:
+List the skill names in square brackets. For example, this species declares the built-in `moving` skill:
 
-```
-species my_species skills: [skill1,skill2] {
-}
-```
-
-[//]: # (keyword|skill_moving)
-A very useful and common skill is [the `moving` skill](BuiltInSkills#moving).
-
-```
+```gaml
 species my_species skills: [moving] {
 }
 ```
 
-Once your species has the moving skill, it earns automatically the following attributes: `speed`, `heading` and the following actions: `move`, `goto`, `follow`, `wander` and `wander_3D`.
+[//]: # (keyword|skill_moving)
+For example, the [`moving` skill](BuiltInSkills#moving) provides movement variables and actions:
 
-### Attributes:
-
-* **`speed`** (float) designs the speed of the agent, in m/s.
-* **`heading`** (int) designs the heading of an agent in degrees, which means that is the maximum angle the agent can turn around each step.
-#### `destination` _(deprecated, removed)_
-
-### Actions:
-
-#### **`follow`**
-moves the agent along a given path passed in the arguments.
-
-* returns: path 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`path`** (path): a path to be followed. 			
-* **`move_weights`** (map): Weights used for the moving. 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false)  
-	 
-#### **`goto`**
-moves the agent towards the target passed in the arguments.
-
-* returns: path 			
-* **`target`** (agent,point,geometry): the location or entity towards which to move. 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`on`** (graph): graph that restrains this move 			
-* **`recompute_path`** (boolean): if false, the path is not recompute even if the graph is modified (by default: true) 			
-* **`return_path`** (boolean): if true, return the path followed (by default: false) 			
-* **`move_weights`** (map): Weights used for the moving.  
-	 
-#### **`move`**
-moves the agent forward, the distance being computed with respect to its speed and heading. The value of the corresponding variables are used unless arguments are passed.
-
-* returns: path 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`heading`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2) 			
-* **`bounds`** (geometry,agent): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry  
-	 
-#### **`wander`**
-Moves the agent towards a random location at the maximum distance (with respect to its speed). The heading of the agent is chosen randomly if no amplitude is specified. This action changes the value of heading.
-
-* returns: void 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`amplitude`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2) 			
-* **`bounds`** (agent,geometry): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry  
-	 
-#### **`wander_3D`**
-Moves the agent towards a random location (3D point) at the maximum distance (with respect to its speed). The heading of the agent is chosen randomly if no amplitude is specified. This action changes the value of heading.
-
-* returns: path 			
-* **`speed`** (float): the speed to use for this move (replaces the current value of speed) 			
-* **`amplitude`** (int): a restriction placed on the random heading choice. The new heading is chosen in the range (heading - amplitude/2, heading+amplitude/2) 			
-* **`z_max`** (int): the maximum altitude (z) the geometry can reach 			
-* **`bounds`** (agent,geometry): the geometry (the localized entity geometry) that restrains this move (the agent moves inside this geometry	
-
-### Other skills
-
-A lot of other skills are available. Some of them can be [built in skills](BuiltInSkills), integrated by default in GAMA, other are linked to [additional plugins](Extension).
-
-This is the list of built-in skills:
-[dynamic_body](BuiltInSkills#dynamic_body), [fipa](BuiltInSkills#fipa), [intersection_skill](BuiltInSkills#intersection_skill), [messaging](BuiltInSkills#messaging), [moving](BuiltInSkills#moving), [moving3D](BuiltInSkills#moving3d), [network](BuiltInSkills#network), [pedestrian](BuiltInSkills#pedestrian), [pedestrian_road](BuiltInSkills#pedestrian_road), [road_skill](BuiltInSkills#road_skill), [SQLSKILL](BuiltInSkills#sqlskill), [static_body](BuiltInSkills#static_body), [thread](BuiltInSkills#thread)
-
-### Example
-
-We can now build a model using the skill moving. Let's design 2 species, one is "species_red", the other is "species_green". 
-Species_green agents are moving randomly with a certain speed and a certain heading.
-Species_red agents wait for a species_green agent to be in a certain range of distance. Once it is the case, the agent move toward the species_green agent. A line link the red_species agent and its target.
-
-![images/green_and_red_species.png](resources/images/manipulateBasicSpecies/green_and_red_species.png) 
-
-Here is an example of implementation:
-
-```
-model green_and_red_species
-
-global{
-    float distance_to_intercept <- 10.0;
-    int number_of_green_species <- 50;
-    int number_of_red_species <- 50;
-	
-    init {
-	create speciesA number:number_of_green_species;
-	create speciesB number:number_of_red_species;
-    }
-}
-
-species speciesA skills:[moving] {
-    init {
-	speed <- 1.0;
-    }
-    reflex move {
-	do wander amplitude: 90.0;
-    }
-    aspect default {
-	draw circle(1) color:#green border: #black;
-    }
-}
-
-species speciesB skills:[moving] {
-    speciesA target;
-    init {
-	speed <- 0.0;
-	heading <- 90.0;
-    }
-    reflex search_target when: target=nil {
-	ask speciesA at_distance(distance_to_intercept) {
-	    myself.target <- self;
-	}
-    }
-    reflex follow when: target!=nil {
-	speed <- 0.8;
-	do goto target: target;
-    }
-    aspect default {
-	draw circle(1) color:#red border: #black;
-	if (target!=nil) {
-	    draw polyline([self.location,target.location]) color:#black;
-	}
-    }
-}
-
-experiment my_experiment type: gui {
-    output{
-	display myDisplay {
-	    species speciesA aspect:default;
-	    species speciesB aspect:default;
-	}
+```gaml
+species walkers skills: [moving] {
+    reflex move_around {
+        do wander amplitude: 90.0;
     }
 }
 ```
+
+The `moving` skill defines `location`, `speed`, `real_speed`, `heading`, `current_path` and `current_edge`. Its actions are `move`, `wander`, `goto` and `follow`. For 3D movement, see the separate `moving3D` skill.
+
+The illustration shows agents using movement behavior and the `goto` action to move toward a target.
+
+![Moving agents approach target agents; lines show the current targets.](resources/images/manipulateBasicSpecies/green_and_red_species.png)
 
 [//]: # (endConcept|attaching_skills)

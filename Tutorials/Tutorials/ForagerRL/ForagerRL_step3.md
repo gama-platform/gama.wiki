@@ -23,17 +23,6 @@ This third step introduces the core RL components: the **reward function** and *
 
 We add several global variables to track the episode state:
 
-```gaml
-global {
-    // ... (grid parameters from before)
-    int max_steps_per_episode <- 200;
-    int step_count <- 0;
-    int episode <- 0;
-    float episode_reward <- 0.0;
-    float last_episode_reward <- 0.0;
-    bool food_found <- false;
-```
-
 - `max_steps_per_episode`: If the forager hasn't found food after this many steps, the episode ends (timeout).
 - `episode_reward`: Accumulates the reward within the current episode.
 - `food_found`: A global flag set by the forager when it reaches the food cell.
@@ -42,86 +31,60 @@ global {
 
 A global reflex checks whether the episode should end:
 
-```gaml
-    reflex manage_episode {
-        step_count <- step_count + 1;
-        if (food_found or step_count >= max_steps_per_episode) {
-            do end_episode();
-        }
-    }
-```
-
 - `do end_episode`: Calls the `end_episode` action defined below.
 
 ### End episode action
 
-This action logs the episode result, resets all counters, restores the food, and moves the forager back to the start.
+Define this action in `global`. It logs the episode result, clears the episode counters, restores the food and moves the forager to its starting cell.
 
 ```gaml
-    action end_episode() {
-        episode <- episode + 1;
-        last_episode_reward <- episode_reward;
-        write "Episode " + episode + " | Steps: " + step_count
-              + " | Reward: " + episode_reward
-              + " | Food found: " + food_found;
-
-        episode_reward <- 0.0;
-        step_count <- 0;
-        food_found <- false;
-
-        ask world_cell grid_at {food_x, food_y} {
-            is_food <- true;
-        }
-        ask forager[0] {
-            my_cell <- world_cell grid_at {0, 0};
-            location <- my_cell.location;
-        }
+action end_episode() {
+    episode <- episode + 1;
+    last_episode_reward <- episode_reward;
+    write "Episode " + episode + " | Reward: " + episode_reward;
+    episode_reward <- 0.0;
+    step_count <- 0;
+    food_found <- false;
+    ask world_cell grid_at {food_x, food_y} {
+        is_food <- true;
     }
+    ask forager[0] {
+        my_cell <- world_cell grid_at {0, 0};
+        location <- my_cell.location;
+    }
+}
 ```
-
-- `forager[0]`: Accesses the first (and only) forager agent.
-- `ask agent { ... }`: Executes a block of code in the context of the specified agent.
 
 ### Reward logic in the forager
 
-We modify the forager's movement reflex to compute rewards:
+Inside the `forager` movement reflex, calculate a reward after selecting the target coordinates. The excerpt uses `new_x` and `new_y` from the movement calculation; the cumulative model below shows them in context.
 
 ```gaml
-    reflex random_move {
-        // ... (direction selection as before)
-        float step_reward <- -1.0;  // Default: small penalty for each step
-
-        if (new_x >= 0 and ...) {
-            world_cell target <- world_cell grid_at {new_x, new_y};
-            if (not target.is_obstacle) {
-                my_cell <- target;
-                location <- my_cell.location;
-                if (my_cell.is_food) {
-                    my_cell.is_food <- false;
-                    step_reward <- 100.0;   // Big reward for food!
-                    food_found <- true;
-                }
-            } else {
-                step_reward <- -5.0;  // Penalty for hitting a wall
-            }
-        } else {
-            step_reward <- -5.0;      // Penalty for going out of bounds
+float step_reward <- -1.0;
+if (new_x >= 0 and new_x < grid_size and new_y >= 0 and new_y < grid_size) {
+    world_cell target <- world_cell grid_at {new_x, new_y};
+    if (not target.is_obstacle) {
+        my_cell <- target;
+        location <- my_cell.location;
+        if (my_cell.is_food) {
+            my_cell.is_food <- false;
+            step_reward <- 100.0;
+            food_found <- true;
         }
-
-        episode_reward <- episode_reward + step_reward;
+    } else {
+        step_reward <- -5.0;
     }
+} else {
+    step_reward <- -5.0;
+}
+episode_reward <- episode_reward + step_reward;
 ```
 
 ### Monitors
 
 We add `monitor` elements to the experiment output to watch values in real-time:
 
-```gaml
-monitor "Episode" value: episode;
-monitor "Step" value: step_count;
-monitor "Current Reward" value: episode_reward;
-monitor "Last Episode Reward" value: last_episode_reward;
-```
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 
@@ -246,7 +209,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	parameter "Max steps per episode" var: max_steps_per_episode min: 50 max: 1000 category: "Simulation";
 	
 	output {

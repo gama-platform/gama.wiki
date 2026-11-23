@@ -1,9 +1,6 @@
 # 5. Morris Sensitivity Analysis
 
-Now that we know how much stochasticity contributes to output variability, we can apply 
-the first sensitivity analysis method: **Morris**. This method screens parameters by 
-their influence on `nb_recovered` and is the recommended starting point before the more 
-expensive Sobol analysis — it gives qualitative rankings at a fraction of the cost.
+The SIR model includes a **Morris** experiment to summarize the effects of its five input parameters on `nb_recovered`. Its report contains the mean, mean absolute value and standard deviation of the elementary effects for each parameter.
 
 In particular, this step presents:
 - The principle of the Morris method and its three indices μ, μ\* and σ
@@ -12,192 +9,78 @@ In particular, this step presents:
 - The computational cost of the method and how to tune it
 
 The model file for this step can be found in:
-`Library models/Tutorials/SIRAnalysis/models/SIR_Morris.gaml`
+`Tutorials/SIR Analysis/models/SIR_Morris.gaml`
 
 ---
 
 ## How Morris works
 
-Morris is a **One-At-a-Time (OAT)** screening method. It samples `r` random starting 
-points (trajectories) in the parameter space and, from each, changes one parameter at a 
-time while holding all others fixed. The change in output caused by each step is called 
-an **elementary effect**. After `r` trajectories, three summary statistics are computed 
-for each parameter:
+Morris is a **One-At-a-Time (OAT)** screening method. It samples `r` random starting points (trajectories) in the parameter space and, from each, changes one parameter at a time while holding all others fixed. The change in output caused by each step is called an **elementary effect**. After `r` trajectories, three summary statistics are computed for each parameter:
 
 | Index | Meaning |
 |---|---|
-| **μ (mu)** | Mean of elementary effects — signed average influence. Can cancel if effects are of opposite sign across the space. |
-| **μ\* (mu\_star)** | Mean of **absolute** elementary effects — the main ranking index, robust to non-monotonic models. |
-| **σ (sigma)** | Standard deviation of elementary effects — captures non-linearity and interactions with other parameters. |
+| **μ (mu)** | Mean of elementary effects - signed average influence. Can cancel if effects are of opposite sign across the space. |
+| **μ\* (mu\_star)** | Mean of **absolute** elementary effects; summarizes their magnitude without cancellation between positive and negative effects. |
+| **σ (sigma)** | Standard deviation of elementary effects. A larger spread can indicate non-linearity or interactions in the sampled parameter space. |
 
-The μ\* vs σ plane is the standard diagnostic plot for Morris results:
+The μ\* and σ values can be read together as a qualitative summary for the sampled parameter space:
 
 | μ\* | σ | Interpretation |
 |---|---|---|
-| High | Low  | Strong, approximately linear effect |
-| High | High | Strong effect with interactions or non-linearities |
-| Low  | Low  | Negligible parameter — can be fixed |
-| Low  | High | Influential only through interactions |
+| High | Low  | Larger average absolute effect with relatively little variation |
+| High | High | Larger average absolute effect with substantial variation |
+| Low  | Low  | Smaller effects in the sampled parameter space |
+| Low  | High | Effects vary across the sampled parameter space |
+
+These summaries apply to the selected parameter ranges and model output. They do not establish that a parameter can safely be removed or fixed outside those settings.
 
 ---
 
 ## Total run count
 
-For `r` trajectories and `k` parameters, Morris requires exactly **r × (k + 1)** 
-simulation runs. With `sample: 10` and k = 5 parameters:
+The model sets `sample: 50`, `levels: 10` and has five parameters. With five parameters, the trajectory formula gives 50 × (5 + 1) = 300 simulation runs.
 
-10 × (5 + 1) = **60 runs**
-
-Increasing `sample` improves the robustness of the indices but scales linearly with 
-cost. A value of 10–20 trajectories is standard for a first screening.
+Increasing `sample` improves the robustness of the indices but scales linearly with cost. The model uses 50 trajectories; choose the sample size according to the analysis and compute budget.
 
 ---
 
 ## The `method morris` statement
 
-The facets are:
+The model sets `levels: 10` and `sample: 50`. Its configured output files are `../results/morris_report.txt` and `../results/morris_raw.csv`. The facets used in this experiment are:
 
-- `outputs:` — list of global variables to use as sensitivity targets. Mandatory.
-- `report:` — path to the output file. Use `.txt` for a human-readable report. Mandatory.
-- `results:` — path to the raw CSV with one row per run. Optional but recommended.
-- `levels:` — number of grid levels for the OAT design. The default value of 4 is 
-  appropriate for most models. Must be even.
-- `sample:` — number of trajectories r. More trajectories give more stable estimates.
+- `outputs:` - list of global variables to use as sensitivity targets. Mandatory.
+- `report:` - path to the output file. Use `.txt` for a human-readable report. Mandatory.
+- `results:` - path to the raw CSV with one row per run. Optional but recommended.
+- `levels:` - number of grid levels for the OAT design. The default value is 4; it must be even.
+- `sample:` - number of trajectories r. More trajectories give more stable estimates.
+
+Within the `SIR_Morris` batch experiment, the method is declared as follows:
+
+```gaml
+method morris
+    outputs: ["nb_recovered"]
+    report:   "../results/morris_report.txt"
+    results:  "../results/morris_raw.csv"
+    levels:   10
+    sample:   50;
+```
 
 ---
 
 ## Reading the report
 
-After the run, `morris_report.txt` contains one block per output variable listing μ, 
-μ\* and σ for each parameter. Here is an example obtained on our SIR model:
+The configured report path is `../results/morris_report.txt`; the raw run data is written to `../results/morris_raw.csv`. The report gives μ, μ* and σ for each input parameter.
 
-![Morris Report](https://github.com/user-attachments/assets/7354deaa-2d26-49d5-8768-3ef0bc538e73)
-
-
-Reading by μ\* rank: `nb_agents` and `infection_rate` dominate, followed at a 
-distance by `infection_distance` and `recovery_rate`. `nb_infected_init` has negligible 
-direct influence. The high σ of `infection_rate` relative to its μ\* suggests it acts 
-mainly through interactions rather than as a direct driver.
-
-The morris_rax.csv contains the sampling strategy used by the experiment.
+For each parameter, compare the absolute-effect mean μ* and the spread σ.
 
 ---
 
-## Complete model
+## Model in GAMA
 
-```gaml
-model SIR
-
-global {
-    int    nb_agents          <- 200  min: 50   max: 500;
-    int    nb_infected_init   <- 5    min: 1    max: 50;
-    float  infection_rate     <- 0.5  min: 0.0  max: 1.0;
-    int    infection_distance <- 5    min: 1    max: 20;
-    int    recovery_time      <- 50   min: 10   max: 200;
-    int    max_steps          <- 1000;
-
-    int nb_susceptible <- 0;
-    int nb_infected    <- 0;
-    int nb_recovered   <- 0;
-
-    init {
-        create person number: nb_agents;
-        ask nb_infected_init among (person as list) {
-            status          <- "infected";
-            infection_timer <- recovery_time;
-        }
-    }
-
-    reflex update_counts {
-        nb_susceptible <- person count (each.status = "susceptible");
-        nb_infected    <- person count (each.status = "infected");
-        nb_recovered   <- person count (each.status = "recovered");
-    }
-
-    reflex stop when: cycle >= max_steps or nb_infected = 0 {
-        do halt();
-    }
-}
-
-species person skills: [moving] {
-    string status <- "susceptible";
-    int infection_timer <- 0;
-    float speed <- 1.0;
-
-    reflex move {
-        do wander();
-    }
-
-    reflex infect when: status = "infected" {
-        ask (person at_distance infection_distance) where (each.status = "susceptible") {
-            if flip(infection_rate) {
-                status          <- "infected";
-                infection_timer <- recovery_time;
-            }
-        }
-        infection_timer <- infection_timer - 1;
-        if infection_timer <= 0 {
-            status <- "recovered";
-        }
-    }
-
-    aspect base {
-        draw circle(1) at: location color:
-    		(status = "infected") ? #red : ((status = "recovered") ? #blue : #green);
-    }    
-}
-
-
-experiment SIR_gui type: gui {
-    parameter "Number of agents"    var: nb_agents;
-    parameter "Initially infected"  var: nb_infected_init;
-    parameter "Infection rate"      var: infection_rate;
-    parameter "Infection distance"  var: infection_distance;
-    parameter "Recovery time"       var: recovery_time;
-
-    output {
-        display Population title: "Population" type: 2d {
-            species person aspect: base;
-        }
-        display SIR_Chart title: "SIR Chart" type: 2d {
-            chart "SIR dynamics" type: series {
-                data "Susceptible" value: nb_susceptible color: #green;
-                data "Infected"    value: nb_infected    color: #red;
-                data "Recovered"   value: nb_recovered   color: #blue;
-            }
-        }
-        monitor "Susceptible" value: nb_susceptible;
-        monitor "Infected"    value: nb_infected;
-        monitor "Recovered"   value: nb_recovered;
-        monitor "Cycle"       value: cycle;
-    }
-}
-
-// Total runs = sample × (k + 1) = 10 × 6 = 60 runs
-experiment SIR_Morris type: batch
-    repeat:    1
-    keep_seed: false
-    until: (cycle >= max_steps or nb_infected = 0) {
-
-    parameter "Number of agents"    var: nb_agents          min: 50  max: 500;
-    parameter "Initially infected"  var: nb_infected_init   min: 1   max: 50;
-    parameter "Infection rate"      var: infection_rate     min: 0.0 max: 1.0;
-    parameter "Infection distance"  var: infection_distance min: 1   max: 20;
-    parameter "Recovery time"       var: recovery_time      min: 10  max: 200;
-
-    method morris
-        outputs: ["nb_recovered"]
-        report:  "../results/morris_report.txt"
-        results: "../results/morris_raw.csv"
-        levels:  4
-        sample:  10;
-}
-```
+The complete runnable model is included in the **SIR Analysis** project: [SIR_Morris.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Morris.gaml).
 
 ---
 
 ## What's next?
 
-Morris gives qualitative rankings. [Step 6](SIRAnalysis_step6) introduces **Sobol**, 
-which goes further by quantifying exactly how much of the output variance each parameter 
-explains — both directly (S1) and through interactions (ST).
+Morris summarizes elementary effects. [Step 6](SIRAnalysis_step6) introduces **Sobol**, which estimates first-order (S1) and total-order (ST) contributions to output variance.

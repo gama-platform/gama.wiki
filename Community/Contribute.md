@@ -1,58 +1,29 @@
-# Contribute
-GAMA is a free opensource software and we take pride in sharing the source code with anyone who wants to contribute to the platform. Note that GAMA is easy to extend by developing additional plugins.
+# Contribute to GAMA
 
-You saw an error on the wiki and want to fix it? The first step is to check which page needs updating.
+Contributions can improve the software, the documentation, extensions and example models. Use the route that matches the change.
 
-## Editing `wiki`
+## Report a problem or discuss an idea
 
-Let's start by taking a look at the URL. For example :
+Use [GitHub Discussions](https://github.com/gama-platform/gama/discussions) for questions and proposals. Report reproducible software problems in [GitHub Issues](https://github.com/gama-platform/gama/issues). Include the GAMA version, operating system, steps to reproduce the problem and any relevant model or error output.
 
-```
-https://gama-platform.org/wiki/Home
-                          ^^^^
-```
+## Improve the documentation
 
-If in the URL you have the keyword `wiki`, you should modify the GAMA wiki and the correction will appear on the website after the next CI build.
+The wiki source is maintained in the [GAMA GitHub wiki](https://github.com/gama-platform/gama/wiki). Open the page you want to change on GitHub and use its edit action, or edit the corresponding Markdown file in a clone of the wiki repository. The public documentation site is built from this wiki source by the [website repository's workflow](https://github.com/gama-platform/gama-platform.github.io/blob/sources/.github/workflows/github-travis.yml); an edit appears on the website after that build completes.
 
-To keep the same example, the file to edit can be found here:
+## Contribute code or an extension
 
-```
-https://gama-platform.org/wiki/Home
-                          ^^^^ ^^^^
-=FILE-TO-EDIT=> https://github.com/gama-platform/gama/wiki/Home
-                                                      ^^^^ ^^^^
-```
+The [GAMA source repository](https://github.com/gama-platform/gama) contains the platform source. Follow [the developer setup guide](InstallingDevVersion) to prepare Eclipse and build GAMA from source. GAMA can also be extended with plugins; see [Developing Plugins](Developing-Plugins).
 
-## For Developers
+## Share a model
 
-### Source Code
+The [GAMA model registry](https://github.com/gama-platform/gama.models) makes community models discoverable. Submit a project ZIP, an editable `.gamp` project archive or a playable `.gamx` model:
 
-GAMA can be downloaded as a regular application or [built from source](https://github.com/gama-platform/gama), which is necessary if you want to contribute to the platform.
-The source code is available from this GitHub repository:
+1. Put the file at a direct, permanent download URL. A GitHub release asset, Zenodo or OSF can provide a stable link; a branch archive or preview page can change or fail to download directly.
+2. Fill in the [Share a GAMA model form](https://github.com/gama-platform/gama.models/issues/new?template=submit-model.yml) with the file URL, version, licence and model information. See the registry's [contribution guide](https://github.com/gama-platform/gama.models/blob/main/CONTRIBUTING.md) for the full requirements.
+3. The registry checks the archive and compiles every `.gaml` file with the selected GAMA version. If it passes, a pull request is opened for maintainer review. Compilation does not run the simulation, so include instructions and data needed to reproduce the model.
 
-```
-https://github.com/gama-platform/gama
-```
+The archive types serve different purposes: `.gamp` is for importing and editing a project, while `.gamx` is for launching a playable model. The [model export guide](ExportingProjectsAsSimulationLaunchers) explains how to create them and how recipients open them.
 
-Which you can also browse from the web [here](https://github.com/gama-platform/gama).
-It is, in any case, recommended to follow the instructions on [this page](https://github.com/gama-platform/gama/wiki/InstallingDevVersion) in order to build GAMA from source.
+## Contact the community
 
-### GAMA Dev mailing list
-
-If you want to contribute to the platform, you can send a request to the developing team to be in the [gama-dev@googlegroups.com mailing list](http://groups.google.com/group/gama-dev).
-
-## For Users
-
-### User-Forum
-
-You may refer to [the GAMA forum](https://gama-platform.org/forum) to get answers to your questions from other users and developers.
-
-User-Forum
-
-### Sharing models
-
-Community-shared models are available in the [GAMA library repository](https://github.com/gama-platform/gama/tree/main/gama.library/models). You can browse and download examples from the model library section or explore the tutorials section for community models.
-
-If you want to share your model to the community, contact the maintainers via the [mailing-list](https://groups.google.com/g/gama-platform) or [GitHub discussions](https://github.com/gama-platform/gama/discussions).
-
-### Online resources from Users & Developers
+Community questions and announcements are also discussed in the [GAMA Platform Google Group](https://groups.google.com/g/gama-platform).

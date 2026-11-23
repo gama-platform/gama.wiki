@@ -7,21 +7,54 @@ kml k <- kml(nil);            // casting operator generated automatically
 list<kml> exports;            // as content type of a container
 ```
 
-A new type needs two Java classes:
+A type declaration associates a Java type class with one or more Java value classes:
 
 1. the **value class**: the Java class of the values of the type (e.g. `GamaKmlExport`);
-2. the **type class**: a subclass of `GamaType` annotated with `@type`, which describes the type to GAML and converts other values into it (e.g. `GamaKmlExportType`).
+2. the **type class**: an implementation of `IType`, commonly a subclass of `GamaType`, annotated with `@type`. It describes the type to GAML and converts other values into it (e.g. `GamaKmlExportType`).
 
 The annotation processor (`gama.processor`) registers the type in the plugin's generated `gaml/` folder (class `gaml.additions.<shortcut>.GamlAdditions`). Never edit that code by hand. See [Developing Plugins](Developing-Plugins) for the plugin set-up.
 
 ```mermaid
+---
+config:
+  class:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 classDiagram
     class GamaType~Support~ {
         <<abstract>>
         +cast(IScope, Object obj, Object param, boolean copy) Support
         +getDefault() Support
         +canCastToConst() boolean
-        +deserializeFromJson(IScope, IMap) Support
     }
     class GamaKmlExportType {
         @type(name = "kml")
@@ -33,13 +66,15 @@ classDiagram
 
 ## The value class
 
-The value class can be any Java class. The KML example uses a plain class (`gama.extension.kml/src/gama/extension/kml/GamaKmlExport.java`). However, a value class should implement `gama.api.types.misc.IValue` (in `gama.api`), so that GAMA can display, copy and save its values:
+The value class can be a plain Java class. The KML example uses one (`gama.extension.kml/src/gama/extension/kml/GamaKmlExport.java`). Implement `gama.api.types.misc.IValue` when the value itself needs the standard GAMA value operations. Its relevant methods include:
 
-- `String stringValue(IScope scope)`: the text shown to the user;
-- `IValue copy(IScope scope)`: a copy, used by `copy(...)` and by casts with `copy = true`;
+- `String stringValue(IScope scope)`: a human-readable representation;
+- `IValue copy(IScope scope)`: a copy of the value;
 - `IType<?> getGamlType()`: the GAML type of the value;
-- `String serializeToGaml(boolean includingBuiltIn)`: a GAML expression that rebuilds the value;
-- `serializeToJson(IJson json)`: the JSON form of the value.
+- `String serializeToGaml(boolean includingBuiltIn)`: its GAML representation;
+- `IJsonValue serializeToJson(IJson json)`: its JSON representation.
+
+These methods come from `IValue` and its parent interfaces. The type class still defines how casts behave; implementing `IValue` does not by itself define the type's cast or default value.
 
 ### Attributes of the values
 
@@ -60,9 +95,21 @@ A getter on a value class has no parameter, or only an `IScope`. See [@vars](Dev
 
 ## The type class
 
-The type class extends `gama.api.gaml.types.GamaType<Support>`, where `Support` is the value class. It is annotated with `@type`. Here is the complete type class of `kml` (`gama.extension.kml/src/gama/extension/kml/GamaKmlExportType.java`):
+The type class extends `gama.api.gaml.types.GamaType<Support>`, where `Support` is the value class. It is annotated with `@type`. Here is the complete Java class of the `kml` type (`gama.extension.kml/src/gama/extension/kml/GamaKmlExportType.java`):
 
 ```java
+package gama.extension.kml;
+
+import gama.annotations.doc;
+import gama.annotations.type;
+import gama.annotations.support.IConcept;
+import gama.annotations.support.ISymbolKind;
+import gama.api.exceptions.GamaRuntimeException;
+import gama.api.gaml.types.GamaType;
+import gama.api.gaml.types.IType;
+import gama.api.gaml.types.ITypesManager;
+import gama.api.runtime.scope.IScope;
+
 @type (
         name = "kml",
         id = GamaKmlExportType.ID,
@@ -82,7 +129,7 @@ public class GamaKmlExportType extends GamaType<GamaKmlExport> {
     public boolean canCastToConst() { return true; }
 
     @Override
-    @doc ("Returns a kml exportation object if the argument is alrady of type kml, otherwise nil")
+    @doc ("Returns a kml exportation object if the argument is already of type kml, otherwise nil")
     public GamaKmlExport cast(final IScope scope, final Object obj, final Object param, final boolean copy)
             throws GamaRuntimeException {
         if (obj instanceof GamaKmlExport) return (GamaKmlExport) obj;
@@ -94,7 +141,7 @@ public class GamaKmlExportType extends GamaType<GamaKmlExport> {
 }
 ```
 
-The processor checks that the class implements `IType`, and generates the code that creates it with `new GamaKmlExportType(typesManager)`. **The constructor taking an `ITypesManager` is therefore required.**
+The processor checks that the class implements `IType`, then generates registration code that constructs it with the type manager. With `GamaType`, provide a constructor that accepts `ITypesManager` and passes it to `super`.
 
 ### The `@type` annotation
 
@@ -116,18 +163,18 @@ The ids of the built-in types are constants of `gama.api.gaml.types.IType` (`ITy
 | Range | Used for |
 |---|---|
 | below 5000 | built-in types of GAMA |
-| from `IType.BEGINNING_OF_CUSTOM_TYPES` (5000) | types defined in plugins |
+| from `IType.BEGINNING_OF_CUSTOM_TYPES` (5000) to below `IType.BEGINNING_OF_SPECIES_TYPES` (10000) | plugin types, according to the `@type` annotation contract |
 | from `IType.BEGINNING_OF_SPECIES_TYPES` (10000) | types created for species, numbered automatically |
 | from `IType.BEGINNING_OF_FILE_TYPES` (20000) | types created for `@file` declarations, numbered automatically |
 
-Define the id of your type as `IType.BEGINNING_OF_CUSTOM_TYPES + n`, with an `n` that is not used by another plugin. Search for `BEGINNING_OF_CUSTOM_TYPES +` in the workspace to see the values already taken (for example 29 for `kml`, 30 for `image`, 35 for `dataframe`). The old constant `AVAILABLE_TYPE` and the old advice to use ids above `SPECIES_TYPE` are obsolete.
+Define the id of your type as `IType.BEGINNING_OF_CUSTOM_TYPES + n`, using a free value below `IType.BEGINNING_OF_SPECIES_TYPES`. Search the workspace for existing ids before choosing one (for example, `kml` uses offset 29, `image` 30 and `dataframe` 35). The old constant `AVAILABLE_TYPE` and the old advice to use ids above `SPECIES_TYPE` are obsolete.
 
 ### Methods to implement
 
-- `Support cast(IScope scope, Object obj, Object param, boolean copy)` (abstract): converts any value into a value of the type. It returns `obj` itself if it is already of the type (or a copy if `copy` is `true`), builds a new value when a conversion makes sense, and returns `null` otherwise. `param` is an optional parameter of the cast. Document this method with `@doc`: **every type automatically gets a casting operator with the name of the type** (`kml(x)`), and that operator calls `cast`. The processor reports a warning if this documentation is missing.
+- `Support cast(IScope scope, Object obj, Object param, boolean copy)` (abstract): defines how a value is converted. The implementation decides whether to reuse or copy an existing value, how to handle other inputs, and what to return when conversion is not possible. `param` is an optional parameter of the cast. Document this method with `@doc`; the type processor checks for documentation on this four-parameter method.
 - `Support getDefault()`: the default value of variables of this type (`null` means `nil`).
 - `boolean canCastToConst()`: `true` if a cast of a constant can be computed at compile time.
-- `Support deserializeFromJson(IScope scope, IMap<String, Object> map2)` (optional): rebuilds a value from its JSON form, when the value class implements `serializeToJson`.
+- `Support deserializeFromJson(IScope scope, IMap<String, Object> map2)` (optional override): rebuilds a value from its JSON form. `GamaType` supplies a default implementation that reports that deserialization is not implemented; override it when the type needs to be restored from JSON.
 
 `GamaType` has other methods that you can override, for example to declare a content type or a key type for container-like types. Container types extend `GamaContainerType` instead (see `gama.extension.dataframe/src/gama/extension/dataframe/GamaDataFrameType.java`).
 
@@ -137,16 +184,16 @@ Operators can use the value class as parameter or return type: GAMA finds the GA
 
 ## Creating a type with the developer tools
 
-The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) provide the wizard **GAMA > Create GAMA artefacts > New GAMA Type** (also in **File > New > Other... > GAMA Development**). It "creates a new GAML type and the Java class of its values". It asks for the plugin, the package, the class name (default `MyThingType`) and the type name. It generates:
+The [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin provides this wizard and adds the **GAMA** menu and GAMA-specific toolbar buttons; these are recommended shortcuts, not part of base Eclipse. The wizard is **GAMA > Create GAMA artefacts > New GAMA Type** (also in **File > New > Other... > GAMA Development**). It "creates a new GAML type and the Java class of its values". It asks for the plugin, the package, the class name (default `MyThingType`) and the type name. It generates:
 
 - `MyThingType extends GamaType<MyThing>`, with the `@type` annotation, the constants `NAME` and `ID = IType.BEGINNING_OF_CUSTOM_TYPES + <offset>`, `cast` (with copy support), `getDefault()` (returning `null`), `canCastToConst()` (returning `true`) and `deserializeFromJson`;
 - `MyThing implements IValue`, with a `name` attribute declared with `@vars` and `@getter("name")`.
 
+Without the wizard, create the type and value classes in the plugin's `src/` folder and add the annotations described on this page. The annotation processor generates the registration when the plugin is configured as described in [Developing Plugins](Developing-Plugins).
+
 The offset of the id is computed from the name of the type. If it collides with the id of another type, change it.
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/developingtypes-new-type-wizard.png
-Shows: the "New GAMA Type" wizard page with the plugin, package, class name and type name fields filled in.
-When added, replace this comment with: ![The New GAMA Type wizard](resources/images/developingGAMA/developingtypes-new-type-wizard.png) -->
+![New GAMA Type wizard with the plugin, Java package, value class and GAML type name](resources/images/developingGAMA/developingtypes-new-type-wizard.png)
 
 ## Alternative: GAML classes
 

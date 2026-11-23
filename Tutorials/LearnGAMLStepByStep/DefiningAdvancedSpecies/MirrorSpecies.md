@@ -2,46 +2,48 @@
 [//]: # (keyword|concept_mirror)
 # Mirror species
 
-A mirror species is a species whose population is automatically managed with respect to another species. Whenever an agent is created or destroyed from the other species, an instance of the mirror species is created or destroyed. Each of these 'mirror agents' has access to its reference agent (called its `target`).
-Mirror species can be used in different situations but the one we describe here is more oriented towards visualization purposes.
+A mirror species keeps its population synchronized with a target population. GAMA reconciles the mirror population during initialization and before its simulation step, creating or disposing mirror agents to match the targets. If the target population changes after that check, the corresponding mirror update occurs at the next reconciliation. Each mirror agent has a `target` attribute that refers to the agent it represents. Mirror species can also provide an alternate representation of agents, as in the visualization example below.
 
 ## Declaration
 
-A mirror species can be defined using the `mirrors` facet as following:
+A mirror species is declared with the `mirrors` facet. Add this declaration to the model:
 
-```
-species B mirrors: A { }
+```gaml
+species B mirrors: A {
+}
 ```
 
 In this case, the species B mirrors the species A.
 
-By default, the location of the species B will be random but in many cases, one wants to place the mirror agent at the same location as the reference species. This can be achieved by simply adding the following lines in the mirror species: 
+To place each mirror at its target's location, define `location` in the mirror species:
 
-```
-species B mirrors: A{
+```gaml
+species B mirrors: A {
     point location <- target.location update: target.location;
 }
 ```
 
 **`target`** is a built-in attribute of a mirror species. It refers to the instance of the species tracked.
 
-In the same spirit, any attribute of a reference species can be reached using the same syntax. For instance, if the species A has an attribute called `attribute1` of type `int` it is possible to get this attribute from the mirror species B using the following syntax: 
+Attributes of the target agent can be read through `target`. For example, if species `A` declares an integer attribute named `attribute1`, add this variable to species `B`:
 
-```
-int value <- target.attribute1;
+```gaml
+species B mirrors: A {
+    int value <- target.attribute1;
+}
 ```
 
 [//]: # (endConcept|mirror_species)
 
 ## Example
 
-To practice a bit with the mirror notion, we will now build a simple model displaying a species A (aspect: white circle) moving randomly, and another species B (aspect: blue sphere) with the species A location on x and y, with an upper value for the z-axis.
+The example below displays agents of species `A` as moving white circles and their mirrors in species `B` as blue spheres positioned five units above their targets on the z-axis.
 
 ![Illustration of mirror species: blue sphere agents are mirroring the white circle species.](resources/images/definingAdvancedSpecies/mirror_model.png)
 
 Here is an example of an implementation for this model:
 
-```
+```gaml
 model Mirror
 
 global {
@@ -65,12 +67,16 @@ species B mirrors: A{
     }
 }
 
-experiment mirroExp type: gui {
+experiment mirroExp mode: gui {
     output {
-        display superposedView type: 3d{ 
+        display superposedView renderer: 3d{
           species A aspect: base;
           species B aspect: base transparency:0.5;
         }
     }
 }
 ```
+
+The same example is available in the model library as [Mirror species.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Species/Mirror%20species.gaml).
+
+For a population that changes during a simulation, [Mirror species - creation and death of agents.gaml](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Species/Mirror%20species%20-%20creation%20and%20death%20of%20agents.gaml) demonstrates mirrors being added and removed as their targets change.

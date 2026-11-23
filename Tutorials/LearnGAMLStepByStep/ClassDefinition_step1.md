@@ -1,8 +1,10 @@
 # Class Definition and Instantiation
 
+Open the complete class example from the model library: [Classes - 01 - Class Definition and Instantiation](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2001%20-%20Class%20Definition%20and%20Instantiation.gaml).
+
 ## Declaring a Class
 
-A `class` block defines a pure data/logic type — not an agent, no population, no reflex.
+A `class` block defines a pure data/logic type - not an agent, no population, no reflex.
 
 ```
 class point2d {
@@ -35,7 +37,7 @@ class point2d {
 
 * The `class` keyword introduces a new object type.
 * Attributes are declared exactly like species variables, with optional default values (`<- 0.0`).
-* Actions are declared like species actions but operate on the object instance (`this`).
+* Methods are declared in the class and can read or update that object's attributes.
 * The built-in root class `object` is the implicit parent of every class that does not declare an explicit parent.
 
 ## Instantiating Objects
@@ -53,7 +55,7 @@ point2d origin <- point2d();
 // origin.x = 0.0, origin.y = 0.0  (both use defaults)
 ```
 
-Only the listed attributes are overridden — the rest keep their defaults.
+Only the listed attributes are overridden - the rest keep their defaults.
 
 ## Accessing Object Members
 
@@ -79,7 +81,7 @@ list<point2d> pts <- [
 ];
 
 // Iterate over the list
-loop p in: pts {
+loop p over: pts {
 	write p.to_string();
 }
 ```
@@ -93,7 +95,7 @@ point2d maybe_nil;
 if maybe_nil != nil {
 	write maybe_nil.to_string();
 } else {
-	write "maybe_nil is nil — need to instantiate it.";
+	write "maybe_nil is nil - need to instantiate it.";
 }
 ```
 
@@ -115,7 +117,7 @@ class segment2d {
 }
 ```
 
-A `segment2d` has `point2d` objects as attributes — demonstrating that object composition works naturally in GAML.
+A `segment2d` has `point2d` objects as attributes - demonstrating that object composition works naturally in GAML.
 
 ## Example: Full Model
 
@@ -154,5 +156,5 @@ global {
 	}
 }
 
-experiment Class_Definition_and_Instantiation title: "Class Definition and Instantiation" type: gui {}
+experiment Class_Definition_and_Instantiation title: "Class Definition and Instantiation" mode: gui {}
 ```

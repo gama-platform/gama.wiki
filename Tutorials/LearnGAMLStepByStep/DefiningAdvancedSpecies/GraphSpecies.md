@@ -6,16 +6,16 @@
 [//]: # (keyword|type_graph)
 [//]: # (keyword|concept_topology)
 
-Using a graph in a model enables to easily show and manage interactions between agents: this can be the link between 2 points in space linked by a road or (non-spatial) interactions that exist between friends agents. It can also be a powerful tool to compute the shortest path between 2 points in space.
+A graph in a model represents and manages interactions between agents: the link between two points joined by a road, or non-spatial interactions between friends. Graphs are also used to compute the shortest path between two points.
 
-A graph is a concept that has several implementations in GAML: (i) it can be a  datatype (`graph`), that can be created from a road shapefile (e.g. using `as_edge_graph`), (ii) it can be implemented as node and edge species,and (iii) it is a `topology`, i.e. an organisation of agents that influences the way distance and neighborhood is computed.
+A graph is a concept that has several implementations in GAML: (i) it can be a datatype (`graph`), that can be created from a road shapefile (e.g. using `as_edge_graph`), (ii) it can be implemented as node and edge species, and (iii) it is a `topology`, i.e. an organisation of agents that influences the way distance and neighborhood is computed.
 
 ## Declaration
 
 ### Declare a graph with handmade agents
 
 To instantiate this `graph`, we rely on the two built-in species `graph_node` and `base_edge`. We need to define our own node and edge species as children species of the 2 built-in species. First, the node species must inherit from the abstract species `graph_node`, then the method `related_to` must be redefined and finally an auxiliary species that inherits from `base_edge` used to represent the edges of the generated graph must be declared.
-A graph node is an abstract species that must redefine one method called `related_to`. 
+A graph node is an abstract species that must redefine one method called `related_to`.
 
 ```
 species my_node parent: graph_node edge_species: edge_agent{
@@ -57,9 +57,9 @@ species edge_agent parent: base_edge {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-	display MyDisplay type: 2d {
+	display MyDisplay renderer: 2d {
 	    species my_node aspect: base;
 	    species edge_agent aspect: base;
 	}
@@ -110,7 +110,7 @@ species road {
     }
 }
 
-experiment main_experiment type:gui{
+experiment main_experiment mode:gui{
     output {
 	display map {
 	    species road aspect:geom;		
@@ -183,7 +183,7 @@ The following code (to put inside the node species) displays the number of edges
 
 ```
 aspect base {
-    draw string(my_graph degree_of node(5)) color:# black;
+    draw string(my_graph degree_of self) color:# black;
 }
 ```
 
@@ -199,9 +199,55 @@ species graph_agent parent: graph_node edge_species: edge_agent
 }
 ```
 
-Here is an example of a model using those two previous concepts (a random node is chosen each step, displayed in red, and his neighbors are displayed in yellow):
+In this example, one random node is selected at each step, and the model marks its neighbors separately. The diagram is schematic; the model generates its graph topology.
 
-![Graph displaying the neighbor nodes of a random node.](resources/images/definingAdvancedSpecies/graph_model.png)
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart LR
+  subgraph graph["Example graph"]
+    selected["Selected node"] --- first["Neighbor"]
+    selected --- second["Neighbor"]
+    first --- other["Other node"]
+    second --- other
+  end
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class selected result
+```
 
 ```
 model graph_model
@@ -270,9 +316,9 @@ species edge_agent parent: base_edge {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-	display MyDisplay type: 2d {
+	display MyDisplay renderer: 2d {
 	    species my_node aspect: base;
 	    species edge_agent aspect: base;
 	}
@@ -303,9 +349,9 @@ shortest_path <- path_between (my_graph, source,destination);
 [//]: # (keyword|operator_paths_between)
 Another operator exists, `paths_between`, that returns a list of shortest paths between two points. Please read the documentation to learn more about this operator.
 
-Here is an example of code that shows the shortest path between two points of a graph:
+Here is the shipped **Shortest paths** model, showing a route over a road network. Blue marks the source, red the destination, and magenta the computed path.
 
-![Display showing the shortest path between two random nodes of a distance graph.](resources/images/definingAdvancedSpecies/shortest_path.png)
+![The GAMA Shortest paths model displays the computed route in magenta between a blue source and a red destination on a road network.](resources/images/definingAdvancedSpecies/shortest_path_roads_current.png)
 
 ```
 model graph_model
@@ -369,9 +415,9 @@ species edge_agent parent: base_edge {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-	display MyDisplay type: 2d {
+	display MyDisplay renderer: 2d {
 	    species my_node aspect: base;
 	    species edge_agent aspect: base;
 	    graphics "shortest path" {
@@ -434,9 +480,9 @@ global {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-	display MyDisplay type: 2d {
+	display MyDisplay renderer: 2d {
 	    graphics "shortest path" {
 		if (shortest_path != nil) {
 		    draw circle(3) at: point(shortest_path.source) color: #yellow;

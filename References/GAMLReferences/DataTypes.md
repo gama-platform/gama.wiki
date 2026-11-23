@@ -8,11 +8,121 @@ There are 4 categories of types:
 * parametric types, a refinement of complex types (mainly children of container) that is dynamically constructed using an enclosing type, a contents type and a key type,
 * species types, dynamically constructed from the species declarations made by the modeler (and the built-in species present).
 
-The hierarchy of types in GAML (only primitive and complex types are displayed here, of course, as the other ones are model-dependent) is the following:
+The diagrams below group GAML types by category and show the Java supertype relationships of container types. Container parameters and species names declared by a model are open-ended, so the diagram shows their forms rather than enumerating every possible specialization.
 
-![images/types_hierarchy.png](resources/images/gamlReferences/types_hierarchy.png)
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart LR
+  gamaTypes["GAML types"]
+  primitive["Primitive built-in types<br/>bool, float, int, string"]
+  values["Other built-in value types<br/>See the reference below"]
+  plugins["Extension types<br/>Depend on installed plugins"]
+  container["Container types<br/>See hierarchy below"]
+  declared["Agent types introduced<br/>by model species"]
+  gamaTypes --> primitive & values & plugins & container & declared
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class declared result
+```
 
+The `species<T>` container holds agents of a species; a model species declaration introduces an agent type, not a subtype of that container. The following hierarchy shows container type inheritance.
 
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart LR
+  container["container&lt;KeyType, ValueType&gt;"]
+  list["list&lt;T&gt;"]
+  matrix["matrix&lt;T&gt;"]
+  field["field"]
+  map["map&lt;K, V&gt;"]
+  graphType["graph&lt;T&gt;"]
+  pair["pair&lt;K, V&gt;"]
+  file["file&lt;T&gt;"]
+  directory["directory"]
+  species["species&lt;T&gt;"]
+  conversation["conversation"]
+  dataframe["dataframe"]
+  container --> list
+  container --> matrix
+  matrix --> field
+  container --> map
+  container --> graphType
+  container --> pair
+  container --> file
+  file --> directory
+  container --> species
+  container --> conversation
+  container --> dataframe
+```
 
 ## Primitive built-in types
 
@@ -52,7 +162,6 @@ int (234.5) -> 234.
 * **Other declarations:** see string
 * **Example:** see [string operators](Exhaustive-list-of-GAMA-Keywords#strings-related-operators).
 
-
 ## Complex built-in types
 
 Contrarily to primitive built-in types, complex types have often various attributes. They can be accessed in the same way as attributes of agents:
@@ -80,7 +189,6 @@ bool fileTextReadable <- fileText.readable;
 * **Comments:** This datatype is barely used since species name can be directly used as datatypes themselves.
 * **Declaration:** the agent casting operator can be applied to any unknown object to cast it as an agent.
 
-
 ### container
 * **Definition:** a generic datatype that represents a collection of data.
 * **Comments:**  a container variable can be a list, a matrix, a map... Conversely, each list, matrix, and map is a kind of container. In consequence, every container can be used in container-related operators.
@@ -101,10 +209,10 @@ container c  <- list species1;
   * protocol (type = string): the name of the protocol followed by the conversation
   * initiator (type = agent): the agent that has initiated this conversation
   * participants (type = list of agents): the list of agents that participate to this conversation
-  * ended (type = bool): whether this conversation has ended or not 
+  * ended (type = bool): whether this conversation has ended or not
 
 ### dataframe
-* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-06). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators).
+* **Definition:** a tabular data structure with named columns, similar to a dataframe in R or pandas (introduced in GAMA 2026-11). A dataframe can be built with the `dataframe_with` operator, loaded from a file (csv, tsv, json, xlsx, parquet, avro) or from a SQL database, transformed with dedicated operators (`filter`, `join`, `pivot`, `select_columns`, `iloc`...), and saved back to files or database tables. See [Using Dataframes](UsingDataframes) and the [Dataframe-related operators](Exhaustive-list-of-GAMA-Keywords#dataframe-related-operators).
 
 ### date
 * **Definition:** a datatype that represents a date (day, month, year, and time). Any date variable can be created in the model. 2 built-in variables exist in a model: `starting_date` (containing the date at the start of the simulation), `current_date` (the date at the current step of the simulation, it is updated automatically from `starting_date`, `step` and `time`). In addition, the constant `#now` contains the current (real) date. Many operators can be used on dates (such as `+`, `-`, `add_years`...).
@@ -113,14 +221,14 @@ container c  <- list species1;
   * month (type = int): the month component of the date (1-12)
   * day (type = int): the day component of the date (1-31)
   * hour (type = int): the number of hours in the current day of this date (0-23)
-  * minute (type = int): the number of minutes in the current hour of this date (0-59) 
-  * second (type = int): the number of seconds in the current minute of this date (0-59) 
+  * minute (type = int): the number of minutes in the current hour of this date (0-59)
+  * second (type = int): the number of seconds in the current minute of this date (0-59)
   * day_of_year (type = int): the current day number in the year of this date (1-366)
   * day_of_week (type = int): the index of the day in the current week (with Monday being 1)
   * second_of_day (type = int): the index of seconds in the day of this date (0-86399)
   * minute_of_day (type = int): the index of the minute in the day of this date  (0-1439)
   * week_of_year (type = int): the index of the week in the current year (1-52)
-  * days_in_month (type = int): the number of days in the current month of this date (28-31) 
+  * days_in_month (type = int): the number of days in the current month of this date (28-31)
   * days_in_year (type = int): the number of days in the current year of this date (365-366)
   * leap (type = bool): returns true if the year is a leap year
   * date (type = date): returns a new date object with only the year-month-day components of this date
@@ -148,7 +256,6 @@ container c  <- list species1;
   ```
 * **Note:** date creation format has been defined in an ISO norm. More examples can be found here: [https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns)
 * **See also**: [Date operators](Exhaustive-list-of-GAMA-Keywords#date-related-operators)
-
 
 ### directory
 * **Definition:** a specific file type for directories (folders). Its contents is the list of the file names contained in the directory.
@@ -352,9 +459,8 @@ matrix mat3 <- matrix([["c11","c12","c13"],["c21","c22","c23"]]);
   * emission_timestamp (type = int): the emission time stamp of this message (I.e. at what cycle it has been emitted)
   * recention_timestamp (type = int): the reception time stamp of this message (I.e. at what cycle it has been received)
 
-
 ### object
-* **Definition:** an instance of a GAML `class` (introduced in GAMA 2026-06). Contrary to agents, objects are pure data structures: they have no location, no shape and are not scheduled. Objects are created by calling the class constructor: `MyClass my_obj <- MyClass(attr1: value1, attr2: value2);`. See [Classes and Objects](ClassDefinition).
+* **Definition:** an instance of a GAML `class` (introduced in GAMA 2026-11). Contrary to agents, objects are pure data structures: they have no location, no shape and are not scheduled. Objects are created by calling the class constructor: `MyClass my_obj <- MyClass(attr1: value1, attr2: value2);`. See [Classes and Objects](ClassDefinition).
 
 ### pair
 * **Definition:** a datatype holding a key and its associated value.
@@ -566,4 +672,3 @@ species drinker {
     }
 }
 ```
-

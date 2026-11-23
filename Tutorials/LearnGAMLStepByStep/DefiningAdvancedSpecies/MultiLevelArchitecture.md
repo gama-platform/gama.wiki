@@ -6,7 +6,18 @@ The multi-level architecture offers the modeler the following possibilities: the
 
 ## Declaration of micro-species
 
-A species can have other species as **micro-species**. The micro-species of a species is declared inside the species' declaration.
+A species can have other species as **micro-species**. Declare a micro-species inside its host species; this can be done at any level of the species hierarchy, not only inside `global`.
+
+The GAMA library's [Incremental Model 6](IncrementalModel_step6) declares `people_in_building` inside `building`. The child species inherits from `people` and belongs to its enclosing building species:
+
+```gaml
+species building {
+    species people_in_building parent: people schedules: [] {
+    }
+}
+```
+
+Each nested declaration defines a micro-species of its enclosing species, wherever that species appears in the hierarchy. The examples below show how agents are created and how the host and micro-agents are accessed.
 
 ```
 species macro_species {
@@ -35,7 +46,7 @@ species macro_species  {
     species micro_species_in_group { }
 }
 
-experiment my_experiment type: gui { }
+experiment my_experiment mode: gui { }
 ```
 
 In the above example, we create 5 macro-species agents, and each one creates a random number of inner micro-species agents. We can see that `micro_species_in_group` refers to the list of micro-species agents inside the given macro-species agent.
@@ -104,7 +115,7 @@ The multi-level architecture is often used in order to represent an entity throu
 You have then to distinguish two different species to define your micro-species:
 
 * The first can be seen as a regular species (it is the "bee" or the "pedestrian" for instance). We will name this species as "micro_species".
-* The second is the real micro-species, defined inside the macro-species (it is the "bee_in_swarm" or the "pedestrian_in_building" for instance). We will name this species as "micro_species_in_group". This species has to inherit from the "micro_species" in order to allow migrations between `micro_species_in_group` and `micro_species`. 
+* The second is the real micro-species, defined inside the macro-species (it is the "bee_in_swarm" or the "pedestrian_in_building" for instance). We will name this species as "micro_species_in_group". This species has to inherit from the "micro_species" in order to allow migrations between `micro_species_in_group` and `micro_species`.
 
 ```
 species micro_species { }
@@ -141,7 +152,51 @@ The statement `migrate`, less used, permits agents to migrate from one populatio
 
 Here is an example of micro_species that gather together in macro_species when they are close enough.
 
-![Illustration of the multi-level architecture: agents are merged when they are close enough.](resources/images/definingAdvancedSpecies/multilevel_model.png)
+The macro agent hosts its members as a nested species. During the release phase, those members return to the world and the macro agent is removed.
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart TB
+  world["World"] -->|contains| micro["Micro agents"]
+  micro -->|captured as| nested["Nested micro agents"]
+  nested -->|hosted by| macro["Macro agent"]
+  macro -->|releases members to| world
+```
 
 ```
 model multilevel
@@ -219,9 +274,9 @@ species macro_species {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-	display MyDisplay type: 2d {
+	display MyDisplay renderer: 2d {
 	    species macro_species aspect: base;
 	    species micro_species aspect: base;
 	}

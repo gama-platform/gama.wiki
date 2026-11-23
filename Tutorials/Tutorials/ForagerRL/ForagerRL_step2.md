@@ -23,39 +23,11 @@ This second step adds a forager agent that moves randomly on the grid. The forag
 
 We define a new species called `forager`. The key attribute is `my_cell`, which stores a reference to the grid cell the forager currently occupies. This links the agent to the grid topology.
 
-```gaml
-species forager {
-    world_cell my_cell;
-```
-
 - `world_cell my_cell`: A variable of type `world_cell` (our grid species). This acts as the forager's "position" on the grid.
 
 ### Random movement reflex
 
-A `reflex` is a behavior that is automatically executed at every simulation step. Here, we pick a random direction (0–3), compute the target coordinates, check boundaries and obstacles, and move.
-
-```gaml
-    reflex random_move {
-        int direction <- rnd(3);
-        int new_x <- my_cell.grid_x;
-        int new_y <- my_cell.grid_y;
-
-        switch direction {
-            match 0 { new_y <- new_y - 1; } // up
-            match 1 { new_x <- new_x + 1; } // right
-            match 2 { new_y <- new_y + 1; } // down
-            match 3 { new_x <- new_x - 1; } // left
-        }
-
-        if (new_x >= 0 and new_x < grid_size and new_y >= 0 and new_y < grid_size) {
-            world_cell target <- world_cell grid_at {new_x, new_y};
-            if (not target.is_obstacle) {
-                my_cell <- target;
-                location <- my_cell.location;
-            }
-        }
-    }
-```
+A `reflex` is a behavior that is automatically executed at every simulation step. Here, we pick a random direction (0-3), compute the target coordinates, check boundaries and obstacles, and move.
 
 - `rnd(3)`: Returns a random integer between 0 and 3 (inclusive).
 - `switch`/`match`: A control structure to execute different code depending on the value. This is cleaner than a chain of `if/else`.
@@ -66,42 +38,18 @@ A `reflex` is a behavior that is automatically executed at every simulation step
 
 An `aspect` defines how the agent is displayed.
 
-```gaml
-    aspect default {
-        draw circle(0.8) color: #blue;
-    }
-}
-```
-
 - `draw circle(0.8)`: Draws a circle with radius 0.8, large enough to be clearly visible within a grid cell.
 - The `default` aspect is used automatically when no specific aspect is requested.
 
 ### Creating the forager
 
-In the `global init` block, we create one forager and place it at position (0, 0):
-
-```gaml
-create forager number: 1 {
-    my_cell <- world_cell grid_at {0, 0};
-    location <- my_cell.location;
-}
-```
+The `global init` block in the complete model creates one forager and places it at position (0, 0).
 
 ### Updated display
 
-We add the forager species to the display. **Order matters**: agents drawn later appear on top.
+The display adds the forager species after the grid. **Order matters**: agents drawn later appear on top.
 
-```gaml
-display Grid_World title: "Grid World" {
-    grid world_cell border: #lightgray;
-    species forager;
-    graphics "food" {
-        ask world_cell where each.is_food {
-            draw circle(5) color: rgb(50, 180, 50);
-        }
-    }
-}
-```
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 
@@ -176,7 +124,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	output {
 		display Grid_World title: "Grid World" {
 			grid world_cell border: #lightgray;

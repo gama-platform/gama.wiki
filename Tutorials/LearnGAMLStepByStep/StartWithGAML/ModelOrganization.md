@@ -1,64 +1,46 @@
 # Organization of a model
 
-As already extensively detailed in the [introduction page](Introduction), defining a model in GAML amounts to defining a _model species_, which later allows to instantiate a _model agent_ (aka a _simulation_), which may or may not contain micro-species, and which can be flanked by _experiment plans_ in order to be simulated.
+Most GAML model files contain a model declaration, a `global` section, one or more species declarations, and one or more experiments. The sections below explain these parts and the optional imports between them.
 
-This conceptual structure is respected in the definition of model files, which follows a similar pattern:
+## Model declaration
 
-1. Definition of the _global species_, preceded by a _header_, in order to represent the _model species_
-1. Definition of the different micro-species (either nested inside the _global species_ or at the same level)
-1. Definition of the different _experiment plans_ that target this model
-
-## Model Header (_model species_)
-
-The header of a model file begins with the declaration of the name of the model. Contrarily to other statements, this declaration **does not** end with a semi-colon.
+The header of a model file begins with the declaration of the name of the model. Unlike most GAML statements, the model declaration does not end with a semicolon.
 ```
 model name_of_the_model
 ```
-The name of the model is not necessarily the same as the name of the file. It must conform to the general rule for naming species, i.e. be a valid identifier (beginning with a letter, containing only letters, digits, and dashes). This name will be used for building the name of the model species, from which _simulations_ will be instantiated. For instance, the following declaration:
+The model name does not have to match the file name. It must be a valid GAML identifier: it starts with a letter, `_` or `$`, followed by letters, digits, `_` or `$`.
+
+For example:
 ```
 model dummy
 ```
-will internally create a species called `dummy_model`, child of the abstract species `model`, from which simulations (called `dummy_model0`, `dummy_model1`, etc.) will be instantiated.
+## Importing another model file
 
-## Import gaml file
+Optional `import` statements follow the model declaration. Each import names a GAML file and **does not** end with a semicolon.
 
-This declaration is followed by optional import statements that indicate which other models this model is importing. Import statements **do not** end with a semi-colon.
-
-Importing a model can take two forms. The first one, called _inheritance import_, is declared as follows:
+An import without an alias makes the imported declarations available to the current model:
 ```
 import "relative_path_to_a_model_file"
 import "relative_path_to_another_model_file"
 ```
-The second one, called _usage import_, is declared as follows:
+An import with an alias makes the imported model available by that name, for example when using it as a [co-model](Comodel):
 ```
 import "relative_path_to_a_model_file" as model_identifier
 ```
-When importing models using the first form, all the declarations of the model(s) imported will be merged with those of the current model (in the order with which the import statements are declared, i.e. the latest definitions of global attributes or behaviors superseding the previous ones).
-
-The second form is reserved for [using models as _micro-models_ of the current model](Comodel). This possibility is still experimental in the current version of GAMA.
-
-The last part of the _header_ is the definition of the [`global` species](GlobalSpecies), which is the actual definition of the _model species_ itself.
+The model's [`global` section](GlobalSpecies) declares model-wide attributes and behaviors:
 ```
 global {
     // Definition of [global attributes](GlobalSpecies#declaration), [actions and behaviors](DefiningActionsAndBehaviors)
 }
 ```
 
-Note that neither the imports nor the definition of `global` is mandatory. Only the `model` statement is.
-
-:::info
-
-While importing a model, every file is concatenated. Therefore, every variable will be processed from the gaml file where the experiment is located.
-
-This might lead to some issues explained in [#137](https://github.com/gama-platform/gama-platform.github.io/issues/137) where relative path set in an imported file will be based on the model you're starting and not the file you defined it. 
-
-:::
+A model file starts with a `model` declaration. Imports and a `global` section are optional when they are not needed.
 
 ## Species declarations
 
 The header is followed by the declaration of the different species of agents that populate the model.
 
-The [special species `global`](GlobalSpecies) is the world species. You will declare here all the global attributes/actions/behaviors. The global species does not have a name, and is unique in your model.
+The special species [`global`](GlobalSpecies) represents the model world. It is unique and has no declared species name. Put model-wide attributes, actions and behaviors there.
 ```
 global {
     // definition of global attributes, actions, behaviors
@@ -70,34 +52,34 @@ species nameOfSpecies {
 	// definition of your species attributes, actions, behaviors and aspects
 }
 ```
-Note that the possibility to define the species _after_ the `global` definition is actually a convenience: these species are micro-species of the model species and, hence, could be perfectly defined as nested species of `global`. For instance:
+Regular species can be declared at the model level, inside `global`, or inside another species. A species declared inside another species is a micro-species: each enclosing agent has its own population of that species.
 ```
-global {
-    // definition of global attributes, actions, behaviors
+species household {
+    int resident_count -> length(resident);
+
+    action create_residents() {
+        create resident number: 3;
+    }
+
+    species resident {
+        int age;
+    }
 }
-
-species A {...}
-
-species B {...}
 ```
-is completely equivalent to:
+
+After creating a household, call `create_residents()` on it to populate its micro-species. The population can then be accessed through that household agent, for example `first(household).resident`. Use top-level species declarations for populations that are not scoped to another agent:
 ```
-global {
-    // definition of [global attributes](GlobalSpecies#declaration), actions, behaviors
-
-    species A {...}
-
-    species B {...}
-}
+species road {...}
+species vehicle {...}
 ```
 
 ## Experiment declarations
 
-Experiments are usually declared at the end of the file. They start with the keyword `experiment`. They contains the [simulation parameters](DefiningParameters), and the definition of the output (such as [displays](DefiningDisplaysGeneralities), [monitors or inspectors](DefiningMonitorsAndInspectors)). You can declare as many experiments as you want.
+Experiments are commonly declared after the model and species definitions. They start with `experiment` and can define [parameters](DefiningParameters) and outputs such as [displays](DefiningDisplaysGeneralities), [monitors, and inspectors](DefiningMonitorsAndInspectors). A model can declare multiple experiments.
 
 ```
 experiment first_experiment {
-    // definition of parameters (intputs)
+    // definition of parameters (inputs)
 
     // definition of output
     output {...}
@@ -110,11 +92,11 @@ experiment second_experiment {
 }
 ```
 
-Note that you have four types of experiments:
+Common experiment types include:
 
 * A [GUI experiment](DefiningGUIExperiment) allows you to display a graphical interface with input parameters and outputs. It is declared with the following structure:
 ```
-experiment gui_experiment type:gui {
+experiment gui_experiment mode:gui {
    [parameters]
    [output]
    [...]
@@ -123,7 +105,7 @@ experiment gui_experiment type:gui {
 
 * A [Batch experiment](BatchExperiments) allows you to execute numerous successive simulation runs (often used for model exploration). It is declared with the following structure:
 ```
-experiment batch_experiment type:batch {
+experiment batch_experiment mode:batch {
    [parameters]
    [exploration method]
    [...]
@@ -132,25 +114,28 @@ experiment batch_experiment type:batch {
 
 * A [Test experiment](Writing_Tests) allows you to write unit tests on a model (used to ensure its quality). It is declared with the following structure:
 ```
-experiment test_experiment type:test autorun: true {
+experiment test_experiment mode:test autorun: true {
    [setup]
    [tests]
    [...]
 }
 ```
 
-* A [memorize experiment](Save-and-restore-simulations) allows you to store each step of the simulation in memory and to backtrack to previous steps. It is declared with the following structure:
+The `record:` facet stores simulation states for the experiment’s backward controls (see [Save and restore simulations](Save-and-restore-simulations)). It cannot be used with batch experiments:
+
 ```
-experiment test_experiment type:memorize {
+experiment recorded_experiment mode:gui record: true {
    [parameters]
    [output]
    [...]
 }
 ```
 
+The value is a boolean expression evaluated by each simulation at every cycle, so recording can be conditional. For example, `record: every(10 #cycles)` records one step out of ten.
+
 ## Basic skeleton of a model
 
-Here is the basic skeleton of a model :
+A model file can follow this general structure:
 ```
 model name_of_the_model
 
@@ -162,7 +147,7 @@ species my_specie {
 	// definition of attributes, actions, behaviors
 }
 
-experiment my_experiment /* + specify the type : "type:gui", "type:batch", "type:test", or "test:memorize" */
+experiment my_experiment /* Choose one execution mode: mode: gui, mode: batch, or mode: test. */
 {
 	// here the definition of your experiment, with...
 	// ... your inputs
@@ -171,4 +156,4 @@ experiment my_experiment /* + specify the type : "type:gui", "type:batch", "type
 	}
 }
 ```
-Don't forget this structure! This will be the basis for all the models you will create from now.
+Use this structure as a starting point and add the declarations your model needs.

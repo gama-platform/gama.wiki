@@ -1,5 +1,5 @@
 # Start with GAML
 
-In this part, we will present you some basic concepts of GAML that will help you a lot for the next pages. 
+The pages of this section present the basic concepts of GAML used throughout the rest of the tutorial.
 
-You will first learn how to [**organize a standard model**](ModelOrganization), then you will learn about some [**basis about GAML**](BasicProgrammingConceptsInGAML), such as how to declare a variable, how to use the basic operators, how to write a conditional structure or a loop, how to manipulate containers and how to generate random values.
+They describe how to [organize a standard model](ModelOrganization) and the [basis of GAML](BasicProgrammingConceptsInGAML): declaring a variable, using the basic operators, writing a conditional structure or a loop, manipulating containers and generating random values.

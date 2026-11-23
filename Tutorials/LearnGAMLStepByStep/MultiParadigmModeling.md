@@ -2,10 +2,9 @@
 [//]: # (keyword|concept_equation)
 # Multi-Paradigm Modeling
 
-![images/multiParadigmModeling/equation.png](resources/images/multiParadigmModeling/equation.png)
-![images/fsm.png](resources/images/multiParadigmModeling/fsm.png)
+![Example output from an SIR differential-equation model.](resources/images/multiParadigmModeling/equation.png)
 
 [//]: # (keyword|concept_behavior)
-Multi-paradigm modeling is a research field focused on how to define a model semantically. From the beginning of this step by step tutorial, our approach is based on [behavior](DefiningActionsAndBehaviors#behaviors) (or reflex), for each agents. In this part, we will see that GAMA provides other ways to implement your model, using several control architectures. Sometime, it will be easier to implement your models choosing other paradigms.
+Multi-paradigm modeling combines different ways to represent a system. In the earlier pages of this tutorial, agent behavior is mainly described with [behaviors and reflexes](DefiningActionsAndBehaviors#behaviors). GAML also provides control architectures for organizing agent behavior, as well as equation-based modeling for continuous dynamics.
 
-In a first part, we will see how to use some [**control architectures**](ControlArchitecture) which already exist in GAML, such as [finite state machine architecture](ControlArchitecture#finite-state-machine), [task based architecture](ControlArchitecture#task-based) or [user control architecture](ControlArchitecture#user-control-architecture). In a second part, we will see an approach based on mathematical modeling through use of [**differential equations**](DifferentialEquations). 
+The [control architecture guide](ControlArchitecture) introduces finite state machines, task-based and rule-based control, and user control. For continuous population-level dynamics, see [Using Differential Equations](DifferentialEquations), which develops an SIR example and explains how equation-based and agent-based models can be combined.

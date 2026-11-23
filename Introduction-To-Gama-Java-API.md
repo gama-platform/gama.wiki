@@ -2,7 +2,7 @@
 
 This page is a practical tour of the Java API of GAMA for developers who write plugins or contribute to the platform: where the interfaces are, how to create GAMA values (lists, maps, points, geometries...), how to cast between types, how to manipulate agents and populations, and how to find the Java code behind a GAML keyword.
 
-The API was deeply reorganized in GAMA 2026. If you are porting code written for an earlier version, read the [GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md), which lists every renamed or moved class. The overall organization of the plugins is described in [Architecture of GAMA](GamaArchitecture).
+The API was deeply reorganized in GAMA 2026. If you are porting code written for an earlier version, read the [GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md), which summarizes the breaking changes and migration steps. The overall organization of the plugins is described in [Architecture of GAMA](GamaArchitecture).
 
 ## `gama.api` and `gama.core`
 
@@ -45,7 +45,8 @@ Do not instantiate GAMA values with `new`: use the static factories of `gama.api
 | `IDate` | `GamaDateFactory` | `now()`, `createFromISOString(s)`, `createWith(scope, value, pattern)` |
 | `IPair` | `GamaPairFactory` | `createWith(key, value)`, `createWith(key, value, keyType, valueType)` |
 | `IMatrix`, `IField` | `GamaMatrixFactory` | `createIntMatrix(...)`, `createFloatMatrix(...)`, `createObjectMatrix(...)`, `createField(...)` |
-| `IGraph`, `IPath` | `GamaGraphFactory`, `GamaPathFactory` | `createFromList(scope, list, spatial)`, `createFromMap(scope, map, spatial)` |
+| `IGraph` | `GamaGraphFactory` | `createFromList(scope, list, spatial)`, `createFromMap(scope, map, spatial)` |
+| `IPath` | `GamaPathFactory` | `createFrom(graph, vertices)`, `createFrom(graph, start, target, edges)`, or `createFrom(scope, topology, shapeNodes, weight)` |
 | `ITopology` | `GamaTopologyFactory` | `createContinuous(...)`, `createGrid(...)`, `createGraph(...)` |
 
 Check the exact signatures in the factory classes (`gama.api/src/gama/api/types/...`).
@@ -170,8 +171,6 @@ The annotation processor turns them into the GAML documentation and test models,
 
 The built-in vocabulary is spread over many classes: most operators are in `gama.core/src/gama/gaml/operators` (`Maths`, `Strings`, `Containers`, `Graphs`, `spatial/Spatial*`...), statements in `gama.core/src/gama/gaml/statements`, skills in `gama.core/src/gama/gaml/skills`, some operators are declared directly on the interfaces of `gama.api` (`IContainer`, `IMap`, `IPoint`...), and the rest is in the extensions.
 
-The quickest way to find one is the developer tools command **GAMA > Search GAML keyword...** (`Ctrl/Cmd+Shift+Alt+K`). It lists the GAML keywords declared in the Java sources of the workspace (operators, statements, skills, species, types, actions and their arguments, attributes with their getters and setters, facets, constants...) and opens the Java element that implements the selected one. The pattern matches the beginning of the names; prefix it with a kind to restrict the search (`op:+`, `statement:draw`, `facet:speed`, `action:go`, `attr:location`). Invoked with the caret on a word, in the GAML editor or any other editor, it searches for that word. See the [developer tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#finding-the-java-implementation-of-a-gaml-keyword).
+The [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin adds the **GAMA > Search GAML keyword...** command and its GAMA-specific toolbar buttons; these are recommended shortcuts, not part of base Eclipse. The command (`Ctrl/Cmd+Shift+Alt+K`) lists the GAML keywords declared in the Java sources of the workspace (operators, statements, skills, species, types, actions and their arguments, attributes with their getters and setters, facets, constants...) and opens the Java element that implements the selected one. The pattern matches the beginning of the names; prefix it with a kind to restrict the search (`op:+`, `statement:draw`, `facet:speed`, `action:go`, `attr:location`). Invoked with the caret on a word, in the GAML editor or any other editor, it searches for that word. Without the plugin, search the Java sources using Eclipse's Java Search or text search. See the [developer tools guide](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md#finding-the-java-implementation-of-a-gaml-keyword).
 
-<!-- SCREENSHOT NEEDED: resources/images/developingGAMA/java-api-search-gaml-keyword.png
-Shows: the "Search GAML keyword..." dialog opened from the GAMA menu (or with Ctrl/Cmd+Shift+Alt+K on the word "draw" in a GAML editor), with the pattern typed and the list of matching keywords and their Java implementations visible
-When added, replace this comment with: ![Search GAML keyword dialog](resources/images/developingGAMA/java-api-search-gaml-keyword.png) -->
+![Search GAML keyword dialog showing the Java implementation of `draw`](resources/images/developingGAMA/java-api-search-gaml-keyword.png)

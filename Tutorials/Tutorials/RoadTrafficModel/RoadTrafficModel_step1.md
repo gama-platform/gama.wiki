@@ -2,13 +2,11 @@
 
 This first step Illustrates how to load GIS data (shapefiles) and to read attributes from GIS data.
 
-
 ## Formulation
 
 * Set the time duration of a time step to 10 minutes.
 * Load, agentify and display two layers of GIS data (building and road). Agentifying a GIS element will allow us to give it a behavior later on (thus not being simply a static/passive object).
 * Read the 'NATURE' attribute of the building data: the buildings of 'Residential' type will be colored in gray, the buildings of 'Industrial' type will be color in blue.
-
 
 ## Model Definition
 
@@ -38,7 +36,6 @@ species road  {
 }
 ```
 
-
 ### Parameters
 
 GAMA allows to automatically read GIS data that are formatted as shapefiles. In order to let the user chooses his/her shapefiles, we define three parameters. One allowing the user to choose the road shapefile, one allowing him/her to choose the building shapefile, and, at last, one allowing him/her to choose the bounds shapefile. We will come back later on the notion of "bounds" in GAMA.
@@ -52,12 +49,12 @@ global {
 }
 ```
 
-All shapefiles are available in the model library (under Library models -> Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama/tree/main/gama.library/models/Tutorials/Road%20Traffic/includes).
+All shapefiles are available in the model library (under Tutorials -> Road Traffic) or you can download them by following this [GitHub link](https://github.com/gama-platform/gama/tree/main/gama.library/models/Tutorials/Road%20Traffic/includes).
 
 In the experiment section, we add three parameters to allow the user to change the shapefile used directly through the UI:
 
 ```
-experiment road_traffic type: gui {
+experiment road_traffic mode: gui {
     parameter "Shapefile for the buildings:" var: shape_file_buildings category: "GIS" ;
     parameter "Shapefile for the roads:" var: shape_file_roads category: "GIS" ;
     parameter "Shapefile for the bounds:" var: shape_file_bounds category: "GIS" ;
@@ -66,22 +63,19 @@ experiment road_traffic type: gui {
 
 ### Agentification of GIS data
 
-In GAMA, the agentification of GIS data is very straightforward: it only requires to use the **`create`** command with the **`from`** facet to pass the shapefile. Each object of the shapefile will be directly used to instantiate an agent of the specified species. The reading of an attribute in a shapefile is also very simple. It only requires to use the **`with`** facet: the argument of this facet is a dictionary of which the keys are the names of the agent attributes and the value the **`read`** operator followed by the name of the shapefile attribute ("NATURE" in our case).
+The model creates one agent from each feature in the corresponding shapefile. For buildings, it reads the `NATURE` field into the `type` attribute as each agent is created.
 
 In the `init` block of the `global` block, we create the road and building agents from the shapefiles. Concerning the `building` agents, we read the "NATURE" attribute of the shapefile to initiate the value of the **`type`** attribute. If the `type` attribute is equal to "Industrial" set the **`color`** attribute to "blue".
 
-```
-global {
-    ...
-    init {
-        create building from: shape_file_buildings with: (type:read("NATURE")) {
+```gaml
+init {
+        create building(type: string(read("NATURE"))) from: shape_file_buildings {
             if type="Industrial" {
                 color <- #blue ;
             }
         }
-        create road from: shape_file_roads ;
-    }
-} 
+        create road from: shape_file_roads;
+}
 ```
 
 ### Time step
@@ -90,12 +84,8 @@ In GAMA, by default, a time step represents 1 second. It is possible to redefine
 
 In our model, we define that a step represents 10 minutes. Note that it is possible to define the unit of a value by using `#` + unit name, e.g. `#mn` for minutes or `#km` for kilometers.
 
-```
-global {
-    ...
-    float step <- 10 #mn;
-    ...
-}
+```gaml
+float step <- 10 #mn;
 ```
 
 ### Environment
@@ -105,5 +95,5 @@ Building a GIS environment in GAMA requires nothing special, just to define the 
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Road%20Traffic/models/Model%2001.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Road%20Traffic/models/Model%2001.gaml
 ```

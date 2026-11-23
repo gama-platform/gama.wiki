@@ -1,20 +1,19 @@
-# BDI Agents
+# BDI agents
 
+This tutorial develops a gold-miner model in five stages. It starts with the environment and adds BDI reasoning, social relations and information sharing, emotions and personality, then laws, obligations, norms and enforcement. The corresponding models are in the BDI extension's tutorial folder.
 
-This tutorial aims at presenting the use of BDI agents in GAMA. In particular, this tutorial shows how to define a BDI agents, then to add social relation between BDI agents, to add emotions and a personality to the agents and finally social norms, obligations and enforcements. These notions come from the BEN architecture, described in details in the page [Using BEN architecture](Using-BEN-simple-bdi).
+The BDI (Belief–Desire–Intention) approach represents what an agent believes, what it wants to achieve and what it has chosen to do. GAMA's `simple_bdi` architecture provides these cognitive states and lets a model define perceptions, rules and plans. The tutorial's second stage gives a concrete example; the [BEN architecture recipe](Using-BEN-simple-bdi) and its research references provide further context.
 
-If you are not familiar with agent-based models or GAMA we advise you to have a look at the [prey-predator](PredatorPrey) model first.
+If agent-based modeling or GAML is new to you, start with the [predator–prey tutorial](PredatorPrey).
 
+## Model
 
-## Model Overview
-The model built in this tutorial concerns gold miners that try to find and sell gold nuggets. More precisely, we consider that several gold mines containing a certain amount of gold nuggets are located in the environment. In the same way, a market where the miners can sell their gold nuggets is located in the environment. The gold miners try to find gold mines, to extract gold nuggets from them and to sell the gold extracted nuggets at the market.
+The model places gold mines and a market in a square environment. Miners discover mines, collect gold and return to the market. Later stages extend this model so miners can form social links and exchange mine information, use emotions and personality settings, and respond to normative rules.
 
-## Step List
+## Steps
 
-This tutorial is composed of 5 steps corresponding to 5 models which are incremental representation of the same model, starting with the simplest model 1 and finishing with the latest one, model 5. For each step, we will present its purpose, an explicit formulation, and the corresponding GAML code.
-
-1. [Creation of the basic model: gold mines and market](BDIAgents_step1)
-1. [Definition of the BDI miners](BDIAgents_step2)
-1. [Definition of social relations between miners](BDIAgents_step3)
-1. [Use of emotions and personality for the miners](BDIAgents_step4)
-1. [Adding norms, obligations and enforcement](BDIAgents_step5)
+1. [Create the environment](BDIAgents_step1): define the mine and market species and initialize them.
+2. [Add BDI miners](BDIAgents_step2): use beliefs, desires, intentions, perceptions, rules and plans to search for and sell gold.
+3. [Add social relations](BDIAgents_step3): create social links and share known mine locations with positively liked miners.
+4. [Add emotions and personality](BDIAgents_step4): enable the emotion and personality features and use joy as a condition for requesting information sharing.
+5. [Add norms and enforcement](BDIAgents_step5): define a law that creates a work obligation, a norm for fulfilling it, and enforcement actions for miners and a police agent.

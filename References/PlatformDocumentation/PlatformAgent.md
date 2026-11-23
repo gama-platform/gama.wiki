@@ -1,52 +1,60 @@
-# The `gama` platform agent
+# The platform agent (gama)
 
-The unique `gama` agent represents the running GAMA platform. In addition to platform information, it provides explicit operations for preferences, model execution, tests, and validation. These actions can be called from model code or from the interactive console while an experiment is active.
+GAMA runs exactly one agent of the built-in species `platform`, whose instance is named `gama`. It represents the running platform itself rather than a simulated world: the [interactive console](InteractiveConsole) says so when no experiment is running, by announcing `Interacting with platform gama`. Its role in models is to give GAML code access to the preferences of the platform and to forward messages to the clients of the [headless server](HeadlessServer).
 
-## Preferences
+## Preferences as variables of the species
 
-`gama.preferences()` lists preferences exposed to GAML with their current values, types, constraints, default values, and restart requirements. Pass a key to inspect one preference:
-
-```gaml
-write gama.preferences("pref_check_memory");
-```
-
-Preference updates are in-memory by default. Set `persist: true` to write the change to the user's preference store:
+Every preference that is declared *accessible from GAML* becomes an attribute of the `platform` species, under its own key (`pref_...`). Such an attribute can be read and written from GAML:
 
 ```gaml
-gama.set_preference("pref_check_memory", false);
-gama.set_preference("pref_check_memory", true, persist: true);
-gama.reset_preference("pref_check_memory", persist: true);
+write gama.pref_parallel_simulations;
+gama.pref_parallel_simulations <- false;
 ```
 
-The in-memory value is restored when the active experiment closes; a persistent write remains saved in the preference store. Only preferences already marked as GAML-accessible can be inspected or changed this way.
+Two consequences are worth knowing when a page of this documentation shows such an assignment:
 
-## Opening experiments and playable packages
+* Only preferences declared with the `inGaml` flag are exposed; the key of a preference is given by the contextual menu of its line in the [preference view](Preferences), and a key that is not exposed there simply does not exist as a variable.
+* Both forms (`gama.pref_...` and `platform.pref_...`) designate the same attribute of the same agent. Assigning it changes the value used by the running platform; a value can also be imposed from outside, at launch, since a JVM system property of the same name takes precedence over every other source (see [Using GAMA flags](UsingGamaFlags)).
 
-`gama.open(model, experiment)` opens an experiment from a model path. If another experiment is active, GAMA asks before closing it. The optional `confirm` argument can be set to `false` for deliberate scripted experiment chains:
+## Read-only attributes
+
+The attributes below are declared by the species (as getters of `PlatformAgent`) and are the reason the agent is used in models: they give GAML code access to the machine and to the installation.
+
+| Attribute | Value |
+|---|---|
+| `machine_time` | current system time, in milliseconds since the UNIX epoch. The way to measure the wall-clock duration of a simulation |
+| `workspace_path` | absolute path of the workspace |
+| `version` | version of the GAMA bundle (e.g. `2026.11.0`) |
+| `platform` | name of the operating system |
+| `info` | complete system information, the block to paste in a bug report |
+| `plugins` | list of the symbolic names of every installed bundle |
+| `free_memory` | memory still available to the JVM, in bytes |
+| `max_memory` | maximum memory the JVM may allocate, in bytes |
 
 ```gaml
-gama.open("/workspace/Project/model.gaml", "first");
-gama.open("/workspace/Project/model.gaml", "second", confirm: false);
+global {
+    float start_time;
+    init {
+        start_time <- gama.machine_time;
+        write gama.version + " on " + gama.platform;
+    }
+    reflex measure_time {
+        write "elapsed: " + (gama.machine_time - start_time) + " ms";
+    }
+}
 ```
 
-Model paths can be absolute file paths or workspace-relative paths. Opening an experiment requires the GUI workbench and does not import the model into the workspace.
+`machine_time` is read from the system, so it moves even when the cycle of the experiment is frozen:
+a model that uses it (directly or through `machine_time`-based dates) is not reproducible on its own. The class documentation of the agent also advertises a `workspace` attribute (a file) and a `die` action; neither is declared in the class, which is worth reporting to the developers rather than documenting here.
 
-A playable `.gamx` archive is launched separately in its isolated player process:
+## The only action of the species
 
-```gaml
-gama.play_package("/path/to/model.gamx");
-```
+`platform` declares a single action, `send`, which takes one mandatory argument (`message`) and forwards its value to the clients connected to the headless server as a simulation output. It is meant for the remote drivers of a simulation (the Python and TypeScript clients), not for communication between agents: for that, agents exchange messages through the network or FIPA skills.
 
-Playable packages are not regular `.gaml` files and cannot be launched through this action in headless mode.
+It only works while the experiment is driven by a server (started with `-socket`, see [HeadlessServer](HeadlessServer)): the action looks up the socket of the current server configuration and, when there is none, prints `No socket found, maybe the client is already disconnected. Unable to send message: …` as a debug trace and returns without raising an error, so calling it from an ordinary GUI experiment appears to do nothing. The Java method behind it also takes a message type (`MessageType`, defaulting to `SimulationOutput`), but that argument is not exposed to GAML: `message` is the only one the action declares.
 
-## Running tests and validating models
+## What is not part of GAML
 
-`gama.run_tests(model)` synchronously runs the model's test experiments headlessly and returns a summary for each experiment. `gama.validate_workspace()` compiles every model discovered in the current workspace and returns a success or diagnostic string per model. `gama.validate_code(code, syntax_only: true)` validates a GAML snippet without executing it:
+The names `get_preferences`, `set_preference`, `validate`, `load`, `reload`, `play`, `pause`, `step`, `stepBack`, `describe`, `upload` and `download` are **commands of the headless server**, sent over a socket by an external client, and are not callable from a model or from the console. They are listed and described in [HeadlessServer](HeadlessServer); the vocabulary itself is declared in `gama.api/src/gama/api/utils/server/ISocketCommand.java`.
 
-```gaml
-write gama.run_tests("/workspace/Project/model.gaml");
-write gama.validate_workspace();
-write gama.validate_code("1 + 1", syntax_only: true);
-```
-
-Workspace validation and test execution can take time on large workspaces. Validation reports compilation diagnostics; it does not execute models. The interactive console itself still requires an active experiment; these actions do not turn it into a standalone platform shell.
+Similarly, the console does not become a platform shell: without an active experiment it still answers `?keyword` requests (the documentation comes from the compiler), but evaluating an expression replies that no experiment is running.

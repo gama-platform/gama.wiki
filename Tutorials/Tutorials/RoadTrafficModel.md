@@ -1,21 +1,18 @@
 # Road Traffic
 
-This tutorial has for goal to present the use of GIS data and complex geometries. In particular, this tutorial shows how to load gis data, to agentify them and to use a network of polylines to constraint the movement of agents. All the files related to this tutorial (shapefiles and models) are available in the Library models (`Tutorials`, `Road Traffic`).
+This tutorial shows how to load GIS data, turn spatial features into agents, and use a network of polylines to guide their movement. The shapefiles and models used in the tutorial are available in the model library under `Tutorials` > `Road Traffic`.
 
 If you are not familiar with agent-based models or GAMA, we advise you to have a look at the [prey-predator](PredatorPrey) model first.
 
-
 ## Model Overview
 
-The model built in this tutorial concerns the study of road traffic in a small city. Two layers of GIS data are used: a road layer (polylines) and a building layer (polygons). The building GIS data contain an attribute: the 'NATURE' of each building: a building can be either 'Residential' or 'Industrial'. In this model, people agents are moving along the road network. Each morning, they are going to an industrial building to work, and each night they are coming back home. Each time a people agent takes a road, it wears it out. More a road is worn out, more a people agent takes time to go all over it. The town council is able to repair some roads.
+The model simulates traffic in a small city using road polylines and building polygons. Each building has a `NATURE` attribute that identifies it as residential or industrial. People agents travel from residential buildings to industrial buildings in the morning and return in the evening. Each trip wears down the roads used, which affects travel time. The town council repairs roads periodically.
 
-
-![Road traffic tutorial: a screenshot of the final state of the model.](resources/images/tutorials/road_traffic.png)
-
+![The Road Traffic city display shows people agents moving among buildings and road polylines.](resources/images/tutorials/road_traffic.png)
 
 ## Step List
 
-This tutorial is composed of 7 steps corresponding to 7 models which are incremental representation of the same model, starting with the simplest model 1 and finishing with the latest one, model 7. For each step, we will present its purpose, an explicit formulation, and the corresponding GAML code.
+This tutorial has seven steps. Each model extends the previous one, from loading the GIS data to repairing roads automatically. Every step explains its purpose and model formulation, then shows the corresponding GAML code.
 
 1. [Loading of GIS data (buildings and roads)](RoadTrafficModel_step1)
 1. [Definition of people agents](RoadTrafficModel_step2)

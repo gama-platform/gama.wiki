@@ -1,6 +1,6 @@
 # Pedagogical materials
 
-This page references a some pedagogical materials, like lessons, exercises, cheat-sheet etc.
+This page collects supplementary course notes, exercise sheets and example model files. Many resources are labelled for GAMA 1.9.x or 1.8.2; their code and interface instructions may differ from GAMA 2026-11. For current workflows, start with the [tutorials](Tutorials) and the [GAML reference](GamlReference).
 
 ## Initiation to algorithms with Scratch
 A set of exercises for your first step to algorithms using the graphical tool Scratch: [PDF](resources/other/PedagogicalMaterial/InitiationtoAlgorithmicswithScratch.pdf).
@@ -9,9 +9,9 @@ A set of exercises for your first step to algorithms using the graphical tool Sc
 A summary of the organization of a GAML model, its main parts, and the main keywords, statements: [PDF](resources/other/PedagogicalMaterial/1.9.3/MementoAlgoGAMLv1.9.3.pdf).
 
 ## Class materials
-This is a set of slides used to introduce GAMA in a practical way to master students in Computer Science. (Only PDF files are provided as the sources can be very heavy. Do not hesitate to ask them if needed).
+These course slides introduce GAMA through practical exercises for graduate-level computer-science students. Only PDF files are provided.
 
-1. [Introduction to Agent-Based Modeling and simulation](resources/other/PedagogicalMaterial/1.9.0/Courses/1-Intro_ABMS.pdf)  
+1. [Introduction to Agent-Based Modeling and simulation](resources/other/PedagogicalMaterial/1.9.0/Courses/1-Intro_ABMS.pdf)
 2. [Introduction to the GAMA Platform](resources/other/PedagogicalMaterial/1.9.0/Courses/2-Intro_GAMA.pdf)
 3. [A modeling process cycle](resources/other/PedagogicalMaterial/1.9.0/Courses/3-Modeling_process.pdf)
 4. [First steps in GAMA with the Schelling model](resources/other/PedagogicalMaterial/1.9.0/Courses/4-Schelling_model.pdf)
@@ -30,14 +30,12 @@ A set of exercises going from the building of simple models (opinion diffusion) 
 * **Subject:** [PDF](resources/other/PedagogicalMaterial/1.9.0/PedagogicalMaterials-Exercices-GAMAv1.9.0.pdf)
 * **A correction:** [gaml files](resources/other/PedagogicalMaterial/1.9.0/PedagogicalMaterials-Exercices-GAMAv1.9.0.zip)
 
-
 ## Exercise (*): Firefly synchronization
 From UML diagram, implement a GAMA model simulating the synchronization of fireflies.
 
 * **Keywords:** grid, displays, plot, synchronization.
 * **Subject:** [PDF](resources/other/PedagogicalMaterial/1.9.0/Exercice-FireFly/Fireflies-Subject.pdf)
 * **A correction:** [gaml file](resources/other/PedagogicalMaterial/1.9.0/Exercice-FireFly/luciole_on_grid.gaml)
-
 
 ## Exercise (*): Firefighter model
 Implement the model given in the model description file. The guide file helps you to separate the implementation of the structure of the model, its initialization, its dynamics, and ways to visualize it.
@@ -46,7 +44,6 @@ Implement the model given in the model description file. The guide file helps yo
 * **Model description**: [PDF](resources/other/PedagogicalMaterial/1.9.0/Exercice-Firefighter/Firefighter-Model-description.pdf)
 * **Guide:** [PDF](resources/other/PedagogicalMaterial/1.9.0/Exercice-Firefighter/Firefighter-Guide.pdf)
 * **A correction:** [gaml file](resources/other/PedagogicalMaterial/1.9.0/Exercice-Firefighter/Exercice-Firefighters.zip)
-
 
 ## Exercise (**): Wolves, Goats, Cabbages model
 Implement an extended version of the Prey-Predator model. It allows you to manipulate grids and inheritance.
@@ -57,13 +54,12 @@ Implement an extended version of the Prey-Predator model. It allows you to manip
 * **A correction:** [gaml file](resources/other/PedagogicalMaterial/1.9.0/Exercice-ChouChevLoup/Exercice-ChouChevLoup.zip)
 
 ## Exercise (**): Schelling model
-Implement the segregation Schelling model on an environment (either a grid or a shafile).
+Implement the segregation Schelling model on an environment (either a grid or a shapefile).
 
 * **Keywords:** grid, GIS data, displays, plot, Graphical modeling, Schelling model.
 * **Subject:** [PDF](resources/other/PedagogicalMaterial/1.9.0/Exercice-Schelling/MISSABMS_2014-Schelling.pdf)
 * **Data file:** [Environment files](resources/other/PedagogicalMaterial/1.9.0/Exercice-Schelling/buildings.zip)
 * **A correction:** [gaml file](resources/other/PedagogicalMaterial/1.9.0/Exercice-Schelling/Exercice-Schelling.zip)
-
 
 ## Exercise (**): Traffic model
 
@@ -71,7 +67,6 @@ Implement the segregation Schelling model on an environment (either a grid or a 
 * **Subject:** [PDF](resources/other/PedagogicalMaterial/1.9.0/Exercice-Traffic/MISSABMS2014-Traffic.pdf)
 * **Data file:** [Environment files](resources/other/PedagogicalMaterial/1.9.0/Exercice-Traffic/Datafiles.zip)
 * **A correction:** [gaml file](resources/other/PedagogicalMaterial/1.9.0/Exercice-Traffic/Exercice-Traffic.zip)
-
 
 ## Exercise (***): Shortest path on a grid by distance diffusion
 

@@ -1,34 +1,34 @@
-# Launching Experiments from the User Interface
+# Launching experiments from the user interface
 
-GAMA supports multiple ways of launching experiments from within the Modeling Perspective, in editors or in the [navigator](NavigatingWorkspace).
+After a model has been validated, you can launch one of its experiments from the editor or the **Navigator** view.
 
-## From an Editor
-As already mentioned in [this page](GamlEditorGeneralities), GAML editors will provide the easiest way to launch experiments. Whenever a model that contains the definition of experiments is validated, these experiments will appear as distinct buttons, in the order in which they are defined in the file, in the header ribbon above the text. Simply clicking one of these buttons launches the corresponding experiment.
+## From the editor
 
-![Launch an experiment by clicking on green top buttons.](resources/images/runningExperiments/launch_editor_launch.png)
+Open the model in the GAML editor. Its available experiments appear in the editor toolbar as individual buttons or in a **Run Experiment...** menu. Select the experiment to launch it.
 
-For each of those launching buttons, you can see different pictograms, showing the type of experiment. [The various kinds of experiment are described in this page.](ModelOrganization#experiment-declarations)
-
-![Each experiment type is illustrated by a dedicated pictogram.](resources/images/runningExperiments/launch_editor_different_types_of_experiment.png)
+![The GAML editor shows the Basic and Interactive experiment buttons above the Boids model source.](resources/images/runningExperiments/launch_editor_current.png)
 
 ## From the Navigator
-You can also launch your experiments from the navigator, by expanding a model and double-clicking on one of the experiments available (the number of experiments for each model is visible also in the navigator). As for the editor, the various types of experimentations are differentiated by a pictogram.
 
-![Experiments can be also be launched directly from the Navigator.](resources/images/runningExperiments/launch_navigator_launch.png)
+In the **Navigator** view, expand a project and model to see its experiment entries. Double-click an entry labelled **Experiment <name> | Double-click to run** to launch that experiment.
 
-## Running Experiments Automatically
-Once an experiment has been launched (unless it is run in [headless](RunningHeadless) mode, of course), it normally displays its views and waits from an input from the user, usually a click on the "Run" or "Step" buttons (see [here](MenusAndCommands)).
+![An experiment entry appears below its model in the Navigator and can be double-clicked to run.](resources/images/runningExperiments/launch_navigator_current.png)
 
-It is, however, possible to make experiments run directly once launched, without requiring any intervention from the user.  To activate this feature, [open the preferences of GAMA](Preferences). In the "Execution" tab, simply check "Auto-run experiments when they are launched" (which is unchecked by default) and hit "Save" to dismiss the dialog. Next time you will launch an experiment, it will run automatically (this option also applies to experiments launched from the command line).
 
-![Preferences to activate the auto-run of experiments.](resources/images/runningExperiments/launch_prefs_auto_run.png)
+## Run an experiment automatically
 
-When the autorun is set in the Preferences, all the experiments in the workspace will be in autorun mode. If you want to activate this option only for a single experiment, it can be done programmatically by adding the `autorun:` to the `experiment` statement [as detailed in this page](DefiningGUIExperiment). 
+To make one experiment start automatically when it is launched, add the `autorun` facet to its declaration:
 
-## Running Several Simulations
+```gaml
+experiment example mode: gui autorun: true {
+    output {}
+}
+```
 
-It is possible in GAMA to run several simulations (multi-simulation feature). Each simulation will be launched with the same seed (which means that if the parameters are the same, then the result will be exactly the same). All those simulations are synchronized in the same cycle.
+See [Defining GUI experiments](DefiningGUIExperiment) for experiment declarations.
 
-To run several simulations, you have to [write it directly in your model](RunSeveralSimulations).
+## Run several simulations
 
-![Several simulations of the same model can be launched together (with a plot comparing the performance in each of them).](resources/images/runningExperiments/launch_run_several_simulations.png)
+To run several simulations of the same model under one experiment, define the additional simulations in GAML. See [Run several simulations](RunSeveralSimulations) for an example.
+
+![Three Ant Foraging simulations and their Food Gathered comparison chart in the GAMA experiment window.](resources/images/runningExperiments/launch_run_several_simulations_current.png)

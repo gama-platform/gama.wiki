@@ -3,38 +3,38 @@
 # Defining Parameters
 [//]: # (keyword|concept_gui)
 
-When playing a simulation, you have the possibility to define input parameters, in order to change them and replay the simulation. Defining parameters allows to make the value of a global variable definable by the user through the user graphic interface.
+An experiment can expose selected global variables as input parameters. In a GUI experiment, users can set these values before starting or restarting a simulation. In a batch experiment, the same declarations define values or ranges to explore.
 
 ## Defining parameters
 
-You need to define your parameter within the experiment using the `parameter` statement. First, specify the name of your parameter, then indicate the name of the global variable using the `var` facet.
+Declare a parameter with the `parameter` statement inside an experiment. Give it a label and use `var:` to refer to a variable declared in `global`.
 
 ```
 global {
     int my_integer_global_value <- 5;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "My integer global value" var:my_integer_global_value;
 }
 ```
-When launching your experiment, the parameter will appear in your "Parameters" panel, with the name you chose for the `parameter` facet.
+In a GUI experiment, the parameter is presented in the experiment interface with the label declared in the statement.
 
-NB: This variable has to be initialized with a value. If you do not want to initialize your value in the `global` block, you can initialize the value directly in the `parameter` statement, using the facet `init` or `<-`.
+The variable needs an initial value. Set it in the `global` declaration, or provide it in the parameter declaration with `init:` or `<-`.
 
 ```
 global {
     int my_integer_global_value;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "My integer global value" var: my_integer_global_value init: 5;
 }
 ```
 
 ## Additional facets
 
-You can use some facets to arrange your parameters. For example, you can categorize your parameters under a label, using the facet `category`:
+Use `category:` to group related parameters in the experiment interface:
 
 ```
 global {
@@ -43,16 +43,16 @@ global {
     int attr_3 <- 5 ;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "attr 1" category: "Category 1" var: attr_1 <- 5;
     parameter "attr 2" category: "Category 1" var: attr_2 <- 5;
     parameter "attr 3" category: "Category 2" var: attr_3 init: 5;
 }
 ```
 
-![The Parameter view with several categories.](resources/images/definingGUIExperiment/parameters_3_category.png)
+![The Parameters view groups the three declared parameters under Category 1 and Category 2](resources/images/definingGUIExperiment/parameters_categories_current.png)
 
-You also can add some facets such as `min`, `max`, `step` or `among` to improve the declaration of the parameter (and define the possible values the parameter can take). 
+Use `among:` to list the accepted values, or use `min:`, `max:` and `step:` to define a numeric range for the parameter.
 
 ```
 global {
@@ -61,7 +61,7 @@ global {
     int integer_variable <- 5;
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     parameter "fruit" category:"food" var: fruit <- "none" among:["none","apple","banana"] ;
     parameter "vegetable" category:"food" var: vegetable <- "none" among:["none","cabbage","carrot"];
     parameter "integer variable" category:"other"var: integer_variable <- 5 min:0 max:100 step:5;
@@ -69,9 +69,9 @@ experiment MyExperiment type: gui {
 
 ```
 
-We can notice that the parameters will not appear graphically in the same way if they are defined with a set of possible values (with `among`) or with a range of possible values (defined by a `min`, `max` and a `step`).
+The interface control depends on the declared values: a finite `among:` list offers choices, while numeric bounds and a step define a range.
 
-The definition of the initial value and of the possible values can be set in the `global` or in the `experiment` depending on the aim of this limitation: for example if a variable has a maximum value set to 1 in the global, this limitation can be used in the model in order that the variable value does not exceed this value. If the maximum boundary is set in the experiment, some executions of the model can be done without it...
+Parameter facets define the values offered by that experiment. If a constraint must always hold in the model, enforce it in the model logic as well; a parameter range alone does not impose a general rule on every use of the variable.
 
 ![Parameter View with parameters defined with possible values.](resources/images/definingGUIExperiment/parameters_possible_values.png)
 

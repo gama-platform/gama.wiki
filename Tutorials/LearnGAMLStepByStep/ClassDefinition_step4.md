@@ -1,8 +1,10 @@
 # Virtual Classes
 
+Open the complete class example from the model library: [Classes - 04 - Virtual Classes](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2004%20-%20Virtual%20Classes.gaml).
+
 ## What Is a Virtual Class?
 
-A virtual class cannot be instantiated directly. It acts as a contract — every concrete subclass must implement all declared virtual actions.
+A virtual class cannot be instantiated directly. It acts as a contract - every concrete subclass must implement all declared virtual actions.
 
 ```
 class sensor virtual: true {
@@ -25,7 +27,7 @@ class sensor virtual: true {
 ```
 
 The `sensor` class:
-- Cannot be instantiated: `sensor s <- sensor()` yields nil (`s` is nil).
+- Cannot be instantiated. Calling its constructor, such as `sensor()`, raises a runtime error.
 - Acts as a contract: every subclass must implement `read()` and `unit()`.
 - Provides a concrete `formatted_reading()` that calls the virtual actions polymorphically.
 
@@ -89,12 +91,12 @@ class calibrated_sensor virtual: true parent: sensor {
 	
 	float calibration_offset <- 0.0;
 	
-	// Implements unit() from sensor — concrete
+	// Implements unit() from sensor - concrete
 	string unit() {
 		return "raw";
 	}
 	
-	// read() is still virtual here — calibrated_sensor is itself abstract
+	// read() is still virtual here - calibrated_sensor is itself abstract
 	// You cannot instantiate this class
 }
 
@@ -114,13 +116,57 @@ class light_sensor parent: calibrated_sensor {
 }
 ```
 
-Hierarchy:
-```
-sensor (abstract)
-├── thermometer (concrete)
-├── barometer (concrete)
-└── calibrated_sensor (abstract — still needs read())
-    └── light_sensor (concrete — implements read + overrides unit)
+The class hierarchy shows the abstract sensor contract and its concrete implementations:
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
+flowchart TB
+  sensor["sensor (abstract)"]
+  thermometer["thermometer (concrete)"]
+  barometer["barometer (concrete)"]
+  calibrated["calibrated_sensor<br/>(abstract)"]
+  light["light_sensor<br/>(concrete)"]
+  sensor --> thermometer
+  sensor --> barometer
+  sensor --> calibrated
+  calibrated --> light
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class thermometer,barometer,light result
 ```
 
 ## Polymorphism with Abstract Types
@@ -163,22 +209,27 @@ loop s over: sensors {
 ## Type Checking with `is`
 
 ```
+thermometer t1 <- thermometer();
+light_sensor l1 <- light_sensor();
+
 if t1 is sensor {
-	// OK — thermometer is a sensor
+	// OK - thermometer is a sensor
 }
 
 if l1 is calibrated_sensor {
-	// OK — light_sensor extends calibrated_sensor which extends sensor
+	// OK - light_sensor extends calibrated_sensor which extends sensor
 }
 
 if t1 is barometer {
-	// false — thermometer and barometer are siblings
+	// false - thermometer and barometer are siblings
 }
 ```
 
 ## Example: Full Model
 
 ```
+model VirtualClasses
+
 class sensor virtual: true {
 	string id <- "sensor";
 	bool active <- true;
@@ -234,7 +285,7 @@ global {
 	}
 }
 
-experiment Virtual_Classes title: "Virtual Classes" type: gui {}
+experiment Virtual_Classes title: "Virtual Classes" mode: gui {}
 ```
 
 ## Key Takeaways

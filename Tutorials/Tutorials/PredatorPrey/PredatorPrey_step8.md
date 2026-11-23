@@ -1,101 +1,52 @@
-# 8. Complex Behavior
-This eighth step illustrates how to define more complex actions, how to use conditional statements and iterator operators over containers.
+# 8. Choose cells using local conditions
 
+This step replaces random movement with a `choose_cell()` method. Prey select a neighboring cell with the most food. Predators select a neighboring cell containing prey when possible, otherwise they choose a neighboring cell at random.
 
-## Formulation
+## Define the method in the parent species
 
-* Definition of more complex behaviors for prey and predator agents:
-  * The preys agents are moving to the cell containing the highest quantity of food.
-  * The predator agents are moving if possible to a cell that contains preys, otherwise to a random cell.
+The parent species calls `choose_cell()` from its movement reflex and returns `nil` by default. Child species provide their own selection rule.
 
-
-
-## Model Definition
-
-### parent species
-We modify the `basic_move` reflex of the `generic_species` in order to give the `prey` and `predator` more complex behaviors: instead of choosing a random vegetation cell in the neighborhood, the agents will choose a vegetation cell (still in the neighborhood) thanks to a **`choose_cell`** action. This action will return an empty (`nil`) value in the parent species and will be specialized for each species. 
-
-```
+```gaml
 species generic_species {
-    ...
-    reflex basic_move {
-	my_cell <- choose_cell();
-	location <- my_cell.location; 
-    } 
-	
-    vegetation_cell choose_cell {
-	return nil;
-    }
-    ...
+	vegetation_cell my_cell <- one_of(vegetation_cell);
+
+	reflex basic_move {
+		my_cell <- choose_cell();
+		location <- my_cell.location;
+	}
+
+	vegetation_cell choose_cell() {
+		return nil;
+	}
 }
 ```
 
-### prey species
-We specialize the **`choose_cell`** action for the `prey` species: the agent will choose the vegetation cell of the neighborhood (list `my_cell.neighbors2`) that maximizes the quantity of food.
+## Select the prey's feeding cell
 
-Note that GAMA offers numerous operators to manipulate lists and containers:
+`with_max_of` returns the neighboring cell with the greatest `food` value.
 
-* Unary operators: `min`, `max`, `sum`...
-* Binary operators:
-  * `where`: returns a sub-list where all the elements verify the condition defined in the right operand.
-  * `first_with`: returns the first element of the list that verifies the condition defined in the right operand.
-  * ...
-  
-In the case of binary operators, each element (of the first operand list) can be accessed with the pseudo-variable **`each`**.
-
-Thus the `choose_cell` action of the `prey` species is defined by:
-```
+```gaml
 species prey parent: generic_species {
-    ...  
-    vegetation_cell choose_cell {
-        return (my_cell.neighbors2) with_max_of (each.food);
-    }
-    ...
+	vegetation_cell choose_cell() {
+		return (my_cell.neighbors2) with_max_of (each.food);
+	}
 }
 ```
 
-### predator species
-We specialize the **`choose_cell`** species for the `predator` species: the agent will choose, if possible, a vegetation cell of the neighborhood (list `my_cell.neighbors2`) that contains at least a `prey` agent; otherwise it will choose a random cell.
+## Select a cell containing prey
 
-We use for this action the **`first_with`** operator on the list of neighbor vegetation cells (`my_cell.neighbors2`) with the following condition: the list of `prey` agents contained in the cell is not empty. Note that we use the **`shuffle`** operator to randomize the order of the list of the neighbor cells.
+The predator shuffles its neighboring cells, then chooses the first one that contains prey. If there is no such cell, it chooses any neighboring cell.
 
-If all the neighbor cells are empty, then the agent chooses a random cell in the neighborhood (`one_of (my_cell.neighbors2)`).
-
-GAMA contains statements that allow executing blocks depending on some conditions:
-```
-if condition1 {...} 
-else if condition2{...} 
-... 
-else {...} 
-```
-
-This statement means that if condition1 = true then the first block is executed; otherwise, if condition2 = true, then it is the second block, etc. When no conditions are satisfied and an else block is defined (it is optional), this latter is executed.
-
-We then write the `choose_cell` action as follows:
-```
+```gaml
 species predator parent: generic_species {
-    ...
-    vegetation_cell choose_cell {
-        vegetation_cell my_cell_tmp <- shuffle(my_cell.neighbors2) first_with (!(empty (prey inside (each))));
-	if my_cell_tmp != nil {
-	    return my_cell_tmp;
-	} else {
-	    return one_of (my_cell.neighbors2);
-	} 
-    }
-    ...
+	vegetation_cell choose_cell() {
+		vegetation_cell my_cell_tmp <- shuffle(my_cell.neighbors2) first_with (!(empty(prey inside (each))));
+		if (my_cell_tmp != nil) {
+			return my_cell_tmp;
+		}
+		return one_of(my_cell.neighbors2);
+	}
 }
 ```
 
-Note there is ternary operator allowing to directly use a conditioned structure to evaluate a variable:
-```
-condition ? value1 : value2
-```
-if condition is true, then returns value1; otherwise, returns value2.
-
-
-## Complete Model
-
-```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Predator%20Prey/models/Model%2008.gaml
-```
+The [complete Predator–Prey model 8](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey%20Tutorial/models/Model%2008.gaml) contains these methods with the inherited energy, feeding and display behavior.

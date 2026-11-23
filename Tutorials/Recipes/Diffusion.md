@@ -1,38 +1,37 @@
 # Implementing diffusion
 
-GAMA provides you the possibility to represent and simulate the diffusion of a variable through a grid topology. 
+GAMA can simulate a variable diffusing through a grid topology or field.
 
 ## Diffuse statement
 
-The statement to use for the diffusion is `diffuse`. It has to be used in a `grid` species. The `diffuse` uses the following facets:
+The `diffuse` statement applies a named variable across a diffusion target. Write the variable name immediately after `diffuse`; the required `on:` facet identifies the grid population, field or selected grid agents to use as diffusion sources. The statement can be placed in a behavior such as a reflex in `global`; it does not have to be declared inside a `grid` species. Declare the diffused variable on the grid agents when the target is a grid.
 
-* **`var`** (an identifier), (omissible) : the variable to be diffused  
-* **`on`** (any type in [container, species]): the list of agents (in general cells of a grid), on which the diffusion will occur
-* `avoid_mask` (boolean): if true, the value will not be diffused in the masked cells, but will be restituted to the neighboring cells, multiplied by the variation value (no signal loss). If false, the value will be diffused in the masked cells, but masked cells won't diffuse the value afterward (loss of signal). (default value : false)
-* `cycle_length` (int): the number of diffusion operation applied in one simulation step
-* `mask` (matrix): a matrix masking the diffusion (matrix created from an image for example). The cells corresponding to the values smaller than "-1" in the mask matrix will not diffuse, and the other will diffuse.
-* `matrix` (matrix): the diffusion matrix ("kernel" or "filter" in image processing). Can have any size, as long as dimensions are odd values.
-* `method` (an identifier), takes values in: {convolution, dot_product}: the diffusion method
-* `min` (float): if a value is smaller than this value, it will not be diffused. By default, this value is equal to 0.0. This value cannot be smaller than 0.
-* `propagation` (a label), takes values in {diffusion, gradient} represents both the way the signal is propagated and the way to treat multiple propagations of the same signal occurring at once from different places. If propagation equals 'diffusion', the intensity of a signal is shared between its neighbors with respect to 'proportion', 'variation' and the number of neighbors of the environment places (4, 6 or 8). I.e., for a given signal S propagated from place P, the value transmitted to its N neighbors is S' = (S / N / proportion) - variation. The intensity of S is then diminished by S `*` proportion on P. In diffusion, the different signals of the same name see their intensities added to each other on each place. If propagation equals 'gradient', the original intensity is not modified, and each neighbor receives the intensity: S / proportion - variation. If multiple propagations occur at once, only the maximum intensity is kept on each place. If 'propagation' is not defined, it is assumed that it is equal to 'diffusion'.
-* `proportion` (float): a diffusion rate
-* `radius` (int): a diffusion radius (in number of cells from the center)
-* `variation` (float): an absolute value to decrease at each neighbor 
+The variable name is written after `diffuse`, not as a `var:` facet. The statement uses these facets:
 
-To write a diffusion, you first have to declare a grid and declare a special attribute for the diffusion. You will then have to write the `diffuse` statement in another scope (such as the `global` scope for instance), which will permit the values to be diffused at each step. There, you will specify which variable you want to diffuse (through the **`var`** facet), on which species or list of agents you want the diffusion (through the **`on`** facet), and how you want this value to be diffused (through all the other facets, we will see how it works [with matrix](#diffusion-with-matrix) and [with special parameters](#diffusion-with-parameters) just after).
+* `on` (species, field or list of grid agents): the target. A list selects the grid agents whose values contribute as sources; it does not by itself limit the destination cells.
+* `matrix` (matrix): an explicit diffusion kernel. Its row and column counts must be odd.
+* `method` (identifier): `convolution` (default) or `dot_product`.
+* `min` (float, default `0.0`): the minimum input value considered by the diffusion; it cannot be negative.
+* `mask` (matrix): values below `-1` exclude the corresponding cells as sources; other values leave them eligible.
+* `avoid_mask` (boolean, default `false`): when true, contributions directed to masked cells are redistributed among eligible neighboring cells. With the default false, a masked cell can receive a value but does not propagate it onward.
+* `propagation` (label): `diffusion` (default) adds contributions that meet at a cell; `gradient` keeps the maximum contribution and does not reduce the source value.
+* `proportion` (float), `radius` (int) and `variation` (float): parameters used to build the kernel when `matrix` is omitted. They cannot be combined with `matrix`.
+* `cycle_length` (int, default `1`): repeats the kernel computation within one simulation step.
 
-Here is the template of code we will use for the next following part of this page:
+The sections below cover [matrix-based diffusion](#diffusion-with-matrix) and [parameter-based diffusion](#diffusion-with-parameters).
+
+This complete model is used in the examples below:
 
 ```
 global {
-    int size <- 64; // the size has to be a power of 2.
+    int size <- 64;
     cells selected_cells;
 
-    // Initialize the emitter cell as the cell at the center of the word
+    // Select the cell at the world location.
     init {
 	selected_cells <- location as cells;
     }
-    // Affecting "1" to each step
+    // Set the selected cell's value before each diffusion step.
     reflex new_Value {
 	ask(selected_cells){
 	    phero <- 1.0;
@@ -40,9 +39,7 @@ global {
     }
 
     reflex diff {
-	// Declare a diffusion on the grid "cells" and on "quick_cells". 
-        // The diffusion declared on "quick_cells" will make 10 computations at each step to accelerate the process. 
-	// The value of the diffusion will be store in the new variable "phero" of the cell.
+	// Apply the diffusion kernel to the variable "phero" on the grid "cells".
 	diffuse phero on: cells /*HERE WRITE DOWN THE DIFFUSION PROPERTIES*/;			
     }
 }
@@ -54,9 +51,9 @@ grid cells height: size width: size {
     rgb color <- hsb(phero,1.0,1.0) update: hsb(phero,1.0,1.0);
 }
 
-experiment diffusion type: gui {
+experiment diffusion mode: gui {
     output {
-	display a type: 3d {
+	display a renderer: 3d {
 	    // Display the grid with elevation
 	    grid cells elevation: phero * 10 triangulation: true;
 	}
@@ -64,7 +61,7 @@ experiment diffusion type: gui {
 }
 ```
 
-This model will simulate a diffusion through a grid at each step, affecting 1 to the center cell diffusing variable value. The diffusion will be seen during the simulation through a color code, and through the elevation of the cell.
+This model sets the selected cell's variable to 1 before each diffusion step, then diffuses values across the grid. The display uses color and elevation to show the result.
 
 ## Diffusion with matrix
 
@@ -85,15 +82,15 @@ In the `diffuse` statement, you then have to specify the matrix of diffusion you
 diffuse phero on: cells matrix:mat_diff;
 ```
 
-Using the facet `propagation`, you can specify if you want the value to be propagated as a _diffusion_ or as a _gradient_.
+An explicit `matrix` uses diffusion propagation, which combines contributions from multiple source cells. The `propagation` facet applies to parameter-based diffusion and cannot be combined with `matrix`; use `propagation: gradient` there to keep the strongest contribution at each cell.
 
 ### Diffusion matrix
 
 A _diffusion_ (the default value of the facet `propagation`) will spread the values to the neighbors' cells according to the diffusion matrix, and all those values will be added together, as it is the case in the following example:
 
-![Illustration of the computation under a diffusion propagation.](resources/images/recipes/diffusion_computation.png)
+![The uniform 3-by-3 diffusion kernel and the initial grid values after one and two propagation steps.](resources/images/recipes/diffusion_computation.svg)
 
-Note that the sum of all the values diffused at the next step is equal to the sum of the values that will be diffused multiply by the sum of the values of the diffusion matrix. That means that if the sum of the values of your diffusion matrix is larger than 1, the values will increase exponentially at each step. The sum of the value of a diffusion matrix is usually equal to 1.
+Away from grid edges (or with a torus), and without masks or a `min` threshold, the sum after one step is the input sum multiplied by the sum of the matrix weights. If the matrix weights sum to more than 1, values can grow over successive steps; a matrix whose weights sum to 1 preserves the total under these conditions.
 
 Here are some matrix examples you can use, played with the template model:
 
@@ -101,19 +98,19 @@ Here are some matrix examples you can use, played with the template model:
 
 ![Examples of anisotropic diffusions (with and with torus environment).](resources/images/recipes/anisotropic_diffusion.png)
 
-### Gradient matrix
+### Gradient propagation
 
-A `gradient` (use facet : `propagation:gradient`) is another type of propagation. This time, only the larger value diffused will be chosen as the new one.
+For parameter-based diffusion, set `propagation: gradient` to keep the strongest contribution at each cell instead of adding contributions together. This mode uses `proportion`, `radius` and `variation` to build the propagation kernel; it does not use an explicit `matrix`.
 
-![Illustration of the computation under a gradient propagation.](resources/images/recipes/gradient_computation.png)
+![The default parameter-based gradient kernel and the initial grid values after one and two propagation steps.](resources/images/recipes/gradient_computation.svg)
 
-Note that unlike the _diffusion_ propagation, the sum of your matrix can be greater than 1 (and it is the case, most often !).
+Because overlapping contributions use the maximum instead of addition, the sum of the kernel weights does not determine the resulting total in gradient propagation.
 
-Here are some matrix examples with gradient propagation:
+Here are examples of gradient propagation:
 
 ![Examples of gradient diffusions with one and several sources.](resources/images/recipes/uniform_gradient.png)
 
-![Examples of irregular gradient diffusions.](resources/images/recipes/irregular_gradient.png)
+![Examples of irregular gradient propagation.](resources/images/recipes/irregular_gradient.png)
 
 ### Compute multiple propagations at the same step
 
@@ -132,6 +129,7 @@ matrix<float> mat_diff <- matrix([
 		[1/81,2/81,3/81,2/81,1/81]]);
 reflex diff {
     diffuse phero on: cells matrix:mat_diff;
+}
 ```
 and
 ```
@@ -141,45 +139,32 @@ matrix<float> mat_diff <- matrix([
 		[1/9,1/9,1/9]]);
 reflex diff {
     diffuse phero on: cells matrix:mat_diff cycle_length:2;
+}
 ```
 
-### Executing several diffusion matrix
+### Combining diffusion effects
 
-If you execute several times the statement `diffuse` with different matrix on the same variable, their values will be added (and centered if their dimensions are not equal).
-
-Thus, the following 3 matrices will be combined to create one unique matrix:
-
-![Example of matrix combinations.](resources/images/recipes/addition_matrix.png)
+When a specific combined distribution is needed, add the weights in one explicit matrix and use it in a single `diffuse` statement. This makes the kernel's coefficients and orientation clear.
 
 ## Diffusion with parameters
 
-Sometimes writing diffusion matrix is not exactly what you want, and you may prefer to just give some parameters to compute the correct diffusion matrix. You can use the following facets in order to do that: `propagation`, `variation` and `radius`.
+Sometimes writing an explicit matrix is not convenient. You can instead configure the generated kernel with `proportion`, `radius`, `variation` and `propagation`.
 
-Depending on which `propagation` you choose, and how many neighbors your grid has, the propagation matrix will be computed differently. The propagation matrix will have the size: range*2+1.
-
-Let's note **P** for the propagation value, **V** for the variation, **R** for the range and **N** for the number of neighbors.
+The grid neighborhood and selected propagation mode determine how the kernel weights are computed. A radius of `R` produces a kernel with `2*R+1` rows and columns.
 
 * **With diffusion propagation**
 
-For diffusion propagation, we compute following the following steps:
-
-(1) We determine the "minimale" matrix according to N (if N = 8, the matrix will be `[[P/9,P/9,P/9][P/9,1/9,P/9][P/9,P/9,P/9]]`. if N = 4, the matrix will be `[[0,P/5,0][P/5,1/5,P/5][0,P/5,0]]`).
-
-(2) If R != 1, we propagate the matrix R times to obtain a `[2*R+1][2*R+1]` matrix (same computation as for `cycle_length`).
-
-(3) If V != 0, we substract each value by V*DistanceFromCenter (DistanceFromCenter depends on N).
-
-Ex with the default values (P=1, R=1, V=0, N=8):
+For `propagation: diffusion`, the generated kernel depends on the grid neighborhood. With an eight-neighbor grid, the center weight is `1/9` and each surrounding weight is `proportion/9`. With a four-neighbor grid, the center and four orthogonal weights are `proportion/5`; diagonal weights are zero. A radius greater than one builds a wider kernel by repeatedly combining this base kernel. A positive `variation` is subtracted according to each cell's distance from the center.
 
 * **With gradient propagation**
 
-The value of each cell will be equal to **P/POW(N,DistanceFromCenter)-DistanceFromCenter*V**. (DistanceFromCenter depends on N).
+For `propagation: gradient`, the generated value at distance `d` from the center is `proportion / N^d - d * variation`, where `N` is the grid's neighbor count. Distance uses the maximum coordinate offset for an eight-neighbor grid and the sum of coordinate offsets for a four-neighbor grid. Negative weights are set to zero. Overlapping propagations keep the maximum contribution, and the source value is not reduced.
 
-Ex with R=2, other parameters default values (R=2, P=1, V=0, N=8):
+For example, with `radius: 2`, `proportion: 1`, `variation: 0` and an eight-neighbor grid:
 
 ![resources/images/recipes/gradient_computation_from_parameters.png](resources/images/recipes/gradient_computation_from_parameters.png)
 
-Note that if you declared a diffusion matrix, you cannot use those 3 facets (it will raise a warning). Note also that if you use parameters, you will only have a uniform matrix.
+Do not combine an explicit `matrix` with `proportion`, `radius`, `variation` or `propagation`; the validator reports these combinations as errors. Parameter-based diffusion generates an isotropic kernel aligned with the grid neighborhood. `cycle_length` can also be used with an explicit matrix; it repeats the kernel composition for additional cycles.
 
 ## Computation methods
 
@@ -230,7 +215,7 @@ A simple way to use mask is by loading an image :
 
 ![Use of a mask to constrain the diffusion.](resources/images/recipes/simple_mask.png)
 
-Note that when you use the `on` facet for the `diffuse` statement, you can choose only some cells, and not every cell. In fact, when you restrain the values to be diffuse, it is exactly the same process as if you were defining a mask.
+When `on:` receives a list of grid agents, only those cells contribute source values. This is similar to a source mask: it does not restrict which unmasked cells can receive the diffusion.
 
 ![Constraint on the diffusion using filtering on cells.](resources/images/recipes/mask_with_on_facet.png)
 
@@ -242,7 +227,7 @@ Masks can be used to simulate a lot of environments. Here are some ideas for you
 
 #### Wall blocking the diffusion
 
-If you want to simulate a wall blocking a uniform diffusion, you can declare a second diffusion matrix that will be applied only on the cells where your wall will be. This diffusion matrix will "push" the values outside from himself, but conserving the values (the sum of the values of the diffusion still have to be equal to 1) :
+To direct values away from a wall, this example uses a second kernel on wall cells. Its non-zero weights point toward the open side. The weights shown sum to `8/9`, so this particular kernel does not conserve the total value; a mass-preserving kernel must sum to `1`.
 
 ```
 matrix<float> mat_diff <- matrix([
@@ -261,13 +246,13 @@ reflex diff {
 }
 ```
 
-![Diffusion limited by a wall, using a mask.](resources/images/recipes/wall_simulation.png)
+![Diffusion near a wall using separate kernels for wall and non-wall cells.](resources/images/recipes/wall_simulation.png)
 
-Note that almost the same result can be obtained by using the facet `avoid_mask`: the value of all masked cells will remain at 0, and the value which was supposed to be affected to the masked cell will be distributed to the neighboring cells. Notice that the results can be slightly different if you are using the `convolution` or the `dot_product` method: the algorithm of redistribution of the value to the neighboring cells is a bit different. We advise you to use the `dot_product` with the `avoid_mask` facet, the results are more accurate.
+The `avoid_mask` facet offers another way to handle masked destinations: contributions that would enter masked cells are redistributed among eligible cells, while existing values in masked cells remain unchanged. The `convolution` and `dot_product` methods can differ in this redistribution, so choose the method for the behavior required by the model.
 
 #### Wind pushing the diffusion
 
-Let's simulate a uniform diffusion that is pushed by a wind from "north" everywhere in the grid. A wind from "west" as blowing at the top side of the grid. We will here have to build 2 matrices: one for the uniform diffusion, one for the "north" wind and one for the "west" wind. The sum of the values for the 2 matrices meant to simulate the wind will be equal to 0 (as it will be added to the diffusion matrix).
+This example combines a uniform diffusion with two wind adjustments. It defines three matrices: the uniform diffusion matrix and one matrix for each wind adjustment. Each wind matrix sums to zero, so adding it changes the distribution of weights without changing their total.
 
 ```
 matrix<float> mat_diff <- matrix([
@@ -292,7 +277,7 @@ reflex diff {
 }
 ```
 
-![Diffusion impacted with a wind.](resources/images/recipes/diffusion_with_wind.png)
+![The 2D grid shows the concentration peak and its elongated plume after applying the wind-adjusted diffusion matrices.](resources/images/recipes/diffusion_with_wind.png)
 
 #### Endless world
 
@@ -300,7 +285,7 @@ Note that when your world is not a torus, it has the same effect as a _mask_, si
 
 ![Comparison of diffusion with and without torus environment.](resources/images/recipes/uniform_diffusion_near_edge.png)
 
-You can "fake" the fact that your world is endless by adding a different diffusion for the cells with `grid_x=0` to have almost the same result :
+You can approximate the edge behavior by applying a different diffusion to cells with `grid_y = 0`:
 
 ![Attempt to fake torus environment with different matrices.](resources/images/recipes/uniform_diffusion_near_edge_with_mask.png)
 
@@ -321,40 +306,6 @@ reflex diff {
 }
 ```
 
-## Pseudo-code
+## When diffusion takes effect
 
-_This section is more for a better understanding of the source code._
-
-Here is the pseudo-code for the computation of diffusion :
-
-1) : Execute the statement `diffuse`, store the diffusions in a map (from class _DiffusionStatement_ to class _GridDiffuser_) :
-
-```
-- Get all the facet values
-- Compute the "real" mask, from the facet "mask:" and the facet "on:".
-  - If no value for "mask:" and "on:" all the grid, the mask is equal to null.
-- Compute the matrix of diffusion
-  - If no value for "matrix:", compute with "nb_neighbors", "is_gradient", "proportion", "propagation", "variation", "range".
-  - Then, compute the matrix of diffusion with "cycle_length".
-- Store the diffusion properties in a map
-  - Map : ["method_diffu", "is_gradient", "matrix", "mask", "min_value"] is value, ["var_diffu", "grid_name"] is key.
-  - If the key exists in the map, try to "mix" the diffusions
-    - If "method_diffu", "mask" and "is_gradient" equal for the 2 diffusions, mix the diffusion matrix.
-```
-
-2) : At the end of the step, execute the diffusions (class _GridDiffuser_) :
-
-```
-- For each key of the map,
-  - Load the couple "var_diffu" / "grid_name"
-  - Build the "output" and "input" array with the dimension of the grid. 
-  - Initialize the "output" array with -Double.MAX_VALUE.
-  - For each value of the map for that key,
-    - Load all the properties : "method_diffu", "is_gradient", "matrix", "mask", "min_value"
-    - Compute :
-      - If the cell is not masked, if the value of input is > min_value, diffuse to the neighbors.
-        - If the value of the cell is equal to -Double.MAX_VALUE, remplace it by input[idx] * matDiffu[i][j].
-        - Else, do the computation (gradient or diffusion).
-    - Finish the diffusion :
-      - If output[idx] > -Double.MAX_VALUE, write the new value in the cell.
-```
+GAMA applies registered `diffuse` operations at the end of the simulation cycle. Regular behaviors can update the source variable during the cycle; the diffusion then uses those values and updates the target before the next cycle. `cycle_length` repeats the kernel within that end-of-cycle operation.

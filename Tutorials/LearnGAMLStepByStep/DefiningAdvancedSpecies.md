@@ -1,5 +1,5 @@
 # Defining advanced species
 
-In the previous chapter, we saw how to declare and manipulate [**regular species**](RegularSpecies) and the [**global species**](GlobalSpecies) (as a reminder, the instance of the **global species** is the **world agent**). 
+The previous chapter introduced [regular species](RegularSpecies) and the [global species](GlobalSpecies), whose instance is the world agent.
 
-We will now see that GAMA provides you the possibility to declare some special species, such as [**grids**](GridSpecies) or [**graphs**](GraphSpecies), with their own built-in attributes and their own built-in actions. We will also see how to declare [**mirror species**](MirrorSpecies), which is a "copy" of a regular species, in order to give it an other representation. Finally, we will learn how to represent several agents through one unique agent, with [**multi-level architecture**](MultiLevelArchitecture).
+This section covers [grid](GridSpecies) and [graph](GraphSpecies) species, [mirror species](MirrorSpecies) that track another population, and [multi-level models](MultiLevelArchitecture) with nested agent populations.

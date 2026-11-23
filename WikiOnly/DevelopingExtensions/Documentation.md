@@ -1,22 +1,53 @@
 # Generation of the documentation
 
-The GAMA documentation is made of the pages of the [GAMA wiki](https://github.com/gama-platform/gama.wiki),
-which are also published on the [GAMA website](https://gama-platform.org/wiki/Home). Most pages are written
-by hand, but the **GAML reference** (operators, statements, skills, architectures, built-in species,
-constants and units, index of keywords, extensions) is generated from the Java sources and their
-annotations. This page explains how this generation works, and how to document Java code so that it
-appears correctly in the reference.
+The GAMA documentation is made of the pages of the [GAMA wiki](https://gama-platform.org/wiki/Home), which are also published on the [GAMA website](https://gama-platform.org/wiki/Home). Most pages are written by hand, but the **GAML reference** (operators, statements, skills, architectures, built-in species, constants and units, index of keywords, extensions) is generated from the Java sources and their annotations. This page explains how this generation works, and how to document Java code so that it appears correctly in the reference.
 
 ## Overview
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 220
+    nodeSpacing: 22
+    rankSpacing: 28
+    padding: 10
+    diagramPadding: 8
+  look: classic
+  fontFamily: "system-ui, sans-serif"
+  theme: base
+  themeVariables:
+    fontFamily: "system-ui, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#dbeafe"
+    primaryTextColor: "#172b4d"
+    primaryBorderColor: "#2563a6"
+    lineColor: "#526780"
+    secondaryColor: "#dcfce7"
+    secondaryTextColor: "#14532d"
+    secondaryBorderColor: "#39805a"
+    tertiaryColor: "#fff1cc"
+    tertiaryTextColor: "#713f12"
+    tertiaryBorderColor: "#a66b16"
+    clusterBkg: "#f1f5f9"
+    clusterBorder: "#94a3b8"
+    edgeLabelBackground: "#ffffff"
+    actorBkg: "#dbeafe"
+    actorBorder: "#2563a6"
+    actorTextColor: "#172b4d"
+    actorLineColor: "#94a3b8"
+    signalColor: "#526780"
+    signalTextColor: "#172b4d"
+    activationBkgColor: "#dcfce7"
+    activationBorderColor: "#39805a"
+---
 flowchart TD
-    J["Java sources + annotations<br/>(@operator, @symbol, @skill, @doc, @example, @test...)"]
+    J["Java sources + annotations"]
     P["gama.processor<br/>(annotation processor, at compile time)"]
     X["docGAMA.xml per plugin<br/>gaml/ (Eclipse) or target/ (Maven)"]
     T["Generated test models<br/>gaml/models/Tests/Generated From ..."]
     U["gama.documentation: MainGenerateWiki<br/>merge into files/gen/java2xml/docGAMAglobal.xml"]
-    W["gama.wiki clone<br/>References/GAMLReferences/*.md, WikiOnly/Operators*.md,<br/>Exhaustive-list-of-GAMA-Keywords.md, References/PluginDocumentation/*.md"]
+    W["gama.wiki clone<br/>Generated reference pages"]
     R["files/gen/prism/prism-gaml.js"]
     S["GAMA website<br/>(gama-platform.github.io)"]
     G["prism-gaml repository"]
@@ -28,6 +59,8 @@ flowchart TD
     U -->|XSLT| R
     W --> S
     R --> G
+  classDef result fill:#dcfce7,stroke:#39805a,color:#14532d
+  class W,R result
 ```
 
 1. **At compile time**, the annotation processor `gama.processor` (class `gama.processor.doc.DocProcessor`)
@@ -36,8 +69,8 @@ flowchart TD
    generated folder `gaml/` of the plugin (next to `gaml/additions/<shortcut>/GamlAdditions.java`); in a
    Maven build, in the `target/` folder of the plugin.
 2. The processor also emits warnings for undocumented elements (`GAML: documentation missing for ...`) and
-   untested operators (`GAML: operator '...' is not tested`), and generates test models from the `@test`
-   annotations (and fuzz tests) in `gaml/models/Tests/Generated From <Plugin>/models/`.
+   untested operators (`GAML: operator '...' is not tested`), and generates test models from executable `@example`
+   annotations, `@test` annotations and fuzz tests in `gaml/models/Tests/Generated From <Plugin>/models/`.
 3. **The generator** of the `gama.documentation` project merges the `docGAMA.xml` files and transforms them
    into wiki pages with XSL stylesheets.
 
@@ -55,8 +88,9 @@ flowchart TD
 
 `MainGenerateWiki` performs the following steps:
 
-1. **Prepare the folders**: deletes and recreates `files/gen/`, and creates the output folders in the wiki
-   clone. Note that it also deletes `gama.library/models/Tests` if it exists.
+1. **Prepare the folders**: deletes and recreates `files/gen/`, creates the output folders in the wiki
+   clone, and deletes then recreates `gama.library/models/Tests`. Save anything in that directory that must be
+   kept before running the generator; its existing contents are removed.
 2. **Merge the documentation**: only the plugins reachable from the features of
    `gama.product/gama.product` are taken into account. Their `docGAMA.xml` files are merged into
    `files/gen/java2xml/docGAMAglobal.xml`. Without argument, the files are read from the `gaml/` folders
@@ -76,14 +110,11 @@ flowchart TD
    wiki, if present. The generation of `keywords.xml` itself (`XmlToCategoryXML`) is currently disabled in
    `MainGenerateWiki`.
 
-The generated pages start with a warning saying that they are generated: **never edit them by hand**,
-modify the Java documentation instead.
+The generated pages start with a warning saying that they are generated: **never edit them by hand**, modify the Java documentation instead.
 
 ## Automatic regeneration
 
-The documentation is regenerated by the GitHub Actions workflow **"Documentation Auto Refresh"**
-([`.github/workflows/trigger-doc-regeneration.yaml`](https://github.com/gama-platform/gama/blob/main/.github/workflows/trigger-doc-regeneration.yaml)),
-every Saturday or on manual dispatch. It:
+The documentation is regenerated by the GitHub Actions workflow **"Documentation Auto Refresh"** ([`.github/workflows/trigger-doc-regeneration.yaml`](https://github.com/gama-platform/gama/blob/main/.github/workflows/trigger-doc-regeneration.yaml)), every Saturday at 00:00 UTC or on manual dispatch. It:
 
 1. builds GAMA with Maven (`travis/build.sh`) on JDK 25;
 2. clones the wiki next to the GAMA clone and runs, from `gama.documentation`:
@@ -109,7 +140,8 @@ To check how your documentation will look before it is published:
 
 2. Build GAMA, either in Eclipse (**GAMA > Clean GAMA plugins**, which produces the `gaml/docGAMA.xml`
    files) or with Maven (which produces the `target/docGAMA.xml` files, see
-   [Creating a release of GAMA](CreatingAReleaseOfGama)).
+   [Creating a release of GAMA](CreatingAReleaseOfGama)). The GAMA menu command is supplied by the GAMA Developer
+   Tools Eclipse plugin; without it, use the Maven build route described here.
 3. Run `gama.documentation.MainGenerateWiki` as a Java application, **with `gama.documentation` as working
    directory** (all paths are relative to it). Pass `-online` if you built with Maven. Note that the
    extension pages are always produced from the `target/docGAMA.xml` files.
@@ -118,8 +150,7 @@ To check how your documentation will look before it is published:
 
 ## How to document the Java code
 
-The generator only uses the information produced by the processor: the GAML annotations and, for
-operators, the signature of the Java methods. See the [index of annotations](DevelopingIndexAnnotations)
+The generator only uses the information produced by the processor: the GAML annotations and, for operators, the signature of the Java methods. See the [index of annotations](DevelopingIndexAnnotations)
 for the complete list.
 
 ### The `@doc` annotation
@@ -178,24 +209,19 @@ The attributes of `@doc` are:
 
 ### The `@example` annotation
 
-An `@example` contains an expression (`value`) and, optionally, its expected result (`equals`, or `isNot`,
-or `raises` for an expected error/warning), for example
-`@example (value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]")`. In the documentation, the example
-is shown as GAML code assigning the expression to a variable (named by `var`, or generated), together with
-its expected value; `returnType` gives the type of this variable when it cannot be inferred. Other
-attributes:
+An `@example` contains GAML code (`value`) and, optionally, its expected result (`equals` or `isNot`) or expected error/warning (`raises`), for example
+`@example (value = "[1::2, 3::4, 5::6] inter [2,4]", equals = "[2,4]")`. The reference displays the example and any expected result. `var` names the result variable and `returnType` supplies its type when it cannot be inferred. Other attributes:
 
 | Attribute | Default | Meaning |
 |---|---|---|
 | `isExecutable` | `true` | `false` if `value` cannot be compiled on its own (for instance when it refers to species that are not defined). |
-| `test` | `true` | Whether the result is compared to `equals`. |
+| `test` | `true` | Whether an executable example is included in generated tests. Set it to `false` to show an example without checking it. An expectation (`equals`, `isNot` or `raises`) specifies what the test checks. |
 | `isTestOnly` | `false` | `true` to use the example for testing only, without showing it in the documentation. |
 | `isPattern` | `false` | Marks the example as a pattern. |
 
 ### Tests
 
-Operators should also be tested with `@test` (or `@tests` for several), which contain GAML boolean
-expressions, as in the example above. If an operator cannot or need not be tested, annotate it with
+Operators should also be tested with `@test` (or `@tests` for several), which contain GAML boolean expressions, as in the example above. If an operator cannot or need not be tested, annotate it with
 `@no_test` (with a `Reason`, for instance `Reason.ALREADY_TESTED` or `Reason.IMPOSSIBLE_TO_TEST`).
 
 ### What is used for each kind of element
@@ -212,7 +238,7 @@ expressions, as in the example above. If an operator cannot or need not be teste
 
 ### Tools to complete the documentation
 
-The [GAMA Developer Tools](InstallingDevVersion) help to find undocumented elements:
+The [GAMA Developer Tools](InstallingDevVersion) Eclipse plugin adds the **GAMA** menu and commands below; they are shortcuts for documenting and testing plugins. Without the plugin, use the processor warnings in Eclipse's **Problems** view, edit annotations in the Java sources, and create or edit GAML test models under `models/Tests` directly. The tools help to find undocumented elements:
 
 - the processor warnings get quick fixes (`Ctrl/Cmd+1` in the Java editor or the Problems view): **Add a
   @doc skeleton**, **Add a @test skeleton (to complete)**, **Mark as @no_test(...)**, or **Generate a GAML test stub**;
@@ -223,7 +249,4 @@ The [GAMA Developer Tools](InstallingDevVersion) help to find undocumented eleme
 
 ## Modifying the processor
 
-If you modify `gama.processor` or `gama.annotations`, regenerate the processor JAR used by Eclipse
-(`gama.processor/gama.processor.jar`) with **GAMA > Repair GAMA plugins > Rebuild annotation processor**,
-then run **GAMA > Clean GAMA plugins** to regenerate all the `gaml/` folders. Maven builds compile the processor
-from its sources (it is a module of `gama.parent`).
+If you modify `gama.processor` or `gama.annotations`, regenerate the processor JAR used by Eclipse (`gama.processor/gama.processor.jar`) with **GAMA > Repair GAMA plugins > Rebuild annotation processor**, then run **GAMA > Clean GAMA plugins** to regenerate all the `gaml/` folders. Maven builds compile the processor from its sources (it is a module of `gama.parent`).

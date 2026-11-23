@@ -2,7 +2,6 @@
 
 By **Killian Trouillet**
 
-
 ---
 
 # Step 5: Q-Learning Algorithm
@@ -24,17 +23,7 @@ This is the key step. We replace random movement with the **Q-Learning algorithm
 
 We define the RL parameters as global variables so they can be adjusted via the experiment interface:
 
-```gaml
-global {
-    // ... (previous variables)
-    float alpha <- 0.1;         // Learning rate: how fast the agent learns
-    float gamma_rl <- 0.95;     // Discount factor: importance of future rewards
-    float epsilon <- 1.0;       // Exploration rate: probability of random action
-    float epsilon_min <- 0.01;  // Minimum exploration rate
-    float epsilon_decay <- 0.995; // Multiply epsilon by this after each episode
-```
-
-- **α (alpha)**: Controls how much new information overrides old information. Higher = faster learning but less stable.
+- **α (alpha)**: Sets how strongly each update changes the stored Q-value. A larger value gives more weight to the latest update.
 - **γ (gamma_rl)**: How much the agent values future rewards vs. immediate ones. 0.95 means future rewards are almost as important as immediate ones.
 - **ε (epsilon)**: The probability of taking a random action instead of the best known action. Starts at 1.0 (100% random) and decays over time.
 
@@ -42,94 +31,51 @@ global {
 
 This is the core decision-making function. With probability ε, the agent explores (picks a random action). Otherwise, it exploits (picks the action with the highest Q-value):
 
-```gaml
-    string choose_action() {
-        string s <- get_state();
-        // Explore: random action
-        if (flip(epsilon)) {
-            return action_list[rnd(3)];
-        }
-        // Exploit: best known action
-        string best_action <- action_list[0];
-        float best_q <- get_q(s, action_list[0]);
-        loop a over: action_list {
-            float q_val <- get_q(s, a);
-            if (q_val > best_q) {
-                best_q <- q_val;
-                best_action <- a;
-            }
-        }
-        return best_action;
-    }
-```
-
 - `flip(epsilon)`: Returns `true` with probability `epsilon`.
 
 ### Q-Learning update (Bellman equation)
 
-After every action, we update the Q-value for the (state, action) pair we just used. The formula is:
+After every action, update the Q-value for the (state, action) pair just used. When food is found, that transition ends the episode, so its target must not include an estimate of future reward:
 
-**Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s', a') − Q(s,a)]**
+**Q(s,a) ← Q(s,a) + α × [r + γ × (1 − terminal) × max Q(s', a') − Q(s,a)]**
 
-In GAML:
+Add this action inside `forager`. It looks up the old value, finds the best value at the next state, and stores the updated value. `terminal` is true when the food has been found. The maximum-step limit is treated as a truncation, so the update still bootstraps at that cutoff; see Gymnasium's guide to [handling time limits](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/).
 
 ```gaml
-    action update_q_value (string s, string a, float r, string s_next) {
-        float old_q <- get_q(s, a);
-        // Find the max Q-value achievable from the new state
-        float max_next_q <- get_q(s_next, action_list[0]);
-        loop act over: action_list {
-            float q_val <- get_q(s_next, act);
-            if (q_val > max_next_q) {
-                max_next_q <- q_val;
-            }
+action update_q_value(string state_key, string action_name, float reward_value, string next_state, bool terminal) {
+    float old_q <- get_q(state_key, action_name);
+    float max_next_q <- get_q(next_state, action_list[0]);
+    loop candidate over: action_list {
+        float candidate_q <- get_q(next_state, candidate);
+        if (candidate_q > max_next_q) {
+            max_next_q <- candidate_q;
         }
-        // Apply the Bellman equation
-        float new_q <- old_q + alpha * (r + gamma_rl * max_next_q - old_q);
-        q_table[s + "::" + a] <- new_q;
     }
+    float future_value <- terminal ? 0.0 : gamma_rl * max_next_q;
+    float new_q <- old_q + alpha * (reward_value + future_value - old_q);
+    q_table[state_key + "::" + action_name] <- new_q;
+}
 ```
 
 ### Modified movement reflex
 
-The `random_move` reflex becomes `act`, using the Q-Learning pipeline:
+The `random_move` reflex becomes `act`, using the Q-Learning pipeline. After the reflex has set `current_state`, `action_taken` and `step_reward`, add these statements to store the new Q-value and accumulate the reward. `food_found` is set before this call when the move reaches the food:
 
 ```gaml
-    reflex act {
-        string current_state <- get_state();
-        string action_taken <- choose_action();
-
-        // ... (movement and reward logic as before)
-
-        string new_state <- get_state();
-        do update_q_value(current_state, action_taken, step_reward, new_state);
-        episode_reward <- episode_reward + step_reward;
-    }
+string next_state <- get_state();
+do update_q_value(current_state, action_taken, step_reward, next_state, food_found);
+episode_reward <- episode_reward + step_reward;
 ```
 
 ### Epsilon decay
 
 At the end of each episode, we reduce epsilon to make the agent explore less and exploit more:
 
-```gaml
-    // In end_episode action:
-    if (epsilon > epsilon_min) {
-        epsilon <- epsilon * epsilon_decay;
-    }
-```
-
 ### Experiment parameters
 
 We expose the hyperparameters in the GUI so users can experiment:
 
-```gaml
-experiment smart_forager type: gui {
-    parameter "Learning Rate (α)" var: alpha min: 0.01 max: 1.0 category: "RL";
-    parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
-    parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";
-    parameter "Epsilon Decay" var: epsilon_decay min: 0.9 max: 1.0 category: "RL";
-    // ...
-```
+The complete listing below is the runnable model for this stage. It includes the declarations and behavior described above.
 
 ## Complete Model
 
@@ -158,7 +104,6 @@ global {
 	float last_episode_reward <- 0.0;
 	bool food_found <- false;
 	
-	// === NEW: RL Hyperparameters ===
 	float alpha <- 0.1;        // Learning rate
 	float gamma_rl <- 0.95;    // Discount factor
 	float epsilon <- 1.0;      // Exploration rate (starts high)
@@ -238,7 +183,6 @@ species forager {
 		return 0.0;
 	}
 	
-	// === NEW: Epsilon-greedy action selection ===
 	string choose_action() {
 		string s <- get_state();
 		// With probability epsilon, explore (random action)
@@ -258,8 +202,7 @@ species forager {
 		return best_action;
 	}
 	
-	// === NEW: Q-value update using Bellman equation ===
-	action update_q_value (string s, string a, float r, string s_next) {
+	action update_q_value (string s, string a, float r, string s_next, bool terminal) {
 		float old_q <- get_q(s, a);
 		// Find max Q-value for the next state
 		float max_next_q <- get_q(s_next, action_list[0]);
@@ -269,12 +212,11 @@ species forager {
 				max_next_q <- q_val;
 			}
 		}
-		// Bellman equation: Q(s,a) = Q(s,a) + α * [r + γ * max Q(s',a') - Q(s,a)]
-		float new_q <- old_q + alpha * (r + gamma_rl * max_next_q - old_q);
+		float future_value <- terminal ? 0.0 : gamma_rl * max_next_q;
+		float new_q <- old_q + alpha * (r + future_value - old_q);
 		q_table[s + "::" + a] <- new_q;
 	}
 	
-	// === MODIFIED: Use Q-Learning instead of random walk ===
 	reflex act {
 		string current_state <- get_state();
 		string action_taken <- choose_action();
@@ -311,7 +253,7 @@ species forager {
 		
 		// Q-Learning update
 		string new_state <- get_state();
-		do update_q_value(current_state, action_taken, step_reward, new_state);
+		do update_q_value(current_state, action_taken, step_reward, new_state, food_found);
 		
 		episode_reward <- episode_reward + step_reward;
 	}
@@ -321,7 +263,7 @@ species forager {
 	}
 }
 
-experiment smart_forager type: gui {
+experiment smart_forager mode: gui {
 	parameter "Learning Rate (α)" var: alpha min: 0.01 max: 1.0 category: "RL";
 	parameter "Discount Factor (γ)" var: gamma_rl min: 0.0 max: 1.0 category: "RL";
 	parameter "Initial Epsilon (ε)" var: epsilon min: 0.0 max: 1.0 category: "RL";

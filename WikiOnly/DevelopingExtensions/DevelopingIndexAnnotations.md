@@ -4,14 +4,12 @@ GAMA extensions describe their GAML elements (operators, statements, skills, spe
 
 - checks them and reports errors and warnings in the Eclipse *Problems* view;
 - generates the class `gaml.additions.<shortcut>.GamlAdditions` in the `gaml/` folder of the plugin, which registers the elements in GAMA when the plugin is loaded. **Never edit the `gaml/` folder by hand**;
-- generates GAML test models from `@test` and `@example` (and fuzz tests for operators) in `gaml/models/Tests/Generated From <Plugin>/models/`;
+- generates GAML test models from `@test` and `@example`, plus operator and type robustness-test models, in `gaml/models/Tests/Generated From <Plugin>/models/`. These models are generated at compile time and run separately as GAML tests;
 - collects the documentation used to build the GAML reference.
 
 For the set-up of a plugin, see [Developing Plugins](Developing-Plugins). For tutorials, see [Developing Operators](DevelopingOperators), [Developing Statements](DevelopingStatements), [Developing Skills](DevelopingSkills), [Developing Species](DevelopingSpecies), [Developing Types](DevelopingTypes) and [Developing Control Architectures](DevelopingControlArchitectures).
 
 In the tables below, "(required)" means that the attribute has no default value. "Type id" means an `int` that is either an `IType` constant (`IType.INT`, `IType.LIST`...) or, where it makes sense, an `ITypeProvider` constant. "Doc" means the documentation of the element, written with [@doc](#doc).
-
-**Summary**
 
 | Annotation | Placed on | Declares |
 |---|---|---|
@@ -19,7 +17,7 @@ In the tables below, "(required)" means that the attribute has no default value.
 | [@arg](#arg) | inside `@action` | an argument of an action |
 | [@constant](#constant) | static field | a constant (`#name`) |
 | [@display](#display) | class | a type of display |
-| [@doc](#doc) | class, method, or inside other annotations | documentation |
+| [@doc](#doc) | declarations and annotation attributes | documentation |
 | [@example](#example) | inside `@doc` and `@usage` | an example (and a test) |
 | [@experiment](#experiment) | class | a type of experiment |
 | [@facet](#facet) | inside `@facets` | a facet of a statement |
@@ -29,16 +27,16 @@ In the tables below, "(required)" means that the attribute has no default value.
 | [@getter](#getter) | method | the getter of an attribute |
 | [@inside](#inside) | class | where a statement can be used |
 | [@listener](#listener) | method | a method called when an attribute changes |
-| [@no_fuzz_test](#no_fuzz_test) | method, class | excludes an operator from fuzz tests |
-| [@no_test](#no_test) | method | marks an operator as not needing a test |
+| [@no_fuzz_test](#no_fuzz_test) | method, class | excludes an operator or type from fuzz tests |
+| [@no_test](#no_test) | GAML element | marks an operator or type as not requiring a test |
 | [@operator](#operator) | method | an operator |
 | [@setter](#setter) | method | the setter of an attribute |
 | [@skill](#skill) | class | a skill, or a control architecture |
 | [@species](#species) | class | a built-in species |
 | [@symbol](#symbol) | class | a statement (or another symbol) |
-| [@test](#test) / [@tests](#tests) | method, class | GAML tests |
+| [@test](#test) / [@tests](#tests) | GAML element | GAML tests |
 | [@type](#type) | class | a data type |
-| [@usage](#usage) | inside `@doc` | a particular usage of an element |
+| [@usage](#usage) | inside `@doc` | a particular usage or editor template |
 | [@variable](#variable) | inside `@vars` | an attribute |
 | [@vars](#vars) | class, interface | the attributes of a skill, species, class or value |
 
@@ -68,6 +66,8 @@ Used inside `@action(args = {...})`. Describes an argument of an action.
 |---|---|---|---|
 | `name` | `String` | `""` | The name of the argument. |
 | `type` | `int` | `0` | Type id of the argument. |
+| `of` | `int` | `0` | Content type id when the argument is a container. |
+| `index` | `int` | `0` | Key type id when the argument is a container. |
 | `optional` | `boolean` | `true` | `false` if the argument is mandatory. |
 | `doc` | `doc[]` | `{}` | Doc. |
 
@@ -103,7 +103,7 @@ Used inside `@action(args = {...})`. Describes an argument of an action.
 
 ## @doc
 
-`@Target({TYPE, METHOD})`, and used in the `doc` attribute of most annotations. Documents a GAML element. The documentation of GAML is generated from it, and the processor reports a warning ("documentation missing") for each element without it.
+Used in the `doc` attribute of GAML element annotations and on declarations such as classes and methods. Documents a GAML element. The documentation of GAML is generated from it, and the processor reports a warning ("documentation missing") for each applicable element without it.
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
@@ -120,7 +120,7 @@ Used inside `@action(args = {...})`. Describes an argument of an action.
 
 ## @example
 
-Can only be used inside `@doc(examples = ...)` and `@usage(examples = ...)`. An example is a line of GAML code. If it has `equals`, `isNot` or `raises`, it is also turned into a test.
+Can only be used inside `@doc(examples = ...)` and `@usage(examples = ...)`. An example is GAML code shown in the generated documentation. Executable examples are used as tests by default; set `test = false` to show an example without testing it. `equals`, `isNot` and `raises` describe the expected result or error.
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
@@ -157,13 +157,13 @@ Used inside `@facets(value = {...})`. Describes a facet of a statement. See [Dev
 | `values` | `String[]` | `{}` | The list of accepted values, if the facet only accepts some keywords (e.g. `values = {"line", "point"}`). |
 | `optional` | `boolean` | `false` | `true` if the facet can be omitted. |
 | `remote_context` | `boolean` | `false` | `true` if the expression of the facet is evaluated in the context of the agents of the species denoted by the statement (`self` is then such an agent and `myself` is the caller), as in `create ... with:`. |
+| `specific_to` | `String[]` | `{}` | Statement keywords for which this facet applies. Empty means every keyword declared by the symbol. |
+| `excludes` | `String[]` | `{}` | Facets that cannot be supplied with this one. The exclusion is symmetric; even an explicitly supplied `false` or `nil` value counts as present. |
+| `requires` | `String[]` | `{}` | Facets that must also be supplied when this one is present. This rule is directional. |
 | `internal` | `boolean` | `false` | `true` to hide the facet from the documentation. |
 | `doc` | `doc[]` | `{}` | Doc. |
 
-For example, `@facet(name = IKeyword.RETURNS, declares_new_temp = true, type = IType.LIST,
-of = IType.FLOAT, optional = true)` declares a `list<float>`, as used by `benchmark`.
-See [Declaring temporary variables](DevelopingStatements#declaring-temporary-variables) for contextual
-types, runtime scope handling, and migration from the old marker.
+For example, `@facet(name = IKeyword.RETURNS, declares_new_temp = true, type = IType.LIST, of = IType.FLOAT, optional = true)` declares a `list<float>`, as used by `benchmark`. See [Declaring temporary variables](DevelopingStatements#declaring-temporary-variables) for contextual types, runtime scope handling, and migration from the old marker.
 
 ## @facets
 
@@ -248,7 +248,7 @@ The parameters of the method depend on the class that declares the attribute:
 
 ## @no_fuzz_test
 
-`@Target({METHOD, TYPE})`, source retention. **Fuzz tests** call every operator at compile time with extreme values (0, -1, infinities, NaN, empty containers, `nil`) and check that they do not crash GAMA. This annotation excludes an operator (or all the operators of a class) from these tests: use it for operators that act on the outside world (files, network, user interface) or that can hang or use all the memory. Operators annotated with [@no_test](#no_test) are not fuzz tested either.
+`@Target({METHOD, TYPE})`, source retention. At compile time, `gama.processor` generates **fuzz-test models** that call operators with edge values (0, -1, infinities, NaN, empty containers, `nil`) and cast values to declared types. The tests check that invalid input is either accepted or reported as a GAML error, not as an internal Java exception. This annotation excludes one operator, all operators of a class, or a type from these tests. Use it when a call can affect external state, hang or exhaust memory. Elements annotated with [@no_test](#no_test) are excluded too.
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
@@ -256,7 +256,7 @@ The parameters of the method depend on the class that declares the attribute:
 
 ## @no_test
 
-Source retention. Marks an operator that does not need a test: the warning "operator '...' is not tested" is not reported.
+Source retention. Marks an operator or type that does not need a test, suppressing the corresponding missing-test warning. The fuzz-test generator also skips elements annotated with `@no_test`.
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
@@ -381,7 +381,7 @@ The container of repeated [@test](#test) annotations. You can write `@tests({...
 
 ## @usage
 
-`@Target({TYPE, METHOD})`, and used in `@doc(usages = ...)`. Describes a particular way of using an element (e.g. one variant of an overloaded operator). A usage can also be used as a code template in the GAML editor.
+Used in `@doc(usages = ...)`. Describes a particular way of using an element (e.g. one variant of an overloaded operator). A usage can also be used as a code template in the GAML editor.
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
@@ -490,28 +490,29 @@ Constants that compute a type from the operands of an operator (or from the owne
 | `KEY_AND_CONTENT_TYPE_AT_INDEX` (-450) + n | A pair of the key type and content type of operand n. |
 | `FLOAT_IN_CASE_OF_INT` (-1000) | `float` if the computed type is `int`. |
 | `FIRST_ELEMENT_CONTENT_TYPE` (-22) | The content type of the first element of the operand (experimental). |
-| `FIRST_CONTENT_TYPE_OR_TYPE`, `SECOND_CONTENT_TYPE_OR_TYPE`, `THIRD_CONTENT_TYPE_OR_TYPE` | The content type of the operand if it is a container, otherwise its type. |
+| `FIRST_CONTENT_TYPE_OR_TYPE` (-26) | The content type of the first operand if it is a container, otherwise its type. |
+| `SECOND_CONTENT_TYPE_OR_TYPE` (-25) | The content type of the second operand if it is a container, otherwise its type. |
+| `THIRD_CONTENT_TYPE_OR_TYPE` (-34) | The content type of the third operand if it is a container, otherwise its type. |
 | `SECOND_DENOTED_TYPE` (-32) | The type denoted by the second operand. |
 | `OWNER_TYPE`, `OWNER_CONTENT_TYPE`, `OWNER_KEY_TYPE` | For attributes: the type (content type, key type) of the owner. |
 | `MODEL_TYPE`, `EXPERIMENT_TYPE`, `MACRO_TYPE`, `MIRROR_TYPE` | The type of the model, the experiment, the macro-agent, the mirrored agents. |
 | `WRAPPED` (-30) | The type of the contents of a file. |
+| `SPECIES_COLLECT_TYPE` (-37) | The result type of the generic `collect` iterator: a matrix for a statically known grid species, otherwise a list. |
 | `STATEMENT_TYPE` (-35) | **Temporary-declaring facets only:** the computed type of the statement, including its selected species/target type. |
 | `INFERRED_TYPE` (-36) | **Temporary-declaring facets only:** the statement's declared type or its value/iteration inference, preserving nested container parameters. |
 
 `STATEMENT_TYPE` and `INFERRED_TYPE` are supported in `type`, `of`, and `index` of
-`@facet(declares_new_temp = true)`, not as general operator providers. Other negative provider IDs
-are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it
-describes the owning species/operand, not the statement's computed type.
+`@facet(declares_new_temp = true)`, not as general operator providers. Other negative provider IDs are not supported on these facets. `OWNER_TYPE` is not a substitute for `STATEMENT_TYPE`: it describes the owning species/operand, not the statement's computed type.
 
 `FIRST_TYPE`, `SECOND_TYPE`, `FIRST_CONTENT_TYPE`, `SECOND_CONTENT_TYPE`, `FIRST_KEY_TYPE` and `SECOND_KEY_TYPE` are deprecated: use the `..._AT_INDEX + n` constants.
 
 ### IOperatorCategory
 
-String constants for `@operator(category = ...)`. They are the sections of the [operators documentation](Operators): `ARITHMETIC`, `LOGIC`, `RANDOM`, `STATISTICAL`, `COMPARISON`, `CASTING`, `COLOR`, `SYSTEM`, `EDP`, `SPATIAL`, `SHAPE`, `THREED`, `SP_STATISTICAL`, `SP_QUERIES`, `SP_PROPERTIES`, `SP_RELATIONS`, `SP_TRANSFORMATIONS`, `ITERATOR`, `CONTAINER`, `MATRIX`, `STRING`, `LIST`, `MAP`, `GRAPH`, `FILE`, `SPECIES`, `GRID`, `PATH`, `DATE`, `TYPE`, `POINT`, `WATER`, `FIPA`, `MAP_COMPARAISON`, `USER_CONTROL`, `TIME`, `DEPRECATED`, `DRIVING`, `GENSTAR`, `SPARQL`.
+String constants for `@operator(category = ...)`. They are the sections of the [operators documentation](Operators): `ARITHMETIC`, `LOGIC`, `RANDOM`, `STATISTICAL`, `COMPARISON`, `CASTING`, `COLOR`, `SYSTEM`, `EDP`, `SPATIAL`, `SHAPE`, `THREED`, `SP_STATISTICAL`, `SP_QUERIES`, `SP_PROPERTIES`, `SP_RELATIONS`, `SP_TRANSFORMATIONS`, `ITERATOR`, `CONTAINER`, `MATRIX`, `STRING`, `LIST`, `MAP`, `GRAPH`, `FILE`, `SPECIES`, `GRID`, `PATH`, `DATE`, `TYPE`, `POINT`, `WATER`, `FIPA`, `MAP_COMPARAISON`, `USER_CONTROL`, `TIME`, `DEPRECATED`, `DRIVING`, `GENSTAR`, `SPARQL`, `IMAGE` and `DISPLAY`.
 
 ### IConcept
 
-About 140 String constants for the `concept` attributes (`IConcept.ACTION`, `IConcept.ARCHITECTURE`, `IConcept.GRAPH`, `IConcept.MATH`, `IConcept.TYPE`...). They are keywords used by the search of the documentation website. Use the existing constants when possible.
+String constants for the `concept` attributes (`IConcept.ACTION`, `IConcept.ARCHITECTURE`, `IConcept.GRAPH`, `IConcept.MATH`, `IConcept.TYPE`...). They are keywords used by the search of the documentation website. Use the existing constants when possible.
 
 ### IConstantCategory
 
@@ -539,7 +540,9 @@ The package `gama.annotations.constants` contains:
 
 ## Checking annotations with the developer tools
 
-The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) help you find and complete missing annotations:
+The GAMA menu commands and quick fixes below are added by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin. They are recommended shortcuts, but the annotation processor still runs when a plugin is compiled without them. In that case, use compiler diagnostics in Eclipse's *Problems* view, edit annotations in Java source, create GAML test models in the plugin's `models/Tests` folder, and use Eclipse's Java search to locate declarations. The [operator guide](DevelopingOperators) describes the test annotations and models.
+
+The tools help you find and complete missing annotations:
 
 - **GAMA > Report > Missing annotations** (or **GAMA > Report missing annotations...** in the context menu of a plugin) builds a Markdown report from the warnings of the processor. It lists the undocumented GAML elements and the untested operators of each plugin.
 - **GAMA > Repair GAMA plugins > Generate missing tests** writes `models/Tests/Untested Operators.gaml` in each selected plugin (or in all of them). The file contains one `test` stub for each operator reported as not tested, with its Java signature. Stubs already in the file are kept.
@@ -547,4 +550,4 @@ The [GAMA developer tools](https://github.com/gama-platform/gama.devtools/blob/m
   - on "GAML: documentation missing for ...": add a `@doc` skeleton (for attributes, arguments and facets, the doc goes into the `@variable`, `@arg` or `@facet`);
   - on "GAML: operator '...' is not tested": add a failing `@test("false /* TODO ... */")`, mark the operator with `@no_test(Reason.ALREADY_TESTED)` or `@no_test(Reason.IMPOSSIBLE_TO_TEST)`, or generate a GAML test stub.
 - **GAMA > Search GAML keyword...** (Ctrl+Shift+Alt+K / Cmd+Shift+Alt+K) finds the Java annotation that defines a GAML keyword. Prefix the pattern to restrict the search: `op:`, `facet:`, `action:`, `attr:`, `statement:`.
-- **GAMA > Repair GAMA plugins > Rebuild annotation processor** regenerates `gama.processor/gama.processor.jar`. Use it after you modify `gama.annotations` or `gama.processor`.
+- **GAMA > Repair GAMA plugins > Rebuild annotation processor** regenerates `gama.processor/gama.processor.jar`. Use it after you modify `gama.annotations` or `gama.processor`. Maven builds compile the processor from source; see [Generation of the documentation](Documentation#modifying-the-processor).

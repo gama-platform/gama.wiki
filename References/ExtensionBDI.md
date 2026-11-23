@@ -2,11 +2,11 @@
 
 **Extension:** `gama.extension.bdi`
 
-The BDI (Belief-Desire-Intention) extension provides operators for reasoning and planning in the GAMA environment.
+The BDI (Belief-Desire-Intention) extension adds mental states to the language: beliefs, desires, intentions, ideals, uncertainties and obligations, each carried by a predicate and optionally associated with an emotion, together with social links between agents. It provides the operators below to build, query and update them, and the architectures `simple_bdi` and `parallel_bdi` that reason with them (see [Built-in architectures](BuiltInArchitectures)).
 
 ## Basic Constructs
 
-### `new_predicate(name)` — New Predicate
+### `new_predicate(name)` - New Predicate
 
 Creates a new predicate with a given name and additional properties (values, agent causing the predicate, whether it is true).
 
@@ -20,7 +20,7 @@ Creates a new predicate with a given name and additional properties (values, age
 | `new_predicate(name, values, cause_agent)` | Adds values and cause agent |
 | `new_predicate(name, values, is_true, cause_agent)` | Adds all properties |
 
-### `new_emotion(name)` — New Emotion
+### `new_emotion(name)` - New Emotion
 
 Creates a new emotion with various combinations.
 
@@ -35,7 +35,7 @@ Creates a new emotion with various combinations.
 | `new_emotion(name, intensity, about, cause_agent)` | Name, intensity, about, and cause agent |
 | `new_emotion(name, intensity, about, decay, cause_agent)` | All properties |
 
-### `new_mental_state(modality)` — New Mental State
+### `new_mental_state(modality)` - New Mental State
 
 Creates a new mental state with a given modality (bel, bel_em, des, int) and various properties.
 
@@ -61,7 +61,7 @@ Creates a new mental state with a given modality (bel, bel_em, des, int) and var
 | `new_mental_state(modality, mental_state, cause_agent)` | Adds mental state and cause agent |
 | `new_mental_state(modality, mental_state, strength, lifetime, cause_agent)` | All properties |
 
-### `new_social_link(agent)` — New Social Link
+### `new_social_link(agent)` - New Social Link
 
 Creates a new social link with another agent with optional parameters (appreciation/dominance/solidarity/familiarity values).
 
@@ -77,6 +77,30 @@ Creates a new social link with another agent with optional parameters (appreciat
 | `predicate with_truth value` | Changes the truth value of a predicate |
 | `predicate with_values map` | Changes the values map of a predicate |
 | `predicate add_values map` | Adds to the values map |
+
+### Social Link Modifiers
+
+All of them are infix operators on a `social_link` and return that link. They leave the link unchanged when the value is out of range.
+
+| Operator | Range | Description |
+|---|---|---|
+| `link with_agent a` | | Changes the agent the link points to, e.g. `social_link with_agent agentA` |
+| `link with_trust v` | [-1, 1] | Changes the trust value, e.g. `social_link with_trust 0.4` |
+| `link with_liking v` | [0, 1] | Changes the liking value, e.g. `social_link with_liking 0.4` |
+| `link with_dominance v` | [0, 1] | Changes the dominance value, e.g. `social_link with_dominance 0.4` |
+| `link with_solidarity v` | [0, 1] | Changes the solidarity value, e.g. `social_link with_solidarity 0.4` |
+| `link with_familiarity v` | [0, 1] | Changes the familiarity value, e.g. `social_link with_familiarity 0.4` |
+
+### Mental State Modifiers
+
+Infix operators on a `mental_state`, each returning that state.
+
+| Operator | Description |
+|---|---|
+| `state set_modality m` | Changes the modality, e.g. `mental_state set_modality belief` |
+| `state set_predicate p` | Changes the predicate it carries, e.g. `mental_state set_predicate pred1` |
+| `state set_strength f` | Changes the strength, e.g. `mental_state set_strength 1.0` |
+| `state set_lifetime i` | Changes the lifetime of the state, e.g. `mental_state set_lifetime 1` |
 
 ### Emotional Modifiers
 
@@ -173,9 +197,20 @@ See [SimpleBdiArchitecture](BuiltInArchitectures#simple_bdi) for the full list o
 
 | Operator | Description |
 |---|---|
-| `eval_when(plan)` | Evaluates the "when" condition (context expression) of a plan |
-| `eval_achieve(plan)` | Evaluates the "achieve" expression of a plan |
-| `eval_reduce(plan)` | Evaluates the "reduce" expression of a plan |
+| `eval_when(plan)` | Returns the boolean value of the `when` facet of a plan, e.g. `eval_when(plan1)` |
+
+The `achieve` and `reduce` facets have no counterpart operator: they are only read by the architecture when it selects and executes a plan.
+
+## Runnable models
+
+The extension ships the projects that illustrate it. They appear in the Models navigator under the category of the library (`Support > Clean and update workspace...` after an install if they are missing).
+
+| Project | Models |
+|---|---|
+| Recipes > `Using the BDI Architecture` | `HelloWorld_BDI.gaml`, `TestBDI.gaml`, `GoldMiner_BDI.gaml`, `Firefighters_BDI.gaml`, `CityEscape_BDI_Emotions.gaml`, and `models/Tutorial/BDI tutorial 1.gaml` to `BDI tutorial 5.gaml` |
+| Tests > `Bdi Tests` | `BDIReasoningTest.gaml`, `BDIAdvancedTest.gaml` |
+
+`HelloWorld_BDI.gaml` is the shortest way to see the operators of this page in action; the five tutorial models build the same agent step by step and are described in [BDI Agents](BDIAgents_step1).
 
 ## See Also
 

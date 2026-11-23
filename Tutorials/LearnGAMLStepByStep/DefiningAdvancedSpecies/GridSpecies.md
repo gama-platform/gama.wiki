@@ -3,7 +3,7 @@
 # Grid Species
 [//]: # (keyword|concept_topology)
 
-A grid is a particular species of agents. Indeed, a grid is a set of agents that share a grid topology (until now, we only saw species with continuous topology). Like other agents, a grid species can have attributes, attributes, behaviors, aspects.
+A grid is a species whose agents share a grid topology. Like other species, it can define attributes, behaviors, and aspects.
 However, contrary to regular species, **grid agents are created automatically at the beginning of the simulation**. It is thus not necessary to use the `create` statement to create them.
 Moreover, in addition to classic built-in variables, `grid` comes with a set of additional built-in variables.
 
@@ -66,7 +66,7 @@ The **`color`** built-in variable is used by the optimized grid display. Indeed,
 Here an example of the display of a grid species named **cell** with black border.
 
 ```
-experiment main_xp type: gui{
+experiment main_xp mode: gui{
     output {
 	display map {
 	    grid cell border: #black ;
@@ -88,17 +88,17 @@ grid my_grid {
 ```
 
 ### `grid_value`
-The **`grid_value`** built-in variable is used when initializing a grid from grid file (see later). It contains the value stored in the data file for the associated cell. It is also used for the 3D representation of DEM. 
+The **`grid_value`** built-in variable is used when initializing a grid from grid file (see later). It contains the value stored in the data file for the associated cell. It is also used for the 3D representation of DEM.
 
 ### "Missing" attribute
 
 [//]: # (keyword|operator_inside)
-Information that is commonly asked a cell agent is the set of agents located inside it. 
+Information that is commonly asked a cell agent is the set of agents located inside it.
 This information is not stored in the agent, but can be computed using the `inside` operator:
 
 ```
  grid cell width: 10 height: 10 neighbors: 4 { 
-        list<bug> bugs_inside-> bug inside self;
+   list<bug> bugs_inside <- bug inside self;
    }
 ```
 
@@ -149,9 +149,9 @@ grid cell width: 10 height: 10 neighbors: 4 { }
 You can easily display your grid in your experiment as followed:
 
 ```
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-        display MyDisplay type: 3d {
+        display MyDisplay renderer: 3d {
             grid MyGrid;
         }
     }
@@ -161,12 +161,12 @@ experiment MyExperiment type: gui {
 The grid will be displayed, using the color you defined for each cell (with the `color` built-in attribute). You can also show the border of each cell by using the facet `border` and choosing a color:
 
 ```
-display MyDisplay type: 3d {
+display MyDisplay renderer: 3d {
     grid MyGrid border: #black;
 }
 ```
 
-Another way to display a grid will be to define an aspect in your grid agent (the same way as for a [regular species](RegularSpecies)), and add your grid as a regular species in the display of in your experiment and thus by specifying its aspect: 
+Another way to display a grid will be to define an aspect in your grid agent (the same way as for a [regular species](RegularSpecies)), and add your grid as a regular species in the display of in your experiment and thus by specifying its aspect:
 
 ```
 grid MyGrid {
@@ -178,9 +178,9 @@ grid MyGrid {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-        display MyDisplay type: 3d {
+        display MyDisplay renderer: 3d {
             species MyGrid aspect: firstAspect;
         }
     }
@@ -204,16 +204,17 @@ global {
         } 
     }
 }
+
+grid cell width: 3 height: 2 { }
 ```
 
 [//]: # (keyword|operator_matrix)
 [//]: # (keyword|concept_csv)
 [//]: # (keyword|concept_load_file)
-Declaring larger matrix in GAML can be boring as you can imagine. You can load your matrix directly from a csv file with the operator `matrix` (used for the contruction of the matrix).
+To load matrix values from a CSV file, pass the file to the `matrix` operator. For example, this reads comma-separated values as a matrix of integers:
 
 ```
-file my_file <- csv_file("path/file.csv","separator");
-matrix my_matrix <- matrix(my_file);
+matrix<int> my_matrix <- matrix(csv_file("path/file.csv", ",", int));
 ```
 
 You can try to read the following csv :
@@ -251,7 +252,7 @@ grid my_gama_grid width: 11 height: 8 {
     }
 }
 
-experiment main type: gui{
+experiment main mode: gui{
     output {
         display display_grid {
             grid my_gama_grid;
@@ -326,9 +327,9 @@ grid my_grid width:30 height:30 {
     }
 }
 
-experiment MyExperiment type: gui {
+experiment MyExperiment mode: gui {
     output {
-        display MyDisplay type: 2d {
+        display MyDisplay renderer: 2d {
             grid my_grid border: #black;
             species my_species aspect: default; 
         }

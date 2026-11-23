@@ -4,13 +4,11 @@
 
 This first step Illustrates how to write a model in GAMA. In particular, it describes how to structure a model and how to define species - that are the key components of GAMA models.
 
-
 ## Formulation
 
 * Definition of the **`prey`** species
 * Definition of a **`nb_preys_init`** parameter
 * Creation of `nb_preys_init` `prey` agents randomly located in the environment (size: 100x100)
-
 
 ## Model Definition
 
@@ -21,15 +19,13 @@ A GAMA model is composed of three types of sections:
 * **`species`** and **`grid`**: these sections define the species of agents composing the model. Grid is defined in the following model step "vegetation dynamic";
 * **`experiment`**: these sections define the execution context of the simulations. In particular, it defines the input (parameters) and output (displays, files...) of a model.
 
-
 More details about the different sections of a GAMA model can be found [here](ModelOrganization).
-
 
 ### Species
 A [species](RegularSpecies) represents a "prototype" of agents: it defines their common properties.
 
 A species definition requires the definition of three different elements:
- 
+
 * the internal state of its agents (attributes)
 * their behavior
 * how they are displayed (aspects)
@@ -76,7 +72,6 @@ species prey {
 } 
 ```
 
-
 ### global section
 
 The `global` section represents a specific agent, called `world`. Defining this agent follows the same principle as any agent and is, thus, defined after a species.
@@ -107,14 +102,14 @@ init {
 ```
 
 ### experiment
-An `experiment` block defines how a model can be simulated (executed). Several experiments can be defined for a given model. They are defined using : `experiment exp_name type: gui/batch { [input] [output]}`
+An `experiment` block defines how a model can be simulated (executed). Several experiments can be defined for a given model. They are defined using : `experiment exp_name mode: gui/batch { [input] [output]}`
 
 * `gui`: experiment with a graphical interface, which displays its input parameters and outputs.
 * `batch`: Allows to set up a series of simulations (w/o graphical interface).
 
 In our model, we define a gui experiment called `prey_predator` :
 ```
-experiment prey_predator type: gui {
+experiment prey_predator mode: gui {
 }
 ```
 
@@ -137,7 +132,7 @@ Note that the init, min and max values can be defined in the global variable def
 
 In the experiment, the definition of a parameter from the global variable `nb_preys_init`:
 ```
-experiment prey_predator type: gui {
+experiment prey_predator mode: gui {
     parameter "Initial number of preys: " var: nb_preys_init min: 1 max: 1000 category: "Prey" ;
 }
 ```
@@ -152,7 +147,7 @@ Each display can include different layers (like in a GIS):
 * Images: `image image_file;`
 * Charts: see later.
 
-Note that it is possible to define a [3D display](Defining3DDisplays) (for 3D display) by using the facet `type: 3d`.
+To render this display in 3D, set its `type` facet to `3d`.
 
 In our model, we define a display to draw the `prey` agents.
 ```
@@ -163,9 +158,8 @@ output {
 }
 ```
 
-
 ## Complete Model
 
 ```gaml reference
-https://github.com/gama-platform/gama/blob/main/gama.library/tutorials/Predator%20Prey/models/Model%2001.gaml
+https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/Predator%20Prey%20Tutorial/models/Model%2001.gaml
 ```

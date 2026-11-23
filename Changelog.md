@@ -1,984 +1,552 @@
 # Changelog
-# Changelog
 
-## Unreleased 2026 development changes
+## Major changes from 2025-06 to 2026-11
 
-### Experiment execution controls and pause-state migration
+This major release follows the 2025-06 stable release. For modelers, the main changes are: faster simulations (spatial queries, matrix operations, and data serialization), a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, a cleaner GAML syntax, new geospatial capabilities (GeoPackage import/export, raster grid writing), extended chart customization, a solver plugin with shared GAML syntax for constraint programming and mixed-integer linear programming (MILP), ONNX neural network inference, ROS robotics, and gamepad input.
 
-The experiment agent exposes `play`, `pause`, `step_once`, `step_back`, `synchronize`,
-`desynchronize` and `reload`, using the existing GUI/server controller paths.
-Execution affects all simulations scheduled by the receiving experiment. Stepping,
-rewinding and reload requests are deferred to the current experiment-cycle boundary
-and processed asynchronously. `step_back` requires recording (`record: true`) and an
-available recorder; reload replaces experiment/simulation agents. `die` still closes
-the experiment, not GAMA. Non-interactive headless controllers reject unsupported
-execution controls. Display synchronization is currently platform-wide.
+For developers, this release also brings reworked external client libraries (Python and TypeScript/JavaScript) to drive GAMA programmatically from outside the platform, a headless server with command-queue management, and a reworked batch experiment architecture.
 
-Read-only `experiment.status` matches the server query (`RUNNING`, `PAUSED`, `NONE`).
-`experiment.is_paused` reports scheduler pause; `experiment.is_synchronized` reports
-the shared rendering synchronization flag. Read-only `simulation.is_on_user_hold`
-reports only the simulation's user-interaction hold. Such a hold can coexist with
-`RUNNING`; `play` does not release a user panel.
+### Highlights
 
-**Migration:** model-species/simulation `pause` and `resume` are deprecated delegates
-to experiment `pause` and `play`. Simulation `paused` is deprecated and read-only,
-retaining its combined-state getter; its former setter silently did nothing.
-Assignments now fail validation. Replace scheduler-state reads with
-`experiment.is_paused`, user-hold reads with `simulation.is_on_user_hold`, and
-pause/resume assignments with experiment actions. Neither new flag is assignable.
-See the [complete experiment-agent guide](ExperimentAgent) and
-[migration instructions](Migrating-from-2025-06#experiment-execution-controls-and-pause-state).
-
-## Major changes from 1.9.3 to 2025-06
-
-This is a major release, bringing numerous bug fixes, performance improvements, and new features across the platform. Key highlights include a more robust gama-server, significant UI/UX enhancements, expanded data type operations, and important updates to the physics engine and agent control architectures. This version is built on Eclipse 2025-03 and requires JDK21.
+- **Faster simulations** - spatial queries, matrix/field computations, string operations, and data serialization are all significantly quicker than in 2025-06. Saving and restoring simulation state is now much faster thanks to a new binary format.
+- **New `dataframe` type** - manipulate tabular data (pivot, join, group-by, filter) directly in GAML with full static typing. Example models are included in the library.
+- **New class system** - define your own object types with attributes, methods, inheritance, and composition. Objects can be stored in variables, lists, maps, and passed between agents.
+- **Named lambda parameters** - name the current element in an iterator and nest operations with a different name at each level.
+- **Cleaner GAML syntax** - long-deprecated constructs have been removed (`with: [a::1]`, `do action:`, `let/set`, `list of: T`, arrow braces, etc.) and replaced with more readable, unambiguous alternatives.
+- **OpenGL4 renderer** - an alternative to the existing OpenGL renderer, with equivalent functionality in this release.
+- **Updated interface** - a refreshed visual style with thinner, more consistent icons and an updated splash screen.
+- **Optional GitHub Copilot extension** - add a code assistant to the GAML editor by installing the Copilot extension.
+- **Reorganized model library** - the example model library has been restructured into a clearer hierarchy (Demos, Recipes, Data, Tutorials) so it is easier to find what you are looking for.
+- **Two new tutorials** - Forager reinforcement learning and SIR sensitivity analysis. Both tutorials include example GAML models in the GAMA model library.
+- **New geospatial capabilities** - GeoPackage import/export, raster grid writing via `GamaGridFile`, and improved grid pathfinding.
+- **Improved charts** - new color palettes, font controls, grid/axis customization, series styling, and a pluggable chart engine for easier extension.
+- **New plugins** - ONNX neural network inference, a solver plugin with shared GAML syntax for constraint programming and mixed-integer linear programming (MILP), ROS robotics integration, and gamepad input. LLM integration, PMML, Flooding, and graphical modeling plugins are also updated.
+- **Reworked external client libraries** - the Python library (`pip install gama-client`) has been completely reworked (v2.0, breaking changes), and the TypeScript/JavaScript library has been fully refactored (v2.1). Both now offer a clean, typed API to control GAMA headless from external programs.
+- **More robust headless server** - command-queue management, status listening, logging, and a new extension point for custom commands.
 
 ### Detailed changes
 
 <details>
  <summary>This release of GAMA contains new features and fixes, including:</summary>
 
-*   **Core & Execution:**
-    *   Significant performance optimizations in core execution ([#271](https://github.com/gama-platform/gama/issues/271), [#291](https://github.com/gama-platform/gama/issues/291)).
-    *   Rework of simulation exploration methods to fix many bugs and clean up the outputs ([#186](https://github.com/gama-platform/gama/issues/186))
-    *   Fixed several memory leaks, improving long-running simulation stability ([#317](https://github.com/gama-platform/gama/issues/317), [#489](https://github.com/gama-platform/gama/issues/489)).
-    *   Improved handling of file paths on Windows to prevent string concatenation issues ([#467](https://github.com/gama-platform/gama/issues/467)).
-    *   Enhanced unit testing framework ([#182](https://github.com/gama-platform/gama/issues/182) and many new unit test files to increase the coverage).
-    *   Now built on Eclipse 2025-03 and requires JDK21 ([#213](https://github.com/gama-platform/gama/issues/213), [#248](https://github.com/gama-platform/gama/issues/248), [#414](https://github.com/gama-platform/gama/issues/414)).
+*   **Performance:**
+    *   Spatial queries (grid and quadtree) are significantly faster, especially in models with many agents ([#1265](https://github.com/gama-platform/gama/pull/1265), [#1225](https://github.com/gama-platform/gama/pull/1225), [#1233](https://github.com/gama-platform/gama/pull/1233), [#1247](https://github.com/gama-platform/gama/pull/1247)).
+    *   The Java Vector API speeds up existing element-wise numeric-matrix operations such as `+`, `-`, `*`, `/`, scalar powers, `abs`, `sin` and `cos`, plus selected field calculations. New matrix-scalar comparisons and matrix-valued `ifelse` also have vectorized implementations; model expressions need no special vector type or setting ([matrix and field optimizations](https://github.com/gama-platform/gama/commit/025ac546241c138f11ec4a87d034e5db602b0e4d), [new matrix operations](https://github.com/gama-platform/gama/commit/b16056b3d2b5fabe6b8c93ad1c37d934a7dd9720)).
+    *   String operations (concatenation, matching) in hot loops are faster due to regex caching ([#1093](https://github.com/gama-platform/gama/pull/1093)).
+    *   Saving and restoring simulation state is much faster thanks to a new binary serialization format ([#1234](https://github.com/gama-platform/gama/pull/1234)).
+    *   Simulation initialization avoids unnecessary memory allocations ([#1276](https://github.com/gama-platform/gama/pull/1276), [#1125](https://github.com/gama-platform/gama/pull/1125), [#1120](https://github.com/gama-platform/gama/pull/1120)).
+    *   Grid pathfinding (BFS) is faster ([#1247](https://github.com/gama-platform/gama/pull/1247)).
+    *   Repeated data saving to the same file is faster (file resolution cached) ([#1103](https://github.com/gama-platform/gama/pull/1103)).
 
+*   **Data types & operators:**
+    *   New `dataframe` type with pivot, join, group-by and full static typing ([#1006](https://github.com/gama-platform/gama/pull/1006), [#1007](https://github.com/gama-platform/gama/pull/1007), [#1071](https://github.com/gama-platform/gama/pull/1071)).
+    *   Added matrix operations including `shift`, scalar comparisons that produce matrices, and matrix-valued `ifelse`. Grid attributes can be read and assigned as typed spatial matrices with `cell[attribute]` and `cell[attribute] <- matrix`; grid `collect` also preserves spatial structure. These operations support matrix-based grid calculations and replace the older string-based `matrix_with(grid, "attribute")` and `set_values` forms; see the [migration guide](Migrating-from-2025-06#grid-attribute-access-as-matrices) ([matrix and grid operations](https://github.com/gama-platform/gama/commit/c19ceffafa), [matrix operation implementations](https://github.com/gama-platform/gama/commit/b16056b3d2b5fabe6b8c93ad1c37d934a7dd9720)).
+    *   Named lambda parameters allow nested iterations to refer to the current element at each level, for example `agents collect(a: a.my_list sum(b: b.my_value))` ([container operator examples](https://github.com/gama-platform/gama/blob/main/gama.core/src/gama/gaml/operators/Containers.java)).
+    *   Expanded slicing for lists and matrices: `slice` supports inclusive endpoints, negative indices and forward or reverse steps; `sublist` and `submatrix` select explicit indices, including repeated indices for lists, while `submatrix` also supports ranges ([container operators](https://github.com/gama-platform/gama/blob/main/gama.core/src/gama/gaml/operators/Containers.java)).
+    *   Missing string operators implemented ([#760](https://github.com/gama-platform/gama/pull/760)).
+    *   Fixed negative dates and antiquity handling ([#1199](https://github.com/gama-platform/gama/pull/1199), [#1022](https://github.com/gama-platform/gama/pull/1022)).
+    *   Fixed `every` operator drift with calendar-based durations (`#month`, `#year`) ([#1025](https://github.com/gama-platform/gama/pull/1025)).
+    *   Added `text` property to files for easy text reading ([#1044](https://github.com/gama-platform/gama/pull/1044)).
+    *   Added `skills` attribute to species for programmatic skill inspection ([#1030](https://github.com/gama-platform/gama/pull/1030)).
+    *   Fixed `binomial` operator edge cases and added guards ([#744](https://github.com/gama-platform/gama/pull/744)).
+    *   Various maths and stats operator fixes ([#1135](https://github.com/gama-platform/gama/pull/1135), [#1134](https://github.com/gama-platform/gama/pull/1134)).
 
-*   **GAMA Server:**
-    *   Numerous fixes and stability improvements for `gama-server` ([#691](https://github.com/gama-platform/gama/issues/691)).
-    *   Added `describe` command to get a model's description ([#404](https://github.com/gama-platform/gama/issues/404)).
-    *   Improved error handling, connection management, and socket stability ([#281](https://github.com/gama-platform/gama/issues/281), [#237](https://github.com/gama-platform/gama/issues/237)).
-    *   Enhanced `expression` command capabilities ([#620](https://github.com/gama-platform/gama/issues/620), [#621](https://github.com/gama-platform/gama/issues/621)).
+*   **Modeling & simulation:**
+    *   Experiment and simulation scopes are explicit in GAMA 2026-11. An experiment no longer reads or modifies a simulation's species populations implicitly: select a simulation when working with its agents. Parameters and user commands declared in an experiment target the current simulation by default; add `of: experiment` when they should control experiment-level values or actions. Experiment actions can opt into the current simulation with `actions_context: simulation`, which is useful for adapters and comodels. This makes ownership clear when an experiment manages several simulations; commands still target one selected simulation unless the model explicitly iterates over `simulations`. See [experiment and simulation contexts](ExperimentAgent#experiment-and-simulation-contexts) and [user commands in GUI experiments](DefiningUserInteraction).
+    *   Experiment declarations now use `mode:` (for example, `mode: gui`) and displays use `renderer:` (for example, `renderer: 2d`). These facets make the experiment's execution mode distinct from its display renderer; update models that used `type:` for these choices. See [the migration guide](Migrating-from-2025-06#experiment-and-display-facets) and [display examples](DefiningDisplaysGeneralities).
+    *   New SPARQL query operator for querying RDF data ([#768](https://github.com/gama-platform/gama/pull/768)).
+    *   New stats tools for model analysis ([#977](https://github.com/gama-platform/gama/pull/977)).
+    *   Fixed exploration facets (sensitivity analysis, calibration) ([#1009](https://github.com/gama-platform/gama/pull/1009)).
+    *   Reworked batch experiment architecture - more reliable, better reproducibility controls, and a pluggable design for custom output handling ([#1252](https://github.com/gama-platform/gama/pull/1252), [#731](https://github.com/gama-platform/gama/pull/731)).
+    *   Pedestrian skill: fixed issues and added new features ([#1161](https://github.com/gama-platform/gama/pull/1161)).
+    *   Physics engine: generic joint support for complex mechanical systems ([#748](https://github.com/gama-platform/gama/pull/748)).
+    *   Fixed overlapping and spatial queries for geometries outside the world shape ([#1200](https://github.com/gama-platform/gama/pull/1200)).
+    *   Various GAML compilation and runtime fixes ([#1236](https://github.com/gama-platform/gama/pull/1236), [#1238](https://github.com/gama-platform/gama/pull/1238), [#1280](https://github.com/gama-platform/gama/pull/1280)).
 
-*   **UI/UX:**
-    *   Status bar now provides more information and is more responsive ([#319](https://github.com/gama-platform/gama/issues/319), [#337](https://github.com/gama-platform/gama/issues/337)).
-    *   General theme and display rendering improvements ([#373](https://github.com/gama-platform/gama/issues/373), [#520](https://github.com/gama-platform/gama/issues/520)).
-    *   Parameter view now supports better organization and filtering ([#645](https://github.com/gama-platform/gama/issues/645), [#576](https://github.com/gama-platform/gama/issues/576)).
-    *   Added new navigation and outline features for easier model exploration ([#591](https://github.com/gama-platform/gama/issues/591)).
-    *   Fixed various UI scaling issues on Windows.
-    *   New sharper icons
+*   **Geospatial & data I/O:**
+    *   Dataframe file operators support tabular import and export with CSV, JSON, XLSX, Parquet and Avro.
+    *   GeoPackage import and export support ([#1246](https://github.com/gama-platform/gama/pull/1246)).
+    *   Raster grid writing: save `GamaGridFile` to disk using GeoTools ([#1216](https://github.com/gama-platform/gama/pull/1216)).
+    *   Improved file caching with proper invalidation ([#1130](https://github.com/gama-platform/gama/pull/1130)).
 
-*   **Data Types & Operators:**
-    *   Improvements to `field` and `image` types for better performance and reliability ([#460](https://github.com/gama-platform/gama/issues/460), [#461](https://github.com/gama-platform/gama/issues/461), [#262](https://github.com/gama-platform/gama/issues/262), [#263](https://github.com/gama-platform/gama/issues/263)).
-    *   New operators for advanced data manipulation ([#687](https://github.com/gama-platform/gama/issues/687), [#292](https://github.com/gama-platform/gama/issues/292), [#699](https://github.com/gama-platform/gama/pull/699), [#430](https://github.com/gama-platform/gama/issues/430)).
-    *   Enhancements to matrix and geometry operations.
-    *   Improved file handling with new buffering strategies and better I/O performance ([#318](https://github.com/gama-platform/gama/issues/318), [#482](https://github.com/gama-platform/gama/issues/482), [#274](https://github.com/gama-platform/gama/issues/274), [#183](https://github.com/gama-platform/gama/issues/183), [#275](https://github.com/gama-platform/gama/issues/275), [#288](https://github.com/gama-platform/gama/issues/288)).
+*   **Charts & visualization:**
+    *   Reworked chart architecture with a pluggable engine - easier to extend and customize ([#1226](https://github.com/gama-platform/gama/pull/1226)).
+    *   New chart customization: color palettes (Swiss, Warm Amber, Mineral, Vivid, Tableau 10, Neon, Pastel, Qualitative, Diverging, Basic, Pivot-based, Random), font controls (title, labels, ticks), grid/axis colors, line thickness, series styling, marker visibility ([#1226](https://github.com/gama-platform/gama/pull/1226)).
+    *   New `x_min`, `x_max`, `y_min`, `y_max` facets for single-bound axis control ([#1028](https://github.com/gama-platform/gama/pull/1028)).
+    *   New `y2_tick_values_visible` facet for second Y axis ([#1205](https://github.com/gama-platform/gama/pull/1205)).
+    *   Fixed chart legend customization and visibility issues ([#1186](https://github.com/gama-platform/gama/pull/1186), [#1194](https://github.com/gama-platform/gama/pull/1194), [#1224](https://github.com/gama-platform/gama/pull/1224)).
+    *   Fixed histogram chart dataset binding ([#1230](https://github.com/gama-platform/gama/pull/1230)).
+    *   Fixed `series_label_position: onchart` ignoring `color` facet for bar chart labels ([#1027](https://github.com/gama-platform/gama/pull/1027)).
 
-*   **Modeling & Simulation:**
-    *   Physics engine has been updated with several fixes and improvements ( [#265](https://github.com/gama-platform/gama/issues/265), [#242](https://github.com/gama-platform/gama/issues/242)).
-    *   Fixed issues in loops ([#374](https://github.com/gama-platform/gama/issues/374)).
-    *   Enhancements to the pedestrian and mobility skills.
-    *   Fixed various bugs in `with_max_of` and `with_min_of` operators ([#725](https://github.com/gama-platform/gama/issues/725)).
+*   **OpenGL / 3D rendering:**
+    *   Introduced OpenGL4 as an alternative display renderer alongside the existing OpenGL renderer. It provides equivalent functionality in this release and a separate implementation for future rendering work.
+    *   Removed unintended yellow tint from textured meshes in OpenGL4 ([#1267](https://github.com/gama-platform/gama/pull/1267)).
+    *   Lighting now correctly applied to OpenGL textures; OpenGL4 light/camera statements accepted ([#1268](https://github.com/gama-platform/gama/pull/1268)).
+    *   Fixed antialias preference being forced after first step ([#1197](https://github.com/gama-platform/gama/pull/1197)).
+    *   Fixed keystone overlay rendering at half screen size on HiDPI displays ([#1096](https://github.com/gama-platform/gama/pull/1096)).
+    *   Fixed keystone mode freezing on macOS ([#1034](https://github.com/gama-platform/gama/pull/1034)).
+    *   Fixed rotated text flickering in 3D displays ([#1023](https://github.com/gama-platform/gama/pull/1023)).
 
-*   **Development:**
-    *   Code editor responsiveness and syntax highlighting have been improved ([#195](https://github.com/gama-platform/gama/issues/195), [#391](https://github.com/gama-platform/gama/issues/391)).
-    *   Clearer handling of errors and problems related to import ([#542](https://github.com/gama-platform/gama/issues/542), [#534](https://github.com/gama-platform/gama/issues/534), [#531](https://github.com/gama-platform/gama/issues/531))
-    *   Fixes to the build and deployment pipeline.
+*   **Editor & UI:**
+    *   Refreshed the interface with thinner, more consistent icons and an updated splash screen.
+    *   Added a JSON/GeoJSON source editor and a GIS viewer for GML files.
+    *   Added "Extract Action" refactoring to the GAML editor ([#1046](https://github.com/gama-platform/gama/pull/1046)).
+    *   Interactive console now keeps a permanent execution context between experiments ([#1045](https://github.com/gama-platform/gama/pull/1045)).
+    *   Console can keep its contents between experiments (new preference) ([#660](https://github.com/gama-platform/gama/pull/660)).
+    *   Improved Garbage Collect button with memory info display ([#1255](https://github.com/gama-platform/gama/pull/1255)).
+    *   Fixed `if`/`else` folding hiding the else clause in the editor ([#1116](https://github.com/gama-platform/gama/pull/1116)).
+    *   Fixed inconsistent multi-pane layout on Windows (stale sash containers) ([#985](https://github.com/gama-platform/gama/pull/985)).
+    *   Fixed ghost "imported file" errors in editor after model run ([#1019](https://github.com/gama-platform/gama/pull/1019)).
+    *   Fixed User Model Library filled with unexpected projects ([#1219](https://github.com/gama-platform/gama/pull/1219)).
+    *   Fixed models library loading on new workspace ([#1189](https://github.com/gama-platform/gama/pull/1189)).
+    *   Fixed deleted workspaces appearing in dropdown ([#1048](https://github.com/gama-platform/gama/pull/1048)).
+    *   Fixed "Add Monitor" from Views menu when monitors are in Parameters view ([#1026](https://github.com/gama-platform/gama/pull/1026)).
+    *   Fixed "Add an experiment to the model" inserting template before last line ([#1029](https://github.com/gama-platform/gama/pull/1029)).
+    *   Fixed `#mouse_click` event not recognized in event layer ([#1191](https://github.com/gama-platform/gama/pull/1191)).
+    *   Fixed simulation parameter min/max button enabling in UI ([#1178](https://github.com/gama-platform/gama/pull/1178), [#1190](https://github.com/gama-platform/gama/pull/1190)).
+    *   Fixed Synchronize button state on experiment reload ([#1206](https://github.com/gama-platform/gama/pull/1206)).
+    *   Fixed synchronized output affecting other experiments ([#1173](https://github.com/gama-platform/gama/pull/1173)).
+    *   Synchronize model commands with experiment cycles ([#1266](https://github.com/gama-platform/gama/pull/1266)).
+    *   Fixed Windows splash text and navigator search clipping ([#1285](https://github.com/gama-platform/gama/pull/1285)).
+    *   Optimized quick-access matching ([#1235](https://github.com/gama-platform/gama/pull/1235)).
+    *   Fixed failed startup simulations: preserve error display and reset perspective on next launch ([#1114](https://github.com/gama-platform/gama/pull/1114)).
+    *   Show terminal boundary in the launch experiment overlay ([#1113](https://github.com/gama-platform/gama/pull/1113)).
+    *   `gama.ui.devtools` revivals: GAMA menu, Clean & Rebuild, config checker, up-to-date wizards ([#1270](https://github.com/gama-platform/gama/pull/1270)).
+
+*   **Class & GAML language:**
+    *   New class system: define custom object types with attributes, methods, inheritance, and composition ([#1193](https://github.com/gama-platform/gama/pull/1193), [#1155](https://github.com/gama-platform/gama/pull/1155), [#1192](https://github.com/gama-platform/gama/pull/1192)).
+    *   Disallowed `reflex`, `aspect`, and `init` blocks in class definitions (these are species-only constructs) ([#1193](https://github.com/gama-platform/gama/pull/1193)).
+    *   Fixed runtime bugs in instances of classes ([#1155](https://github.com/gama-platform/gama/pull/1155)).
+    *   Handle `Class` as parent of `Species` gracefully ([#1192](https://github.com/gama-platform/gama/pull/1192)).
+    *   Disallowed aspect and attribute name collisions in species ([#1196](https://github.com/gama-platform/gama/pull/1196)).
+    *   Migrated standalone GAML tests to annotations for better maintainability ([#1241](https://github.com/gama-platform/gama/pull/1241)).
+
+*   **Development & CI:**
+    *   Introduced `gama.api` to separate public platform interfaces from internal core implementation and support a more modular architecture.
+    *   Dependencies diet (removal of unused dependencies) ([#1139](https://github.com/gama-platform/gama/pull/1139)).
+    *   Generate documentation in a deterministic order ([#1147](https://github.com/gama-platform/gama/pull/1147)).
+    *   Dependencies graph generation & web UI for developers ([#1142](https://github.com/gama-platform/gama/pull/1142)).
+    *   CI: Maven dependency cache, build cache, security hardening ([#1088](https://github.com/gama-platform/gama/pull/1088), [#1086](https://github.com/gama-platform/gama/pull/1086), [#1090](https://github.com/gama-platform/gama/pull/1090), [#1077](https://github.com/gama-platform/gama/pull/1077)).
+    *   CI: Mac signing scripts, updated zip with JDK script ([#1078](https://github.com/gama-platform/gama/pull/1078), [#1080](https://github.com/gama-platform/gama/pull/1080), [#1085](https://github.com/gama-platform/gama/pull/1085), [#1083](https://github.com/gama-platform/gama/pull/1083)).
+    *   Linux/Wayland: warning on GUI startup ([#1138](https://github.com/gama-platform/gama/pull/1138)).
 
 </details>
+
+***
+
+### Classes and Objects in GAML (new)
+
+GAMA 2026-11 introduces a full object-oriented class system. You can now define your own data types with attributes, methods, inheritance, and composition, without creating agents. Objects are ordinary GAML values: they can be stored in variables, put in lists or maps, passed as arguments, and returned from actions.
+
+In agent-based modeling, you often need entities that exist purely to represent data (a point, a segment, a configuration, a set of related parameters) or to group functions together. These are not real simulation entities: they do not move, do not interact spatially, and do not need to be scheduled cycle by cycle. Modeling them as agents is possible but wasteful: every agent carries the overhead of spatial indexing, scheduling, and lifecycle management. The new class system lets you represent such entities as lightweight objects: no spatialization by default, no scheduling, no agent overhead. This makes models cleaner (you only create agents for things that truly behave) and faster (less memory, fewer spatial queries, lighter scheduling).
+
+- `class` block defines a pure data/logic type (no agent, no population)
+- Attributes declared with the same `<type> <name> <- <default>` syntax as species variables
+- Constructor call: `ClassName(attr1: v1, attr2: v2)` - only listed attributes are overridden
+- Methods (actions) with typed parameters and return values
+- Inheritance: a class can extend another class
+- Composition: a class attribute can be of another user-defined class type
+- Objects in collections: `list<my_class>`, `map<string, my_class>`, etc.
+
+A class is declared with the `class` statement:
+
+```gaml
+class point2d {
+    float x <- 0.0;
+    float y <- 0.0;
+
+    float distance_to(point2d other) {
+        return sqrt((x - other.x) ^ 2 + (y - other.y) ^ 2);
+    }
+}
+```
+
+Instances are created and used like any other value:
+
+```gaml
+global {
+    init {
+        point2d p1 <- point2d(x: 3.0, y: 4.0);
+        point2d p2 <- point2d(x: 6.0);       // y stays 0.0 (default)
+        write "distance = " + p1.distance_to(p2);
+
+        list<point2d> pts <- [point2d(x: 1.0, y: 0.0), point2d(x: 4.0, y: 0.0)];
+        write "gap = " + pts[0].distance_to(pts[1]);
+    }
+}
+```
+
+See the full tutorial on [Class Definition](ClassDefinition) for a step-by-step guide, and the [example models in the library](https://github.com/gama-platform/gama/tree/260f9b0584/gama.library/models/Recipes/Define%20Classes) (Classes 01 to 05 + Showcase).
+
+***
+
+### GAMA Server (headless mode)
+
+The headless server (`gama-server`) has received significant improvements in this release, making it more reliable and easier to integrate into external workflows:
+
+*   **Command-queue management** - a new preference (`pref_server_command_queue_size`, int, default 50) controls the maximum number of pending commands, preventing memory issues when sending many requests rapidly ([#1154](https://github.com/gama-platform/gama/pull/1154)).
+*   **Simulation status messages** - server clients receive experiment lifecycle updates and a separate run-completion event. Clients can request the current lifecycle state and enable or disable status-bar message forwarding while an experiment is loaded ([#1278](https://github.com/gama-platform/gama/pull/1278); [command details](HeadlessServer#simulation-status-subscribe)).
+*   **New `gama.server_command` extension point** - plugins can register custom commands that are available over the WebSocket protocol ([#1129](https://github.com/gama-platform/gama/pull/1129)).
+*   **Desktop server console** - the GUI includes a server console for viewing server messages and connected clients, changing the port, and starting, stopping or restarting the server. Its menu also controls startup and exchange logging; the desktop server remains disabled by default.
+*   **Server regression tests** - automated tests cover server command handling, error cases and lifecycle behavior.
+*   **Crash resilience** - ensures an answer is always sent back to the client even when a command crashes, and performs complete cleanup of experiments on error ([#1154](https://github.com/gama-platform/gama/pull/1154)).
+*   **Server logging** - new preferences (`pref_server_log`: bool, default false; `pref_server_log_directory`: string path, default `~/.gama/server-logs`) for enabling server-side logging and choosing the log directory ([#1154](https://github.com/gama-platform/gama/pull/1154)).
+*   **Various stability fixes** ([#1068](https://github.com/gama-platform/gama/pull/1068), [#1149](https://github.com/gama-platform/gama/pull/1149)).
+
+***
+
+### External libraries & tools
+
+The [gama.clients](https://github.com/gama-platform/gama.clients) repository provides client libraries to control GAMA headless from external programs - ideal for automation scripts, web dashboards, or integrating GAMA into larger data pipelines. Both libraries communicate over WebSockets with a running `gama-server` instance and handle the JSON protocol transparently. No GAMA installation is required on the client side.
+
+#### Python - `gama-client` (v2.0)
+
+**Install:** `pip install gama-client`
+
+The Python library existed in v1.x but has been **completely reworked** for this release (v2.0, breaking changes from 1.x):
+
+- **Simplified API** - a clean synchronous client (`GamaSyncClient`) as the default entry point, plus async and awaitable variants for advanced use cases.
+- **Removed `nest_asyncio` dependency** - no more event-loop hacks; the library works cleanly in any Python environment.
+- **New commands** - `ask` (call an action on a specific agent), `validate`, `describe`, `download`, `upload`, `exit`.
+- **Seed control** - `load` and `reload` now accept a `seed` parameter for reproducible runs.
+- **Better error handling** - timeouts, connection errors, and runtime GAML errors are properly surfaced without crashing the client.
+- **Performance improvements** - reduced per-message overhead (shared counter instead of UUID generation), fixed a memory leak in the command loop, and optimized the listening loop.
+- **Full test suite** - unit tests covering all commands, error cases and edge cases.
+
+```python
+from gama_client.sync_client import GamaSyncClient
+
+with GamaSyncClient() as client:
+    client.load("my_model.gaml")
+    client.play()
+    result = client.expression("length(agents)")
+    print(result)
+```
+
+#### TypeScript / JavaScript - `gama-client` (v2.1)
+
+**Install:** `npm install gama-client` (or use the local build)
+
+The TypeScript library has also been **fully refactored** (v1 to v2, breaking changes):
+
+- **Clean typed API** - all methods return properly typed `GamaMessage` responses; public types are exposed through the package entry point.
+- **Browser support** - automatically falls back to the browser's native WebSocket when running in a web page (no Node.js required).
+- **Robust experiment lifecycle** - `stop()` properly resolves once the experiment is gone, distinguishes interrupted runs from deliberate pauses, and no longer adopts another session's state.
+- **Safer agent references** - `ask()` validates agent reference format and arguments before sending.
+- **Full test suite** - on par with the Python library, covering all protocol interactions.
+
+```typescript
+import { GamaClient } from "gama-client";
+
+const client = new GamaClient("ws://localhost:6868");
+await client.connect();
+await client.load("my_model.gaml");
+await client.play();
+const result = await client.expression("length(agents)");
+console.log(result.content);
+```
+
+#### Reinforcement learning - `gama-gymnasium` (optimized) and `gama-pettingzoo` (first release)
+
+Two companion libraries bridge GAMA with the Python reinforcement learning ecosystem:
+
+- **gama-gymnasium** ([repository](https://github.com/gama-platform/gama-gymnasium)) - exposes a GAMA model as a [Gymnasium](https://www.gymnasium.dev/) environment so you can plug any RL algorithm (PPO, SAC, DQN, ...) from Stable-Baselines3 or RLlib directly into your simulation. This release brings performance optimizations and improved stability for long training runs.
+- **gama-pettingzoo** ([repository](https://github.com/gama-platform/gama-pettingzoo)) - first stable release. Exposes a GAMA model as a [PettingZoo](https://pettingzoo.farama.org/) multi-agent environment, enabling multi-agent reinforcement learning (MARL) where multiple learners interact with the same GAMA world.
+
+Both libraries communicate over the same WebSocket protocol as `gama-server` and require no additional GAMA-side setup beyond running a model in server mode.
 
 ***
 
 ### Changes that can impact models
 
-#### 🔴 Errors 🔴: concepts that need to be written differently
-
-<details>
- <summary>View detailed changes</summary>
-
-*   **Data manipulation**: Due to stricter typing rules, manipulating data, especially of containers, now requires either more explicit typing from the beginning or casting otherwise some compilation errors might appear. Overall there is no difference in what could be achieved with the language, see [#684](https://github.com/gama-platform/gama/issues/684) for example.
-
-A large number of elements of the gaml langage that were considered deprecated have been deleted, here is an exhaustive list of the changes and what you could use as a replacement:
-
-##### In skills
-
-###### **Driving Skill**
-- **Variables:**
-  - `real_speed` &rarr; use `speed` instead
-  - `targets` (list of points) &rarr; removed
-  - `security_distance_coeff`, `min_security_distance` &rarr; use `safety_distance_coeff`, `min_safety_distance`
-  - `current_lane` &rarr; removed, no replacement
-  - `on_linked_road` &rarr; use `using_linked_road` instead
-  - `proba_lane_change_up`, `proba_lane_change_down` &rarr; use MOBIL model parameters
-- **Actions:**
-  - `advanced_follow_driving` &rarr; removed
-  - `path_from_nodes` &rarr; use `compute_path` with `nodes` facet
-  - `speed_choice` &rarr; removed
-  - `lane_choice` &rarr; use `choose_lane` instead
-- **Names:**
-  - `advanced_driving` &rarr; renamed to `driving`
-  - `skill_road` &rarr; renamed to `road_skill`
-  - `skill_road_node` &rarr; renamed to `intersection`
-- **Other:**
-  - `unregister` action in `road` skill &rarr; use `unregister` of the driving skill
-
----
-
-###### **Moving Skill**
-- **Variables:**
-  - `destination` &rarr; removed
-
----
-
-###### **Communicating/FIPA Skill**
-- **Names:**
-  - `communicating` skill &rarr; use `fipa` skill instead
-- **Actions:**
-  - `send` in `fipa` &rarr; use `start_conversation`
-
----
-
-###### **Database Skill**
-- **Actions:**
-  - `timeStamp` &rarr; use `gama.machine_time` variable
-
----
-
-###### **Grid Context**
-- **Variables:**
-  - `neighbours` &rarr; use `neighbors` instead
-
----
-
-##### In statements
-
-###### **Display Statement**
-- **Facets:**
-  - `refresh_every` &rarr; use `refresh: every(n)`
-  - `focus` &rarr; insert `camera default target: the_agent;` in layer definitions (not available in Java2D)
-  - `synchronized` &rarr; now a property of `output`, not per-view
-  - `scale` &rarr; always displayed, facet removed
-  - `draw_env` &rarr; use `axes`
-  - `ambient_light`, `diffuse_light`, `draw_diffuse_light` &rarr; use `light` statement
-  - Camera facets: `camera_pos`, `camera_location`, `camera_target`, `camera_look_pos`, `camera_orientation`, `camera_up_vector`, `camera_lens`, `camera_interaction` &rarr; use `camera` statement
-  - `rotate` &rarr; removed
-
----
-
-###### **Monitor Statement**
-- **Facets:**
-  - `refresh_every` &rarr; use `refresh: every(n)`
-
----
-
-###### **Permanent Statement**
-- **Facets:**
-  - `layout`, `toolbars`, `tabs` &rarr; use `layout` statement
-  - `synchronized` &rarr; removed
-
----
-
-###### **Do Statement**
-- **Facets:**
-  - `returns` &rarr; assign result directly to variable
-
----
-
-###### **Save Statement**
-- **Facets:**
-  - `type` &rarr; use `format`
-  - `with` &rarr; use `attributes`
-
----
-
-###### **Draw Statement**
-- **Facets:**
-  - `rounded` &rarr; use `squircle` operator for rounded circles
-  - `bitmap` &rarr; use `perspective`
-  - `empty` &rarr; use `wireframe`
-
----
-
-###### **Variable Declarations**
-- **Facets:**
-  - `value` &rarr; use `update`
-  - `category`, `parameter` facets &rarr; use `parameter` statement and `category` facet in `experiment`
-  - `size`, `fill_with` facets (container variables) &rarr; use `matrix_with(size, fill_with)` or `list_with(size, fill_with)`
-
----
-
-###### **Solve Statement**
-- **Facets:**
-  - `integrated_times`, `integrated_values` &rarr; use `t[]`, `S[]`, `I[]`
-  - `step` &rarr; use `steps_size`
-
----
-
-###### **Image Layer Statement**
-- **Facets:**
-  - `file` &rarr; pass image file directly to default facet
-  - `matrix` &rarr; pass matrix directly or use `field`/`mesh` layer statement
-
----
-
-###### **Chart Layer Statement**
-- **Facets:**
-  - `tick_font_size`, `tick_font_style` &rarr; use font in `tick_font`
-  - `label_font_size`, `label_font_style` &rarr; use font in `label_font`
-  - `legend_font_size`, `label_font_style` &rarr; use font in `legend_font`
-  - `title_font_size`, `label_font_style` &rarr; use font in `title_font`
-
----
-
-###### **Grid Layer Statement** 
-- **Facets:**
-  - `lines` &rarr; use `border`
-  - `draw_as_dem`, `dem` &rarr; use `elevation`
-  - `empty` &rarr; use `wireframe`
-
-###### **Light Statement**
-- **Facets:**
-  - `position` &rarr; use `location`
-  - `spot_angle` &rarr; use `angle`
-  - `color` &rarr; use `intensity`
-  - `draw_light` &rarr; use `show`
-  - `update` &rarr; use `dynamic`
-
----
-
-###### **Diffusion Statement**
-- **Name:**
-  - `diffusion` keyword &rarr; use `diffuse`
-
----
-
-##### In the global
-
-- **Global Variables:**
-  - `machine_time` &rarr; use `gama.machine_time`
-  - `workspace_path` &rarr; use `gama.workspace_path` or `gama.workspace`
-- **Operators:**
-  - `with_optimizer_type` (graph, string) &rarr; use `with_shortestpath_algorithm`
-  - `buffer`, `enlarged_by`, `+` (shape, map) &rarr; use those operators with (shape, distance, number_of_segments) or (shape, distance, number_of_segments, end_cap) parameters instead
-  - `is_clockwise`, `change_clockwise` (geometry) &rarr; removed as all geometries now clockwise
-  - `user_input` &rarr; use `user_input_dialog`, replace maps by lists of `enter()`/`choose()`
-  - `as_json_string` &rarr; use `to_json`
-
-
-</details>
-
-#### 🟠 Warnings 🟠: concepts that should be updated
-
-<details>
- <summary>View detailed changes</summary>
-
-*   Several display facets have been deprecated and will be removed in a future version. Please consult the documentation to update your models.
-*   It is recommended to review and refactor models for performance optimizations, especially those using large datasets or complex spatial operations.
-
-</details>
-
-### Preferences
-
-<details>
- <summary>View detailed changes</summary>
-
-*   **Display**: New preferences for display synchronization and rendering have been added.
-*   **Files**: Added options for file buffering strategies to fine-tune I/O performance.
-*   **Server**: New settings to configure the `gama-server` port and other parameters directly from the preferences.
-*   **UI**: More customization options for the user interface.
-*   **Performance**: New parameters for performance tuning are available in the experimental section.
-
-</details>
-
-### Added models
-
-<details>
- <summary>View all new models list</summary>
-
-*   Several new example models have been added to the library to showcase new features.
-*   Existing models have been updated to fix bugs and ensure compatibility with this new version ([#251](https://github.com/gama-platform/gama/issues/251), [#235](https://github.com/gama-platform/gama/issues/235), [#241](https://github.com/gama-platform/gama/issues/241)).
-*   Documentation for models has been improved ([#230](https://github.com/gama-platform/gama/issues/230), [#247](https://github.com/gama-platform/gama/issues/247)).
-
-</details>
-
----
----
-
-## Major changes from 1.9.2 to 1.9.3
-This is a maintenance release, aiming at fixing bugs observed in 1.9.2 and improving stability and performances. The most important changes brought by this version are a dramatic improvement in compilation time and memory usage, especially useful for large models, and a rework of gama-server which is now also available in GUI mode and with added features for both GUI and headless use.  
-
-### Detailed changes
- 
-<details>
- <summary>This release of GAMA contains new features and fixes, including:</summary>
-
-* The use of java 17 is now forced for every part of gama (some modules were still requiring older versions)
-* Switch the 3d rendering library from Jzy3d 2.4-rc to JOGL 2.5.0 
-* Improvement of the script gama-headless that previously wouldn't set gama correctly to handle recorded experiment
-* Restore the `schedule` facet that was wrongly removed
-* The headless script now loads the parameters from GAMA.ini if it's available
-* Some icons rendering have been improved
-* A new parameter to the [`darker`](https://gama-platform.org/wiki/next/OperatorsDH#darker) operator has been added to set the percentage of darkness instead of the default 10% darker
-* The "insert template" menu options that were incomplete and not always working have been fixed
-* It is now possible to call variables defined in the experiment in the interactive console
-* The handling of error messages in the interactive console have been improved
-* In the editor information messages and warnings can now be displayed directly above the line instead of having to hover the icon. It can be turned on/off with a parameter in the settings
-* A new warning has been introduced when two displays have the same name in one experiment (can cause a lot of problems)
-* The use of gis files in a comodeling context used to raise exceptions and has been fixed
-* Some operators working with geometries now do a better job at converting their input arguments
-* Some fixes have been brought to the use of variables of type `type` and the `type_of` operator
-* A new built-in variable has been introduce: `#user_location_in_display` it represents the location of the mouse in the coordinates of the display, contrary to `#user_location` that is expressed in the world's coordinate system.
-* It is now possible to get the latest alpha version of GAMA through winget with the name `GamaPlatform.GamaAlpha`
-* GAMA is now based on eclipse 2023-09
-* A small gap has been added between layers in 3d to fight some rendering problems
-* The rendering of opengl displays has been improved and is now faster
-* The library Bullet, used for the physics skills has been updated to version 18.6.0
-* The use of the `ask` statement over the list `simulations` used to produce weird behaviours but has now been fixed
-* We can now use textures in 2D displays
-* The text output of the sobol analysis can now be exported to easy to handle csv
-* It is now possible to use box2D as a physics engine to efficiently emulate 2d worlds' physics
-* Operators `antialiased`, `blurred` and `sharpened` have a new parameter to define how many times they are going to be applied to the image and have been optimized
-* The displays are now automatically updated when toggling the antialiasing option
-* All agents have a new property `index` that represents their index in the the species 
-* Some format issues in the `save` statement have been fixed
-* The display of wireframe circles in 3d has been fixed
-* Arc of circles were rendered with only half of the asked radius and it has been fixed
-* The depth parameter of the `line` operator is now taken into account and creates rectangles
-* Gama server now also runs in GUI mode and can be used to control the interface
-* The loading of models in gama-server has been optimized
-* The settings of gama-server (port, enabled/disabled, ping_interval) have been added to the settings window of gama
-* No more error raising when closing a physical simulation
-* Chart displays have been optimized and can now run forever without slowing down or increasing memory consumption
-* When using the `accumulate_value` facet for the data of a chart the x value is now updated instead of always using the first x value
-* The serialization engine XStream has completely been removed and replaced by FST, support for xml has been dropped in favor of json and binary
-* The operator `to_json` that transforms a map into a json formatted string has been introduced to replace `as_json_string` which is now deprecated
-* Gama-server sends a new kind of data: the simulation status when it's updated (loaded, paused etc.), mostly useful for interacting with GUI currently
-* The compilation of gaml models has been drastically improved and is now sped up and takes way less memory
-* An issue in the `neighbors_at` operator where it would not always pick the right geometry as a source in certain conditions has been fixed
-* The output of the stochastic analysis for the batch has been reworked
-* Some display problems in heatmap have been fixed
-* The operators to test types (`is_shape`, `is_csv` etc.) that were missing are back
-* It is now possible to have conditions in the displays
-* MQTT requests can now also benefit from the `raw` statement like other network protocols
-* Some bug have been fixed gama-server making it more resilient to client disconnection
-* Drawing speed has been improved
-* The position of scaled mesh layer was wrong and has been fixed
-* When deserializing a json containing an integer too big, it is now transformed into a float instead of raising an exception
-* The highlight functionality is back into the inspect panel
-* The use of keystone in displays with mesh was broken and is now fixed
-* The responsiveness of the code editor has been improved
-* The code coloration has been improved for some cases
-* The JGraphT library has been bumped to 1.5.2
-* A new command for gama-server is available: `validate` which can be used to check that a gaml expression is valid, either just syntactically or also semantically
-* Faster runtime access to species
-* Can now send step and stepBack commands with empty number of steps it will be considered as one step
-* Fixes the getStopCondition exception that would arise in headless legacy mode sometimes
-* Many runtime exception that were related to gama scope have been fixed, like the ones that could happen when inspecting an agent
-* Compilation errors that were sometimes shown on perfectly fine code have been fixed
-* The neighborhood of cells in hexagonal grids was sometimes wrong and has been fixed
-* Serialization of agents in list was broken and is now fixed
-* Deserialized agents are now added to the population of simulation
-* Some exceptions were raised in certain cases when clicking on buttons in the parameter view, this is now fixed
-* Using arithmetic operators on fields was causing side effects and has been fixed
- 
-
-
-</details>
-
-
-
-***
-
-### Changes that can impact models
-
-#### 🔴 Errors 🔴: concepts that need to be written differently
-
-<details>
- <summary>View detailed changes</summary>
-
-* Now that all agents have an `index` property, it can conflict with models that used to have a property called `index` defined in their agent or just some variables called `index` in the code
-* Saving a simulation is now done in binary or json and not in xml as it was the case before. It is thus not possible to save a simulation or agents in an older version of GAMA and open it in 1.9.3 and conversely.
-* graphs cannot be drawn unless they are spatial graphs, an error is now raised if a model tries to do so
-
-</details>
-
-
-
-### Preferences
-
-Three new parameters have been introduced;
-* The `enable server` parameter can be used to activate or disactivate the gama-server mode in GUI
-* The `server port` parameter will on which port will gama-server listen when running in GUI
-* The `server ping` will set the interval between two pings sent by gama-server to keep alive connections with its client
-* The `increment factor` will set the value of a factor regulating the level of z-factor (for distance between layers in opengl displays)
-
-
-### Added models
-The library of models has undergone some changes. Besides making sure all the models compile and run fine under the new version of GAMA, it also brings some new models, which are listed below:
-
-
-<details>
- <summary>View all new models list</summary>
-
-
-* The model [Box2D Library.gaml](https://github.com/gama-platform/gama/blob/d821c20e7552f582e26ab0ee1f168302a1a05e18/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Box2D%20Library.gaml) to demonstrate the use of box2d as a physics engine
-* The model [Serialization to Json.gaml](https://github.com/gama-platform/gama/blob/608733139a13c13d4516e5925c86a42471544f8f/ummisco.gama.serialize/models/Serialization/models/Serialization%20to%20Json.gaml) to showcase how to serialize objects into json in gama as well as deserialize json formatted strings into gama objects
-* The model [2 External GAMA controller.gaml](https://github.com/gama-platform/gama/commit/b64fbd5bc39bfa8f05b2a332ce2157f62e0a0ff9) can be used to understand how to use an external program (in this case html) to control gama through gama-server
-* A few classic video games like [Flappy bird.gaml](https://github.com/gama-platform/gama/commit/fc4bc538b0d02e7702bbbf951eb34d93f7d4499c), [pacman](https://github.com/gama-platform/gama/blob/2c2931185beba5f5fbb6365df9965cc2f776ebe2/gama.library/models/Toy%20Models/Games/pacman/models/pacman.gaml) and [tetris](https://github.com/gama-platform/gama/blob/2c2931185beba5f5fbb6365df9965cc2f776ebe2/gama.library/models/Toy%20Models/Games/tetris/tetris.gaml)
-* The model [Conditional aspect selection.gaml](https://github.com/gama-platform/gama/blob/e35225fe130eff4a69ac9b372eecb796ef204e64/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/Conditional%20aspect%20selection.gaml) to showcase how to select different aspects in displays according to some external condition
-
-</details>
-
-
----
----
-
-## Major changes from 1.9.1 to 1.9.2
-
-**The GAMA development team is pleased to announce the release of GAMA 1.9.2**. This is a maintenance release, aiming at fixing bugs observed in 1.9.1 and clarifying some of its concepts. No new major feature has been added, except the possibility to define `#mouse_drag` events. 
-
-### Detailed changes
-
-<details>
- <summary>This release of GAMA contains new features and fixes, including:</summary>
-
-* 2D displays can now also be locked (only from the user interface currently)
-* A new event has been introduced: `mouse_drag`, an example is available in the model library: [gama.library/models/Visualization and User Interaction/User Interaction/models/Mouse Drag.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.2/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/Mouse%20Drag.gaml)
-* Fixes potential issues with `user_location` on touch screens
-* Fixes many issues on keyboard events (see issue [#3770](https://github.com/gama-platform/gama/issues/3770), and [this commit](https://github.com/gama-platform/gama/commit/48973746ba47191f0aac92fff1908a950ae07d3c))
-* Fixes control buttons not updating while in fullscreen ([#3769](https://github.com/gama-platform/gama/issues/3769))
-* Fixes the saving of matrices using the `save` statement that was faulty for non-square matrices
-* Fixes the casting from `matrix` to `string` that was faulty for non-square matrices
-* Adds the operator `exp_rnd` to generate a random number following an exponential distribution (example in [gama.library/models/Visualization and User Interaction/Visualization/Charts/models/Distribution.gaml](https://github.com/gama-platform/gama/blob/bc6dd960f608af2a61b358cfbb1eba0d89329d05/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/Charts/models/Distribution.gaml))
-* Various fixes and improvements for the reading/writing of `csv` files (see this [commit](https://github.com/gama-platform/gama/commit/ead1fd816bf55b1f6838127122750959fc33b999), [this one](https://github.com/gama-platform/gama/commit/fbe60ca9a72f5b2be322d5bfe1b7ac179079ffcd), [this one](https://github.com/gama-platform/gama/commit/c4eb5023019a8f360d29870c7c3b7d6f425f4a8f) and this [issue](https://github.com/gama-platform/gama/issues/3817))
-* Fixes bugs in the gaml editor when a display didn't contain any code
-* Improves the display of fields/mesh ([#3796](https://github.com/gama-platform/gama/issues/3796))
-* Fixes runtime error happening in torus models in certain cases ([#3783](https://github.com/gama-platform/gama/issues/3783))
-* Improvement of the type inference system for matrices ([#3792](https://github.com/gama-platform/gama/issues/3792))
-* Fixes `hpc` flag being ignored in some cases in headless mode ([#3687](https://github.com/gama-platform/gama/issues/3687))
-* Fixes a bug in `save_simulation` where simulations with variables of type font couldn't be saved ([#3815](https://github.com/gama-platform/gama/issues/3815))
-* Fixes default camera in 3d displays not being applied unless explicitly written ([#3811](https://github.com/gama-platform/gama/issues/3811))
-* Enables steps in `loop` statement to be of float type instead of silently casting it to int ([#3810](https://github.com/gama-platform/gama/issues/3810))
-* Type casting has been made more consistent (see [#3809 for colors](https://github.com/gama-platform/gama/issues/3809), [#3803](https://github.com/gama-platform/gama/issues/3803) for lists and [#3806](https://github.com/gama-platform/gama/issues/3806) for pairs )
-* Improves memory management when drawing images (see [this commit](https://github.com/gama-platform/gama/commit/7839e38a71694621fab9174b1f8a8e5e81f866ec))
-* Fixes rendering issues in documentation navigation within gama on windows ([#3804](https://github.com/gama-platform/gama/issues/3804))
-* Better handling of `HTTP` responses (see this [commit](https://github.com/gama-platform/gama/commit/9f95125c85a3d63fe69e7c6697c3f48c1aa8e841))
-* Fixes runtime errors happening in some models with dynamic cameras ([#3821](https://github.com/gama-platform/gama/issues/3821))
-* Fixes issues related to search dialog in the help menu for macOS ([#3829](https://github.com/gama-platform/gama/issues/3829) and [#3828](https://github.com/gama-platform/gama/issues/3828))
-* Fixes some issues leading Morris exploration not being run (see this [commit](https://github.com/gama-platform/gama/commit/faa37a417e54e45d9ee305a89ed618f4ee10dd09))
-* Makes gama-server able to execute multiple commands at the same time in parallel for each client (see this [commit](https://github.com/gama-platform/gama/commit/e7abe5c69bed37472bb631aada11b88c33ee0716))
-* Adds an optional keepalive function to gama-server (see this [commit](https://github.com/gama-platform/gama/commit/e7abe5c69bed37472bb631aada11b88c33ee0716))
-* Fixes exception raising sometimes when clients disconnect from gama-server (see this [commit](https://github.com/gama-platform/gama/commit/30ab9f193dbd8fe7747d140744badc27b1351e9c))
-* Splitting the gama-server command `fetch` into two commands: `upload` and `download`
-* Adding some verification on the format and types for the `parameters` option of the `load` and `reload` commands of gama-server
-* Renaming the `memorize` type into `record` 
-* Introducing `compress` facet to indicate if a `memorize`/`record` experiment should use compression (reduces memory usage but increase computation time)
-* Introducing different formats used internally for `memorize`/`record` experiments that can be: `xml`, the legacy one, or two new ones: `json` and `binary` (both faster and more memory efficient) and can be set with the `format` facet of the experiment.
-* Fixing issues in the script `gama-headless.sh` used in macOS ([#3766](https://github.com/gama-platform/gama/issues/3766) and this [commit](https://github.com/gama-platform/gama/commit/1f0436ea9f668283f4824aefba5d0f1b13274318))
-* Multiple fixes on the `moran` operator (see this [issue](https://github.com/gama-platform/gama/issues/3848), this [commit](https://github.com/gama-platform/gama/commit/a4f3aad5d4dc9dfa56d5b5e4a9a8dda671f249b5) and [this one](https://github.com/gama-platform/gama/commit/01fa686a905bb2e37314496ab14a2b4a24d8ea07))
-* Fixing the shortcut for code suggestion in macOS ([#3852](https://github.com/gama-platform/gama/issues/3852))
-* ASC file using dx/dy format can now be read too
-* Big memory leaks have been fixed for operations on images
-* Miscellaneous internal/architecture improvements
-* Fixes exceptions raised in tabu searches in some cases
-* Fixes the `copy` operator on `shape` variables
-* New splash screen
-* Improves the navigation in the parameter by not refreshing it completely when one parameter changes (for example in batch mode)
-* Fixes the initialisation order for experiment parameters
-* Various general fixes in the display of svg
-* All the geometries defined in an svg file are now accessible separately (allowing to draw only some of them, or to have different color for each for example)
-* Adds a parameter to set an automatic `z` increment in between layers in opengl
- 
-
-</details>
-
-***
-
-### Changes that can impact models
-
-#### 🔴 Errors 🔴: concepts that need to be written differently
-
-<details>
- <summary>View detailed changes</summary>
-
-* All skills belonging to the "driving" skill have been renamed for more intuitive names, the skill `advanced_driving` has been replaced by `driving`, the skill `skill_road` is replaced by `road_skill` and `skill_road_node` is replaced by `intersection_skill`
-
-* The `loop` statements using a `step` facet are not casting the `step` value into an `int` anymore which means that if you had loops that used `float` variables as a step, they may behave differently.
-
-* casting colors (`rgb` type) into different types changed in some cases:
-  * casting an `rgb` into a `float` now returns the same result as casting to an `int` instead of returning `0`
-  * casting an `rgb` into a `point` now returns a point formed like this `{red, green, blue}` instead of `{0,0,0}`
-  * casting an `rgb` into a `list` now returns a list of its four components: red, green, blue and alpha instead of just red, green and blue
-
-* casting a `string` into a `list` now returns a list of string composed of all the letters of the original `string`. For example: `list("some string")` will return this list: `["s", "o", "m", "e", " ", "s", "t", "r", "i", "n", "g"]`
-
-* casting into a `pair` has been homogenized, overall most cases are kept unchanged but some fringe cases are eliminated. The general rule is that casting anything into a `pair` will now result in a pair where the first and the second elements are the same initial object. For example: `pair([1,2,3])` will return this pair: `[1,2,3]::[1,2,3]`. The only exceptions are casting a `pair` into a `pair` which will result in no change, and casting a `map` into a `pair` that will result in a pair where the first element is the list of keys of the map and the second is the list of values of the map.
-
-* The gama-server command `fetch` has been split into two different commands: `upload` and `download` and cannot be used anymore. See [here](https://gama-platform.org/wiki/HeadlessServer#the-download-command) the documentation on how to use those commands.
-
-* The type of experiment `memorize` should be renamed `record`. In addition there's now two additional facets you can set for `memorize`/`record` experiments: `format` and `compress`. The `format` facet indicates the internal format used to save each step, and can be `"xml"`, `"binary"` or `"json"`. The `compress` facet indicates whether or not the saved step should be compressed or not. Compressed ones will take less memory in the long run, but will take more time to save/load.
-
-</details>
-
-
-
-### Preferences
-The description of all preferences can be found at this [page](https://gama-platform.org/wiki/Preferences). A number of new preferences have been added to cover existing or new aspects of the platform. 
-
-
-
-### Bug fixes
-You can also check the complete list of the closed issues on the [github repository](https://github.com/gama-platform/gama/issues?q=created%3A2023-04-13..2023-09-07+is%3Aclosed). Keep in mind that this list is incomplete as a lot of problems where solved without being linked to any issue on github (via the mailing list or internally for example).
-
-
-
-### Added models
-The library of models has undergone some changes. Besides making sure all the models compile and run fine under the new version of GAMA, it also brings some new models, which are listed below:
-
-<details>
- <summary>View all new models list</summary>
-
-* A model to showcase the use of SVG files: [ummisco.gaml.extensions.image/models/Images/models/SVG Manipulation.gaml](https://github.com/gama-platform/gama/blob/cfda0e49894472cd1475b055f886715d056222f4/ummisco.gaml.extensions.image/models/Images/models/SVG%20Manipulation.gaml)
-* An example model to test the new `mouse_drag` event: [gama.library/models/Visualization and User Interaction/User Interaction/models/Mouse Drag.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.2/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/Mouse%20Drag.gaml)
-* Pedestrian movement following Mehdi Moussaid's model: [gama.library/models/Toy Models/Pedestrian/models/Moussaid model.gaml](https://github.com/gama-platform/gama/blob/3192728f30e9ee89245ca89b1cfad4bd5e75f8ce/gama.library/models/Toy%20Models/Pedestrian/models/Moussaid%20model.gaml) 
-* A new example of data importation to get a mapbox image as a background of the simulation: [gama.library/models/Data/Data Importation/models/MapBox Image Import As Background Image.gaml](https://github.com/gama-platform/gama/blob/cfda0e49894472cd1475b055f886715d056222f4/gama.library/models/Data/Data%20Importation/models/MapBox%20Image%20Import%20As%20Background%20Image.gaml)
-
-</details>
-
---- 
----
-
-## Previous major changes since 1.8.1 brought by 1.9.1
-
-**The GAMA development team is pleased to announce the release of GAMA 1.9.1**
-
-This version, while maintaining the power, stability, expressiveness and ease of use of GAMA, brings new capabilities and openings to the platform, making it even more intuitive to use by modelers and even more versatile in terms of applications. 
-
-This major release of GAMA contains many new features and fixes, including:
-
-- **A much more fluid and powerful IDE**, offering support for all the latest technologies, from HiDPI displays to JDK 17 and Apple Silicon processors. 
-- **A new server mode** of GAMA, offering a clear and extensible exchange protocol, which completely revolutionizes the way to interact with the platform from R, Python or any web client. 
-- **Increased model exploration possibilities** thanks to new calibration and optimization methods, also directly usable in the server mode. 
-- **The addition of the two new data types `field` and `image`**, which make it even easier to load, analyze, visualize and produce raster data
-- **A much more powerful graph manipulation** than previous versions, but still easy to couple with agents
-- **A focus on urban mobility applications**, with `skill` `advanced_driving` and `pedestrian`, which make it much easier to produce realistic large-scale models.
-- **The possibility to simulate physical interactions between agents** thanks to the new `skill`s `static_body`, `dynamic_body` and `physical_simulation`, which rely on the native `bullet` library. 
-- **New and faster display capabilities**, offering more intuitive handling of agents and organisation of display surfaces, making it easier than ever to build interactive simulations, serious games or advanced scientific visualisations.
-
-### Comparison chart 
-
-  | Gama 1.8.1 | Gama 1.9.1
--- | -- | --
-Java and environments | Java 11 and x86 (intel architecture) | Java 17, x86 and ARM architectures (notably Apple Silicon)
-Server mode | - | Headless server / connection with Python and R
-Model exploration | Exhaustive sampling and calibration | Several new sampling methods (e.g. latinhypercube), sensitivity analysis (e.g. Sobol) and calibration
-Physics modeling | Limited | Extended features with native bullet library and influences/forces computations
-Mobility modeling | `moving` and `driving` skills | `moving`, `advanced_driving` (non normative traffic) and `pedestrian` (Social force model) skills
-Raster data integration | Limited with `grid` (bad performances above 500x500) | New `field` and `image` types allow larger sizes and better performances
-Graph integration | Programmatic with fixed layout | Import / export to 6 graph file formats (e.g. .graphml, .gml) with various spatial layouts rendering
-
-### Detailed changes
-
-<details>
- <summary>View detailed changelog</summary>
-
-### GAMA Server mode
-
-**gama-server** is a new way of running GAMA experiments. It consists of an instance of gama-headless that, once launched, waits for commands sent through websockets and executes them. These commands follow a clear and extensible protocol, enabling its use in many contexts, from the definition of experiment plans in R to the design of dashboards in JavaScript. See the corresponding [wiki page](https://github.com/gama-platform/gama/wiki/HeadlessServer) to setup a server instance of Gama.
-
-***
-
-### Modelling improvements
-
-#### `field` type
-
-A new variable type (field) to support the management (import and use) of large raster geographic data. It allows in particular to:
-* import large mono/multi-band rasters
-* simply access / modify values of spatial grids as simply as before, but with very high performance improvement
-
-Try out:
-* Basic syntax to create and visualize fields: [Fields.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/gama.library/models/GAML%20Syntax/Data%20Types%20And%20Structures/Fields.gaml)
-* Basic syntax to access/write values in fields: [Accessing Fields.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/gama.library/models/Modeling/Spatial%20Topology/Fields/Accessing%20Fields.gaml)
-* Use of field to superpose information in a trafic simulation: [Traffic and Pollution.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/gama.library/models/Toy%20Models/Traffic/models/Traffic%20and%20Pollution.gaml)
-* Use of field to represent flows (water): [Waterflow Field Elevation.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/gama.library/models/Toy%20Models/Waterflow/models/Waterflow%20Field%20Elevation.gaml)
-* Use of field to support diffusion process: [Anisotropic Diffusion](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/ummisco.gaml.extensions.maths/models/Diffusion%20Statement/models/Anisotropic%20Diffusion%20(Simple%2C%20Field).gaml) & [Uniform Diffusion](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/ummisco.gaml.extensions.maths/models/Diffusion%20Statement/models/Uniform%20Diffusion%20(Field).gaml)
-
-#### `image` type
-* Easier to work with images 
-
-Try out:
-* Basic syntax to create an image: [Declaring Images.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Declaring%20Images.gaml)
-* Basic syntax to manipulate an image: [Image Manipulation.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Image%20Manipulation.gaml)
-* Save snapshot of a simulation displays: [Manual Snapshot.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Manual%20Snapshot.gaml)
-
-#### `pedestrian` skill
-A new plugin has been integrated in GAMA that allows to simulate pedestrian movement. This plugin uses Helbing's social force model as a basis to support pedestrian walk and offers tools to reconstruct paths from an open environment and obstacles. This two new features are identified by a skill (```pedestrian```) and an operator (```generate_pedestrian_network```) respectively. You can find examples in the models below. 
-
-Try out:
-* How to build the pedestrian network that agents use to manage the origin and destination of their trip in the open environment: [Generate pedestrian paths.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/miat.gaml.extensions.pedestrian/models/Pedestrian%20Skill/models/Generate%20pedestrian%20paths.gaml)
-* A comprehensive list of the parameters that makes it possible how agent avoid obstacles, in a simple ([Simple environment - walk_to.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/miat.gaml.extensions.pedestrian/models/Pedestrian%20Skill/models/Simple%20environment%20-%20walk_to.gaml)) and a complex ([Complex environment - walk.gaml](https://github.com/gama-platform/gama/blob/GAMA_1.9.1/miat.gaml.extensions.pedestrian/models/Pedestrian%20Skill/models/Complex%20environment%20-%20walk.gaml)) environment
-
-#### `advanced_driving` skill
-The driving skill has been completely redesigned in order to offer a more realistic representation of driver behavior (by explicitly using the Intelligent Driver Model and Lane-change Model MOBIL) and by allowing to take into account multi-lane vehicles - this allows for example to simulate mixed traffic composed of motorcycles and cars. Besides, the behavior of drivers can be custom to represent non normative behavior, such as dangerous take-off, disrespect of signals, signs, speed limit or road direction and lanes.
-
-Try out:
-* An abstract representation of vehicles size (bus, car, motorcycle) and free use of road lanes and direction ([Drive Random.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Drive%20Random.gaml))
-* An abstract representation of vehicles managing cross section, with collision avoidance, priority, etc. ([Simple Intersection.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Simple%20Intersection.gaml))
-* A very small road system with stops to simulate congestion ([Following Paths.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Following%20Paths.gaml))
-
-#### Physics extension improvement
-Physics plugin has been completely rewritten and allows to use native implementations of the bullet library in a redesigned framework (where physical agents can coexist with non-physical ones).
-
-Try out:
-* Interaction between static (skill ```static_body```) and dynamic (skill ```dynamic_body```) 3D objects ([Eroding Vulcano.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Eroding%20Vulcano.gaml))
-* Manage 3D objects movement based on a Digital Elevation Model ([Flow on Terrain.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Flow%20on%20Terrain.gaml))
-
-***
-
-### Experiment
-
-#### Batch methods
-
-Batch experiments have been reworked to better distinguish simulation exploration and model calibration. On the first hand, modelers should engage in simulation exploration if they want to launch many simulations across the parameter space, better understand the contribution of stochasticity and evaluate the specific contribution of given parameters to output variability. On the other hand, modelers should use calibration methods if they want to find parameters values of the models, so the simulation outputs are as close as possible to desired ones. A detailed description is provided in this [wiki page](https://github.com/gama-platform/gama/wiki/ExplorationMethods).
-
-Try out:
-* A walkthrough of all provided methods to explore, method ``` exploration```, and analyse the sensitivity of your model, including a tool to decide  method ```stochanalyse``` or  method ```sobol``` ([Exploration.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Model%20Exploration/Batch%20Simulation/Exploration.gaml))
-* A walkthrough of minimal way to setup calibration, including the new `PSO` algorithm ([Calibration.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Model%20Exploration/Batch%20Simulation/Calibration.gaml))
-
-#### Headless batch
-
-We implement a way to launch Gama `batch` experiment in headless with a simple command line, using the gama-headless.sh bash script with `-batch` option. For more information, see the related ([wiki page](https://github.com/gama-platform/gama/wiki/HeadlessBatch)). 
-
-#### Reproducibility and random number generation
-
-* Great effort towards tracking and limiting the use of random generators outside the ones built in GAMA
-* Addition of several new random number generators
-
-***
-
-### Displays
-
-#### OpenGL improvements
-
-Great improvements have been done on the displays and specifically on opengl ones. Key points are:
-* Lot faster (2 times) on geometries
-* Rendering of large-scale images, grids, fields or matrices using the new `mesh` layer, with several colouring options
-* More flexibility:
- * `camera` statement to specify the dynamic movements of the camera
- * `light` statements to specify the lighting(s) of the scene
- * `rotate` statement to specify the rotation of the full screen
-* Better and more accurate rendering of texts (with 3D, etc.)
-* Possibility to choose between several predefined cameras, to save cameras, etc.
-
-#### `mesh` layer
-
-* display large rasters
-
-#### `layout` improvements
-
-* Allow to easily split or compose the displays 
-* Possibility to define borderless displays
-
-***
-
-### User Interface
-
-#### Support of HiDPI
-
-* HiDPI and various "display zooms" are now supported natively. Displays, text and icons scale up and down accordingly. Only issues remaining is that the text and icons can be blurry and pixelised on some configurations (Windows 10, Windows 11 with 150% zoom, etc.)
-
-#### Support of dark mode 
-
-* Light and dark modes are also now supported out of the box. Preferences allow GAMA to impose its own theme or follow the one defined in the OS. A new syntax highlighting theme for dark mode is accessible from the preferences too.
-
-***
-
-### User Interaction
-
-#### Addition of wizards and dialogs
-
-* It is now possible to open wizards and dialogs from the GAML code thanks to the [user_confirm](OperatorsSZ#user_confirm), [user_input_dialog](OperatorsSZ#user_input_dialog), [wizard](OperatorsSZ#wizard) and [wizard_page](OperatorsSZ#wizard_page) operators.
-
-Try out:
-* How to define a new wizard ([Wizard.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/Wizard.gaml))
-* detailed use of the new user_input ([User input.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/User%20input.gaml))
-
-#### Addition of events
-
-* new events can be defined as `display` layers: `#arrow_down`, `#arrow_up`, `#arrow_left`, `#arrow_right`, `#escape`, `#tab`, `#enter`, `#page_up`, `#page_down`
-
-#### Clipboard
-
-* the clipboard can be written and read using the `copy_to_clipboard(value)` and `copy_from_clipboard(type)` operators
-
-***
-
-### Advanced programming usages
-
-#### Additions to GAML
-
-* `on_change:` facet can be added to attributes and parameters to trigger any behaviour in response to a change of value. Particularly useful for defining interactive parameters.
-* `abort` statement can be defined in any agent (incl. `global` and `experiment`) and executed just before the agent is disposed of. 
-
-#### `thread` skill
-
-The new thread skill allows to run actions in a specific thread. In particular, this skill is intended to define the minimal set of behaviours required for agents that are able to run an action in a thread.
-
-#### File manipulations: `copy`, `zip`, `delete`, `save` improvements
-
-* One can now completely manipulate files directly in the gama models with dedicated [`copy_file`](OperatorsBC#copy_file), [`delete_file`](OperatorsDH#delete_file), [`rename_file`](OperatorsNR#rename_file)(which can be used to move a file), [`zip`](OperatorsSZ#zip) and [`unzip`](OperatorsSZ#zip) operators.
-* `save` accepts more file formats and provides a hook for developers to develop `ISaveDelegate`s
-
-#### `network` skill improvements
-
-To increase the integration between Gama and other applications we improved a lot the network capabilities:
-* The communication with *web-services* is now easier with the possibility to execute post/get/update/delete HTTP requests directly in gaml with extensions of the `send` action of the networking skill, as described in the `HTTP POST.gaml` and `HTTP GET.gaml` of the `Plugin models` library.
-* Adding support for the websocket protocol in the `network` skill
-* General work on the network skill with communication outside of Gama in mind
-
-### Graph improvements
-
-#### Shortest paths
-Integration of new algorithms for computing shortest paths in graphs.
-* BidirectionalDijkstra: default one - ensure to find the best shortest path - compute one shortest path at a time: https://www.homepages.ucl.ac.uk/~ucahmto/math/2020/05/30/bidirectional-dijkstra.html
-* DeltaStepping: ensure to find the best shortest path - compute one shortest path at a time: The delta-stepping algorithm is described in the paper: U. Meyer, P. Sanders, $\Delta$-stepping: a parallelizable shortest path algorithm, Journal of Algorithms, Volume 49, Issue 1, 2003, Pages 114-152, ISSN 0196-6774
-* CHBidirectionalDijkstra: ensure to find the best shortest path - compute one shortest path at a time. Based on precomputations (first call of the algorithm). Implementation of the hierarchical query algorithm based on the bidirectional Dijkstra search. The query algorithm is originally described the article: Robert Geisberger, Peter Sanders, Dominik Schultes, and Daniel Delling. 2008. Contraction hierarchies: faster and simpler hierarchical routing in road networks. In Proceedings of the 7th international conference on Experimental algorithms (WEA'08), Catherine C. McGeoch (Ed.). Springer-Verlag, Berlin, Heidelberg, 319-333
-* TransitNodeRouting: ensure to find the best shortest path - compute one shortest path at a time. Based on precomputations (first call of the algorithm). The algorithm is designed to operate on sparse graphs with low average outdegree. the algorithm is originally described the article: Arz, Julian &amp; Luxen, Dennis &amp; Sanders, Peter. (2013). Transit Node Routing Reconsidered. 7933. 10.1007/978-3-642-38527-8_7.
-
-#### Input/ouput
-
-You can now load / save your graph into dedicated file format such as .gml, .dot or .gefx to build your graph.
-
-Try out:
-* Load agents from a graph file ([Graph Agents Importation.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Data%20Importation/models/Graph%20Agents%20Importation.gaml)) 
-* Load the entire graph from files ([Graph Importation.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Data%20Importation/models/Graph%20Importation.gaml)) 
-* Save graphs into dedicated files format ([Save Graphs.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Data%20Exportation/models/Save%20Graphs.gaml))
-
-#### Layout
-
-Non spatial graph can be rendered using operators to locate nodes on a circle, as a grid lattice or considering connection as forces.
-
-***
-
-### OS and computing environments
-GAMA 1.9.1 has been tested on:
-
-  * Windows 10 and 11 on Intel processors
-  * MacOS Monterey, Ventura on Intel & Apple Silicon computers
-  * Ubuntu 20.04 and 22.04 on Intel processors
-
-_Note that this version drops the support for 32 bits architectures._
-
-#### Support of JDK 17+
-Gama 1.9.1 brings compatibility with JDK17+ and should remain compatible for the following JDK versions.
-
-#### Support of ARM processors
-A specific version of GAMA is now built for Apple Silicon processors on macOS. Even if no specific version is produced for the ARM version of Windows, reports show that it works well in emulated mode.
-
-#### New installers for Windows, Mac (brew) and Linux (aur, deb)
-Gama 1.9.1 comes with a dedicated installer for every platform, so it's easier for newcomers to get it working.
-In addition, the macOS version is now fully signed. Linux and macOS users can also benefit from CLI installers.
-
-#### New versions of native libraries: SWT, JTS, GeoTools, bullet, JOGL, JGraphT
-All the major libraries on which GAMA is relying have been bumped to their latest versions, except GeoTools (version 25) and JGraphT (version 1.5.1).
-
-***
-
-### Changes that can impact models
-
-#### 🔴 Errors 🔴: concepts that cannot be used anymore 
-* `gama.pref_lib_r`, `gama.pref_lib_spatialite`, `gama.pref_optimize_agent_memory`, `gama.pref_display_triangulator` have been removed
-* In experiment, the method statement `exhaustive` and `explicit` does not exist anymore. Use `exploration` instead, see the related documentation on [`batch`](https://github.com/gama-platform/gama/wiki/ExplorationMethods).
-* the `material` type (and the corresponding `material:` facet in `draw:`) does not exist anymore and has not been replaced.
-* the built-in `equation` types (`SIR`, etc.) do not exist anymore and have not been replaced. 
-* `field` cannot be used anymore as a species or variable name. 
-* `image` cannot be used anymore as a species or variable name. 
-* `to_list` cannot be used anymore as a species or variable name.
-
-#### 🔴 Errors 🔴: concepts that need to be written differently
-* `timeStamp()` in `SQLSKILL` does not exist anymore. Use `gama.machine_time` instead.
-* `dem(...)` operators do not exist anymore. Use a combination of `field` and `mesh` layer to load and draw a digital elevation model
-* `event ['k']` should be rewritten as `event 'k'`.
-* `generate_complete_graph`, `generate_barabasi_albert`, `generate_watts_strogatz`, and `as_distance_graph` now take different arguments. Please refer to their documentation. 
-* `load_graph_from_file` has been removed and replaced by the use of the corresponding graph file types (`graphml_file`, etc.)
-* `simplex_generator` has been removed and replaced by `generate_terrain`
-
-#### 🟠 Warnings 🟠: 
-* `grid` + `lines:` is deprecated and replaced by `border:`
-* `save` + `type:` is deprecated and replaced by `format:`
-* `display` + `draw_env:` is deprecated and replaced by `axes:`
-* `display` + `synchronized:` is deprecated. `synchronized:` should now be defined on `output:`
-* `display` + `camera_pos:` is deprecated. Should be replaced by `location:` defined on a `camera` statement inside the `display`
-* `display` + `camera_interaction:` is deprecated. Should be replaced by `locked:` defined on a `camera` statement inside the `display`
-* `display` + `camera_up_vector:` is deprecated. Not used anymore.
-* `display` + `camera_look_pos:` is deprecated. Should be replaced by `target:` defined on a `camera` statement inside the `display`
-* `display` + `focus:` is deprecated. Should be replaced by `target:` defined on a `camera` statement inside the `display`
-* `display` + `ambient_light:` is deprecated. Should be replaced by `intensity:` defined on a `light #ambient` statement inside the `display`
-* `light` + `position:` is deprecated and replaced by `location:`
-* `light` + `update:` is deprecated and replaced by `dynamic:`
-* `light` + `color:` is deprecated and replaced by `intensity:`
-* `light` + `name:` now takes a `string` and not an `int`
-* `light` + `draw_light:` is deprecated and replaced by `show:`
-* `light` + `type:` now takes a `string` among `#spot`, `#point` or `#direction`
-* `user_input` is deprecated and should be replaced by `user_input_dialog`
-* `draw` + `empty:` is deprecated and replaced by `wireframe:`
-* `image` (layer) + `file:` is deprecated and replaced by the direct use of the file name as the default facet
-* `event` now takes a string for its default facet (preferably the defined constants like `#mouse_move`, `#left_arrow`, etc.)
-* `event` + `action:` is deprecated as the definition of the action should directly follow the statement definition
-* the `with_optimizer_type` operator is deprecated and replaced by `with_shortestpath_algorithm`
+The GAML syntax has been modernized in this release. Several long-deprecated constructs are **no longer valid** and will cause compilation errors, and a number of skills, statements, operators and facets have been renamed or reworked. The most common changes:
+
+- `with:` pairs now use parentheses and single colons: `with: [size::2]` -> `with: (size: 2)`
+- Parameter-less action calls require an explicit argument list: `do my_action;` -> `do my_action();` (the `action:` and `returns:` facets are removed)
+- Arrow expressions no longer use braces: `int x -> { cycle * 2 };` -> `int x -> cycle * 2;`
+- `display` / `experiment` names must be valid identifiers, with the label moved to `title:`
+- `let` / `set`, `list of: T`, `arg` statements and the `value:` facet are replaced by plain typed declarations, `list<T>` and the `update:` facet
+- `save_simulation()` is removed; `save` now uses `format:` and `attributes:`
+- The `image` layer is renamed to `picture`
+- Skill renames: `advanced_driving` -> `driving`, `skill_road` -> `road_skill`, `skill_road_node` -> `intersection`, `communicating` -> `fipa`
+- Operator renames: `as_json_string` -> `to_json`, `user_input` -> `user_input_dialog`, `with_optimizer_type` -> `with_shortestpath_algorithm`
+- Experiment execution controls: simulation `pause` / `resume` / `paused` are deprecated in favor of the experiment agent (`experiment.is_paused`, `simulation.is_on_user_hold`)
+
+**The complete list of breaking changes, with before/after examples and a migration checklist, is available in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships a converter that fixes most of these syntax changes automatically: select the models in the navigator and choose "Convert to GAMA 2026 syntax..." in the contextual menu (see the guide for usage and for the command-line form).
 
 ***
 
 ### Preferences
 
-The description of all preferences can be found at this [page](https://gama-platform.org/wiki/next/Preferences). A number of new preferences have been added to cover existing or new aspects of the platform. They are summarised below.
+The preferences system has been reorganized and expanded. Preferences exposed to GAML are available as variables of the built-in `platform` species (e.g. `platform.pref_chart_line_thickness`). Below is a summary of the changes between 2025-06 and 2026-11:
 
-#### New preferences
+#### New preference tabs / groups
 
-##### Interface tab
+| Tab | Group | Description |
+|---|---|---|
+| **Theme** | UI, Editor | New color themes for the GAMA interface. Choose a theme to change the overall look of menus, editors, and displays. Available themes: Swiss, Warm Amber, Mineral, Vintage. |
+| **Displays** | Default Chart Properties | New group with 16 chart-related preferences (see below). |
 
-* _Startup_ Remember Gama windows sizes
-* _Startup_ Several prompts related to the use of workspaces
-* _Startup_ Setup a model to run at start
+#### New preferences (27 added)
 
-##### Editors tab
-* _Edition_ More options (3) for automatic typing
-* _Edition_ Turns experiment buttons into a drop down list
-* _Syntax_ Coloring according to Gama theme (light|dark)
+All new preferences can be read and set from GAML via the `platform` species.
 
-##### Execution tab
-* (New) _Parameters_ Customize parameter view
-* _Parallelism_ Use all available threads in batch mode
+**Charts (Displays tab):**
 
-##### Display tab
-* _Chart preferences_ Choose resolution of charts
-* (Removed) _Advanced_
-* _OpenGL_ Limit the number of frames
-* _OpenGL_ Sensitivity of keyboard/mouse/trackpad
-* _OpenGL_ Ambiant light intensity
-* _OpenGL_ Default camera orientation
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_chart_background_color` | color | any valid GAMA color | cream paper | Background color of charts. Only used when `pref_chart_match_display_bg` is false. |
+| `pref_chart_color_palette` | string | "Swiss", "Warm Amber", "Mineral", "Vivid (12 distinct colors)", "Tableau 10 (10 distinct colors)", "Neon (8 vibrant colors)", "Pastel (10 soft colors)", "Qualitative (9 colors - ColorBrewer)", "Diverging (11 colors - ColorBrewer)", "Basic (5 colors)", "Based on pivot color (9 colors)", "Random" | Swiss | Default color palette for chart series. |
+| `pref_chart_continue_drawing` | bool | true / false | true | Continue to draw charts when in Modeling perspective (not just during experiment). |
+| `pref_chart_grid_color` | color | any valid GAMA color | rgb(210, 215, 220) | Color of axes and grid lines in charts. |
+| `pref_chart_label_font` | string | any font name (e.g. "SansSerif", "Monospaced") | SansSerif | Font family for axis labels. |
+| `pref_chart_label_font_size` | int | 6 to 24 | 11 | Font size for axis labels (pixels). |
+| `pref_chart_line_thickness` | float | 0.5 to 10.0 | 2.0 | Default thickness of series lines in charts. |
+| `pref_chart_match_display_bg` | bool | true / false | true | If true, chart background follows the display background color (disables `pref_chart_background_color`). |
+| `pref_chart_pivot_color` | color | any valid GAMA color | rgb(31, 120, 180) | Base color used to generate the 9-color palette when "Based on pivot color" is selected. |
+| `pref_chart_series_style` | string | "line", "spline", "step", "dot", "area", "bar" | line | Default rendering style for chart series. |
+| `pref_chart_show_gridlines` | bool | true / false | true | Whether to display grid lines on charts. |
+| `pref_chart_show_markers` | bool | true / false | true | Whether to display data point markers on line/spline/step charts. |
+| `pref_chart_text_color` | color | any valid GAMA color | rgb(44, 62, 80) | Color of text (titles, labels, ticks) in charts. |
+| `pref_chart_title_font` | string | any font name | SansSerif | Font family for chart titles. |
+| `pref_chart_title_font_size` | int | 8 to 36 | 14 | Font size for chart titles (pixels). |
 
-##### Data and Operator
-* _Random Number Generator_ Display RNG in parameter view
-* (Removed) _Optimization_ Many options have been removed to enforce reproducibility
+**Displays / OpenGL:**
 
-##### (New) Experimental
-This tab holds experimental preferences that should be use with care
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_display_mesh_max_cells` | int | 0 to unlimited (0 = no limit) | 2,000,000 | Maximum number of cells for a field displayed in OpenGL. Larger fields are downsampled. Set to 0 to disable downsampling. |
 
-### Setting and sharing preferences
-Gama 1.9.1 brings new options for setting preferences and sharing them among models. 
-#### Passing preferences to GAMA at startup
-Modellers running the headless or gui versions of GAMA can now pass preferences to the executable using arguments (either in the headless script or in the `Gama.ini` file). The syntax is `-Dpref_name=value` (for instance `-Dpref_display_synchronized=true` to synchronise displays, including snapshots of headless GAMA, with the simulation).  
-#### Global or workspace scopes
-The default behaviour of GAMA makes sharing preferences between workspaces and models easy, since they are global to the user account. In some instances, however, it can be necessary to restrict them to a local scope (i.e. a workspace). In that case, launching GAMA with the `-Duse_global_preference_store=false` will make it save its preferences in the current workspace and not globally anymore. 
+**Editors:**
+
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_editor_recompile_delay` | int (ms) | 0 to 3000 | 0 | Delay before auto-recompilation after editing a model file. 0 = immediate. |
+| `pref_editor_validation_delay` | int (ms) | 0 to 3000 | 0 | Additional delay before validation/error checks run after recompilation. |
+
+**Execution / Tests:**
+
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_isolated_tests` | bool | true / false | false | Run tests in a separate headless process to avoid cross-contamination with the main GAMA instance. |
+| `pref_test_timeout` | int (seconds) | 1 to unlimited | 10 | Maximum time allowed for a single test experiment before it is aborted. |
+| `pref_tests_use_ui_console` | bool | true / false | false | Route test output to the UI console instead of a separate log. |
+
+**Interface:**
+
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_keep_console` | bool | true / false | true | Keep console contents between experiments (do not clear on reload). |
+
+**Network / Server mode:**
+
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_enable_server` | bool | true / false | false | Start the desktop GAMA server when the application opens. Enable it in **Preferences > Network > Server mode** when a desktop client needs WebSocket access. |
+| `pref_server_command_queue_size` | int | 1 to unlimited | 50 | Maximum number of simultaneous commands an experiment can accept through GAMA server. Prevents memory issues when sending many requests rapidly. |
+| `pref_server_log` | bool | true / false | false | Log all GAMA server exchanges (commands and responses) to a file. |
+| `pref_server_log_directory` | string (path) | any valid filesystem path | `~/.gama/server-logs` | Directory where server exchange logs are written. Requires restart to take effect. |
+
+**Advanced:**
+
+| Preference key | Type | Range / Values | Default | Description |
+|---|---|---|---|---|
+| `pref_cast_container_contents` | bool | true / false | (build flag) | If true, elements of a container are cast to its declared type on access. If false, no verification is performed (faster but may lead to runtime errors). |
+
+#### Removed preferences (3)
+
+| Preference key | Reason |
+|---|---|
+| `pref_optimize_path_computation` | Path computation optimization is now always enabled. |
+| `pref_run_tests` | Replaced by the more granular test preferences (`pref_start_tests`, `pref_user_tests`, `pref_failed_tests`, `pref_test_timeout`). |
+| `pref_synchronize_quadtree` | Quadtree synchronization is now handled automatically. |
+
+#### New methods on `GamaPreferences`
+
+- `setNewPreferences(Map<String,Object>)` - programmatically set multiple preferences at once (useful for server mode or testing).
+- `revertToDefaultValues(Map<String,Object>)` - reset specific preferences to their defaults.
+- `ORDER_OF_PREFERENCES` - canonical display order of tabs: Interface, Theme, Modeling, Runtime, Displays, Network, External, Experimental.
+
+***
+
+### Plugins
+
+Plugins extend GAMA with additional skills, operators, UI views, or example models. See the [plugin installation guide](InstallingPlugins) for details on how to install and manage them. In this release, four new plugins are introduced (ONNX, Solvers, ROS, Gamepad) and four existing ones have been updated (LLM, Graphical Modeling, PMML, Flooding).
+
+#### LLM (updated)
+
+Integrates Large Language Models into GAMA simulations. Agents can send prompts to an LLM, receive structured responses, and use them to drive their behavior. Useful for building social simulations where agents make "intelligent" decisions, or for natural-language interaction with the model.
+
+**Changes in this release:** Thread-synchronized memory operations (safe multi-agent access to shared LLM context), improved error handling when the LLM service is unavailable, and enhanced 3D visualization in the SE (Societal Evolution) use-case model.
+
+Examples: SE use-case model with 3D display.
+
+[Repository](https://github.com/gama-platform-plugins/gama.plugin.llm)
+
+#### ONNX (new)
+
+Allows agents to load and run pre-trained neural network models (in ONNX format) directly inside the simulation, without any external service. You define a skill that wraps an ONNX model, then call it from GAML like any other action - pass input tensors, get output tensors back. This is useful for perception tasks (image classification, object detection), prediction, or any ML inference that needs to run at agent speed.
+
+A `skill` + a set of operators to load models, feed inputs, and read outputs. No Python or external runtime needed - inference happens natively in the JVM via the ONNX Runtime.
+
+Examples: Example models demonstrating model loading and inference within a simulation.
+
+[Repository](https://github.com/gama-platform-plugins/gama.plugin.onnx)
+
+#### Solvers (new)
+
+Provides a shared GAML syntax for constraint programming and Mixed Integer Linear Programming (MILP). Models can formulate and solve either kind of problem from GAML.
+
+[Repository](https://github.com/gama-platform-plugins/gama.plugin.solvers)
+
+#### Graphical Modeling (updated)
+
+Provides a live one-way diagram view of your GAML model in the editor. As you write or modify code, the diagram updates to show the structure: species, their attributes, actions, and how display layers are organized. It is read-only (you cannot edit the model from the diagram), but it helps understand complex models at a glance.
+
+**Changes in this release:** Editable snapshots (save and restore diagram states), refined palette for better readability, and color-coded display layer bodies to distinguish different views.
+
+[Repository](https://github.com/gama-platform-plugins/gama.graphical.modeling)
+
+#### PMML (updated)
+
+Allows agents to load and apply PMML (Predictive Model Markup Language) models - a standard XML format for machine learning models produced by tools like R, Python (scikit-learn, H2O), or commercial platforms. Agents can make predictions using these models without any external service.
+
+**Changes in this release:** Syntax reworked to use variables instead of getter operators (the old skill-based approach is removed). Example models updated for GAMA 2026 syntax.
+
+[Repository](https://github.com/gama-platform-plugins/gama.plugin.across-lab)
+
+#### Flooding (updated)
+
+Provides a ready-to-use flooding simulation model. Agents represent water cells that spread based on terrain elevation, simulating flood dynamics over a digital elevation model. Useful for disaster planning, hydrology studies, and education.
+
+**Changes in this release:** Updated for GAMA 2026 syntax compatibility.
+
+[Repository](https://github.com/gama-platform-plugins/gama.plugin.across-lab) (same repo as PMML)
+
+#### ROS (new)
+
+Integrates the Robot Operating System (ROS) with GAMA. Agents can communicate with ROS nodes, receive sensor data, and send control commands. This enables co-simulation between GAMA (for high-level planning, multi-agent coordination) and ROS/Gazebo (for low-level robot control and physics).
+
+A skill for ROS communication, operators to publish/subscribe on ROS topics, and example models demonstrating Gazebo/RViz interaction.
+
+Examples: Ground-truth location tracking model, loop model with full path display, Gazebo/RViz interaction examples.
+
+[Repository](https://github.com/projet-tango/gama.plugin.ros)
+
+#### Gamepad (new)
+
+Allows you to control GAMA simulations using a game controller (Xbox, PlayStation, or any standard gamepad). Map buttons and axes to simulation actions: pause/resume, step forward/backward, change parameters, trigger agent behaviors. Useful for presentations, interactive demos, or hands-on teaching sessions where a mouse/keyboard is less convenient.
+
+A skill + operators to read gamepad state (buttons, axes, triggers) from within GAML, and to map inputs to simulation actions.
+
+[Repository](https://github.com/gama-platform-plugins/gama.plugin.gamepad)
+
+#### GitHub Copilot (optional)
+
+An optional GAMA extension adds GitHub Copilot as a code assistant in the GAML editor. It is installed separately and is not part of the default GAMA product. See the [extension installation guide](InstallingPlugins).
 
 ***
 
-### Bug fixes
-You can also check the complete list of the closed issues on the [github repository](https://github.com/gama-platform/gama/issues?q=created%3A%3E%3D2020-06-10+is%3Aclosed). Keep in mind that this list is incomplete as a lot of problems where solved without being linked to any issue on github (via the mailing list or internally for example).
+### Model library reorganization
 
-***
+The GAMA model library has been **restructured** in this release to provide a clearer, more intuitive hierarchy. The old structure (8 top-level categories: `Case Studies`, `Data`, `GAML Syntax`, `Model Exploration`, `Modeling`, `Toy Models`, `Tutorials`, `Visualization and User Interaction`) has been replaced by 4 main categories plus a new `recipes/` folder:
 
-### Added models
-The library of models has undergone some changes. Besides making sure all the models compile and run fine under the new version of GAMA, it also brings some new models, which are listed below:
+| Category | Purpose | What you will find here |
+|---|---|---|
+| **Demos** | Complete, runnable simulations showcasing GAMA capabilities | Ant foraging, Boids, Cellular Automata, Comodels (flood+evacuation, plant+weather, urban+traffic), Epidemiology, Games, Learning (KNN, KMeans), Life (Game of Life, Particle Life), Pedestrian, Predator-Prey, Procedural City, Segregation, Soccer, Sugarscape, Traffic, Urban Growth, Waterflow, and more. These are "toy" models meant to be explored and modified. |
+| **Recipes** | Focused examples demonstrating specific GAML features or techniques | One folder per feature: Define Classes (new), Define Experiments, Define Simulations, Define Species, Define Variables, Loop And Iterations, Scheduler, Spatial Topology, System (shell, clipboard, threads), User Interaction, Visualization, Charts, Benchmarks, Networking, Data Types. Each contains small, self-contained models that isolate one concept. |
+| **Data** | Examples of importing and exporting data | Data Importation (CSV, GeoPackage, XML, shapefiles, rasters, images, graphs), Data Exportation (CSV, GeoJSON, GeoTIFF, PNG, SHP, XML, text), Files (zip/unzip), Utils. |
+| **Tutorials** | Step-by-step guided models for learning GAMA | Incremental Model (build a model from scratch in 7 steps), Predator Prey Tutorial, Road Traffic (7 progressive models), Luneray flu (6 progressive models), SIR Analysis (sensitivity analysis with LHS, Morris, Sobol, stochastic methods). |
+| **recipes/** (new top-level) | Short examples to get started | A lighter-weight set of examples for the most common tasks: Define Classes, Define Experiments, Define Multiple Simulations, Define Species. Designed as a first entry point for new users. |
 
-#### Usage of the `pedestrian` skill
-* [miat.gaml.extensions.pedestrian/models/Pedestrian Skill/models/Complex environment - walk.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/miat.gaml.extensions.pedestrian/models/Pedestrian%20Skill/models/Complex%20environment%20-%20walk.gaml)
-* [miat.gaml.extensions.pedestrian/models/Pedestrian Skill/models/Generate pedestrian paths.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/miat.gaml.extensions.pedestrian/models/Pedestrian%20Skill/models/Generate%20pedestrian%20paths.gaml)
-* [miat.gaml.extensions.pedestrian/models/Pedestrian Skill/models/Simple environment - walk_to.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/miat.gaml.extensions.pedestrian/models/Pedestrian%20Skill/models/Simple%20environment%20-%20walk_to.gaml)
+The old structure mixed concerns: "Toy Models" contained both simple demos and complex comodels, "GAML Syntax" was a catch-all for language features, and "Visualization and User Interaction" mixed display examples with interaction patterns. The new structure separates by **intent**: do you want to see a complete simulation (Demos), learn one specific feature (Recipes), work with data (Data), or follow a guided tutorial (Tutorials)?
 
-***
-#### New `graph` capabilities
-* [gama.library/models/Data/Data Exportation/models/Save Graphs.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Data%20Exportation/models/Save%20Graphs.gaml)
-* [gama.library/models/Data/Data Importation/models/Graph Agents Importation.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Data%20Importation/models/Graph%20Agents%20Importation.gaml)
-* [gama.library/models/Data/Data Importation/models/Graph Importation.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Data%20Importation/models/Graph%20Importation.gaml)
-* [gama.library/models/Modeling/Spatial Topology/Graphs/models/Clustering.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Modeling/Spatial%20Topology/Graphs/models/Clustering.gaml)
+Many existing models were simply **moved** to their new location and updated for the new syntax - they are not new content. The list below contains only the **truly new models** (66 files) that did not exist in 2025-06, with direct links to the source at commit [260f9b0](https://github.com/gama-platform/gama/commit/260f9b0584):
 
-***
-#### Utilities
-* [gama.library/models/Data/Utils/models/FileUtils.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Utils/models/FileUtils.gaml)
-* [gama.library/models/Data/Utils/models/TestWebAddress.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Utils/models/TestWebAddress.gaml)
-* [gama.library/models/Data/Utils/models/ZipUnzip.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Data/Utils/models/ZipUnzip.gaml)
+#### Data & I/O (new)
 
-***
-#### Elements of GAML syntax
-* [gama.library/models/GAML Syntax/Abort statement/Abort.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/Abort%20statement/Abort.gaml)
-* [gama.library/models/GAML Syntax/Data Types And Structures/Fields.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/Data%20Types%20And%20Structures/Fields.gaml)
-* [gama.library/models/GAML Syntax/Loop And Iterations/Break and Continue.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/Loop%20And%20Iterations/Break%20and%20Continue.gaml)
-* [gama.library/models/GAML Syntax/System/Clipboard.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/System/Clipboard.gaml)
-* [gama.library/models/GAML Syntax/System/Elements of Syntax.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/System/Elements%20of%20Syntax.gaml)
-* [gama.library/models/GAML Syntax/System/RunThread.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/System/RunThread.gaml)
-* [gama.library/models/GAML Syntax/Variables/Declaration of Parameters.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/Variables/Declaration%20of%20Parameters.gaml)
-* [gama.library/models/GAML Syntax/Variables/Notifying Variables.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/GAML%20Syntax/Variables/Notifying%20Variables.gaml)
+| Model | Description |
+|---|---|
+| [Save to XML](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Data%20Exportation/models/Save%20to%20XML.gaml) | Export simulation data to XML format. |
+| [CSV File Import to matrix](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Data%20Importation/models/CSV%20File%20Import%20to%20matrix.gaml) | Load a CSV file into a GAMA matrix. |
+| [Create Agents from CSV](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Data%20Importation/models/Create%20Agents%20from%20CSV.gaml) | Instantiate agents from rows of a CSV file. |
+| [GeoPackage File Import](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Data%20Importation/models/GeoPackage%20File%20Import.gaml) | Import vector layers from a GeoPackage file. |
+| [GeoPackage Layers](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Data%20Importation/models/GeoPackage%20Layers.gaml) | Browse and display multiple layers from a GeoPackage. |
+| [XML File Import](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Data%20Importation/models/XML%20File%20Import.gaml) | Parse and use data from an XML file. |
+| [Zip And Unzip Files](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Data/Files/models/Zip%20And%20Unzip%20Files.gaml) | Create and extract zip archives from within a model. |
 
-***
-#### New `batch` capabilities
-* [gama.library/models/Model Exploration/Batch Simulation/Calibration.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Model%20Exploration/Batch%20Simulation/Calibration.gaml)
-* [gama.library/models/Model Exploration/Batch Simulation/Exploration.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Model%20Exploration/Batch%20Simulation/Exploration.gaml)
+#### Demos (new)
 
-***
-#### Toy models
-* [gama.library/models/Toy Models/Art/Gama 1.9/models/GAMA 1.9.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Toy%20Models/Art/Gama%201.9/models/GAMA%201.9.gaml)
-* [gama.library/models/Toy Models/Games/Snake.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Toy%20Models/Games/Snake.gaml)
-* [gama.library/models/Toy Models/K Nearest Neighbours/models/knn.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Toy%20Models/K%20Nearest%20Neighbours/models/knn.gaml)
+| Model | Description |
+|---|---|
+| [Ant Foraging Tests](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Ants%20(Foraging%20and%20Sorting)/models/Ant%20Foraging%20Tests.gaml) | Test suite for the ant foraging skill. |
+| [Cellular Automaton Generator](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Cellular%20Automata/models/Cellular%20Automaton%20Generator.gaml) | Interactive cellular automaton rule explorer. |
+| [Clock With Sound](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Clock/models/Clock%20With%20Sound.gaml) | Analog clock display with ticking sound. |
+| [Boids Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/City%20Boids/Experiment_comodel/boids_comodel.gaml) | Boids sub-model for the City Boids comodel. |
+| [City Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/City%20Boids/Experiment_comodel/city_comodel.gaml) | City sub-model for the City Boids comodel. |
+| [Ant Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Co-AntPreyPredator/ant_comodel.gaml) | Ant sub-model for the mixed-behavior comodel. |
+| [PP Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Co-AntPreyPredator/pp_comodel.gaml) | Prey-predator sub-model for the mixed-behavior comodel. |
+| [Hydro Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Flood%20and%20Evacuation/Experiment_comodel/hydro_comodel.gaml) | Hydrology sub-model for flood evacuation. |
+| [Plant Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Plant%20Growth%20and%20Weather/Experiment_comodel/plant_comodel.gaml) | Plant growth sub-model. |
+| [Weather Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Plant%20Growth%20and%20Weather/Experiment_comodel/weather_comodel.gaml) | Weather sub-model. |
+| [Plant Weather Comodel](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Plant%20Growth%20and%20Weather/Plant%20Weather%20Comodel.gaml) | Plant growth influenced by weather conditions. |
+| [Simple Comodel Controller](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Plant%20Growth%20and%20Weather/Simple%20Comodel%20Controler.gaml) | Minimal comodel controller example. |
+| [Urban Comodel (sub-model)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Comodels/Urban%20and%20Traffic/Experiment_comodel/urban_comodel.gaml) | Urban sub-model for traffic comodel. |
+| [K Nearest Neighbours](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Learning/models/K%20Nearest%20Neighbours.gaml) | KNN classification demo with agents. |
+| [Life Using Matrices](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Life/Life%20Using%20Matrices.gaml) | Conway's Game of Life implemented with matrices. |
+| [Life with time](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Life/Life%20with%20time.gaml) | Game of Life with temporal dynamics. |
+| [Particle Life](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Demos/Life/Particle%20Life.gaml) | Particle-based life simulation with attraction/repulsion. |
 
-***
-#### Declaration and usage of `field`
-* [gama.library/models/Modeling/Spatial Topology/Fields/Accessing Fields.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Modeling/Spatial%20Topology/Fields/Accessing%20Fields.gaml)
-* [gama.library/models/Toy Models/Waterflow/models/Waterflow Field Elevation.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Toy%20Models/Waterflow/models/Waterflow%20Field%20Elevation.gaml)
-* [gama.library/models/Toy Models/Traffic/models/Traffic and Pollution.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Toy%20Models/Traffic/models/Traffic%20and%20Pollution.gaml)
-* [ummisco.gaml.extensions.maths/models/Diffusion Statement/models/Anisotropic Diffusion (Simple, Field).gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.maths/models/Diffusion%20Statement/models/Anisotropic%20Diffusion%20(Simple,%20Field).gaml)
-* [ummisco.gaml.extensions.maths/models/Diffusion Statement/models/Uniform Diffusion (Field).gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.maths/models/Diffusion%20Statement/models/Uniform%20Diffusion%20(Field).gaml)
-* [gama.library/models/Visualization and User Interaction/Visualization/Building Heatmap.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/Building%20Heatmap.gaml)
-* [gama.library/models/Visualization and User Interaction/Visualization/DEM Generator.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/DEM%20Generator.gaml)
-* [gama.library/models/Visualization and User Interaction/Visualization/Palettes and Gradients.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/Palettes%20and%20Gradients.gaml)
-* [gama.library/models/Visualization and User Interaction/Visualization/Worm Heatmap.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/Worm%20Heatmap.gaml)
+#### Recipes (new)
 
-***
-#### New user interaction modalities
-* [gama.library/models/Visualization and User Interaction/GUI Design/Parameters and Commands.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/GUI%20Design/Parameters%20and%20Commands.gaml)
-* [gama.library/models/Visualization and User Interaction/User Interaction/models/Confirm Dialog.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/Confirm%20Dialog.gaml)
-* [gama.library/models/Visualization and User Interaction/User Interaction/models/User input.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/User%20input.gaml)
-* [gama.library/models/Visualization and User Interaction/User Interaction/models/Wizard.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/User%20Interaction/models/Wizard.gaml)
+| Model | Description |
+|---|---|
+| [Agent Execution Benchmark](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Benchmarks/models/Agent%20Execution.gaml) | Benchmark: agent action execution speed. |
+| [Containers and Allocation Benchmark](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Benchmarks/models/Containers%20and%20Allocation.gaml) | Benchmark: container operations and memory allocation. |
+| [Displays and Charts Benchmark](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Benchmarks/models/Displays%20and%20Charts.gaml) | Benchmark: display rendering and chart updates. |
+| [Matrix Computation Benchmark](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Benchmarks/models/Matrix%20Computation.gaml) | Benchmark: matrix arithmetic performance. |
+| [Spatial Queries Benchmark](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Benchmarks/models/Spatial%20Queries.gaml) | Benchmark: spatial query performance (grid, quadtree). |
+| [Ant Foraging Tests (Charts)](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Charts/models/Ant%20Foraging%20Tests.gaml) | Chart examples using ant foraging data. |
+| [Map Usage Examples](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Data%20Types%20And%20Structures/Map%20Usage%20Examples.gaml) | Various uses of the `map` type. |
+| [Classes - 01 - Definition and Instantiation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Classes/Classes%20-%2001%20-%20Class%20Definition%20and%20Instantiation.gaml) | Basic class definition and object creation. |
+| [Classes - 02 - Attributes and Actions](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Classes/Classes%20-%2002%20-%20Attributes%20and%20Actions.gaml) | Class attributes and method calls. |
+| [Classes - 03 - Inheritance](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Classes/Classes%20-%2003%20-%20Inheritance.gaml) | Class inheritance and polymorphism. |
+| [Classes - 04 - Virtual Classes](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Classes/Classes%20-%2004%20-%20Virtual%20Classes.gaml) | Abstract (virtual) classes. |
+| [Classes - 05 - Advanced Features](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Classes/Classes%20-%2005%20-%20Advanced%20Features.gaml) | Generics, interfaces, and advanced OOP. |
+| [Classes and Objects Showcase](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Classes/Classes%20and%20Objects%20Showcase.gaml) | Comprehensive class system demo. |
+| [Random Number Generators](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Simulations/Random%20Number%20Generators.gaml) | Configure and use different RNGs. |
+| [Reduce](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Loop%20And%20Iterations/Reduce.gaml) | The `reduce` operator for list folding. |
+| [Scan](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Loop%20And%20Iterations/Scan.gaml) | The `scan` operator for cumulative operations. |
+| [Test if Web Address is Reachable](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Networking/models/Test%20if%20Web%20Address%20is%20Reachable.gaml) | HTTP connectivity check from a model. |
+| [Shell Context - 01 - First Commands](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/System/Shell%20Context%20-%2001%20-%20First%20Commands.gaml) | Basic shell command execution. |
+| [Shell Context - 02 - Directory and Variables](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/System/Shell%20Context%20-%2002%20-%20Directory%20and%20Variables.gaml) | Shell working directory and environment variables. |
+| [Shell Context - 03 - Errors and Background Commands](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/System/Shell%20Context%20-%2003%20-%20Errors%20and%20Background%20Commands.gaml) | Shell error handling and background processes. |
+| [Shell Context - 04 - One Shell per Agent](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/System/Shell%20Context%20-%2004%20-%20One%20Shell%20per%20Agent.gaml) | Independent shell sessions per agent. |
+| [Keyboard Combinations](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/User%20Interaction/models/Keyboard%20Combinations.gaml) | Detect keyboard shortcuts (Ctrl+key, etc.). |
+| [Keyboard Fireworks](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/User%20Interaction/models/Keyboard%20Fireworks.gaml) | Visual fireworks triggered by key presses. |
+| [Mouse Garden](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/User%20Interaction/models/Mouse%20Garden.gaml) | Interactive garden grown by mouse movements. |
+| [Grid Rendering](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Visualization/models/Grid%20Rendering.gaml) | Render a grid (matrix) as a display layer. |
 
-***
-#### New `camera` and `light` definitions
-* [gama.library/models/Visualization and User Interaction/Visualization/3D Visualization/models/Camera Definitions.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/3D%20Visualization/models/Camera%20Definitions.gaml)
-* [gama.library/models/Visualization and User Interaction/Visualization/3D Visualization/models/Camera Shared Zoom.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/3D%20Visualization/models/Camera%20Shared%20Zoom.gaml)
-* [gama.library/models/Visualization and User Interaction/Visualization/3D Visualization/models/Specular Effects.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/gama.library/models/Visualization%20and%20User%20Interaction/Visualization/3D%20Visualization/models/Specular%20Effects.gaml)
+#### Tutorials & Analysis (new)
 
-***
-#### Physics engine demonstrations
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Eroding Vulcano.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Eroding%20Vulcano.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Flow on Terrain.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Flow%20on%20Terrain.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Perfect Gas Chamber.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Perfect%20Gas%20Chamber.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Play Pool.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Play%20Pool.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Stairs.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Stairs.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Testing Restitution.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Testing%20Restitution.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Testing Steps.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Testing%20Steps.gaml)
-* [simtools.gaml.extensions.physics/models/Physics Engine/models/Tricky Fountain.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.physics/models/Physics%20Engine/models/Tricky%20Fountain.gaml)
+| Model | Description |
+|---|---|
+| [SIR](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR.gaml) | Basic SIR epidemic model. |
+| [SIR_Betad](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Betad.gaml) | SIR with beta-distributed parameters (sensitivity). |
+| [SIR_LHS](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_LHS.gaml) | SIR with Latin Hypercube Sampling. |
+| [SIR_Morris](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Morris.gaml) | SIR with Morris screening method. |
+| [SIR_Stochanalysis](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_Stochanalysis.gaml) | SIR with stochastic analysis. |
+| [SIR_sobol](https://github.com/gama-platform/gama/blob/main/gama.library/models/Tutorials/SIR%20Analysis/models/SIR_sobol.gaml) | SIR with Sobol sensitivity indices. |
 
-***
-#### New `driving` skill 
-* [simtools.gaml.extensions.traffic/models/Driving Skill/models/Advanced models/Drive Random.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Drive%20Random.gaml)
-* [simtools.gaml.extensions.traffic/models/Driving Skill/models/Advanced models/Following Paths.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Following%20Paths.gaml)
-* [simtools.gaml.extensions.traffic/models/Driving Skill/models/Advanced models/Simple Intersection.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Simple%20Intersection.gaml)
-* [simtools.gaml.extensions.traffic/models/Driving Skill/models/Advanced models/Traffic.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Advanced%20models/Traffic.gaml)
-* [simtools.gaml.extensions.traffic/models/Driving Skill/models/Simple model/Simple Traffic Model.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/simtools.gaml.extensions.traffic/models/Driving%20Skill/models/Simple%20model/Simple%20Traffic%20Model.gaml)
+#### Recipes folder (new `recipes/` directory)
 
-***
-#### New network capabilities
-* [ummisco.gama.network/models/Network/2 Available protocols/HTTP Request/HTTP GET.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gama.network/models/Network/2%20Available%20protocols/HTTP%20Request/HTTP%20GET.gaml)
-* [ummisco.gama.network/models/Network/2 Available protocols/HTTP Request/HTTP POST.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gama.network/models/Network/2%20Available%20protocols/HTTP%20Request/HTTP%20POST.gaml)
-* [ummisco.gama.network/models/Network/2 Available protocols/TCP protocol/TCP Server And Client Example .gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gama.network/models/Network/2%20Available%20protocols/TCP%20protocol/TCP%20Server%20And%20Client%20Example%20.gaml)
-* [ummisco.gama.network/models/Network/2 Available protocols/TCP protocol/TCP Server Example.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gama.network/models/Network/2%20Available%20protocols/TCP%20protocol/TCP%20Server%20Example.gaml)
-* [ummisco.gama.network/models/Network/2 Available protocols/WebSocket protocol/WebSocket Server And Client Example .gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gama.network/models/Network/2%20Available%20protocols/WebSocket%20protocol/WebSocket%20Server%20And%20Client%20Example%20.gaml)
-* [ummisco.gama.network/models/Network/2 Available protocols/WebSocket protocol/WebSocket Server Example.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gama.network/models/Network/2%20Available%20protocols/WebSocket%20protocol/WebSocket%20Server%20Example.gaml)
+A new top-level `recipes/` folder holds the same examples as `models/Recipes/`, as loose files without project scaffolding, for quick reference:
 
-***
-#### Usage of the `image` type
-* [ummisco.gaml.extensions.image/models/Images/models/Casting Images.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Casting%20Images.gaml)
-* [ummisco.gaml.extensions.image/models/Images/models/Declaring Images.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Declaring%20Images.gaml)
-* [ummisco.gaml.extensions.image/models/Images/models/Image Manipulation.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Image%20Manipulation.gaml)
-* [ummisco.gaml.extensions.image/models/Images/models/Manual Snapshot.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.image/models/Images/models/Manual%20Snapshot.gaml)
-
-***
-#### New mathematical tests
-* [ummisco.gaml.extensions.maths/tests/ODE Tests/models/Consistency Test.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.maths/tests/ODE%20Tests/models/Consistency%20Test.gaml)
-* [ummisco.gaml.extensions.maths/tests/ODE Tests/models/Events Test.gaml](https://github.com/gama-platform/gama/tree/GAMA_1.9.1/ummisco.gaml.extensions.maths/tests/ODE%20Tests/models/Events%20Test.gaml)
-
-
-</details>
+| Model | Description |
+|---|---|
+| [Classes - 01 to 05 + Showcase](https://github.com/gama-platform/gama/tree/260f9b0584/gama.library/models/Recipes/Define%20Classes) | Class system examples (same series as in models/Recipes). |
+| [Experiment and simulation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Experiments/Experiment%20and%20simulation.gaml) | Relationship between experiments and simulations. |
+| [Multi-simulation](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Simulations/Multi-simulation.gaml) | Run multiple independent simulations in one model. |
+| [Attribute access](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Species/Attribute%20access.gaml) | Accessing attributes across species. |
+| [Mirror species](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Species/Mirror%20species.gaml) | Basic mirror species usage. |
+| [Mirror species - creation and death](https://github.com/gama-platform/gama/blob/260f9b0584/gama.library/models/Recipes/Define%20Species/Mirror%20species%20-%20creation%20and%20death%20of%20agents.gaml) | Mirror species tracking agent lifecycle. |

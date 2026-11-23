@@ -8,29 +8,29 @@ By **Killian Trouillet**
 
 ## Starting GAMA Headless
 
-Training uses GAMA in **headless mode** — no GUI, just a WebSocket server. This is much faster than running with the display.
+Training uses GAMA's headless server so the simulation runs without a graphical display.
 
 ### Windows
 
 ```bash
-gama-headless.bat -socket 1001
+gama-headless.bat -socket 6868
 ```
 
 ### Linux / MacOS
 
 ```bash
-./gama-headless.sh -socket 1001
+./gama-headless.sh -socket 6868
 ```
 
 Wait for the message indicating the server is ready before running the Python script.
 
-> **Port choice**: Any port except `1000` (reserved for GUI). Common choices: `1001`, `6868`, `8080`.
+Use the same port for the GAMA server and the Python environment. The GAMA-Gymnasium README demonstrates `6868`.
 
 ---
 
 ## Understanding PPO
 
-**PPO (Proximal Policy Optimization)** is a policy gradient algorithm. Unlike Q-Learning which learns *values* for state-action pairs, PPO directly learns a **policy** — a neural network that maps observations to actions.
+**PPO (Proximal Policy Optimization)** is a policy gradient algorithm. Unlike Q-Learning which learns *values* for state-action pairs, PPO directly learns a **policy** - a neural network that maps observations to actions.
 
 ### PPO vs Q-Learning
 
@@ -50,8 +50,8 @@ Wait for the message indicating the server is ready before running the Python sc
 | `lr` | `3e-4` | How fast the network updates |
 | `gamma` | `0.99` | Discount factor (same concept as Part 1) |
 | `K_epochs` | `10` | Iterate 10 times over the collected data |
-| `eps_clip` | `0.2` | PPO's key innovation: limits how much the policy can change per update |
-| `ent_coef` | `0.01` | Entropy bonus — encourages exploration |
+| `eps_clip` | `0.2` | Half-width of the probability-ratio interval used by the clipped surrogate objective |
+| `ent_coef` | `0.01` | Entropy bonus - encourages exploration |
 
 ---
 
@@ -60,6 +60,9 @@ Wait for the message indicating the server is ready before running the Python sc
 We build a small neural network in **PyTorch** that outputs both an action (Actor) and a value estimate (Critic):
 
 ```python
+import torch
+from torch import nn
+
 class ActorCritic(nn.Module):
     def __init__(self, state_dim=13, action_dim=2, hidden=64):
         super().__init__()
@@ -71,7 +74,7 @@ class ActorCritic(nn.Module):
         self.actor_log_std = nn.Parameter(torch.full((action_dim,), -0.5))
         self.critic = nn.Linear(hidden, 1)
 
-        # Small init — prevents tanh saturation early in training
+        # Small init - prevents tanh saturation early in training
         nn.init.orthogonal_(self.actor_mean.weight, gain=0.01)
         nn.init.zeros_(self.actor_mean.bias)
 
@@ -87,6 +90,8 @@ class ActorCritic(nn.Module):
 - **Critic head**: Outputs a single value estimate (how good is this state?)
 - **Normal distribution**: Actions are sampled from `Normal(mean, std)`, giving smooth continuous control
 
+The sampled Normal value is not bounded by the `tanh` applied to its mean. A PPO implementation for the `[-1, 1]` action space must constrain sampled actions and calculate the corresponding log probability consistently; that action-distribution code is not included here.
+
 ---
 
 ## The PPO Update
@@ -94,18 +99,18 @@ class ActorCritic(nn.Module):
 Each episode, we collect a trajectory (states, actions, rewards), then:
 
 1. Compute **discounted returns**: future reward from each step
-2. Compute **advantages**: returns − value estimates (how much better was reality vs prediction)
+2. Compute **advantages**: returns - value estimates (how much better was reality vs prediction)
 3. Run **K gradient epochs**: update the network using the PPO clipped objective
 
 ```python
-# Core PPO loss (simplified)
+# Mathematical sketch of the clipped PPO objective, not executable Python.
 ratio = exp(new_log_prob - old_log_prob)
 surr1 = ratio * advantages
 surr2 = clamp(ratio, 1 - eps, 1 + eps) * advantages
 loss = -min(surr1, surr2) + vf_coef * value_loss - ent_coef * entropy
 ```
 
-The **clipping** prevents the policy from changing too much in one update — that's what makes PPO stable.
+This sketch omits the tensor operations, value loss, entropy calculation and optimization steps required by a working implementation. The **clipping** limits the policy update measured by the probability ratio; PPO still needs the rest of the objective and update procedure.
 
 ---
 
@@ -119,10 +124,10 @@ import gama_gymnasium  # registers the environment
 
 env = gym.make(
     "gama_gymnasium_env/GamaEnv-v0",
-    gaml_experiment_path="path/to/forager_gym.gaml",
+    gaml_experiment_path="path/to/your_forager_model.gaml",
     gaml_experiment_name="gym_env",
     gama_ip_address="localhost",
-    gama_port=1001,
+    gama_port=6868,
 )
 ```
 
@@ -149,7 +154,10 @@ for ep in range(1, NUM_EPISODES + 1):
         buffer.logprobs.append(torch.tensor(log_prob))
         buffer.values.append(torch.tensor(value))
         buffer.rewards.append(reward)
-        buffer.dones.append(done)
+        # Keep the two episode flags separate for return and value bootstrapping.
+        buffer.terminated.append(terminated)
+        buffer.truncated.append(truncated)
+        buffer.next_observations.append(torch.FloatTensor(next_obs))
 
         obs = next_obs
         step += 1
@@ -161,38 +169,32 @@ for ep in range(1, NUM_EPISODES + 1):
             buffer.clear()
             total_steps = 0
 
+# Process the final partial rollout instead of discarding it.
+if buffer.states:
+    agent.update(buffer)
+
 agent.save("saved_models/ppo_forager.pth")
 env.close()
 ```
 
-> **Why `asyncio`?** The `gama-gymnasium` library uses asynchronous I/O internally to communicate with GAMA's WebSocket server, so the `train()` function must be `async` and launched with `asyncio.run()`.
+`done` above controls when Python resets the episode. The omitted rollout and update implementations must keep the termination flags distinct: a terminal state does not bootstrap, while a time-limit truncation uses the final observation's value estimate. The buffer fields shown illustrate the information required; this page does not define a runnable `PPOAgent` or `RolloutBuffer`.
 
 ---
 
 ## Running the Training
 
-```bash
-cd models/gym
-python train_forager.py
-```
+### Training results
 
-### What to Expect
-
-1. **Ep 0-100**: The forager moves randomly. Most episodes time out (reward ≈ -5).
-2. **Ep 100-300**: The forager starts approaching the food. Reward improves gradually.
-3. **Ep 300-500**: The forager reliably reaches the food. Reward ≈ 90+.
-
-A reward plot is saved automatically to `saved_models/training_rewards.png`.
+The training result depends on the chosen model, environment settings and random seed. Use the episode rewards to inspect whether the policy is learning; do not treat a particular reward trajectory as guaranteed.
 
 ---
 
-## Complete Training Script
+The code on this page is illustrative: it does not define a complete `PPOAgent`, `RolloutBuffer`, the training constants or a runnable Forager PPO script. The GAML environment itself is listed in [Step 9](ForagerRL_step9). For complete runnable examples of the package interface, see the [GAMA-Gymnasium basic example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/basic_example/README.md) and its [CartPole DQN example](https://github.com/gama-platform/gama-gymnasium/blob/edf689dce0c8f44954ecec82b584430ddf91a642/examples/cartpole%20DQN/README.md). The CartPole example uses DQN and a different GAMA model; it is not the Forager PPO program shown here.
 
-See `models/gym/train_forager.py` for the full implementation. Key components:
+The illustrative PPO components have these roles:
 
 | Component | Purpose |
 |-----------|---------|
 | `ActorCritic` | Neural network (shared backbone + actor/critic heads) |
 | `RolloutBuffer` | Stores trajectory data (states, actions, rewards, etc.) |
 | `PPOAgent` | Wraps the network with action selection + PPO update |
-| `plot_training()` | Saves reward curves after training |

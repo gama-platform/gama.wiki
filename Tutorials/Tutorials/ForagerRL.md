@@ -1,44 +1,42 @@
-# The Smart Forager — Reinforcement Learning in GAMA
+# Smart Forager: reinforcement learning in GAMA
 
-By **Killian Trouillet**
+This tutorial uses a foraging model to introduce reinforcement learning in three stages. The first uses tabular Q-learning implemented in GAML. The second connects a continuous GAMA model to Python through Gymnasium and trains a PPO policy. The third extends the model to cooperative multi-agent learning with PettingZoo.
 
-Welcome to the comprehensive tutorial on **Reinforcement Learning** with the GAMA platform. You will build a forager agent that learns to navigate toward food while avoiding obstacles — from a simple grid world to a continuous environment trained with Deep RL.
+Part 1 can be followed with GAMA alone. Parts 2 and 3 use external Python packages and a GAMA server. Check the current requirements for [GAMA-Gymnasium](https://github.com/gama-platform/gama-gymnasium) and [GAMA-PettingZoo](https://github.com/gama-platform/gama-pettingzoo) before installing them.
 
----
+## Part 1: Tabular Q-learning in GAML
 
-## Part 1: Internal RL (GAML only)
+Build a grid world, add a forager, define rewards and episode resets, then implement a Q-table and Q-learning policy. The final step adds training metrics, a learned-value heatmap and a test mode.
 
-Build a tabular Q-Learning agent entirely in GAML, step by step:
+Each step in this part ends with a complete model for that stage. The listing repeats the previous step and adds the new behavior, so it can be used without assembling code from earlier pages.
 
-1. [**Step 1: The Grid World**](ForagerRL_step1) — Create the 10×10 environment with food and obstacles.
-2. [**Step 2: The Forager Agent**](ForagerRL_step2) — Define a simple agent that moves randomly.
-3. [**Step 3: Rewards and Episodes**](ForagerRL_step3) — Implement the reward system and simulation resets.
-4. [**Step 4: The Q-Table**](ForagerRL_step4) — Set up the agent's memory using `map<string, float>`.
-5. [**Step 5: Q-Learning Algorithm**](ForagerRL_step5) — Implement the Bellman equation and ε-greedy policy.
-6. [**Step 6: Visualization & Automatic Test**](ForagerRL_step6) — Add charts, heatmaps, and evaluate the learned policy.
+1. [The grid world](ForagerRL_step1)
+2. [The forager agent](ForagerRL_step2)
+3. [Rewards and episodes](ForagerRL_step3)
+4. [The Q-table](ForagerRL_step4)
+5. [The Q-learning algorithm](ForagerRL_step5)
+6. [Training charts and test mode](ForagerRL_step6)
 
-![Expected console output after training and testing](resources/images/tutorials/forager_step6.png)
+![Grid heatmap and training charts showing learned values, episode reward and epsilon](resources/images/tutorials/forager_training.png)
 
----
+*The model's grid heatmap and reward and epsilon charts during training.*
 
-## Part 2: Deep RL with Gymnasium — Continuous Forager
+## Part 2: Continuous forager with Gymnasium
 
-In this part, we move from the grid world to a **continuous environment** and train a neural network using **PPO** via the `gama-gymnasium` Python bridge.
+Replace the grid with a continuous world and connect it to Python using the `gama-gymnasium` bridge. The steps define the bridge, sensors, movement and rewards, then train and test a PPO policy.
 
-7. [**Step 7: Introduction & The Continuous World**](ForagerRL_step7) — Why Deep RL? Architecture overview. Continuous world setup.
-8. [**Step 8: The GymAgent Bridge**](ForagerRL_step8) — The bridge species, spaces, and GAMA↔Python communication.
-9. [**Step 9: Sensors, Movement & Rewards**](ForagerRL_step9) — Ray-cast sensors, velocity actions, reward shaping. Complete GAML model.
-10. [**Step 10: Headless Training with PPO**](ForagerRL_step10) — Python script, PPO explained, training process.
-11. [**Step 11: Testing in GAMA GUI**](ForagerRL_step11) — Load and visualize the trained policy. Summary.
+7. [Introduction and continuous world](ForagerRL_step7)
+8. [The GymAgent bridge](ForagerRL_step8)
+9. [Sensors, movement and rewards](ForagerRL_step9)
+10. [Headless training with PPO](ForagerRL_step10)
+11. [Evaluating the trained policy](ForagerRL_step11)
 
----
+## Part 3: Cooperative foragers with PettingZoo
 
-## Part 3: Multi-Agent Deep RL with PettingZoo — Cooperative Foragers
+Extend the continuous model to multiple foragers with a shared policy. The final step applies that policy to a larger group.
 
-In this part, we extend the continuous world to **multiple foragers** that must cooperate: using `gama-pettingzoo` and a single parameter-shared PPO network, both agents must reach the food **together**.
-
-12. [**Step 12: From Single Agent to Multi-Agent**](ForagerRL_step12) — PettingZoo Parallel API, `PetzAgent` bridge, cooperative reward design.
-13. [**Step 13: The Multi-Agent GAML Model**](ForagerRL_step13) — Multi-forager species, observation sharing, reward logic.
-14. [**Step 14: Training Multiple Agents**](ForagerRL_step14) — Parameter-shared PPO, batch inference, building the environment with `make_parallel_env()`.
-15. [**Step 15: Testing & Tutorial Summary**](ForagerRL_step15) — GUI testing, success criteria, recap of all 3 parts.
-16. [**Step 16: Stress Test with 10 Agents**](ForagerRL_step16) — The same shared policy driving ten foragers at once.
+12. [From one forager to multiple agents](ForagerRL_step12)
+13. [The multi-agent GAML model](ForagerRL_step13)
+14. [Training multiple agents](ForagerRL_step14)
+15. [Testing and summary](ForagerRL_step15)
+16. [Scaling to ten agents](ForagerRL_step16)

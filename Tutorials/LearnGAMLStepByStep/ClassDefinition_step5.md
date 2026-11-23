@@ -1,8 +1,12 @@
 # Advanced Features
 
+Open the complete class example from the model library: [Classes - 05 - Advanced Features](https://github.com/gama-platform/gama/blob/main/gama.library/models/Recipes/Define%20Classes/Classes%20-%2005%20-%20Advanced%20Features.gaml).
+
+The code blocks below are focused excerpts from that model; some classes and variables are defined in a later section.
+
 ## Objects as Agent Attributes
 
-Objects can be stored in any GAML variable — global, species, local, etc.
+Objects can be stored in any GAML variable - global, species, local, etc.
 
 ```
 species node_agent skills: [moving] {
@@ -25,7 +29,7 @@ global {
 
 ## Passing Objects Between Agents
 
-Objects follow GAML value semantics — assigning to a variable copies the reference, not the object. Both agents hold a reference to the same object in memory:
+Objects are reference values. Assigning one to another variable copies the reference, so both variables refer to the same object:
 
 ```
 species node_agent skills: [moving] {
@@ -63,15 +67,15 @@ global {
 		ask recipient { do receive_message(m1); }
 		write recipient.name + " inbox size: " + length(recipient.inbox);
 		
-		// Both sender and recipient hold a reference to THE SAME object
-		write "Same object? " + (m1 = recipient.inbox[0]);   // true: reference equality
+		// m1 and the inbox entry refer to the same object
+		write "Same object? " + (m1 = recipient.inbox[0]);   // true
 	}
 }
 ```
 
 ## Objects as Return Values
 
-Actions in any class can return objects — including actions in agents:
+Actions in any class can return objects - including actions in agents:
 
 ```
 vec2 add(vec2 other) {
@@ -82,30 +86,12 @@ vec2 add(vec2 other) {
 This enables chaining:
 ```
 vec2 combined <- v1.add(v2).scale(0.5);
-// Creates a sum, then scales it — zero intermediate variables
+// Creates a sum, then scales it - zero intermediate variables
 ```
-
-## Objects as Experiment Parameters
-
-```
-experiment Advanced_Features title: "Advanced Features" type: gui {
-	
-	/** Number of nodes — also used as a parameter in the GUI. */
-	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
-	
-	output {
-		display Nodes title: "Nodes" type: 2d {
-			species node_agent;
-		}
-	}
-}
-```
-
-The `nb_nodes` integer parameter can be used in the model to control species population size.
 
 ## Polymorphic Objects in Agent Collections
 
-Objects inside agent collections can be any type — including polymorphic lists:
+Objects inside agent collections can be any type - including polymorphic lists:
 
 ```
 // Send messages between random pairs
@@ -125,7 +111,7 @@ list<message_object> sorted <- all_msgs sort_by (-each.priority);
 
 ## Object Identity
 
-The equality operator `=` on objects tests reference identity by default — two objects are the same iff they are the exact same instance:
+The equality operator `=` on objects tests reference identity by default - two objects are the same iff they are the exact same instance:
 
 ```
 vec2 a <- vec2(dx: 3.0, dy: 4.0);
@@ -147,7 +133,7 @@ labels[b] <- "copy vector";
 
 write "labels[a] = " + labels[a];       // "origin vector"
 write "labels[b] = " + labels[b];       // "copy vector"
-write "labels[c] = " + labels[c];       // "origin vector" — c shares ref with a
+write "labels[c] = " + labels[c];       // "origin vector" - c shares ref with a
 ```
 
 ## Objects + Species: Full Integration
@@ -155,6 +141,8 @@ write "labels[c] = " + labels[c];       // "origin vector" — c shares ref with
 The advanced features model shows how objects and species work together in a complete simulation:
 
 ```
+model AdvancedFeatures
+
 // Supporting classes
 class vec2 {
 	float dx <- 0.0;
@@ -236,10 +224,10 @@ global {
 	}
 }
 
-experiment Advanced_Features title: "Advanced Features" type: gui {
+experiment Advanced_Features title: "Advanced Features" mode: gui {
 	parameter "Number of nodes" var: nb_nodes min: 2 max: 50 category: "Setup";
 	output {
-		display Nodes title: "Nodes" type: 2d {
+		display Nodes title: "Nodes" renderer: 2d {
 			species node_agent;
 		}
 	}
@@ -250,17 +238,16 @@ experiment Advanced_Features title: "Advanced Features" type: gui {
 
 | Feature | Description |
 |---|---|
-| Objects as agent attributes | `list<message> inbox <- [];` inside species |
-| Passing objects between agents | Action arguments — reference is shared |
+| Objects as agent attributes | `list<message_object> inbox <- [];` inside species |
+| Passing objects between agents | Action arguments - reference is shared |
 | Returning objects from actions | Same syntax as returning any value |
-| Chaining action returns | `v1.add(v2).scale(0.5)` — no intermediate vars |
+| Chaining action returns | `v1.add(v2).scale(0.5)` - no intermediate vars |
 | Object identity | `a = b` returns true only if same instance |
 | Objects as map keys | `map<ClassName, T> m; m[an_object] <- value;` |
-| Experiment parameters | `parameter "Label" var: class_instance_type;` |
 | Aggregating objects | `Species accumulate each.obj_attr` |
 
 ## See Also
 
-* [Inheritance — Species](Inheritance)
+* [Inheritance - Species](Inheritance)
 * [Defining Actions and Behaviors](DefiningActionsAndBehaviors)
-* [Built-in Species](BuiltInSpecies) — species that come with GAMA (matrix, field, graph)
+* [Built-in Species](BuiltInSpecies) - species that come with GAMA (matrix, field, graph)
