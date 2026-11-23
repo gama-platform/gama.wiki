@@ -157,7 +157,7 @@
 ----
 
 ## Architectures
-[fsm](BuiltInArchitectures#fsm), [parallel_bdi](BuiltInArchitectures#parallel_bdi), [probabilistic_tasks](BuiltInArchitectures#probabilistic_tasks), [reflex](BuiltInArchitectures#reflex), [rules](BuiltInArchitectures#rules), [simple_bdi](BuiltInArchitectures#simple_bdi), [sorted_tasks](BuiltInArchitectures#sorted_tasks), [user_first](BuiltInArchitectures#user_first), [user_last](BuiltInArchitectures#user_last), [user_only](BuiltInArchitectures#user_only), [weighted_tasks](BuiltInArchitectures#weighted_tasks), 
+[fsm](BuiltInControlArchitectures#fsm), [parallel_bdi](BuiltInControlArchitectures#parallel_bdi), [probabilistic_tasks](BuiltInControlArchitectures#probabilistic_tasks), [reflex](BuiltInControlArchitectures#reflex), [rules](BuiltInControlArchitectures#rules), [simple_bdi](BuiltInControlArchitectures#simple_bdi), [sorted_tasks](BuiltInControlArchitectures#sorted_tasks), [user_first](BuiltInControlArchitectures#user_first), [user_last](BuiltInControlArchitectures#user_last), [user_only](BuiltInControlArchitectures#user_only), [weighted_tasks](BuiltInControlArchitectures#weighted_tasks), 
 
 ----
 

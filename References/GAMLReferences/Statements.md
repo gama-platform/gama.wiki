@@ -5012,7 +5012,7 @@ A user_command can call an action or execute a block. When directly declared in 
 * The general syntax is for example:
 
 ``` 
-user_command kill_myself action: some_action with: (arg1: val1, arg2: val2, ...);
+user_command kill_myself action: some_action with: [arg1::val1, arg2::val2, ...];
 ```
 
     
