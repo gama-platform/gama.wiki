@@ -47,7 +47,7 @@ config:
     activationBkgColor: "#dcfce7"
     activationBorderColor: "#39805a"
 ---
-flowchart LR
+flowchart TB
   gamaTypes["GAML types"]
   primitive["Primitive built-in types<br/>bool, float, int, string"]
   values["Other built-in value types<br/>See the reference below"]
@@ -98,7 +98,7 @@ config:
     activationBkgColor: "#dcfce7"
     activationBorderColor: "#39805a"
 ---
-flowchart LR
+flowchart TB
   container["container&lt;KeyType, ValueType&gt;"]
   list["list&lt;T&gt;"]
   matrix["matrix&lt;T&gt;"]
