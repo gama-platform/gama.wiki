@@ -1,5 +1,155 @@
 # Changelog
 
+## GAMA 2026: overview of changes since 2025-06
+
+GAMA 2026 is a major release following the 2025-06 stable release. It is still under development, so this page will evolve until the final release.
+
+**For modelers**, the release brings faster simulations, a `dataframe` type for tabular data, a class system for lightweight custom data structures, a cleaner and less ambiguous GAML syntax, new geospatial and statistical capabilities, richer charts and displays, and optional plugins for solvers, ONNX inference, ROS robotics and gamepads.
+
+**For developers and integrators**, it brings a more robust headless server, reworked Python and TypeScript/JavaScript client libraries, extension points for server commands and Java-backed GAML classes, and a reworked batch-experiment architecture.
+
+**General principles behind these changes:**
+
+- **Clarity over implicit behaviour** - deprecated and ambiguous GAML constructs are replaced by explicit forms, and the compiler reports more problems before a simulation runs.
+- **Explicit contexts and types** - experiments, simulations, outputs, display coordinates and container types now state their context or type explicitly instead of relying on hidden defaults.
+- **Performance without model changes** - most speed-ups (spatial queries, matrices, strings, serialization) apply to existing models automatically.
+- **A lighter core, optional extensions** - specialised capabilities (Copilot, diagrams, solvers, ONNX, ROS, etc.) are installed only when needed.
+- **Open integration** - GAMA can be driven from external programs and extended by plugins through documented protocols and extension points.
+
+### How to read this page
+
+1. **[Highlights](#highlights)** - the main changes, in one screen.
+2. **[Before upgrading your models](#before-upgrading-your-models)** - the changes that can break or alter existing models.
+3. **[Feature focus](#feature-focus)** - a short introduction to the most important new features.
+4. **[Detailed changelog](#detailed-changelog)** - the complete, audited list of changes, grouped by topic, for reference.
+5. **[Reference appendices](#reference-appendices)** - new operators, preferences, plugins, companion libraries and new library models.
+
+***
+
+## Highlights
+
+| Area | What's new |
+|---|---|
+| **Performance** | Spatial queries (grid and quadtree), matrix and field computations (Java Vector API), string operations and initialization are significantly faster. Saving and restoring simulations uses a new, faster binary format (Apache Fory). |
+| **GAML language** | A new [`dataframe` type](#dataframes-and-database-migration) (pivot, join, group-by, filter) with static typing; a [class system](#classes-and-objects-in-gaml) with attributes, methods, inheritance and composition; named lambda parameters; a [cleaner syntax](#breaking-change-gaml-syntax-overhaul-and-model-translator) with an automatic model translator. |
+| **Experiments** | Experiment agents expose [execution controls](#experiment-execution-controls-and-pause-state-migration) (`play`, `pause`, `step_once`, `step_back`, `reload`, ...); simulations run [in parallel by default](#simulation-concurrency-defaults), configured with the `parallel:` facet. |
+| **Statistics and exploration** | One- and two-factor ANOVA, regression diagnostics, Spearman correlation, HSIC, replication and power diagnostics, and Morris/Sobol/stochasticity analyses of existing data ([details](#random-draws-and-statistical-correctness)). |
+| **Geospatial data** | GeoPackage import/export, raster grid writing via `GamaGridFile`, and improved grid pathfinding. |
+| **Visualization** | An alternative OpenGL4 renderer, [explicit layer coordinates](#explicit-display-layer-coordinates) (`#world` / `#screen`), [persistent output locals](#persistent-output-presentation-locals), new chart palettes, fonts, axes, grids and series styling, and a pluggable chart engine. |
+| **User interface** | A refreshed visual style with thinner, more consistent icons; editor improvements (formatter, online help, code minings, previous versions of models); an optional [GitHub Copilot integration](#github-copilot-independent-optional-integration) for the GAML editor. |
+| **Model library and tutorials** | A [reorganized library](#model-library-reorganization-and-new-examples) (Demos, Recipes, Data, Tutorials) with many new models, and new tutorials on Forager reinforcement learning and SIR sensitivity analysis. |
+| **Plugins** | ONNX neural-network inference, a solver plugin for constraint programming and MILP, ROS robotics and gamepad input; updated LLM, PMML, Flooding and graphical-modelling plugins ([details](#additional-plugins)). |
+| **Headless and integration** | A more robust [GAMA Server](#gama-server-headless-mode) (command queue, status subscriptions, logging, desktop console, custom commands) and reworked [client libraries](#external-client-libraries): Python `gama_client` 2.0.x and TypeScript/JavaScript `@gama-platform/gama-client` 3.0.0. |
+
+***
+
+## Before upgrading your models
+
+Several changes can produce compilation errors or alter the behaviour of existing models. **The complete list, with before/after examples and a migration checklist, is in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships a converter that fixes most syntax changes automatically: select the models in the navigator and choose **Convert to GAMA 2026 syntax...** in the contextual menu (see the guide for the command-line form).
+
+### Syntax changes (mostly fixed by the converter)
+
+- `with:` pairs use parentheses and single colons: `with: [size::2]` -> `with: (size: 2)`.
+- Parameter-less action calls require an argument list: `do my_action;` -> `do my_action();` (the `action:` and `returns:` facets are removed).
+- Arrow expressions no longer use braces: `int x -> { cycle * 2 };` -> `int x -> cycle * 2;`.
+- `display` / `experiment` names must be valid identifiers; the label moves to `title:`.
+- `let` / `set`, `list of: T`, `arg` statements and the `value:` facet are replaced by typed declarations, `list<T>` and the `update:` facet.
+- `save_simulation()` is removed; `save` uses `format:` and `attributes:`. The `image` layer is renamed `picture`.
+- Skill renames: `advanced_driving` -> `driving`, `skill_road` -> `road_skill`, `skill_road_node` -> `intersection`, `communicating` -> `fipa`.
+- Operator renames: `as_json_string` -> `to_json`, `user_input` -> `user_input_dialog`, `with_optimizer_type` -> `with_shortestpath_algorithm`.
+
+See [GAML syntax overhaul and model translator](#breaking-change-gaml-syntax-overhaul-and-model-translator) and [compiler diagnostics](#compiler-diagnostics-dates-and-expression-semantics).
+
+### Semantic changes (require review)
+
+| Change | What to check | Details |
+|---|---|---|
+| Explicit container types for built-in actions | Declare spatial networks as `graph<geometry, geometry>` rather than `graph`. | [Section](#breaking-change-explicit-container-types-for-built-in-action-arguments) |
+| Explicit `nil` for lists and maps | `list l <- nil;` is now `nil`, not an empty list; `[] = nil` is `false`. | [Section](#lists-and-maps-explicit-nil-is-distinct-from-an-empty-container) |
+| Experiment and simulation contexts | Experiments no longer implicitly use the current simulation's populations; select a simulation explicitly, or use `actions_context: simulation`. | [Section](#development-follow-up-explicit-experiment-and-simulation-contexts) |
+| Pause state | Simulation `pause` / `resume` / `paused` are deprecated in favour of experiment controls, `experiment.is_paused` and `simulation.is_on_user_hold`. | [Section](#experiment-execution-controls-and-pause-state-migration) |
+| Simulation concurrency | The parallel-simulation preferences are removed; use `parallel:` and, for batches, `group_parameter_sets:`. | [Section](#simulation-concurrency-defaults) |
+| Display-layer coordinates | `{1,1}` now means one pixel in screen coordinates, not the full viewport; layer backgrounds default to transparent. | [Section](#explicit-display-layer-coordinates) |
+| Binary saves | FST is removed; regenerate saved simulations and serialized objects with GAMA 2026. | [Section](#recording-shared-fory-dependency) |
+| SQL, numbers, containers and random draws | Some results now follow stricter, corrected semantics. | [SQL/dataframes](#dataframes-and-database-migration) · [Numbers and containers](#gaml-string-container-and-numeric-correctness) · [Random draws](#random-draws-and-statistical-correctness) |
+
+***
+
+## Feature focus
+
+### Classes and objects in GAML
+
+GAMA 2026 introduces an object-oriented class system. You can define your own data types with attributes, methods, inheritance and composition, without creating agents. Objects are ordinary GAML values: they can be stored in variables, put in lists or maps, passed as arguments and returned from actions.
+
+Many entities in a model exist only to represent data (a point, a segment, a configuration, a set of parameters) or to group functions. They do not move, interact spatially or need to be scheduled. Modeling them as agents is possible but wasteful, because every agent carries the overhead of spatial indexing, scheduling and lifecycle management. Classes make such entities lightweight: models become cleaner (agents are only used for things that truly behave) and faster.
+
+- A `class` block defines a pure data/logic type (no agent, no population).
+- Attributes use the same `<type> <name> <- <default>` syntax as species variables.
+- Constructor call: `ClassName(attr1: v1, attr2: v2)`; only the listed attributes are overridden.
+- Methods (actions) have typed parameters and return values.
+- A class can extend another class, and attributes can be of another class type.
+- Objects can be stored in collections: `list<my_class>`, `map<string, my_class>`, etc.
+
+```gaml
+class point2d {
+    float x <- 0.0;
+    float y <- 0.0;
+
+    float distance_to(point2d other) {
+        return sqrt((x - other.x) ^ 2 + (y - other.y) ^ 2);
+    }
+}
+
+global {
+    init {
+        point2d p1 <- point2d(x: 3.0, y: 4.0);
+        point2d p2 <- point2d(x: 6.0);       // y stays 0.0 (default)
+        write "distance = " + p1.distance_to(p2);
+    }
+}
+```
+
+See the [example models in the library](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Define%20Classes) (Classes 01 to 05 and the Showcase) and the [detailed section](#gaml-language-and-compiler-classes-and-objects).
+
+### GAMA Server (headless mode)
+
+The headless server (`gama-server`) is more reliable and easier to integrate into external workflows:
+
+- **Command-queue management** - `pref_server_command_queue_size` (default 50) limits pending commands, preventing memory issues when many requests arrive quickly ([#1154](https://github.com/gama-platform/gama/pull/1154)).
+- **Simulation status** - clients can subscribe to experiment lifecycle updates and run-completion events, query the current state, and enable or disable status-bar message forwarding ([#1278](https://github.com/gama-platform/gama/pull/1278); [command details](HeadlessServer#simulation_status_subscribe)).
+- **Custom commands** - the `gama.server_command` extension point lets plugins register WebSocket commands ([#1129](https://github.com/gama-platform/gama/pull/1129)).
+- **Desktop server console** - view messages and connected clients, change the port, and start, stop or restart the server from the GUI. The desktop server is disabled by default.
+- **Logging and resilience** - `pref_server_log` and `pref_server_log_directory` enable exchange logs; a reply is always sent even when a command crashes, and experiments are fully cleaned up on error ([#1154](https://github.com/gama-platform/gama/pull/1154)).
+
+See the [detailed server sections](#gama-server-full-exchange-logs) and the [HeadlessServer](HeadlessServer) page.
+
+### External client libraries
+
+The [gama.clients](https://github.com/gama-platform/gama.clients) repository provides libraries to control GAMA headless from external programs: automation scripts, web dashboards or data pipelines. Both communicate over WebSockets with `gama-server` and handle the JSON protocol transparently; no GAMA installation is required on the client side.
+
+- **Python** (`pip install gama-client`, package `gama_client` 2.0.x) - completely reworked, with breaking changes from 1.x: a synchronous `GamaSyncClient` by default plus async variants, no `nest_asyncio` dependency, new commands (`ask`, `validate`, `describe`, `download`, `upload`, `exit`), seed control on `load` / `reload`, and better error handling.
+- **TypeScript/JavaScript** (`npm install @gama-platform/gama-client`, 3.0.0) - rewritten in TypeScript with ESM and CJS builds, exported types, browser WebSocket support, a more robust experiment lifecycle and safer agent references.
+
+```python
+from gama_client.sync_client import GamaSyncClient
+
+with GamaSyncClient() as client:
+    client.load("my_model.gaml")
+    client.play()
+    print(client.expression("length(agents)"))
+```
+
+See [GAMA Server client libraries](#gama-server-client-libraries-gamaclients) for the full list of changes, and the [reinforcement-learning libraries](#reinforcement-learning-companion-libraries-gama-gymnasium-optimized-and-gama-pettingzoo-first-release).
+
+***
+
+## Detailed changelog
+
+This part is a reference: it lists all changes in detail, grouped by topic. Use the links below or your browser's search to find a specific feature.
+
+<details>
+<summary>Scope and method of this changelog</summary>
+
 This document covers changes since **Version 2025-06**, whose stable release tag is
 [`2025.06.4`](https://github.com/gama-platform/gama/releases/tag/2025.06.4) (published July 3, 2025).
 
@@ -17,42 +167,11 @@ Unmerged branches are outside the historical audit. Changes in companion reposit
 graphical modelling and LLM plugins) are summarised in the relevant topics from their own histories since July 2025.
 Later follow-ups are also included; this version remains unreleased.
 
-### New GAML operators since 2025.06.4
+</details>
 
-The following new operator spellings were introduced in the period covered by this changelog.
-Each spelling is listed once; existing operators that only gained overloads are not repeated.
+The detailed changes are organised in five topics:
 
-- **Strings and containers:** `as_list`, `atan2_rad`, `ceiling`, `ends_with`, `enumerate`,
-  `format`, `from_hsb`, `is_alpha`, `is_alphanum`, `is_ascii`, `is_decimal`, `is_digit`,
-  `is_lower`, `is_upper`, `is_whitespace`, `join`, `replace_first`, `slice`, `starts_with`,
-  `string_with`, `sublist`, `submatrix`, `tokenize_regex`, `trim`, `whitespace`.
-- **Iteration:** `reduce`, `scan`.
-- **Dataframes and databases:** `add_column`, `cell`, `dataframe_with`, `filter`, `iloc`,
-  `load_sql`, `load_table`, `pivot`, `pretty_print`, `remove_empty`, `save_table`,
-  `select_columns`.
-- **Matrices, geometry and colors:** `convolution`, `convolve`, `horizontal_flip`, `ifelse`,
-  `native_identity`, `rotation_matrix`, `scale_matrix`, `shift`, `vertical_flip`,
-  `vintage_colors`.
-- **Statistics:** `anova`, `glm`, `hsic`, `hsic_p_value`, `morris_analysis`, `multi_anova`,
-  `power_test`, `rolling_se`, `rolling_vc`, `sobol_analysis`, `spearman_correlation`,
-  `stochanalysis`.
-- **SPARQL:** `sparql_query`.
-- **Physics joints:** `create_ball_and_socket_joint`, `create_cone_twist_joint`,
-  `create_distance_joint`, `create_fixed_joint`, `create_hinge_joint`,
-  `create_hinge_joint_with_axis`, `create_rope_joint`, `create_slider_joint`,
-  `create_slider_joint_with_axis`, `create_wheel_joint`, `destroy_joint`,
-  `with_max_motor_force`, `with_motor_speed`.
-
-For migration-sensitive additions, start with the [GAML syntax overhaul and translator](#breaking-change-gaml-syntax-overhaul-and-model-translator),
-then see [compiler diagnostics](#compiler-diagnostics-dates-and-expression-semantics),
-[SQL/dataframes](#dataframes-and-database-migration), [numeric/container behavior](#gaml-string-container-and-numeric-correctness)
-and [random draws/sampling](#random-draws-and-statistical-correctness), in addition to the Fory and nil-container notes below.
-
-## [2026.0.0] - Unreleased
-
-This release is organised in five topics:
-
-- [1. Modelling](#1-modelling-and-exploring-models)
+- [1. Modelling](#1-modelling)
 - [2. Experimenting and visualising](#2-experimenting-and-visualising)
 - [3. Sharing and deploying models](#3-sharing-and-deploying-models)
 - [4. Developing GAMA](#4-developing-gama)
@@ -2879,7 +2998,36 @@ refactoring: the decay coefficient remains `0.00028`, multiplication order and n
 and no new clamping or rejection of previously accepted numeric values is introduced. Existing presence flags and
 operator-specific range checks (including `with_dominance` excluding 1) remain unchanged.
 
-## Additional details retained from the existing wiki changelog
+## Reference appendices
+
+### New GAML operators since 2025.06.4
+
+The following new operator spellings were introduced in the period covered by this changelog.
+Each spelling is listed once; existing operators that only gained overloads are not repeated.
+
+- **Strings and containers:** `as_list`, `atan2_rad`, `ceiling`, `ends_with`, `enumerate`,
+  `format`, `from_hsb`, `is_alpha`, `is_alphanum`, `is_ascii`, `is_decimal`, `is_digit`,
+  `is_lower`, `is_upper`, `is_whitespace`, `join`, `replace_first`, `slice`, `starts_with`,
+  `string_with`, `sublist`, `submatrix`, `tokenize_regex`, `trim`, `whitespace`.
+- **Iteration:** `reduce`, `scan`.
+- **Dataframes and databases:** `add_column`, `cell`, `dataframe_with`, `filter`, `iloc`,
+  `load_sql`, `load_table`, `pivot`, `pretty_print`, `remove_empty`, `save_table`,
+  `select_columns`.
+- **Matrices, geometry and colors:** `convolution`, `convolve`, `horizontal_flip`, `ifelse`,
+  `native_identity`, `rotation_matrix`, `scale_matrix`, `shift`, `vertical_flip`,
+  `vintage_colors`.
+- **Statistics:** `anova`, `glm`, `hsic`, `hsic_p_value`, `morris_analysis`, `multi_anova`,
+  `power_test`, `rolling_se`, `rolling_vc`, `sobol_analysis`, `spearman_correlation`,
+  `stochanalysis`.
+- **SPARQL:** `sparql_query`.
+- **Physics joints:** `create_ball_and_socket_joint`, `create_cone_twist_joint`,
+  `create_distance_joint`, `create_fixed_joint`, `create_hinge_joint`,
+  `create_hinge_joint_with_axis`, `create_rope_joint`, `create_slider_joint`,
+  `create_slider_joint_with_axis`, `create_wheel_joint`, `destroy_joint`,
+  `with_max_motor_force`, `with_motor_speed`.
+
+
+
 
 The sections below preserve information from the previous wiki page that is not covered in the repository changelog: companion reinforcement-learning libraries, the complete preference reference, additional plugin descriptions, and the detailed list of new library models.
 
