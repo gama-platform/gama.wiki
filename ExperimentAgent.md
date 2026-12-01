@@ -197,7 +197,7 @@ experiment interactive mode: gui {
 }
 ```
 
-Use the explicit owner when migrating models that relied on unqualified cross-scope access. The [user interaction tutorial](DefiningUserInteraction#defining-user-command-in-gui-experiment-scope) shows experiment commands; the [migration guide](Migrating-from-2025-06#experiment-and-simulation-contexts) summarizes the changes.
+Use the explicit owner when migrating models that relied on unqualified cross-scope access. The [user interaction tutorial](DefiningUserInteraction#defining-user-command-in-gui-experiment-scope) shows experiment commands; the [migration guide](Migrating-from-2025-06#experiment-and-simulation-ownership) summarizes the changes.
 
 ## Migration from simulation pause/resume and paused
 

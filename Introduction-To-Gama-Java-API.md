@@ -2,7 +2,7 @@
 
 This page is a practical tour of the Java API of GAMA for developers who write plugins or contribute to the platform: where the interfaces are, how to create GAMA values (lists, maps, points, geometries...), how to cast between types, how to manipulate agents and populations, and how to find the Java code behind a GAML keyword.
 
-The API was deeply reorganized in GAMA 2026. If you are porting code written for an earlier version, read the [GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md), which summarizes the breaking changes and migration steps. The overall organization of the plugins is described in [Architecture of GAMA](GamaArchitecture).
+The API was deeply reorganized in GAMA 2026. If you are porting code written for an earlier version, read the [GAMA 2026 Java plugin migration guide](Migrating-plugins-from-2025-06), which summarizes the breaking changes and migration steps. The overall organization of the plugins is described in [Architecture of GAMA](GamaArchitecture).
 
 ## `gama.api` and `gama.core`
 

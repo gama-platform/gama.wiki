@@ -207,7 +207,7 @@ Example: `gama.extension.dxf/src/gama/extension/dxf/GamaDXFFile.java`:
 
 ## @gaml_class
 
-`@Target(TYPE)`. Defines a built-in GAML class: a type of structured objects that are not agents (see [Developing Species](DevelopingSpecies#gaml-classes-gaml_class) and the [migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md)). The class must be public (top-level or `static` nested), implement `gama.api.kernel.object.IObject` (usually by extending `gama.core.object.GamlObject`), and have a public constructor `(IScope, IClass)`. Agents cannot use this annotation (use [@species](#species)). The GAML parent is the nearest Java superclass that is also annotated with `@gaml_class`, otherwise `object`. Example: `gama.core/src/gama/core/util/CommandContext.java` (class `context`).
+`@Target(TYPE)`. Defines a built-in GAML class: a type of structured objects that are not agents (see [Developing Species](DevelopingSpecies#gaml-classes-gaml_class) and the [migration guide](Migrating-plugins-from-2025-06)). The class must be public (top-level or `static` nested), implement `gama.api.kernel.object.IObject` (usually by extending `gama.core.object.GamlObject`), and have a public constructor `(IScope, IClass)`. Agents cannot use this annotation (use [@species](#species)). The GAML parent is the nearest Java superclass that is also annotated with `@gaml_class`, otherwise `object`. Example: `gama.core/src/gama/core/util/CommandContext.java` (class `context`).
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|

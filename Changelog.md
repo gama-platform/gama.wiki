@@ -45,7 +45,7 @@ GAMA 2026 is a major release following the 2025-06 stable release. It is still u
 
 ## Before upgrading your models
 
-Several changes can produce compilation errors or alter the behaviour of existing models. **The complete list, with before/after examples and a migration checklist, is in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships a converter that fixes most syntax changes automatically: select the models in the navigator and choose **Convert to GAMA 2026 syntax...** in the contextual menu (see the guide for the command-line form).
+Several changes can produce compilation errors or alter the behaviour of existing models. **The complete list, with before/after examples and a migration checklist, is in the [Migration Guide](Migrating-from-2025-06).** GAMA also ships a converter that fixes most syntax changes automatically: select the models in the navigator and choose **Convert to GAMA 2026 syntax...** in the contextual menu.
 
 ### Syntax changes (mostly fixed by the converter)
 
@@ -236,7 +236,7 @@ without parentheses for manual review.
 and lights, and `device:` for events. The compiler still accepts their former `type:` selector,
 but emits a deprecation warning. For inspection, use `inspect` for agents or `browse` for tables
 instead of specifying `type: agent` or `type: table`. Other, genuinely type-related `type:`
-facets retain their meaning. The [migration table](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#replacing-type-facets)
+facets retain their meaning. The [migration table](Migrating-from-2025-06#replacing-type-facets)
 shows every selector replacement, action return and argument types, and facets to keep.
 The syntax converter rewrites these selectors in source, and also
 renames `content_coordinates:` to `referential:` on `graphics` and `overlay` layers.
@@ -275,7 +275,7 @@ separately. If you rename an experiment or display, update its references (inclu
 Conversion is
 not a guarantee that every older model will run unchanged.
 
-See the [detailed migration reference](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#1-gaml-language-syntax-changes),
+See the [detailed migration reference](Migrating-from-2025-06#syntax-changes),
 the [registered translator passes](https://github.com/gama-platform/gama/blob/main/gaml.compiler/src/gaml/compiler/transition/GamlFileProcessor.java),
 and the [navigator conversion command](https://github.com/gama-platform/gama/blob/main/gama.ui.navigator/src/gama/ui/navigator/commands/ConvertToGama2026Handler.java)
 ([`ac8b13c`](https://github.com/gama-platform/gama/commit/ac8b13c),
@@ -328,7 +328,7 @@ inheritance, virtual classes and other examples.
 - Functional creation supports `create species_name(attribute: value, ...) number: ...;`;
   legacy `create ... with:` is deprecated. **Migration:** the former `set variable value: ...`
   assignment syntax is removed; use `variable <- ...`. The
-  [syntax migration reference](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#1-gaml-language-syntax-changes)
+  [syntax migration reference](Migrating-from-2025-06#syntax-changes)
   also documents action argument, arrow-block, `picture` and
   display/experiment-title changes
   ([`4d21b93da`](https://github.com/gama-platform/gama/commit/4d21b93da),
@@ -406,7 +406,7 @@ does not refine that variable's declared type. Other container arguments may sim
 require explicit list element or map key/value types. This does not require non-spatial
 graphs to use geometry types.
 
-See the [migration example](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#explicit-container-types-for-built-in-action-arguments)
+See the [migration example](Migrating-from-2025-06#explicit-container-types-for-built-in-action-arguments)
 for the declaration change.
 
 #### Lists and maps: explicit nil is distinct from an empty container
@@ -909,7 +909,7 @@ does not consult the upstream Copilot repository. Copilot-specific startup prefe
 and UI adaptations belong to the standalone integration; generic GAML editor
 extension support stays in GAMA. A new `gama.ui.application.startup` extension
 point runs optional `Runnable` contributions before workspace selection and workbench
-creation. See the [migration notes](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#optional-copilot-integration-and-pre-workbench-initialization)
+creation. See the [migration notes](Migrating-plugins-from-2025-06#optional-copilot-integration-and-pre-workbench-initialization)
 and [installation documentation](https://github.com/gama-platform/gama/blob/main/.github/SUPPORT.md#installing-gama-extensions).
 
 #### Optional installations and memory indicator
@@ -1144,9 +1144,9 @@ is initialized in the experiment scope. The new per-facet `@facet(context = ...)
 separates static name resolution from runtime scope selection without changing structural ancestry.
 
 These are development changes, not a released compatibility promise. See the
-[model migration](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#experiment-and-simulation-ownership),
-[plugin guidance](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#facet-compilation-contexts-for-plugin-developers) and
-[experiment guide](https://github.com/gama-platform/gama/blob/main/EXPERIMENT_AGENT.md#experiment-and-simulation-contexts).
+[model migration](Migrating-from-2025-06#experiment-and-simulation-ownership),
+[plugin guidance](Migrating-plugins-from-2025-06#facet-compilation-contexts-for-plugin-developers) and
+[experiment guide](ExperimentAgent#experiment-and-simulation-contexts).
 
 #### Experiment execution controls and pause-state migration
 
@@ -1450,7 +1450,7 @@ for projected world coordinates are synchronized with updates in both OpenGL bac
 coordinates with viewport dimensions, and world mouse coordinates with world geometry; point arithmetic does
 not convert between referentials. Multiplying viewport dimensions by `#zoom` is not a general replacement for
 the former extent because aspect-ratio fitting and projection also affect it.
-See the [migration reference](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#display-dimensions-and-mouse-coordinates)
+See the [migration reference](Migrating-from-2025-06#display-dimensions-and-mouse-coordinates)
 and [display-coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md).
 
 #### Explicit display-layer coordinates
@@ -1497,7 +1497,7 @@ OpenGL for many labels. Prefer explicit colors for high-volume ordinary text. Se
   Coordinates independently accept view pixels, view fractions or model units; negative positions
   anchor from the right/bottom. Small pixel sizes remain pixels, borders/corners agree across
   renderers, and resizing/fullscreen transitions refresh geometry. **Migration:** overlay contents
-  needing pixel sizing should use `#px`; see the [overlay migration reference](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md)
+  needing pixel sizing should use `#px`; see the [overlay migration reference](Migrating-from-2025-06#overlay-layers---consistent-position-size-and-contents)
   ([`fce05cad0`](https://github.com/gama-platform/gama/commit/fce05cad0),
   [`bd7b8e276`](https://github.com/gama-platform/gama/commit/bd7b8e276), #354, #589, #656, #997).
 - Fractional image dimensions are retained, preventing tile gaps and inaccurate rotation/scaling.
@@ -1583,7 +1583,7 @@ Species-layer initialization, drawing and population menus use the actual output
 **Migration:** keep controller/model state and parameter targets as attributes. Move only
 presentation-only values into output locals, or explicitly qualify retained experiment
 attributes from simulation outputs. Review initializer timing, lexical visibility and inherited
-overrides. See the [detailed before/after migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#presentation-variables-in-experiments-migrate-to-output-locals).
+overrides. See the [detailed before/after migration guide](Migrating-from-2025-06#presentation-variables-in-experiments-migrate-to-output-locals).
 
 #### Static layer visibility
 
@@ -1967,7 +1967,7 @@ existing depth-based displays can look different even when map ordering is disab
 
 **Migration:** existing displays do not opt in automatically. Add the facet to suitable displays
 or enable the preference; use `map_order: false` to retain depth-based rendering for a particular
-display when the preference is enabled. See [map-order migration](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#map-order-for-opengl-displays)
+display when the preference is enabled. See [map-order migration](Migrating-from-2025-06#map-order-for-opengl-displays)
 and the [display-coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#map-ordering-in-opengl).
 
 #### OpenGL text and polygon drawing reuse
@@ -2556,7 +2556,7 @@ The codebase makes extensive use of new Java features like pattern matching, res
 `INFERRED_TYPE` uses its declaration/value/iteration inference, preserving nested container
 types. Built-in declarations and generated documentation have been migrated. Extensions
 must migrate affected annotations and regenerate their additions; see the
-[migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#temporary-declaring-facets-replacing-new_temp_id).
+[migration guide](Migrating-plugins-from-2025-06#temporary-declaring-facets-replacing-new_temp_id).
 
 #### Extension API: asynchronous save delegates
 
@@ -2585,7 +2585,7 @@ the caller, and errors are reported through `GAMA.reportError` with the current 
 
 - Java plugins can register non-agent GAML classes with `@gaml_class`, including constructors,
   inherited attributes and actions. Object and agent construction share the `getConstructor()`
-  API; see the [Java-backed class migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#java-backed-built-in-classes)
+  API; see the [Java-backed class migration guide](Migrating-plugins-from-2025-06#java-backed-built-in-classes)
   ([`86dd66fd1`](https://github.com/gama-platform/gama/commit/86dd66fd1),
   [`31db829c3`](https://github.com/gama-platform/gama/commit/31db829c3)).
 - Annotation-driven regression coverage is expanded across operators, constants, units and types;
@@ -2883,7 +2883,7 @@ The built-in `context` class and `command(string, context)` overload preserve sh
 including the working directory and variables, between commands. Contexts expose command/output
 history, the latest result and exit status, an assignable directory, and `close()`. Unlike the
 string-returning command overloads, a nonzero exit status is available for inspection rather than
-automatically raising an error. See the [migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#persistent-shell-contexts)
+automatically raising an error. See the [migration guide](Migrating-from-2025-06#new-features-that-need-no-migration)
 ([`b224d7265`](https://github.com/gama-platform/gama/commit/b224d7265), #444).
 
 Agent-owned command processes and subprocesses are terminated when their owner is disposed,

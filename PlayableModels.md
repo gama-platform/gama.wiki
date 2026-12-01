@@ -48,6 +48,6 @@ On closing, the player offers to save new or modified workspace data in a ZIP ar
 
 ## Migrate older playable archives
 
-Playable archives previously exported with the `.gamp` extension must be renamed to `.gamx`; their archive format is unchanged. The `.gamp` extension now identifies [editable project archives](ProjectArchives). See the [migration guide](Migrating-from-2025-06#playable-models-and-editable-project-archives).
+Playable archives previously exported with the `.gamp` extension must be renamed to `.gamx`; their archive format is unchanged. The `.gamp` extension now identifies [editable project archives](ProjectArchives). See the [migration guide](Migrating-from-2025-06#interaction-packaging-and-clients).
 
 For archive APIs, installation integration and player internals, see [Export plugin: technical documentation](ExportPluginTechnicalDocumentation).

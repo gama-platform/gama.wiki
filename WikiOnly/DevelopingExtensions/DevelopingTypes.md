@@ -197,4 +197,4 @@ The offset of the id is computed from the name of the type. If it collides with 
 
 ## Alternative: GAML classes
 
-If your values are structured objects with attributes and actions, you can declare a GAML class instead of a type: annotate a Java class implementing `IObject` with `@gaml_class`. Modelers can then create instances with `my_class(...)`, use them as types, and even inherit from them in GAML with `class ... parent: ...`. See [Developing Species](DevelopingSpecies#gaml-classes-gaml_class) and the [migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md).
+If your values are structured objects with attributes and actions, you can declare a GAML class instead of a type: annotate a Java class implementing `IObject` with `@gaml_class`. Modelers can then create instances with `my_class(...)`, use them as types, and even inherit from them in GAML with `class ... parent: ...`. See [Developing Species](DevelopingSpecies#gaml-classes-gaml_class) and the [migration guide](Migrating-plugins-from-2025-06).

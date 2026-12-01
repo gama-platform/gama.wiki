@@ -59,7 +59,7 @@ flowchart TD
 ## Prerequisites
 
 You need the development environment described in [Installing the development version](InstallingDevVersion). The **GAMA** menu, dedicated toolbar buttons and artefact wizards on this page are added by the [GAMA Developer Tools](https://github.com/gama-platform/gama.devtools/blob/main/gama.ui.devtools/README.md) Eclipse plugin; they are recommended shortcuts, not requirements for writing an extension. You can create the Java classes and annotations manually by following the pages linked below. Code written for GAMA 2025 or earlier must be migrated (new annotation packages, `gama.api` module...): see the
-[GAMA 2026 migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md).
+[GAMA 2026 Java plugin migration guide](Migrating-plugins-from-2025-06).
 
 ## Creating artefacts with the developer tools
 
@@ -89,7 +89,7 @@ The same **GAMA** menu includes commands for searching GAML keywords and cleanin
 | Type | GAML type class and value class | `@type` | [Developing Types](DevelopingTypes) |
 | Built-in species | Agent class | `@species`, `@vars` | [Developing Species](DevelopingSpecies) |
 | Control architecture | Subclass of `gama.api.kernel.skill.AbstractArchitecture` (itself a skill) | `@skill` | [Developing Control Architectures](DevelopingControlArchitectures) |
-| Non-agent class | Class implementing `IObject` | `@gaml_class` | [Migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#java-backed-built-in-classes) |
+| Non-agent class | Class implementing `IObject` | `@gaml_class` | [Migration guide](Migrating-plugins-from-2025-06#java-backed-built-in-classes) |
 | File type, display, experiment type, constants, listeners | Various | `@file`, `@display`, `@experiment`, `@constant`, `@listener` | [Index of annotations](DevelopingIndexAnnotations) |
 
 Every GAML element should be documented with `@doc` (and operators tested with `@example`/`@test`): this documentation is shown in the GAML editor and used to generate the [reference documentation](Documentation). All annotations are described in the [Index of annotations](DevelopingIndexAnnotations).

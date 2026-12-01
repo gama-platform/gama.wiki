@@ -107,7 +107,7 @@ GAMA 2026 adds `class` and `object` to GAML: structured data that are **not agen
 - it is not an agent (agents must use `@species`);
 - the name is not empty.
 
-The easiest way is to extend `gama.core.object.GamlObject` (this requires a dependency on `gama.core`; implementing `IObject` directly requires only `gama.api`). Attributes and actions are declared with `@vars`, `@getter`, `@setter` and `@action`, as for species. Example from the [migration guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md):
+The easiest way is to extend `gama.core.object.GamlObject` (this requires a dependency on `gama.core`; implementing `IObject` directly requires only `gama.api`). Attributes and actions are declared with `@vars`, `@getter`, `@setter` and `@action`, as for species. Example from the [migration guide](Migrating-plugins-from-2025-06):
 
 ```java
 @gaml_class(name = "counter", doc = @doc("A non-agent counter."))
