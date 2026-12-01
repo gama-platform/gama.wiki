@@ -2382,6 +2382,12 @@ not restored when a connection closes. Only trusted clients should access the se
 [preference command guide](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#platform-preferences-over-websocket) for JSON value
 formats, response fields and error behavior.
 
+#### GAMA Server: experiment descriptions
+
+The `describe` command now includes each experiment's `mode` and boolean `virtual` status alongside its
+name and parameters (#1323). Clients can exclude abstract experiments and select supported modes; see the
+[experiment description guide](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#describing-model-experiments).
+
 #### GAMA Server: compact parameters and status subscriptions
 
 - `load` / `reload` accept compact parameter objects (`{"var1":42}`) as well as legacy arrays,

@@ -10,6 +10,29 @@ For a complete list of all changes, see the [Changelog](Changelog).
 2. **Run the auto-upgrade tool** on your models. Selecting projects, folders or `.gaml` files in the navigator and choosing **"Convert to GAMA 2026 syntax..."** in the contextual menu rewrites every `.gaml` and `.experiment` file below the selection to the new syntax (`diffuse`, `transition`, `with:` pairs, arrow braces, `do` parentheses, display and experiment names, etc.). Files are modified in place, so commit or back up first. The same converter can be run from the command line on a directory of models: `java gaml.compiler.transition.GamlFileProcessor <root> [--dry-run]` (with `--dry-run`, changes are only previewed, no file is written).
 3. **Read the full Changelog** - [Major changes from 2025-06 to 2026-11](Changelog) covers everything listed here plus all new features and improvements.
 
+## Additional migration topics in the repository guide
+
+The repository's [GAMA 2026 Migration Guide](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md)
+is the complete, maintained reference. In addition to the changes summarized below, it documents the
+following topics in the same order as the guide:
+
+| Topic | What to review |
+|---|---|
+| [Optional Copilot integration](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#optional-copilot-integration-and-pre-workbench-initialization) | Remove the former core feature/profile from custom builds and resolve the optional integration from its dedicated p2 site. |
+| [Runtime baseline](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#1-jdk-25--eclipse-2026-03) and [binary saves](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#binary-serialization-compatibility) | Rebuild Java plugins for JDK 25 / Eclipse 2026-03; FST binary saves must be regenerated for Apache Fory. |
+| [Classes, objects and persistent shell contexts](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#2-new-oop-constructs-in-gaml-class-and-object) | Use the new non-agent GAML classes where appropriate; review Java-backed class construction and persistent command contexts. |
+| [Asynchronous file saving](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#6-asynchronous-file-saving) | Plugin save delegates must opt in and copy data before background work; never use an `IScope` from the worker. |
+| [Experiment and simulation ownership](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#experiment-and-simulation-ownership) | Select the intended simulation explicitly and review experiment parameters, commands, actions and population access. |
+| [Presentation variables and output locals](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#presentation-variables-in-experiments-migrate-to-output-locals) | Move presentation-only state into output locals and choose its owner and lifetime deliberately. |
+| [Container argument types](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#explicit-container-types-for-built-in-action-arguments) and [nil versus empty](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#lists-and-maps-absence-is-not-emptiness-765) | Declare compatible graph/list/map types; distinguish an absent `nil` container from an explicitly empty one. |
+| [Species attributes and grid matrices](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#species-attribute-brackets-and-grid-matrices) | Bracket reads are typed snapshots (lists for ordinary species, matrices for grids); assign results back to update agents. |
+| [Display coordinates, maps, OBJ and charts](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#1-gaml-language-syntax-changes) | Review overlay coordinate units, viewport dimensions and mouse aliases, OpenGL map ordering, OBJ face geometry and dynamic chart legends. |
+| [Execution controls and removed preferences](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#18-execution-controls-pause-resume-and-paused) | Use experiment-owned pause controls and `parallel:` / `group_parameter_sets:` instead of removed simulation preferences. |
+| [Operator and data semantics](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#110-operator-and-data-semantics) | Check SQL/dataframe results, XML structure, Unicode indices, numeric and geometry semantics, matrices and random reproducibility. |
+| [Interaction, packaging and clients](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#111-interaction-packaging-and-clients) | Review macOS camera modifiers, `.gamx` playable packages, server defaults and Python / TypeScript client API changes. |
+| [Java extension APIs](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#2-java-annotations--import-path-changed) | Update annotation imports, temporary declarations and facet compilation contexts; review `IAgent`, population, `gama.api`, factory and casting changes. |
+| [Plugin model packaging](https://github.com/gama-platform/gama/blob/main/MIGRATION_GUIDE_2026.md#8-contributing-models-from-a-plugin) | Replace the removed `gama.models` extension point with the conventional `models/<category>/` layout. |
+
 ## GAML Language Changes
 
 ### Experiment execution controls and pause state
