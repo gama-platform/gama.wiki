@@ -6582,17 +6582,17 @@ bool var0 <- "abcabcabc" ends_with "bc"; // var0 equals true
 * When the second operand is the boolean type or a boolean value, the GUI is then a switch 
   
 ``` 
-map<string,unknown> m <- user_input(enter("Title",true)); 
-map<string,unknown> m2 <- user_input(enter("Title",bool));
+map<string,unknown> m <- user_input_dialog(enter("Title",true)); 
+map<string,unknown> m2 <- user_input_dialog(enter("Title",bool));
 ``` 
 
     
 * The GUI is then a slider when an init value, a min (int or float), a max (int or float) (and eventually a  step (int or float) ) operands. 
   
 ``` 
-map resMinMax <- user_input([enter("Title",5,0)]) 
-map resMinMax <- user_input([enter("Title",5,0,10)]) 
-map resMMStepFF <- user_input([enter("Title",5,0.1,10.1,0.5)]);
+map resMinMax <- user_input_dialog([enter("Title",5,0)]) 
+map resMinMax <- user_input_dialog([enter("Title",5,0,10)]) 
+map resMMStepFF <- user_input_dialog([enter("Title",5,0.1,10.1,0.5)]);
 ``` 
 
 
@@ -18524,15 +18524,15 @@ bool confirm <- user_confirm("Confirm","Please confirm");
 #### Examples: 
 ``` 
 map<string,unknown> values_no_title <- user_input_dialog([enter('Number',100), enter('Location',point, {10, 10})]); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})]); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18), #blue, true); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))];
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location"));
 ```
   
     	

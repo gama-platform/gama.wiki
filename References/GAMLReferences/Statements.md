@@ -218,7 +218,7 @@ Allows to define in a species, model or experiment a new action that can be call
 * The simplest syntax to define an action that does not take any parameter and does not return anything is:
 
 ``` 
-action simple_action { 
+action simple_action() { 
    // [set of statements] 
 }
 ```
@@ -247,7 +247,7 @@ int action_return_val(int i, string s){
 
 ``` 
 species parent_species { 
-   int virtual_action(int i, string s); 
+   int virtual_action(int i, string s) virtual: true; 
 } 
  
 species children parent: parent_species { 
@@ -1193,7 +1193,7 @@ create species(self) number: rnd(4) returns: children {
 model batchtests
 import "explorationBatches.gaml" as exploration
 
-experiment Batchtests type: gui {
+experiment Batchtests mode: gui {
     init {
         create exploration.Simple returns: child_experiments;
         ask child_experiments {
@@ -1341,14 +1341,14 @@ This statements allows a value to diffuse among a species on agents (generally o
 
 ``` 
 matrix<float> math_diff <- matrix([[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]]); 
-diffuse var: phero on: cells matrix: math_diff;
+diffuse phero on: cells matrix: math_diff;
 ```
 
 
 * The diffusion can be masked by obstacles, created from a bitmap image:
 
 ``` 
-diffuse var: phero on: cells matrix: math_diff mask: mymask;
+diffuse phero on: cells matrix: math_diff mask: mymask;
 ```
 
 
@@ -1356,14 +1356,14 @@ diffuse var: phero on: cells matrix: math_diff mask: mymask;
 
 ``` 
 matrix<float> mat_grad <- matrix([[2/4,3/4,3/4],[1/4,1,1],[2/4,3/4,3/4]]); 
-diffuse var: phero on: cells matrix: mat_grad propagation: gradient;
+diffuse phero on: cells matrix: mat_grad propagation: gradient;
 ```
 
 
 * A convenient way to have an uniform diffusion in a given radius is (which is equivalent to the above diffusion):
 
 ``` 
-diffuse var: phero on: cells proportion: 1/9 radius: 1;
+diffuse phero on: cells proportion: 1/9 radius: 1;
 ```
 
 
@@ -1468,7 +1468,7 @@ display gridWithElevationTriangulated renderer: opengl {
 
 ``` 
 display my_display { 
-   grid ant_grid lines: #black position: { 0.5, 0 } size: {0.5,0.5}; 
+   grid ant_grid border: #black position: { 0.5, 0 } size: {0.5,0.5}; 
 }
 ```
 
@@ -1522,7 +1522,7 @@ int result <- some_agent.my_action(arg1: expression1, arg2: expression2);
 ```
 
 
-* Tolerated (but not preferred) facet-based form — arguments can still be provided as inline facets on the `do` statement:
+* Compatibility form, inline argument facets are still parsed, but new models should use the functional form:
 
 ``` 
 do my_action arg1: expression1 arg2: expression2;
@@ -1609,7 +1609,7 @@ A simple definition of a rule (set of statements which execution depend on a con
 
 ``` 
 aspect geometryAspect { 
-	draw circle(1.0) empty: !hasFood color: #orange ; 
+	draw circle(1.0) wireframe: !hasFood color: #orange ; 
 }
 ```
 
@@ -1624,13 +1624,13 @@ aspect arrowAspect {
 ```
 
 
-* Arrows can be drawn with any kind of geometry, using begin_arrow and end_arrow facets, combined with the empty: facet to specify whether it is plain or empty
+* Arrows can be drawn with any kind of geometry, using begin_arrow and end_arrow facets, combined with the wireframe: facet to specify whether it is drawn as a wireframe
 
 ``` 
 aspect arrowAspect { 
 	draw line([{20, 20}, {40, 40}]) color: #black begin_arrow:5; 
-	draw line([{10, 10},{20, 50}, {40, 70}]) color: #green end_arrow: 2 begin_arrow: 2 empty: true; 
-	draw square(10) at: {80,20} color: #purple begin_arrow: 2 empty: true; 
+	draw line([{10, 10},{20, 50}, {40, 70}]) color: #green end_arrow: 2 begin_arrow: 2 wireframe: true; 
+	draw square(10) at: {80,20} color: #purple begin_arrow: 2 wireframe: true; 
 }
 ```
 
@@ -1964,7 +1964,7 @@ In an FSM architecture, `exit` introduces a sequence of statements to execute ri
 ``` 
 state s_init initial: true { 
 	write state; 
-	transition to: s1 when: (cycle > 2) { 
+	transition s1 when: (cycle > 2) { 
 		write "transition s_init -> s1"; 
 	} 
 		exit { 
@@ -2876,7 +2876,7 @@ Allows the modeler to display in an optimized way a field of values, optionally 
 
 ``` 
 display my_display { 
-   field a_filename lines: #black position: { 0.5, 0 } size: {0.5,0.5} triangulated: true texture: anothe_file; 
+   field a_filename border: #black position: { 0.5, 0 } size: {0.5,0.5} triangulated: true texture: anothe_file; 
 }
 ```
 
@@ -2944,7 +2944,7 @@ A monitor allows to follow the value of an arbitrary expression in GAML.
 * An example of use is:
 
 ``` 
-monitor "nb preys" value: length(prey as list) refresh_every: 5;  
+monitor "nb preys" value: length(prey as list) refresh: every(5);  
 ```
 
 
@@ -3055,7 +3055,7 @@ output {
 * Its basic syntax is: 
 
 ``` 
-experiment exp_name type: gui { 
+experiment exp_name mode: gui { 
    // [inputs] 
    output { 
       // [display, file, inspect, layout or monitor statements] 
@@ -3180,7 +3180,7 @@ The parameter statement specifies which global or experiment attributes can chan
 * In gui experiment, the general syntax is the following:
 
 ``` 
-parameter title var: global_var category: cat;
+experiment MyExperiment mode: gui category: cat { parameter title var: global_var; }
 ```
 
 
@@ -3293,7 +3293,7 @@ Legacy spelling of output of: experiment. Represents the outputs of the experime
 
 ``` 
 permanent { 
-	display Ants background: rgb('white') refresh_every: 1 { 
+	display Ants background: rgb('white') refresh: every(1) { 
 		chart "Food Gathered" type: series { 
 			data "Food" value: food_gathered; 
 		} 
@@ -3338,7 +3338,7 @@ permanent {
 
 ``` 
 display my_display { 
-   image image_file [additional options]; 
+   picture image_file [additional options]; 
 }
 ```
 
@@ -3347,7 +3347,7 @@ display my_display {
 
 ``` 
 display my_display { 
-   image "../images/my_backgound.jpg"; 
+   picture "../images/my_backgound.jpg"; 
 }
 ```
 
@@ -3356,7 +3356,7 @@ display my_display {
 
 ``` 
 display my_display { 
-   image my_image_matrix; 
+   picture my_image_matrix; 
 }
 ```
 
@@ -3365,7 +3365,7 @@ display my_display {
 
 ``` 
 display my_display { 
-   image testGIS gis: "../includes/building.shp" color: rgb('blue'); 
+   picture testGIS gis: "../includes/building.shp" color: rgb('blue'); 
 }
 ```
 
@@ -3374,9 +3374,9 @@ display my_display {
 
 ``` 
 display my_display { 
-  image "../images/image1.jpg"; 
-  image "../images/image2.jpg"; 
-  image "../images/image3.jpg" position: {0,0,0.5}; 
+  picture "../images/image1.jpg"; 
+  picture "../images/image2.jpg"; 
+  picture "../images/image3.jpg" position: {0,0,0.5}; 
 }
 ```
 
@@ -3848,7 +3848,7 @@ Allows to immediately stop and tell which value to return from the evaluation of
 * Example:
 
 ``` 
-string foo { 
+string foo() { 
      return "foo"; 
 } 
  
@@ -3862,13 +3862,13 @@ reflex {
 
 ``` 
 // In Species A: 
-string foo_different { 
+string foo_different() { 
      return "foo_not_same"; 
 } 
 /// .... 
 // In Species B: 
 reflex writing { 
-    string temp <- some_agent_A.foo_different []; 	// temp is now equals to "foo_not_same"  
+    string temp <- some_agent_A.foo_different(); 	// temp is now equals to "foo_not_same"  
 }
 ```
 
@@ -4251,7 +4251,7 @@ enables to directly add a social link from a perceived agent.
 
 * Other examples of use: 
 ``` 
-do socialize;
+do socialize();
 ``` 
   
 
@@ -4409,7 +4409,7 @@ display my_display {
 * Each species layer can be placed at a different z value using the opengl display. position:{0,0,0} means the layer will be placed on the ground and position:{0,0,1} means it will be placed at an height equal to the maximum size of the environment.
 
 ``` 
-display my_display type: opengl{ 
+display my_display renderer: opengl { 
    species agent1 aspect: base ; 
    species agent2 aspect: base position:{0,0,0.5}; 
    species agent3 aspect: base position:{0,0,1}; 
@@ -4478,7 +4478,7 @@ state s_init initial: true {
  
 	write state; 
  
-	transition to: s1 when: (cycle > 2) { 
+	transition s1 when: (cycle > 2) { 
 		write "transition s_init -> s1"; 
 	} 
  
@@ -4813,11 +4813,11 @@ All the statements executed in the trace statement are displayed in the console.
  	
 #### Definition
 
-In an FSM architecture, `transition` specifies the next state of the life cycle. The transition occurs when the condition is fulfilled. The embedded statements are executed when the transition is triggered.
+In an FSM architecture, `transition` specifies the next state of the life cycle. The `to:` facet is mandatory and names the next state; the omissible facet is `when:`, so `transition to: s1 when: c;` can also be written `transition c to: s1;`. The transition occurs when the condition is fulfilled (it is always fulfilled if `when:` is omitted). The embedded statements are executed when the transition is triggered.
 
 #### Usages
 
-* In the following example, the transition is executed when after 2 steps:
+* In the following example, the transition to s1 is triggered after 2 cycles:
 
 ``` 
 state s_init initial: true { 
@@ -5012,7 +5012,7 @@ A user_command can call an action or execute a block. When directly declared in 
 * The general syntax is for example:
 
 ``` 
-user_command kill_myself action: some_action with: [arg1::val1, arg2::val2, ...];
+user_command kill_myself action: some_action with: (arg1: val1, arg2: val2, ...);
 ```
 
     
@@ -5076,7 +5076,7 @@ It allows to let the user define the value of a variable.
 ``` 
 user_panel "Advanced Control" { 
 	user_input "Location" returns: loc type: point <- {0,0}; 
-	create cells number: 10 with: [location::loc]; 
+	create cells number: 10 with: (location: loc); 
 }
 ``` 
       
@@ -5110,13 +5110,13 @@ It is the basic behavior of the user control architecture (it is similar to stat
 ``` 
 user_panel default initial: true { 
 	user_input 'Number' returns: number type: int <- 10; 
-	ask (number among list(cells)){ do die; } 
-	transition to: "Advanced Control" when: every (10); 
+	ask (number among list(cells)){ do die(); } 
+	transition "Advanced Control" when: every (10); 
 } 
  
 user_panel "Advanced Control" { 
 	user_input "Location" returns: loc type: point <- {0,0}; 
-	create cells number: 10 with: [location::loc]; 
+	create cells number: 10 with: (location: loc); 
 }
 ```
 

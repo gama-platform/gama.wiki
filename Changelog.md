@@ -891,7 +891,7 @@ selection ([`817f23568`](https://github.com/gama-platform/gama/commit/817f23568)
 Copilot packaging and GAMA-specific integration move to
 [gama.copilot](https://github.com/gama-platform/gama.copilot), with a standalone
 Tycho build, dependency baseline, GitHub Actions publishing and dedicated p2 site
-at <https://gama-platform.org/gama.copilot/>. Copilot is still optional and is not
+at https://gama-platform.org/gama.copilot/. Copilot is still optional and is not
 included in the default GAMA product.
 The site is thin: it publishes only GAMA's wrapper and integration plug-in.
 p2 resolves compatible upstream Copilot components from Microsoft and platform
