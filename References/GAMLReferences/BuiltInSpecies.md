@@ -283,7 +283,7 @@ GUI experiments are experiments used to visualise and interact with simulations 
 
 ##### Examples: 
 ``` 
-ask experiment { do compact_memory; }
+ask experiment { do compact_memory(); }
 ```
   
 	 
@@ -297,13 +297,13 @@ ask experiment { do compact_memory; }
 
 ##### Examples: 
 ``` 
-ask experiment { do desynchronize; }
+ask experiment { do desynchronize(); }
 ```
   
 	 
 #### **`die`**
 
-**Closes this experiment and disposes its simulations, outputs and controller. Does not quit GAMA; use ask gama { do die; } to quit the platform.**
+**Closes this experiment and disposes its simulations, outputs and controller. Does not quit GAMA; use ask gama { do die(); } to quit the platform.**
 
 
 **Returned type:** `unknown`  : nil
@@ -311,7 +311,7 @@ ask experiment { do desynchronize; }
 
 ##### Examples: 
 ``` 
-ask experiment { do die; }
+ask experiment { do die(); }
 ```
   
 	 
@@ -325,7 +325,7 @@ ask experiment { do die; }
 
 ##### Examples: 
 ``` 
-ask experiment { do pause; }
+ask experiment { do pause(); }
 ```
   
 	 
@@ -339,7 +339,7 @@ ask experiment { do pause; }
 
 ##### Examples: 
 ``` 
-ask experiment { do play; }
+ask experiment { do play(); }
 ```
   
 	 
@@ -353,7 +353,7 @@ ask experiment { do play; }
 
 ##### Examples: 
 ``` 
-ask experiment { do reload; }
+ask experiment { do reload(); }
 ```
   
 	 
@@ -367,7 +367,7 @@ ask experiment { do reload; }
 
 ##### Examples: 
 ``` 
-ask experiment { do step_back; }
+ask experiment { do step_back(); }
 ```
   
 	 
@@ -381,7 +381,7 @@ ask experiment { do step_back; }
 
 ##### Examples: 
 ``` 
-ask experiment { do step_once; }
+ask experiment { do step_once(); }
 ```
   
 	 
@@ -395,7 +395,7 @@ ask experiment { do step_once; }
 
 ##### Examples: 
 ``` 
-ask experiment { do synchronize; }
+ask experiment { do synchronize(); }
 ```
   
 	 
@@ -412,7 +412,7 @@ ask experiment { do synchronize; }
 
 ##### Examples: 
 ``` 
-ask experiment { do update_outputs recompute: false; }
+ask experiment { do update_outputs(recompute: false); }
 ```
   
 	 
@@ -426,7 +426,7 @@ ask experiment { do update_outputs recompute: false; }
 
 ##### Examples: 
 ``` 
-ask experiment { do update_parameters; }
+ask experiment { do update_parameters(); }
 ```
 
     	

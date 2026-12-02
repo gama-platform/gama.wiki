@@ -3079,15 +3079,15 @@ Asks the user for some values and returns a map containing these values. Takes a
 #### Examples: 
 ``` 
 map<string,unknown> values_no_title <- user_input_dialog([enter('Number',100), enter('Location',point, {10, 10})]); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})]); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18)); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))]; 
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location")); 
 map<string,unknown> values2 <- user_input_dialog('Enter number of agents and locations',[enter('Number',100), enter('Location',point, {10, 10})], font('Helvetica', 18), #blue, true); 
-create bug number: int(values2 at "Number") with: [location:: (point(values2 at "Location"))];
+create bug number: int(values2 at "Number") with: (location: point(values2 at "Location"));
 ```
   
     	

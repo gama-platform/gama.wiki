@@ -353,7 +353,7 @@ A simple skill that provides agents with a mailbox than can be filled with messa
 
 ##### Examples: 
 ``` 
-do send to:dest contents:"This message is sent by " + name + " to " + dest;
+do send(to: dest, contents: "This message is sent by " + name + " to " + dest);
 ```
 
     	
@@ -373,7 +373,7 @@ The moving skill is intended to define the minimal set of behaviours required fo
 * **`current_path`** (`path`): Represents the path on which the agent is moving on (goto action on a graph)   
 * **`heading`** (`float`): Represents the absolute heading of the agent in degrees.   
 * **`location`** (`point`): Represents the current position of the agent   
-* **`real_speed`** (`float`): Represents the actual speed of the agent (in meter/second)   
+* **`real_speed`** (`float`): Actual speed achieved during the last movement step (in meter/second)   
 * **`speed`** (`float`): Represents the speed of the agent (in meter/second) 
  	
 ### Actions
@@ -395,7 +395,7 @@ The moving skill is intended to define the minimal set of behaviours required fo
 
 ##### Examples: 
 ``` 
-do follow speed: speed * 2 path: road_path;
+do follow(speed: speed * 2, path: road_path);
 ```
   
 	 
@@ -417,7 +417,7 @@ do follow speed: speed * 2 path: road_path;
 
 ##### Examples: 
 ``` 
-do goto target: (one_of road).location speed: speed * 2 on: road_network;
+do goto(target: (one_of road).location, speed: speed * 2, on: road_network);
 ```
   
 	 
@@ -436,7 +436,7 @@ do goto target: (one_of road).location speed: speed * 2 on: road_network;
 
 ##### Examples: 
 ``` 
-do move speed: speed - 10 heading: heading + rnd (30) bounds: agentA;
+do move(speed: speed - 10, heading: heading + rnd (30), bounds: agentA);
 ```
   
 	 
@@ -457,7 +457,7 @@ do move speed: speed - 10 heading: heading + rnd (30) bounds: agentA;
 
 ##### Examples: 
 ``` 
-do wander speed: speed - 10 amplitude: 120 bounds: agentA;
+do wander(speed: speed - 10, amplitude: 120, bounds: agentA);
 ```
 
     	
@@ -499,7 +499,7 @@ The moving skill 3D is intended to define the minimal set of behaviours required
 
 ##### Examples: 
 ``` 
-do move speed: speed - 10 heading: heading + rnd (30) bounds: agentA;
+do move(speed: speed - 10, heading: heading + rnd (30), bounds: agentA);
 ```
 
     	
@@ -543,16 +543,16 @@ The network skill provides new features to let agents exchange message through n
 
 ##### Examples: 
 ``` 
- do connect with_name:"any_name"; 
- do connect to:"localhost" port:9876 with_name:"any_name"; 
- do connect to:"localhost" protocol:"MQTT" port:9876 with_name:"any_name"; 
- do connect to:"localhost" protocol:"udp_server" port:9876 with_name:"Server"; 
- do connect to:"localhost" protocol:"udp_client" port:9876 with_name:"Client"; 
- do connect to:"localhost" protocol:"udp_server" port:9877 size_packet: 4096; 
- do connect to:"localhost" protocol:"tcp_client" port:9876; 
- do connect to:"localhost" protocol:"tcp_server" port:9876 raw:true; 
- do connect to: "https://openlibrary.org" protocol: "http" port: 443 raw: true; 
- do connect protocol: "arduino";
+do connect(with_name: "any_name"); 
+do connect(to: "localhost", port: 9876, with_name: "any_name"); 
+do connect(to: "localhost", protocol: "MQTT", port: 9876, with_name: "any_name"); 
+do connect(to: "localhost", protocol: "udp_server", port: 9876, with_name: "Server"); 
+do connect(to: "localhost", protocol: "udp_client", port: 9876, with_name: "Client"); 
+do connect(to: "localhost", protocol: "udp_server", port: 9877, size_packet: 4096); 
+do connect(to: "localhost", protocol: "tcp_client", port: 9876); 
+do connect(to: "localhost", protocol: "tcp_server", port: 9876, raw: true); 
+do connect(to: "https://openlibrary.org", protocol: "http", port: 443, raw: true); 
+do connect(protocol: "arduino");
 ```
   
 	 
@@ -603,7 +603,7 @@ loop while:has_more_message(){
 
 ##### Examples: 
 ``` 
-do fetch_message_from_network;//forces gama to get all the new messages since the begining of the cycle
+do fetch_message_from_network(); // forces GAMA to fetch messages received since the start of the cycle
 loop while: has_more_message(){ 
 	message mess <- fetch_message();
 	write message.contents;
@@ -642,9 +642,9 @@ loop while:has_more_message(){
 
 ##### Examples: 
 ``` 
-do join_group with_name:"group name"; 
-do join_group with_name:"group name";
-do send to:"group name" contents:"I am new in this group";
+do join_group(with_name: "group name"); 
+do join_group(with_name: "group name");
+do send(to: "group name", contents: "I am new in this group");
 ```
   
 	 
@@ -661,7 +661,7 @@ do send to:"group name" contents:"I am new in this group";
 
 ##### Examples: 
 ``` 
- do leave_group with_name:"my_group";
+do leave_group(with_name: "my_group");
 ```
 
     	
@@ -726,7 +726,7 @@ do send to:"group name" contents:"I am new in this group";
 
 ##### Examples: 
 ``` 
-do compute_virtual_path graph: pedestrian_network target: any_point;
+do compute_virtual_path(graph: pedestrian_network, target: any_point);
 ```
   
 	 
@@ -751,7 +751,7 @@ do compute_virtual_path graph: pedestrian_network target: any_point;
 
 ##### Examples: 
 ``` 
-do walk;
+do walk();
 ```
   
 	 
@@ -809,7 +809,7 @@ do walk_to {10,10};
 
 ##### Examples: 
 ``` 
-do build_exit_hub pedestrian_graph: pedestrian_network distance_between_targets: 10.0;
+do build_exit_hub(pedestrian_graph: pedestrian_network, distance_between_targets: 10.0);
 ```
   
 	 
@@ -826,7 +826,7 @@ do build_exit_hub pedestrian_graph: pedestrian_network distance_between_targets:
 
 ##### Examples: 
 ``` 
-do build_intersection_areas pedestrian_graph: pedestrian_network;
+do build_intersection_areas(pedestrian_graph: pedestrian_network);
 ```
   
 	 
@@ -849,7 +849,7 @@ do build_intersection_areas pedestrian_graph: pedestrian_network;
 
 ##### Examples: 
 ``` 
-do initialize distance: 10.0 obstacles: [building];
+do initialize(distance: 10.0, obstacles: [building]);
 ```
 
     	
@@ -892,7 +892,7 @@ do initialize distance: 10.0 obstacles: [building];
 
 ##### Examples: 
 ``` 
-do register agent: the_driver lane: 0;
+do register(agent: the_driver, lane: 0);
 ```
 
     	
@@ -927,9 +927,9 @@ This skill allows agents to be provided with actions and attributes in order to 
 
 ##### Examples: 
 ``` 
-do executeUpdate params: PARAMS updateComm: "DROP TABLE IF EXISTS registration"; 
-do executeUpdate params: PARAMS updateComm: "INSERT INTO registration " + "VALUES(100, 'Zara', 'Ali', 18);"; 
-do executeUpdate params: PARAMS updateComm: "INSERT INTO registration " + "VALUES(?, ?, ?, ?);" values: [101, 'Mr', 'Mme', 45];
+do executeUpdate(params: PARAMS, updateComm: "DROP TABLE IF EXISTS registration"); 
+do executeUpdate(params: PARAMS, updateComm: "INSERT INTO registration " + "VALUES(100, 'Zara', 'Ali', 18);"); 
+do executeUpdate(params: PARAMS, updateComm: "INSERT INTO registration " + "VALUES(?, ?, ?, ?);", values: [101, 'Mr', 'Mme', 45]);
 ```
   
 	 
@@ -948,9 +948,9 @@ do executeUpdate params: PARAMS updateComm: "INSERT INTO registration " + "VALUE
 
 ##### Examples: 
 ``` 
-do insert params: PARAMS into: "registration" data: dataframe_with(["id","first","last","age"], [[102,'Mahnaz','Fatma',25],[103,'Zaid','Kha',30]]); 
-do insert params: PARAMS into: "registration" data: [104, 'Bill', 'Clark', 40]; 
-do insert params: PARAMS into: "registration" data: ["id"::105, "first"::"Zara", "last"::"Ali"];
+do insert(params: PARAMS, into: "registration", data: dataframe_with(["id","first","last","age"], [[102,'Mahnaz','Fatma',25],[103,'Zaid','Kha',30]])); 
+do insert(params: PARAMS, into: "registration", data: [104, 'Bill', 'Clark', 40]); 
+do insert(params: PARAMS, into: "registration", data: ["id"::105, "first"::"Zara", "last"::"Ali"]);
 ```
   
 	 
@@ -988,7 +988,7 @@ dataframe t <- select(PARAMS, "SELECT * FROM registration");
 ``` 
 if (!first(DB_Accessor).testConnection(PARAMS)) {
 			write "Connection impossible";
-			do pause;
+			do pause();
 		}
 
 ```
@@ -1071,7 +1071,7 @@ The thread skill is intended to define the minimal set of behaviours required fo
 
 ##### Examples: 
 ``` 
-do end_thread;
+do end_thread();
 ```
   
 	 
@@ -1089,7 +1089,7 @@ do end_thread;
 
 ##### Examples: 
 ``` 
-do run_thread every: 10#ms;
+do run_thread(every: 10#ms);
 ```
   
 	 
