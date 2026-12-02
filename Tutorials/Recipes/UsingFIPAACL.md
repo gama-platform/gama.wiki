@@ -56,7 +56,7 @@ species Participant skills: [fipa] {
 }
 ```
 
-Use one of the supported protocol names: `fipa-brokering`, `fipa-contract-net`, `fipa-iterated-contract-net`, `fipa-propose`, `fipa-query`, `fipa-request`, `fipa-request-when`, or `fipa-subscribe`. The name `no-protocol` selects an unconstrained conversation. Protocols constrain which agent can send each performative and which acts can follow. The bundled **Plugin models / FIPA Skill** examples show common exchanges.
+Use one of the supported protocol names: `fipa-brokering`, `fipa-contract-net`, `fipa-iterated-contract-net`, `fipa-propose`, `fipa-query`, `fipa-request`, `fipa-request-when`, or `fipa-subscribe`. The name `no-protocol` selects an unconstrained conversation. Protocols constrain which agent can send each performative and which acts can follow. The bundled **Recipes / Using the FIPA Skill** examples show common exchanges.
 
 ## Read and reply to messages
 
