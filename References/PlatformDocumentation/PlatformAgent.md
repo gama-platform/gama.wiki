@@ -7,8 +7,8 @@ GAMA runs exactly one agent of the built-in species `platform`, whose instance i
 Every preference that is declared *accessible from GAML* becomes an attribute of the `platform` species, under its own key (`pref_...`). Such an attribute can be read and written from GAML:
 
 ```gaml
-write gama.pref_parallel_simulations;
-gama.pref_parallel_simulations <- false;
+write gama.pref_chart_quality;
+gama.pref_chart_quality <- 1.0;
 ```
 
 Two consequences are worth knowing when a page of this documentation shows such an assignment:
@@ -47,7 +47,17 @@ global {
 `machine_time` is read from the system, so it moves even when the cycle of the experiment is frozen:
 a model that uses it (directly or through `machine_time`-based dates) is not reproducible on its own. The class documentation of the agent also advertises a `workspace` attribute (a file) and a `die` action; neither is declared in the class, which is worth reporting to the developers rather than documenting here.
 
-## The only action of the species
+## Preference and other platform actions
+
+The `gama` agent also exposes `preferences`, `set_preference` and `reset_preference` for registered
+preferences accessible from GAML. Changes are temporary by default; `persist: true` writes a change
+to the shared preference store. See [preference migration guidance](Migrating-from-2025-06#preferences-and-defaults)
+for an example and the distinction between persisted and in-memory values.
+
+Other platform actions open experiments, run tests, validate models or source, and launch playable
+packages. See [platform-agent operations in the changelog](Changelog#platform-agent-operations).
+
+## Sending messages to server clients
 
 `platform` declares a single action, `send`, which takes one mandatory argument (`message`) and forwards its value to the clients connected to the headless server as a simulation output. It is meant for the remote drivers of a simulation (the Python and TypeScript clients), not for communication between agents: for that, agents exchange messages through the network or FIPA skills.
 
@@ -55,6 +65,6 @@ It only works while the experiment is driven by a server (started with `-socket`
 
 ## What is not part of GAML
 
-The names `get_preferences`, `set_preference`, `validate`, `load`, `reload`, `play`, `pause`, `step`, `stepBack`, `describe`, `upload` and `download` are **commands of the headless server**, sent over a socket by an external client, and are not callable from a model or from the console. They are listed and described in [HeadlessServer](HeadlessServer); the vocabulary itself is declared in `gama.api/src/gama/api/utils/server/ISocketCommand.java`.
+The names `get_preferences`, `set_preference`, `validate`, `load`, `reload`, `play`, `pause`, `step`, `stepBack`, `describe`, `upload` and `download` are **commands of the headless server**, sent over a socket by an external client. These socket commands are not GAML calls; similarly named platform-agent actions such as `gama.set_preference` are separate. Server commands are listed in [HeadlessServer](HeadlessServer); their vocabulary is declared in `gama.api/src/gama/api/utils/server/ISocketCommand.java`.
 
 Similarly, the console does not become a platform shell: without an active experiment it still answers `?keyword` requests (the documentation comes from the compiler), but evaluating an expression replies that no experiment is running.

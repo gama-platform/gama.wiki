@@ -3,6 +3,7 @@
 2. [What's new (Changelog)](Changelog)
 3. [Migration Guide (2025-06 → 2026-11)](Migrating-from-2025-06)
     1. [Java plugins](Migrating-plugins-from-2025-06)
+    2. [Preference changes](Preference-changes-2025-06-to-2026)
 ## [Platform](PlatformDocumentation)
 1. [Installation and Launching](InstallationAndLaunching)
     1. [Installation](Installation)

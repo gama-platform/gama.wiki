@@ -69,6 +69,7 @@ See [GAML syntax overhaul and model translator](#breaking-change-gaml-syntax-ove
 | Experiment and simulation contexts | Experiments no longer implicitly use the current simulation's populations; select a simulation explicitly, or use `actions_context: simulation`. | [Section](#development-follow-up-explicit-experiment-and-simulation-contexts) |
 | Pause state | Simulation `pause` / `resume` / `paused` are deprecated in favour of experiment controls, `experiment.is_paused` and `simulation.is_on_user_hold`. | [Section](#experiment-execution-controls-and-pause-state-migration) |
 | Simulation concurrency | The parallel-simulation preferences are removed; use `parallel:` and, for batches, `group_parameter_sets:`. | [Section](#simulation-concurrency-defaults) |
+| Preferences and defaults | Saved values can override new defaults; review removed keys and choose which defaults to adopt. | [Migration guidance](Migrating-from-2025-06#preferences-and-defaults) · [Complete comparison](Preference-changes-2025-06-to-2026) |
 | Display-layer coordinates | `{1,1}` now means one pixel in screen coordinates, not the full viewport; layer backgrounds default to transparent. | [Section](#explicit-display-layer-coordinates) |
 | Binary saves | FST is removed; regenerate saved simulations and serialized objects with GAMA 2026. | [Section](#recording-shared-fory-dependency) |
 | SQL, numbers, containers and random draws | Some results now follow stricter, corrected semantics. | [SQL/dataframes](#dataframes-and-database-migration) · [Numbers and containers](#gaml-string-container-and-numeric-correctness) · [Random draws](#random-draws-and-statistical-correctness) |
@@ -3048,18 +3049,21 @@ Both libraries communicate over the same WebSocket protocol as `gama-server` and
 
 ### Preferences
 
-The preferences system has been reorganized and expanded. Preferences exposed to GAML are available as variables of the built-in `platform` species (e.g. `platform.pref_chart_line_thickness`). Below is a summary of the changes between 2025-06 and 2026-11:
+The preferences system has been reorganized and expanded. The [complete preference comparison](Preference-changes-2025-06-to-2026) lists every registered key, including added and removed settings, default and name changes, UI and GAML visibility, and source-usage evidence. The comparison covers `2025.06.4`, prerelease `2026.11.1` and a dated `main` snapshot; the snapshot has 117 added keys, seven removed keys and 42 changed defaults. One addition is not in the prerelease.
 
-#### New preference tabs / groups
+Stored preferences can override new defaults. See [Preferences and defaults in the migration guide](Migrating-from-2025-06#preferences-and-defaults) before changing or resetting them.
+
+#### Preference groups
 
 | Tab | Group | Description |
 |---|---|---|
-| **Theme** | UI, Editor | New color themes for the GAMA interface. Choose a theme to change the overall look of menus, editors, and displays. Available themes: Swiss, Warm Amber, Mineral, Vintage. |
-| **Displays** | Default Chart Properties | New group with 16 chart-related preferences (see below). |
+| **Interface** | Theme | Controls the interface theme and custom backgrounds. |
+| **Editors** | Syntax highlighting configurations | Offers built-in and custom editor configurations. |
+| **Displays** | Default Chart Properties | Groups chart-related preferences (selected examples below). |
 
-#### New preferences (27 added)
+#### Selected new and changed preferences
 
-All new preferences can be read and set from GAML via the `platform` species.
+This is a selection, not the complete inventory. GAML visibility varies by preference; see the comparison before using a key as an attribute of `gama`.
 
 **Charts (Displays tab):**
 
@@ -3112,30 +3116,22 @@ All new preferences can be read and set from GAML via the `platform` species.
 
 | Preference key | Type | Range / Values | Default | Description |
 |---|---|---|---|---|
-| `pref_enable_server` | bool | true / false | false | Start the desktop GAMA server when the application opens. Enable it in **Preferences > Network > Server mode** when a desktop client needs WebSocket access. |
+| `pref_enable_server` | bool | true / false | false | Existing setting whose default changed from `true`; starts the desktop GAMA server when the application opens. Enable it in **Preferences > Network > Server mode** when a desktop client needs WebSocket access. |
 | `pref_server_command_queue_size` | int | 1 to unlimited | 50 | Maximum number of simultaneous commands an experiment can accept through GAMA server. Prevents memory issues when sending many requests rapidly. |
 | `pref_server_log` | bool | true / false | false | Log all GAMA server exchanges (commands and responses) to a file. |
 | `pref_server_log_directory` | string (path) | any valid filesystem path | `~/.gama/server-logs` | Directory where server exchange logs are written. Requires restart to take effect. |
 
-**Advanced:**
+**Hidden / advanced:**
 
 | Preference key | Type | Range / Values | Default | Description |
 |---|---|---|---|---|
-| `pref_cast_container_contents` | bool | true / false | (build flag) | If true, elements of a container are cast to its declared type on access. If false, no verification is performed (faster but may lead to runtime errors). |
+| `pref_cast_container_contents` | bool | true / false | true by default | Controls automatic casting of container contents in supported operations. Disabling it can leave values inconsistent with their declared types and cause runtime errors. |
 
-#### Removed preferences (3)
+#### Removed preferences and reset controls
 
-| Preference key | Reason |
-|---|---|
-| `pref_optimize_path_computation` | Path computation optimization is now always enabled. |
-| `pref_run_tests` | Replaced by the more granular test preferences (`pref_start_tests`, `pref_user_tests`, `pref_failed_tests`, `pref_test_timeout`). |
-| `pref_synchronize_quadtree` | Quadtree synchronization is now handled automatically. |
+Seven registered 2025 keys are removed: `pref_optimize_path_computation`, `pref_parallel_grids`, `pref_parallel_species`, `pref_parallel_simulations`, `pref_parallel_simulations_all`, `pref_parallel_threshold` and `pref_synchronize_quadtree`. See the [migration guidance](Migrating-from-2025-06#removed-preferences-spatial-index-synchronization-and-parallel-simulations) for the applicable replacements.
 
-#### New methods on `GamaPreferences`
-
-- `setNewPreferences(Map<String,Object>)` - programmatically set multiple preferences at once (useful for server mode or testing).
-- `revertToDefaultValues(Map<String,Object>)` - reset specific preferences to their defaults.
-- `ORDER_OF_PREFERENCES` - canonical display order of tabs: Interface, Theme, Modeling, Runtime, Displays, Network, External, Experimental.
+Individual visible preferences can be reverted to their declared defaults in the preferences view. The `gama` agent can also inspect and reset GAML-exposed preferences; [the migration guide](Migrating-from-2025-06#preferences-and-defaults) explains the persistence and override implications.
 
 ***
 

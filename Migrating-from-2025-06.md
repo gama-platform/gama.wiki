@@ -41,13 +41,81 @@ The [Changelog](Changelog) lists every change, including additions that require 
 | Explicit `action` signatures use parentheses; `arg` and `set ... value:` removed | `action move(float d <- 1.0) { ... }`, `n <- 5;` |
 | [`type:` selector facets deprecated](#replacing-type-facets) | `mode:`, `renderer:`, `kind:` or `device:`, depending on the statement |
 | Simulation `pause` / `resume` deprecated, `paused` read-only | `ask experiment { do pause(); }`, `experiment.is_paused` |
-| `pref_synchronize_quadtree`, `pref_parallel_simulations(_all)` removed | Delete them; use `parallel:` and `group_parameter_sets:` on experiments |
+| Scheduling, spatial-index and path preferences removed | [Review removed keys](#removed-preferences-spatial-index-synchronization-and-parallel-simulations); use model-level controls where appropriate |
+| Preference defaults changed | [Decide which saved values to keep](#preferences-and-defaults); upgrading does not necessarily apply new defaults |
 | `ceil` returns `int`; geometry `envelope` attribute deprecated | Cast where a float is needed; use `envelope(geom)` |
 | SQL skill renamed to `sql`; `select` returns a dataframe | Update `SQLSKILL`, result indexing and `insert` calls |
 | XML contents, Unicode indices, matrix append and sampling changed | [Review data and reproducibility](#operator-and-data-semantics) |
 | Playable packages use `.gamx`; macOS camera modifier is CMD | Rename former playable `.gamp` packages |
 | Python client 2.0: `GamaBaseClient` → `GamaAsyncClient` | Use `_async` / `_awaitable` methods |
 | TypeScript client 3.0 | Use `closeConnection()` and consume structured command answers |
+
+## Preferences and defaults
+
+Preferences are platform settings, not part of an individual model. Existing stored values generally
+take precedence over new defaults, and the model converter does not migrate the preference store.
+GAMA 2025 could save a default even when the user had not changed it, so a stored old default cannot
+reliably be distinguished from an intentional choice. JVM `-D` properties can override stored values
+at startup. Syntax highlighting has an additional compatibility consideration described below.
+
+The [complete preference comparison](Preference-changes-2025-06-to-2026) lists added and deleted keys,
+changed names and defaults, UI and GAML visibility, and source-use evidence. It compares `2025.06.4`
+with `2026.11.1` and a dated later `main` snapshot.
+
+### Choose which settings to keep
+
+1. **Record the existing values.** Before changing settings, **Export to preferences** in the
+   preferences view writes the stored values to a `.prefs` file for reference. Do not rely on that
+   file as a directly re-importable backup: the export is a properties file, while import uses a
+   different backend-specific format. **Export to GAML** covers only visible, GAML-exposed preferences,
+   and its assignments are temporary during the generated experiment. See [Preferences](Preferences).
+2. **Keep a value** if its existing behavior is important. A saved value normally remains in effect;
+   check the comparison for changed defaults, removed keys and settings whose UI visibility changed.
+3. **Adopt a new default selectively.** For a visible preference, find its current name in the
+   preferences view and use its revert control, then **Save**. If the value was edited in this dialog,
+   the first revert restores the original value; the next can restore the built-in default. Some
+   preferences are hidden, conditionally available or require a restart.
+4. **Reset everything only intentionally.** **Revert to defaults** clears the preference store and
+   restarts GAMA; it is not limited to the preferences whose defaults changed.
+
+For registered preferences exposed to GAML, the `gama` agent can inspect a value and its declared
+default or reset it explicitly. For example, inside an experiment:
+
+```gaml
+write gama.preferences(name: "pref_chart_quality");
+gama.reset_preference(name: "pref_chart_quality", persist: true);
+```
+
+`persist: true` writes the reset value to the shared preference store. Experiment changes are
+restored in memory when the experiment closes; the persisted value applies on a later launch unless
+overridden, for example by a JVM property. Without `persist: true`, the reset is temporary. Do not
+embed a persistent reset in a model unless changing the user's platform setting is intended.
+
+### Changes worth reviewing
+
+| Setting | Default change | Possible action |
+|---|---|---|
+| Display colors and lighting | Background `#FFFFFF` → `#F8F6F0`; default agent color `yellow` → `#28516A`; highlight `#00C8C8` → `#C75D36`; OpenGL light intensity `160` → `180` | Keep old preferences or set explicit model colors and lighting when an established appearance matters. |
+| Simulation colors | `Diverging (11 colors)` → `Swiss` | Keep or select the diverging palette if existing simulation colors matter. |
+| Chart raster scale | `0.8` → `1.5` | Review raster-backed chart quality and resource use; `quality:` can override the preference for an individual chart. Native Java2D charts draw directly. |
+| Date formatter | `yyyy-MM-dd HH:mm:ss` → `uuuu-MM-dd HH:mm:ss` | Review parsing or output that relies on year-of-era versus proleptic-year formatting, especially around year zero or BCE dates. |
+| Desktop server | `pref_enable_server`: `true` → `false` | Enable **Network → Server mode → Enable GAMA server mode** if desktop clients need it. An existing saved value or JVM override still takes precedence. |
+| Parameters view | Categories expand by default: `false` → `true` | Keep the old value if a collapsed initial view is preferred. |
+
+### Preserve or change syntax colors
+
+The retained 2025 color keys do not always determine the displayed colors in 2026: the new hidden
+per-theme `pref_syntax_use_default_colors_light` and `pref_syntax_use_default_colors_dark` switches
+default to `true`, which selects the built-in 2026 styles. A stored 2025 custom color may therefore
+still exist but not be displayed.
+
+If those stored colors have not already been overwritten, launch GAMA with the relevant JVM properties
+`-Dpref_syntax_use_default_colors_light=false` and/or
+`-Dpref_syntax_use_default_colors_dark=false` to read them. In **Editors → Syntax highlighting
+configurations**, use **Save as...** to preserve the resulting configuration before making other
+changes. See [Using GAMA flags](UsingGamaFlags) for configuring launch properties. Selecting the
+**GAMA 2025** preset instead restores the built-in 2025 palette, not a user's previous custom colors,
+and saving a selected configuration writes its styles for both themes.
 
 ## Converting models automatically
 
@@ -1484,13 +1552,17 @@ bool held_by_user <- simulation.is_on_user_hold;      // user-interaction hold o
 
 ### Removed preferences: spatial-index synchronization and parallel simulations
 
-These preferences no longer exist; delete reads, assignments and save/restore code that use them.
+These preferences no longer exist; remove reads, assignments and save/restore code that use them,
+then select model-level behavior where needed.
 
 | Removed | Replacement |
 |---|---|
 | `gama.pref_synchronize_quadtree` | None: synchronization is now decided automatically for each simulation |
 | `gama.pref_parallel_simulations` | Experiment facet `parallel:` (`false`, `true` or a maximum number of concurrent simulations) |
 | `gama.pref_parallel_simulations_all` | Batch facet `group_parameter_sets:` (now `true` by default in GUI and headless) |
+| `gama.pref_parallel_species`, `gama.pref_parallel_grids` | No global switch: if parallel scheduling was enabled, add `parallel: true` to the relevant species or grids |
+| `gama.pref_parallel_threshold` | Use an integer `parallel:` on the relevant species, grids or `ask` statements when a specific population splitting threshold is needed |
+| `gama.pref_optimize_path_computation` | No direct replacement: review path attachment and movement where the model depended on the old optimization |
 
 ```gaml
 // Before
@@ -1508,6 +1580,11 @@ experiment explore mode: batch parallel: false group_parameter_sets: false { ...
 Experiments without `parallel:` now use the configured thread count (four by default), except headless
 non-batch experiments. GUI batches that relied on the former default of `pref_parallel_simulations_all`
 (`false`) should add `group_parameter_sets: false` to keep evaluating one parameter set at a time.
+
+Species and grids without a `parallel:` facet now run sequentially. For species, grids and parallel
+`ask`, `parallel: true` uses the thread-count preference as its splitting threshold; an integer such
+as `parallel: 20` sets the population threshold instead. This is not the experiment's concurrency
+limit. Parallel execution can change scheduling order and reproducibility.
 
 ## Containers, species and grids
 
@@ -1931,8 +2008,8 @@ These additions do not change existing models. Adopt them when they suit a model
 - [ ] Move presentation-only experiment attributes into `output` as output locals.
 - [ ] Use experiment controls (`ask experiment { do pause(); }`, `experiment.is_paused`) instead of
       simulation `pause`, `resume` and `paused`.
-- [ ] Remove `pref_synchronize_quadtree` and `pref_parallel_simulations(_all)`; use `parallel:` and
-      `group_parameter_sets:`.
+- [ ] Review [removed preferences and changed defaults](#preferences-and-defaults); use model-level
+      `parallel:` and `group_parameter_sets:` where needed.
 - [ ] Declare container types expected by built-in actions, such as `graph<geometry, geometry>`.
 - [ ] Use `[]` or `map([])` where an empty container, rather than `nil`, is intended.
 - [ ] Replace `matrix_with(cell, "attr")` and `set_values` with `cell[attr]`; use `list(cell) collect ...`

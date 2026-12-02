@@ -55,7 +55,7 @@ The **Editors** tab contains options for saving editors, formatting on save, edi
 
 ### Syntax highlighting configurations
 
-In the **Editors** tab, **Syntax highlighting configurations** offers **GAMA 2026** (the default), **GAMA 2025**, **Swiss**, **Warm Amber** and **Mineral**. Each syntax category has a color and independent **Bold** and **Italic** controls for light and dark themes. Editor backgrounds are also stored per theme; font family and size still follow the editor font. Existing custom syntax colors are preserved.
+In the **Editors** tab, **Syntax highlighting configurations** offers **GAMA 2026** (the default), **GAMA 2025**, **Swiss**, **Warm Amber** and **Mineral**. Each syntax category has a color and independent **Bold** and **Italic** controls for light and dark themes. Editor backgrounds are also stored per theme; font family and size still follow the editor font. Previously stored custom colors may not be displayed by default; see the [syntax-color migration guidance](Migrating-from-2025-06#preserve-or-change-syntax-colors) before saving a configuration.
 
 **Load...** stages a configuration for both themes. **Save as...** exports both themes, including unsaved edits, to a shareable `.gama-syntax` file named after the chosen filename. The preferences dialog's **Save** applies the staged configuration; **Cancel** discards it, but does not undo an explicitly exported file. Restore a custom configuration with **Load...**.
 
