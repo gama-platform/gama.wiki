@@ -52,11 +52,14 @@ The [Changelog](Changelog) lists every change, including additions that require 
 
 ## Preferences and defaults
 
-Preferences are platform settings, not part of an individual model. Existing stored values generally
-take precedence over new defaults, and the model converter does not migrate the preference store.
-GAMA 2025 could save a default even when the user had not changed it, so a stored old default cannot
-reliably be distinguished from an intentional choice. JVM `-D` properties can override stored values
-at startup. Syntax highlighting has an additional compatibility consideration described below.
+Preferences are platform settings, not part of an individual model. On first startup after this
+update, GAMA runs a one-time, versioned migration before stored values are loaded into preferences.
+For each changed default it removes a stored value only when it exactly matches the 2025 default;
+customized values are kept. Because GAMA 2025 could save displayed defaults even when the user had
+not changed them, an intentionally selected value identical to the old default cannot be distinguished
+from an untouched one and will also adopt the new default. JVM `-D` properties remain higher priority.
+Removed preference keys are cleaned up. The hidden migration-version marker is internal and is not
+available in the preferences dialog or GAML.
 
 The [complete preference comparison](Preference-changes-2025-06-to-2026) lists added and deleted keys,
 changed names and defaults, UI and GAML visibility, and source-use evidence. It compares `2025.06.4`
@@ -104,18 +107,18 @@ embed a persistent reset in a model unless changing the user's platform setting 
 
 ### Preserve or change syntax colors
 
-The retained 2025 color keys do not always determine the displayed colors in 2026: the new hidden
-per-theme `pref_syntax_use_default_colors_light` and `pref_syntax_use_default_colors_dark` switches
-default to `true`, which selects the built-in 2026 styles. A stored 2025 custom color may therefore
-still exist but not be displayed.
+The migration checks saved 2025 syntax colors independently for light and dark themes. If any saved
+color differs from its 2025 default, GAMA preserves all saved colors for that theme and switches off
+its hidden `pref_syntax_use_default_colors_light` or
+`pref_syntax_use_default_colors_dark` setting so the customized palette remains visible. If the
+saved values all match the old defaults and no explicit switch was already stored, those values are
+removed so the GAMA 2026 built-in palette applies. An existing switch is left unchanged, so an
+explicit `false` continues to use the saved colors.
 
-If those stored colors have not already been overwritten, launch GAMA with the relevant JVM properties
-`-Dpref_syntax_use_default_colors_light=false` and/or
-`-Dpref_syntax_use_default_colors_dark=false` to read them. In **Editors → Syntax highlighting
-configurations**, use **Save as...** to preserve the resulting configuration before making other
-changes. See [Using GAMA flags](UsingGamaFlags) for configuring launch properties. Selecting the
-**GAMA 2025** preset instead restores the built-in 2025 palette, not a user's previous custom colors,
-and saving a selected configuration writes its styles for both themes.
+After startup, use **Editors → Syntax highlighting configurations** and **Save as...** to keep a
+named copy before further edits. Selecting the **GAMA 2025** preset restores the built-in 2025
+palette, not a user's previous custom colors, and saving a selected configuration writes its styles
+for both themes.
 
 ## Converting models automatically
 
@@ -1563,6 +1566,10 @@ then select model-level behavior where needed.
 | `gama.pref_parallel_species`, `gama.pref_parallel_grids` | No global switch: if parallel scheduling was enabled, add `parallel: true` to the relevant species or grids |
 | `gama.pref_parallel_threshold` | Use an integer `parallel:` on the relevant species, grids or `ask` statements when a specific population splitting threshold is needed |
 | `gama.pref_optimize_path_computation` | No direct replacement: review path attachment and movement where the model depended on the old optimization |
+
+The hidden `pref_error_text_color` and `pref_warning_text_color` preferences were used by the 2025
+error view but have been removed after their current consumers disappeared; the view now uses its
+normal theme styling.
 
 ```gaml
 // Before

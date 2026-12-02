@@ -3051,7 +3051,11 @@ Both libraries communicate over the same WebSocket protocol as `gama-server` and
 
 The preferences system has been reorganized and expanded. The [complete preference comparison](Preference-changes-2025-06-to-2026) lists every registered key, including added and removed settings, default and name changes, UI and GAML visibility, and source-usage evidence. The comparison covers `2025.06.4`, prerelease `2026.11.1` and a dated `main` snapshot; the snapshot has 117 added keys, seven removed keys and 42 changed defaults. One addition is not in the prerelease.
 
-Stored preferences can override new defaults. See [Preferences and defaults in the migration guide](Migrating-from-2025-06#preferences-and-defaults) before changing or resetting them.
+At startup, a versioned migration removes stored 2025 defaults when they match exactly, while
+preserving customized values and legacy custom syntax colors. Values intentionally chosen to equal
+their old defaults are indistinguishable and also adopt the new defaults; JVM overrides still win.
+See [Preferences and defaults in the migration guide](Migrating-from-2025-06#preferences-and-defaults)
+and the [complete comparison](Preference-changes-2025-06-to-2026).
 
 #### Preference groups
 
@@ -3130,6 +3134,10 @@ This is a selection, not the complete inventory. GAML visibility varies by prefe
 #### Removed preferences and reset controls
 
 Seven registered 2025 keys are removed: `pref_optimize_path_computation`, `pref_parallel_grids`, `pref_parallel_species`, `pref_parallel_simulations`, `pref_parallel_simulations_all`, `pref_parallel_threshold` and `pref_synchronize_quadtree`. See the [migration guidance](Migrating-from-2025-06#removed-preferences-spatial-index-synchronization-and-parallel-simulations) for the applicable replacements.
+
+The hidden `pref_error_text_color` and `pref_warning_text_color` preferences, used by the 2025 error
+view but no longer consumed by current code, are also retired; the view now uses its normal theme
+styling.
 
 Individual visible preferences can be reverted to their declared defaults in the preferences view. The `gama` agent can also inspect and reset GAML-exposed preferences; [the migration guide](Migrating-from-2025-06#preferences-and-defaults) explains the persistence and override implications.
 
