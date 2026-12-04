@@ -401,7 +401,8 @@ string var0 <- "my" + indented_by("text", 1); // var0 equals "my	text"
 ### `index_by`
 
 #### Possible uses: 
-  * **`index_by`** (`string`, `container`, `any expression`) --->  `map` 
+  * `container` **`index_by`** `any expression` --->  `map`
+  * **`index_by`** (`container` , `any expression`) --->  `map` 
 
 #### Result:
 produces a new map from the evaluation of the right-hand operand for each element of the left-hand operand
@@ -1938,7 +1939,8 @@ int var4 <- "abcabcabc" last_index_of "ca"; // var4 equals 5
 ### `last_with`
 
 #### Possible uses: 
-  * **`last_with`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`last_with`** `any expression` --->  `unknown`
+  * **`last_with`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the last element of the left-hand operand that makes the right-hand operand evaluate to true.  
@@ -2223,7 +2225,8 @@ casts the operand in a list object.
 ### `list_with`
 
 #### Possible uses: 
-  * **`list_with`** (`string`, `int`, `any expression`) --->  `list` 
+  * `int` **`list_with`** `any expression` --->  `list`
+  * **`list_with`** (`int` , `any expression`) --->  `list` 
 
 #### Result:
 creates a list with a size provided by the first operand, and filled with the evaluation of the second operand. As with any iterator, the value of the current index can be retrieved with `each` or explicitly set using the `(x: ...` syntax  
@@ -2584,7 +2587,8 @@ casts the operand in a map object.
 ### `map_with`
 
 #### Possible uses: 
-  * **`map_with`** (`string`, `int`, `any expression`) --->  `map` 
+  * `int` **`map_with`** `any expression` --->  `map`
+  * **`map_with`** (`int` , `any expression`) --->  `map` 
 
 #### Result:
 creates a map with a size provided by the first operand, and filled with the keys and values computed by the second pair operand. As any iterator, the second operand can make use of the index (obtained with each or explicitly set using the `(x: ...`  syntax)  
@@ -2652,7 +2656,8 @@ Returns the matrix<int> value of the image passed in parameter, where each pixel
 ### `matrix_with`
 
 #### Possible uses: 
-  * **`matrix_with`** (`string`, `point`, `any expression`) --->  `matrix` 
+  * `point` **`matrix_with`** `any expression` --->  `matrix`
+  * **`matrix_with`** (`point` , `any expression`) --->  `matrix` 
 
 #### Result:
 Creates a matrix with dimensions (columns, rows) supplied by the first operand. The second operand is evaluated for each element, and each is the zero-based coordinate point (column, row), not a cell agent. A named iterator is also supported: {2, 2} matrix_with (p: p.x + p.y).  
@@ -2752,7 +2757,8 @@ max_flow_between(my_graph, vertice1, vertice2)
 ### `max_of`
 
 #### Possible uses: 
-  * **`max_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`max_of`** `any expression` --->  `unknown`
+  * **`max_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the maximum value of the right-hand expression evaluated on each of the elements of the left-hand operand  
@@ -2876,7 +2882,8 @@ float var0 <- mean_deviation ([4.5, 3.5, 5.5, 7.0]); // var0 equals 1.125
 ### `mean_of`
 
 #### Possible uses: 
-  * **`mean_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`mean_of`** `any expression` --->  `unknown`
+  * **`mean_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the mean of the right-hand expression evaluated on each of the elements of the left-hand operand  
@@ -3044,7 +3051,8 @@ int var3 <- min(3, 5); // var3 equals 3
 ### `min_of`
 
 #### Possible uses: 
-  * **`min_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`min_of`** `any expression` --->  `unknown`
+  * **`min_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the minimum value of the right-hand expression evaluated on each of the elements of the left-hand operand  

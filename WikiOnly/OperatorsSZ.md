@@ -162,8 +162,9 @@ geometry var0 <- shape scaled_to {10,10}; // var0 equals a geometry correspondin
 ### `scan`
 
 #### Possible uses: 
-  * **`scan`** (`string`, `container<unknown,unknown>`, `any expression`) --->  `list<unknown>`
-  * **`scan`** (`string`, `container<unknown,unknown>`, `any expression`, `any expression`) --->  `list<unknown>` 
+  * `container<unknown,unknown>` **`scan`** `any expression` --->  `list<unknown>`
+  * **`scan`** (`container<unknown,unknown>` , `any expression`) --->  `list<unknown>`
+  * **`scan`** (`container<unknown,unknown>`, `any expression`, `any expression`) --->  `list<unknown>` 
 
 #### Result:
 Returns a list of the successive accumulated values, evaluated sequentially in container iteration order. In the body, @ is the accumulated value and each is the current element.
@@ -961,7 +962,8 @@ casts the operand in a social_link object.
 ### `sort_by`
 
 #### Possible uses: 
-  * **`sort_by`** (`string`, `container`, `any expression`) --->  `list` 
+  * `container` **`sort_by`** `any expression` --->  `list`
+  * **`sort_by`** (`container` , `any expression`) --->  `list` 
 
 #### Result:
 Returns a list, containing the elements of the left-hand operand sorted in ascending order by the value of the right-hand operand when it is evaluated on them.  
@@ -1870,7 +1872,8 @@ unknown var1 <- sum([{1.0,3.0},{3.0,5.0},{9.0,1.0},{7.0,8.0}]); // var1 equals {
 ### `sum_of`
 
 #### Possible uses: 
-  * **`sum_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`sum_of`** `any expression` --->  `unknown`
+  * **`sum_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the sum of the right-hand expression evaluated on each of the elements of the left-hand operand  
@@ -3172,7 +3175,8 @@ int var2 <- int(variance(4,16,84)); // var2 equals 5
 ### `variance_of`
 
 #### Possible uses: 
-  * **`variance_of`** (`string`, `container`, `any expression`) --->  `float` 
+  * `container` **`variance_of`** `any expression` --->  `float`
+  * **`variance_of`** (`container` , `any expression`) --->  `float` 
 
 #### Result:
 the variance of the right-hand expression evaluated on each of the elements of the left-hand operand  
@@ -3443,9 +3447,12 @@ int var0 <- weighted_means_DM([[1.0, 7.0],[4.0,2.0],[3.0, 3.0]], [["name"::"util
 ### `where`
 
 #### Possible uses: 
-  * **`where`** (`string`, `container`, `any expression`) --->  `list`
-  * **`where`** (`string`, `list`, `any expression`) --->  `list`
-  * **`where`** (`string`, `species`, `any expression`) --->  `list` 
+  * `container` **`where`** `any expression` --->  `list`
+  * **`where`** (`container` , `any expression`) --->  `list`
+  * `list` **`where`** `any expression` --->  `list`
+  * **`where`** (`list` , `any expression`) --->  `list`
+  * `species` **`where`** `any expression` --->  `list`
+  * **`where`** (`species` , `any expression`) --->  `list` 
 
 #### Result:
 a list containing all the elements of the left-hand operand that make the right-hand operand evaluate to true.  
@@ -3738,7 +3745,8 @@ social_link with_liking 0.4
 ### `with_max_of`
 
 #### Possible uses: 
-  * **`with_max_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`with_max_of`** `any expression` --->  `unknown`
+  * **`with_max_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 one of elements of the left-hand operand that maximizes the value of the right-hand operand  
@@ -3770,7 +3778,8 @@ unknown var4 <- [1::2, 3::4, 5::6] with_max_of (each); // var4 equals 6
 ### `with_min_of`
 
 #### Possible uses: 
-  * **`with_min_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`with_min_of`** `any expression` --->  `unknown`
+  * **`with_min_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 one of elements of the left-hand operand that minimizes the value of the right-hand operand  

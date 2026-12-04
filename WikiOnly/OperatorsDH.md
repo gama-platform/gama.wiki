@@ -1682,7 +1682,8 @@ string var0 <- first ('abce'); // var0 equals 'a'
 ### `first_with`
 
 #### Possible uses: 
-  * **`first_with`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`first_with`** `any expression` --->  `unknown`
+  * **`first_with`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the first element of the left-hand operand that makes the right-hand operand evaluate to true.  
@@ -1916,7 +1917,8 @@ string var0 <- format("Hello %s", ["world"]); // var0 equals "Hello world"
 ### `frequency_of`
 
 #### Possible uses: 
-  * **`frequency_of`** (`string`, `container`, `any expression`) --->  `map` 
+  * `container` **`frequency_of`** `any expression` --->  `map`
+  * **`frequency_of`** (`container` , `any expression`) --->  `map` 
 
 #### Result:
 Returns a map with keys equal to the application of the right-hand argument (like collect) and values equal to the frequency of this key (i.e. how many times it has been obtained)
@@ -3943,7 +3945,8 @@ file f <- grid_file("file.tif",my_field); save f;
 ### `group_by`
 
 #### Possible uses: 
-  * **`group_by`** (`string`, `container`, `any expression`) --->  `map` 
+  * `container` **`group_by`** `any expression` --->  `map`
+  * **`group_by`** (`container` , `any expression`) --->  `map` 
 
 #### Result:
 Returns a map, where the keys take the possible values of the right-hand operand and the map values are the list of elements of the left-hand operand associated to the key value  

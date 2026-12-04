@@ -928,9 +928,12 @@ geometry var2 <- [ag1, ag2, ag3] closest_to(self); // var2 equals return the clo
 ### `collect`
 
 #### Possible uses: 
-  * **`collect`** (`string`, `matrix`, `any expression`) --->  `matrix`
-  * **`collect`** (`string`, `field`, `any expression`) --->  `matrix`
-  * **`collect`** (`string`, `any expression`, `any expression`) --->  `unknown` 
+  * `matrix` **`collect`** `any expression` --->  `matrix`
+  * **`collect`** (`matrix` , `any expression`) --->  `matrix`
+  * `field` **`collect`** `any expression` --->  `matrix`
+  * **`collect`** (`field` , `any expression`) --->  `matrix`
+  * `any expression` **`collect`** `any expression` --->  `unknown`
+  * **`collect`** (`any expression` , `any expression`) --->  `unknown` 
 
 #### Result:
 When applied to a matrix, collect returns a matrix of the same size, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand
@@ -1830,9 +1833,10 @@ float var1 <- cos_rad(#pi); // var1 equals -1.0
 ### `count`
 
 #### Possible uses: 
+  * `container` **`count`** `any expression` --->  `int`
+  * **`count`** (`container` , `any expression`) --->  `int`
   * `string` **`count`** `string` --->  `int`
-  * **`count`** (`string` , `string`) --->  `int`
-  * **`count`** (`string`, `container`, `any expression`) --->  `int` 
+  * **`count`** (`string` , `string`) --->  `int` 
 
 #### Result:
 returns an int, equal to the number of elements of the left-hand operand that make the right-hand operand evaluate to true.
