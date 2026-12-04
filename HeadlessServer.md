@@ -1,6 +1,6 @@
 # Headless Server
 
-GAMA's WebSocket server can control experiments in the **desktop GUI as well as headless mode**. The GUI experiment opens with its displays and parameter view; a client can choose its initial parameter values and receive simulation messages. Both modes use the same WebSocket protocol.
+This page covers headless startup and the WebSocket protocol shared by both server modes. To control the current experiment in the graphical application, see [GAMA Server in the desktop GUI](DesktopServer).
 
 ### Headless command-line help and server options
 
@@ -61,8 +61,9 @@ The default protocol accepts the commands below. Each request is a JSON object w
 | `ask` | Call an action on the experiment agent or a referenced agent, with optional JSON `args`. See [Calling agent actions](#calling-agent-actions-with-ask). |
 | `describe` | Compile a server-side model file and return its experiment, species, variable and action metadata. See [Describe](#describe). |
 | `upload`, `download` | Write UTF-8 text to, or read UTF-8 text from, a path on the server machine. See [Upload and download](#upload-and-download). |
-| `simulation_status_request` | Return the current experiment status; see [`simulation_status_request`](#simulation_status_request). |
-| `simulation_status_subscribe`, `simulation_status_unsubscribe` | Enable or disable forwarding of status-bar messages for the requesting connection; see [`simulation_status_subscribe`](#simulation_status_subscribe) and [`simulation_status_unsubscribe`](#simulation_status_unsubscribe). |
+| `simulation_status_request` | Return the current experiment lifecycle state; see [`simulation_status_request`](#simulation_status_request). |
+| `simulation_status_subscribe`, `simulation_status_unsubscribe` | Subscribe or unsubscribe the requesting connection to lifecycle notifications (`SimulationStatus`); any connection can follow an experiment. See [`simulation_status_subscribe`](#simulation_status_subscribe) and [`simulation_status_unsubscribe`](#simulation_status_unsubscribe). |
+| `platform_status_subscribe`, `platform_status_unsubscribe` | Enable or disable forwarding of status-bar messages to the connection that loaded the experiment; see [`platform_status_subscribe` and `platform_status_unsubscribe`](#platform_status_subscribe-and-platform_status_unsubscribe). |
 | `get_preferences`, `set_preference` | Read or change remotely exposed platform preferences; see [`get_preferences`](#get_preferences) and [`set_preference`](#set_preference). |
 | `server_log` | Toggle exchange logging for the running server; see [Enable or disable logging over WebSocket](#enable-or-disable-logging-over-websocket). |
 | `exit` | Exit the GAMA server process. Use this only when shutting down that process is intended. |
@@ -293,48 +294,7 @@ File transfer, model loading, expression evaluation, and preference changes act 
 
 ## Enable the desktop server
 
-The desktop WebSocket server is **disabled by default**. To enable it in GAMA, open **Preferences > Network > Server mode**, select **Enable GAMA server mode**, and check **Port to which GAMA server is listening** (default: `1000`). Connect to `ws://localhost:1000`, substituting your configured port.
-
-To set the desktop-server preference in GAMA's launcher configuration, edit the `Gama.ini` file. Add the JVM property after the existing `-vmargs` line; if the file has no `-vmargs` line, add one before the property:
-
-```ini
--vmargs
--Dpref_enable_server=true
-```
-
-The JVM property overrides the saved preference for that launch. Use `-Dpref_enable_server=false` to force it off. To change the saved setting instead, use the Preferences view and restart GAMA. This preference controls the desktop server; the command-line headless launcher starts a WebSocket server when given `-socket <port>` or `-ssocket <port>`.
-
-The GUI server has one current experiment, shared with the desktop user; it does not create an independent simulation for every connection. Loading another experiment replaces the current one, subject to GAMA's normal close-confirmation dialog. Connecting another client does not transfer the loaded experiment's output to that client.
-
-Use this server on a trusted network. Clients can load local models and execute GAML; the desktop WebSocket endpoint is not an authenticated public service.
-
-### Desktop server console and controls
-
-Open **Views > Show View... > Server Console** in either the modeling or simulation perspective.
-This view is independent of the experiment consoles and remains available when the model layout hides them.
-It shows the server state, listening port, connected client identifiers and addresses, incoming requests,
-and errors with stack traces. Diagnostics are retained while the view is closed and across GUI server restarts,
-within a bounded journal (2,000 events / 200,000 characters, with individual messages capped at 16,384 characters).
-Search, pause, clear, text sizing, and log export use the same controls as the execution console.
-Server controls are grouped on the left of the toolbar; console controls are on the right.
-The magnifier (or Cmd/Ctrl-F) opens the native Find overlay with the same custom icons as the GAML editor.
-Find supports the execution, interactive, and server consoles, without allowing replacement of console text.
-Clearing the view clears its displayed text, not the retained server journal.
-
-The toolbar provides **Start**, **Stop**, and **Restart** without changing the saved startup setting.
-The separate pause button pauses console output only, not the server or experiment.
-Stopping or restarting disconnects clients but does not close the desktop experiment.
-The **Port** selector beside Restart stages a new port without interrupting the server.
-Click **Start** or **Restart** to save and use it; startup/binding failures appear in the console.
-**Clients (N)...** is also in the toolbar, lists connected clients, and is disabled when none are connected.
-The server starts disabled by default. **Enable at startup** changes the saved preference as well as the current server state.
-
-The **Server options** section at the end of the three-dots menu can hide incoming requests, enable persistent
-exchange logging, and open the current run's exchange log. Its **Enable at startup** option saves the existing
-server-mode preference and also starts or stops the current server.
-Requests are still retained while hidden. Export the visible console text for a
-diagnostic/error log; enable exchange logging for a complete protocol journal. These are local GUI controls,
-not new remote administration commands or an additional network endpoint.
+See the [desktop server setup guide](DesktopServer#enable-the-desktop-server) for startup preferences, the port, the Server Console, and messages specific to the GUI.
 
 ## Platform preference commands
 
@@ -402,16 +362,7 @@ The log records every received and sent WebSocket frame, including malformed JSO
 
 ### Enable logging or change its directory
 
-In desktop preferences, open **Network > Server mode**:
-
-| Preference | Default |
-|---|---|
-| **Log all GAMA server exchanges** | Disabled |
-| **Server exchange log directory (restart required)** | `~/.gama/server-logs` |
-
-Changing the logging preference takes effect immediately on a running GUI server, without restarting GAMA or disconnecting clients, and is saved for future launches. If enabling fails, an error is shown and the preference change is rejected. The directory preference still requires restarting the server; toggling logging off and on keeps the same run's file.
-
-In headless mode, use launch-only options instead:
+For the GUI, see [desktop exchange logs](DesktopServer#exchange-logs). In headless mode, use launch-only options:
 
 ```sh
 ./gama-headless.sh -socket 1000 -server-log
@@ -503,7 +454,8 @@ does not create missing agents.
   "parameters": { "var1": 42 },
   "until": "completed >= 10",
   "console": true,
-  "status": false,
+  "simulation_status": true,
+  "platform_status": false,
   "dialog": false,
   "runtime": true
 }
@@ -517,7 +469,8 @@ does not create missing agents.
 | `seed` | `0` (request a new engine-generated seed) | Finite numeric seed for the experiment. Supply a number to make the initialization use that seed. |
 | `until` | No client override | Boolean GAML expression evaluated in the simulation scope. If omitted, the model's experiment stop condition is retained. |
 | `console` | `true` | Forward console output (`SimulationOutput` and `SimulationDebug`). The global **Send console outputs to clients** preference must also be enabled. |
-| `status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`, `SimulationStatusNeutral`); see [Status message flow](#status-message-flow). |
+| `simulation_status` | `true` | Send lifecycle notifications (`SimulationStatus`) to this connection; see [Experiment lifecycle status](#experiment-lifecycle-status-simulationstatus) and [`simulation_status_subscribe`](#simulation_status_subscribe). |
+| `platform_status` | `false` | Forward status-bar messages (`SimulationStatusInform`, `SimulationStatusError`, `SimulationStatusNeutral`); see [Status-bar messages](#status-bar-messages). |
 | `dialog` | `false` | Forward information/error dialog messages (`SimulationDialog`, `SimulationErrorDialog`). This does not remotely answer interactive questions. |
 | `runtime` | `true` | Forward asynchronous runtime errors (`SimulationError`). Command failures are still returned when this is `false`. |
 
@@ -534,35 +487,50 @@ may contain a compilation report as JSON.
 
 Forwarding settings are associated with the experiment and its requesting connection, including during initialization and reload. In GUI mode they only control the extra WebSocket messages: they do **not** hide the local console, status bar, dialogs or errors. Local modal dialogs may still require a desktop user's response.
 
-Both GUI and headless servers also send lifecycle notifications of type `SimulationStatus` (for example `RUNNING` or `PAUSED`). These are control notifications, independent of the `status` option.
+> **Legacy option:** `status` is accepted as a deprecated alias for `simulation_status`, only when `simulation_status` is unset. It no longer controls status-bar messages. Use `platform_status` for status-bar forwarding at load time or the [`platform_status_subscribe` and `platform_status_unsubscribe`](#platform_status_subscribe-and-platform_status_unsubscribe) commands after loading. See [Migrating from 2025-06](Migrating-from-2025-06).
 
 ### `simulation_status_subscribe`
 
-The `status` load option sets the initial forwarding preference for status-bar messages. The owning client can change it while the experiment is loaded:
+Subscribe the requesting connection to the lifecycle notifications (`SimulationStatus`) of an experiment:
 
 ```json
 {"type":"simulation_status_subscribe","exp_id":"exp"}
 ```
 
-This enables forwarding of `SimulationStatusInform`, `SimulationStatusError` and `SimulationStatusNeutral` messages without reloading the experiment. While a simulation is running, the change is processed at an experiment step boundary. It does not affect local GUI status output or the GUI's lifecycle `SimulationStatus` notifications. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":true}`. In headless mode, include the `exp_id` returned by `load`; GUI mode can resolve its single current experiment without an `exp_id`. Only the connection that loaded the experiment can change its status subscription.
+Any connection can subscribe, so several clients can follow the same experiment without a middleware. For the
+connection that loaded the experiment, this sets the value initially given by the `simulation_status` load option; another
+connection is added to the experiment's subscribers. A successful command returns `CommandExecutedSuccessfully` with
+`content` set to `{"simulation_status":true}`. Subscribing does not replay the current state; send
+[`simulation_status_request`](#simulation_status_request) to obtain it.
 
-The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
-experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively. A connection other than the one
-that loaded a headless experiment cannot change that experiment's subscription.
+Subscribers that did not load the experiment only receive `SimulationStatus` messages. Console, status-bar, dialog
+and error messages, as well as `SimulationEnded`, are still sent only to the connection that loaded the experiment.
+Closed connections are removed from the subscribers automatically.
+
+| Field | Meaning |
+|---|---|
+| `exp_id` | Required in headless mode; optional in GUI mode, where the server has a single current experiment. |
+| `socket_id` | Headless mode only, for a connection that did not load the experiment: the identifier received by the loading connection in its `ConnectionSuccessful` message. Headless experiments are registered per connection. |
+
+```json
+{"type":"simulation_status_subscribe","exp_id":"exp","socket_id":"12345"}
+```
+
+A missing `exp_id` in headless mode returns `MalformedRequest`; an unknown experiment, or one that was not loaded
+through the server, returns `UnableToExecuteRequest`.
 
 ### `simulation_status_unsubscribe`
 
-Send this request to stop forwarding status-bar messages for the experiment:
+Stop sending lifecycle notifications to the requesting connection:
 
 ```json
 {"type":"simulation_status_unsubscribe","exp_id":"exp"}
 ```
 
-The change takes effect without reloading and is processed at an experiment step boundary while a simulation is running. A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"status":false}`. This affects WebSocket forwarding only; local GUI status output and lifecycle `SimulationStatus` notifications continue. Only the connection that loaded the experiment can change its subscription.
-
-The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
-experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively. A connection other than the one
-that loaded a headless experiment cannot change that experiment's subscription.
+A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"simulation_status":false}`. Only the
+requesting connection is affected: other subscribers, including the connection that loaded the experiment, keep their
+own subscription. A client that unsubscribed can still use `simulation_status_request`. Fields and errors are the same
+as for `simulation_status_subscribe`.
 
 ### `simulation_status_request`
 
@@ -572,16 +540,34 @@ Request a snapshot of the current lifecycle state:
 {"type":"simulation_status_request","exp_id":"exp"}
 ```
 
-The server replies with a `SimulationStatus` message, for example `{"type":"SimulationStatus","content":"PAUSED","exp_id":"exp"}`. This snapshot is independent of the status-bar subscription, so a client can unsubscribe from status-bar messages and still request the current state. A headless request needs `exp_id`; it is optional in GUI mode.
+The server replies with a `SimulationStatus` message which, unlike lifecycle notifications, echoes the request in
+`command` so that clients can match it with their request, for example
+`{"type":"SimulationStatus","content":"PAUSED","exp_id":"exp","command":{"type":"simulation_status_request","exp_id":"exp"}}`. The request works whatever the subscriptions of the
+requesting connection. Fields and errors are the same as for `simulation_status_subscribe`.
 
-The only request field is `exp_id` (required in headless mode and optional in GUI mode). Missing or inaccessible
-experiments return `MalformedRequest` or `UnableToExecuteRequest`, respectively.
+### `platform_status_subscribe` and `platform_status_unsubscribe`
+
+Enable or disable the forwarding of [status-bar messages](#status-bar-messages) without reloading the experiment:
+
+```json
+{"type":"platform_status_subscribe","exp_id":"exp"}
+{"type":"platform_status_unsubscribe","exp_id":"exp"}
+```
+
+A successful command returns `CommandExecutedSuccessfully` with `content` set to `{"platform_status":true}` or
+`{"platform_status":false}`. Only the connection that loaded the experiment can change this setting; other connections
+receive `UnableToExecuteRequest`. These commands do not affect local GUI status output nor lifecycle `SimulationStatus`
+notifications. The request field is `exp_id` (required in headless mode and optional in GUI mode).
+
+While a simulation is running, all subscription and request commands are synchronized with execution and processed at
+an experiment step boundary.
 
 ### Experiment lifecycle status (`SimulationStatus`)
 
 `SimulationStatus` reports the execution state of an experiment. It is a lifecycle notification, not text from the
 GAMA status bar. The server sends it in both GUI and headless modes when the experiment-state listener receives an
-update. The load process can temporarily defer these updates so the client receives the `load` response, including
+update, to the connection that loaded the experiment unless it set `status` to `false` or unsubscribed, and to every
+other connection subscribed with `simulation_status_subscribe`. The load process can temporarily defer these updates so the client receives the `load` response, including
 its `exp_id`, before the deferred lifecycle state.
 
 ```mermaid
@@ -698,14 +684,15 @@ The message has the experiment identifier in `exp_id` and the state name as a pl
 The pushed lifecycle values used by the server are `NOTREADY`, `RUNNING`, `PAUSED` and `NONE`. `NOTREADY` marks
 initialization or another controller operation that temporarily makes execution unavailable. When a controller is
 disposing, the server reports `NONE`, even if a late update would otherwise report `RUNNING` or `PAUSED`. Repeated
-updates with the same state for the same experiment and connection are suppressed. The `FINISHED` enum value is not
+updates with the same state for the same experiment are suppressed. The `FINISHED` enum value is not
 the server's run-completion event: when a stop condition is reached, the experiment pauses and the server sends a
 separate `SimulationEnded` event.
 
 `simulation_status_request` returns a snapshot using the same `SimulationStatus` message format. It derives that
 snapshot from the controller: `RUNNING`, `PAUSED` or `NONE`. It does not subscribe the client to future messages, and
 the snapshot does not include transient `NOTREADY` updates. A request requires the experiment's `exp_id` in headless
-mode; it is optional in GUI mode. The requesting connection must own the experiment.
+mode; it is optional in GUI mode. Any connection can send it (see `socket_id` above for headless experiments loaded by
+another connection).
 
 During `load`, lifecycle updates are deferred until after the command response. If several state updates happen while
 loading, the server keeps the latest one for delivery. Install a WebSocket message handler before sending `load` so
@@ -716,8 +703,8 @@ asynchronous message types are not necessarily deferred and can arrive before th
 
 Status-bar messages are separate from experiment lifecycle status. GAMA or model code can publish informational,
 error or neutral text in the local status bar. The WebSocket forwards these messages only when the experiment's
-status forwarding is enabled: `load.status` defaults to `false`, and `simulation_status_subscribe` or
-`simulation_status_unsubscribe` changes the setting for the owning connection. `console` is an independent option
+status-bar forwarding is enabled: `load.platform_status` defaults to `false`, and `platform_status_subscribe` or
+`platform_status_unsubscribe` changes the setting for the owning connection. `console` is an independent option
 that controls `SimulationOutput` and `SimulationDebug` messages.
 
 An example status-bar update wraps its JSON-text payload as a string in the outer message; clients that need the
@@ -731,7 +718,7 @@ Status errors use `SimulationStatusError` with a `message` field in that inner J
 forwarding affects only WebSocket delivery; it does not change local GAMA status output. The lifecycle
 `SimulationStatus` messages and the `SimulationEnded` completion event are not disabled by this setting.
 
-To enable status-bar messages for an already loaded experiment, send `simulation_status_subscribe` and wait for its
+To enable status-bar messages for an already loaded experiment, send `platform_status_subscribe` and wait for its
 successful response. While the experiment is running, the change is applied between simulation cycles. The
 acknowledgement reports the new subscription state; it does not replay earlier status-bar messages.
 
@@ -798,77 +785,4 @@ refused once the batch is complete; load a new experiment to run another batch.
 
 ## Complete example
 
-Save this model as `server_load.gaml` on the GAMA machine:
-
-```gaml
-model server_load
-
-global {
-    int var1 <- -100;
-    int completed <- 0;
-
-    init {
-        write "Initial value: " + var1;
-    }
-
-    reflex tick {
-        completed <- completed + 1;
-    }
-}
-
-experiment exp mode: gui autorun: false {
-    parameter "param" var: var1;
-}
-```
-
-Save the following client as `client.mjs`. It uses the built-in WebSocket client in Node.js 22 or later, so no packages are needed:
-
-```javascript
-const model = process.argv[2];
-if (!model) throw new Error("Usage: node client.mjs /absolute/path/to/server_load.gaml");
-
-const socket = new WebSocket("ws://localhost:1000");
-socket.addEventListener("error", event => {
-  console.error("WebSocket error", event);
-  process.exitCode = 1;
-});
-socket.addEventListener("message", event => {
-  const message = JSON.parse(event.data);
-  console.log(message);
-
-  if (message.command?.type === "load") {
-    if (message.type !== "CommandExecutedSuccessfully") {
-      process.exitCode = 1;
-      socket.close();
-      return;
-    }
-    socket.send(JSON.stringify({ type: "play", exp_id: message.content }));
-  } else if (message.type === "SimulationEnded") {
-    socket.close();
-  } else if (message.command && message.type !== "CommandExecutedSuccessfully") {
-    process.exitCode = 1;
-    socket.close();
-  }
-});
-socket.addEventListener("open", () => {
-  socket.send(JSON.stringify({
-    type: "load",
-    model,
-    experiment: "exp",
-    parameters: { var1: 42 },
-    until: "completed >= 10",
-    console: true,
-    status: false,
-    dialog: false,
-    runtime: true
-  }));
-});
-```
-
-Run it while the desktop GAMA server is enabled:
-
-```sh
-node client.mjs /absolute/path/to/server_load.gaml
-```
-
-The local GAMA console and the client's `SimulationOutput` message should show `Initial value: 42`, not `-100`. The parameter view should show `42`. After ten executions of `tick`, the client receives `SimulationEnded` and the GUI remains paused with `completed = 10`.
+See the [desktop server example](DesktopServer#complete-example) for a GAML model and Node.js client. When adapting the client to a headless server, pass the `exp_id` returned in the `load` response's `content` to `play` and other experiment commands.

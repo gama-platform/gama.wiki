@@ -532,3 +532,19 @@ my.plugin/
 Remove the `gama.models` contribution from `plugin.xml`, move the projects under the matching
 `models/<category>/` folder, and make sure `build.properties` includes `models/`. The GAMA project
 nature is now `gama.workspace.nature`; former nature ids are still recognised and migrated.
+
+## GAMA Server configuration API
+
+Lifecycle and status-bar forwarding are now separate settings (see
+[Migrating from 2025-06](Migrating-from-2025-06#interaction-packaging-and-clients)). In `gama.api.utils.server`:
+
+| Before | After |
+|---|---|
+| `IServerConfiguration.hasStatus()` | `hasPlatformStatus()` for status-bar messages; `hasSimulationStatus()` for lifecycle notifications to the loading connection |
+| Sending `SimulationStatus` to `getSocket()` | Send it to every connection returned by `simulationStatusRecipients()`, which also includes other subscribers |
+| `new GamaServerExperimentConfiguration(socket, expId, console, status, dialog, runtime)` | `new GamaServerExperimentConfiguration(socket, expId, console, simulationStatus, platformStatus, dialog, runtime)` |
+
+`GamaServerExperimentConfiguration` also provides `setSimulationStatusSubscription(socket, enabled)` and
+`setPlatformStatusEnabled(enabled)`; copies made with `withExpId(...)` share the subscribers.
+In `gama.headless`, `GamaServerExperimentJob` and `GamaServerExperimentController` now receive the
+`GamaServerExperimentConfiguration` from the `load` request instead of a socket and individual flags.

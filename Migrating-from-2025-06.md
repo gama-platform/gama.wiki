@@ -1959,8 +1959,17 @@ Fory is supplied by `gama.dependencies`; plugins must not embed a second copy.
   are compatible.
 - **Experiment files:** standalone experiments and library examples now use `.gaml`. `.experiment`
   files remain supported.
-- **Desktop server:** server mode defaults to off for new preferences. Enable **Network → Server
-  mode → Enable GAMA server mode** if clients need to connect.
+- **Desktop server:** server mode defaults to off for new preferences. Enable **Network → Server mode → Enable GAMA server mode** if clients need to connect. See the [desktop server setup guide](DesktopServer#enable-the-desktop-server).
+- **GAMA Server status options (breaking):** the `load` option `simulation_status` now controls lifecycle
+  `SimulationStatus` notifications and defaults to `true` (they were previously always sent). Status-bar
+  messages (`SimulationStatusInform`, `SimulationStatusError`, `SimulationStatusNeutral`) are now enabled
+  with `platform_status` (default `false`). The old `status` load option is accepted only as a deprecated
+  alias when `simulation_status` is unset. If you used `status` for the status bar, replace `"status": true`
+  with `"platform_status": true`, or remove `"status": false` to keep lifecycle notifications enabled.
+  Use `"simulation_status": false` to disable lifecycle notifications. Replace
+  `simulation_status_subscribe`/`simulation_status_unsubscribe` with
+  `platform_status_subscribe`/`platform_status_unsubscribe` only where they were used for status-bar forwarding.
+  The `simulation_status_*` commands now apply to lifecycle notifications and can be sent by any connection.
 - **Python client (`gama_client` 2.0):** `GamaBaseClient` is renamed `GamaAsyncClient`, whose
   fire-and-forget methods take an `_async` suffix. In `GamaSyncClient`, plain methods now block until the
   server answers; use the `_awaitable` variants inside `asyncio` code. Python ≥ 3.10 is required.

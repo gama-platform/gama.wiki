@@ -117,9 +117,9 @@ See the [example models in the library](https://github.com/gama-platform/gama/tr
 The headless server (`gama-server`) is more reliable and easier to integrate into external workflows:
 
 - **Command-queue management** - `pref_server_command_queue_size` (default 50) limits pending commands, preventing memory issues when many requests arrive quickly ([#1154](https://github.com/gama-platform/gama/pull/1154)).
-- **Simulation status** - clients can subscribe to experiment lifecycle updates and run-completion events, query the current state, and enable or disable status-bar message forwarding ([#1278](https://github.com/gama-platform/gama/pull/1278); [command details](HeadlessServer#simulation_status_subscribe)).
+- **Simulation status** - several clients can subscribe to or unsubscribe from experiment lifecycle updates, query the current state, and separately enable or disable status-bar message forwarding (`platform_status`) ([#1278](https://github.com/gama-platform/gama/pull/1278); [command details](HeadlessServer#simulation_status_subscribe)).
 - **Custom commands** - the `gama.server_command` extension point lets plugins register WebSocket commands ([#1129](https://github.com/gama-platform/gama/pull/1129)).
-- **Desktop server console** - view messages and connected clients, change the port, and start, stop or restart the server from the GUI. The desktop server is disabled by default.
+- **[Desktop server console](DesktopServer#desktop-server-console-and-controls)** - view messages and connected clients, change the port, and start, stop or restart the server from the GUI. The desktop server is disabled by default.
 - **Logging and resilience** - `pref_server_log` and `pref_server_log_directory` enable exchange logs; a reply is always sent even when a command crashes, and experiments are fully cleaned up on error ([#1154](https://github.com/gama-platform/gama/pull/1154)).
 
 See the [detailed server sections](#gama-server-full-exchange-logs) and the [HeadlessServer](HeadlessServer) page.
@@ -2160,7 +2160,7 @@ Toolbar controls start, stop and restart the desktop server, change its port, li
 search, pause, clear or export the displayed console. Console pause affects only output, not the
 server or experiment; stopping disconnects clients but leaves the experiment open. These are local
 desktop controls, not remote administration commands. See the
-[server console guide](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#desktop-server-console-and-controls)
+[server console guide](DesktopServer#desktop-server-console-and-controls)
 ([`48e7ddc61`](https://github.com/gama-platform/gama/commit/48e7ddc61)).
 
 #### GAMA Server: desktop server disabled by default
@@ -2355,7 +2355,7 @@ nonzero status when the simulation raises a runtime error. The CI checks these c
 
 #### GAMA Server: configurable GUI loading
 
-WebSocket `load` now honors `parameters`, `until`, `console`, `status`, `dialog` and `runtime` in desktop GUI mode, not only headless mode (#394). Parameter values are applied before `global init`. Forwarding options use the same defaults in both modes and do not suppress local GUI output. The loaded experiment retains its requesting socket even when another client connects. A GUI experiment pauses and sends `SimulationEnded` when its stop condition is reached; reload it before running again. See the [GUI loading guide and runnable client example](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md).
+WebSocket `load` now honors parameters, stop conditions, and message-forwarding options in desktop GUI mode, not only headless mode (#394). Parameter values are applied before `global init`. Forwarding options use the same defaults in both modes and do not suppress local GUI output. The loaded experiment retains its requesting socket even when another client connects. A GUI experiment pauses and sends `SimulationEnded` when its stop condition is reached; reload it before running again. See the [GUI loading guide and client example](DesktopServer#complete-example).
 
 #### GAMA Server: read and configure platform preferences
 
@@ -2396,10 +2396,17 @@ name and parameters (#1323). Clients can exclude abstract experiments and select
   simulations are recreated on reload
   ([`73be977dc`](https://github.com/gama-platform/gama/commit/73be977dc),
   [`0fa605fb1`](https://github.com/gama-platform/gama/commit/0fa605fb1), #484).
-- `simulation_status_subscribe`, `simulation_status_unsubscribe` and
-  `simulation_status_request` let the owning client change status-bar forwarding or query
-  lifecycle state without reloading. See the
-  [status command reference](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#runtime-status-subscription-and-status-requests)
+- **BREAKING:** lifecycle notifications (`SimulationStatus`) can now be turned off and followed by
+  several clients. The `load` option `simulation_status` defaults to `true` and takes precedence over its
+  deprecated alias `status`. The alias no longer controls status-bar messages
+  (`SimulationStatusInform`/`Error`/`Neutral`); use `platform_status` (default `false`) for those (#1290).
+- `simulation_status_subscribe` and `simulation_status_unsubscribe` subscribe or unsubscribe the
+  requesting connection to lifecycle notifications without reloading. Any connection can subscribe
+  (headless clients that did not load the experiment pass the owner's `socket_id`), so several
+  clients can follow the same experiment; `simulation_status_request` returns the current state to
+  any connection, echoing the request in `command` so that clients can match the reply. The new `platform_status_subscribe` and `platform_status_unsubscribe` toggle
+  status-bar forwarding for the loading connection. See the
+  [status command reference](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#lifecycle-status-subscription-and-status-requests)
   ([`5066560a1`](https://github.com/gama-platform/gama/commit/5066560a1), #15).
 
 #### GAMA Server client libraries (gama.clients)
@@ -2446,7 +2453,6 @@ Version 2.0.0 overhauls the API. It contains **breaking changes**:
 Both clients expose the commands described above. Several commands added to GAMA Server in this release are **not yet wrapped** by either client:
 
 - `get_preferences` and `set_preference`, which read and write platform preferences.
-- `simulation_status_subscribe`, `simulation_status_unsubscribe` and `simulation_status_request`, which handle runtime status notifications.
 - `server_log`, which turns exchange logging on or off.
 - The `evaluate` and `back` synonyms.
 
