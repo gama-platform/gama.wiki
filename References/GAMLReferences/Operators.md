@@ -1787,7 +1787,8 @@ int var3 <- abs (10); // var3 equals 10
 ### `accumulate`
 
 #### Possible uses: 
-* **`accumulate`** (`string`, `container`, `any expression`) --->  `list` 
+* `container` **`accumulate`** `any expression` --->  `list`
+* **`accumulate`** (`container` , `any expression`) --->  `list` 
 
 **Result:** returns a new flat list, in which each element is the evaluation of the right-hand operand. If this evaluation returns a list, the elements of this result are added directly to the list returned  
 
@@ -2454,7 +2455,8 @@ list var1 <- [1,2,3,1,2,3] all_indexes_of 4; // var1 equals []
 ### `all_match`
 
 #### Possible uses: 
-* **`all_match`** (`string`, `container`, `any expression`) --->  `bool` 
+* `container` **`all_match`** `any expression` --->  `bool`
+* **`all_match`** (`container` , `any expression`) --->  `bool` 
 
 **Result:** Returns true if all the elements of the left-hand operand make the right-hand operand evaluate to true. Returns true if the left-hand operand is empty. 'c all_match each.property' is strictly equivalent to '(c count each.property)  = length(c)' but faster in most cases (as it is a shortcircuited operator)  
 
@@ -3046,7 +3048,8 @@ list<unknown> var0 <- as_list(matrix([["el11","el21","el31"],["el12","el22","el3
 ### `as_map`
 
 #### Possible uses: 
-* **`as_map`** (`string`, `container`, `any expression`) --->  `map` 
+* `container` **`as_map`** `any expression` --->  `map`
+* **`as_map`** (`container` , `any expression`) --->  `map` 
 
 **Result:** produces a new map from the evaluation of the right-hand operand for each element of the left-hand operand  
 
@@ -4176,9 +4179,12 @@ geometry var2 <- [ag1, ag2, ag3] closest_to(self); // var2 equals return the clo
 ### `collect`
 
 #### Possible uses: 
-* **`collect`** (`string`, `matrix`, `any expression`) --->  `matrix`
-* **`collect`** (`string`, `field`, `any expression`) --->  `matrix`
-* **`collect`** (`string`, `any expression`, `any expression`) --->  `unknown` 
+* `matrix` **`collect`** `any expression` --->  `matrix`
+* **`collect`** (`matrix` , `any expression`) --->  `matrix`
+* `field` **`collect`** `any expression` --->  `matrix`
+* **`collect`** (`field` , `any expression`) --->  `matrix`
+* `any expression` **`collect`** `any expression` --->  `unknown`
+* **`collect`** (`any expression` , `any expression`) --->  `unknown` 
 
 **Result:** When applied to a matrix, collect returns a matrix of the same size, in which each element is the evaluation of the right-hand operand on the corresponding element in the left-hand operand
 
@@ -5005,9 +5011,10 @@ float var1 <- cos_rad(#pi); // var1 equals -1.0
 ### `count`
 
 #### Possible uses: 
+* `container` **`count`** `any expression` --->  `int`
+* **`count`** (`container` , `any expression`) --->  `int`
 * `string` **`count`** `string` --->  `int`
-* **`count`** (`string` , `string`) --->  `int`
-* **`count`** (`string`, `container`, `any expression`) --->  `int` 
+* **`count`** (`string` , `string`) --->  `int` 
 
 **Result:** returns an int, equal to the number of elements of the left-hand operand that make the right-hand operand evaluate to true.
 
@@ -7165,7 +7172,8 @@ string var0 <- first ('abce'); // var0 equals 'a'
 ### `first_with`
 
 #### Possible uses: 
-* **`first_with`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`first_with`** `any expression` --->  `unknown`
+* **`first_with`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the first element of the left-hand operand that makes the right-hand operand evaluate to true.  
 
@@ -7380,7 +7388,8 @@ string var0 <- format("Hello %s", ["world"]); // var0 equals "Hello world"
 ### `frequency_of`
 
 #### Possible uses: 
-* **`frequency_of`** (`string`, `container`, `any expression`) --->  `map` 
+* `container` **`frequency_of`** `any expression` --->  `map`
+* **`frequency_of`** (`container` , `any expression`) --->  `map` 
 
 **Result:** Returns a map with keys equal to the application of the right-hand argument (like collect) and values equal to the frequency of this key (i.e. how many times it has been obtained)
 
@@ -9249,7 +9258,8 @@ file f <- grid_file("file.tif",my_field); save f;
 ### `group_by`
 
 #### Possible uses: 
-* **`group_by`** (`string`, `container`, `any expression`) --->  `map` 
+* `container` **`group_by`** `any expression` --->  `map`
+* **`group_by`** (`container` , `any expression`) --->  `map` 
 
 **Result:** Returns a map, where the keys take the possible values of the right-hand operand and the map values are the list of elements of the left-hand operand associated to the key value  
 
@@ -10074,7 +10084,8 @@ string var0 <- "my" + indented_by("text", 1); // var0 equals "my	text"
 ### `index_by`
 
 #### Possible uses: 
-* **`index_by`** (`string`, `container`, `any expression`) --->  `map` 
+* `container` **`index_by`** `any expression` --->  `map`
+* **`index_by`** (`container` , `any expression`) --->  `map` 
 
 **Result:** produces a new map from the evaluation of the right-hand operand for each element of the left-hand operand
 
@@ -11462,7 +11473,8 @@ int var4 <- "abcabcabc" last_index_of "ca"; // var4 equals 5
 ### `last_with`
 
 #### Possible uses: 
-* **`last_with`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`last_with`** `any expression` --->  `unknown`
+* **`last_with`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the last element of the left-hand operand that makes the right-hand operand evaluate to true.  
 
@@ -11722,7 +11734,8 @@ geometry var0 <- link (geom1,geom2); // var0 equals a link geometry between geom
 ### `list_with`
 
 #### Possible uses: 
-* **`list_with`** (`string`, `int`, `any expression`) --->  `list` 
+* `int` **`list_with`** `any expression` --->  `list`
+* **`list_with`** (`int` , `any expression`) --->  `list` 
 
 **Result:** creates a list with a size provided by the first operand, and filled with the evaluation of the second operand. As with any iterator, the value of the current index can be retrieved with `each` or explicitly set using the `(x: ...` syntax  
 
@@ -12053,7 +12066,8 @@ graph var0 <- main_connected_component(my_graph); // var0 equals the sub-graph c
 ### `map_with`
 
 #### Possible uses: 
-* **`map_with`** (`string`, `int`, `any expression`) --->  `map` 
+* `int` **`map_with`** `any expression` --->  `map`
+* **`map_with`** (`int` , `any expression`) --->  `map` 
 
 **Result:** creates a map with a size provided by the first operand, and filled with the keys and values computed by the second pair operand. As any iterator, the second operand can make use of the index (obtained with each or explicitly set using the `(x: ...`  syntax)  
 
@@ -12113,7 +12127,8 @@ geometry var1 <- perception_geom masked_by obstacle_list; // var1 equals the geo
 ### `matrix_with`
 
 #### Possible uses: 
-* **`matrix_with`** (`string`, `point`, `any expression`) --->  `matrix` 
+* `point` **`matrix_with`** `any expression` --->  `matrix`
+* **`matrix_with`** (`point` , `any expression`) --->  `matrix` 
 
 **Result:** Creates a matrix with dimensions (columns, rows) supplied by the first operand. The second operand is evaluated for each element, and each is the zero-based coordinate point (column, row), not a cell agent. A named iterator is also supported: {2, 2} matrix_with (p: p.x + p.y).  
 
@@ -12205,7 +12220,8 @@ max_flow_between(my_graph, vertice1, vertice2)
 ### `max_of`
 
 #### Possible uses: 
-* **`max_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`max_of`** `any expression` --->  `unknown`
+* **`max_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the maximum value of the right-hand expression evaluated on each of the elements of the left-hand operand  
 
@@ -12318,7 +12334,8 @@ float var0 <- mean_deviation ([4.5, 3.5, 5.5, 7.0]); // var0 equals 1.125
 ### `mean_of`
 
 #### Possible uses: 
-* **`mean_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`mean_of`** `any expression` --->  `unknown`
+* **`mean_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the mean of the right-hand expression evaluated on each of the elements of the left-hand operand  
 
@@ -12472,7 +12489,8 @@ int var3 <- min(3, 5); // var3 equals 3
 ### `min_of`
 
 #### Possible uses: 
-* **`min_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`min_of`** `any expression` --->  `unknown`
+* **`min_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the minimum value of the right-hand expression evaluated on each of the elements of the left-hand operand  
 
@@ -13150,7 +13168,8 @@ new_social_link(agentA,0.0,-0.1,0.2,0.1)
 ### `none_matches`
 
 #### Possible uses: 
-* **`none_matches`** (`string`, `container`, `any expression`) --->  `bool` 
+* `container` **`none_matches`** `any expression` --->  `bool`
+* **`none_matches`** (`container` , `any expression`) --->  `bool` 
 
 **Result:** Returns true if none of the elements of the left-hand operand make the right-hand operand evaluate to true. 'c none_matches each.property' is strictly equivalent to '(c count each.property) = 0'  
 
@@ -13443,7 +13462,8 @@ list var1 <- [test(0),test(1),node(1),node(2)] of_species test; // var1 equals [
 ### `one_matches`
 
 #### Possible uses: 
-* **`one_matches`** (`string`, `container`, `any expression`) --->  `bool` 
+* `container` **`one_matches`** `any expression` --->  `bool`
+* **`one_matches`** (`container` , `any expression`) --->  `bool` 
 
 **Result:** Returns true if at least one of the elements of the left-hand operand make the right-hand operand evaluate to true.  Returns false if the left-hand operand is empty. 'c one_matches each.property' is strictly equivalent to '(c count each.property) > 0' but faster in most cases (as it is a shortcircuited operator)  
 
@@ -14546,7 +14566,8 @@ Creates a string representing the dataframe in a human readable format. The maxi
 ### `product_of`
 
 #### Possible uses: 
-* **`product_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`product_of`** `any expression` --->  `unknown`
+* **`product_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the product of the right-hand expression evaluated on each of the elements of the left-hand operand  
 
@@ -14888,8 +14909,9 @@ geometry var2 <- rectangle({0.0,0.0}, {10.0,10.0}); // var2 equals a geometry as
 ### `reduce`
 
 #### Possible uses: 
-* **`reduce`** (`string`, `container<unknown,unknown>`, `any expression`) --->  `unknown`
-* **`reduce`** (`string`, `container<unknown,unknown>`, `unknown`, `any expression`) --->  `unknown` 
+* `container<unknown,unknown>` **`reduce`** `any expression` --->  `unknown`
+* **`reduce`** (`container<unknown,unknown>` , `any expression`) --->  `unknown`
+* **`reduce`** (`container<unknown,unknown>`, `unknown`, `any expression`) --->  `unknown` 
 
 **Result:** Reduces a container sequentially in iteration order. In the body, @ is the accumulated value and each is the current element.
 
@@ -15854,8 +15876,9 @@ geometry var0 <- shape scaled_to {10,10}; // var0 equals a geometry correspondin
 ### `scan`
 
 #### Possible uses: 
-* **`scan`** (`string`, `container<unknown,unknown>`, `any expression`) --->  `list<unknown>`
-* **`scan`** (`string`, `container<unknown,unknown>`, `any expression`, `any expression`) --->  `list<unknown>` 
+* `container<unknown,unknown>` **`scan`** `any expression` --->  `list<unknown>`
+* **`scan`** (`container<unknown,unknown>` , `any expression`) --->  `list<unknown>`
+* **`scan`** (`container<unknown,unknown>`, `any expression`, `any expression`) --->  `list<unknown>` 
 
 **Result:** Returns a list of the successive accumulated values, evaluated sequentially in container iteration order. In the body, @ is the accumulated value and each is the current element.
 
@@ -16589,7 +16612,8 @@ Takes a snapshot of the display whose name is passed in parameter and returns th
 ### `sort_by`
 
 #### Possible uses: 
-* **`sort_by`** (`string`, `container`, `any expression`) --->  `list` 
+* `container` **`sort_by`** `any expression` --->  `list`
+* **`sort_by`** (`container` , `any expression`) --->  `list` 
 
 **Result:** Returns a list, containing the elements of the left-hand operand sorted in ascending order by the value of the right-hand operand when it is evaluated on them.  
 
@@ -17416,7 +17440,8 @@ unknown var1 <- sum([{1.0,3.0},{3.0,5.0},{9.0,1.0},{7.0,8.0}]); // var1 equals {
 ### `sum_of`
 
 #### Possible uses: 
-* **`sum_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`sum_of`** `any expression` --->  `unknown`
+* **`sum_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** the sum of the right-hand expression evaluated on each of the elements of the left-hand operand  
 
@@ -18610,7 +18635,8 @@ int var2 <- int(variance(4,16,84)); // var2 equals 5
 ### `variance_of`
 
 #### Possible uses: 
-* **`variance_of`** (`string`, `container`, `any expression`) --->  `float` 
+* `container` **`variance_of`** `any expression` --->  `float`
+* **`variance_of`** (`container` , `any expression`) --->  `float` 
 
 **Result:** the variance of the right-hand expression evaluated on each of the elements of the left-hand operand  
 
@@ -18857,9 +18883,12 @@ int var0 <- weighted_means_DM([[1.0, 7.0],[4.0,2.0],[3.0, 3.0]], [["name"::"util
 ### `where`
 
 #### Possible uses: 
-* **`where`** (`string`, `container`, `any expression`) --->  `list`
-* **`where`** (`string`, `list`, `any expression`) --->  `list`
-* **`where`** (`string`, `species`, `any expression`) --->  `list` 
+* `container` **`where`** `any expression` --->  `list`
+* **`where`** (`container` , `any expression`) --->  `list`
+* `list` **`where`** `any expression` --->  `list`
+* **`where`** (`list` , `any expression`) --->  `list`
+* `species` **`where`** `any expression` --->  `list`
+* **`where`** (`species` , `any expression`) --->  `list` 
 
 **Result:** a list containing all the elements of the left-hand operand that make the right-hand operand evaluate to true.  
 
@@ -19124,7 +19153,8 @@ social_link with_liking 0.4
 ### `with_max_of`
 
 #### Possible uses: 
-* **`with_max_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`with_max_of`** `any expression` --->  `unknown`
+* **`with_max_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** one of elements of the left-hand operand that maximizes the value of the right-hand operand  
 
@@ -19153,7 +19183,8 @@ unknown var4 <- [1::2, 3::4, 5::6] with_max_of (each); // var4 equals 6
 ### `with_min_of`
 
 #### Possible uses: 
-* **`with_min_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+* `container` **`with_min_of`** `any expression` --->  `unknown`
+* **`with_min_of`** (`container` , `any expression`) --->  `unknown` 
 
 **Result:** one of elements of the left-hand operand that minimizes the value of the right-hand operand  
 

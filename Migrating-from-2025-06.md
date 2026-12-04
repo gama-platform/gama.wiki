@@ -38,6 +38,7 @@ The [Changelog](Changelog) lists every change, including additions that require 
 | Built-in action arguments check container content/key types | Declare spatial networks as `graph<geometry, geometry>` rather than bare `graph`; review list/map argument types too |
 | Explicit output owners and persistent presentation locals | Keep model/controller state as attributes; move output-only styling into `output` instead of relying on implicit experiment lookup |
 | Explicit experiment/simulation contexts | Select a simulation before accessing its populations; review command owners and batch facet name resolution |
+| Global variables in batch experiment `init` | Use a parameter with `init:` and `explore: false` for a fixed starting value; no simulation is automatically created before batch `init` |
 | Explicit `action` signatures use parentheses; `arg` and `set ... value:` removed | `action move(float d <- 1.0) { ... }`, `n <- 5;` |
 | [`type:` selector facets deprecated](#replacing-type-facets) | `mode:`, `renderer:`, `kind:` or `device:`, depending on the statement |
 | Simulation `pause` / `resume` deprecated, `paused` read-only | `ask experiment { do pause(); }`, `experiment.is_paused` |
@@ -428,7 +429,7 @@ owner (`simulation` or `experiment`), and crossing the boundary requires explici
 
 | Construct inside `experiment` | Default context (`self`) | How to switch or qualify |
 |---|---|---|
-| `experiment` attributes (`init:`, `->`, `update:`), `init`, `reflex` | `experiment` | Use `simulation.attr`, `ask simulation { ... }`, or `ask simulations { ... }` |
+| `experiment` attributes (`init:`, `->`, `update:`), `init`, `reflex` | `experiment` | Use `simulation.attr`, `ask simulation { ... }`, or `ask simulations { ... }` when a simulation exists; batch `init` runs before automatic simulation creation |
 | `action` declared in `experiment` | `experiment` (unless `actions_context: simulation` is set on the experiment) | Add `actions_context: simulation` to the `experiment` header, or use `ask simulation` inside the action |
 | `parameter` | `simulation` (`of: simulation`) | Add `of: experiment` when `var:` targets an `experiment` attribute; inside `on_change:` / `{ ... }`, qualify experiment members with `experiment.` |
 | `user_command` | `simulation` (`of: simulation`) | Add `of: experiment` when the command targets the experiment or iterates over `simulations` |
@@ -620,7 +621,9 @@ Code directly inside an `experiment` (`init`, `reflex`, or attribute initializer
 homonymous built-in attributes such as `step` or `seed`.
 
 **Rule:** Prefix simulation globals with `simulation.` (or wrap multiple statements in
-`ask simulation { ... }`).
+`ask simulation { ... }`) **only when a simulation exists**. In particular, batch experiment
+`init` runs before exploration automatically creates simulations. A direct reference to
+`simulation` in that block now produces a warning; qualification alone does not fix it.
 
 *Example — `Flappy Bird.gaml` (reading `step` in an experiment attribute initializer):*
 ```gaml
@@ -644,7 +647,7 @@ experiment batch_abstract mode: batch virtual: true until: (time > end_cycle) {
 
 // After
 experiment batch_abstract mode: batch virtual: true until: (time > end_cycle) {
-    init { simulation.is_batch <- true; }
+    parameter "Batch mode" var: is_batch init: true explore: false;
 }
 
 // Before (TCP Teleportation.gaml)
@@ -671,6 +674,19 @@ experiment start {
     }
 }
 ```
+
+For an ordinary global attribute, the parameter supplies the starting value to each simulation
+before its `global init` runs. `explore: false` is important for booleans: without it, boolean
+parameters are automatically explored. For other types, omitting `explore:` retains the
+existing inference based on `among:` or both `min:` and `max:`. `explore: true` explicitly
+requests exploration and requires one of those domains for non-boolean parameters. The facet
+must be a constant boolean. Explicit exploration plans using `with:` or `from:` can still
+override this starting value.
+
+This replaces a fixed initialization value, not arbitrary behavior executed by the experiment.
+If the original `init` performs per-simulation setup or depends on simulation state, move the
+appropriate logic to `global init` or another per-simulation behavior and review its timing.
+Do not automatically convert experiment-level side effects or assume `simulation` is available.
 
 ---
 

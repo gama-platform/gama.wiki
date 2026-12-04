@@ -383,7 +383,8 @@ Allows to create a wrapper (of type list) that wraps a list of objects and indic
 ### `none_matches`
 
 #### Possible uses: 
-  * **`none_matches`** (`string`, `container`, `any expression`) --->  `bool` 
+  * `container` **`none_matches`** `any expression` --->  `bool`
+  * **`none_matches`** (`container` , `any expression`) --->  `bool` 
 
 #### Result:
 Returns true if none of the elements of the left-hand operand make the right-hand operand evaluate to true. 'c none_matches each.property' is strictly equivalent to '(c count each.property) = 0'  
@@ -704,7 +705,8 @@ list var1 <- [test(0),test(1),node(1),node(2)] of_species test; // var1 equals [
 ### `one_matches`
 
 #### Possible uses: 
-  * **`one_matches`** (`string`, `container`, `any expression`) --->  `bool` 
+  * `container` **`one_matches`** `any expression` --->  `bool`
+  * **`one_matches`** (`container` , `any expression`) --->  `bool` 
 
 #### Result:
 Returns true if at least one of the elements of the left-hand operand make the right-hand operand evaluate to true.  Returns false if the left-hand operand is empty. 'c one_matches each.property' is strictly equivalent to '(c count each.property) > 0' but faster in most cases (as it is a shortcircuited operator)  
@@ -1912,7 +1914,8 @@ Creates a string representing the dataframe in a human readable format. The maxi
 ### `product_of`
 
 #### Possible uses: 
-  * **`product_of`** (`string`, `container`, `any expression`) --->  `unknown` 
+  * `container` **`product_of`** `any expression` --->  `unknown`
+  * **`product_of`** (`container` , `any expression`) --->  `unknown` 
 
 #### Result:
 the product of the right-hand expression evaluated on each of the elements of the left-hand operand  
@@ -2283,8 +2286,9 @@ geometry var2 <- rectangle({0.0,0.0}, {10.0,10.0}); // var2 equals a geometry as
 ### `reduce`
 
 #### Possible uses: 
-  * **`reduce`** (`string`, `container<unknown,unknown>`, `any expression`) --->  `unknown`
-  * **`reduce`** (`string`, `container<unknown,unknown>`, `unknown`, `any expression`) --->  `unknown` 
+  * `container<unknown,unknown>` **`reduce`** `any expression` --->  `unknown`
+  * **`reduce`** (`container<unknown,unknown>` , `any expression`) --->  `unknown`
+  * **`reduce`** (`container<unknown,unknown>`, `unknown`, `any expression`) --->  `unknown` 
 
 #### Result:
 Reduces a container sequentially in iteration order. In the body, @ is the accumulated value and each is the current element.

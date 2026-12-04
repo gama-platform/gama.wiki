@@ -3156,6 +3156,7 @@ overlay position: {0, 0.9} size: {#display_width, 0.1} { ... } // band covering 
 * `colors` (list): The colors of the control in the UI. An empty list has no effects. Only used for sliders and switches so far. For sliders, 3 colors will allow to specify the color of the left section, the thumb and the right section (in this order); 2 colors will define the left and right sections only (thumb will be dark green); 1 color will define the left section and the thumb. For switches, 2 colors will define the background for respectively the left 'true' and right 'false' sections. 1 color will define both backgrounds
 * `disables` (list): a list of global variables whose parameter editors will be disabled when this parameter value is set to true or to a value that casts to true (they are otherwise enabled)
 * `enables` (list): a list of global variables whose parameter editors will be enabled when this parameter value is set to true or to a value that casts to true (they are otherwise disabled)
+* `explore` (bool): Whether this parameter is included in batch exploration. By default, the current inference is preserved: booleans and parameters with among:, or both min: and max:, are explored.
 * `extensions` (list): Makes only sense for file parameters. A list of file extensions (like 'gaml', 'shp', etc.) that restricts the choice offered to the users to certain file types (folders not concerned). Default is empty, effectively accepting all files
 * `in_workspace` (bool): Makes only sense for file parameters. Whether the file selector will be restricted to the workspace or not
 * `init` (any type): the init value
@@ -3173,7 +3174,7 @@ overlay position: {0, 0.9} size: {#display_width, 0.1} { ... } // band covering 
  	
 #### Definition
 
-The parameter statement specifies which global or experiment attributes can change between batch simulations or through the GUI. of: simulation (the default) selects the model context; of: experiment selects the experiment context, including for names shared by both owners such as seed. Before a simulation is selected, expressions use configured parameter values and the initial values of other globals, never values borrowed from a running simulation; self and world are unavailable in that configuration context. Dynamic bounds and display facets use the selected simulation when explicitly evaluated in its scope. Experiment-owned parameters retain their experiment context.
+The parameter statement specifies which global or experiment attributes can change between batch simulations or through the GUI. In batch experiments, explore: true or explore: false explicitly includes or excludes a parameter from automatic exploration; without it, the existing behavior is preserved. explore: true requires a value domain (among:, or both min: and max:) except for booleans. A fixed parameter can set a global variable's initial value with init:. This facet does not restrict values supplied by explicit with: or from: exploration plans. For example: `parameter "Initial value" var: count init: 10 explore: false;`. of: simulation (the default) selects the model context; of: experiment selects the experiment context, including for names shared by both owners such as seed. Before a simulation is selected, expressions use configured parameter values and the initial values of other globals, never values borrowed from a running simulation; self and world are unavailable in that configuration context. Dynamic bounds and display facets use the selected simulation when explicitly evaluated in its scope. Experiment-owned parameters retain their experiment context.
 
 #### Usages
 
@@ -3188,7 +3189,8 @@ experiment MyExperiment mode: gui category: cat { parameter title var: global_va
 
 ``` 
 parameter 'Value of toto:' var: toto among: [1, 3, 7, 15, 100];  
-parameter 'Value of titi:' var: titi min: 1 max: 100 step: 2; 
+parameter 'Value of titi:' var: titi min: 1 max: 100 step: 2;  
+parameter 'Initial value' var: flag init: true explore: false;
 ```
 
 

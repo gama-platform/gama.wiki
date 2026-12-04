@@ -1206,6 +1206,16 @@ of `false` should use `group_parameter_sets: false` to preserve their evaluation
 
 #### Simulation lifecycle, scheduling and batch execution
 
+- Batch parameters support a constant `explore: false` to exclude an attribute from automatic
+  exploration while using its `init:` value for each simulation. This also fixes a boolean value
+  without an `among:` list. `explore: true` explicitly requests exploration and requires `among:`
+  or both `min:` and `max:`, except for booleans. Omitting the facet preserves existing inference.
+  Explicit `method exploration with:` and `from:` plans can still override the initial value.
+- **Migration:** experiment code can no longer access model globals implicitly. In a batch
+  experiment's `init`, qualifying them with `simulation.` is not a general replacement: the
+  first simulation is not automatically created until exploration, and direct references now
+  produce a warning. Use a fixed parameter for initial values, or move per-simulation setup into
+  `global init` as appropriate. See [batch initialization migration](Migrating-from-2025-06#case-1-reading-or-initializing-simulation-globals-from-experiment-init-reflexes-attributes) (#1350).
 - Batch experiments resolve a default exploration when no method is declared. Default float
   sweeps include the minimum and booleans can be explored without artificial bounds.
   Exploration plans accept variable references for outputs and explicit parameter sets

@@ -1541,7 +1541,8 @@ int var3 <- abs (10); // var3 equals 10
 ### `accumulate`
 
 #### Possible uses: 
-  * **`accumulate`** (`string`, `container`, `any expression`) --->  `list` 
+  * `container` **`accumulate`** `any expression` --->  `list`
+  * **`accumulate`** (`container` , `any expression`) --->  `list` 
 
 #### Result:
 returns a new flat list, in which each element is the evaluation of the right-hand operand. If this evaluation returns a list, the elements of this result are added directly to the list returned  
@@ -2277,7 +2278,8 @@ list var1 <- [1,2,3,1,2,3] all_indexes_of 4; // var1 equals []
 ### `all_match`
 
 #### Possible uses: 
-  * **`all_match`** (`string`, `container`, `any expression`) --->  `bool` 
+  * `container` **`all_match`** `any expression` --->  `bool`
+  * **`all_match`** (`container` , `any expression`) --->  `bool` 
 
 #### Result:
 Returns true if all the elements of the left-hand operand make the right-hand operand evaluate to true. Returns true if the left-hand operand is empty. 'c all_match each.property' is strictly equivalent to '(c count each.property)  = length(c)' but faster in most cases (as it is a shortcircuited operator)  
@@ -2927,7 +2929,8 @@ list<unknown> var0 <- as_list(matrix([["el11","el21","el31"],["el12","el22","el3
 ### `as_map`
 
 #### Possible uses: 
-  * **`as_map`** (`string`, `container`, `any expression`) --->  `map` 
+  * `container` **`as_map`** `any expression` --->  `map`
+  * **`as_map`** (`container` , `any expression`) --->  `map` 
 
 #### Result:
 produces a new map from the evaluation of the right-hand operand for each element of the left-hand operand  
