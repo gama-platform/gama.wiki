@@ -13551,21 +13551,25 @@ Return a string containing the Report of the morris analysis for the correspondi
 the product of all the elements of the operand  
 
 #### Comment:
-the mul operator behavior depends on the nature of the operand
+The container's element type must be compatible with int, float or point. Convert other element types explicitly before calling mul or product.
 
 #### Special cases:     
   * if it is a list of points: mul returns the product of all points as a point (each coordinate is the product of the corresponding coordinate of each element)    
-  * if it is a list of other types: mul transforms all elements into integer and multiplies them    
   * if it is a map, mul returns the product of the value of all elements    
   * if it is a file, mul returns the product of the content of the file (that is also a container)    
   * if it is a graph, mul returns the product of the list of the elements of the graph (that can be the list of edges or vertexes depending on the graph)    
-  * if it is a matrix of int, float or object, mul returns the product of all the numerical elements (thus all elements for integer and float matrices)    
-  * if it is a matrix of geometry, mul returns the product of the list of the geometries    
-  * if it is a matrix of other types: mul transforms all elements into float and multiplies them    
+  * if it is a matrix of int or float, mul returns the product of all entries    
   * if it is a list of int or float: mul returns the product of all the elements 
   
 ``` 
 unknown var0 <- mul ([100, 23.2, 34.5]); // var0 equals 80040.0
+``` 
+
+    
+  * To multiply the integer conversions of pairs, cast each pair explicitly. A pair casts to its length (2), not to its key or value. 
+  
+``` 
+unknown var1 <- product([1::2, 3::4].pairs collect int(each)); // var1 equals 4.0
 ``` 
 
     
@@ -16097,6 +16101,32 @@ string var0 <- replace('to be or not to be,that is the question','to', 'do'); //
 
 
 
+### `replace_column`
+
+#### Possible uses: 
+  * **`replace_column`** (`matrix`, `int`, `list`) --->  `matrix` 
+
+#### Result:
+Returns a copy of the matrix given as first operand in which the column at the index given as second operand is replaced by the elements of the list given as third operand. The original matrix is left unchanged. Values are converted to the type of the elements of the matrix.
+
+#### Special cases:     
+  * If the index is out of bounds or the length of the list is not equal to the number of rows of the matrix, raises an error
+
+#### Examples: 
+``` 
+matrix var0 <- replace_column(matrix([[1, 2, 3], [4, 5, 6]]), 0, [7, 8, 9]); // var0 equals matrix([[7, 8, 9], [4, 5, 6]])
+```
+      
+
+
+**See also:** [column_at](OperatorsBC#column_at), [replace_row](OperatorsNR#replace_row), [columns_list](OperatorsBC#columns_list), 
+    	
+----
+
+
+
+
+
 ### `replace_first`
 
 #### Possible uses: 
@@ -16133,6 +16163,32 @@ string var0 <- replace_regex("colour, color", "colou?r", "col"); // var0 equals 
 
 
 **See also:** [replace](OperatorsNR#replace), [regex_matches](OperatorsNR#regex_matches), 
+    	
+----
+
+
+
+
+
+### `replace_row`
+
+#### Possible uses: 
+  * **`replace_row`** (`matrix`, `int`, `list`) --->  `matrix` 
+
+#### Result:
+Returns a copy of the matrix given as first operand in which the row at the index given as second operand is replaced by the elements of the list given as third operand. The original matrix is left unchanged. Values are converted to the type of the elements of the matrix.
+
+#### Special cases:     
+  * If the index is out of bounds or the length of the list is not equal to the number of columns of the matrix, raises an error
+
+#### Examples: 
+``` 
+matrix var0 <- replace_row(matrix([[1, 2, 3], [4, 5, 6]]), 1, [10, 20]); // var0 equals matrix([[1, 10, 3], [4, 20, 6]])
+```
+      
+
+
+**See also:** [row_at](OperatorsNR#row_at), [replace_column](OperatorsNR#replace_column), [rows_list](OperatorsNR#rows_list), 
     	
 ----
 

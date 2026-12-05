@@ -3368,21 +3368,25 @@ Return a string containing the Report of the morris analysis for the correspondi
 the product of all the elements of the operand  
 
 #### Comment:
-the mul operator behavior depends on the nature of the operand
+The container's element type must be compatible with int, float or point. Convert other element types explicitly before calling mul or product.
 
 #### Special cases:     
   * if it is a list of points: mul returns the product of all points as a point (each coordinate is the product of the corresponding coordinate of each element)    
-  * if it is a list of other types: mul transforms all elements into integer and multiplies them    
   * if it is a map, mul returns the product of the value of all elements    
   * if it is a file, mul returns the product of the content of the file (that is also a container)    
   * if it is a graph, mul returns the product of the list of the elements of the graph (that can be the list of edges or vertexes depending on the graph)    
-  * if it is a matrix of int, float or object, mul returns the product of all the numerical elements (thus all elements for integer and float matrices)    
-  * if it is a matrix of geometry, mul returns the product of the list of the geometries    
-  * if it is a matrix of other types: mul transforms all elements into float and multiplies them    
+  * if it is a matrix of int or float, mul returns the product of all entries    
   * if it is a list of int or float: mul returns the product of all the elements 
   
 ``` 
 unknown var0 <- mul ([100, 23.2, 34.5]); // var0 equals 80040.0
+``` 
+
+    
+  * To multiply the integer conversions of pairs, cast each pair explicitly. A pair casts to its length (2), not to its key or value. 
+  
+``` 
+unknown var1 <- product([1::2, 3::4].pairs collect int(each)); // var1 equals 4.0
 ``` 
 
     

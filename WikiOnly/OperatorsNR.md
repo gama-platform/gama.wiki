@@ -2513,6 +2513,32 @@ string var0 <- replace('to be or not to be,that is the question','to', 'do'); //
 
 
 
+### `replace_column`
+
+#### Possible uses: 
+  * **`replace_column`** (`matrix`, `int`, `list`) --->  `matrix` 
+
+#### Result:
+Returns a copy of the matrix given as first operand in which the column at the index given as second operand is replaced by the elements of the list given as third operand. The original matrix is left unchanged. Values are converted to the type of the elements of the matrix.
+
+#### Special cases:     
+  * If the index is out of bounds or the length of the list is not equal to the number of rows of the matrix, raises an error
+
+#### Examples: 
+``` 
+matrix var0 <- replace_column(matrix([[1, 2, 3], [4, 5, 6]]), 0, [7, 8, 9]); // var0 equals matrix([[7, 8, 9], [4, 5, 6]])
+```
+      
+
+
+**See also:** [column_at](OperatorsBC#column_at), [replace_row](OperatorsNR#replace_row), [columns_list](OperatorsBC#columns_list), 
+    	
+----
+
+
+
+
+
 ### `replace_first`
 
 #### Possible uses: 
@@ -2549,6 +2575,32 @@ string var0 <- replace_regex("colour, color", "colou?r", "col"); // var0 equals 
 
 
 **See also:** [replace](OperatorsNR#replace), [regex_matches](OperatorsNR#regex_matches), 
+    	
+----
+
+
+
+
+
+### `replace_row`
+
+#### Possible uses: 
+  * **`replace_row`** (`matrix`, `int`, `list`) --->  `matrix` 
+
+#### Result:
+Returns a copy of the matrix given as first operand in which the row at the index given as second operand is replaced by the elements of the list given as third operand. The original matrix is left unchanged. Values are converted to the type of the elements of the matrix.
+
+#### Special cases:     
+  * If the index is out of bounds or the length of the list is not equal to the number of columns of the matrix, raises an error
+
+#### Examples: 
+``` 
+matrix var0 <- replace_row(matrix([[1, 2, 3], [4, 5, 6]]), 1, [10, 20]); // var0 equals matrix([[1, 10, 3], [4, 20, 6]])
+```
+      
+
+
+**See also:** [row_at](OperatorsNR#row_at), [replace_column](OperatorsNR#replace_column), [rows_list](OperatorsNR#rows_list), 
     	
 ----
 
