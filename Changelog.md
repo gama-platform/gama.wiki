@@ -1093,7 +1093,7 @@ The graphical modelling plugin ([gama-platform-plugins/gama.graphical.modeling](
 #### Experimental plugins (gama.experimental)
 
 - **Repository migration.** The `gama.experimental` repository is now archived as a legacy source. Plugins for GAMA 2026 are maintained in the [gama-platform-plugins](https://github.com/gama-platform-plugins/) organization.
-- **New flooding plugin (`gama.experimental.feature.flooding`).** A new `SpreadingSkill` simulates water spreading over a terrain. It supports rain functions, the construction and removal of dykes, and file-path parameters, and its spreading algorithm has been optimized. It includes a *Spreading Example* model based on Hanoi water polygons.
+- **Flooding skill (`SpreadingSkill`; plugin `gama.experimental.feature.flooding`).** The new skill simulates water spreading over a terrain. It supports rain functions, the construction and removal of dykes, and file-path parameters, and its spreading algorithm has been optimized. It includes a *Spreading Example* model based on Hanoi water polygons.
 - **Argumentation plugin.** The plugin now has its own feature and can be installed from GAMA's extension installer. Its JDK configuration and p2 metadata were also fixed.
 - **MCP / LLM plugin (`gama.experimental.mcp`).** The `LLMSkill` gains skill variables, and its action argument names are fixed. Tools can now be defined from a JSON string. The example models (LLM conversation, RAG, tools, MCP services, population synthesis) were updated to match.
 - **MPI plugin.** The plugin was updated for the new GAMA release. It is built again and comes with new example models (`send_recv`, `mpi_scatter`, `rank_size`) and `startHeadless` / `startMpiModel` launch scripts.
