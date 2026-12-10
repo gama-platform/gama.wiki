@@ -541,6 +541,13 @@ Editor templates and accumulator hover documentation accompany dedicated
   infinities of the same sign as equal
   ([`6ca485193`](https://github.com/gama-platform/gama/commit/6ca485193), #1109;
   [`92079fccf`](https://github.com/gama-platform/gama/commit/92079fccf)).
+- Numeric `loop from: ... to: ... step: ...` now executes zero iterations when an explicit
+  nonzero step points away from the destination, for both ints and floats (#1361). Integer
+  counters no longer wrap around at integer limits. Bounds remain inclusive; an omitted step
+  still chooses +1 or -1 automatically. Equal bounds execute once, including with a zero step;
+  otherwise, a zero step repeats the initial value until interrupted. Bounds and step are
+  evaluated once at loop entry. Reference documentation and the loop recipes clarify these
+  conventions, including explicit `step: 1` for indexing potentially empty lists.
 - Float comparison consistently handles paired NaNs and nil operands; float-matrix membership
   and removal use the same comparison. Integer modulo by zero reports a GAML error.
   `regex_matches` declares string content for its result list
