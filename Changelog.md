@@ -2781,7 +2781,7 @@ and conversion failures do not replace an existing destination.
 
 The navigator identifies RDS files with a violet **R** document icon and displays serialization
 version and compression. Metadata inspection reads only the stream header, without deserializing
-the object or adding background computation. See the [RDS guide](https://github.com/gama-platform/gama/blob/main/gama.extension.rds/README.md)
+the object or adding background computation. See the [RDS guide](RDSFiles)
 for conversion details and limitations, and the bundled
 [RDS Files examples](https://github.com/gama-platform/gama/tree/main/gama.extension.rds/models/Data/RDS%20Files) for usage.
 

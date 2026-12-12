@@ -613,6 +613,11 @@ List of operators related to 3ds files:
   * **threeds\_file(string path)**: load a file (with an authorized extension) as a 3ds file.
   * **is\_threeds(op)**: tests whether the operand is a 3DS file
 
+## RDS File
+
+GAMA reads and writes R serialization version 2 files (`.rds`). See
+[RDS serialization](RDSFiles) for supported values, conversion rules and examples.
+
 ## OBJ File
 OBJ file is a geometry definition file format first developed by Wavefront Technologies for its Advanced Visualizer animation package. The file format is open and has been adopted by other 3D graphics application vendors.
 
