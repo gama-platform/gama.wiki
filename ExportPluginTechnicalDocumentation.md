@@ -79,4 +79,4 @@ The archive preserves the project for import into a workspace; it is not a playa
 
 The UI implementation is in [`gama.ui.export`](https://github.com/gama-platform/gama/tree/main/gama.ui.export/src/gama/ui/export), including the dialogs and commands for each export format. The headless packaging commands are in [`gama.headless`](https://github.com/gama-platform/gama/tree/main/gama.headless/src/gama/headless/packaging).
 
-For the broader analysis of editor saving, project/archive transfer, external model opening, drag-and-drop, file arguments and playback, see [Models, projects, packages and file workflows](https://github.com/gama-platform/gama/blob/main/MODEL_PROJECT_WORKFLOWS.md). That document distinguishes implemented workflows from remaining proposals.
+For a historical source audit of editor saving, project/archive transfer, external model opening, drag-and-drop, file arguments and playback, see [Models, projects, packages and file workflows](ModelProjectWorkflowAudit). Its findings and proposals have not been revalidated against later changes.
