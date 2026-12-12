@@ -37,6 +37,9 @@ Install a message handler before sending `load`: initialization output can arriv
 
 Open **Views > Show View... > Server Console** in either the modeling or simulation perspective. This view is separate from the experiment consoles and remains available when the model layout hides them. It shows the server state, port, connections, requests, and errors with stack traces. Diagnostics are retained while the view is closed and across server restarts, up to 2,000 events or 200,000 characters, with each message capped at 16,384 characters.
 
+The console opens by default with the other consoles in both perspectives. Once
+closed, it remains closed in that perspective for the current workspace until reopened.
+
 | Control | Effect |
 |---|---|
 | **Start**, **Stop**, **Restart** | Control the running server without changing the saved startup setting. Stopping or restarting disconnects clients but leaves the desktop experiment open. |

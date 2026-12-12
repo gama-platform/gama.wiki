@@ -246,7 +246,11 @@ Compile a model file on the server and return its metadata. This command does no
 | `speciesActions` | `true` | Include each species' action names, parameter names and types, and return type. |
 
 Success returns a JSON object with `name` and `path`, and the requested `experiments` and `species` arrays. Experiment
-entries contain `name` and `parameters` (`name`, `description`, and `type`). Species entries contain `name`, and may
+entries contain `name`, `mode`, `virtual` and `parameters` (`name`, `description`, and `type`). `mode` is the
+experiment mode, such as `gui`, `batch` or `test`; it defaults to `gui` when omitted in the model. `virtual` is
+`true` for abstract experiments, including those declared `virtual: true` or containing or inheriting unimplemented
+virtual actions; a concrete child is `false`. Clients can filter for `virtual: false` and supported modes.
+Species entries contain `name`, and may
 contain `variables` (`name`, `type`) and `actions` (`name`, `parameters`, `type`). Missing `model` returns
 `MalformedRequest`; a missing path, non-GAML file, I/O problem, or compilation failure returns
 `UnableToExecuteRequest`. Supply the flags as JSON booleans; invalid representations can produce `GamaServerError`.

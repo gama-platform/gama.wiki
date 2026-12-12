@@ -2164,7 +2164,7 @@ opens the contextual menu**; this change does not override operating-system or w
 
 #### GAMA Server: full exchange logs
 
-GUI and headless servers can now record all WebSocket exchanges in a separate JSON Lines file per run under `~/.gama/server-logs/` (#1269). Logging is **off by default**; enable it in **Network > Server mode** or with headless `-server-log`. Headless `-server-log-directory <path>` and `-no-server-log` override settings for one launch without changing saved preferences. Records include timestamps, connection IDs, directions and full payloads, including broadcasts, asynchronous events and binary/control frames. See [exchange logging configuration, format and privacy precautions](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#server-exchange-logs).
+GUI and headless servers can now record all WebSocket exchanges in a separate JSON Lines file per run under `~/.gama/server-logs/` (#1269). Logging is **off by default**; enable it in **Network > Server mode** or with headless `-server-log`. Headless `-server-log-directory <path>` and `-no-server-log` override settings for one launch without changing saved preferences. Records include timestamps, connection IDs, directions and full payloads, including broadcasts, asynchronous events and binary/control frames. See [exchange logging configuration, format and privacy precautions](HeadlessServer#server-exchange-logs).
 
 Clients can also send `{"type":"server_log","enabled":true}` (or `false`) to toggle logging immediately for the whole running GUI/headless server without changing saved settings. Re-enabling appends to the same run's log.
 
@@ -2399,14 +2399,14 @@ necessarily applied immediately.
 
 **Preferences affect the whole GAMA instance**, including other clients and the desktop user, and are
 not restored when a connection closes. Only trusted clients should access the server. See the
-[preference command guide](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#platform-preferences-over-websocket) for JSON value
+[preference command guide](HeadlessServer#platform-preference-commands) for JSON value
 formats, response fields and error behavior.
 
 #### GAMA Server: experiment descriptions
 
 The `describe` command now includes each experiment's `mode` and boolean `virtual` status alongside its
 name and parameters (#1323). Clients can exclude abstract experiments and select supported modes; see the
-[experiment description guide](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#describing-model-experiments).
+[experiment description guide](HeadlessServer#describe).
 
 #### GAMA Server: compact parameters and status subscriptions
 
@@ -2425,7 +2425,7 @@ name and parameters (#1323). Clients can exclude abstract experiments and select
   clients can follow the same experiment; `simulation_status_request` returns the current state to
   any connection, echoing the request in `command` so that clients can match the reply. The new `platform_status_subscribe` and `platform_status_unsubscribe` toggle
   status-bar forwarding for the loading connection. See the
-  [status command reference](https://github.com/gama-platform/gama/blob/main/gama.headless/README.md#lifecycle-status-subscription-and-status-requests)
+  [status command reference](HeadlessServer#simulation_status_subscribe)
   ([`5066560a1`](https://github.com/gama-platform/gama/commit/5066560a1), #15).
 
 #### GAMA Server client libraries (gama.clients)
