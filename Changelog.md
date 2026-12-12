@@ -326,6 +326,10 @@ inheritance, virtual classes and other examples.
 
 #### Compiler diagnostics, dates and expression semantics
 
+- Unary container operators such as `mul` and `product` report the expected and actual
+  element types when a container has incompatible elements (#1356).
+- Facets after parenthesized `do` or `invoke` calls cause a compilation error rather than
+  being silently ignored. Put action arguments inside the parentheses (#1342).
 - Functional creation supports `create species_name(attribute: value, ...) number: ...;`;
   legacy `create ... with:` is deprecated. **Migration:** the former `set variable value: ...`
   assignment syntax is removed; use `variable <- ...`. The
@@ -479,6 +483,10 @@ Editor templates and accumulator hover documentation accompany dedicated
 
 #### GAML: string, container and numeric correctness
 
+- Matrices and fields gain `replace_row(m, index, values)` and `replace_column(m, index, values)`.
+  They return a copy with one full row or column replaced, using zero-based indices and
+  converting values to the matrix element type. `row_at` and `column_at` still return
+  independent lists (#1358).
 - Lists, matrices and fields gain `slice` with **inclusive** endpoints, negative indices and
   optional forward/reverse steps. `sublist` selects ordered explicit indices, including repeated
   indices; `submatrix` supports range or explicit column/row selections. This differs from
@@ -611,6 +619,10 @@ See the [Benchmarking recipe](https://github.com/gama-platform/gama/blob/main/ga
 
 #### Editor: formatter, online help and code minings
 
+- Iterator signatures in hover documentation, reference menus, templates and generated online
+  documentation omit the internal string argument used to name the iteration variable (#1352).
+- Hover usage notes without code examples are separated by plain blank lines rather than
+  displaying empty code boxes (#1355).
 - A syntax-aware formatter handles the rewritten grammar's operators, calls, facets, blocks
   and comments. Editor reconciliation/documentation rejects obsolete work, and launching a model
   no longer leaves ghost diagnostics from temporary build/import validation
@@ -640,6 +652,9 @@ See the [Benchmarking recipe](https://github.com/gama-platform/gama/blob/main/ga
   [`d434f084b`](https://github.com/gama-platform/gama/commit/d434f084b)).
 
 #### Editor validation error reporting
+
+Cancelled toolbar refreshes no longer prevent a subsequent validation from clearing a stale
+red error indicator when the editor text is valid again.
 
 Validation failures are reported as editor diagnostics rather than escaping the Xtext validation
 job and opening an interrupting error dialog. Detached expressions fall back to an enclosing
@@ -741,6 +756,11 @@ disk usage. Only versions retained in this workspace are available: this is not 
 versions already discarded cannot be recovered. No GAML syntax migration is required.
 
 #### GAML file creation
+
+Wizard icons follow the active light or dark theme. The **Model** tab opens with **File name**
+first and selected, and derives the GAML identifier until **Model name** is edited (#1357).
+New model and experiment files, test templates and editor experiment snippets use `mode:`
+instead of the deprecated experiment `type:` facet (#1344).
 
 The global and navigator **New** menus now offer one **GAML file** wizard instead of separate model and
 experiment entries. Its **Model** tab opens by default; a **Standalone experiment** tab creates an
@@ -1404,6 +1424,11 @@ parameters view. It affects display only: stored values, `min:`, `max:` and `ste
 
 #### Parameters, monitors and launch controls
 
+- Experiments that close themselves with `do die()` during initialization no longer access
+  disposed outputs or leave the launching overlay visible.
+- The Parameters view can create a standalone model with a GUI experiment importing and
+  inheriting the current model experiment, using editable parameter values as defaults
+  without modifying the original model (#793).
 - Numeric parameter editors hide increment/decrement buttons with `among:`, accept inclusive
   bounds and handle nil initial values. Monitors appear in the Parameters view when enabled,
   and the Synchronize button reflects the state after reload
@@ -2217,6 +2242,9 @@ The `pref_enable_server` preference now defaults to `false`, so GAMA does not st
 
 #### GAMA Server, headless and TCP follow-ups
 
+- `load` can run an experiment declared in an aliased imported model, specified as
+  `m.experiment` or, when unambiguous, `experiment`. The imported file is loaded and its
+  independent co-model experiment is run (#1287).
 - Headless startup initializes the workspace/core before model validation and creates built-in
   scopes only after platform contributions are ready; GUI server startup waits for UI services
   ([`de9f2d1b0`](https://github.com/gama-platform/gama/commit/de9f2d1b0),
@@ -2653,6 +2681,8 @@ the caller, and errors are reported through `GAMA.reportError` with the current 
 
 #### Platform, build and extension packaging
 
+- Windows desktop builds include Eclipse's native dark-theme support for the menu bar
+  and scrollbars (#491).
 - The platform moves to **Eclipse 2026-03**, **Java 25** and **GeoTools 33.4**. Packaged startup
   raises the initial heap from 2 GB to 4 GB (`-Xms`, not a new maximum) and uses an
   XWayland-compatible SWT path under Wayland. Sound playback dependencies are modernized
