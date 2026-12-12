@@ -2039,12 +2039,14 @@ These additions do not change existing models. Adopt them when they suit a model
   write c.result + " (" + c.status + ") in " + c.directory.path;
   ```
 
-  Unlike the string forms of `command`, a failing command does not raise an error. `c.close()` terminates
-  the shell; the next command starts a new one in the same directory.
+  `commands` and `results` record the history; `result` and `status` describe the last command.
+  `directory` is an assignable `folder`. Unlike the string forms of `command`, a failing command
+  does not raise an error. `c.close()` terminates the shell; the next command starts a new one in
+  the same directory.
 - **Asynchronous saving.** `save ... async: true` encodes and writes images and display snapshots in the
   background ([#740](https://github.com/gama-platform/gama/issues/740)).
-- **Previous versions.** Open **Previous versions...** from a file's navigator context menu, or **Show
-  previous versions** from the GAML editor's options menu, to compare or restore saved versions of a
+- **Previous versions.** Open **Versions...** from a file's navigator context menu, or **Show
+  versions** from the GAML editor's options menu, to compare or restore saved versions of a
   model. The former **Local history...** item is renamed. See the
   [changelog](Changelog#major-addition-previous-versions-for-model-editing).
 - **Platform-agent operations.** The built-in `gama` agent can inspect and change preferences, open
