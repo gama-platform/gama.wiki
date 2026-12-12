@@ -154,7 +154,40 @@ to `gama.extension.stats.multicriteria`. Update Java imports and add a dependenc
 GAML operator names and criterion-map keys are unchanged. Custom products or launches that
 omit `gama.extension.stats` must include it to make these operators available.
 
-### Chart API
+### Charts extension and chart API
+
+Charts are no longer part of `gama.core`: they are provided by the new `gama.extension.charts`
+bundle, included in `gama.feature.core` (and therefore in the GUI and headless products and in
+the projects installed by GAMA Developer Tools). GAML chart syntax is unchanged, as are the
+`Recipes > Charts` models of the library, which now come from this bundle.
+
+| Before | After |
+|---|---|
+| Package `gama.core.outputs.layers.charts` (`ChartLayerStatement`, `ChartLayer`, `ChartOutput`, `ChartDataSet`, `ChartProperties`, `IChartEngine`, ...) | Package `gama.extension.charts`, same class names |
+| JFreeChart (`org.jfree.*`) exported by `gama.dependencies` | JFreeChart embedded in and exported by `gama.extension.charts` |
+| `GamaPreferences.Displays.CHART_*` and `CHARTS_GROUP` ("Default Chart Properties") | `gama.extension.charts.ChartPreferences.CHART_*` and `CHARTS_GROUP` |
+| `GamaPreferences.Displays.CHART_LINE_WIDTH` (deprecated) | `ChartPreferences.CHART_LINE_THICKNESS` |
+
+Plugins that use chart classes or JFreeChart must add `gama.extension.charts` to their
+`Require-Bundle`; requiring `gama.dependencies` no longer gives access to JFreeChart. Chart
+preferences keep their keys (`pref_chart_*`, `pref_display_memorize_charts`), so stored values and
+the corresponding `gama.pref_*` GAML variables are preserved. They are registered by the bundle's
+activator. `GamaPreferences.Displays.CHART_PERSPECTIVE` ("Continue to draw charts when in Modeling
+perspective") is not a default chart property and remains in `gama.api`. Custom products or
+launches that list bundles individually must add `gama.extension.charts`, otherwise `chart`,
+`data` and `datalist` are unknown.
+
+`gama.core` and the user interface no longer reference concrete chart classes. Layers are now
+created by their statements: `ILayerStatement` declares
+`createLayer(IOutput.Display output)`, which returns the `ILayer` to display (or `null`, the
+default, when the statement creates no layer). `LayerManager.createLayer(...)` simply delegates to
+it. A plugin contributing its own layer statement must override `createLayer`: its layers were
+previously created by a `switch` on `LayerType` in `LayerManager`, which no longer exists. Chart
+statements implement the new `ILayerStatement.Chart` interface (`keepsHistory()`,
+`saveHistory()`), and chart layers implement `ILayer.Chart`; test these interfaces instead of the
+concrete chart classes. Renderers drawing into a `Graphics2D` can call `IChart.drawsDirectly()`
+to know whether `IChart.draw(...)` renders the chart at target resolution, instead of testing
+the type of the native chart.
 
 `IChart.getJFChart()` has been removed. Use the existing `IChart` rendering methods when you do
 not need backend-specific features. JFreeChart-specific integrations can use

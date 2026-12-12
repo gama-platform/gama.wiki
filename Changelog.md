@@ -2632,6 +2632,14 @@ unchanged, but custom products must include the Stats bundle to provide them. Se
 [Java plugin migration guide](Migrating-plugins-from-2025-06#core-compiler-benchmarking-and-statistics-bundles)
 for updated imports and bundle dependencies.
 
+Charts moved out of `gama.core` into the new `gama.extension.charts` bundle, part of the core
+feature. It contains the `chart`, `data` and `datalist` statements, the chart rendering classes,
+the JFreeChart library (no longer provided by `gama.dependencies`), the **Default Chart Properties**
+preferences and the `Recipes > Charts` library models. GAML syntax and preference keys are
+unchanged. Layers are now created by their layer statements, so `gama.core` and the user interface
+no longer reference chart classes. See the
+[Java plugin migration guide](Migrating-plugins-from-2025-06#charts-extension-and-chart-api).
+
 #### Refactoring and code quality
 
 The codebase makes extensive use of new Java features like pattern matching, resulting in cleaner and more maintainable backend code.

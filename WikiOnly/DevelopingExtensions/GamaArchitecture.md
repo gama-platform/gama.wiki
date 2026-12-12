@@ -17,7 +17,7 @@ To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA
 | `gama.annotations` | The Java annotations (`@operator`, `@skill`, `@species`, `@symbol`, `@type`, `@doc`, ...) used to declare GAML elements, and `gama.annotations.constants.IKeyword`. Has no dependency and targets JavaSE-21, as it is also loaded by the annotation processor inside Eclipse. |
 | `gama.processor` | The annotation processor. It reads the annotations of each GAMA plugin at compile time and generates `gaml/gaml/additions/<shortcut>/GamlAdditions.java` (plus documentation and tests). It is used through the prebuilt `gama.processor.jar`, referenced by the `.factorypath` of each plugin. |
 | `gama.dev` | Low-level developer utilities used everywhere: `gama.dev.DEBUG` (logging, timers) and `gama.dev.FLAGS` (system properties). |
-| `gama.dependencies` | Bundles the external Java libraries used by GAMA (JTS, GeoTools, JGraphT, StreamEx, Fory, JFreeChart, ... in `libs/`). Plugins must reuse them rather than embed their own copies. |
+| `gama.dependencies` | Bundles the external Java libraries used by GAMA (JTS, GeoTools, JGraphT, StreamEx, Fory, ... in `libs/`). Plugins must reuse them rather than embed their own copies. |
 | `gaml.grammar` | The Xtext grammar of GAML (`src/gaml/grammar/Gaml.xtext`) and its MWE2 generator (`Generate_GAML_Artefacts.mwe2`). It is only needed to regenerate the parser, which is written into `gaml.compiler/src-gen` and `gama.ui.editor/src-gen` (**GAMA > Repair GAMA plugins > Regenerate Xtext grammar**). It is not part of the runtime. |
 | `gama.api` | The public API: interfaces (`IAgent`, `IScope`, `IShape`, `IList`, `IType`...), the static factories (`GamaListFactory`, `GamaPointFactory`...), the types (`Types`), the runtime entry point `gama.api.GAMA`, and the loader of language extensions (`gama.api.additions.GamaBundleLoader`). It also declares the extension points used by the other plugins. See [Introduction to the GAMA Java API](Introduction-To-Gama-Java-API). |
 | `gaml.compiler` | The GAML compiler (parser, validation, scoping, descriptions, expressions), built on Xtext. Depends on `gama.api`. |
@@ -35,6 +35,7 @@ To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA
 |---|---|
 | `gama.extension.batch` | Exploration and calibration methods for batch experiments |
 | `gama.extension.bdi` | The BDI (Belief-Desire-Intention) architecture |
+| `gama.extension.charts` | The `chart`, `data` and `datalist` statements, their JFreeChart rendering and the default chart preferences. Part of the core feature |
 | `gama.extension.database` | SQL databases access |
 | `gama.extension.dataframe`, `gama.extension.rds` | Data frames and R data files |
 | `gama.extension.fipa` | FIPA communication between agents |
