@@ -26,6 +26,7 @@ The [Changelog](Changelog) lists every change.
 | New **launching overlay** | Visual improvement only, no code changes needed |
 | Major model-editing addition: **Previous versions** | Browse, compare and restore saved workspace versions; no GAML migration required |
 | Improved **concurrency** support | Internal threading improved; some scheduling APIs changed |
+| Server implementation extracted to **`gama.server`** | Update dependencies and imports for plugins using server implementation classes |
 | **Copilot integration extracted** to `gama.copilot` | Install from its dedicated p2 site; no Copilot feature/module in the core reactor |
 
 ## JDK 25 and Eclipse 2026-03
@@ -200,6 +201,16 @@ The SWT chart editor `gama.ui.experiment.views.displays.SWTChartEditor` and the 
 constant `IGamaIcons.CHART_PARAMETERS` have also been removed, together with the chart
 **Properties** menu entry. Plugins that opened this editor should configure charts through
 `chart` facets or the default chart preferences instead.
+
+### GAMA Server implementation bundle
+
+The GAMA Server implementation has moved from `gama.api.utils.server` in `gama.api` to the new `gama.server` bundle. `CommandExecutor`, `DefaultServerCommands`, `GamaServerConsole`, `GamaServerConsoleListener`, `GamaServerExchangeLog`, `GamaServerExperimentConfiguration`, `GamaServerLoggingDraft`, `GamaServerStatusDisplayer`, `GamaWebSocketServer`, `ICommandExecuter`, `PreferenceCommands`, and `ServerLoadRequest` now use the `gama.server` Java package. Plugins that import these classes must update their Java imports and add `gama.server` to `Require-Bundle`; custom products or launches that enumerate bundles must also include `gama.server`.
+
+The shared contracts remain in `gama.api.utils.server`, including `IGamaServer`, `IServerConfiguration`, `ISocketCommand`, `GamaServerMessage`, `GamaServerMessager`, `CommandResponse`, `MessageType`, and `ReceivedMessage`. The `gama.server_command` extension point and its `ServerCommandContributions` registry remain in `gama.api`, so command contributions do not need to change. The new bundle is included in `gama.feature.core`, which supplies it to the standard GUI and headless products.
+
+The `GamaPreferences.Runtime.CORE_SERVER_*` fields have moved to `gama.server.ServerPreferences.SERVER_*`. The **Network > Server mode** group, preference keys, JVM overrides, and `gama.pref_*` variables are unchanged. Standard applications register the preferences before GAML initialization; custom applications that use the server and initialize GAMA themselves should call `ServerPreferences.initialize()` before loading the core.
+
+The **External GAMA Controller** recipe and its browser assets now ship with `gama.server` under **Recipes > GAMA Server**. General networking examples remain in `gama.extension.network`.
 
 ## Java Annotations - Import Path Changed
 
