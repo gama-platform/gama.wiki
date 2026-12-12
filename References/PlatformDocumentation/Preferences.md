@@ -61,7 +61,7 @@ In the **Editors** tab, **Syntax highlighting configurations** offers **GAMA 202
 
 Configuration files are Java properties. Current exports use `version=2`, a `name`, `light.background` and `dark.background` RGB values, and one entry per category and theme. For example, `light.keyword=8e44ad,true,false` specifies an RGB hex color, bold and italic. Both themes and all categories are required; invalid files are rejected before settings are changed. Version 1 configurations remain readable, using the older default backgrounds when no background is supplied.
 
-Bundled presets use the same format as exported configurations and live in [`gama.ui.shared/syntax/`](https://github.com/gama-platform/gama/tree/main/gama.ui.shared/syntax). See [Vintage color palettes](https://github.com/gama-platform/gama/blob/main/PALETTES.md) for Swiss, Warm Amber and Mineral simulation/chart palettes, editor configurations and paper-and-ink examples.
+Bundled presets use the same format as exported configurations and live in [`gama.ui.shared/syntax/`](https://github.com/gama-platform/gama/tree/main/gama.ui.shared/syntax). See [Vintage color palettes](VintageColorPalettes) for Swiss, Warm Amber and Mineral simulation/chart palettes, editor configurations and paper-and-ink examples.
 
 ## Execution
 
