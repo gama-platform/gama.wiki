@@ -80,3 +80,24 @@ Each test starts with a newly initialized `subject`, so one test cannot affect a
 Tests can be declared in the model, a species, or an experiment. Put a test near the state or behavior it checks. An experiment-level test is useful when the test setup and assertions should be separate from the model's regular experiment interface.
 
 The `mode: test` facet is not a replacement for assertions: it selects the experiment that reports test results. See [experiment declarations](ModelOrganization#experiment-declarations) and the GAMA library's [unit test examples](https://github.com/gama-platform/gama/tree/main/gama.library/models/Recipes/Unit%20Test).
+
+## Manual batch regression checks
+
+These checks are not automated. Open [Batch Regression.gaml](https://github.com/gama-platform/gama/blob/main/gama.extension.batch/models/Tests/Batch%20Tests/Batch%20Regression.gaml),
+run each experiment and read the console. Experiments with checks print `PASS` or `FAIL`.
+
+| Experiment | Verifies | Expected |
+|---|---|---|
+| `until_sequential`, `until_parallel` | Each simulation stops on its own `until`. | Only `PASS`. |
+| `many_not_kept` | 100 short simulations with `parallel: 4` and `keep_simulations: false` finish; the end-of-run reflex fires. | The batch ends by itself; the status bar shows "Batch over". |
+| `explicit_with` | `method exploration with:` plans using string keys apply the parameters. | Only `PASS`. |
+| `die_in_batch` | Simulations ending with `do die` are collected. | Only `PASS`; the batch ends by itself. |
+| `permanent_reload` | Reload closes the old `permanent` display and opens a new one. | One chart after several reloads. |
+
+Other manual checks:
+
+- During and after `many_not_kept`, use jstack or the Eclipse debug view to check that the number of `Thread of Simulation …` threads stays around `parallel` and drops to zero when the batch ends. Closing GAMA must not hang.
+- Check that the status bar updates its finished, running, waiting and thread counts.
+- Pause, resume and stop a running batch; threads should not hang.
+- Add `reflex boom when: cycle = 3 { int i <- 1 / 0; }` to `global`. The error should appear in the error view and the failing simulation should stop rather than remain running at the same cycle.
+- Compare `exhaustive_exploration` and `explicit_exploration` in the [exploration recipe](https://github.com/gama-platform/gama/blob/main/gama.extension.batch/models/Recipes/Define%20Batch%20Experiments/Exploration.gaml).
