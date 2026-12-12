@@ -2621,6 +2621,13 @@ The new `gama.api` module has been created to decouple public interfaces from in
 *   `[f1c2e72]` Refactor color API, pooling and movement helpers (Cast to Color unification)
 *   `[7085b17]` Move GamaGeometryFactory; optimize GamaListFactory (Factory Generalization)
 
+`gama.core` no longer depends directly on the GAML compiler or Xtext, and the experiment
+profiling implementation moved from `gama.api` to `gama.core`. The multi-criteria decision
+operators now come from `gama.extension.stats`: their GAML names and criterion-map keys are
+unchanged, but custom products must include the Stats bundle to provide them. See the
+[Java plugin migration guide](Migrating-plugins-from-2025-06#core-compiler-benchmarking-and-statistics-bundles)
+for updated imports and bundle dependencies.
+
 #### Refactoring and code quality
 
 The codebase makes extensive use of new Java features like pattern matching, resulting in cleaner and more maintainable backend code.
@@ -2719,6 +2726,13 @@ the caller, and errors are reported through `GAMA.reportError` with the current 
   [`477d6237b`](https://github.com/gama-platform/gama/commit/477d6237b),
   [`ea731b652`](https://github.com/gama-platform/gama/commit/ea731b652),
   [`05eacbb76`](https://github.com/gama-platform/gama/commit/05eacbb76)).
+- Platform output (`DEBUG.*`, SLF4J, `System.out`/`System.err`) can be written to
+  `<workspace>/.metadata/gama.log`, controlled by `-Dgama.log.destination=console|file|both`
+  (#651). Packaged GUI and headless launchers use `both`; launches from Eclipse keep
+  `console` unless the property is set. The previous file is kept as `gama.log.1`. With
+  `file`, `DEBUG` output goes only to the file, while `System.out`/`System.err` still reach the
+  console because they can carry command results. `DEBUG.ERR(message, throwable)` is also
+  reported to the Eclipse log (`.metadata/.log`) unless `-consoleLog` is used.
 
 ### 5. Other changes
 

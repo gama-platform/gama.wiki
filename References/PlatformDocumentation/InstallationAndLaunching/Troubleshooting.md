@@ -6,7 +6,9 @@ This page covers a few common ways to diagnose problems with GAMA. For problems 
 
 Check that you are launching the application for your operating system and that the installation is complete. If you installed from an archive, keep the launcher and the rest of the extracted files together. See [Installation](Installation) and [Launching GAMA](Launching).
 
-If you start GAMA from a terminal, save any error text printed there. You can also check the `.metadata/.log` file in the selected workspace if it exists. Include relevant error details when reporting the problem.
+If you start GAMA from a terminal, save any error text printed there. In the selected workspace, also check `.metadata/gama.log`, which records GAMA's diagnostic output for the current session (`gama.log.1` keeps the previous one), and `.metadata/.log`, which records platform errors. Include relevant error details when reporting the problem.
+
+The destination of GAMA's diagnostic output is set by the `-Dgama.log.destination` property in the `-vmargs` section of `Gama.ini`: `both` (default in releases) writes to the console and to `gama.log`, `file` writes diagnostic messages only to `gama.log`, and `console` disables the file. Output printed before a workspace is selected is written to the file once it is known.
 
 ## A model does not validate or run
 

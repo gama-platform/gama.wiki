@@ -116,6 +116,44 @@ Update imports and bundle dependencies according to the classes the plugin actua
 
 See [Package mapping](#package-mapping-gamaapi-module) for the full import mapping.
 
+### Core, compiler, benchmarking and statistics bundles
+
+`gama.core` no longer requires `gaml.compiler` or `org.eclipse.xtext`.
+Declare your own dependency on either bundle if your plugin still uses its classes. When you
+only need shared compiler operations, prefer these `gama.api` contracts:
+
+- Use `ISpeciesDescription` instead of the concrete `SpeciesDescription` for species metadata.
+- Use `IExpression.ActionCall` and `argsToGaml(...)` to serialize a compiled action call's arguments
+  without the enclosing parentheses. Use `IExpression.isConst()` and `getConstValue()` to inspect
+  constant values rather than checking for the compiler's `ConstantExpression` class.
+- Use `GAML.getSourceLocation(EObject)` and `GAML.getSourceText(EObject)` instead of accessing
+  Xtext's node model directly. `getSourceText` returns `null` if no parsed source is available
+  or the text validator has not been registered. Custom `IGamlTextValidator` implementations
+  must implement the new `getSourceText(EObject)` method.
+
+The experiment profiling implementation (`Benchmark`, `BenchmarkTree`, `BenchmarkCSVExporter`
+and `BenchmarkConsolePrinter`) moved from `gama.api.utils.benchmark` to `gama.core.util.benchmark`.
+`GAMA.benchmark(...)`, `StopWatch`, `BenchmarkRecord` and `IBenchmarkable` remain in `gama.api`.
+Normal profiling callers do not need to change. The core registers its `IBenchmark` implementation
+through `GAMA.setBenchmarkFactory(...)`.
+
+Multi-criteria decision classes moved from `gama.gaml.operators.multi_criteria` in `gama.core`
+to `gama.extension.stats.multicriteria`. Update Java imports and add a dependency on
+`gama.extension.stats` if you use these classes directly. Some Java names also changed:
+
+| Before | After |
+|---|---|
+| `CritereFonctionsCroyances` | `BeliefFunctionCriterion` |
+| `CritereFctCroyancesBasique` | `BasicBeliefCriterion` |
+| `FonctionPreference` | `PreferenceFunction` |
+| `valeur(...)`, `copie()` | `value(...)`, `copy()` |
+| `masseCroyancePour(...)`, `masseCroyanceContre(...)`, `masseCroyanceIgnorance(...)` | `beliefMassInFavor(...)`, `beliefMassAgainst(...)`, `beliefMassIgnorance(...)` |
+| `Electre.getPoids()` / `setPoids(...)` | `getWeights()` / `setWeights(...)` |
+| `Promethee.getPoidsCrit()` / `setPoidsCrit(...)` | `getCriterionWeights()` / `setCriterionWeights(...)` |
+
+GAML operator names and criterion-map keys are unchanged. Custom products or launches that
+omit `gama.extension.stats` must include it to make these operators available.
+
 ## Java Annotations - Import Path Changed
 
 All GAML-related Java annotations have moved to **top-level** interfaces in `gama.annotations`. Update your imports accordingly.
@@ -548,3 +586,17 @@ Lifecycle and status-bar forwarding are now separate settings (see
 `setPlatformStatusEnabled(enabled)`; copies made with `withExpId(...)` share the subscribers.
 In `gama.headless`, `GamaServerExperimentJob` and `GamaServerExperimentController` now receive the
 `GamaServerExperimentConfiguration` from the `load` request instead of a socket and individual flags.
+
+## Platform log file
+
+`DEBUG.*`, SLF4J logs and `System.out`/`System.err` can now also be written to
+`<workspace>/.metadata/gama.log`, depending on `-Dgama.log.destination=console|file|both` (`console` when launched
+from Eclipse unless set, `both` in packaged products; see [Troubleshooting](Troubleshooting)). No code change is
+required, but note that:
+
+- `DEBUG.ERR(message, throwable)` is also reported to the Eclipse log (`.metadata/.log`) under the calling bundle,
+  unless GAMA runs with `-consoleLog`.
+- `DEBUG.LOG`/`DEBUG.OUT` now read `System.out` at each call instead of caching it per thread; writers registered
+  with `DEBUG.REGISTER_LOG_WRITER` still take precedence.
+- With `file`, `DEBUG` output no longer reaches the console. Code that must write results to the console (for example
+  a protocol on stdout) should use `GamaLogFile.console()` (`gama.dev.logging`) rather than `System.out`.
