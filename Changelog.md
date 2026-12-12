@@ -2118,6 +2118,10 @@ offscreen updates. Chart typography and logical layout are independent of raster
   [`2815627ea`](https://github.com/gama-platform/gama/commit/2815627ea),
   [`aa992d5d4`](https://github.com/gama-platform/gama/commit/aa992d5d4), #511;
   [`db08de9fa`](https://github.com/gama-platform/gama/commit/db08de9fa)).
+- The interactive **Properties** dialog in a chart layer's display menu has been removed: its
+  edits were overwritten by chart facets and default chart properties while the simulation ran.
+  Configure charts with `chart` facets or **Displays > Default Chart Properties**; the
+  **Save history...** entry is unchanged.
 
 #### Independent series-chart rendering
 

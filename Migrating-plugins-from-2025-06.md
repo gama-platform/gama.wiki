@@ -154,6 +154,20 @@ to `gama.extension.stats.multicriteria`. Update Java imports and add a dependenc
 GAML operator names and criterion-map keys are unchanged. Custom products or launches that
 omit `gama.extension.stats` must include it to make these operators available.
 
+### Chart API
+
+`IChart.getJFChart()` has been removed. Use the existing `IChart` rendering methods when you do
+not need backend-specific features. JFreeChart-specific integrations can use
+`chart.getNativeChart() instanceof JFreeChart nativeChart` before accessing the native chart.
+The result may be `null` or an object supplied by another backend. If you previously called
+`ChartLayerStatement.getChart()`, use `getOutput()` to obtain the chart output first.
+Rebuild Java plugins that called either removed method. GAML chart syntax is unchanged.
+
+The SWT chart editor `gama.ui.experiment.views.displays.SWTChartEditor` and the icon
+constant `IGamaIcons.CHART_PARAMETERS` have also been removed, together with the chart
+**Properties** menu entry. Plugins that opened this editor should configure charts through
+`chart` facets or the default chart preferences instead.
+
 ## Java Annotations - Import Path Changed
 
 All GAML-related Java annotations have moved to **top-level** interfaces in `gama.annotations`. Update your imports accordingly.
