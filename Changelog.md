@@ -733,8 +733,8 @@ matching the compiler default.
 #### Major addition: previous versions for model editing
 
 Model editing now includes a dedicated **Previous versions** view for browsing, comparing and restoring
-saved versions of workspace files without leaving GAMA. Open it with **Previous versions...** in a file's
-navigator context menu, or use **Show previous versions** / **Hide previous versions** immediately after
+saved versions of workspace files without leaving GAMA. Open it with **Versions...** in a file's
+navigator context menu, or use **Show versions** / **Hide versions** immediately after
 the minimap entry in the GAML editor's top-right options menu.
 
 The view stays synchronized with the selected workspace file or active editor, automatically groups versions
@@ -749,7 +749,7 @@ Replacement asks for overwrite confirmation and preserves the replaced contents 
 revision cannot replace itself. This makes it easier to inspect earlier modeling choices, compare edits and
 recover an earlier version without manually copying files.
 
-**Defaults and compatibility:** the navigator's former **Local history...** item is renamed **Previous versions...**.
+**Defaults and compatibility:** the navigator's former **Local history...** item is renamed **Versions...**.
 The application default disables Eclipse's local-history retention policy, removing age, version-count and
 file-size limits unless explicit workspace preferences enable them. Unlimited history can increase workspace
 disk usage. Only versions retained in this workspace are available: this is not Git history or a backup, and
@@ -1525,7 +1525,7 @@ coordinates with viewport dimensions, and world mouse coordinates with world geo
 not convert between referentials. Multiplying viewport dimensions by `#zoom` is not a general replacement for
 the former extent because aspect-ratio fitting and projection also affect it.
 See the [migration reference](Migrating-from-2025-06#display-dimensions-and-mouse-coordinates)
-and [display-coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md).
+and [display-coordinate guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates).
 
 #### Explicit display-layer coordinates
 
@@ -1542,7 +1542,7 @@ The former hybrid interpretation is not inferred automatically. In particular `{
 pixel by one pixel, not the full viewport, and layer-frame backgrounds default to transparent.
 Use omitted `size:` for a full-frame layer and specify an explicit background when needed. Review
 old fractional spatial placements and overlay geometry during migration. The
-[coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md) covers defaults,
+[coordinate guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates) covers defaults,
 units, referentials, examples and migration
 ([`cd5bd4578`](https://github.com/gama-platform/gama/commit/cd5bd4578)).
 
@@ -1559,7 +1559,7 @@ Control labels default to `#adaptive`, which chooses black or white using the re
 ordinary `draw` text can opt in with `color: #adaptive`. Adaptive controls share a bounded scene
 readback per overlay; ordinary adaptive text samples the scene per string, which can be costly in
 OpenGL for many labels. Prefer explicit colors for high-volume ordinary text. See the
-[control and coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#overlay-ui-controls-initial-pointer-implementation)
+[control and coordinate guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates#overlay-ui-controls)
 ([`406d4c89a`](https://github.com/gama-platform/gama/commit/406d4c89a),
 [`94a0a501a`](https://github.com/gama-platform/gama/commit/94a0a501a),
 [`5a3c12443`](https://github.com/gama-platform/gama/commit/5a3c12443),
@@ -1665,7 +1665,7 @@ In both OpenGL backends, `refresh: false` layers can be hidden and shown
 without losing their static behavior. A layer is built when first visible and
 rebuilt once when shown again after being hidden, using the current model state;
 it remains cached between those transitions. See the
-[display-layer guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#static-layers-and-visibility)
+[display-layer guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates#static-layers-and-visibility)
 for an example and details.
 
 Both OpenGL backends now wait for a visible, initialized viewport before building
@@ -1706,7 +1706,7 @@ side effects and grid expression evaluation timing are preserved.
 
 Display preparation diagnostics now report CPU-side layer/aspect/draw timings
 and synchronization waits separately from rendering. See the
-[display-layer guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#cpu-side-display-preparation)
+[display-layer guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates#cpu-side-display-preparation)
 for eligibility, fallbacks and profiling instructions.
 
 #### Java2D display responsiveness
@@ -2042,7 +2042,7 @@ existing depth-based displays can look different even when map ordering is disab
 **Migration:** existing displays do not opt in automatically. Add the facet to suitable displays
 or enable the preference; use `map_order: false` to retain depth-based rendering for a particular
 display when the preference is enabled. See [map-order migration](Migrating-from-2025-06#map-order-for-opengl-displays)
-and the [display-coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#map-ordering-in-opengl).
+and the [display-coordinate guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates#map-ordering-in-opengl).
 
 #### OpenGL text and polygon drawing reuse
 
@@ -2092,7 +2092,7 @@ relative to device resolution and is capped by image dimensions and memory limit
 JFreeChart rendering draws directly to the target rather than applying this raster scale; recent
 Java2D work improves chart responsiveness and rendering quality through direct drawing and safer
 offscreen updates. Chart typography and logical layout are independent of raster scale. See the
-[chart resolution guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#chart-resolution-and-typography)
+[chart resolution guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates#chart-resolution-and-typography)
 ([`95d43a764`](https://github.com/gama-platform/gama/commit/95d43a764),
 [`b6edd174a`](https://github.com/gama-platform/gama/commit/b6edd174a)).
 

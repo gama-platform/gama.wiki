@@ -1819,7 +1819,7 @@ event #mouse_move {
 Use `#mouse_location_in_world` instead for comparisons with agent locations or world geometry.
 An event block does not inherit a drawing layer's referential, and ordinary point arithmetic does
 not convert between world and viewport coordinates. For layer placement and contents, see the
-[display-coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md).
+[display-coordinate guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates).
 
 ### Map order for OpenGL displays
 
@@ -1853,7 +1853,7 @@ mesh cells within a drawing; it is therefore unsuitable for scenes that depend o
 physical 3D occlusion. It does not change model coordinates or camera projection, and
 camera clipping still applies. Screen layers retain their existing handling. Picking
 follows map order, with backend-specific limitations described in the
-[display-coordinate guide](https://github.com/gama-platform/gama/blob/main/gama.documentation/files/input/markdown/DisplayCoordinates.md#map-ordering-in-opengl).
+[display-coordinate guide](https://github.com/gama-platform/gama/wiki/DisplayCoordinates#map-ordering-in-opengl).
 
 Even without map ordering, legacy OpenGL orthographic displays now use the same camera-depth
 direction as perspective and OpenGL4. Existing overlapping geometry may consequently look

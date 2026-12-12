@@ -108,6 +108,8 @@ The `position` facet is a point at the layer's upper-left corner. In `#screen` c
 
 The `size` facet is a point describing the layer's extent. In `#screen` coordinates, `{1,1}` is one logical pixel by one logical pixel, not the full viewport. If omitted, the layer fills its reference extent. In `#world` coordinates, the point uses model units.
 
+For coordinate modes, content referentials, renderer differences and migration examples, see the [display-coordinate reference](DisplayCoordinates).
+
 ```
 experiment expe mode:gui {
     output {
@@ -128,7 +130,7 @@ experiment expe mode:gui {
 
 ![Illustration of the use of the size and position facet of a layer.](resources/images/definingGUIExperiment/layers_size_position.png)
 
-NB: `displays` can have a `background`, while `graphics` can't. If you want to put a background for your `graphics`, a solution can be to draw the `shape` of the world (which is, by default, a square 100m*100m).
+Both displays and `graphics` layers can have a `background:` color. A graphics layer's background is transparent by default.
 
 A lot of other facets are available for the various layers. Please read the documentation of [`graphics`](Statements#graphics) for more information.
 
