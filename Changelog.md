@@ -780,6 +780,24 @@ test-experiment wizard remains available.
   [`30a69403e`](https://github.com/gama-platform/gama/commit/30a69403e),
   [`bdb3d869a`](https://github.com/gama-platform/gama/commit/bdb3d869a)).
 
+#### Remote image loading
+
+- Images downloaded from extensionless service URLs are decoded from their contents instead
+  of assuming JPEG. Failed image loads abort drawing with a descriptive error rather than
+  causing a secondary null-pointer exception.
+- New keyless image-import examples use Esri's public map services: **Esri Image Import**,
+  **Esri Image Import As Background Image** and **Esri Map Styles Import**. The Bing Maps,
+  MapBox and MapQuest examples request their keys at startup and point to their Esri
+  counterparts. **Azure Map Image Import** uses Azure Maps with a subscription key.
+  HTTP download failures report the status and server response. Downloads of remote files
+  retry with increasing delays for HTTP 429, 502, 503 and 504.
+- The OSM/Images example uses the Geofabrik Guernsey and Jersey PBF extract when no local OSM
+  file is available, avoiding a live Overpass query. It downloads Esri World Imagery, saves
+  world and projection files, and draws vector overlays above the image. Failed OSM downloads
+  warn and skip the OSM layers rather than aborting initialization, unless warnings are
+  configured to stop execution. Only features entirely contained in the image's study-area
+  bounding box are created and exported.
+
 #### Model dependencies view
 
 **Show dependencies** in the navigator or GAML editor opens an interactive graph of a saved
@@ -1447,6 +1465,17 @@ light/dark editor backgrounds, applied on Save and included in version 2 exports
 version 1 imports remain supported. Game of Life (grid agents), the basic agent-based SIR
 and simple Lotka-Volterra demos receive a paper-and-ink visual treatment.
 See [palette documentation and examples](VintageColorPalettes).
+
+#### One-time migration of saved preference defaults
+
+Before persisted preferences are loaded, GAMA checks a hidden migration-version marker.
+For each covered changed default, a stored value matching the 2025 default is removed so the
+new default applies; a different value is preserved. An intentional choice equal to an old
+default is indistinguishable and also adopts the new default. JVM `-D` overrides still take
+precedence. Per-theme editor colors are preserved when any saved color differs from the 2025
+palette, and that theme is switched to use the saved colors. Removed keys, including
+`pref_error_text_color` and `pref_warning_text_color`, are cleaned up. See the
+[preference migration guide](Migrating-from-2025-06#preferences-and-defaults).
 
 #### Display viewport dimensions and mouse-coordinate aliases
 
