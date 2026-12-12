@@ -2,6 +2,9 @@
 
 The **Navigator** lists projects and models in the current workspace, along with projects linked from the GAMA installation. You can open a model or manage its project from this view.
 
+For navigator icon preferences, the Dependencies and Versions views, and the
+extension API, see the [Navigator reference](NavigatorReference).
+
 ![The Navigator in GAMA's Modeling perspective, outlined beside an open model editor.](resources/images/workspaceProjectsAndModels/navigator_first.png)
 
 ## Status of projects and models

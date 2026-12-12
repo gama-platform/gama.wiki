@@ -791,7 +791,7 @@ refresh it automatically. The graph reads saved sources, not unsaved editor cont
 
 An optional resource display shows literal file paths referenced by each model. It does not
 infer dynamically constructed paths, may include output filenames, and does not fetch remote
-resources. See the [Dependencies view documentation](https://github.com/gama-platform/gama/blob/main/gama.ui.navigator/README.md#dependencies)
+resources. See the [Dependencies view documentation](NavigatorReference#dependencies)
 ([`2f106dd50`](https://github.com/gama-platform/gama/commit/2f106dd50)).
 
 #### Workspace models organisation and navigator
@@ -850,7 +850,7 @@ plugin-qualified ID, a provider class, an anchor before a built-in folder and an
 They can provide their own context-menu actions while opting out of standard workspace operations.
 The API does not register model-library categories or create workspace projects. GAMA's own
 Data, Demos, Library, Recipes, Tutorials, Tests and User folders use the same registry. See the
-[navigator extension guide](https://github.com/gama-platform/gama/blob/main/gama.ui.navigator/README.md#declaration-and-placement)
+[navigator extension guide](NavigatorReference#declaration-and-placement)
 ([`e456d2839`](https://github.com/gama-platform/gama/commit/e456d2839)).
 
 #### Preference editor reset
