@@ -908,7 +908,7 @@ experiment ParticleLife mode: gui {
 }
 ```
 
-*Example — `Testing Restitution.gaml` and `EXPERIMENT_AGENT.md` (commands that belong to the experiment):*
+*Example — `Testing Restitution.gaml` and the [experiment guide](ExperimentAgent) (commands that belong to the experiment):*
 ```gaml
 experiment "Test Restitution !" mode: gui {
     user_command "  Move balls" color: rgb(133, 177, 205) of: experiment {
