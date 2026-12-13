@@ -32,7 +32,7 @@ Open **Support > Install third-party extensions...** to use the standard Eclipse
 
 ![The Available Software dialog with an update site entered in the Work with field.](resources/images/installationAndLaunching/install_thirdparty_dialog.png)
 
-The community site uses the Eclipse release that GAMA is built on. For GAMA 2026-11, the address is `https://updates.gama-platform.org/plugin/2026-06`. The GAMA version number is not used in this URL.
+The community site uses the Eclipse release that GAMA is built on. For GAMA 2026-12, the address is `https://updates.gama-platform.org/plugin/2026-06`. The GAMA version number is not used in this URL.
 
 Review the features and dependencies before completing an installation. Accept the licences required by the selected features, then follow the prompts to restart GAMA. The extension is available after the restart.
 

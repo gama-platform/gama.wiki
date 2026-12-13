@@ -27,7 +27,7 @@ The same file can also carry preferences: a JVM system property such as `-Dpref_
 
 ## Using Eclipse and SWT flags
 
-GAMA 2026-11 is built on the Eclipse Rich Client Platform: the installation ships the OSGi framework 3.24 (`org.eclipse.osgi_3.24.100`), the Equinox launcher 1.7 (`org.eclipse.equinox.launcher_1.7.100`) and SWT 3.133 (`org.eclipse.swt.win32.win32.x86_64_3.133.0`). The links below point at the 2026-03 online documentation of Eclipse; the release train these components were cut from is not stated by the installation itself.
+GAMA 2026-12 is built on the Eclipse Rich Client Platform: the installation ships the OSGi framework 3.24 (`org.eclipse.osgi_3.24.100`), the Equinox launcher 1.7 (`org.eclipse.equinox.launcher_1.7.100`) and SWT 3.133 (`org.eclipse.swt.win32.win32.x86_64_3.133.0`). The links below point at the 2026-03 online documentation of Eclipse; the release train these components were cut from is not stated by the installation itself.
 
 More precisely, GAMA uses the **Eclipse Runtime** which provides the foundational support for plug-ins, extension points and extensions (among other facilities), it's the application structure and is built on top of the [OSGi framework](https://www.osgi.org/resources/what-is-osgi/).
 

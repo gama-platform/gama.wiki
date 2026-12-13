@@ -24,7 +24,7 @@ The attributes below are declared by the species (as getters of `PlatformAgent`)
 |---|---|
 | `machine_time` | current system time, in milliseconds since the UNIX epoch. The way to measure the wall-clock duration of a simulation |
 | `workspace_path` | absolute path of the workspace |
-| `version` | version of the GAMA bundle (e.g. `2026.11.0`) |
+| `version` | version of the GAMA bundle (e.g. `2026.12.0`) |
 | `platform` | name of the operating system |
 | `info` | complete system information, the block to paste in a bug report |
 | `plugins` | list of the symbolic names of every installed bundle |

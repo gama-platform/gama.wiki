@@ -1,8 +1,8 @@
-# Migrating from GAMA 2025-06 to 2026-11
+# Migrating from GAMA 2025-06 to 2026-12
 
 This guide explains how to update models written for the stable
 [GAMA 2025-06 release (`2025.06.4`)](https://github.com/gama-platform/gama/releases/tag/2025.06.4)
-to GAMA 2026-11. Examples distinguish required fixes, deprecated syntax that is still accepted and
+to GAMA 2026-12. Examples distinguish required fixes, deprecated syntax that is still accepted and
 optional modernization.
 
 Java plugin developers should also read [Migrating Java plugins from GAMA 2025-06](Migrating-plugins-from-2025-06).
@@ -1525,7 +1525,7 @@ for the complete change.
 
 ## Execution controls: `pause`, `resume` and `paused`
 
-**GAMA 2026-11:** execution control now belongs to the experiment agent. Simulation/model-species `pause` and `resume` remain compatible but are deprecated delegates; both keep their legacy `nil` return.
+**GAMA 2026-12:** execution control now belongs to the experiment agent. Simulation/model-species `pause` and `resume` remain compatible but are deprecated delegates; both keep their legacy `nil` return.
 
 | Before | Replacement |
 |---|---|

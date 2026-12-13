@@ -1,6 +1,6 @@
 # Preferences
 
-GAMA preferences control the application interface, editor, experiment execution, displays, network access and data handling. In GAMA 2026-11, the Preferences view has six tabs: **Interface**, **Editors**, **Execution**, **Displays**, **Network** and **Data and Operators**. Each tab groups related settings. A preference row shows its label and control; when a preference is exposed to GAML, its context menu gives the variable name.
+GAMA preferences control the application interface, editor, experiment execution, displays, network access and data handling. The Preferences view has six tabs: **Interface**, **Editors**, **Execution**, **Displays**, **Network** and **Data and Operators**. Each tab groups related settings. A preference row shows its label and control; when a preference is exposed to GAML, its context menu gives the variable name.
 
 By default, GAMA stores preferences for the current operating-system user. They are shared between that user's workspaces and GAMA installations. To use a store scoped to one GAMA installation instead, start GAMA with `-Duse_global_preference_store=false`. The two stores are separate; changing this option does not copy existing values between them.
 

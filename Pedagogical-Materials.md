@@ -1,6 +1,6 @@
 # Pedagogical materials
 
-This page collects supplementary course notes, exercise sheets and example model files. Many resources are labelled for GAMA 1.9.x or 1.8.2; their code and interface instructions may differ from GAMA 2026-11. For current workflows, start with the [tutorials](Tutorials) and the [GAML reference](GamlReference).
+This page collects supplementary course notes, exercise sheets and example model files. Many resources are labelled for GAMA 1.9.x or 1.8.2; their code and interface instructions may differ from GAMA 2026-12. For current workflows, start with the [tutorials](Tutorials) and the [GAML reference](GamlReference).
 
 ## Initiation to algorithms with Scratch
 A set of exercises for your first step to algorithms using the graphical tool Scratch: [PDF](resources/other/PedagogicalMaterial/InitiationtoAlgorithmicswithScratch.pdf).

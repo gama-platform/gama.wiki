@@ -1,9 +1,9 @@
-# Migrating Java plugins from GAMA 2025-06 to 2026-11
+# Migrating Java plugins from GAMA 2025-06 to 2026-12
 
 This guide is for developers of Java plugins and contributors to GAMA. It describes the changes to the
 build environment and Java APIs between the stable
 [GAMA 2025-06 release (`2025.06.4`)](https://github.com/gama-platform/gama/releases/tag/2025.06.4)
-and GAMA 2026-11. Changes to GAML models are described in [Migrating from GAMA 2025-06](Migrating-from-2025-06).
+and GAMA 2026-12. Changes to GAML models are described in [Migrating from GAMA 2025-06](Migrating-from-2025-06).
 The [Changelog](Changelog) lists every change.
 
 ## At a glance

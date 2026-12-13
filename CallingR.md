@@ -1,6 +1,6 @@
 # Calling R from a GAMA model
 
-The RJava extension connects GAML to R through the `rJava` package and JRI. It is now listed in the community organization's archived `gama.plugin.legacy` repository, which keeps legacy plugins for reference. Compatibility with GAMA 2026-11 is not established here; check whether a compatible build is available before installing the extension. This page describes the integration provided by the legacy source, not a guarantee that it works with the current release. See the [legacy plugin repository](https://github.com/gama-platform-plugins/gama.plugin.legacy).
+The RJava extension connects GAML to R through the `rJava` package and JRI. It is now listed in the community organization's archived `gama.plugin.legacy` repository, which keeps legacy plugins for reference. Compatibility with GAMA 2026-12 is not established here; check whether a compatible build is available before installing the extension. This page describes the integration provided by the legacy source, not a guarantee that it works with the current release. See the [legacy plugin repository](https://github.com/gama-platform-plugins/gama.plugin.legacy).
 
 ## Requirements and configuration
 

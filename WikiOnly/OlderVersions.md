@@ -2,13 +2,13 @@
 
 GAMA has evolved through successive releases since 2007. The [GitHub releases page](https://github.com/gama-platform/gama/releases) lists available downloads. For previous versions, see the archive below.
 
-## GAMA 2026-11 (November 2026)
+## GAMA 2026-12 (December 2026)
 
-GAMA 2026-11 is the current stable release. It introduces faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, syntax changes, geospatial capabilities (GeoPackage import/export and raster grid writing), more chart customization, and additional plugins. See the [Changelog](Changelog) for the complete list of changes. The [migration guide](Migrating-from-2025-06) describes changes when moving from GAMA 2025-06.
+GAMA 2026-12 is the current stable release. It introduces faster simulations, a new `dataframe` type for manipulating tabular data directly in GAML, a class system for defining custom data structures, syntax changes, geospatial capabilities (GeoPackage import/export and raster grid writing), more chart customization, and additional plugins. See the [Changelog](Changelog) for the complete list of changes. The [migration guide](Migrating-from-2025-06) describes changes when moving from GAMA 2025-06.
 
 ## GAMA 2025-06 (June 2025)
 
-GAMA 2025-06 was the previous recommended version. It was the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users. It added new GAML operators, better error handling, and improved server and headless capabilities, together with work on the user interface, the installer and the build system, and an enlarged model library.
+GAMA 2025-06 was the previous stable version. It was the first version with the new naming convention using dates instead of numbers, the goal being to be more understandable for users. It added new GAML operators, better error handling, and improved server and headless capabilities, together with work on the user interface, the installer and the build system, and an enlarged model library.
 
 ![splashscreen 2025-06](resources/images/splashscreens/splash_2025-06.png)
 

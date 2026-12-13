@@ -1,6 +1,6 @@
 # Updating GAMA
 
-Unless you are running a version of GAMA built from the sources of the project (see [Installing a development version](InstallingDevVersion)), you are running a **release**, identified by a version number (2025.06.4, 2026-11, ...), which installs a fixed set of plugins on your machine. GAMA supports updating itself from the project's update site: it can fetch newer versions of the plugins that constitute the platform, and add plugins that were not installed at first.
+Unless you are running a version of GAMA built from the sources of the project (see [Installing a development version](InstallingDevVersion)), you are running a **release**, identified by a version number (2025.06.4, 2026-12, ...), which installs a fixed set of plugins on your machine. GAMA supports updating itself from the project's update site: it can fetch newer versions of the plugins that constitute the platform, and add plugins that were not installed at first.
 
 New plugins from the community or from third-party developers are covered by the page dedicated to [the installation of new plugins](InstallingPlugins); this one deals with keeping the platform itself up to date.
 

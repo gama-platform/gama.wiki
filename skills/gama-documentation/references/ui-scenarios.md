@@ -39,7 +39,7 @@ in-progress run. Record all step results before treating a run as complete.
 {
   "scenario": "create-first-model",
   "revision": 1,
-  "build": "2026-11 build or commit identifier",
+  "build": "2026-12 build or commit identifier",
   "context": {
     "platform": "<the operating system and version the frames come from>",
     "locale": "en-US",

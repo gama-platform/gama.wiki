@@ -1030,7 +1030,7 @@ editor hooks stay in GAMA (see *GitHub Copilot: independent optional integration
 The LLM plugin (repository
 [gama-platform-plugins/gama.plugin.llm](https://github.com/gama-platform-plugins/gama.plugin.llm),
 branch `GAMA_2026-06`) is built on LangChain4j. It moved from the experimental plug-ins to the
-regular GAMA plug-ins, now targets GAMA 2026-06 and is published on the plug-in update site in
+regular GAMA plug-ins, now targets GAMA 2026-12 and is published on the plug-in update site in
 the AI category.
 
 - **Renamed from MCP to LLM.** The former `gama.plugin.mcp` is now the `gama.plugin.llm`
@@ -1086,7 +1086,7 @@ The graphical modelling plugin ([gama-platform-plugins/gama.graphical.modeling](
 
 ##### Packaging and compatibility
 - Now distributed as a separate plugin (feature `gama.ui.feature.diagram`) from the GAMA plugins update site, listed in its own category. It is no longer bundled with the core platform.
-- Updated for the GAMA 2026-06 API and the new GAML syntax. Diagrams are now imported from the compiler's model descriptions instead of executable models, so source bodies, explicit facets, inheritance and documentation are preserved.
+- Updated for the GAMA 2026-12 API and the new GAML syntax. Diagrams are now imported from the compiler's model descriptions instead of executable models, so source bodies, explicit facets, inheritance and documentation are preserved.
 - Automatic layout needs a GAMA installation whose `gama.dependencies` bundle exports Jungrapht. This is the case for GAMA 2026.
 
 ##### Live diagrams from GAML

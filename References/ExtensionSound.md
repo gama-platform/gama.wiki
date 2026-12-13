@@ -44,7 +44,7 @@ The pool holds only two players for the whole platform. While both are taken, `s
 
 ## The `music` skill
 
-The extension also registers a skill named `music`, backed by the MIDI synthesizer of the virtual machine. It is declared in `GamlAdditions` without any member: in 2026-11 it exposes no action to GAML, and `skills: [music]` on a species has no visible effect.
+The extension also registers a skill named `music`, backed by the MIDI synthesizer of the virtual machine. It is declared in `GamlAdditions` without any member: in 2026-12 it exposes no action to GAML, and `skills: [music]` on a species has no visible effect.
 
 ## Runnable model
 
