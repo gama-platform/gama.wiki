@@ -6,7 +6,7 @@ This page compares the final 2025-06 release, [`2025.06.4`](https://github.com/g
 
 The inventory covers GAMA's registered `Pref` settings at the pinned snapshots, including hidden settings, optional UI/plugin settings and the per-theme preferences generated for syntax highlighting. Registration of some entries depends on the corresponding UI or plugin being initialized. It does not claim to inventory arbitrary Eclipse, operating-system or third-party plug-in preferences. A registration with no application use in either snapshot is omitted from the tables; two hidden color preferences remain listed because they were used in 2025.
 
-There are **188** registered keys in 2025, **297** in 2026.11.1, and **298** in the `main` snapshot: **117 added**, **7 deleted**, and **181 retained** compared with 2025. Of the retained keys, **42** have changed defaults (including 33 syntax colors), **42** have changed names, and **15** changed hidden/visible status in the full preferences dialog. No retained key changed its GAML exposure flag. In 2026.11.1, one fewer key is added than in this `main` snapshot.
+There are **188** registered keys in 2025, **297** in 2026.11.1, and **297** in the `main` snapshot: **117 added**, **8 deleted**, and **180 retained** compared with 2025. Of the retained keys, **42** have changed defaults (including 33 syntax colors), **41** have changed names, and **14** changed hidden/visible status in the full preferences dialog. No retained key changed its GAML exposure flag. In 2026.11.1, one fewer key is added than in this `main` snapshot.
 
 For practical upgrade choices, see [Preferences and defaults in the migration guide](Migrating-from-2025-06#preferences-and-defaults). The [detailed CSV](https://raw.githubusercontent.com/wiki/gama-platform/gama/Preference-changes-2025-06-to-2026.csv) includes types, raw expressions and source-use evidence.
 
@@ -254,7 +254,6 @@ For practical upgrade choices, see [Preferences and defaults in the migration gu
 | `pref_optimize_constant_expressions` | Optimize constant expressions (experimental, performs a rebuild of models) |  | Retained | `false` | No | H → H | Y → Y | Y → Y |
 | `pref_point_tolerance` | Tolerance for the comparison of points |  | Retained | `0.0` | No | V → H | Y → Y | Y → Y |
 | `pref_required_plugins` | Automatically add the plugins required to compile and run a model when editing it |  | Retained | `false` | No | H → H | N → N | Y → Y |
-| `pref_use_pooling` | Use object pooling (experimental) | Use object pooling to reduce memory usage (still experimental) | Retained | `false` | No | V → H | Y → Y | Y → Y |
 
 ### Editor syntax highlighting
 
@@ -379,6 +378,7 @@ For practical upgrade choices, see [Preferences and defaults in the migration gu
 | `pref_parallel_species` | Make species schedule their agents in parallel (prevents the reproducibility of simulations) |  | Deleted | `false` → — | — | V → — | Y → — | Y → — |
 | `pref_parallel_threshold` | Size under which populations are executed sequentially |  | Deleted | `20` → — | — | V → — | Y → — | Y → — |
 | `pref_synchronize_quadtree` | Forces the spatial index to synchronize its operations. Useful for interactive models where the users interfere or parallel models with concurrency errors. Note that it may slow down simulations with a lot of mobile agents |  | Deleted | `true` → — | — | V → — | Y → — | Y → — |
+| `pref_use_pooling` | Use object pooling to reduce memory usage (still experimental) |  | Deleted | `false` → — | — | V → — | Y → — | Y → — |
 
 ## Source references
 
