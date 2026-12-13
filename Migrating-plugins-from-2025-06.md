@@ -212,6 +212,25 @@ The `GamaPreferences.Runtime.CORE_SERVER_*` fields have moved to `gama.server.Se
 
 The **External GAMA Controller** recipe and its browser assets now ship with `gama.server` under **Recipes > GAMA Server**. General networking examples remain in `gama.extension.network`.
 
+### Alternative control architectures extension
+
+The FSM, rule-based, task-based, and user-control architectures have moved from `gama.core` to
+`gama.extension.architectures`. Update Java imports and `Require-Bundle` declarations when using
+their classes:
+
+| Architecture | Before | After |
+|---|---|---|
+| FSM | `gama.gaml.architecture.fsm` | `gama.extension.architectures.fsm` |
+| Rule-based | `gama.gaml.architecture.rules` | `gama.extension.architectures.rules` |
+| Task-based | `gama.gaml.architecture.tasks` | `gama.extension.architectures.tasks` |
+| User-control | `gama.gaml.architecture.user` | `gama.extension.architectures.user` |
+
+The `reflex` architecture remains in `gama.core`. GAML syntax is unchanged. The new bundle is part
+of `gama.feature.core` and the standard distribution; custom products or launches that enumerate
+bundles must include `gama.extension.architectures` for models using these architectures. UI code
+that handles user panels should depend on `IStatement.UserPanel` from `gama.api`, rather than the
+extension's concrete `UserPanelStatement`.
+
 ## Java Annotations - Import Path Changed
 
 All GAML-related Java annotations have moved to **top-level** interfaces in `gama.annotations`. Update your imports accordingly.

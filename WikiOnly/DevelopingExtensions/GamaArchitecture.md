@@ -21,7 +21,7 @@ To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA
 | `gaml.grammar` | The Xtext grammar of GAML (`src/gaml/grammar/Gaml.xtext`) and its MWE2 generator (`Generate_GAML_Artefacts.mwe2`). It is only needed to regenerate the parser, which is written into `gaml.compiler/src-gen` and `gama.ui.editor/src-gen` (**GAMA > Repair GAMA plugins > Regenerate Xtext grammar**). It is not part of the runtime. |
 | `gama.api` | The public API: interfaces (`IAgent`, `IScope`, `IShape`, `IList`, `IType`...), the static factories (`GamaListFactory`, `GamaPointFactory`...), the types (`Types`), the runtime entry point `gama.api.GAMA`, and the loader of language extensions (`gama.api.additions.GamaBundleLoader`). It also declares the extension points used by the other plugins. See [Introduction to the GAMA Java API](Introduction-To-Gama-Java-API). |
 | `gaml.compiler` | The GAML compiler (parser, validation, scoping, descriptions, expressions), built on Xtext. Depends on `gama.api`. |
-| `gama.core` | The implementation: agents, populations, simulations and experiments, topologies, outputs, and most of the built-in GAML operators (`gama.gaml.operators`), statements (`gama.gaml.statements`), skills (`gama.gaml.skills`) and architectures. Its activator (`gama.core.CoreActivator`) installs the concrete factories into `gama.api` and loads all the language additions. |
+| `gama.core` | The implementation: agents, populations, simulations and experiments, topologies, outputs, and most of the built-in GAML operators (`gama.gaml.operators`), statements (`gama.gaml.statements`) and skills (`gama.gaml.skills`). It also provides the default `reflex` control architecture. Its activator (`gama.core.CoreActivator`) installs the concrete factories into `gama.api` and loads all the language additions. |
 | `gama.workspace` | Integration with the Eclipse workspace: GAMA project natures, models manager, status messages. |
 | `gama.headless` | The runtime without user interface (batch, server mode, tests). Defines the `gama.headless.product` application. |
 | `gama.library` | The models library (examples, tutorials) and model tests shipped with GAMA. |
@@ -33,6 +33,7 @@ To create a new plugin, use the **New GAMA Plugin** wizard supplied by the [GAMA
 
 | Plugin | Contents |
 |---|---|
+| `gama.extension.architectures` | FSM, rules, task-based, and user-control architectures; part of the core feature |
 | `gama.extension.batch` | Exploration and calibration methods for batch experiments |
 | `gama.extension.bdi` | The BDI (Belief-Desire-Intention) architecture |
 | `gama.extension.charts` | The `chart`, `data` and `datalist` statements, their JFreeChart rendering and the default chart preferences. Part of the core feature |
@@ -200,7 +201,7 @@ flowchart TD
 
 | Feature | Plugins |
 |---|---|
-| `gama.feature.core` | Core runtime, compiler, workspace, processor and standard extensions such as batch, maths, statistics, traffic and data access plugins |
+| `gama.feature.core` | Core runtime, compiler, workspace, processor and standard extensions such as architectures, batch, charts, maths, statistics, traffic and data access plugins |
 | `gama.feature.dependencies` | `gama.dependencies` and the third-party bundles it needs |
 | `gama.feature.extensions` | Standard extensions: `bdi`, `fipa`, `physics`, `pedestrian`, `serialize`, ... |
 | `gama.feature.extension.image` / `.sound` / `.stats` | One extension each |

@@ -1,29 +1,34 @@
 [//]: # (keyword|concept_architecture)
 # Control Architectures
 
-GAML lets a species use a built-in control architecture to organize its behavior.
+GAML lets a species use a control architecture to organize how its agents behave at each scheduled step. A species has one architecture, selected with the `control:` facet. If the facet is omitted, GAMA uses `reflex`. The population schedule and `frequency:` still determine when agents are stepped; the architecture determines what each agent does during that step.
 
 [//]: # (keyword|concept_behavior)
-These architectures supplement the [common behavior structure](DefiningActionsAndBehaviors#behaviors). A species has one control architecture, selected with the `control` facet. Some architectures also run the species' reflexes; the sections below describe their execution order.
+Architectures supplement the [common behavior structure](DefiningActionsAndBehaviors#behaviors). The table compares their per-step behavior; lifecycle statements such as `init` and `abort` are separate.
 
-The attachment of a control architecture to a species is done through the facets `control`.
-
-For example, the given code attaches the `fsm` control architecture to the dummy species.
+For example, this species uses an FSM:
 ```
 species dummy control: fsm {
 }
 ```
 
-GAMA integrates several agent control architectures that can be used in addition to the common behavior structure:
+| `control:` | Per-step behavior | Useful when |
+|---|---|---|
+| omitted or `reflex` | Runs the species' `reflex` statements in declaration order. | Behavior is a straightforward sequence of recurring actions. |
+| [`fsm`](#finite-state-machine) | Runs reflexes, then the current state and its transitions. | Behavior depends on a discrete mode or stage. |
+| [`weighted_tasks`](#task-based) | Runs reflexes, then the single task with the highest positive weight. The first declared task wins a tie. | One task should take precedence over alternatives. |
+| [`sorted_tasks`](#task-based) | Runs reflexes, then all tasks from highest to lowest weight. | Several tasks should run in priority order. |
+| [`probabilistic_tasks`](#task-based) | Runs reflexes, then chooses one task with probability proportional to its weight. Use non-negative weights with a positive total. | One of several tasks should be sampled according to relative weights. |
+| [`rules`](#rules-based-architecture) | Runs reflexes, then every rule whose condition is true, in descending priority order. | Multiple condition-and-priority rules may apply in one step. |
+| [`user_first`](#user_only-user_first-user_last) | Runs the user-control state, then reflexes. | User input should be handled before automatic behavior. |
+| [`user_last`](#user_only-user_first-user_last) | Runs reflexes, then the user-control state. | Automatic behavior should run before user input. |
+| [`user_only`](#user_only-user_first-user_last) | Runs the user-control state without reflexes. | Agent behavior should be controlled entirely through the UI. |
+| `simple_bdi`, `parallel_bdi` | Run BDI behavior; see the [BDI guide](https://github.com/gama-platform/gama/wiki/BDIAgents). | The model uses beliefs, desires, intentions, plans, or norms. |
 
-* [fsm](#finite-state-machine): finite state machine based behavior model. During its life cycle, the agent can be in several states. At any given time step, it is in one single state. Such an agent needs to have one initial state (the state in which it will be at its initialization)
-* [weighted\_tasks](#task-based): task-based control architecture. At any given time, only the task with the maximal weight is executed.
-* [sorted\_tasks](#task-based): task-based control architecture. At any given time, the tasks are all executed in the order specified by their weights (highest first).
-* [probabilistic\_tasks](#task-based): task-based control architecture. This architecture uses the weights as a support for making a weighted probabilistic choice among the different tasks. If all tasks have the same weight, one is randomly chosen at each step.
-* [rules](#rules-based-architecture): rules-based control architecture. This architecture uses a set of rules, that will be executed if a given condition is fulfilled and in an order defined by a priority.
-* [user\_only](#user_only-user_first-user_last): allows users to take control over an agent during the course of the simulation. With this architecture, only the user control the agents (no reflexes).
-* [user\_first](#user_only-user_first-user_last): allows users to take control over an agent during the course of the simulation. With this architecture, the user actions are executed before the agent reflexes.
-* [user\_last](#user_only-user_first-user_last): allows users to take control over an agent during the course of the simulation. With this architecture, the user actions are executed after the agent reflexes.
+`fsm`, `rules`, the task architectures, and the user-control architectures are provided by
+`gama.extension.architectures`; `simple_bdi` and `parallel_bdi` are provided by
+`gama.extension.bdi`. Both are included in standard GAMA products. Custom products or launches
+that select bundles manually must include the bundle used by the model.
 
 An [exhaustive list of the architectures available with GAMA](BuiltInArchitectures) provides all the variables and additional actions provided by an architecture.
 
@@ -34,11 +39,11 @@ An [exhaustive list of the architectures available with GAMA](BuiltInArchitectur
 
 **FSM (Finite State Machine)** is a finite state machine-based behavior model. During its life cycle, the agent can be in several states. At any given time step, it is in one single state. Such an agent needs to have one initial state (the state in which it will be at its initialization).
 
-At each simulation step, the agent runs its reflexes and then its current state. Within the state, GAMA:
+At each simulation step, the agent runs its reflexes and then its current state. Within that state, GAMA:
 
-* first (only if he just entered in its current state) execute statement embedded in the `enter` statement,
-* the other statements in the state,
-* the transitions in declaration order. The first transition whose condition is true is taken.
+1. Executes the `enter` block, but only when the agent has just entered the state.
+2. Executes the state's other statements.
+3. Evaluates transitions in declaration order and takes the first one whose condition is true.
 
 An agent has one current state at a time. Only that state’s statements and transitions are evaluated during the step.
 
@@ -179,15 +184,15 @@ Here a possible result that can be obtained with one dummy agent:
 [//]: # (keyword|architecture_sorted_tasks)
 ## Task-Based
 
-GAMA integrated several **task-based** control architectures. Species can define any number of tasks within their body. At any given time, only one or several tasks are executed according to the architecture chosen:
+GAMA provides three **task-based** architectures. A species can define several tasks; each task has a `weight:` expression evaluated at every step. The selected architecture determines whether one task or all tasks run:
 
-* `weighted_tasks`: in this architecture, only the task with the maximal weight is executed.
-* `sorted_tasks`: in this architecture, the tasks are all executed in the order specified by their weights (biggest first)
-* `probabilistic_tasks`: this architecture uses the weights as a support for making a weighted probabilistic choice among the different tasks. If all tasks have the same weight, one is randomly chosen each step.
+* `weighted_tasks` runs only the task with the highest positive weight. If positive weights tie, the first declared task is selected.
+* `sorted_tasks` runs every task, from highest weight to lowest.
+* `probabilistic_tasks` selects one task at random, with probability proportional to its weight. Use non-negative weights whose sum is greater than zero; equal weights give each task the same chance.
 
 ### Declaration
 
-Using one of the task architectures for a species requires to use the **control** facet:
+Using a task architecture requires the **control** facet:
 
 ```
 species dummy control: weighted_tasks {
@@ -215,7 +220,7 @@ Besides a sequence of statements like `reflex`, a task contains the following ad
 * `weight`: Mandatory. The priority level of the task.
 
 #### Definition
-As `reflex`, a `task` is a sequence of statements that can be executed, at each time step, by the agent. If an agent owns several tasks, the scheduler chooses a task to execute based on its current priority weight value.
+Like a `reflex`, a `task` is a sequence of statements. The `weight:` expression is reevaluated every step, so the selected task or execution order can change as the model state changes.
 
 For example, consider the following example:
 ```
@@ -246,7 +251,7 @@ Here the result obtained with one dummy agent:
 
 ## Rules-based architecture
 
-The behavior of an agent with the rules-based architecture can contain `reflex` and `rule` statements. The `reflex` block will always be executed first. Then the rules are fired (executed) when their condition becomes true and in the order defined by their decreasing priorities.
+The behavior of an agent with the rules-based architecture can contain `reflex` and `do_rule` statements. Reflexes run first. Then every rule whose `when:` condition is true runs, ordered by decreasing `priority:`; this is not a first-match rule system. If `priority:` is omitted, its value is zero.
 
 ### Declaration
 
@@ -334,11 +339,11 @@ species user control: user_only {
 }
 ```
 
-With `user_first`, the user-control state is executed before the agent's reflexes. With `user_last`, reflexes run first and the user-control state runs afterward. `user_only` runs the user-control state without running the agent's reflexes.
+With `user_first`, the user-control state runs before the agent's reflexes. With `user_last`, reflexes run first and the user-control state runs afterward. `user_only` runs the user-control state without reflexes.
 
 ### Additional attribute
 
-Agents using these architectures have a boolean `user_controlled` attribute. When it is false, the user-control state is not executed. Reflexes still run with `user_first` and `user_last`; `user_only` does not run reflexes.
+Agents using these architectures have a boolean `user_controlled` attribute, initially `true`. Setting it to `false` skips the user-control state; `user_first` and `user_last` still run their reflexes, while `user_only` does not run reflexes.
 
 ### `user_panel`
 
@@ -356,7 +361,7 @@ This ensures great flexibility for the design of the user interface proposed to 
 Follows a simple example, where, every 10 steps, and depending on the value of an attribute called "advanced", either the basic or the advanced panel is proposed. (The full model is provided in the GAMA model library.)
 
 ```
-species user control:user_only {
+species user control: user_only {
    user_panel default initial: true {
       transition "Basic Control" when: every (10 #cycles) and !advanced_user_control;
       transition "Advanced Control" when: every(10 #cycles) and advanced_user_control;
@@ -389,10 +394,12 @@ species user control:user_only {
 }
 ```
 
-The panel marked with the `initial: true` facet will be the one run first when the agent is supposed to run. If none is marked, the first panel (in their definition order) is chosen.
+Mark the first panel to display with `initial: true`. If the architecture has a single panel, it is selected even without that facet; when there are multiple panels, mark one as initial. Later panels can be selected with transitions or by assigning `state` to an existing panel name.
 
-A special panel called `user_init` will be invoked only once when initializing the agent if it is defined.
-If no panel is described or if all panels are empty (i.e. no `user_command`), the control view is never invoked. If the control is said to be `user_only`, the agent will then not run any of its behaviors.
+A special panel called `user_init` is invoked only once when the agent is initialized, if it is defined.
+If there is no panel or a panel contains no `user_command`, the control view is not opened. `user_only`
+still evaluates its current state or panel, if one exists, but does not run reflexes; if the species
+defines no state or panel behavior, it has no automatic per-step behavior.
 
 [//]: # (endConcept|user_control_architecture)
 

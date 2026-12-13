@@ -15,6 +15,12 @@ species walker control: fsm {
 
 Without `control:`, a species uses `reflex`: its `reflex` statements are executed in declaration order at each scheduled step. GAMA provides several other architectures (see [Built-in architectures](BuiltInArchitectures)). A plugin can add new ones.
 
+The built-in FSM, rules, task-based, and user-control architectures are implemented in
+`gama.extension.architectures`; `reflex` remains in `gama.core`. The BDI architectures are in
+`gama.extension.bdi`. Both extensions are included in standard products. If a custom product or
+launch selects bundles explicitly, include the bundle that provides the architecture used by the
+model.
+
 Before you start, read [Developing Skills](DevelopingSkills) and [Developing Statements](DevelopingStatements): an architecture is a special skill, and it usually comes with its own behavior statements (like `state` for `fsm` or `task` for `weighted_tasks`). For the plugin set-up, see [Developing Plugins](Developing-Plugins).
 
 ## Java classes
@@ -173,7 +179,7 @@ When you extend `ReflexArchitecture`, override:
 
 ## Example: `fsm`
 
-`FsmArchitecture` (`gama.core/src/gama/gaml/architecture/fsm/FsmArchitecture.java`) declares the `state` and `states` attributes, collects `state` statements, and runs the current state after the reflexes. These complete methods show how it handles `state` declarations and execution:
+`FsmArchitecture` (`gama.extension.architectures/src/gama/extension/architectures/fsm/FsmArchitecture.java`) declares the `state` and `states` attributes, collects `state` statements, and runs the current state after the reflexes. These complete methods show how it handles `state` declarations and execution:
 
 ```java
 @Override
@@ -196,7 +202,7 @@ As in any skill, the getters and setters of an architecture receive the agent as
 
 ### Behavior statements
 
-The behaviors of an architecture are [statements](DevelopingStatements) of kind `ISymbolKind.BEHAVIOR`. Their `@inside` annotation gives the name of the architecture in `symbols`, so that they are only accepted in species that use it. On `FsmStateStatement` (`gama.core/src/gama/gaml/architecture/fsm/FsmStateStatement.java`), this complete annotation restricts `state` to FSM species:
+The behaviors of an architecture are [statements](DevelopingStatements) of kind `ISymbolKind.BEHAVIOR`. Their `@inside` annotation gives the name of the architecture in `symbols`, so that they are only accepted in species that use it. On `FsmStateStatement` (`gama.extension.architectures/src/gama/extension/architectures/fsm/FsmStateStatement.java`), this complete annotation restricts `state` to FSM species:
 
 ```java
 @inside (
@@ -208,7 +214,7 @@ The `task` statement uses the same mechanism with the three task-based architect
 
 ## Example: `weighted_tasks`
 
-`WeightedTasksArchitecture` (`gama.core/src/gama/gaml/architecture/tasks/WeightedTasksArchitecture.java`) runs reflexes, computes each task's weight and executes the task with the highest weight above `Double.MIN_VALUE`. The complete `executeOn` and `chooseTask` methods are:
+`WeightedTasksArchitecture` (`gama.extension.architectures/src/gama/extension/architectures/tasks/WeightedTasksArchitecture.java`) runs reflexes, computes each task's weight and executes the task with the highest positive weight. If positive weights tie, the first declared task is selected. The complete `executeOn` and `chooseTask` methods are:
 
 ```java
 @Override
@@ -239,14 +245,17 @@ protected WeightedTaskStatement chooseTask(final IScope scope) throws GamaRuntim
 
 | `control:` | Java class | Plugin |
 |---|---|---|
-| `reflex` (default) | `architecture/reflex/ReflexArchitecture` | `gama.core` |
-| `fsm` | `architecture/fsm/FsmArchitecture` | `gama.core` |
-| `weighted_tasks`, `sorted_tasks`, `probabilistic_tasks` | `architecture/tasks/...TasksArchitecture` | `gama.core` |
-| `rules` | `architecture/rules/RuleBasedArchitecture` | `gama.core` |
-| `user_first`, `user_last`, `user_only` | `architecture/user/User...ControlArchitecture` (extend `FsmArchitecture`) | `gama.core` |
+| `reflex` (default) | `gama.core/src/gama/gaml/architecture/reflex/ReflexArchitecture.java` | `gama.core` |
+| `fsm` | `gama.extension.architectures/src/gama/extension/architectures/fsm/FsmArchitecture.java` | `gama.extension.architectures` |
+| `weighted_tasks`, `sorted_tasks`, `probabilistic_tasks` | `gama.extension.architectures/src/gama/extension/architectures/tasks/` | `gama.extension.architectures` |
+| `rules` | `gama.extension.architectures/src/gama/extension/architectures/rules/RuleBasedArchitecture.java` | `gama.extension.architectures` |
+| `user_first`, `user_last`, `user_only` | `gama.extension.architectures/src/gama/extension/architectures/user/` (extend `FsmArchitecture`) | `gama.extension.architectures` |
 | `simple_bdi` | `gama.extension.bdi/src/gama/extension/bdi/SimpleBdiArchitecture.java` | `gama.extension.bdi` |
 | `parallel_bdi` | `gama.extension.bdi/src/gama/extension/bdi/SimpleBdiArchitectureParallel.java` | `gama.extension.bdi` |
 
-The paths in `gama.core` are relative to `gama.core/src/gama/gaml/`. The BDI architecture is a large example of an architecture defined in an extension plugin: it extends `ReflexArchitecture`, declares many attributes and actions, and comes with its own behavior statements (`plan`, `rule`, `perceive`...).
+`gama.core` provides the default `reflex` architecture; the other built-in architectures are
+contributed by the listed extension bundles. The BDI architecture is a large example of an
+architecture defined in an extension plugin: it extends `ReflexArchitecture`, declares many
+attributes and actions, and comes with its own behavior statements (`plan`, `rule`, `perceive`...).
 
 See also [Developing Skills](DevelopingSkills), [Developing Statements](DevelopingStatements) and the [index of annotations](DevelopingIndexAnnotations).
