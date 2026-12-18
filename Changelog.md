@@ -2939,6 +2939,7 @@ and bundled Life and Ant Foraging examples demonstrate matrix-based computation
 
 #### Random draws and statistical correctness
 
+- **Boltzmann (softmax) choice and distribution** - `boltzmann_distribution(scores)` returns a map with the same keys and normalized probabilities proportional to `exp(score / temperature)`. `boltzmann_choice(scores)` randomly draws one key according to those probabilities using the simulation's random generator. Both operators accept an optional temperature (default `1.0`). Lower temperatures favour higher scores more strongly, while higher temperatures make the distribution more uniform. Scores must be finite numbers (negative scores are allowed), and the temperature must be finite and strictly positive. For example, `boltzmann_distribution(["a"::2, "b"::0], 2.0)` gives probabilities of approximately `0.731` for `"a"` and `0.269` for `"b"`.
 - New statistical tools include one-way `anova`, two-factor `multi_anova` with interaction,
   coefficient standard errors/p-values on regression results, `spearman_correlation`, normalized
   `hsic` and permutation-based `hsic_p_value`. **Limitation:** the `glm` entry point currently
@@ -3134,6 +3135,7 @@ Each spelling is listed once; existing operators that only gained overloads are 
 - **Matrices, geometry and colors:** `convolution`, `convolve`, `horizontal_flip`, `ifelse`,
   `native_identity`, `rotation_matrix`, `scale_matrix`, `shift`, `vertical_flip`,
   `vintage_colors`.
+- **Random draws:** `boltzmann_choice`, `boltzmann_distribution`.
 - **Statistics:** `anova`, `glm`, `hsic`, `hsic_p_value`, `morris_analysis`, `multi_anova`,
   `power_test`, `rolling_se`, `rolling_vc`, `sobol_analysis`, `spearman_correlation`,
   `stochanalysis`.
