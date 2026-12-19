@@ -225,7 +225,7 @@ Note that due to the fact that actions are written by modelers, the general func
 ----
 
 ### Random operators
-[binomial](OperatorsBC#binomial), [exp_density](OperatorsDH#exp_density), [exp_rnd](OperatorsDH#exp_rnd), [flip](OperatorsDH#flip), [gamma_density](OperatorsDH#gamma_density), [gamma_rnd](OperatorsDH#gamma_rnd), [gamma_trunc_rnd](OperatorsDH#gamma_trunc_rnd), [gauss](OperatorsDH#gauss), [generate_terrain](OperatorsDH#generate_terrain), [lognormal_density](OperatorsIM#lognormal_density), [lognormal_rnd](OperatorsIM#lognormal_rnd), [lognormal_trunc_rnd](OperatorsIM#lognormal_trunc_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [rnd_choice](OperatorsNR#rnd_choice), [sample](OperatorsSZ#sample), [shuffle](OperatorsSZ#shuffle), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_density](OperatorsSZ#weibull_density), [weibull_rnd](OperatorsSZ#weibull_rnd), [weibull_trunc_rnd](OperatorsSZ#weibull_trunc_rnd)
+[binomial](OperatorsBC#binomial), [boltzmann_choice](OperatorsBC#boltzmann_choice), [boltzmann_distribution](OperatorsBC#boltzmann_distribution), [exp_density](OperatorsDH#exp_density), [exp_rnd](OperatorsDH#exp_rnd), [flip](OperatorsDH#flip), [gamma_density](OperatorsDH#gamma_density), [gamma_rnd](OperatorsDH#gamma_rnd), [gamma_trunc_rnd](OperatorsDH#gamma_trunc_rnd), [gauss](OperatorsDH#gauss), [generate_terrain](OperatorsDH#generate_terrain), [lognormal_density](OperatorsIM#lognormal_density), [lognormal_rnd](OperatorsIM#lognormal_rnd), [lognormal_trunc_rnd](OperatorsIM#lognormal_trunc_rnd), [poisson](OperatorsNR#poisson), [rnd](OperatorsNR#rnd), [rnd_choice](OperatorsNR#rnd_choice), [sample](OperatorsSZ#sample), [shuffle](OperatorsSZ#shuffle), [skew_gauss](OperatorsSZ#skew_gauss), [truncated_gauss](OperatorsSZ#truncated_gauss), [weibull_density](OperatorsSZ#weibull_density), [weibull_rnd](OperatorsSZ#weibull_rnd), [weibull_trunc_rnd](OperatorsSZ#weibull_trunc_rnd)
 
 ----
 
@@ -3672,6 +3672,68 @@ Application of a blurrying filter to the image passed in parameter. This operati
 
 
 
+### `boltzmann_choice`
+
+#### Possible uses: 
+* **`boltzmann_choice`** (`map<unknown,float>`) --->  `unknown`
+* `map<unknown,float>` **`boltzmann_choice`** `float` --->  `unknown`
+* **`boltzmann_choice`** (`map<unknown,float>` , `float`) --->  `unknown` 
+
+**Result:** Draws a key from a map of scores using their Boltzmann probabilities at temperature 1.0.
+
+Draws a key from a map of scores with probabilities given by boltzmann_distribution at the specified temperature. The draw uses the simulation's random seed.
+
+#### Special cases:     
+* Scores must be finite numbers. Negative scores are allowed.    
+* The temperature must be finite and strictly positive.    
+* An empty map or nil returns nil.
+
+#### Examples: 
+``` 
+string var0 <- boltzmann_choice(["a"::2]); // var0 equals "a" 
+string var1 <- boltzmann_choice(["a"::2, "b"::0], 0.001); // var1 equals "a"
+```
+      
+
+
+**See also:** [boltzmann_distribution](OperatorsBC#boltzmann_distribution), [rnd_choice](OperatorsNR#rnd_choice), 
+    	
+----
+
+
+
+
+### `boltzmann_distribution`
+
+#### Possible uses: 
+* **`boltzmann_distribution`** (`map<unknown,float>`) --->  `map<unknown,float>`
+* `map<unknown,float>` **`boltzmann_distribution`** `float` --->  `map<unknown,float>`
+* **`boltzmann_distribution`** (`map<unknown,float>` , `float`) --->  `map<unknown,float>` 
+
+**Result:** Returns a map with the same keys and their Boltzmann probabilities at temperature 1.0.
+
+Returns a map with the same keys and probabilities proportional to exp(score / temperature). A lower temperature favors higher scores more strongly.
+
+#### Special cases:     
+* Scores must be finite numbers. Negative scores are allowed.    
+* The temperature must be finite and strictly positive.    
+* An empty map returns an empty map, and nil returns nil.
+
+#### Examples: 
+``` 
+map<string,float> var0 <- boltzmann_distribution(["a"::2, "b"::2]); // var0 equals ["a"::0.5, "b"::0.5] 
+float var1 <- round(boltzmann_distribution(["a"::2, "b"::0], 2.0)["a"] * 1000) / 1000.0; // var1 equals 0.731
+```
+      
+
+
+**See also:** [boltzmann_choice](OperatorsBC#boltzmann_choice), [rnd_choice](OperatorsNR#rnd_choice), 
+    	
+----
+
+
+
+
 ### `bool`
 
 #### Possible uses: 
@@ -6487,9 +6549,9 @@ geometry var0 <- elliptical_arc({0,0},{10,10},5.0, 20); // var0 equals a geometr
 ### `empty`
 
 #### Possible uses: 
-* **`empty`** (`container<KeyType,ValueType>`) --->  `bool` 
+* **`empty`** (`container<unknown,unknown>`) --->  `bool` 
 
-**Result:** true if the operand is empty, false otherwise.  
+**Result:** true if the operand is empty or nil, false otherwise.  
 
 **Comment:** the empty operator behavior depends on the nature of the operand
 
@@ -15482,7 +15544,7 @@ int var1 <- rnd_choice([0.2,0.5,0.3]); // var1 equals 2/10 chances to return 0, 
       
 
 
-**See also:** [rnd](OperatorsNR#rnd), 
+**See also:** [boltzmann_choice](OperatorsBC#boltzmann_choice), [boltzmann_distribution](OperatorsBC#boltzmann_distribution), [rnd](OperatorsNR#rnd), 
     	
 ----
 

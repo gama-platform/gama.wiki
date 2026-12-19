@@ -2901,7 +2901,7 @@ int var1 <- rnd_choice([0.2,0.5,0.3]); // var1 equals 2/10 chances to return 0, 
       
 
 
-**See also:** [rnd](OperatorsNR#rnd), 
+**See also:** [rnd](OperatorsNR#rnd), [boltzmann_distribution](OperatorsBC#boltzmann_distribution), [boltzmann_choice](OperatorsBC#boltzmann_choice), 
     	
 ----
 

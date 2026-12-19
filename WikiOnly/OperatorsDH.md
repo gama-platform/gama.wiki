@@ -939,10 +939,10 @@ casts the operand in a emotion object.
 ### `empty`
 
 #### Possible uses: 
-  * **`empty`** (`container<KeyType,ValueType>`) --->  `bool` 
+  * **`empty`** (`container<unknown,unknown>`) --->  `bool` 
 
 #### Result:
-true if the operand is empty, false otherwise.  
+true if the operand is empty or nil, false otherwise.  
 
 #### Comment:
 the empty operator behavior depends on the nature of the operand

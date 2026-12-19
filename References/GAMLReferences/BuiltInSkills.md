@@ -51,7 +51,7 @@ if speed = 5 {
 
 ## Table of Contents
 
-[dynamic_body](#dynamic_body), [fipa](#fipa), [intersection_skill](#intersection_skill), [messaging](#messaging), [moving](#moving), [moving3D](#moving3d), [network](#network), [pedestrian](#pedestrian), [pedestrian_road](#pedestrian_road), [road_skill](#road_skill), [sql](#sql), [static_body](#static_body), [thread](#thread), 
+[dynamic_body](#dynamic_body), [fipa](#fipa), [flooding](#flooding), [intersection_skill](#intersection_skill), [messaging](#messaging), [moving](#moving), [moving3D](#moving3d), [network](#network), [pedestrian](#pedestrian), [pedestrian_road](#pedestrian_road), [road_skill](#road_skill), [sql](#sql), [static_body](#static_body), [thread](#thread), 
     	
 ----
 
@@ -300,6 +300,124 @@ The fipa skill offers some primitives and built-in variables which enable agent 
   	 			
 * **`message`** (message): The message to be replied 			
 * **`contents`** (list): The content of the replying message
+    	
+----
+
+
+
+
+## `flooding`
+The flooding skill turns an agent (typically the world) into a fast river flood engine working on a DEM field. The flood is a spread-limited, connectivity-constrained, hysteretic level-pool: the water level L = river_stage + datum_offset wets every cell that is hydraulically connected to the river at L and that the flood front (travelling at front_celerity) has reached; cells that get disconnected when the level falls keep their water. Dykes are hard barriers that only let water through the breaches opened with open_breach; buildings are hard barriers that no breach can cut. The stage can be set directly or computed from a discharge hydrograph (set_hydrograph) through a power-law rating curve.
+ 
+
+### Variables
+
+	   
+* **`arrival_time`** (`field`): Read-only. Hours since the initialization at which every cell was first flooded (-1 if never)   
+* **`base_stage`** (`float`): Stage (m) at the lowest discharge of the hydrograph   
+* **`breaches_open`** (`int`): Read-only. Number of breaches opened so far   
+* **`clamp_rating`** (`bool`): Whether the rating curve is clamped between base_stage and peak_stage. If false, a discharge above the recorded maximum raises the stage above peak_stage (up to stage_cap)   
+* **`datum_offset`** (`float`): Gauge zero minus DEM zero (m): the water level used by the engine is river_stage + datum_offset   
+* **`depth_raster`** (`field`): Read-only. Raster ready to be saved as a GeoTIFF: channel depth on river cells, water depth on flooded cells, 0 on dry cells and -9999 on no-data cells   
+* **`discharge`** (`float`): The current river discharge (m3/s) interpolated from the hydrograph (0 when no hydrograph is set)   
+* **`flood_depth`** (`field`): Read-only. Water depth (m) above the initial depth of every cell   
+* **`flood_threshold`** (`float`): Depth (m) above the initial water depth from which a cell is counted as flooded   
+* **`flood_volume`** (`float`): Read-only. Volume (m3) of water above the initial depth in the flooded cells   
+* **`floodable_cells`** (`int`): Read-only. Number of cells the water can reach at some level (through the river bank or an open breach)   
+* **`flooded_area`** (`float`): Read-only. Area (m2) of the cells flooded above flood_threshold at the last step   
+* **`front_arrival`** (`field`): Read-only. Seconds since the initialization at which the flood front reaches every cell (no data when unreachable)   
+* **`front_celerity`** (`float`): Speed (m/s) at which the flood front advances from the river bank and from the breaches   
+* **`front_limit`** (`bool`): Whether the spreading is limited by the flood front. If false, the engine is a pure connected level-pool   
+* **`front_reach`** (`float`): Read-only. Distance (m) travelled by the flood front since the initialization (-1 when front_limit is false)   
+* **`max_water_depth`** (`float`): Read-only. Largest water depth (m) among the cells flooded at the last step (river excluded)   
+* **`peak_depth`** (`field`): Read-only. Largest water depth (m) reached by every flooded cell   
+* **`peak_flooded_area`** (`float`): Read-only. Largest flooded_area (m2) since the initialization   
+* **`peak_stage`** (`float`): Stage (m) at the highest discharge of the hydrograph   
+* **`rating_exponent`** (`float`): Exponent of the rating curve: stage grows like discharge^exponent (0.6 for Manning)   
+* **`river_baseflow`** (`float`): Minimum water depth (m) kept in the river cells, so that a sloping channel stays filled   
+* **`river_stage`** (`float`): The river stage (m, gauge datum). Computed at each flooding_step from the hydrograph when one is set, otherwise set by the model   
+* **`spill_level`** (`field`): Read-only. Lowest water level (m) at which every cell connects to the river (no data when unreachable)   
+* **`stage_cap`** (`float`): Hard ceiling (m) on the stage computed from the hydrograph   
+* **`water_depth`** (`field`): Read-only. Water depth (m) of every cell, river channel included   
+* **`water_level`** (`float`): Read-only. The water level L = river_stage + datum_offset used at the last step 
+ 	
+### Actions
+	  
+	 
+#### **`flooding_step`**
+
+**Executes one step of the flood: updates the stage from the hydrograph (if any), recomputes the fields if a breach opened or front_celerity changed, holds the river at the water level, wets the connected cells reached by the front and updates the indicators.**
+
+
+**Returned type:** `bool`  : true
+
+
+##### Examples: 
+``` 
+reflex flood { do flooding_step; }
+```
+  
+	 
+#### **`initialize_flooding`**
+
+**Builds the flood engine on the DEM: fills single-cell pits, rasterizes the river, the dykes, the buildings and the lakes, and computes the connectivity and flood-front fields. Must be called before flooding_step.**
+
+
+**Returned type:** `bool`  : true
+
+##### Additional facets: 
+  	 			
+* **`dem`** (field): The digital elevation model (m), covering the whole world (use 'geometry shape <- envelope(dem_file)') 			
+* **`rivers`** (any type): The river: a geometry, an agent, or a container of geometries or agents (e.g. a shape file or a species). Its cells are held at the water level 			
+* **`dykes`** (any type): The dykes, given like the rivers. Their cells are hard barriers until a breach is opened 			
+* **`buildings`** (any type): The buildings, given like the rivers. Their cells are hard barriers that no breach can cut (river cells excepted) 			
+* **`lakes`** (any type): The lakes or ponds, given like the rivers. Their cells start with lake_depth of standing water 			
+* **`lake_depth`** (float): Initial depth (m) of the lakes (default: 0.5)
+
+##### Examples: 
+``` 
+do initialize_flooding dem: field(dem_file) rivers: river_file dykes: dyke buildings: building;
+```
+  
+	 
+#### **`open_breach`**
+
+**Opens a breach: a corridor is cut through the dyke down to an invert just above the lowest ground around it. The buildings in the corridor stay intact. Water can cross the corridor from now on; the fields are recomputed at the next flooding_step.**
+
+
+**Returned type:** `int`  : the number of cells cut
+
+##### Additional facets: 
+  	 			
+* **`dyke`** (geometry): The dyke (or the part of a dyke) that breaks 			
+* **`search_radius`** (float): Radius (m) around the dyke in which the lowest protected-side ground is searched (default: 300) 			
+* **`freeboard`** (float): Height (m) of the breach invert above that ground (default: 0.2) 			
+* **`floor_min`** (float): The invert is never lower than this level (m) (default: 2.0) 			
+* **`cut_halfwidth`** (float): Half-width (m) of the corridor cut through the embankment around the dyke (default: 60)
+
+##### Examples: 
+``` 
+int cut <- open_breach(dyke: shape, cut_halfwidth: 60.0);
+```
+  
+	 
+#### **`set_hydrograph`**
+
+**Sets the discharge time series that drives the river stage: from now on, at each flooding_step, the discharge is interpolated in time and turned into a stage by the rating curve (anchored on base_stage at the lowest discharge and peak_stage at the highest one). Empty lists remove the hydrograph, the stage is then set by the model.**
+
+
+**Returned type:** `bool`  : true
+
+##### Additional facets: 
+  	 			
+* **`dates`** (list): The dates of the discharge records 			
+* **`discharges`** (list): The discharges (m3/s), one per date
+
+##### Examples: 
+``` 
+do set_hydrograph dates: q_dates discharges: q_values;
+```
+
     	
 ----
 
